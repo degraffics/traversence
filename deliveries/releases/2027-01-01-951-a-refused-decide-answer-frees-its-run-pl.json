@@ -1,0 +1,95 @@
+{
+    "id": 951,
+    "title": "A refused decide answer frees its run place at once: the stop rule, its reason on the thread, one retry briefed with the exact shape, then the escalation (suppo",
+    "why": "Support #407 release 5, from the CTO's diagnosis (support move 2779 (1); no rule change: 0184 §5's notes of 2026-12-23 ~16:50 UTC and 2027-01-01, conditions of move 1961 and 2170). When SupportRun::decideAnswerRefusal refused a decide task's answer (closed_duplicate with its duplicate only in 'reason', or two actions), applyResult threw before its stop rule, so the task stayed Running on its call and held a run place until lostCalls timed it out at 90 minutes, then ran again: inFlight read 7 of RUN_CAP 6 with 3 real runs. Now a refused answer is onCannot at once (its place frees, freed() starts the next in line), with one thread line saying why in plain words; its one retry (RETRIES) gets a brief naming the refusal and the exact shape, one action only (decideCodes); a second refusal is no further hand-off: the ticket escalates (decideStep → escalateStop). A closed_duplicate or closed_set naming its ticket or decision in 'reason' has that as its cite (move 2779 (1)). Not built here: code answering pure duplicate No-gos (move 2779 (2), waits on a CTO ruling) and per-ticket intake keys (2779 (3), a separate release).",
+    "proposals": "",
+    "zip": "sq-refused-407e.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2027-01-01 08:11:48",
+    "staged_at": "2027-01-01 08:11:50",
+    "vetted_at": "2027-01-01 08:11:53",
+    "live_at": "2027-01-01 08:11:53",
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "b234fbe822e29a2f207f9702f607bd53316dfe49c8783cbe446fb52f1fbe1b9a",
+            "size": 310271,
+            "live_was": "f0cbbce3c21a8775fda58c85fe29df3fb99fb4fc4186c6afe26d9bc127bff73e",
+            "existed": true,
+            "old_sha": "f0cbbce3c21a8775fda58c85fe29df3fb99fb4fc4186c6afe26d9bc127bff73e"
+        },
+        "app/ui/faq/180-work-queue/0180-support-diagnostic-no-go-answered.md": {
+            "sha": "7777646af9d0aeccd13addf08b3366c4b2b6529dc1287e5f4e9039dd110f6f48",
+            "size": 2612,
+            "live_was": "a1ab42988bdc9881655fa1469ae8a7fcf7edf7577c05a96a9db1b43dad498169",
+            "existed": true,
+            "old_sha": "a1ab42988bdc9881655fa1469ae8a7fcf7edf7577c05a96a9db1b43dad498169"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2027-01-01T08:11:57+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2027-01-01T08:11:46+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-refused-407e.zip: 2 files."
+        },
+        {
+            "at": "2027-01-01T08:11:48+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/sq-refused-407e.zip (git c94a2e7248)."
+        },
+        {
+            "at": "2027-01-01T08:11:48+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-01T08:11:51+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T08:11:53+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T08:11:53+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T08:11:57+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

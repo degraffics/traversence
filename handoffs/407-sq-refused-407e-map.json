@@ -1,0 +1,187 @@
+{
+ "ticket": 407,
+ "release": "sq-refused-407e",
+ "checked_against": "degraffics/traverse-3way-sync main d22095e (Sync: 2027-01-01 06:49 UTC), with releases #945 (sq-decide-407d) and #946 (sm-start-closed-418) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyResult"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideCite"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideAnswerRefusal"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideRefusalWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onCannot"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:block"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:handOff"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideStep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:escalateStop"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:freed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inFlight"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toBatch"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideCodes"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration, no new column or table, nothing deleted. A decide task's refused answer no longer throws in applyResult: one thread line says why in plain words (the refused answer and its reason in support_thread.evidence), then onCannot runs the stop rule (block: its one retry, RETRIES, on a new call with call_id reset so inFlight frees its place; a second refusal: handOff's question and decideStep's escalateStop, the ticket Escalated by §2's table). The retry's brief (decideCodes) reads the refusal from the task's next_step.",
+ "reuse": [
+  "app/lib/SupportRun.php:onCannot",
+  "app/lib/SupportRun.php:block",
+  "app/lib/SupportRun.php:decideStep",
+  "app/lib/SupportRun.php:escalateStop",
+  "app/lib/SupportRun.php:freed",
+  "app/lib/SupportRun.php:inFlight",
+  "app/lib/SupportRun.php:decideAnswerRefusal",
+  "app/lib/SupportRun.php:decideCodes",
+  "app/lib/SupportQueue.php:line",
+  "app/admin/support-ticket-console.php:tv_support_ticket_page"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:decideCite",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "decideCite",
+     "reason as cite",
+     "cite shape",
+     "'cite'"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:decideAnswerRefusal (the refusal it feeds, reused)",
+     "app/lib/SupportQueue.php:1697 the engine's own cite check for closed_duplicate and closed_set (unchanged)"
+    ],
+    "none": "no reading of a cite from a reason on the live mirror, in decisions/, tools/ or .github/; the CTO's diagnosis move 2779 (1) names it"
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:decideRefusalWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "decideRefusalWords",
+     "decision was refused",
+     "staffWords"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:staffWords (the PM's design move 2078: no code names in staff text; followed)"
+    ],
+    "none": "no plain-words line for a refused decide answer on the live mirror"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket whose Project Manager's decision was refused, its thread",
+   "expected": "the line 'The Project Manager's decision was refused, so nothing changed: … It is asked once more with the exact form; a second refusal escalates the ticket.' (or, the second time, '… no further hand-off: the ticket is escalated.'), and the decide task Queued on its retry or No-go, never Running past its run",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a ticket whose Project Manager's decision was refused, its thread",
+   "expected": "the line 'The Project Manager's decision was refused, so nothing changed: … It is asked once more with the exact form; a second refusal escalates the ticket.' (or, the second time, '… no further hand-off: the ticket is escalated.'), and the decide task Queued on its retry or No-go, never Running past its run",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

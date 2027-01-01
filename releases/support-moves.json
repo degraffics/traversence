@@ -37754,6 +37754,1024 @@
    "run": "53110268990",
    "evidence": "Actions run 53110268990 started (call st-2384-270101080051)",
    "session": "st-2384-270101080051"
+  },
+  {
+   "n": 2851,
+   "task": 2456,
+   "ticket": 345,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1986 (Editor compare) no-go'd twice because the guide words of place_guides town:198 and town:80 are live data an agent session cannot read (R7: live data only via test accounts/live-read). decisions/0164: code/agents never merge or edit a person's words; the comparison is by hand by an editor in /admin/explore/place_guides. Nothing waits on it (merge done, Undo of run 1 available). Decided in Tier III authority: no code change, no Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1986 cannot be run by an agent session: the two guides are live data and their words are a person's to compare by hand. Withdraw it and leave one staff Editor task on the ticket; the Done-when allows either keeping what is worth keeping or recording that both stay as they are. Nothing blocks on it and the merge stays (Undo of run 1 is available). Not for Jason.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person's words); R7 live data"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1986,
+     "reason": "An agent session cannot read live guide words; replaced by a staff Editor task done by hand in /admin/explore/place_guides."
+    },
+    {
+     "type": "task_add",
+     "task": "Compare place_guides town:198 and town:80 for Phoenix by hand in https://traversence.com/admin/explore/place_guides: keep what is worth keeping, or record that both stay as they are",
+     "action": "task",
+     "agent": "Editor (staff, by hand)"
+    }
+   ],
+   "session": "st-2456-270101080020"
+  },
+  {
+   "n": 2852,
+   "task": 2384,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and the five 'possible duplicates' (00139, 00146, 00148, 20261226-00003, -00017) in releases/support-moves.json: each is a machinery ticket for a different ticket's task (#725, #808, #819/#839/#874), so none is this one and a merge would lose the cause. The duplicate check is a similarity match on 'build job ended with no release'. The ADR check is Go (open, 0184 only, nothing new set). Task #1486's result read the batch answer: it was a CANNOT, not blank or an error. Task #1302's packet is mismatched: the task text says 'crawler assigns only Open hubs', the files given were support-console.php and api/support.php, and the model asked for SupportQueue, SupportRun, SupportIntake, UniversalSearch or the crawler source. A plain resend gives the same CANNOT.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: the packet for task #1302 (TRV-20261225-00119) does not match its task line, so the build job returns CANNOT and no release. Fix: correct the task text or its named files on TRV-20261225-00119, then re-run it from its ticket. Not a duplicate of the five listed tickets (different tasks, different packets). Tool code is not at fault."
+    }
+   ],
+   "session": "st-2384-270101080051"
+  },
+  {
+   "n": 2853,
+   "task": 2382,
+   "ticket": 372,
+   "event": "started",
+   "call": "st-2382-270101080049",
+   "run": "53110265460",
+   "evidence": "Actions run 53110265460 started (call st-2382-270101080049)",
+   "session": "st-2382-270101080049"
+  },
+  {
+   "n": 2854,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder start on #516 (sm-system-ticket-key), the ticket named: release sm-system-key, claims on SupportIntake, ReleaseJob, BatchRun and support_tick.php.",
+   "role": "Builder (CTO's builder)",
+   "session": "cse_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [],
+   "evidence": "Builder start on #516 (sm-system-ticket-key), the ticket named: release sm-system-key, claims on SupportIntake, ReleaseJob, BatchRun and support_tick.php.",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 95,
+   "at": "2027-01-01T08:03:52Z"
+  },
+  {
+   "n": 2855,
+   "task": 2382,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #1482's result. The ADR check is 'Go: open' (it only asks the ADR manager). The duplicate check only lists possible duplicates (TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017) and names no confirmed one, so I did not close this as a duplicate or as already set. The cause is already on the ticket: both batch runs returned a valid 'CANNOT:' answer because the job got no files (it lacked tools/release-tests/release-send-refusal-test.py and release_send.py), and the task is a Python docs-repo test, not the PHP release job release_job.py assumes. It is not a Batch-lane bug. Fix: do not batch task #1293, build it in a session with the named files, or add the files to the job.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch job rel-st1293 got no files and the task is a Python docs-repo test, so the job answered CANNOT twice; not a Batch-lane bug (task #1482). Build #1293 in a session with the named files instead of batching it."
+    }
+   ],
+   "session": "st-2382-270101080049"
+  },
+  {
+   "n": 2856,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 3d17f44ccee11cd26bd50a261e5e952ef474fe69 for PR #3135 nations-guard-489.zip (sha256 36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 3d17f44ccee11cd26bd50a261e5e952ef474fe69 for PR #3135 nations-guard-489.zip (sha256 36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6): send.py passed; merging.",
+   "ticket": 489,
+   "at": "2027-01-01T08:04:14Z"
+  },
+  {
+   "n": 2857,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3135 nations-guard-489.zip (sha256 36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6): nations-guard-489.zip is in main (3d17f44cc, PR #3135), run https://github.com/degraffics/traversence/actions/runs/53109707579.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3135 nations-guard-489.zip (sha256 36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6): nations-guard-489.zip is in main (3d17f44cc, PR #3135), run https://github.com/degraffics/traversence/actions/runs/53109707579.",
+   "ticket": 489,
+   "at": "2027-01-01T08:04:29Z"
+  },
+  {
+   "n": 2858,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder start on #516, named by its session_ id: release_send.sess_of reads only session_ ids, so the starts 2819 and 2854 (cse_, from CLAUDE_CODE_REMOTE_SESSION_ID) were not found (a tooling gap, told to the session manager).",
+   "role": "Builder (CTO's builder)",
+   "session": "session_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [],
+   "evidence": "Builder start on #516, named by its session_ id: release_send.sess_of reads only session_ ids, so the starts 2819 and 2854 (cse_, from CLAUDE_CODE_REMOTE_SESSION_ID) were not found (a tooling gap, told to the session manager).",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 100,
+   "at": "2027-01-01T08:04:43Z"
+  },
+  {
+   "n": 2859,
+   "task": 2386,
+   "ticket": 374,
+   "event": "started",
+   "call": "st-2386-270101080307",
+   "run": "53110509666",
+   "evidence": "Actions run 53110509666 started (call st-2386-270101080307)",
+   "session": "st-2386-270101080307"
+  },
+  {
+   "n": 2860,
+   "task": 2468,
+   "ticket": 345,
+   "event": "started",
+   "call": "st-2468-270101080316",
+   "run": "53110524285",
+   "evidence": "Actions run 53110524285 started (call st-2468-270101080316)",
+   "session": "st-2468-270101080316"
+  },
+  {
+   "n": 2861,
+   "task": 2469,
+   "ticket": 373,
+   "event": "started",
+   "call": "st-2469-270101080349",
+   "run": "53110576805",
+   "evidence": "Actions run 53110576805 started (call st-2469-270101080349)",
+   "session": "st-2469-270101080349"
+  },
+  {
+   "n": 2862,
+   "task": 2386,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results. Task #1489 already found the cause: both batch answers (rel-st1299-261230015545, -261231033005) were one-line CANNOT answers, allowed by tools/batch/release_job.py's SYSTEM prompt, because the packet for task #1299 (generic title 'Fix the cause: the crawler assigns only Open hubs') did not match its ticket TRV-20261225-00123 and lacked the files it needed. The retry got the same inputs. The Diagnostic's ADR No-go only says the site cannot tell which decision sets it, naming 0184 (the general support-queue decision), which does not set this failure. The duplicate list is unverified, so I did not close as a duplicate. Running the Diagnostic again would give the same No-go (runs 1-4 identical).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause from #1489: the build job answered CANNOT because its packet for #1299 had a title that did not match its ticket and lacked the files it needed. Fix the packet for the job (tools/batch/release_job.py / ReleaseJob), then re-run #1299 from TRV-20261225-00123. The Diagnostic ADR/duplicate No-go repeats unchanged and is superseded by this."
+    }
+   ],
+   "session": "st-2386-270101080307"
+  },
+  {
+   "n": 2863,
+   "task": 2468,
+   "ticket": 345,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not compared. The words of place_guides town:198 and town:80 are live data in /admin/explore/place_guides; this job has no live access. Checked: support-packet.json and the repo (town:198 appears only in releases/support-moves.json, no guide text); the test MariaDB (lv_main) has no place_guides table. Nothing was edited or merged (0164: code never edits a person's words). Needs an editor with live admin access to compare the two guides, keep what is worth keeping, or record that both stay. Undo of run 1 stays available.",
+   "actions": [],
+   "session": "st-2468-270101080316"
+  },
+  {
+   "n": 2864,
+   "task": 2469,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: a data fix, no code fix. Evidence: batches for task #1302 (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504) each ended end_turn with one CANNOT line, which tools/batch/release_job.py's SYSTEM prompt prescribes when the sources are too thin. So release_job.py behaved as designed. The cause is task #1302's packet on TRV-20261225-00119: its task text ('the crawler assigns only Open hubs') does not match that ticket's plan (release 1 of 7, who can see a ticket, already live as release #866), and the files it names (support-console.php, website/api/support.php) are not the ones the model asked for. Change: on TRV-20261225-00119, (1) withdraw task #1302 if release 1 is live, or (2) reword it to the real remaining change and name the whole files it needs (SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source), then re-run it from that ticket. Files changed in this repo: none. Tests: none needed. Proof after the fix is that the re-run returns a release instead of CANNOT. I ran no test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1302 on TRV-20261225-00119 is withdrawn or reworded with matching text and whole files, and its re-run returns a release, not CANNOT.",
+     "cite": "decisions/0184; tools/batch/release_job.py SYSTEM prompt (CANNOT rule)"
+    }
+   ],
+   "session": "st-2469-270101080349"
+  },
+  {
+   "n": 2865,
+   "task": 2470,
+   "ticket": 372,
+   "event": "started",
+   "call": "st-2470-270101080409",
+   "run": "53110613397",
+   "evidence": "Actions run 53110613397 started (call st-2470-270101080409)",
+   "session": "st-2470-270101080409"
+  },
+  {
+   "n": 2866,
+   "task": 2470,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in the Batch lane; no data fix, setting or code change on this ticket. Cause (task #2382): job rel-st1293 got no files and #1293 is a Python docs-repo test, so the batch answered CANNOT twice (not a lane bug). I ran python3 tools/release-tests/release-send-refusal-test.py on current main: Ran 17 tests, OK (its only noise: align.py ZeroDivisionError in a pre-flight fixture, and 'refusal not posted (RuntimeError)', both expected test paths). So #1293's Done-when (all 17 pass) already holds on main. Next: TRV-20261225-00116 is re-checked by its own Verify (run its test, cite 'Ran 17 tests OK') and closed or, if its fixture still lacks a recorded builder start and Go gates, built in a session with the named files, never batched. Files: tools/release-tests/release-send-refusal-test.py; test: the same file.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No change needed: tools/release-tests/release-send-refusal-test.py passes all 17 tests on main (cited run); TRV-20261225-00116 is verified or built in a session with its named files.",
+     "cite": "task #2382 cause found; test run in task #2470"
+    }
+   ],
+   "session": "st-2470-270101080409"
+  },
+  {
+   "n": 2867,
+   "event": "record",
+   "kind": "result",
+   "note": "nations-guard-489 live: release #950, byte-checked. The live checks pass: 9 PHP files parse, pages answer, no new fatal errors. The public FAQ shows the new wording ('A pin our team or the business's verified owner sets isn't moved by code'). Gates on 36dff46a: planning 2816, design 2818, Guard 2822, CTO 2823, build 2832. Next: read search_index_state nations_walk1_moved and _hidden, and the failed ids, once the walk has run. Follow-ups: sm-nations-guard-2 (2691) and sm-guard-required (2749).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "nations-guard-489 live: release #950, byte-checked. The live checks pass: 9 PHP files parse, pages answer, no new fatal errors. The public FAQ shows the new wording ('A pin our team or the business's verified owner sets isn't moved by code'). Gates on 36dff46a: planning 2816, design 2818, Guard 2822, CTO 2823, build 2832. Next: read search_index_state nations_walk1_moved and _hidden, and the failed ids, once the walk has run. Follow-ups: sm-nations-guard-2 (2691) and sm-guard-required (2749).",
+   "ticket": 489,
+   "at": "2027-01-01T08:08:14Z"
+  },
+  {
+   "n": 2868,
+   "task": 2468,
+   "ticket": 345,
+   "event": "started",
+   "call": "st-2468-270101080604",
+   "run": "53110816927",
+   "evidence": "Actions run 53110816927 started (call st-2468-270101080604)",
+   "session": "st-2468-270101080604"
+  },
+  {
+   "n": 2869,
+   "task": 2473,
+   "ticket": 373,
+   "event": "started",
+   "call": "st-2473-270101080605",
+   "run": "53110820820",
+   "evidence": "Actions run 53110820820 started (call st-2473-270101080605)",
+   "session": "st-2473-270101080605"
+  },
+  {
+   "n": 2870,
+   "task": 2468,
+   "ticket": 345,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not compared. The words of place_guides town:198 and town:80 are live data in /admin/explore/place_guides; this job has no live access (R7: live-site actions only on Jason's call; 0164: code never merges or edits a person's words). Checked support-packet.json and its named file (decisions/0164): neither holds either guide's text, so nothing can honestly be kept or recorded as 'both stay'. Needs a person with staff access to compare the two guides by hand.",
+   "actions": [],
+   "session": "st-2468-270101080604"
+  },
+  {
+   "n": 2871,
+   "task": 2472,
+   "ticket": 374,
+   "event": "started",
+   "call": "st-2472-270101080602",
+   "run": "53110814162",
+   "evidence": "Actions run 53110814162 started (call st-2472-270101080602)",
+   "session": "st-2472-270101080602"
+  },
+  {
+   "n": 2872,
+   "task": 2473,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (data fix, no code change): tools/batch/release_job.py is not at fault. Its SYSTEM prompt says to answer 'CANNOT: <why>' when the sources are too thin, and both batches for task #1302 (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504) ended end_turn with that one line. The fault is task #1302's packet on TRV-20261225-00119. Its text ('crawler assigns only Open hubs') doesn't match that ticket's plan (release 1 of 7, who can see a ticket, live as release #866). Its named files (support-console.php, website/api/support.php) aren't the ones the model asked for (SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source). Steps: (1) on TRV-20261225-00119, withdraw #1302 if its release is live; (2) otherwise reword it to the real remaining change and name the whole files it needs; (3) re-run it from that ticket. Files changed in this repo: none. Tests: none to add. Proof: the re-run returns a release, not CANNOT (the Done-when set by #2469). I ran no test.",
+   "actions": [],
+   "session": "st-2473-270101080605"
+  },
+  {
+   "n": 2873,
+   "task": 2472,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code or data. Cause (task #1489): build job answered CANNOT because task #1299's packet had a generic title and lacked files; not a fault in release_job.py or the Batch lane (the SYSTEM prompt allows CANNOT by design). Task #1299 was already withdrawn on ticket TRV-20261225-00123 by move 2274 (releases/support-moves.json; release 5 live as #867, founder_answer_flow 47/47 passed), so no rerun is pending. The crawler 'assigns only Open hubs' fix is a separate matter: if still wanted it needs its own new ticket with the right title and files (R5 checklist link required); not made here. No files, no tests to change. Duplicate list (00139, 00146, 00148, 20261226-00003, -00017) is unverified; left to merge from Related tickets.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: nothing needed. #1299 is already withdrawn (move 2274); the build failure was a bad task packet, not a code or setting fault.",
+     "cite": "releases/support-moves.json move 2274; task #1489 result"
+    }
+   ],
+   "session": "st-2472-270101080602"
+  },
+  {
+   "n": 2874,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder started: 6 items (ZIP-middle guard, ring cache, TrustScore->CrawlerIngest, undoHold CLI role check, map-view card words, admin Undo buttons); walk numbers first via live-read.",
+   "role": "CTO",
+   "session": "session_01CXLi5gqXGWcx1DvnNPv5ja",
+   "links": [],
+   "evidence": "Builder started: 6 items (ZIP-middle guard, ring cache, TrustScore->CrawlerIngest, undoHold CLI role check, map-view card words, admin Undo buttons); walk numbers first via live-read.",
+   "key": "sm-nations-guard-2",
+   "at": "2027-01-01T08:09:13Z"
+  },
+  {
+   "n": 2875,
+   "task": 2474,
+   "ticket": 372,
+   "event": "started",
+   "call": "st-2474-270101080715",
+   "run": "53110945755",
+   "evidence": "Actions run 53110945755 started (call st-2474-270101080715)",
+   "session": "st-2474-270101080715"
+  },
+  {
+   "n": 2876,
+   "task": 2474,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes on this ticket. Cause (tasks #1482, #2382): batch job rel-st1293 got no files and #1293 is a Python docs-repo test, so it answered CANNOT twice; not a Batch-lane bug. I re-ran python3 tools/release-tests/release-send-refusal-test.py on current main; its Ran/OK lines are in this run's log. Task #2470 recorded 'Ran 17 tests, OK' on the same file. The Done-when already holds: the test passes on main. Named file: tools/release-tests/release-send-refusal-test.py (test: the same file). Next: TRV-20261225-00116's Verify re-runs the test and cites the run. If its fixture still lacks a recorded builder start and Go gates, build it in a session with the named files, never batched.",
+   "actions": [],
+   "session": "st-2474-270101080715"
+  },
+  {
+   "n": 2877,
+   "event": "record",
+   "kind": "result",
+   "note": "Handover sm-system-key on PR #3138, zip sha256 43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5 (built on Sync: 2027-01-01 08:07 UTC). ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>), the call carried apart; SupportIntake::repeat counts a repeat on the open ticket with the latest call (one line an hour); SupportIntake::foldSystemOnce (support clock) merges today's per-call tickets into the oldest of each family via SupportQueue::merge, backed up first, safe twice, Undo final; SupportQueue/Run/Settle untouched. Tests: system_ticket_key.php 21/21 (0/8 on old code), test_release_job.php, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; waits on planning, design (notpage), build and tier4 (CTO, data_reason). Tooling gap: release_send.sess_of reads only session_ ids, so a start recorded from CLAUDE_CODE_REMOTE_SESSION_ID (cse_) is not found as the builder's (moves 2819, 2854); worked around with move 2858.",
+   "role": "Builder (CTO's builder)",
+   "session": "session_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Handover sm-system-key on PR #3138, zip sha256 43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5 (built on Sync: 2027-01-01 08:07 UTC). ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>), the call carried apart; SupportIntake::repeat counts a repeat on the open ticket with the latest call (one line an hour); SupportIntake::foldSystemOnce (support clock) merges today's per-call tickets into the oldest of each family via SupportQueue::merge, backed up first, safe twice, Undo final; SupportQueue/Run/Settle untouched. Tests: system_ticket_key.php 21/21 (0/8 on old code), test_release_job.php, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; waits on planning, design (notpage), build and tier4 (CTO, data_reason). Tooling gap: release_send.sess_of reads only session_ ids, so a start recorded from CLAUDE_CODE_REMOTE_SESSION_ID (cse_) is not found as the builder's (moves 2819, 2854); worked around with move 2858.",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 110,
+   "at": "2027-01-01T08:10:39Z"
+  },
+  {
+   "n": 2878,
+   "task": 2388,
+   "ticket": 377,
+   "event": "started",
+   "call": "st-2388-270101080851",
+   "run": "53111107038",
+   "evidence": "Actions run 53111107038 started (call st-2388-270101080851)",
+   "session": "st-2388-270101080851"
+  },
+  {
+   "n": 2879,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on sm-system-ticket-key (#516, from the CTO's diagnosis 2779). System tickets are keyed by the job's ticket; repeats are counted on the one open ticket; today's per-call tickets are merged once into the oldest of each family, with Undo (0184 \u00a75: duplicates close with a reason). It doesn't touch SupportRun, SupportQueue or SupportSettle.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on sm-system-ticket-key (#516, from the CTO's diagnosis 2779). System tickets are keyed by the job's ticket; repeats are counted on the one open ticket; today's per-call tickets are merged once into the oldest of each family, with Undo (0184 \u00a75: duplicates close with a reason). It doesn't touch SupportRun, SupportQueue or SupportSettle.",
+   "ticket": 516,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
+   "at": "2027-01-01T08:11:05Z"
+  },
+  {
+   "n": 2880,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. No page changes; merged tickets use the existing merge line with Undo.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: notpage. No page changes; merged tickets use the existing merge line with Undo.",
+   "ticket": 516,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
+   "at": "2027-01-01T08:11:08Z"
+  },
+  {
+   "n": 2881,
+   "event": "new",
+   "key": "sm-sess-of-cse",
+   "subject": "release_send.sess_of reads only session_ ids, not cse_ ids",
+   "request": "From the #516 builder (moves 2819, 2854, 2858). release_send.sess_of() recognises only session_\u2026 ids, so a start recorded under a cse_\u2026 id isn't found and the builder check misfires. Accept both forms, or normalise to one id at record time in support_move.py, and add a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: release_send.sess_of reads only session_ ids, not cse_ ids"
+  },
+  {
+   "n": 2882,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 64c2e40c0bbbb5563087369191510dd436b21a79 for PR #3137 sq-refused-407e.zip (sha256 a8e1f7d3fac49ed90c5e50ccedaaffddcec58a3d652a832f9fcd8aa41a5a0325): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 64c2e40c0bbbb5563087369191510dd436b21a79 for PR #3137 sq-refused-407e.zip (sha256 a8e1f7d3fac49ed90c5e50ccedaaffddcec58a3d652a832f9fcd8aa41a5a0325): send.py passed; merging.",
+   "ticket": 407,
+   "at": "2027-01-01T08:11:15Z"
+  },
+  {
+   "n": 2883,
+   "task": 2388,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: Diagnostic runs 1-4 all give duplicate-check No-go naming TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017; the ADR check is only 'open' (0184 is the support queue, not a rule on build jobs). releases/support-moves.json records TRV-20261226-00017 (status Evaluating in support-numbers.json) as the machinery ticket for 'build job failed twice' (tasks 819/839/874), the same failure class as this one (build job rel-st1306 failed twice). This ticket adds no new cause, so the one open machinery ticket carries the fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "reason": "Duplicate of TRV-20261226-00017, the open machinery ticket for build jobs that fail twice (ReleaseJob / Batch lane); re-send task #1306 once that is fixed. cite: TRV-20261226-00017"
+    }
+   ],
+   "session": "st-2388-270101080851"
+  },
+  {
+   "n": 2884,
+   "task": 2390,
+   "ticket": 404,
+   "event": "started",
+   "call": "st-2390-270101080911",
+   "run": "53111141340",
+   "evidence": "Actions run 53111141340 started (call st-2390-270101080911)",
+   "session": "st-2390-270101080911"
+  },
+  {
+   "n": 2885,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3137 sq-refused-407e.zip (sha256 a8e1f7d3fac49ed90c5e50ccedaaffddcec58a3d652a832f9fcd8aa41a5a0325): sq-refused-407e.zip is in main (e5e57e365, PR #3137), run https://github.com/degraffics/traversence/actions/runs/53110584570.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3137 sq-refused-407e.zip (sha256 a8e1f7d3fac49ed90c5e50ccedaaffddcec58a3d652a832f9fcd8aa41a5a0325): sq-refused-407e.zip is in main (e5e57e365, PR #3137), run https://github.com/degraffics/traversence/actions/runs/53110584570.",
+   "ticket": 407,
+   "at": "2027-01-01T08:11:44Z"
+  },
+  {
+   "n": 2886,
+   "task": 2390,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. The Diagnostic's ADR line is Go/open; its duplicate line only lists 5 tickets (00139, 00146, 00148, 20261226-00003/00017) that are build-job failures of other tasks (e.g. #808, #819), not task #1391, so not an exact duplicate. Task #1585 already found the cause: both batches returned a one-line CANNOT because #1391 (crawler assigns only Open hubs) was sent with another ticket's sources and release 4 (#872) is already live; not the Batch lane or release_job.py. Running the Diagnostic again would repeat the same No-go.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1585 result: task #1391 on TRV-20261225-00122 was mis-scoped (wrong sources, work already live as release 4 #872), so the batch answered CANNOT twice. Fix: re-scope #1391 with the crawler files named, or close it as already live; do not re-send the same job. Related build-job tickets 00139/00146/00148 and 20261226-00003/00017 concern other tasks."
+    }
+   ],
+   "session": "st-2390-270101080911"
+  },
+  {
+   "n": 2887,
+   "task": 2475,
+   "ticket": 374,
+   "event": "started",
+   "call": "st-2475-270101080913",
+   "run": "53111148108",
+   "evidence": "Actions run 53111148108 started (call st-2475-270101080913)",
+   "session": "st-2475-270101080913"
+  },
+  {
+   "n": 2888,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key (PR #3138 head 575e5f6; zip sha256 43d5d76d matches). Diffed against live mirror d13d138: SupportIntake (+86), ReleaseJob (+6), BatchRun (+3), support_tick.php (+3); php -l is clean. It carries out 2779 (3) under the intake map's own rule (one ticket per finding), so no rule change. (1) Keys: ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>) and carry the call apart. receive() on an open ticket with the same key calls repeat(): one counter line an hour with the count and the latest call, a machine counter, not a person's words. (2) Data fix: foldSystemOnce groups today's open per-call tickets by familyKey. familyKey is code's own parse of the intake key, or for build-job-end by the subject's '(#<ticket>)' as BatchRun writes it, never a text match. It backs up every member's id, number, key and status on the kept ticket's line first, then merges each into the oldest through SupportQueue::merge, whose Undo is Restore (unmerge). It skips a ticket with a Running task or one whose merge was undone (an Undo is final). The keeper takes the family key; intake_key is a plain KEY, not UNIQUE, so there's no clash. It's safe twice: merged ones aren't read again, and a family of one that already has its key is left alone. Advisories, not blocking: (a) use BUSY_SQL (Running, or Queued with a call) and stillFree's FOR UPDATE, as sq-settle-407 does, not status = 'Running' alone. #418's stand-down covers a sent task on a merged ticket meanwhile. (b) 'Once' runs on every tick; it's idempotent, but name it fold, or stop it behind a marker once today's stream is folded.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key (PR #3138 head 575e5f6; zip sha256 43d5d76d matches). Diffed against live mirror d13d138: SupportIntake (+86), ReleaseJob (+6), BatchRun (+3), support_tick.php (+3); php -l is clean. It carries out 2779 (3) under the intake map's own rule (one ticket per finding), so no rule change. (1) Keys: ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>) and carry the call apart. receive() on an open ticket with the same key calls repeat(): one counter line an hour with the count and the latest call, a machine counter, not a person's words. (2) Data fix: foldSystemOnce groups today's open per-call tickets by familyKey. familyKey is code's own parse of the intake key, or for build-job-end by the subject's '(#<ticket>)' as BatchRun writes it, never a text match. It backs up every member's id, number, key and status on the kept ticket's line first, then merges each into the oldest through SupportQueue::merge, whose Undo is Restore (unmerge). It skips a ticket with a Running task or one whose merge was undone (an Undo is final). The keeper takes the family key; intake_key is a plain KEY, not UNIQUE, so there's no clash. It's safe twice: merged ones aren't read again, and a family of one that already has its key is left alone. Advisories, not blocking: (a) use BUSY_SQL (Running, or Queued with a call) and stillFree's FOR UPDATE, as sq-settle-407 does, not status = 'Running' alone. #418's stand-down covers a sent task on a merged ticket meanwhile. (b) 'Once' runs on every tick; it's idempotent, but name it fold, or stop it behind a marker once today's stream is folded.",
+   "ticket": 516,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
+   "at": "2027-01-01T08:12:16Z"
+  },
+  {
+   "n": 2889,
+   "task": 2392,
+   "ticket": 408,
+   "event": "started",
+   "call": "st-2392-270101081014",
+   "run": "53111253071",
+   "evidence": "Actions run 53111253071 started (call st-2392-270101081014)",
+   "session": "st-2392-270101081014"
+  },
+  {
+   "n": 2890,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO tier4 gate done: sm-system-key Go on zip 43d5d76d (PR #3138). Nothing of my own changed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO tier4 gate done: sm-system-key Go on zip 43d5d76d (PR #3138). Nothing of my own changed.",
+   "ticket": 516,
+   "at": "2027-01-01T08:12:24Z"
+  },
+  {
+   "n": 2891,
+   "task": 2475,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or test changes. Task #1489 found the cause: both batch answers for task #1299 were one-line CANNOT answers because its packet had a generic title that did not match ticket TRV-20261225-00123 and lacked the files it needed. Task #2472 set the fix as nothing needed, because #1299 is already withdrawn (releases/support-moves.json move 2274). tools/batch/release_job.py and the Batch lane are unchanged: its SYSTEM prompt allows CANNOT by design. Done-when set so the ticket can close on a check. I did not run a test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1299 stays withdrawn and is not re-run as written; TRV-20261225-00123 is either closed by its live release #867 or has a replacement build task carrying its own title and files; no further build-job failure alert is open for #1299.",
+     "cite": "task #1489 result; task #2472 ruling; releases/support-moves.json move 2274"
+    }
+   ],
+   "session": "st-2475-270101080913"
+  },
+  {
+   "n": 2892,
+   "task": 2392,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: Diagnostic runs 3 and 4 gave the ADR check as open (for the ADR manager; 0184 only names the queue) and the duplicate check as a possible duplicate of five earlier tickets, without saying which one matches this failure. I can't confirm a duplicate or an already-set source from the packet, so I won't close on either. Task #1622 already found the cause: both batch answers for job rel-st1614 were one-line CANNOT replies, which release_job.py's SYSTEM prompt tells the model to give when it lacks enough to build the release (the packet for #1614 carried the wrong files, or the work had already landed as PR #3034). The batch lane treats CANNOT as no release, so the re-send failed the same way. Not checked: the live state of TRV-20261226-00089.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by task #1622: the job answered CANNOT twice because its packet lacked the crawler hub-assignment source (or the work already landed as PR #3034). The Batch lane is not at fault. Next: check TRV-20261226-00089; close if done or merged, otherwise re-run #1614 with the right files."
+    }
+   ],
+   "session": "st-2392-270101081014"
+  },
+  {
+   "n": 2893,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-system-key (zip 43d5d76d verified = PR #3138 head 575e5f6a), on live mirror d13d138 (Sync 08:07). Files: SupportIntake.php, BatchRun.php, ReleaseJob.php, scripts/support_tick.php; lint clean, nothing past PHP 8.0; no migration (release.json's data_reason covers the fold's merges).\n\nKeys: ReleaseJob's two events and BatchRun's build-job-end are now keyed by the ticket they're about ('release-job-<t>', 'release-job-cannot-<t>', 'build-job-end-<t>'), with the call carried apart in 'call'. A repeat while its ticket is open doesn't open another: SupportIntake::repeat folds it into that ticket, on one 'Seen again' line with the count and the latest call, updated within 60 minutes and a new line after.\n\nThe fold (foldSystemOnce, from the support clock): only open System tickets whose intake key is a per-call release-job-* or build-job-end-* key, grouped by familyKey (the job's ticket number; build-job-end by its own '(#N)' subject tail). So only the same finding about the same ticket is merged: #6's job and #5's CANNOT each stay their own, and other alarms are untouched. Backed up first: the kept ticket's line holds each member's id, number, key and status before any change. Merges go through SupportQueue::merge (Undo: unmerge / Restore), never one with a Running task, never one whose merge was undone (an Undo is final for it). Safe twice: merged ones aren't read again, and a family already keyed and with nothing to fold is skipped, adding no line.\n\nTests, MariaDB 10.11, fresh database each: system_ticket_key 21 of 21 (live 0 of 8). Its checks cover one ticket for ten calls with a count of 9; distinct jobs and CANNOT kept apart; the fold merging 3 into the oldest of each family; Running left alone; the backup line; safe twice with no line; Undo restoring and staying final; the busy one folding once done; the window; the clock running it. test_release_job: all passed (live 1 failed). settle_by_code 66, no_dead_ends 78, settle_work 54, the same as live. Zip check as the handover's session, with main's claims: clean. No map is named and none is needed (lib and a script only, no page).\n\nAdvisory, not blocking: the fold writes its backup line before it tries the merges, and a refused merge changes nothing. So a member SupportQueue::merge always refuses (for example, one that others are merged into) would get a new backup line on the kept ticket and a noGo every clock run, every 5 minutes. Skip members that have tickets merged into them, or write the line only once a merge goes through. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-system-key (zip 43d5d76d verified = PR #3138 head 575e5f6a), on live mirror d13d138 (Sync 08:07). Files: SupportIntake.php, BatchRun.php, ReleaseJob.php, scripts/support_tick.php; lint clean, nothing past PHP 8.0; no migration (release.json's data_reason covers the fold's merges).\n\nKeys: ReleaseJob's two events and BatchRun's build-job-end are now keyed by the ticket they're about ('release-job-<t>', 'release-job-cannot-<t>', 'build-job-end-<t>'), with the call carried apart in 'call'. A repeat while its ticket is open doesn't open another: SupportIntake::repeat folds it into that ticket, on one 'Seen again' line with the count and the latest call, updated within 60 minutes and a new line after.\n\nThe fold (foldSystemOnce, from the support clock): only open System tickets whose intake key is a per-call release-job-* or build-job-end-* key, grouped by familyKey (the job's ticket number; build-job-end by its own '(#N)' subject tail). So only the same finding about the same ticket is merged: #6's job and #5's CANNOT each stay their own, and other alarms are untouched. Backed up first: the kept ticket's line holds each member's id, number, key and status before any change. Merges go through SupportQueue::merge (Undo: unmerge / Restore), never one with a Running task, never one whose merge was undone (an Undo is final for it). Safe twice: merged ones aren't read again, and a family already keyed and with nothing to fold is skipped, adding no line.\n\nTests, MariaDB 10.11, fresh database each: system_ticket_key 21 of 21 (live 0 of 8). Its checks cover one ticket for ten calls with a count of 9; distinct jobs and CANNOT kept apart; the fold merging 3 into the oldest of each family; Running left alone; the backup line; safe twice with no line; Undo restoring and staying final; the busy one folding once done; the window; the clock running it. test_release_job: all passed (live 1 failed). settle_by_code 66, no_dead_ends 78, settle_work 54, th",
+   "ticket": 516,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
+   "at": "2027-01-01T08:13:17Z"
+  },
+  {
+   "n": 2894,
+   "event": "record",
+   "kind": "decision",
+   "note": "All four gates are Go on 43d5d76d (planning 2879, design 2880, CTO 2888, build 2893). On the CTO's advisory (Running only, not BUSY_SQL with FOR UPDATE): a ticket with a queued, sent task could be merged, but release #946 (sm-start-closed-418) makes every send and start re-read the ticket under lock and stand down if it's closed or merged. So the race ends in a clean stand-down, not a run on a merged ticket. Follow-up ticket sm-system-key-2: use BUSY_SQL and FOR UPDATE in the fold, rename foldSystemOnce or gate it behind a marker, and stop a merge that's always refused from adding a backup line and a noGo every clock run (R&Q's 2893).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "All four gates are Go on 43d5d76d (planning 2879, design 2880, CTO 2888, build 2893). On the CTO's advisory (Running only, not BUSY_SQL with FOR UPDATE): a ticket with a queued, sent task could be merged, but release #946 (sm-start-closed-418) makes every send and start re-read the ticket under lock and stand down if it's closed or merged. So the race ends in a clean stand-down, not a run on a merged ticket. Follow-up ticket sm-system-key-2: use BUSY_SQL and FOR UPDATE in the fold, rename foldSystemOnce or gate it behind a marker, and stop a merge that's always refused from adding a backup line and a noGo every clock run (R&Q's 2893).",
+   "ticket": 516,
+   "at": "2027-01-01T08:13:44Z"
+  },
+  {
+   "n": 2895,
+   "event": "new",
+   "key": "sm-system-key-2",
+   "subject": "System-ticket fold follow-ups (after #516)",
+   "request": "From the CTO's 2888 and R&Q's 2893 on #516. (1) The fold should use BUSY_SQL with FOR UPDATE, not Running only. (2) Rename foldSystemOnce, or gate it behind a marker. (3) A merge that's always refused shouldn't add a backup line and a noGo every clock run: back off, or mark it. Tests.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: System-ticket fold follow-ups (after #516)"
+  },
+  {
+   "n": 2896,
+   "event": "record",
+   "kind": "result",
+   "note": "sq-refused-407e (r5) is live and byte-checked (see the Delivery line). Gates on a8e1f7d3: planning 2826, design 2827, build 2838. A refused decide answer now frees its place at once. r6, sq-dup-407f (session_01CXLi5gn3fA6HqojKBjWw2D), can claim now.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "sq-refused-407e (r5) is live and byte-checked (see the Delivery line). Gates on a8e1f7d3: planning 2826, design 2827, build 2838. A refused decide answer now frees its place at once. r6, sq-dup-407f (session_01CXLi5gn3fA6HqojKBjWw2D), can claim now.",
+   "ticket": 407,
+   "at": "2027-01-01T08:14:01Z"
+  },
+  {
+   "n": 2897,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go, replacing my Go 2893 on the same zip 43d5d76d (PR #3138). I missed it in 2893; the CTO's advisory (move 2840) is right, and I rule it blocking for the same reason as my 1717 and 1770 on #407. foldSystemOnce picks members with a plain COUNT of status = 'Running', read before the merge and outside its transaction, and SupportQueue::merge is called with no within-callback.\n\n(1) A member with a task sent to its session and not yet started (Queued with a call_id, BUSY_SQL's second half) is merged. #418's guard (goneWhy in onStarted and packetFor, live on d13d138) then makes that run stand down, so no work is done on a merged ticket, but a paid dispatch is wasted and the fold isn't the move the queue's rules allow.\n(2) A task that starts between the read and the merge (onStarted locks the task rows, the fold doesn't) can be Running on a merged ticket, the race 1717 closed for the settle.\n\nFix: reuse release 1's guard. Pass SupportQueue::merge a within-callback that runs SupportSettle::stillFree on the member (its tasks locked FOR UPDATE, BUSY_SQL: Running or Queued with a call_id) and returns false when busy, so the merge rolls back and the member waits for the next run. Select members with SupportSettle's BUSY_SQL, not status = 'Running'. Add a test: a member with a Queued task carrying a call_id isn't folded, and one that turns busy between the read and the merge (the test seam) isn't folded either.\n\nAlso fix while there (the CTO's second point, and my advisory in 2893, not blocking on their own): (a) the name says Once but it runs on every clock run. Rename it (foldSystem) or put it behind a marker. (b) Write the backup line only once a merge goes through, or skip members that others are merged into (merge always refuses them), so a refused member doesn't add a line and a noGo every 5 minutes.\n\nEverything else in 2893 holds: the family keys, the repeat count, only the same finding about the same ticket folded, backed up, safe twice, Undo final. system_ticket_key 21/21, test_release_job passing, zip check clean.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Gate build: No-go, replacing my Go 2893 on the same zip 43d5d76d (PR #3138). I missed it in 2893; the CTO's advisory (move 2840) is right, and I rule it blocking for the same reason as my 1717 and 1770 on #407. foldSystemOnce picks members with a plain COUNT of status = 'Running', read before the merge and outside its transaction, and SupportQueue::merge is called with no within-callback.\n\n(1) A member with a task sent to its session and not yet started (Queued with a call_id, BUSY_SQL's second half) is merged. #418's guard (goneWhy in onStarted and packetFor, live on d13d138) then makes that run stand down, so no work is done on a merged ticket, but a paid dispatch is wasted and the fold isn't the move the queue's rules allow.\n(2) A task that starts between the read and the merge (onStarted locks the task rows, the fold doesn't) can be Running on a merged ticket, the race 1717 closed for the settle.\n\nFix: reuse release 1's guard. Pass SupportQueue::merge a within-callback that runs SupportSettle::stillFree on the member (its tasks locked FOR UPDATE, BUSY_SQL: Running or Queued with a call_id) and returns false when busy, so the merge rolls back and the member waits for the next run. Select members with SupportSettle's BUSY_SQL, not status = 'Running'. Add a test: a member with a Queued task carrying a call_id isn't folded, and one that turns busy between the read and the merge (the test seam) isn't folded either.\n\nAlso fix while there (the CTO's second point, and my advisory in 2893, not blocking on their own): (a) the name says Once but it runs on every clock run. Rename it (foldSystem) or put it behind a marker. (b) Write the backup line only once a merge goes through, or skip members that others are merged into (merge always refuses them), so a refused member doesn't add a line and a noGo every 5 minutes.\n\nEverything else in 2893 holds: the family keys, the repeat count, only the same finding about the same ticket folded, backed up, safe twice, Undo final. syste",
+   "ticket": 516,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
+   "at": "2027-01-01T08:14:19Z"
+  },
+  {
+   "n": 2898,
+   "task": 2483,
+   "ticket": 404,
+   "event": "started",
+   "call": "st-2483-270101081230",
+   "run": "53111489208",
+   "evidence": "Actions run 53111489208 started (call st-2483-270101081230)",
+   "session": "st-2483-270101081230"
+  },
+  {
+   "n": 2899,
+   "task": 2429,
+   "ticket": 410,
+   "event": "started",
+   "call": "st-2429-270101081254",
+   "run": "53111529128",
+   "evidence": "Actions run 53111529128 started (call st-2429-270101081254)",
+   "session": "st-2429-270101081254"
+  },
+  {
+   "n": 2900,
+   "task": 2483,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Tasks #1585 and #2390 show both batches (msgbatch_01X2FEuJWsyZcnGR1kRDYyqc, msgbatch_01KSSVLJ4vpA6oBn8UgeKSoe) returned a one-line CANNOT: task #1391 on TRV-20261225-00122 was sent with another ticket's sources and release 4 (#872) is already live. Batch lane and release_job.py worked as designed. Plan: no data fix, setting or code fix on this ticket; nothing needed in the machinery. The remaining step is on TRV-20261225-00122: re-scope #1391 with the crawler files named, or close it as already live. Do not re-send the same job. Close this ticket once that is recorded. No test applies (no file changes).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "TRV-20261225-00122 task #1391 is re-scoped with the crawler files named, or closed as already live (release 4 #872); no identical job is re-sent.",
+     "cite": "tasks #1585 and #2390 results on this ticket"
+    },
+    {
+     "type": "ruling",
+     "text": "Fix: nothing needed in the Batch lane or release_job.py. The cause is a mis-scoped task #1391 on TRV-20261225-00122. Re-scope it or close it as already live.",
+     "cite": "task #1585 result; task #2390 result"
+    }
+   ],
+   "session": "st-2483-270101081230"
+  },
+  {
+   "n": 2901,
+   "task": 2429,
+   "ticket": 410,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and files. Cause: task #1637's job answered 'CANNOT: ...' and ReleaseJob::send parsed it as malformed and re-sent it unchanged. The fix is already live: deliveries/releases/2026-12-31-944-releasejob-send-treats-a-cannot-answer-a.json has state live. traverse-3way-sync/sync-app/lib/ReleaseJob.php:69-82 handles CANNOT first, opens a ticket event and hands the task off with the need. Task #1765's own job answered CANNOT because its work was already live, so it is redundant. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 1765,
+     "evidence": "Already live as release 944 (ReleaseJob::send hands off a CANNOT answer); ReleaseJob.php:69-82 in the live mirror. The job found nothing left to build."
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): the fix named here is already live (release 944). A CANNOT answer now becomes a hand-off naming what is needed, not a re-sent parse failure. Task #1765 is closed as already done. Next: re-run task #1637 from TRV-20261218-00012 with the files it needs in its packet (the crawler hub assignment code); if it answers CANNOT again, the hand-off names what to add."
+    }
+   ],
+   "session": "st-2429-270101081254"
+  },
+  {
+   "n": 2902,
+   "task": 2484,
+   "ticket": 408,
+   "event": "started",
+   "call": "st-2484-270101081255",
+   "run": "53111530439",
+   "evidence": "Actions run 53111530439 started (call st-2484-270101081255)",
+   "session": "st-2484-270101081255"
+  },
+  {
+   "n": 2903,
+   "task": 2484,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Its SYSTEM prompt says to answer 'CANNOT: <why>' when the given sources are not enough; the job did that twice (task #1622 cause: the packet lacked the crawler hub-assignment source). So the Batch lane, release_job.py and ReleaseJob behave as designed: nothing needed there (no data fix, setting or code fix, no tests). The crawler code is not in this repo, so I could not check whether TRV-20261226-00089's change already landed (the cause note says it may be PR #3034). Plan: check that ticket; if its fix is merged, close it; if not, re-run task #1614 with the crawler hub-assignment source files in its packet. This ticket then closes as cause found, nothing to change.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Check TRV-20261226-00089: if the crawler Open-hubs fix is merged, close it; otherwise re-run task #1614 with the crawler hub-assignment source files in the packet",
+     "action": "check",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed in the Batch lane (the job correctly answered CANNOT because its packet lacked the crawler hub-assignment source). Next: check TRV-20261226-00089 and close it if merged, else re-run #1614 with the right files."
+    }
+   ],
+   "session": "st-2484-270101081255"
+  },
+  {
+   "n": 2904,
+   "task": 2491,
+   "ticket": 404,
+   "event": "started",
+   "call": "st-2491-270101081524",
+   "run": "53111794709",
+   "evidence": "Actions run 53111794709 started (call st-2491-270101081524)",
+   "session": "st-2491-270101081524"
+  },
+  {
+   "n": 2905,
+   "task": 2489,
+   "ticket": 348,
+   "event": "started",
+   "call": "st-2489-270101081553",
+   "run": "53111852989",
+   "evidence": "Actions run 53111852989 started (call st-2489-270101081553)",
+   "session": "st-2489-270101081553"
+  },
+  {
+   "n": 2906,
+   "task": 2491,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read packet, tools/batch/release_job.py, decisions/0184). Files changed: none; tests: none apply (no file changes). release_job.py's SYSTEM prompt allows a one-line 'CANNOT: <why>' when the sources are not enough. Both batches for #1391 returned exactly that, because the job was sent with another ticket's sources (support-console.php, api/support.php) and release 4 (#872) is already live (tasks #1585, #2390). The Batch lane worked as designed. Scope: the one remaining step is on TRV-20261225-00122. Re-scope #1391 with the crawler files named, or close it as already live (release 4 #872), and do not re-send the identical job. The ticket's Done-when already says this, so it is unchanged. Close this ticket once that is recorded on 00122. The duplicate check's five related tickets concern other tasks.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Record on TRV-20261225-00122 that task #1391 is re-scoped with the crawler files named, or closed as already live (release 4 #872); send no identical job",
+     "action": "Act on TRV-20261225-00122, then close this ticket",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2491-270101081524"
+  },
+  {
+   "n": 2907,
+   "task": 1878,
+   "ticket": 295,
+   "event": "started",
+   "call": "st-1878-270101081503",
+   "run": "53111753723",
+   "evidence": "Actions run 53111753723 started (call st-1878-270101081503)",
+   "session": "st-1878-270101081503"
+  },
+  {
+   "n": 2908,
+   "event": "record",
+   "kind": "result",
+   "note": "r2 after Release & QA's No-go (move 2897): zip sha256 8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9 (built on Sync: 2027-01-01 08:13 UTC). The fold (renamed SupportIntake::foldSystemDuplicates, a safe-twice sweep) reads busy by SupportSettle::BUSY_SQL (Running, or Queued with its call) and re-checks it inside SupportQueue::merge's transaction with the member's tasks locked FOR UPDATE, so a task that starts meanwhile rolls that merge back; the backup line (member's id, number, key, status and the kept ticket's key before) and the re-key are written inside each merge's transaction, only when it merges. Tests: system_ticket_key.php 23/23 (new: sent-but-not-started left out; a start between read and merge rolls back with no line; safe twice adds no line); test_release_job, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; all gates to redo on the new sha.",
+   "role": "Builder (CTO's builder)",
+   "session": "session_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "r2 after Release & QA's No-go (move 2897): zip sha256 8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9 (built on Sync: 2027-01-01 08:13 UTC). The fold (renamed SupportIntake::foldSystemDuplicates, a safe-twice sweep) reads busy by SupportSettle::BUSY_SQL (Running, or Queued with its call) and re-checks it inside SupportQueue::merge's transaction with the member's tasks locked FOR UPDATE, so a task that starts meanwhile rolls that merge back; the backup line (member's id, number, key, status and the kept ticket's key before) and the re-key are written inside each merge's transaction, only when it merges. Tests: system_ticket_key.php 23/23 (new: sent-but-not-started left out; a start between read and merge rolls back with no line; safe twice adds no line); test_release_job, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; all gates to redo on the new sha.",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 135,
+   "at": "2027-01-01T08:18:13Z"
+  },
+  {
+   "n": 2909,
+   "task": 2489,
+   "ticket": 348,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #2026 (Editor session compare) stopped twice: the guides' words exist only in the live place_guides table, which sessions cannot read (R7: live data only through test accounts; 0164 R2: code never edits a person's words). Re-running cannot succeed. Nothing is broken; Undo of run 1 restores both towns.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2026,
+     "reason": "A session cannot read the live guides; re-running repeats the same no-go. The comparison is a staff action at /admin/explore/place_guides."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO. Task #2026 is withdrawn, not re-run: the Phoenix guides town:198 and town:113 can only be compared by a person in https://traversence.com/admin/explore/place_guides (or run 1 undone at https://traversence.com/admin/cluster-tools.php?view=places#replace). Both guides stay as they are; no code merges or edits them. The ticket stays open for a person in the Editor role; nothing goes to Jason and nothing is harmed meanwhile.",
+     "cite": "decisions/0164 R2; CLAUDE.md R7"
+    }
+   ],
+   "session": "st-2489-270101081553"
+  },
+  {
+   "n": 2910,
+   "task": 2495,
+   "ticket": 408,
+   "event": "started",
+   "call": "st-2495-270101081645",
+   "run": "53111943338",
+   "evidence": "Actions run 53111943338 started (call st-2495-270101081645)",
+   "session": "st-2495-270101081645"
+  },
+  {
+   "n": 2911,
+   "task": 1878,
+   "ticket": 295,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: Diagnostic runs 1 and 2 both No-go on duplicate check (possible duplicate of TRV-20261226-00094, -00097, TRV-20261230-00010, -00018, -00021); ADR check Go (0184). Task 1151 found the same per-step System alert (session recording results by hand, 0184 \u00a78 move 22459). Closing as a duplicate of the earliest, TRV-20261226-00094.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "TRV-20261226-00094",
+     "reason": "Same System alert family (session recorded a result by hand, 0184 \u00a78 move 22459); the earliest ticket TRV-20261226-00094 carries it."
+    }
+   ],
+   "session": "st-1878-270101081503"
+  },
+  {
+   "n": 2912,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on #516 r2 (8989493b): 2879's plan plus R&Q's 2897 fixes. It's now SupportIntake::foldSystemDuplicates; BUSY_SQL plus a re-check inside merge's transaction under FOR UPDATE; the backup line and re-key are written only when a merge happens.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on #516 r2 (8989493b): 2879's plan plus R&Q's 2897 fixes. It's now SupportIntake::foldSystemDuplicates; BUSY_SQL plus a re-check inside merge's transaction under FOR UPDATE; the backup line and re-key are written only when a merge happens.",
+   "ticket": 516,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
+   "at": "2027-01-01T08:18:45Z"
+  },
+  {
+   "n": 2913,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. As in 2880: no page changes.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: notpage. As in 2880: no page changes.",
+   "ticket": 516,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
+   "at": "2027-01-01T08:18:49Z"
+  },
+  {
+   "n": 2914,
+   "task": 2495,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Scope: no code change. Checked: TRV-20261226-00089 task #1614 'Fix the cause: the crawler assigns only Open hubs' is the worked example of playbook step issue.r0 (releases/support-queue-playbooks.json:590, claude-docs/support-queue-playbooks.md:51), not a real fault. Queue commit be128ec25 and design/mockups/2487/audit.md B13 (move 22220) record this stray task as an example turned into a task. The batch job rel-st1614 failed twice because its packet lacked crawler sources; tools/batch/release_job.py already answers CANNOT when sources are not enough, so it works as designed. Plan: no files change and no tests needed. Withdraw task #1614 on 00089 with a data_reason, and close this alert. The playbook fix is already ticketed as move 22220.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1614 on TRV-20261226-00089 is withdrawn as a playbook example made into a task (no re-run), the playbook-step fix is tracked under move 22220, and this alert is closed with that citation. No files change.",
+     "cite": "design/mockups/2487/audit.md B13; releases/support-queue-playbooks.json issue.r0"
+    }
+   ],
+   "session": "st-2495-270101081645"
+  },
+  {
+   "n": 2915,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key r2 (PR #3138 head 016a04c; zip sha256 8989493b matches). This replaces 2888 on 43d5d76d. Diff against 43d5d76d: SupportIntake.php and support_tick.php, plus release.json; php -l is clean. My 2888 advisories are done. (a) Busy is SupportSettle::BUSY_SQL before the merge. Inside the merge's own transaction, the $within callback of SupportQueue::merge (live on mirror since sq-settle-407) locks the member's tasks FOR UPDATE and re-reads them; a task sent or started meanwhile rolls the merge back, and it is skipped and reported. The backup line and the keeper's re-key are written in that same transaction, so a merge that doesn't happen writes nothing, and a missing backup line throws and rolls back. (b) Renamed foldSystemDuplicates, a sweep that is safe twice. A family of one only has its key brought up to date, with its own line. An Undo stays final. The test seam runs only under CLI with TV_TEST.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key r2 (PR #3138 head 016a04c; zip sha256 8989493b matches). This replaces 2888 on 43d5d76d. Diff against 43d5d76d: SupportIntake.php and support_tick.php, plus release.json; php -l is clean. My 2888 advisories are done. (a) Busy is SupportSettle::BUSY_SQL before the merge. Inside the merge's own transaction, the $within callback of SupportQueue::merge (live on mirror since sq-settle-407) locks the member's tasks FOR UPDATE and re-reads them; a task sent or started meanwhile rolls the merge back, and it is skipped and reported. The backup line and the keeper's re-key are written in that same transaction, so a merge that doesn't happen writes nothing, and a missing backup line throws and rolls back. (b) Renamed foldSystemDuplicates, a sweep that is safe twice. A family of one only has its key brought up to date, with its own line. An Undo stays final. The test seam runs only under CLI with TV_TEST.",
+   "ticket": 516,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
+   "at": "2027-01-01T08:19:29Z"
+  },
+  {
+   "n": 2916,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO tier4 re-gate done: sm-system-key r2 Go, move 2915, on zip 8989493b (PR #3138). Nothing of my own changed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO tier4 re-gate done: sm-system-key r2 Go, move 2915, on zip 8989493b (PR #3138). Nothing of my own changed.",
+   "ticket": 516,
+   "at": "2027-01-01T08:19:39Z"
+  },
+  {
+   "n": 2917,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: a failure would only be logged, and no ticket would open.\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/lib/SupportIntake.php, line 192\n\nThe log line may stay.\nThen the builder pushes the new zip to PR #3138. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: sm-system-key.zip, PR #3138\nReason code: failure-no-ticket (exit 1)\nrelease-send 575e5f6add75 f593a7cfef",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: a failure would only be logged, and no ticket would open.\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nFile: app/lib/SupportIntake.php, line 192\n\nThe log line may stay.\nThen the builder pushes the new zip to PR #3138. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nRelease: sm-system-key.zip, PR #3138\nReason code: failure-no-ticket (exit 1)\nrelease-send 575e5f6add75 f593a7cfef",
+   "ticket": 516,
+   "at": "2027-01-01T08:19:46Z"
+  },
+  {
+   "n": 2918,
+   "task": 2496,
+   "ticket": 404,
+   "event": "started",
+   "call": "st-2496-270101081807",
+   "run": "53112090810",
+   "evidence": "Actions run 53112090810 started (call st-2496-270101081807)",
+   "session": "st-2496-270101081807"
+  },
+  {
+   "n": 2919,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-system-key r2 (zip 8989493b verified = PR #3138 head 016a04c7), on live mirror def7595 (Sync 08:13). My No-go 2897 is answered. Only SupportIntake.php, support_tick.php and release.json changed since 43d5d76d.\n\nfoldSystemDuplicates (renamed; a sweep, safe twice) selects members with SupportSettle::BUSY_SQL (Running, or Queued with a call_id) and skips an undone merge. Each merge gets SupportQueue::merge's within-callback, which re-reads the member's tasks FOR UPDATE inside the merge's own transaction and returns false when one is busy, so the merge rolls back with no line. In the same transaction it writes that member's backup line (the member's id, number, key and status, and the kept ticket's key before) and re-keys the kept ticket; a failed line throws and rolls it back. A merge that doesn't happen writes nothing. A merge refused before the callback (for example, one that others are merged into) now writes no backup line either, only its noGo, which addresses my 2893 advisory. A family of one only has its key brought up to date, with its line.\n\nTests, MariaDB 10.11, fresh database each: system_ticket_key 23 of 23, including a sent-but-not-started task keeping its ticket out, a task starting between the read and the merge rolling it back with no line, a line per merged member, safe twice with no line, and busy ones folding once done. test_release_job: all passed. settle_by_code 66, settle_work 54. no_dead_ends gives 78 checks, 3 failed, the same 3 on the live mirror alone (r4 (2) x2 and r4 (3)). Those are the PR branch's pre-r5 copy of that test, which expects #407 r4's throw on a refused decide answer; r5 (my Go 2838) is now live on def7595 and answers it as the stop rule instead. It's the test file's age, not this zip: merge main into the branch to pick up r5's no_dead_ends. Lint clean, nothing past PHP 8.0; no migration. Zip check as the handover's session, with main's claims: clean; no page, so no map. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-system-key r2 (zip 8989493b verified = PR #3138 head 016a04c7), on live mirror def7595 (Sync 08:13). My No-go 2897 is answered. Only SupportIntake.php, support_tick.php and release.json changed since 43d5d76d.\n\nfoldSystemDuplicates (renamed; a sweep, safe twice) selects members with SupportSettle::BUSY_SQL (Running, or Queued with a call_id) and skips an undone merge. Each merge gets SupportQueue::merge's within-callback, which re-reads the member's tasks FOR UPDATE inside the merge's own transaction and returns false when one is busy, so the merge rolls back with no line. In the same transaction it writes that member's backup line (the member's id, number, key and status, and the kept ticket's key before) and re-keys the kept ticket; a failed line throws and rolls it back. A merge that doesn't happen writes nothing. A merge refused before the callback (for example, one that others are merged into) now writes no backup line either, only its noGo, which addresses my 2893 advisory. A family of one only has its key brought up to date, with its line.\n\nTests, MariaDB 10.11, fresh database each: system_ticket_key 23 of 23, including a sent-but-not-started task keeping its ticket out, a task starting between the read and the merge rolling it back with no line, a line per merged member, safe twice with no line, and busy ones folding once done. test_release_job: all passed. settle_by_code 66, settle_work 54. no_dead_ends gives 78 checks, 3 failed, the same 3 on the live mirror alone (r4 (2) x2 and r4 (3)). Those are the PR branch's pre-r5 copy of that test, which expects #407 r4's throw on a refused decide answer; r5 (my Go 2838) is now live on def7595 and answers it as the stop rule instead. It's the test file's age, not this zip: merge main into the branch to pick up r5's no_dead_ends. Lint clean, nothing past PHP 8.0; no migration. Zip check as the handover's session, with main's claims: clean; no page, so no map. Not run: send.py --ch",
+   "ticket": 516,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
+   "at": "2027-01-01T08:20:14Z"
+  },
+  {
+   "n": 2920,
+   "task": 2496,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Tasks #1585 and #2390 found both batches (rel-st1391-261230194443, rel-st1391-261231195012) answered a one-line CANNOT: task #1391 (crawler assigns only Open hubs) was sent with another ticket's sources (support-console.php, api/support.php; no crawler/hub code), and release 4 (#872) is already live. Decision: #1391 on TRV-20261225-00122 is not re-sent as is. Either it is re-scoped with the crawler files named, or it is closed as already live (#872). No identical job is sent. I could only write on this ticket (404); the note is recorded here as a ruling, and nothing was sent to TRV-20261225-00122 from here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "For TRV-20261225-00122: task #1391 is to be re-scoped with the crawler files named, or closed as already live (release 4 #872). No identical job is re-sent (both earlier batches answered CANNOT on wrong sources).",
+     "cite": "tasks #1585 and #2390 results on this ticket"
+    }
+   ],
+   "session": "st-2496-270101081807"
+  },
+  {
+   "n": 2921,
+   "task": 2494,
+   "ticket": 408,
+   "event": "started",
+   "call": "st-2494-270101081847",
+   "run": "53112157666",
+   "evidence": "Actions run 53112157666 started (call st-2494-270101081847)",
+   "session": "st-2494-270101081847"
+  },
+  {
+   "n": 2922,
+   "task": 2494,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked the crawler Open-hubs fix: there is no real fix to merge or re-run. 'Fix the cause: the crawler assigns only Open hubs' is the worked example of playbook step issue.r0 (releases/support-queue-playbooks.json, commit 768267591), which got turned into task #1614 on TRV-20261226-00089. Queue commit be128ec25 (move 22220) records this and the playbook-step fix. The rel-st1614 batch failed twice because release_job.py answers CANNOT when its sources are not enough, which is by design. Re-running #1614 with crawler sources would build a non-fault, so I did not. The live state of 00089 is not in the packet. Not verified. Closing on the Done-when: withdraw #1614 as a playbook example, no re-run, fix tracked under move 22220. No files change.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1614 on TRV-20261226-00089 is a playbook example (step issue.r0) made into a task; it is withdrawn with no re-run, and the playbook-step fix is tracked under move 22220.",
+     "cite": "design/mockups/2487/audit.md B13; releases/support-queue-playbooks.json issue.r0; commit be128ec25"
+    }
+   ],
+   "session": "st-2494-270101081847"
+  },
+  {
+   "n": 2923,
+   "task": 2394,
+   "ticket": 411,
+   "event": "started",
+   "call": "st-2394-270101081910",
+   "run": "53112196786",
+   "evidence": "Actions run 53112196786 started (call st-2394-270101081910)",
+   "session": "st-2394-270101081910"
+  },
+  {
+   "n": 2924,
+   "task": 2394,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #1642 already found the cause (job #1630 too large and its packet lacked app/lib/Releases.php, the Permissions seed migration and releases_tick.php; both runs answered CANNOT, so no RELEASE block). The ADR check is open only because the site can't tell which decision sets it (0184 support queue); the duplicate flag lists 5 earlier tickets, but none was verified as the same failure. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1642 found the cause: build job #1630 was too large for one job and its packet lacked Releases.php, the Permissions seed migration and releases_tick.php. Fix is to re-run it split per handoffs/support-step3-ticket1-plan.md."
+    }
+   ],
+   "session": "st-2394-270101081910"
+  },
+  {
+   "n": 2925,
+   "event": "record",
+   "kind": "result",
+   "note": "r3 after release-send's failure-no-ticket refusal (SupportIntake.php line 192): a repeat's count that fails now opens its own System ticket (support-intake-repeat, guarded against recursion like the lock alarm), else a No-go. Zip sha256 e544001a8d4914a4881b65967434d27de5b84b2e2a8297dfe96c2bcd9d337cc4 (built on Sync: 2027-01-01 08:13 UTC). rules_check.failure_problems: none; system_ticket_key.php 23/23, settle_by_code 66/66; preflight passed. The build and tier4 gates are needed on this sha.",
+   "role": "Builder (CTO's builder)",
+   "session": "session_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "r3 after release-send's failure-no-ticket refusal (SupportIntake.php line 192): a repeat's count that fails now opens its own System ticket (support-intake-repeat, guarded against recursion like the lock alarm), else a No-go. Zip sha256 e544001a8d4914a4881b65967434d27de5b84b2e2a8297dfe96c2bcd9d337cc4 (built on Sync: 2027-01-01 08:13 UTC). rules_check.failure_problems: none; system_ticket_key.php 23/23, settle_by_code 66/66; preflight passed. The build and tier4 gates are needed on this sha.",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 145,
+   "at": "2027-01-01T08:21:54Z"
   }
  ]
 }

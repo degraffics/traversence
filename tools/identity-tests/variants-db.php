@@ -18,7 +18,8 @@
 // merge in the window stands, (c) the job's run ledger is its own line.
 // sm-zip-centre-point (move 1303): a point that is only its ZIP's middle (what the ingest stores without one) is no point to
 // the check: it never clears containment, never makes two listings near, and equal-name twins on it are queued, not merged;
-// one on a nation's land still holds the pair (Guard move 2390).
+// one on a nation's land still holds the pair (Guard move 2390). #489 (Guard move 2612): one party at its ZIP's middle holds the
+// pair, whatever point its twin has (the middle can stand where a point on a nation's land was).
 // CTO move 1460: an event (a person's request) never runs the daily job's offers or unique key, and stops at its seconds
 // (recheckNow's budget): what's past it goes first in the next run's line.
 //   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD): it lays its own bench first
@@ -160,7 +161,8 @@ if ($mode === 'zipcentre' || $mode === 'nozip') {   // sm-zip-centre-point (move
     $t('Guard 2390: a ZIP\'s middle on a nation\'s land holds the pair though its twin has a point of its own off the land', ListingIdentity::publicPlace($pdo, [$on, $off]));
     $o = ListingIdentity::recheckTick($pdo, [$on, $off], true);
     $t('… and the recheck doesn\'t merge those equal-name twins by code: queued, both shown', $o['merged'] === 0 && $o['queued'] === 1 && $shown($on) && $shown($off), $o);
-    $t('a ZIP\'s middle off the land beside a point of its own off the land: cleared by that point (not held)', !ListingIdentity::publicPlace($pdo, [$tw, $tw2]));
+    // #489 (Guard move 2612): a ZIP's middle can stand where a point on a nation's land was, so it never lets the pair clear on its twin's point
+    $t('#489: a ZIP\'s middle off the land beside a point of its own off the land: held (never cleared on its twin\'s point)', ListingIdentity::publicPlace($pdo, [$tw, $tw2]));
     $t('a ZIP\'s middle off the land alone: no point of its own, held', ListingIdentity::publicPlace($pdo, [$tw]));
     echo "  (zipcentre) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
