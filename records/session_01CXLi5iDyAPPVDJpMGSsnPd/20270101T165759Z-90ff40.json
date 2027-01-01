@@ -1,0 +1,24 @@
+{
+ "id": "20270101T165759Z-90ff40",
+ "session": "session_01CXLi5iDyAPPVDJpMGSsnPd",
+ "at": "2027-01-01T16:57:59Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "start",
+  "--key",
+  "sm-liveread-concurrency",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5iDyAPPVDJpMGSsnPd",
+  "--context",
+  "60",
+  "--note",
+  "Builder: live-read sign-in lockout (incident 16:41). Plan: a 'Sign in (one run at a time)' step: each run waits its turn behind earlier live-read runs' sign-in steps (GitHub API, run id order; no job concurrency, so nothing pending is cancelled: CTO 3533 kept), signs in once and keeps the browser state on the runner for the read step; check-kit's staffIn stops on the site's 'Too many tries' answer and names its wait; the sign-in waits it out with bounded back-off, else CHECK FAIL sign-in throttled. Test: test_live_read_concurrency.py."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5iDyAPPVDJpMGSsnPd"
+ },
+ "msg": "Support move: start record (session_01CXLi5iDyAPPVDJpMGSsnPd)"
+}
