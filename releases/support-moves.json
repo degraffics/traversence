@@ -40802,6 +40802,23 @@
    "run": "53117095549",
    "evidence": "Actions run 53117095549 started (call st-2414-270101090646)",
    "session": "st-2414-270101090646"
+  },
+  {
+   "n": 3072,
+   "task": 2590,
+   "ticket": 422,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file changes. Cause (tasks #1708/#2410): #1691 is Python repo tooling, so release_job.py correctly got CANNOT twice; the Batch lane is not at fault. Its aim is already in main: tools/workflow-tests/test_runs_to_support.py passes context=40 in support_move.add_record and run_record.add_run_record (lines 119,123,136). Re-ran python3 tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK (15/15). Done-when: that test passes 15/15 on main and no build job is re-sent for #1691. Tests: that file. Follow-up (not ticketed): route non-site tooling tasks to a session, not a batch job.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/workflow-tests/test_runs_to_support.py runs 15/15 OK on main; task #1691 is not re-sent as a site-release build job.",
+     "cite": "task #2571 result; test run 15/15"
+    }
+   ],
+   "session": "st-2590-270101090623"
   }
  ]
 }
