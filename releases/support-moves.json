@@ -46092,6 +46092,18 @@
    "evidence": "CTO diagnosis (read-only; live-read rows, numbers only by expect pattern on the data API's \"total\"; runs kept, not deleted). Why Diagnosing sits at 311. Limits: the data API takes one filter or one text search a run, and it can't join tickets to tasks. So the task counts below cover every ticket, not only Diagnosing ones, and a decide task's state is read through its words. Numbers (run id): Diagnosing 311 (53128679240); Incoming 64 (53128740090). Tasks: action=decide 575 (53128871702), of which 211 carry the words \"Decide the Diagnostic\" (53129987844). Queued 740 (53128985296); \"in line for a free place\" 757 across all statuses (53129768492); Running 6 (53129503469), which is RUN_CAP, full. No-go 248 (53129618709), of which \"Question to Project Manager\" is 244 (53130733796) and \"the Diagnostic gave No-go\" is 185 (53130477656). \"typed answer was refused\" 0 (53130162900); \"Answered by code\" 0 (53130389949); \"waiting for Work\" 16 (53130640995). Reading: nothing waits on the AI budget or on a person. The queue is bound by places: 6 of 6 run, and about 740 are queued in line for a free place, so Diagnosing moves only as fast as places free and queue order reaches it. #955 holds (no refused answer is stuck). #953's code answer has fired 0 times on live, so no pure duplicate has been settled without a place. 244 stopped tasks hold a question to the Project Manager, 185 of them Diagnostic No-gos. Top 3 causes, each a buildable ticket: (1) sm-dup-answer-live: #953 (sq-dup-407f) never fires on live, with 0 'Answered by code'. Likely pureDup or familyTarget doesn't match the live Diagnostic lines' shape, or the stopped imports' keys aren't in the map's families (#516 rekeyed release-job). Fix: a numbers-only live read of 5 stopped Diagnostics' two lines (expect patterns on their ADR and dup halves), correct the parser and families to the live shape, and add that shape to settle_by_code.php. Expected: every pure duplicate settles at $0 with no place. (2) sm-diagnosing-share, a",
    "ticket": 407,
    "at": "2027-01-01T11:17:52Z"
+  },
+  {
+   "n": 3452,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO diagnosis done: move 3451, with 13 live-read runs kept (ids in 3451). Nothing was changed on the site.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO diagnosis done: move 3451, with 13 live-read runs kept (ids in 3451). Nothing was changed on the site.",
+   "ticket": 407,
+   "at": "2027-01-01T11:18:04Z"
   }
  ]
 }
