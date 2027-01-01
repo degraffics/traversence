@@ -30493,6 +30493,22 @@
    "run": "53086043388",
    "evidence": "Actions run 53086043388 started (call st-2024-270101040447)",
    "session": "st-2024-270101040447"
+  },
+  {
+   "n": 2303,
+   "task": 1946,
+   "ticket": 351,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the two Diagnostic lines (runs 3 and 4): ADR check Go (already set: decisions/0164); duplicate check No-go only by fuzzy title match to 00029-00033. Task #1417 read PlaceCleanup.php:942-950: the alert id names this exact pair (place_guides town:93 kept, town:165 folded), so those tickets are other pairs, not duplicates. CEO ruling (task #1764) already records: keep both guides, code never edits a person's words (0164); the merge is done, nothing waits, Undo of run 1 restores both towns. Nothing to build, so close as already set.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "reason": "Already set: decisions/0164 (never overwrite or merge a person's words; curators not controllers). Code left town:165's guide untouched under its old key; comparing it with town:93 is a by-hand editorial review, not a build. Not a duplicate of 00029-00033 (other pairs). Undo of Re-place run 1 restores both towns."
+    }
+   ],
+   "session": "st-1946-270101040525"
   }
  ]
 }
