@@ -26524,6 +26524,16 @@
    "evidence": "Read the packet and git log. Support move 512 (task #1177, TRV-20261218-00005) was refused because task #1177 was Queued on call st-1177-261226231502 while the result came from the older call st-1177-261226214501. Commits: 2cae2c3ef (21:47 UTC) started the 214501 call. 8eb230b6b (23:17 UTC) started a second call, 231502, for the same task. So the task was re-queued onto a new call while the first was still running, and the first call's result arrived stale. The refusal is the queue correctly rejecting a superseded call's result, not lost work. Cause: a re-dispatch of #1177 overlapped its earlier call. Fix: the PM reads TRV-20261218-00005 and records #1177's result from the current call (231502). This looks like a duplicate of TRV-20261225-00137 or TRV-20261226-00099, per the duplicate check; merge it there. I did not read those tickets.",
    "actions": [],
    "session": "st-1184-270101022854"
+  },
+  {
+   "n": 1990,
+   "task": 1181,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread (packet only). Cause: support move 511 (task #1175, TRV-20261218-00006) was refused by the site's guard because task #1175 was Queued on a newer call (st-1175-261226230547), so a result from the older call (st-1175-261226213502) was stale and not applied. The guard did its job: the task was re-dispatched, and the newer call's result is the one that counts. The ticket's thread shows no other fault. Diagnose #1180 flagged possible duplicates TRV-20261225-00137 and TRV-20261226-00100, which is for the Project Manager to merge. No file or live read needed. Tier 1 and priority 3 are unchanged and left to task #1182.",
+   "actions": [],
+   "session": "st-1181-270101022852"
   }
  ]
 }
