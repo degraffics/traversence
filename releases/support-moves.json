@@ -28778,6 +28778,32 @@
    "verdict": "go",
    "sha": "220c052edfd461dc4b2e6852993be5d10fe80bcfd858cd3b3ced1ff5a63cb83a",
    "at": "2027-01-01T03:18:40Z"
+  },
+  {
+   "n": 2167,
+   "task": 1776,
+   "ticket": 171,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ticket 171 (release 1 of 7, who can see a ticket), no Jason rulings, 85-line thread. Open question: task #1302 ('Fix the cause: the crawler assigns only Open hubs') stopped after its build job ended with no release, twice (machinery ticket TRV-20261231-00003). That task is not this ticket's work: this ticket is a build, not a fault, and was already found live and byte-checked (release #866). Ran php tools/support-step5-tests/support-visibility-test.php $SITE_APP: 61 checks, 0 failed (Done-when met). Decided within Tier I: withdraw #1302 as not applicable, the crawler hub fix belongs on its own ticket; work goes to Verifying.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1302,
+     "reason": "Not applicable: crawler Open-hubs fix does not belong to this visibility build ticket (release 1 of 7); its build job failed twice with no release. If the crawler fix is wanted, it needs its own ticket (R5, support queue is the only lane)."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #1302 withdrawn (off-scope crawler task on a visibility build). Done-when support-visibility-test passes: 61 checks, 0 failed on 2027-01-01; release #866 live and byte-checked; the work goes on to Verifying.",
+     "cite": "tools/support-step5-tests/support-visibility-test.php; handoffs/2487-design.md release 1"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met: support-visibility-test 61 checks, 0 failed; live verify Go (run 51849454465)"
+    }
+   ],
+   "session": "st-1776-270101031535"
   }
  ]
 }
