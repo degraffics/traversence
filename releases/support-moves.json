@@ -52379,6 +52379,23 @@
     }
    ],
    "session": "st-3073-270101161729"
+  },
+  {
+   "n": 3918,
+   "task": 3079,
+   "ticket": 477,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Reproduced: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP fails with 'Failed opening required .../release-gate-tests/DocsRepo.php' from ReleaseWatch::markDelivery (live ReleaseWatch.php:379 has require_once __DIR__.'/DocsRepo.php') and prints 'FAIL no migration still marked'. Fix type: code fix (test file only; release_job.py unchanged). Plan: in tools/release-gate-tests/test_markdelivery_migration.php, the str_replace strip list on the line before eval (currently line 12 in the packet copy; the task named 14) that removes the Database.php and Releases.php require_once lines gets a third entry \"require_once __DIR__ . '/DocsRepo.php';\" (the test defines its own stub DocsRepo class after eval). Note the strip list: the live code indents the require inside markDelivery, but str_replace matches the substring, so it still works. Proof: re-run php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" and expect every line ok, no FAIL. Ship as a one-file release for ticket 187 via send.py, with the file passed in --files so the job's packet holds it.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Code fix: add the DocsRepo.php require_once to the strip list in tools/release-gate-tests/test_markdelivery_migration.php; run the test (all ok); send as a one-file release for ticket 187 (re-run #2161 with that file in --files)",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3079-270101161731"
   }
  ]
 }
