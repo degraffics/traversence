@@ -1,0 +1,28 @@
+{
+ "id": "20270101T161051Z-0c10e8",
+ "session": "session_01CXLi5mD6Qwq3L9PEH5fXxv",
+ "at": "2027-01-01T16:10:51Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-liveread-concurrency",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "f9d398a710cdf7a5ca3e0d3446914325f442bc68",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5mD6Qwq3L9PEH5fXxv",
+  "--note",
+  "Tier 4 (CTO): Go on PR #3166 head f9d398a7 (sm-liveread-concurrency), on R&Q's Go 3698. The change is the one concurrency line in live-read.yml: a read started by hand runs in live-read-<run id>, and a verify call keeps live-read-<call>, with cancel-in-progress false, as my 3530 needed. The groups can't collide (call ids are st-/rel- strings, a run id is a bare number). Permissions (contents: read), the sealed upload, the words-free log and the steps are unchanged, and every read is read-only. test_live_read_concurrency passes (6 tests) on the head; it merges clean on main. R&Q's advisory stands as a later option, not a condition: by-hand reads are now unbounded in parallel against the live site (R38). If bursts appear, bound them with a group per reader kind."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mD6Qwq3L9PEH5fXxv"
+ },
+ "msg": "Support move: decision record (session_01CXLi5mD6Qwq3L9PEH5fXxv)"
+}
