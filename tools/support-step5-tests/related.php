@@ -91,9 +91,17 @@ $ok('link: an unknown way is refused; a merged ticket can\'t be linked', strpos(
 
 // r3b 6. add the same task to all
 $a1 = $mk('Task all 1'); $a2 = $mk('Task all 2'); $a3 = $mk('Task all 3');
-$c0 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn(); $t0 = (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn();
+$c0 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn(); $t0 = (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn(); $m0 = (int) $pdo->query('SELECT COALESCE(MAX(id), 0) FROM support_thread')->fetchColumn();
 $k = $S::addTaskAll($pdo, [$a1, $a2, $a3], 'Check the listing\'s hours', 'task', 'Support agent', 'Maria', 'America/Phoenix');
-$ok('add the same task: three ticked = three support_tasks rows, one thread line each', $k['added'] === 3 && $k['skipped'] === [] && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $c0 + 3 && (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn() === $t0 + 3 && $has($thread($a2), 'Task added: Check the listing\'s hours'));
+// #475 (sm-related-test): since the 12-25 pause was lifted (support #399 move 1398, live 2026-12-31 19:58 UTC) each new task is run by its agent at once
+// (SupportRun::onTask); these are a member's (restricted) tickets, so the runner holds each task on its page (SupportRun::PRIVATE_HOLD, #2525) and
+// writes its own No-go and one-retry lines. The add itself still writes exactly one line per ticket; every other new line is the runner's hold, and nothing is sent.
+$newLines = $pdo->query('SELECT ticket_id, body FROM support_thread WHERE id > ' . $m0 . ' ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+$addLines = array_filter($newLines, fn ($l) => $l['body'] === 'Task added: Check the listing\'s hours');
+$runLines = array_filter($newLines, fn ($l) => $l['body'] !== 'Task added: Check the listing\'s hours');
+$hold = class_exists('SupportRun') && defined('SupportRun::PRIVATE_HOLD') ? SupportRun::PRIVATE_HOLD : 'a private ticket\'s task runs only where its words stay private';
+$ok('add the same task: three ticked = three support_tasks rows, one "Task added" thread line each', $k['added'] === 3 && $k['skipped'] === [] && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $c0 + 3 && count($newLines) === (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn() - $t0 && count($addLines) === 3 && array_map('intval', array_column(array_values($addLines), 'ticket_id')) === [$a1, $a2, $a3] && $has($thread($a2), 'Task added: Check the listing\'s hours'), $newLines);
+$ok('add the same task: on these private tickets every other new line is the runner\'s private hold (No-go, then its one retry), and no task was sent', array_filter($runLines, fn ($l) => strpos($l['body'], $hold) === false || !in_array((int) $l['ticket_id'], [$a1, $a2, $a3], true)) === [] && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks WHERE id > ' . $c0 . ' AND (call_id <> \'\' OR status = \'Running\')')->fetchColumn() === 0, array_values($runLines));
 $c1 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn(); $t1 = (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn();
 $e1 = 'skipped';
 $e2 = $refuses(fn () => $S::addTaskAll($pdo, [$a1, 999999, $a3], 'One more', 'task', 'Support agent', 'Maria'));
