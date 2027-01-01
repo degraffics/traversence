@@ -1,0 +1,49 @@
+{
+    "id": 946,
+    "title": "A send or a start stands down for a ticket closed or merged just before, and an Undo by code points to Run or Escalate",
+    "why": "Support #418 (sm-start-closed-ticket, move 1789; Release & QA's advisory on sq-settle-407 r2, move 1787): the send and start paths took a task's call in autocommit and never read the ticket again, so a task could be sent or started for a ticket a close or merge by code (or a person) had closed milliseconds earlier. Now SupportRun::claimCall takes the call in one transaction with the ticket's task rows locked (the rows SupportSettle::stillFree locks) and the ticket's status read again under that lock (goneWhy), for a session's send, a Batch job and a build job; onStarted does the same for a run's start and takes the call back; packetFor refuses a closed or merged ticket. A stand-down keeps its reason on the task (Queued, no call, 'Queued: stood down: …') and on the thread. With it, the CTO's advisory on #407 (move 2170; R23, R26): after an Undo of a decide task or of a settle line (merge, close, wait), the thread line names the next step and offers it as buttons that do it: Run the stopped Diagnostic (or the ticket's stopped task), or Escalate. FAQ 0040 and 0180 updated.",
+    "proposals": "",
+    "zip": "sm-start-closed-418.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "469fd52b23704b6840e8ae581260564a36a9a08c4270988f0cbfbcdd15a22fd8",
+            "size": 137656,
+            "live_was": "fd880d4e3cc9cc73c3ce87cbfd21163bbc99dddb6c15ac044e909ead45faaa8a"
+        },
+        "app/ui/faq/180-work-queue/0040-support-task-states.md": {
+            "sha": "2994c6b34bf0d77f03dfd40a3c45f8798084adc876d385cad639ba44a295bbf5",
+            "size": 1680,
+            "live_was": "4e3d9b0e5f705fcd20d11489c25a160b81435c073c3ad0815df462109695e954"
+        },
+        "app/ui/faq/180-work-queue/0180-support-diagnostic-no-go-answered.md": {
+            "sha": "a1ab42988bdc9881655fa1469ae8a7fcf7edf7577c05a96a9db1b43dad498169",
+            "size": 2194,
+            "live_was": "5e1f1bac43a4425cb730c3c09703632dc46de6f292f3ab7c53310133678b7b34"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "f0cbbce3c21a8775fda58c85fe29df3fb99fb4fc4186c6afe26d9bc127bff73e",
+            "size": 305610,
+            "live_was": "67a749a7e189cf5a0f3b77fce178419129421eb65d6938ddd21e0866f9a59d37"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T04:25:34+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-start-closed-418.zip: 4 files."
+        }
+    ]
+}
