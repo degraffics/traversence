@@ -25389,6 +25389,29 @@
    "evidence": "Read the request and tools/batch/release_job.py. Cause: the Batch job's drafted answer named its test tools/release-gate-tests/markdelivery-migration.php; the door (send.py) requires tools/<area>-tests/test_<name>.php. release_job.py's SYSTEM prompt (line 17) already states that pattern, so the draft broke the rule and was refused as not sent. tools/release-gate-tests/test_markdelivery_migration.php exists in the repo with the correct name. No code fault in release_job.py. Fix: request the job again (or build in a session) with the test named test_markdelivery_migration.php. Task #691 flagged possible duplicates (00106, 00129, 00131, 00133, 00135); merge from Related tickets.",
    "actions": [],
    "session": "st-692-270101012900"
+  },
+  {
+   "n": 1897,
+   "task": 687,
+   "ticket": 158,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, task 686's result and tools/batch/release_job.py. Category Alert (a failure the site found in itself, 0184 \u00a71) and area config/releases confirmed: job rel-st581-261225100858 was refused by send.py for a misnamed test path (tools/release-gate-tests/markdelivery-migration.php); SYSTEM prompt already requires tools/<area>-tests/test_<name>.php, and the follow-up job rel-st725 delivered test_markdelivery_migration.php. Tier 1 (one-off refused job, no live harm) and priority 3 confirmed. The named test file is absent by design (the refused name). Possible duplicates of #00108/#00129/#00131/#00133/#00135 remain for merge.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71; task 686 result"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The refused job is superseded by a delivered release with a correctly named test, and this ticket is merged into its duplicates or closed as resolved.",
+     "cite": "task 686 result: rel-st725-261225143832 (fe408ad07)"
+    }
+   ],
+   "session": "st-687-270101012853"
   }
  ]
 }
