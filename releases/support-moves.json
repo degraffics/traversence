@@ -41135,6 +41135,22 @@
    "key": "sm-preflight-send-drift",
    "context_k": 95,
    "at": "2027-01-01T09:15:26Z"
+  },
+  {
+   "n": 3096,
+   "task": 2422,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #1730 read the job's two answers (research/ai-results/site-build-rel-st1715-*): both ended normally with 'CANNOT: ...'. The job was given none of the files the build touches, and release_job.py's prompt covers only PHP site files. The lane counted CANNOT as no release. The cause is specific to this build; the listed possible duplicates are other tickets. Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "The Batch builder answered CANNOT: it was given no Python tool or workflow files, and its prompt covers PHP only. Re-run #1715 as a tooling/CI build with support-task.yml, support_move.py and checkout.py supplied, or build it in a session; the lane should treat CANNOT as a question."
+    }
+   ],
+   "session": "st-2422-270101091213"
   }
  ]
 }
