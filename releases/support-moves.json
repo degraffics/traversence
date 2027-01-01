@@ -41330,6 +41330,23 @@
    "evidence": "Plan (no code change; release_job.py is unchanged and works as designed, its SYSTEM prompt says CANNOT when a source is absent, per #1727 and #2600). Files: none edited. Action: re-run task #1692 from TRV-20261218-00011 (ticket 11) through tools/batch/release_job.py --ticket 11 --id <new id> --prompt <task #1692's change> --files app/lib/TaskCall.php .github/workflows/pm-task.yml tools/deciding-pm-tests/r6h_2067_db.php (plus the task's other named sources), so the batch input carries all three files and names ticket 11 (not 2161). Tests: tools/deciding-pm-tests/r6h_2067_db.php is the task's own test (php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\"); tools/batch/test_batch_ticket.py confirms the job names its ticket. Proof of done: the fetched batch answer has FILE and RELEASE release.json sections naming ticket 11, not CANNOT, and r6h_2067_db.php passes. I read the packet and the named files; I did not run the batch job or tests in this step.",
    "actions": [],
    "session": "st-2606-270101091629"
+  },
+  {
+   "n": 3110,
+   "task": 2607,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code. Cause (task #1717): #1693's two Batch answers were the release job's own 'CANNOT: sources missing' line; ReleaseJob threw 'no FILE or RELEASE blocks' because CANNOT handling was not yet live. Fix already in main (#2263, ReleaseJob::cannot/send, tools/batch/release_job.py SYSTEM already defines CANNOT). Ran php tools/releases-tests/test_release_job_cannot.php $SITE_APP: 6/6 ok (cannot() reads the hand-off; null for a normal answer; line not the parse failure; support task told as not sent with the need; one ticket event opened). No file change. Remaining work is a re-run of task #1693 from ticket 11 with TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php in its packet, ticket id settled as 11 per plans (prompt's 2161 conflicts).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1693 (ticket 11, Build 2 of 2): packet must include app/lib/TaskCall.php, .github/workflows/pm-task.yml, tools/deciding-pm-tests/r6h_2067_db.php, ticket id 11",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2607-270101091653"
   }
  ]
 }
