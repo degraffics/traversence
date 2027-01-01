@@ -42294,6 +42294,23 @@
    "key": "sm-guard-required",
    "context_k": 130,
    "at": "2027-01-01T09:41:29Z"
+  },
+  {
+   "n": 3179,
+   "task": 2643,
+   "ticket": 430,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not re-run. (1) Premise fails: 'the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json:590), not TRV-20261225-00125's real work; that ticket's scope is support-queue release 7 (SupportQueue.php reply/replyWhy, support-ticket-console.php, api/support.php), which is why the model answered CANNOT twice (research/ai-results/site-build-rel-st1480-270101015848). Earlier tasks #82-84 were REPLACED for the same mismatch (support-moves.json). A crawler-files packet would build the wrong change. (2) No crawler hub-assignment code is identifiable: grep of workers/crawler and $SITE_APP/lib/crawler finds only IntakeClusters/ClusterAdmin geo_hub_id handling, no Open-hub assignment rule, so no packet could be named. (3) A session cannot send the job: no BATCH_API_KEY here; request.py needs a committed jobs file plus a --max-usd, which I will not invent for an unidentified scope. Next: reconcile #1480's stated cause with release 7 (as #2334 set for #1249), then build the packet from the files the real cause names or split release 7.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Reconcile task #1480 on TRV-20261225-00125: its title (crawler assigns only Open hubs) is the generic playbook text and does not match its release 7 scope. Decide the real cause, then name the packet files (or split release 7 so SupportQueue.php and support-ticket-console.php fit). Do not resend the same inputs.",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2643-270101093844"
   }
  ]
 }
