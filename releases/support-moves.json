@@ -35075,6 +35075,16 @@
    "run": "53102694311",
    "evidence": "Actions run 53102694311 started (call st-2265-270101064728)",
    "session": "st-2265-270101064728"
+  },
+  {
+   "n": 2649,
+   "task": 2265,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read live mirror $SITE_APP/lib; test_release_job_cannot.php runs ok). FINDING: ReleaseJob::send already turns a CANNOT answer into a ticket event naming the need and calls SupportRun::onBuildAnswer($sent=false,'CANNOT: \u2026'); but onBuildAnswer -> buildFailed -> block() (SupportRun.php:586) then retries once (RETRIES=1, status Queued, tries+1), re-sending identical input: that is the defect. SYSTEM prompt in tools/batch/release_job.py needs no change. CHANGES: (1) app/lib/SupportRun.php: onBuildAnswer: when $line starts with 'CANNOT: ' call buildFailed with a no-retry flag; buildFailed/block (new optional arg $retry=true): when false skip the Queued/tries branch and go straight to handOff with the why naming the missing file (so one question goes to the owner, no second batch). Keep ReleaseJob.php unchanged. (2) New test tools/support-tests/test_build_cannot_no_resend.php (CLI, sqlite/fake PDO like test_support_batch_lane.php): a Running rel-st task gets onBuildAnswer(false,'CANNOT: app/lib/SupportQueue.php is not given'); asserts task is not Queued, tries unchanged, no new batch sent (BatchRun::$sent empty), thread has a hand-off naming SupportQueue.php; plus a non-CANNOT failure still retries once. It fails on old code (task goes Queued, tries=1). Rerun test_release_job_cannot.php and test_support_batch_lane.php. (3) Task #2263 re-run of #1080: in its --files give a SLICE of SupportQueue.php (inbound(), ticket(), apply(), Pending/Requester-reply return, support_thread schema; SupportQueue.php is 273 KB, ~70k tokens, too big whole) made by a small extractor, never the whole file. Order: #2264 code fix first (so a repeat CANNOT can't loop), then #2263. DONE-WHEN unchanged: #1080 re-run returns a release not CANNOT; resend no longer repeats an identical CANNOT and a ticket event names the missing file, proven by a test that fails on old code. Duplicates 00139/00146/00148/00003/00017 not merged (unconfirmed).",
+   "actions": [],
+   "session": "st-2265-270101064728"
   }
  ]
 }
