@@ -24037,6 +24037,16 @@
    "verdict": "notpage",
    "sha": "dfd56beedc387398fda3740f06bf0b20135151a18c27b05bc58b11e9828a1165",
    "at": "2027-01-01T00:25:34Z"
+  },
+  {
+   "n": 1798,
+   "task": 1671,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: nothing is removed or replaced, so no --drops and no ADR citation are needed. The change only adds a once-per-head comment (no_ticket_note, session_tell key 'reviewed noticket <head12>') in tools/page-audit/merge_reviewed.py, and it is already in main as PR #3084 (Release & QA Go on head e3fed4e3dbf4). git grep of decisions/ for merge_reviewed finds no ADR that sets the silent skip. The only governing rule is CLAUDE.md R19: a gate-code PR is merged only after an independent Release & QA Go, never on the author's word. The change keeps that rule: it comments and does not merge, so it takes the Done-when's 'one comment saying what to add' branch. The rulings on the thread are agent rulings, marked 'Not Jason's own answer', and approve nothing. The separate start-session refusal fix needs its own ticket, as ruling #1657 says. Plan: no new change. Files: tools/page-audit/merge_reviewed.py (ticket_of, no_ticket_note, run). Test: tools/workflow-tests/test_merge_reviewed_pr.py, re-run just now, prints OK (PR #9 skipped: names no ticket, told once; test_no_ticket_is_told_once_per_head_and_names_what_to_add). Next: Verifying.",
+   "actions": [],
+   "session": "st-1671-270101001935"
   }
  ]
 }
