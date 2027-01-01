@@ -61942,6 +61942,19 @@
    "at": "2027-01-01T20:05:54Z",
    "work": 498,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 4603,
+   "event": "record",
+   "kind": "result",
+   "note": "sm-machinery-starts check: why #536, #540 and #541 each took 6 task starts in 18:08-19:12 UTC (move 4419). Not a loop (no R6 guard rail): each ran 6 DISTINCT tasks, each started once, moving its ticket through the stages, all done. #536 (sendBuildJob 150000-byte cap): #2562 cause found (4268), #2563 category/area confirmed (4273), #3048 open question answered (4315), #3324 plan (4328), #3331 scope (4345), #3350 read #3330 No-go: fix needs SupportRun.php (345253 B) past the cap, no re-run (4366). #540 (release_job.py --files default): #2587 cause (4326), #2588 category (4357), #3056 question (4374), #3366 machinery fix is repo-only (4392), #3372 plan (4402), #3378 plan (4422). #541 (build-job-st2584, #1694 as two releases): #2592 cause (4378), #2593 category (4389), #3057 question ruled (4390), #3371 plan: re-run as two releases (4410), #3384 check (4429), #3383 re-run No-go (4431). One repeat, after the window: #3383 started again at 19:18 (4434) after its No-go and stopped No-go the same way (4448); #3400 then escalated instead of a third run (4468), and #541 has had no start since. That is one same-task retry after a No-go, not a loop; the re-dispatch of a No-go task is the queue's own re-pick of a stopped task (QueueDispatch, #407), bounded here by #3400. Why 6 in an hour: each step is a short task (about 5 min) and these Alerts rank first by priority and tier, so the queue ran them back to back. Source: releases/support-moves.json.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5iCFy4MK11KNDcf3Vc",
+   "links": [],
+   "evidence": "sm-machinery-starts check: why #536, #540 and #541 each took 6 task starts in 18:08-19:12 UTC (move 4419). Not a loop (no R6 guard rail): each ran 6 DISTINCT tasks, each started once, moving its ticket through the stages, all done. #536 (sendBuildJob 150000-byte cap): #2562 cause found (4268), #2563 category/area confirmed (4273), #3048 open question answered (4315), #3324 plan (4328), #3331 scope (4345), #3350 read #3330 No-go: fix needs SupportRun.php (345253 B) past the cap, no re-run (4366). #540 (release_job.py --files default): #2587 cause (4326), #2588 category (4357), #3056 question (4374), #3366 machinery fix is repo-only (4392), #3372 plan (4402), #3378 plan (4422). #541 (build-job-st2584, #1694 as two releases): #2592 cause (4378), #2593 category (4389), #3057 question ruled (4390), #3371 plan: re-run as two releases (4410), #3384 check (4429), #3383 re-run No-go (4431). One repeat, after the window: #3383 started again at 19:18 (4434) after its No-go and stopped No-go the same way (4448); #3400 then escalated instead of a third run (4468), and #541 has had no start since. That is one same-task retry after a No-go, not a loop; the re-dispatch of a No-go task is the queue's own re-pick of a stopped task (QueueDispatch, #407), bounded here by #3400. Why 6 in an hour: each step is a short task (about 5 min) and these Alerts rank first by priority and tier, so the queue ran them back to back. Source: releases/support-moves.json.",
+   "ticket": 407,
+   "key": "sm-machinery-starts",
+   "at": "2027-01-01T20:04:43Z"
   }
  ]
 }
