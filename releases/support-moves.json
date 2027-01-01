@@ -34532,6 +34532,22 @@
    "verdict": "approve",
    "sha": "78f5912ac0168e7fd2a47c44a7f1eec2291032f2ad8ecb8bffed00fb1880f9f3",
    "at": "2027-01-01T06:36:11Z"
+  },
+  {
+   "n": 2610,
+   "task": 1876,
+   "ticket": 264,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #1039's result. The Diagnostic's two No-go lines are (1) an ADR check that only says the site can't tell whether 0184 sets this, which is a generic citation and not a ruling that covers a failed build job, and (2) a possible-duplicate list of five tickets matched by similarity only. None of them is shown to cover task #1034's build job. Task #1039 already found the specific cause: both batches (rel-st1034-261226104959 and rel-st1034-261226110502) ended end_turn with the one-line CANNOT answer because the job's --files lacked app/lib/SupportQueue.php, app/lib/Scheduler.php and the comms_mail/comms_route schema. release_job.py and the Batch lane are not at fault. Fix: re-run task #1034 with those three sources added. Choice: cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1039: both build batches returned CANNOT because the job packet lacked SupportQueue.php, Scheduler.php and the comms_mail/comms_route schema. Fix is to re-run task #1034 with them in --files. The No-go on #1038 was a generic 0184 cite plus similarity-only duplicates, so it does not close the ticket."
+    }
+   ],
+   "session": "st-1876-270101063406"
   }
  ]
 }
