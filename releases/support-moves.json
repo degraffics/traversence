@@ -25491,6 +25491,16 @@
    "evidence": "Read research/ai-results/site-build-rel-st754-261225144914/{cost.json,rel-st754-261225144914.md} and tools/batch/release_job.py. Cause: batch msgbatch_01E7Voe5LGgzRDjDAohHXHVj (ticket #2266 job rel-st754-261225144914, stop_reason end_turn, 180 output tokens, $0.0252) answered only the one-line CANNOT the job's SYSTEM prompt allows: the live ReleaseWatch::markDelivery already has the fix (skips app/migrations/ files, needs at least one mirrored match), and the job did not include the existing tools/release-gate-tests/test_markdelivery_migration.php (nor its DocsRepo stub or failing output), which it was asked to edit. The send step found no FILE or RELEASE blocks and raised this alert. So it is a job input gap (the test file to edit was not in --files), not a model or parser fault; release_job.py behaved as designed. Next: a build session or a new job that includes that test file and its failing output; the code fix itself may already be live (check ReleaseWatch before building). The Project Manager's duplicate check also lists TRV-20261225-00106/108/131/133/135 as possible duplicates.",
    "actions": [],
    "session": "st-759-270101013745"
+  },
+  {
+   "n": 1905,
+   "task": 766,
+   "ticket": 183,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. research/ai-results/site-build-rel-st754-261225145106/rel-st754-261225145106.md (488 bytes, stop_reason end_turn, 169 output tokens, cost.json batch msgbatch_01SMJMo2km8NP6VyRFiTN4Z9) holds one line starting CANNOT: the model said live ReleaseWatch.php already has the fix (markDelivery skips app/migrations/, needs matched>=1, marks live), so there was no app change. The job's real task was to repair tools/release-gate-tests/test_markdelivery_migration.php, but that test file was not among the sources given, so it refused to rewrite it blind. The answer had no FILE or RELEASE blocks, so ReleaseJob.php (handoffs/2523-release/files/ReleaseJob.php:16) threw 'the answer has no FILE or RELEASE blocks'. Cause is the job's inputs (missing test file and stub DocsRepo shape), not a site fault. Fix: request the job again with that test file as a source, or repair the test in a session. Task #765's duplicate check also flagged TRV-20261225-00106, 00108, 00129, 00133 and 00135 as possible duplicates, so merge this into one of them instead of fixing it separately. Not verified: whether those five share this cause.",
+   "actions": [],
+   "session": "st-766-270101013747"
   }
  ]
 }
