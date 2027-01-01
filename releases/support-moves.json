@@ -58950,6 +58950,22 @@
     }
    ],
    "session": "st-3369-270101190423"
+  },
+  {
+   "n": 4402,
+   "task": 3372,
+   "ticket": 540,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, machinery, Tier I). Read: tools/batch/release_job.py, app/lib/SupportRun.php (toBuildJob/sendBuildJob ~l.1525-1570), the thread. Finding: release_job.py is only a CLI drafting helper; the site's build path (SupportRun::sendBuildJob) builds its own job and gathers only app|website|trvgo paths from the plans' evidence, so a task naming only tools/ files goes out with no files and gets CANNOT. Changes: (1) tools/batch/release_job.py: main refuses an empty --files (exit 2, message 'no site files named: a repo-only change is a session build') and job() raises ValueError on an empty files list; (2) new tools/batch/test_release_job_files.py (python3, no framework): empty list refused by job() and by the CLI, a non-empty list still yields the job dict; fails on old code; (3) app/lib/SupportRun.php sendBuildJob: when $paths holds no app|website|trvgo file and the task/plans name only tools/ or handoffs/ paths, do not send to the Batch job: route the task to the session runner (toSession) so a session makes the machinery fix (R0), with a test under tools/support-step5-tests/ proving a repo-only build task is not sent to submitBuildJob. Item (3) is a site file so it ships as a release; items (1)-(2) are repo-only and done by a session commit to main. Then re-run #2568 from TRV-20270101-00007. Not run: the tests do not exist yet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: the fix is a code fix in three parts: release_job.py refuses an empty files list; new tools/batch/test_release_job_files.py; SupportRun::sendBuildJob routes repo-only build tasks (no app/website/trvgo path named) to a session build. Repo-only parts go by a session machinery fix (R0); the SupportRun part ships as a release. Then re-run task #2568.",
+     "cite": "R0; tools/batch/release_job.py lines 32,40; app/lib/SupportRun.php sendBuildJob"
+    }
+   ],
+   "session": "st-3372-270101190443"
   }
  ]
 }
