@@ -32896,6 +32896,23 @@
    "evidence": "05:50 UTC: Incoming and Diagnosing are 24 340 (04:50: 18 344).",
    "ticket": 407,
    "at": "2027-01-01T05:53:47Z"
+  },
+  {
+   "n": 2489,
+   "task": 2108,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. No files or tests change. Cause (tasks 1459 and 2101): re-place run 1 folded guide town:227 into the kept town:228, so two place_guides rows exist by design. The ADR check found decisions/0164 (lines 149-153: code never merges or edits a person's words), and the CEO ruling (task 1928) keeps both rows. A code or data merge would break that rule. Remaining work is a hand task: an editor compares the two guides at /admin/explore/place_guides and keeps what is worth keeping, or records that both stay. Siblings TRV-20261230-00029 to 00033 are then merged or closed from Related tickets. Undo of run 1 stays available. I ran no tests: none apply.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Compare the two Tucson place guides (town:228 and town:227) by hand at https://traversence.com/admin/explore/place_guides and keep what is worth keeping, or record that both stay; then merge or close siblings TRV-20261230-00029 to 00033",
+     "action": "review",
+     "agent": "Editor"
+    }
+   ],
+   "session": "st-2108-270101055049"
   }
  ]
 }
