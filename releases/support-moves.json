@@ -24143,6 +24143,27 @@
    "evidence": "Cause located. The work is already on main: run_record.py (0c0677c8d, bfa432fae) writes pm-run, pm-task and run-failures run records as support moves; the workflows and readers (triage taken/plan-take, land.py, batch.py hint) use releases/support-moves.json. queue-moves.json last entry is 2026-12-26T20:36:47Z (400 moves), before the fix's review on 12-31, so nothing new lands there from these three. What fails: tools/workflow-tests/test_runs_to-support.py run now = 15 tests, 5 errors. All 5 are the same SystemExit from support_move.add_record (support_move.py:399): 'a builder passes its context: --context <k>' (support move 1158, added after the test passed 15/15 on 12-31). The tests' rec()/run_record calls use a Builder role with start/release and no context (test_runs_to_support.py lines 119-123, 128, 136, 147, 170), so the fixture is stale, not the workflows. Fix for the Resolving task: pass context=<small k> in those test helpers (Builder start/release records), or use a PM role where the role is not under test; then re-run to 15/15. Done-when otherwise met; the test is the open part.",
    "actions": [],
    "session": "st-1160-270101002513"
+  },
+  {
+   "n": 1807,
+   "task": 1658,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question on the thread; the escalation was only the 244/240 min time-allowed pass. Tier I stays (wording-only fix in release_send.py, no money/data/public page). Verified: PR #3084 commit e3fed4e3d is an ancestor of main (git merge-base --is-ancestor); python3 tools/workflow-tests/gates_test.py: Ran 21 tests, OK, incl. test_no_record_on_this_zip_names_no_other_zips_move. Done-when met: with no record on the zip's sha release-send says so and names no other zip's move, with a test. Work goes on to Release & QA/verify.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I stays; the fix is in main (e3fed4e3d) and tested; nothing needs Jason. Proceed to Verifying.",
+     "cite": "decisions/0184 \u00a71; tools/workflow-tests/gates_test.py"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Fix in main with passing test (gates_test 21 OK)"
+    }
+   ],
+   "session": "st-1658-270101002508"
   }
  ]
 }
