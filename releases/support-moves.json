@@ -49909,6 +49909,33 @@
    "ticket": 575,
    "context_k": 152,
    "at": "2027-01-01T15:15:15Z"
+  },
+  {
+   "n": 3734,
+   "task": 2827,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and release_job.py (unchanged, SYSTEM prompt answers CANNOT when sources are short). Task #2348 is a bare 're-run #1247' with no change described; both retries answered CANNOT because the title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json), not a real change; the same CANNOT happened for tickets 9/12 (releases/support-moves.json, research/ai-results/site-build-rel-st2662-*). Supplying the five files cannot fix it: the job has no change to build. Decision (Tier I): withdraw #2348, stop re-running, and reset the Done-when.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: the build job is not at fault (release_job.py stays unchanged). Task #2348 re-runs a generic playbook title with no described change, so the job rightly answers CANNOT; more files will not help. Withdrawn. If TRV-20261225-00124 has a real change, its owner makes one build task titled from its plan Scope with the files that change edits; otherwise nothing is needed.",
+     "cite": "tasks #1304, #2348; releases/support-queue-playbooks.json issue.r0; decisions/0184"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2348,
+     "reason": "A re-run of a generic playbook title has no change to build; both jobs answered CANNOT by design."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2348 is withdrawn; no site code, data or setting change is needed here; tools/batch/release_job.py is unchanged; a real change for TRV-20261225-00124, if any, is its own build task with a described scope and its files.",
+     "cite": "tasks #1304, #2348, #2827"
+    }
+   ],
+   "session": "st-2827-270101151327"
   }
  ]
 }
