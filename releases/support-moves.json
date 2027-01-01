@@ -67190,6 +67190,28 @@
    "run": "53211237621",
    "evidence": "Actions run 53211237621 started (call st-3679-270101224355)",
    "session": "st-3679-270101224355"
+  },
+  {
+   "n": 4951,
+   "task": 3678,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. #3664 built and tested excerptFile twice; send.py refused check-out because SupportRun.php is claimed by the live release #644 (sm-queue-six-b-644, checkout.py holder: active, lapses by itself 2027-01-02T02:41:52Z). The claim is a legitimate concurrent release, not stale; forcing it would break R10 (claim before writing). The built fix needs no redesign. Not a Founder matter: nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (CEO, Tier V escalation answered here, nothing goes to Jason): the excerptFile machinery fix stands as built. Do not override or force the #644 claim on SupportRun.php. The session manager re-runs the release of the built #3664 work once #644 Release B returns its claim (release sm-queue-six-b-644) or the claim lapses (2027-01-02T02:41:52Z), starting from the newest live SupportRun.php and re-running build_job_excerpt, build_job_cannot, build_job_finish, build_job_retry. Then #2510 is re-run from TRV-20261219-00005.",
+     "cite": "CLAUDE.md R0 (0184 s8 machinery fixes), R10 (claim before writing); checkout.py holder app/lib/SupportRun.php"
+    },
+    {
+     "type": "task_add",
+     "task": "Release the built excerptFile fix: once the #644 claim on app/lib/SupportRun.php is returned or lapsed (by 2027-01-02T02:41:52Z), check out SupportRun.php from the newest live copy, re-apply SupportRun::excerptFile and the sendBuildJob excerpt with tools/support-step5-tests/build_job_excerpt.php, run it plus build_job_cannot, build_job_finish, build_job_retry (cite PASS lines), release through send.py, then re-run #2510 from TRV-20261219-00005.",
+     "action": "task",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3678-270101224032"
   }
  ]
 }
