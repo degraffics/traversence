@@ -62903,6 +62903,26 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4666,
+   "task": 3533,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread, rulings and packet. Tasks #2584, #3321 and #3322 all ended CANNOT for the same reason: the batch job's sources lack app/lib/TaskCall.php (withheld at the size limit), .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, so it is not the scope or the split. Splitting into A and B (ruling of task #3313) did not help: the job packet still omits the files. Tier II's ruling was correct but cannot succeed until the packet is fixed. Machinery ticket TRV-20270101-00129 holds that fix (R0: a machinery fix is the one work allowed to bypass the site). No test run: nothing was built.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: do not run Release A or B (tasks #3321, #3322) again until the job packet can carry the named files whole, including TaskCall.php above the size limit. The fix is the machinery ticket TRV-20270101-00129 (tools/batch/release_job.py, ReleaseJob, the Batch lane). When it is live and byte-checked, re-issue Releases A and B once each with their files attached, release.json ticket 11. The split from task #3313 stands. The Done-when stands. Nothing goes to Jason.",
+     "cite": "tasks #2408, #2868, #3313, #3321, #3322; TRV-20270101-00129; CLAUDE.md R0 (machinery fixes); decisions/0184"
+    },
+    {
+     "type": "reply",
+     "body": "CEO (Tier III): the builds fail because the job packet lacks TaskCall.php, pm-task.yml and r6h_2067_db.php, not because of scope. Re-running them unchanged cannot work, so they wait for the packet fix on TRV-20270101-00129. After it is live, Releases A and B are re-issued once each with their files attached."
+    }
+   ],
+   "session": "st-3533-270101202429"
   }
  ]
 }
