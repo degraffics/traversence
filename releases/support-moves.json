@@ -33500,6 +33500,19 @@
     }
    ],
    "session": "st-2121-270101060148"
+  },
+  {
+   "n": 2535,
+   "event": "new",
+   "key": "sm-release-test-sandbox",
+   "subject": "release-send runs a PR's tests with the private mirror and open network",
+   "request": "From Release & QA's ruling on #391 (move 2531). In release-send's send job, a PR's named tests run with the private mirror checked out and with network egress. A test can therefore read the mirror and send it out, and a background process it leaves can outlive the step. Run the tests in their own process group and kill it when they finish, and run them with no network egress (e.g. unshare -n or a network-less container). Keep the mirror outside what the test can read where it can. Add tests for the workflow.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: release-send runs a PR's tests with the private mirror and open network"
   }
  ]
 }
