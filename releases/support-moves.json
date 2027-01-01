@@ -34565,6 +34565,23 @@
     }
    ],
    "session": "st-2236-270101063411"
+  },
+  {
+   "n": 2612,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on recrawl-zip-overwrite, answering No-go 2596 (zip sha matches; diffed against mirror 3dca22e, still live: only CrawlerIngest.php and FAQ 2270 change). A stored point is now kept only when offNationsLand says so: nation_shapes has rows and Nations::at(stored point) is null. If the point is on the land, the shapes aren't loaded, there's no point or a read fails, the write is live's. So no listing on a nation's land gains or keeps a pin, coordinates or a shown place because of this zip. is_suppressed and identity steps are untouched, and existing data is unchanged. ListingIdentity::publicPlace still reads every stored point first, so a held pair stays held. A kept point is off the land by the shapes, so it clears containment only as it did before any re-crawl; a nations'-land hold is never cleared. Claims::kind, Landmarks::visible and SearchIndex are untouched. FAQ 2270's nations line is true. Pre-existing, for its own ticket: unguarded ingest (api/ingest.php, IntakeStager) stores raw points on nations' land and SearchIndex shows them. Also, a point moved off the land to an off-land ZIP middle can let a pair clear on its twin's point.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5ik3R7JFtMEtq68FbA",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3132"
+   ],
+   "evidence": "Gate tier4: Go. Tier 4 Go on recrawl-zip-overwrite, answering No-go 2596 (zip sha matches; diffed against mirror 3dca22e, still live: only CrawlerIngest.php and FAQ 2270 change). A stored point is now kept only when offNationsLand says so: nation_shapes has rows and Nations::at(stored point) is null. If the point is on the land, the shapes aren't loaded, there's no point or a read fails, the write is live's. So no listing on a nation's land gains or keeps a pin, coordinates or a shown place because of this zip. is_suppressed and identity steps are untouched, and existing data is unchanged. ListingIdentity::publicPlace still reads every stored point first, so a held pair stays held. A kept point is off the land by the shapes, so it clears containment only as it did before any re-crawl; a nations'-land hold is never cleared. Claims::kind, Landmarks::visible and SearchIndex are untouched. FAQ 2270's nations line is true. Pre-existing, for its own ticket: unguarded ingest (api/ingest.php, IntakeStager) stores raw points on nations' land and SearchIndex shows them. Also, a point moved off the land to an off-land ZIP middle can let a pair clear on its twin's point.",
+   "ticket": 455,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "78f5912ac0168e7fd2a47c44a7f1eec2291032f2ad8ecb8bffed00fb1880f9f3",
+   "at": "2027-01-01T06:36:41Z"
   }
  ]
 }
