@@ -65911,6 +65911,22 @@
    "run": "53204271989",
    "evidence": "Actions run 53204271989 started (call st-3591-270101214443)",
    "session": "st-3591-270101214443"
+  },
+  {
+   "n": 4859,
+   "task": 3636,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3627's release job returned CANNOT (CrawlQueue::seed() takes geoHubId from its caller; Frontier has no hub assignment; the assigning code is not in the named files). The thread says the same packet gets the same answer, so a re-run would fail again.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3627 stopped with a CANNOT: the code that assigns hubs is not in the files it was given, and a re-run with the same packet gives the same answer. It needs a packet naming the real assigning file."
+    }
+   ],
+   "session": "st-3636-270101214035"
   }
  ]
 }
