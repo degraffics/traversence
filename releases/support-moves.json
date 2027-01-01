@@ -55246,6 +55246,16 @@
    "run": "53172908401",
    "evidence": "Actions run 53172908401 started (call st-3212-270101172458)",
    "session": "st-3212-270101172458"
+  },
+  {
+   "n": 4128,
+   "task": 2314,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read. Task #2283's build job (rel-st2283-270101065309 and -065513; research/ai-results/site-build-rel-st2283-*/) answered CANNOT: SupportQueue.php was not given. Source: app/lib/SupportRun.php ~line 1485 caps the files of a build job at 150000 bytes in total and skips any file past it, telling the job to say CANNOT. The live app/lib/SupportQueue.php is 279101 bytes, so it alone is over the cap and can never be carried. The job therefore cannot build any ticket that needs it (tasks #999, #1034, #1080, #2283; machinery tickets TRV-20261226-00051, 62 and 74). The job's packet and release_job.py are not at fault; a re-run as written fails the same way. Fix (machinery, for the session manager): carry a file in part, or only the named functions, or split SupportQueue.php, so the job can build against it. Until then, a ticket that needs the whole file must be split into releases that each fit. Priority and tier are unchanged; the ADR and duplicate check (#2313) is a separate open item.",
+   "actions": [],
+   "session": "st-2314-270101172125"
   }
  ]
 }
