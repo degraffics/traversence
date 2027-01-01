@@ -45320,6 +45320,33 @@
    "evidence": "sm-system-key-2 live: release #958, byte-checked; I checked SupportIntake.php byte-equal on the live mirror at Sync 10:47 UTC (zip 0f6ec78d). Verify: a refused fold pair shows one 'Not folded into' line and no repeated No-go.",
    "ticket": 524,
    "at": "2027-01-01T10:48:20Z"
+  },
+  {
+   "n": 3401,
+   "task": 2743,
+   "ticket": 198,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet thread: task #2199 (batch release job) failed twice with CANNOT because releases/support-queue-playbooks.json (203 KB) and claude-docs/support-queue-playbooks.md (45 KB) are never given to the batch job (#813 confirmed, #1804 cause found). Re-running it gives the same answer. The change is still undone: issue.r0 is worded 'the crawler assigns only Open hubs' at JSON lines 590/609/613 and md lines 51/67. Decision (Tier I, here): withdraw #2199, build #808 by a session whole-file edit, machinery ticket TRV-20270101-00070 carries the batch-lane fault.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: do not re-run the batch release job for #808; it cannot be given the two whole files. Build by a Build & QA session: edit releases/support-queue-playbooks.json and claude-docs/support-queue-playbooks.md in place (issue.r0 worded as Fix the cause, id and refs unchanged), run playbook_check.py and test_playbook_check.py, release via send.py.",
+     "cite": "task #813/#1804 cause; decisions/0184 \u00a72; R0 sessions mirror agents"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2199,
+     "reason": "Batch lane cannot be given the two whole files; same CANNOT twice. Replaced by a session build."
+    },
+    {
+     "type": "task_add",
+     "task": "Build #808 in a session: whole-file edit of releases/support-queue-playbooks.json and claude-docs/support-queue-playbooks.md so issue.r0 reads Fix the cause (not the crawler assigning only Open hubs); keep id issue.r0 and all refs; run tools/page-audit/playbook_check.py (Go) and tools/playbook-tests/test_playbook_check.py (pass); release with send.py and confirm synced.",
+     "action": "session",
+     "agent": "Build & QA Sessions"
+    }
+   ],
+   "session": "st-2743-270101104604"
   }
  ]
 }
