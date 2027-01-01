@@ -96,7 +96,7 @@ def _t(s):
 def due(moves, name, conclusion, now=None, cooldown_h=COOLDOWN_H):
     """(state, last n, last at): 'new' (no record of this workflow and failure kind yet), 'repeat' (its last record is older than the
     cooldown: record again, with the count since it), 'held' (one is inside the cooldown: no record)."""
-    now = now or datetime.datetime.utcnow()
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     head, tail = MARK + name + ' run ', ' ended ' + conclusion + ':'
     last = None
     for m in moves or []:
