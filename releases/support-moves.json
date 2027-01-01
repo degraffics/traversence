@@ -28844,6 +28844,21 @@
     }
    ],
    "session": "st-1779-270101031632"
+  },
+  {
+   "n": 2170,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sq-decide-407d r2 (PR #3122 head 7dff1ee5; zip sha256 220c052e matches). This answers my No-go 2057. Diff against 5c2432a0: SupportRun.php, SupportSettle.php and the FAQ, plus app/admin/support-ticket-console.php (new here; diffed against live mirror 936dd0c: two lines only, both passing task and thread text through SupportRun::staffWords). php -l is clean on all three. Condition 5 is met: decideBacklog is now a standing catch-up on every clock run. It reads LIMIT tickets past a kept cursor that wraps, the same pattern as 'settle' and 'work', and writes no once-only marker. So a ticket that was busy when it was read is reached on a later pass. decidedEver makes at most one per ticket, ever, and decideOne re-checks it under FOR UPDATE. A ticket is backed up once before its first decide task, and the Undo (settle_decide) still holds. The alarm path is real now. The watchdog re-asks a No-go whose next step starts 'Alarm raised' once it is WAIT_HOURS old, both in SQL (SUBSTRING 14,16 against now minus WAIT_HOURS) and in the loop's guard, and alarm() keeps DIAG_NOGO in the next step so handOff's decideStep comes back. Conditions 1 to 4 are unchanged from 2057's read. The PM's design words (move 2078): staffWords drops the decide task's key, and the runner still gets the typed codes through decideCodes. The builder reports tests in move 2159, with no_dead_ends.php \u00a711 covering both paths; I didn't rerun them (no MariaDB here). Advisory, not blocking: after a person's Undo of a catch-up decide task, the Diagnostic's question has no runner again by design (decidedEver). The Undo line should say so and point to Run or Escalate, so the person who undid it isn't left at a dead end (R26).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sq-decide-407d r2 (PR #3122 head 7dff1ee5; zip sha256 220c052e matches). This answers my No-go 2057. Diff against 5c2432a0: SupportRun.php, SupportSettle.php and the FAQ, plus app/admin/support-ticket-console.php (new here; diffed against live mirror 936dd0c: two lines only, both passing task and thread text through SupportRun::staffWords). php -l is clean on all three. Condition 5 is met: decideBacklog is now a standing catch-up on every clock run. It reads LIMIT tickets past a kept cursor that wraps, the same pattern as 'settle' and 'work', and writes no once-only marker. So a ticket that was busy when it was read is reached on a later pass. decidedEver makes at most one per ticket, ever, and decideOne re-checks it under FOR UPDATE. A ticket is backed up once before its first decide task, and the Undo (settle_decide) still holds. The alarm path is real now. The watchdog re-asks a No-go whose next step starts 'Alarm raised' once it is WAIT_HOURS old, both in SQL (SUBSTRING 14,16 against now minus WAIT_HOURS) and in the loop's guard, and alarm() keeps DIAG_NOGO in the next step so handOff's decideStep comes back. Conditions 1 to 4 are unchanged from 2057's read. The PM's design words (move 2078): staffWords drops the decide task's key, and the runner still gets the typed codes through decideCodes. The builder reports tests in move 2159, with no_dead_ends.php \u00a711 covering both paths; I didn't rerun them (no MariaDB here). Advisory, not blocking: after a person's Undo of a catch-up decide task, the Diagnostic's question has no runner again by design (decidedEver). The Undo line should say so and point to Run or Escalate, so the person who undid it isn't left at a dead end (R26).",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "220c052edfd461dc4b2e6852993be5d10fe80bcfd858cd3b3ced1ff5a63cb83a",
+   "at": "2027-01-01T03:19:40Z"
   }
  ]
 }
