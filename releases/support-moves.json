@@ -55832,6 +55832,18 @@
    "evidence": "Read research/ai-results/site-build-rel-st2348-270101073450 and -270101073607 (answers + cost.json) and tools/batch/release_job.py. Cause: both Batch answers are 'CANNOT' (stop_reason end_turn, ~23k tokens in, 216 out, $0.024). The job's prompt only said 're-run task #1247 (the crawler assigns only Open hubs)' with a list of files; the request text of #1247 was not in the prompt and only SupportIntake.php was actually supplied (SupportQueue.php, support-intake-map.json, upload-targets.php, support-ticket-console.php, and the crawler hub-assignment file were missing; run 1 also noted SupportQueue.php absent). release_job.py's SYSTEM prompt correctly tells the model to answer CANNOT when inputs are insufficient, so the job behaved as designed; the fault is the packet (missing files and task text), and the automatic re-send repeated the same packet. Fix: re-run #1247 from its ticket with its request text inline and one file per job as the plans say. Also noted: the duplicate check (task #2365) lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates - merge candidates for the next step.",
    "actions": [],
    "session": "st-2366-270101173619"
+  },
+  {
+   "n": 4173,
+   "event": "record",
+   "kind": "decision",
+   "note": "Project Manager: resolved, already done. PR #3171 (6cfc67ba, move 3787) added release_send.merged_zip(), which reads the zip from release-send's own commit; test_wake_reads_the_zip_and_builder_from_the_merge_commit passes on main (builder result 4166). No release needed.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Project Manager: resolved, already done. PR #3171 (6cfc67ba, move 3787) added release_send.merged_zip(), which reads the zip from release-send's own commit; test_wake_reads_the_zip_and_builder_from_the_merge_commit passes on main (builder result 4166). No release needed.",
+   "ticket": 526,
+   "at": "2027-01-01T17:41:27Z"
   }
  ]
 }
