@@ -16,15 +16,28 @@
 // #339 r3 part 2b: the recheck on events (an edit's or a batch's write, a pair sent), the day's town share across events,
 // a person's edit never merged by code; CTO 1405 (a) a step that can't be written is kept and raised next, (b) a person's
 // merge in the window stands, (c) the job's run ledger is its own line.
+// sm-zip-centre-point (move 1303): a point that is only its ZIP's middle (what the ingest stores without one) is no point to
+// the check: it never clears containment, never makes two listings near, and equal-name twins on it are queued, not merged;
+// one on a nation's land still holds the pair (Guard move 2390).
 // CTO move 1460: an event (a person's request) never runs the daily job's offers or unique key, and stops at its seconds
 // (recheckNow's budget): what's past it goes first in the next run's line.
-//   mariadb < tools/release-b-tests/schema.sql, then the identity columns and tables (README), then
-//   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD)
+//   php variants-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD): it lays its own bench first
+//   (tools/release-b-tests/schema.sql, then handoffs/339-r2/bench.sql's identity columns and tables, README), a fresh one each run
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $mode = $argv[2] ?? '';
 if (!is_file("$app/lib/ListingIdentity.php")) { fwrite(STDERR, "usage: php variants-db.php <app dir>\n"); exit(2); }
 require "$app/lib/Database.php"; require "$app/lib/ListingIdentity.php"; require "$app/lib/crawler/AutoImport.php";
 $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+// a fresh bench each run (sm-zip-centre-point): the named test runs on whatever test database the check has (loopback only,
+// tools/page-audit/testdb.py), so the main process lays its own schema (release-b's, then #339 r2's identity columns) over lv_main;
+// the modes below run in their own process on the main one's bench. Only the bench's own database name is ever reset.
+if ($mode === '' && (getenv('DB_DATABASE') ?: 'lv_main') === 'lv_main' && in_array((string) (getenv('DB_HOST') ?: 'localhost'), ['127.0.0.1', 'localhost', '::1'], true)) {
+    foreach ([dirname(__DIR__) . '/release-b-tests/schema.sql', dirname(__DIR__, 2) . '/handoffs/339-r2/bench.sql'] as $sql) {
+        if (!is_file($sql)) { fwrite(STDERR, "the bench's $sql is missing\n"); exit(2); }
+        $pdo->exec((string) file_get_contents($sql));
+    }
+    $pdo->exec('USE lv_main');
+}
 $pass = 0; $fail = 0;
 $t = function (string $name, bool $ok, $got = null) use (&$pass, &$fail) { if ($ok) { $pass++; echo "  ok  $name\n"; } else { $fail++; echo "FAIL  $name" . ($got !== null ? ' — got ' . json_encode($got) : '') . "\n"; } };
 // held (Guard 1287, Release & QA 1291): the pair is found, its hit marked held, never exact (never merged by itself); its kind
@@ -34,6 +47,8 @@ $held = fn (array $r, int $id) => $r['id'] === $id && !empty($r['hits'][0]['held
 $attach = fn (array $r) => in_array($r['kind'], ['same', 'covered'], true);
 $pdo->exec('CREATE TABLE IF NOT EXISTS categories (id INT PRIMARY KEY, name VARCHAR(80), parent_id INT NULL)');
 $pdo->exec("INSERT IGNORE INTO categories VALUES (901, 'Government & Public Services', NULL), (902, 'Courts', 901), (903, 'Food', NULL)");
+// sm-zip-centre-point (move 1303): live has zip_coordinates (the identity check reads a ZIP's middle from it); empty here, so no point is one
+$pdo->exec('CREATE TABLE IF NOT EXISTS zip_coordinates (id INT AUTO_INCREMENT PRIMARY KEY, zip VARCHAR(5), latitude DOUBLE, longitude DOUBLE, city VARCHAR(80), state VARCHAR(2), county VARCHAR(80), population INT NULL)');
 $mk = function (string $n, int $cat, string $ph, string $ad, ?float $lat = null, ?float $lng = null) use ($pdo): int {
     $pdo->prepare("INSERT INTO entities (name, primary_zip, status, created_by_type, category_id, latitude, longitude) VALUES (?, '85936', 'unclaimed', 'ai_crawler', ?, ?, ?)")->execute([$n, $cat, $lat, $lng]);
     $id = (int) $pdo->lastInsertId();
@@ -84,6 +99,70 @@ if ($mode === 'nosteps' || $mode === 'raisefail') {   // no step can be raised: 
     $t("($mode) a held pair with no step: the new listing is shown (not hidden with nobody asked), action created", $new !== $kw && $shown($new) && $res['action'] === 'created', $res);
     $t("($mode) and the failure is a ticket", $ticket('identity-held-no-step'));
     echo "  ($mode) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
+}
+if ($mode === 'zipcentre' || $mode === 'nozip') {   // sm-zip-centre-point (move 1303): a stored point that is only its ZIP's middle is no point
+    // ZIP 86047's middle, off every nation's land (the Hopi square is 35.7-36.0); its own process, so the check reads it fresh
+    $z = function (string $n, string $ph, string $ad, ?float $lat, ?float $lng) use ($pdo): int {
+        $pdo->prepare("INSERT INTO entities (name, primary_zip, status, created_by_type, category_id, latitude, longitude) VALUES (?, '86047', 'unclaimed', 'ai_crawler', 903, ?, ?)")->execute([$n, $lat, $lng]);
+        $id = (int) $pdo->lastInsertId();
+        foreach (['phone' => $ph, 'address' => $ad] as $k => $v) $pdo->prepare('INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, ?, ?, NOW(), NOW())')->execute([$id, $k, json_encode($v)]);
+        ListingIdentity::writeKeys($pdo, $id);
+        return $id;
+    };
+    if ($mode === 'nozip') {   // zip_coordinates can't be read: containment can't be cleared on a point, so it is held, with one ticket
+        $pdo->exec('DROP TABLE zip_coordinates');
+        $tw = $z('Holbrook Saddle Shop', '928-289-0980', '5 Main St', 34.50, -110.30);
+        $r = ListingIdentity::resolve($pdo, ['name' => 'Holbrook Saddle', 'zip' => '86047', 'phone' => '928-289-0980', 'address' => '5 Main St']);
+        $t('(nozip) zip_coordinates unreadable: one name inside the other is held, not exact, and the failure is a ticket', $held($r, $tw) && $ticket('identity-public-place'), $r);
+        echo "  (nozip) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
+    }
+    $pdo->exec("INSERT INTO zip_coordinates (zip, latitude, longitude, city, state) VALUES ('86047', 34.5000000, -110.3000000, 'Winslow', 'AZ')");
+    $tw = $z('Winslow Feed Store', '928-289-0990', '7 Main St', 34.50, -110.30);   // what CrawlerIngest::fallbackCoordinates stores
+    $l = ListingIdentity::load($pdo, [$tw])[$tw];
+    $t('load(): a point that is only its ZIP\'s middle reads as no point, marked approx', $l['lat'] === null && $l['lng'] === null && !empty($l['approx']), $l);
+    $r = ListingIdentity::resolve($pdo, ['name' => 'Winslow Feed', 'zip' => '86047', 'phone' => '928-289-0990', 'address' => '7 Main St']);
+    $t('a twin at its ZIP\'s middle (off every land) doesn\'t clear containment: held, not exact', $held($r, $tw), $r);
+    $t('… found as the same name written another way, so \'maybe\' to the identity queue (Guard 1287), never a second visible listing', $r['kind'] === 'maybe', $r);
+    $r = ListingIdentity::resolve($pdo, ['name' => 'Winslow Feed', 'zip' => '86047', 'phone' => '928-289-0990', 'address' => '7 Main St', 'lat' => 34.50, 'lng' => -110.30]);
+    $t('a find whose own point is its ZIP\'s middle doesn\'t clear it either: held', $held($r, $tw), $r);
+    $tw2 = $z('Winslow Hardware Supply', '928-289-0991', '9 Main St', 34.5012, -110.3015);   // a point of its own, about 150 m from the middle
+    $r = ListingIdentity::resolve($pdo, ['name' => 'Winslow Hardware', 'zip' => '86047', 'phone' => '928-289-0991', 'address' => '9 Main St']);
+    $t('a twin with a point of its own off every land still clears: exact (as live)', $r['id'] === $tw2 && $r['exact'], $r);
+    // relate()'s near: the same name written another way, one phone, other street addresses, both at the ZIP's middle
+    $a1 = $z("Joe's Tire", '928-289-0992', '10 Main St', 34.50, -110.30);
+    $a2 = $z('Joes Tire', '928-289-0992', '400 Elm Ave', 34.50, -110.30);
+    $L = ListingIdentity::load($pdo, [$a1, $a2]);
+    $c = ListingIdentity::cand(['name' => $L[$a1]['name'], 'address' => $L[$a1]['address'], 'zip' => $L[$a1]['zip'], 'phone' => $L[$a1]['phone'], 'lat' => $L[$a1]['lat'], 'lng' => $L[$a1]['lng']]);
+    $rel = ListingIdentity::relate($c, $L[$a2]);
+    $t('two listings at their ZIP\'s middle aren\'t near: no squash (other street addresses), not exact', empty($rel['squash']) && !ListingIdentity::exact($rel), $rel);
+    $pdo->exec("UPDATE entities SET latitude = 34.5101, longitude = -110.3101 WHERE id IN ($a1, $a2)");   // a real point, the same spot
+    $L = ListingIdentity::load($pdo, [$a1, $a2]);
+    $c = ListingIdentity::cand(['name' => $L[$a1]['name'], 'address' => $L[$a1]['address'], 'zip' => $L[$a1]['zip'], 'phone' => $L[$a1]['phone'], 'lat' => $L[$a1]['lat'], 'lng' => $L[$a1]['lng']]);
+    $rel = ListingIdentity::relate($c, $L[$a2]);
+    $t('… with a point of their own within branch_m they are near: squashed, same (as live)', !empty($rel['squash']) && $rel['kind'] === 'same', $rel);
+    // the recheck: equal-name twins both at the ZIP's middle are never merged by code (no point clears them): queued
+    $pdo->exec($steps);
+    $x = $z('Winslow Coffee', '928-289-0993', '30 Main St', 34.50, -110.30); $y = $z('Winslow Coffee', '928-289-0993', '30 Main St', 34.50, -110.30);
+    $o = ListingIdentity::recheckTick($pdo, [$x, $y], true);
+    $t('the recheck: equal-name twins at their ZIP\'s middle are not merged by code, queued, both shown', $o['merged'] === 0 && $o['queued'] === 1 && $shown($x) && $shown($y), $o);
+    // Guard move 2390: a ZIP's middle on a nation's land still holds: every point is read against the shapes first, and only
+    // then are ZIP middles set aside when asking whether a point of its own clears the pair
+    $pdo->exec("INSERT INTO zip_coordinates (zip, latitude, longitude, city, state) VALUES ('86039', 35.8500000, -110.4500000, 'Kykotsmovi Village', 'AZ')");   // inside the Hopi square
+    $zz = function (string $n, string $ph, string $ad, ?float $lat, ?float $lng) use ($pdo): int {
+        $pdo->prepare("INSERT INTO entities (name, primary_zip, status, created_by_type, category_id, latitude, longitude) VALUES (?, '86039', 'unclaimed', 'ai_crawler', 903, ?, ?)")->execute([$n, $lat, $lng]);
+        $id = (int) $pdo->lastInsertId();
+        foreach (['phone' => $ph, 'address' => $ad] as $k => $v) $pdo->prepare('INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, ?, ?, NOW(), NOW())')->execute([$id, $k, json_encode($v)]);
+        ListingIdentity::writeKeys($pdo, $id);
+        return $id;
+    };
+    $on = $zz('Kykotsmovi Trading', '928-734-0994', '40 Main St', 35.85, -110.45);    // the ZIP's middle, on the land
+    $off = $zz('Kykotsmovi Trading', '928-734-0994', '40 Main St', 35.60, -110.45);   // a point of its own, off every land
+    $t('Guard 2390: a ZIP\'s middle on a nation\'s land holds the pair though its twin has a point of its own off the land', ListingIdentity::publicPlace($pdo, [$on, $off]));
+    $o = ListingIdentity::recheckTick($pdo, [$on, $off], true);
+    $t('… and the recheck doesn\'t merge those equal-name twins by code: queued, both shown', $o['merged'] === 0 && $o['queued'] === 1 && $shown($on) && $shown($off), $o);
+    $t('a ZIP\'s middle off the land beside a point of its own off the land: cleared by that point (not held)', !ListingIdentity::publicPlace($pdo, [$tw, $tw2]));
+    $t('a ZIP\'s middle off the land alone: no point of its own, held', ListingIdentity::publicPlace($pdo, [$tw]));
+    echo "  (zipcentre) $pass passed, $fail failed\n"; exit($fail ? 1 : 0);
 }
 if ($mode === 'emptyshapes') {   // Guard 1278 (1): the tables there but nation_shapes empty answers "off every land": not loaded, held
     $pdo->exec('DELETE FROM nation_shapes');
@@ -486,6 +565,11 @@ passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . esc
 $t('the boundaries-not-loaded case (its own process: Nations::ready is read once a run)', $rc === 0);
 passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' emptyshapes', $rc);
 $t('the boundaries-empty case (its own process)', $rc === 0);
+foreach (['zipcentre' => 'a point that is only its ZIP\'s middle', 'nozip' => 'zip_coordinates unreadable'] as $md => $why) {   // sm-zip-centre-point: its own process (the ZIP middles are kept per process; identity-public-place stays one ticket, so the run's earlier one counts)
+    $pdo->exec('CREATE TABLE IF NOT EXISTS zip_coordinates (id INT AUTO_INCREMENT PRIMARY KEY, zip VARCHAR(5), latitude DOUBLE, longitude DOUBLE, city VARCHAR(80), state VARCHAR(2), county VARCHAR(80), population INT NULL)');
+    passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' ' . $md, $rc);
+    $t("the ZIP-centre case ($why, its own process)", $rc === 0);
+}
 foreach (['nosteps' => 'engine_steps not there', 'raisefail' => 'the step\'s write fails'] as $md => $why) {   // its own process and a fresh table (EngineCase::ready is read once a run)
     $pdo->exec('DROP TABLE IF EXISTS engine_steps'); $pdo->exec("DELETE FROM entities WHERE name LIKE 'Kayenta Welding%'"); $pdo->exec('DROP TABLE IF EXISTS support_tickets');   // each case's own ticket
     passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' ' . $md, $rc);

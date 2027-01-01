@@ -1,0 +1,113 @@
+{
+ "ticket": 393,
+ "release": "zip-centre-point",
+ "checked_against": "degraffics/traverse-3way-sync main 9fdb91c (Sync: 2027-01-01 04:27 UTC)",
+ "data_note": "No migration, no new column or table, nothing written or deleted by the release. zip_coordinates is read (as Geocoder::APPROX and CrawlerIngest::fallbackCoordinates read it); ident_geo is written by writeKeys as live does, now empty for a listing whose point is its ZIP's middle.",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:upsertEntity"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:resolve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:load"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:relate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:publicPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:zipCentre"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ListingIdentity.php:recheckTick"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates"
+  },
+  {
+   "kind": "table",
+   "name": "entities"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/Geocoder.php:APPROX",
+  "app/lib/CrawlerIngest.php:fallbackCoordinates",
+  "app/lib/ListingIdentity.php:shapesLoaded",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ListingIdentity.php:zipCentre",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "zipCentre",
+     "zip centre",
+     "ZIP's middle",
+     "APPROX",
+     "fallbackCoordinates"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Geocoder.php:36 APPROX: a point within 0.0002 of its ZIP's zip_coordinates row is no point of its own (the rule reused, in PHP for one listing)",
+     "app/lib/CrawlerIngest.php:389 fallbackCoordinates: the ZIP's middle stored for a find with no point (the cause)"
+    ],
+    "none": "zipCentre: nothing in decisions/, tools/ or .github/, nothing on the live mirror"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/insights/cleanup",
+   "account": "none",
+   "width": 1280,
+   "element": "the identity check on a listing whose only point is its ZIP's middle",
+   "expected": "variants-db.php: 99 passed, 0 failed on the mirror with the zip laid over (zipcentre 8/8, nozip 1/1)",
+   "stage": "Build",
+   "tool": "tools/identity-tests/variants-db.php"
+  },
+  {
+   "page": "/faq.php#how-do-you-keep-a-business-from-being-listed-twice",
+   "account": "none",
+   "width": 390,
+   "element": "FAQ 2600's answer",
+   "expected": "the page answers and the entry says a point that is only the middle of a ZIP area doesn't count",
+   "stage": "Verify",
+   "tool": "smoke"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
