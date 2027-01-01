@@ -51920,6 +51920,23 @@
    "run": "53163576617",
    "evidence": "Actions run 53163576617 started (call st-2178-270101160821)",
    "session": "st-2178-270101160821"
+  },
+  {
+   "n": 3883,
+   "task": 2178,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and task #2177's result. Category Alert confirmed: the site's own code raised it (build-job-st2137), and 0184 \u00a71 makes a failure the site found in itself an Alert. Area config/releases confirmed: the cause is SupportRun::sendBuildJob's file gathering in the release/build lane, and task #2177 found it. Tier 1 confirmed: an internal build-lane fault, no visitor harm, no money, no tribal land, and it is fixable by re-planning task #2137 with full app/ paths. Priority: the provisional 3 (Normal) stands as the base. The ticket is now Urgent only because the clock passed its 240-minute time allowed in Incoming; that came from queue delay, not from the fault's severity. No Done-when is set on the ticket; the resolving task sets it from #2177's cause and fix.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71: internal Alert in config/releases; no visitor harm, money or nation land; task #2177 cause"
+    }
+   ],
+   "session": "st-2178-270101160821"
   }
  ]
 }
