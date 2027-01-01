@@ -45997,6 +45997,44 @@
    "verdict": "go",
    "sha": "58593cb833bf383bb06ccb8deecd5ab4bcab6724345bd77dc4eeecb050f2e139",
    "at": "2027-01-01T11:13:24Z"
+  },
+  {
+   "n": 3447,
+   "task": 2799,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: build tasks #2136/#2510 and test tasks #2137/#2511 all failed for one cause: the plan edits app/lib/SupportQueue.php (ensure() adds support_tickets.intake_batch), and that file plus QueueTruth.php is too large for the build job's size limit, so it is never given. Re-running as is fails again (machinery tickets 00057, 00061, 00122, 00124). Change: keep the marker out of SupportQueue, so that file is not edited.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rolling batch stores which tickets it took in its own new table support_intake_batch (ticket_id INT PK, batch INT, taken_at), created by one new migration guarded by information_schema and safe twice (R34), instead of the column support_tickets.intake_batch. This replaces the column part of the earlier ruling, so app/lib/SupportQueue.php and app/lib/QueueTruth.php are NOT edited (they exceed the build job size limit). The batch is open while any ticket of the highest batch has support_tickets.status other than Closed (read-only query); when none is open and rolling.on is true, take the next size (10) open Work tickets at Incoming through SupportIntake::receive and record them in the table; a second run finds the open batch and adds nothing. Files of the build: app/lib/SupportIntake.php (runRolling), app/scripts/support_tick.php, app/data/support-intake-map.json with releases/support-intake-map.json byte-equal (first_batch.rolling {on:false,size:10}), and the new migration. The test tools/support-step5-tests/rolling.php uses only those. Tier I, within Project Manager authority; no spend.",
+     "cite": "decisions/0184 \u00a71,\u00a77; R3, R34; thread of TRV-20261219-00005 tasks 2136, 2510, 2511"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2510,
+     "reason": "Replaced: its plan edited SupportQueue.php and QueueTruth.php (too large for the build job); see the ruling: marker in a new table."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2511,
+     "reason": "Replaced: follows the replaced build task; new test task names only the new build files."
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch without editing SupportQueue.php or QueueTruth.php. Files: app/lib/SupportIntake.php (add runRolling; runApproved calls it when first_batch.rolling.on), app/scripts/support_tick.php, app/data/support-intake-map.json and releases/support-intake-map.json byte-equal (first_batch.rolling {on:false,size:10}), and one new migration in app/migrations/ creating table support_intake_batch (ticket_id INT PK, batch INT, taken_at DATETIME), guarded by information_schema, safe twice. Open batch = any ticket of the highest batch whose support_tickets.status is not Closed; take nothing while open; when all Closed take the next 10 open Work tickets in at Incoming via SupportIntake::receive and record them; a second run adds nothing.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "After the build task: add tools/support-step5-tests/rolling.php covering each Done-when line (10 taken in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing), using the test DB and only app/lib/SupportIntake.php, app/scripts/support_tick.php and the new migration table support_intake_batch.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2799-270101111057"
   }
  ]
 }
