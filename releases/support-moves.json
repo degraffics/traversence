@@ -65967,6 +65967,22 @@
    "run": "53204457957",
    "evidence": "Actions run 53204457957 started (call st-3640-270101214616)",
    "session": "st-3640-270101214616"
+  },
+  {
+   "n": 4863,
+   "task": 3637,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3628's No-go on the thread: the build job needs app/lib/TaskCall.php (~310 KB, over the job's whole-file limit) and the two repeat-gate tests, which were not given. It says the same packet gets the same answer, and the earlier rulings (#3333, #3550) say re-running the same task fails the same way. A re-run would fail again, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3628 stopped with CANNOT: TaskCall.php (~310 KB) is over the build job size limit and the tests were not given. Re-running the same packet gives the same answer, so it needs a higher tier to split the fix into a small class the job can write whole."
+    }
+   ],
+   "session": "st-3637-270101214138"
   }
  ]
 }
