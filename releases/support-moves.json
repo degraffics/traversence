@@ -49714,6 +49714,22 @@
    "run": "53156090988",
    "evidence": "Actions run 53156090988 started (call st-2971-270101150520)",
    "session": "st-2971-270101150520"
+  },
+  {
+   "n": 3719,
+   "task": 2981,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2970 stopped twice with the same No-go: no site source file is given and none is needed; the work is Python repo tooling already on main via PR #3085. Running it again through the release job would fail the same way, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2970 failed twice with the same No-go (no site file; the work is already on main via PR #3085). A third run cannot succeed, so it needs a decision above the builder lane: withdraw it and confirm the Done-when."
+    }
+   ],
+   "session": "st-2981-270101151020"
   }
  ]
 }
