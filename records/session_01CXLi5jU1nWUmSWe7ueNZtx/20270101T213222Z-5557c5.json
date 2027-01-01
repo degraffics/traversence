@@ -1,0 +1,26 @@
+{
+ "id": "20270101T213222Z-5557c5",
+ "session": "session_01CXLi5jU1nWUmSWe7ueNZtx",
+ "at": "2027-01-01T21:32:22Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "files",
+  "--key",
+  "sm-queue-six-tickets",
+  "--role",
+  "Builder",
+  "--context",
+  "85",
+  "--session",
+  "session_01CXLi5jU1nWUmSWe7ueNZtx",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3185",
+  "--note",
+  "Release B design revision 2 for Release & QA's No-go (move 4817) on PR #3185, head 2e11dca9a800153a687334e5e6a46a46b6f4bd2a (handoffs/sm-queue-six-tickets-B.md only). Blocking fixed: a place is granted only inside inPlace after aiHeld, at the paid door; freed never writes run_place, it walks nextInLine's picks and calls startReady on each (a pick settled by code, AI-held or private takes none and the next is tried). nextInLine has a concrete SQL predicate: staff visibility, not Alert, not test, pauseSql, skip list, an EXISTS on a Queued unsent task not waiting, not AI_HELD, not CODE_TRIED while paused, not codeReady's code-settled names. First-in-line no longer defers to a head that can't run: a deferred task waits PLACE and freed walks the line in the same request. Non-blocking: stop_rule.php dropped (no_dead_ends.php); Escalated/Pending with a Running task released at once per ruling 3 and test d, overshoot bounded and shown by inFlight; transaction callers named, owed freed paid after commit; s8 keyed on a site_release_settings marker; startReady still runs non-holders' code tasks; lines at Sync 21:22 (dbd5f2d). Tests k-q added. Needs a fresh Release & QA Go on 2e11dca."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jU1nWUmSWe7ueNZtx"
+ },
+ "msg": "Support move: files record (session_01CXLi5jU1nWUmSWe7ueNZtx)"
+}
