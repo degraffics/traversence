@@ -59052,6 +59052,23 @@
    "run": "53185746940",
    "evidence": "Actions run 53185746940 started (call st-3381-270101191016)",
    "session": "st-3381-270101191016"
+  },
+  {
+   "n": 4410,
+   "task": 3371,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (nothing needed in code; the fix is a re-run): read research/ai-results/site-build-rel-st2584-270101090508 (answer: 'CANNOT: \u2026 none given; only ReleaseJob.php is \u2026 too big for one release \u2026 ticket 11 vs 2263'), task #2592's result and the ruling of #3057. release_job.py and ReleaseJob.php worked as designed, so no file of theirs changes. The fault is the packet for #2584. Fix: re-run #1694 (TRV-20261218-00011) as two releases, each with release.json ticket 11. Release 1: evidence step, with .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php attached (plus app/lib/TaskCall.php if the step touches it). Release 2: the 'judge' kind in app/lib/TaskCall.php (attach pm-task.yml too, since the dispatch payload carries the kind). Tests that prove it: php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\" must print its PASS lines in both releases. Do not re-send #2584 as it stands. I have not run the test here: this step changes no code.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run #1694 (TRV-20261218-00011) as two releases, each with release.json ticket 11: release 1 evidence step with pm-task.yml and r6h_2067_db.php attached; release 2 the judge kind in TaskCall.php; test r6h_2067_db.php passes in each",
+     "action": "apply",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3371-270101190424"
   }
  ]
 }
