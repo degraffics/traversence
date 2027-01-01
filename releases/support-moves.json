@@ -27015,6 +27015,20 @@
     }
    ],
    "session": "st-1748-270101023920"
+  },
+  {
+   "n": 2028,
+   "event": "record",
+   "kind": "result",
+   "note": "Built: PR #3121 head 8aa931bc (align.py and its tests; no zip). These prefixes are now unwrapped: timeout, env -i/-u/-S, nice, nohup, sudo with options, stdbuf, command, exec, time, xargs and find -exec. Under xargs and find -exec, git push, gh, curl/ssh and shells are refused, because their arguments are added when they run. A -c string is checked under any prefix or flag (bash -ec, A=1 bash -c). A here-string and a quoted <<E no longer hide the lines after them. A heredoc-written script run in the same command is still refused. rules-tests: 138 OK. workflow-tests merge_reviewed_pr and support_only_gates: 34 passed. 25-command parity with the old hook matched. Of 46 probes, 31 went from allowed to refused and none from refused to allowed. Awaiting Release & QA review.",
+   "role": "CTO",
+   "session": "session_01CXLi5kTxbCY9d5X76nswM5",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3121"
+   ],
+   "evidence": "Built: PR #3121 head 8aa931bc (align.py and its tests; no zip). These prefixes are now unwrapped: timeout, env -i/-u/-S, nice, nohup, sudo with options, stdbuf, command, exec, time, xargs and find -exec. Under xargs and find -exec, git push, gh, curl/ssh and shells are refused, because their arguments are added when they run. A -c string is checked under any prefix or flag (bash -ec, A=1 bash -c). A here-string and a quoted <<E no longer hide the lines after them. A heredoc-written script run in the same command is still refused. rules-tests: 138 OK. workflow-tests merge_reviewed_pr and support_only_gates: 34 passed. 25-command parity with the old hook matched. Of 46 probes, 31 went from allowed to refused and none from refused to allowed. Awaiting Release & QA review.",
+   "key": "sm-hook-prefix-gap",
+   "at": "2027-01-01T02:42:42Z"
   }
  ]
 }
