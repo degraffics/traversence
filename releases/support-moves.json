@@ -38527,6 +38527,27 @@
    "key": "sm-system-ticket-key",
    "context_k": 135,
    "at": "2027-01-01T08:18:13Z"
+  },
+  {
+   "n": 2909,
+   "task": 2489,
+   "ticket": 348,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #2026 (Editor session compare) stopped twice: the guides' words exist only in the live place_guides table, which sessions cannot read (R7: live data only through test accounts; 0164 R2: code never edits a person's words). Re-running cannot succeed. Nothing is broken; Undo of run 1 restores both towns.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2026,
+     "reason": "A session cannot read the live guides; re-running repeats the same no-go. The comparison is a staff action at /admin/explore/place_guides."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO. Task #2026 is withdrawn, not re-run: the Phoenix guides town:198 and town:113 can only be compared by a person in https://traversence.com/admin/explore/place_guides (or run 1 undone at https://traversence.com/admin/cluster-tools.php?view=places#replace). Both guides stay as they are; no code merges or edits them. The ticket stays open for a person in the Editor role; nothing goes to Jason and nothing is harmed meanwhile.",
+     "cite": "decisions/0164 R2; CLAUDE.md R7"
+    }
+   ],
+   "session": "st-2489-270101081553"
   }
  ]
 }
