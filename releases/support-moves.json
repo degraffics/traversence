@@ -34332,6 +34332,23 @@
    "verdict": "nogo",
    "sha": "3f9b5f86fd9f5f6b0be712764ae374d07b3ff3447d97fec8527b3af24a24835a",
    "at": "2027-01-01T06:30:59Z"
+  },
+  {
+   "n": 2596,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Tier 4 No-go on recrawl-zip-overwrite (zip sha matches; diffed against mirror 3dca22e: only CrawlerIngest.php and FAQ 2270 change). Passes: is_suppressed and identity steps untouched; existing data unchanged (a stored ZIP middle is still rewritten, so no live hold clears); ListingIdentity::publicPlace reads every stored point first (Guard 2390 fix live), so a kept point of its own on a nation's land still holds and one off the land clears only as it did before any re-crawl; Claims::kind and Landmarks::visible untouched. Fails, one case: a stored point of its own ON a nation's land is now kept when the find brings none. The find brings none exactly when SourceIndex::guard's Nations::pin dropped it (no public place near: 0164 'pins on a nation's land move to a public place', R33), and stored points there exist from unguarded paths (api/ingest.php, IntakeStager: no Nations check). Live replaces that precise point with the ZIP middle (an approx circle); this zip keeps the precise pin and coordinates, which SearchIndex (line 336/399, no nations filter) shows, and test (f) asserts it. A read failure in hasOwnPoint also keeps it. Fix in place, small: keep the stored point only when Nations::at(point) is null with shapes loaded (ListingIdentity::shapesLoaded); on a nation's land, or when shapes/read can't tell, write Nations::pin(point)'s public place if any, else what live writes (the find's point or the ZIP middle); add a recrawl-point case: own point on the land + re-crawl with none = not kept, pair still held. Pre-existing, for its own ticket, not this release: unguarded ingest stores raw points on nations' land and SearchIndex shows them; a point moved off the land to a ZIP middle off it can let a pair clear on its twin's point. Re-send for Tier 4 after the fix.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5ik3R7JFtMEtq68FbA",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3132"
+   ],
+   "evidence": "Gate tier4: No-go. Tier 4 No-go on recrawl-zip-overwrite (zip sha matches; diffed against mirror 3dca22e: only CrawlerIngest.php and FAQ 2270 change). Passes: is_suppressed and identity steps untouched; existing data unchanged (a stored ZIP middle is still rewritten, so no live hold clears); ListingIdentity::publicPlace reads every stored point first (Guard 2390 fix live), so a kept point of its own on a nation's land still holds and one off the land clears only as it did before any re-crawl; Claims::kind and Landmarks::visible untouched. Fails, one case: a stored point of its own ON a nation's land is now kept when the find brings none. The find brings none exactly when SourceIndex::guard's Nations::pin dropped it (no public place near: 0164 'pins on a nation's land move to a public place', R33), and stored points there exist from unguarded paths (api/ingest.php, IntakeStager: no Nations check). Live replaces that precise point with the ZIP middle (an approx circle); this zip keeps the precise pin and coordinates, which SearchIndex (line 336/399, no nations filter) shows, and test (f) asserts it. A read failure in hasOwnPoint also keeps it. Fix in place, small: keep the stored point only when Nations::at(point) is null with shapes loaded (ListingIdentity::shapesLoaded); on a nation's land, or when shapes/read can't tell, write Nations::pin(point)'s public place if any, else what live writes (the find's point or the ZIP middle); add a recrawl-point case: own point on the land + re-crawl with none = not kept, pair still held. Pre-existing, for its own ticket, not this release: unguarded ingest stores raw points on nations' land and SearchIndex shows them; a point moved off the land to a ZIP middle off it can let a pair clear on its twin's point. Re-send for Tier 4 after the fix.",
+   "ticket": 455,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "3f9b5f86fd9f5f6b0be712764ae374d07b3ff3447d97fec8527b3af24a24835a",
+   "at": "2027-01-01T06:31:14Z"
   }
  ]
 }
