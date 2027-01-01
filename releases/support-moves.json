@@ -50497,6 +50497,19 @@
    "key": "sm-agent-job-split",
    "context_k": 60,
    "at": "2027-01-01T15:30:44Z"
+  },
+  {
+   "n": 3777,
+   "event": "record",
+   "kind": "action",
+   "note": "Before numbers (numbers-only live reads of support_tasks, rows kept, nothing deleted). Running tasks at 15:22 UTC (run 53158138170): 8, ids 3000, 2996, 2994, 2969, 2805, 2753, 2732, 2725. Their calls at three moments over one clock tick (runs 53158439633 at 15:25:08, 53158640553 at 15:26:50, 53158836878 at 15:28:31): build jobs confirmed and Running at Batch: 2994 (sent 15:25:16), 2969 (15:03:32), 2805 (13:10:05), 2753 (10:53:55), 2732 (10:22:00), 2725 (10:18:46); 2994 had left Running by 15:28. Session calls 3000 (15:22:07) and 2996 (15:21:24) were sent but not Running. Places held by Batch waits under #572's 90-minute rule: 2, 2, 1 (2994 and 2969, then 2969); unconfirmed build calls: 0. The target after this fix: 0 outside submission. Claim blocker: app/lib/SupportRun.php::inFlight and FAQ 0115-support-queue-six-at-once.md are still claimed by the archived #572 builder (session_01CXLi5hC7mHXSQX8NKN9ra8) until 17:43 UTC though release #965 is live; release-live does not free them (the claim carries no --release). Machinery gap: a claim whose why names a ticket whose release is live and byte-checked is not released by release-live.",
+   "role": "Builder",
+   "session": "session_01CXLi5gh6WFSgaQ4AFzxAwu",
+   "links": [],
+   "evidence": "Before numbers (numbers-only live reads of support_tasks, rows kept, nothing deleted). Running tasks at 15:22 UTC (run 53158138170): 8, ids 3000, 2996, 2994, 2969, 2805, 2753, 2732, 2725. Their calls at three moments over one clock tick (runs 53158439633 at 15:25:08, 53158640553 at 15:26:50, 53158836878 at 15:28:31): build jobs confirmed and Running at Batch: 2994 (sent 15:25:16), 2969 (15:03:32), 2805 (13:10:05), 2753 (10:53:55), 2732 (10:22:00), 2725 (10:18:46); 2994 had left Running by 15:28. Session calls 3000 (15:22:07) and 2996 (15:21:24) were sent but not Running. Places held by Batch waits under #572's 90-minute rule: 2, 2, 1 (2994 and 2969, then 2969); unconfirmed build calls: 0. The target after this fix: 0 outside submission. Claim blocker: app/lib/SupportRun.php::inFlight and FAQ 0115-support-queue-six-at-once.md are still claimed by the archived #572 builder (session_01CXLi5hC7mHXSQX8NKN9ra8) until 17:43 UTC though release #965 is live; release-live does not free them (the claim carries no --release). Machinery gap: a claim whose why names a ticket whose release is live and byte-checked is not released by release-live.",
+   "key": "sm-batch-no-place",
+   "context_k": 110,
+   "at": "2027-01-01T15:31:22Z"
   }
  ]
 }
