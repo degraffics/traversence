@@ -59327,6 +59327,23 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4429,
+   "task": 3384,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: #2584's release job failed because only ReleaseJob.php was attached and the change was too big for one release. The PM ruling (decisions/0184; task #3057) is to re-run #1694 (TRV-20261218-00011) as two releases, not to re-send #2584. Files exist: .github/workflows/pm-task.yml, tools/deciding-pm-tests/r6h_2067_db.php, and app/lib/TaskCall.php (on the live mirror at $SITE_APP/lib). Test baseline: php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\" gives '1 of 13 failed': FAIL 'live: and counts as no failure, incident or help request' (the other 12 ok; the 'No GITHUB_DOCS_TOKEN' lines are env noise). PLAN. Release 1 (release.json ticket 11, files: .github/workflows/pm-task.yml, tools/deciding-pm-tests/r6h_2067_db.php): add the evidence step to pm-task.yml, and make r6h_2067_db.php assert it. Release 2 (release.json ticket 11, files: app/lib/TaskCall.php, plus r6h_2067_db.php only if its asserts change): add the judge kind in TaskCall.php, in the outcome handling (near the outcome() record path at ~line 1931 and the outcome switch at ~2277), so a judge call that is done counts as no failure, incident or help request. That is the exact case the failing assertion checks. Tests: php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\" must end '0 of N failed' in each release (release 1 must not worsen the 1 known fail; release 2 must clear it). Each release has a zip of only byte-different files, plus a release.json with the ticket number.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Two releases, each with release.json ticket 11, are live and byte-checked: release 1 carries pm-task.yml (the evidence step) and r6h_2067_db.php; release 2 carries TaskCall.php (the judge kind). php tools/deciding-pm-tests/r6h_2067_db.php reports 0 of N failed, including the test that a done judge call counts as no failure, incident or help request. #2584 is not re-sent as it stands.",
+     "cite": "task #3057 ruling; decisions/0184-the-support-queue.md"
+    }
+   ],
+   "session": "st-3384-270101191151"
   }
  ]
 }
