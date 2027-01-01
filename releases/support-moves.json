@@ -27208,6 +27208,23 @@
    "run": "53077881033",
    "evidence": "Actions run 53077881033 started (call st-1383-270101024615)",
    "session": "st-1383-270101024615"
+  },
+  {
+   "n": 2046,
+   "task": 1305,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, decisions/0184 \u00a71 and task #1304's result. Category Alert confirmed: raised by the site's own code (build-job-st1247) about its own failure, which 0184 \u00a71's Alert playbook covers (the note of 2026-12-18). Channel System, area config/releases confirmed: the component is the releases/Batch lane (tools/batch/release_job.py, ReleaseJob). Priority 3 (Due) confirmed: no live harm, and the cause is known (the job's file list was under-supplied). Tier 1 confirmed: the fix is to re-run task #1247 with more files, which needs no higher authority. Not done here: the duplicate list from task #1303 (00139, 00146, 00148, 20261226-00003, -00017) is not checked or merged.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (badge: priority plus tier; Diagnosing confirms) and task #1304: cause found, no higher authority needed"
+    }
+   ],
+   "session": "st-1305-270101023925"
   }
  ]
 }
