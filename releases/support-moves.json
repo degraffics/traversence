@@ -25578,6 +25578,23 @@
    "run": "53070930475",
    "evidence": "Actions run 53070930475 started (call st-773-270101014301)",
    "session": "st-773-270101014301"
+  },
+  {
+   "n": 1912,
+   "task": 767,
+   "ticket": 183,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and task 766's result. Category Alert (a failure the site found in itself, 0184 \u00a71) and area config/releases (the releases component raised it) are confirmed. Cause is the Batch job's inputs, not a site fault: the answer was a single CANNOT line because the test file was not among the sources, so ReleaseJob found no FILE or RELEASE blocks. Tier 1 stays: no live harm, no money, no high-risk area. Priority 3 stays: a single unsent job with a known fix. Next: merge into the duplicate group (00106/00108/00129/00133/00135) or re-request the job with tools/release-gate-tests/test_markdelivery_migration.php as a source.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch release job for rel-st754-261225145106 is re-requested with its test file as a source, or this ticket is merged into its duplicate, and no job fails with no FILE or RELEASE blocks for this cause.",
+     "cite": "decisions/0184 \u00a71; task 766 result"
+    }
+   ],
+   "session": "st-767-270101014300"
   }
  ]
 }
