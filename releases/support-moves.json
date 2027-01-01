@@ -37905,6 +37905,22 @@
    "run": "53110576805",
    "evidence": "Actions run 53110576805 started (call st-2469-270101080349)",
    "session": "st-2469-270101080349"
+  },
+  {
+   "n": 2862,
+   "task": 2386,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results. Task #1489 already found the cause: both batch answers (rel-st1299-261230015545, -261231033005) were one-line CANNOT answers, allowed by tools/batch/release_job.py's SYSTEM prompt, because the packet for task #1299 (generic title 'Fix the cause: the crawler assigns only Open hubs') did not match its ticket TRV-20261225-00123 and lacked the files it needed. The retry got the same inputs. The Diagnostic's ADR No-go only says the site cannot tell which decision sets it, naming 0184 (the general support-queue decision), which does not set this failure. The duplicate list is unverified, so I did not close as a duplicate. Running the Diagnostic again would give the same No-go (runs 1-4 identical).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause from #1489: the build job answered CANNOT because its packet for #1299 had a title that did not match its ticket and lacked the files it needed. Fix the packet for the job (tools/batch/release_job.py / ReleaseJob), then re-run #1299 from TRV-20261225-00123. The Diagnostic ADR/duplicate No-go repeats unchanged and is superseded by this."
+    }
+   ],
+   "session": "st-2386-270101080307"
   }
  ]
 }
