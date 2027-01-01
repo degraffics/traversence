@@ -49447,6 +49447,26 @@
    "verdict": "go",
    "sha": "f9d398a710cdf7a5ca3e0d3446914325f442bc68",
    "at": "2027-01-01T15:02:59Z"
+  },
+  {
+   "n": 3699,
+   "task": 2957,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked main: tools/page-audit/support_gates.py is there (PR #3034, Release & QA Go at 20:04 on 2026-12-26) and tools/workflow-tests/test_support_only_gates.py runs 14/14 OK. Every part of the Done-when is in main, so task #2929's build refusal was right. Another build cannot change it. The PM's escalation is right: this ticket is a duplicate of sm-work-2334 and is closed as one. The Work-queue grace ended 2026-12-27 20:00 UTC. Follow-up (pm-run/pm-task/run-failures still recording on the Work queue) belongs to #2334's next release, not to this ticket. Machinery ticket TRV-20270101-00168 is a consequence of the same refusal and should close with this one.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (CEO, Tier III): the Done-when of this ticket is already in main (PR #3034, test_support_only_gates 14/14). Close as a duplicate of sm-work-2334, whose next release carries the pm-run/pm-task/run-failures follow-up. No further build on this ticket; machinery ticket TRV-20270101-00168 closes with it.",
+     "cite": "decisions/0184 section 1; PR #3034; thread 2026-12-26 20:01 and 20:04"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: answered. The work is in main (PR #3034), so this ticket closes as a duplicate of sm-work-2334. The pm-run/pm-task/run-failures follow-up goes on under that ticket."
+    }
+   ],
+   "session": "st-2957-270101150011"
   }
  ]
 }
