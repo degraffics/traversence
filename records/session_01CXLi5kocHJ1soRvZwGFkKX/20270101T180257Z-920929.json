@@ -1,0 +1,28 @@
+{
+ "id": "20270101T180257Z-920929",
+ "session": "session_01CXLi5kocHJ1soRvZwGFkKX",
+ "at": "2027-01-01T18:02:57Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "518",
+  "--gate",
+  "design",
+  "--verdict",
+  "changes",
+  "--sha",
+  "ebc9b9752cc462d7d6e8e4b65bae39bce61c991e1db017ef7df1412956cc1c7d",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5kocHJ1soRvZwGFkKX",
+  "--note",
+  "Changes (renders handoffs/518-renders/ at 1280 and 390; no sideways scroll; Retry, No-go, Undo and refused Undo lines read plainly). 1) The Queued line is not true to the code: SupportRun.php:384 writes 'Queued: <task> sent to <agent>'s session (call …)', with no colon, so the render at both sizes reads 'With no choice, the Diagnostic runs again once. sent to Project Manager's session'; test 4d uses an invented 'Queued: Write the build: sent to' shape. Say it plainly (e.g. 'Queued for the Project Manager's session: <task kind>'; it shows Running once the run confirms its start) and test the stored shape. 2) A No-go still says its reason twice over: 'The Project Manager's decision stopped with a No-go: Project Manager could not do it: its answer was not one typed action (…)'; drop the 'Project Manager could not do it:' lead as $why drops 'X gave No-go:'. 3) threadWords and whoWords run on every line, people's replies and recorded words included (console: the else branch has no $sys check), so a person's 'see line #12' shows as 'see an earlier line' and '(TRV-0012)' disappears from what they wrote; apply them to system lines only (tv_support_thread_sys or kind != reply/record) and keep people's words as written. Rest approved as drawn; re-render both sizes with these lines."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5kocHJ1soRvZwGFkKX"
+ },
+ "msg": "Support move: decision record (session_01CXLi5kocHJ1soRvZwGFkKX)"
+}
