@@ -44972,6 +44972,19 @@
    "verdict": "go",
    "sha": "0f6ec78d4281c473db36aeb3789f01b94aaecc8eb4ce2a7a66dfd20265772ad3",
    "at": "2027-01-01T10:37:40Z"
+  },
+  {
+   "n": 3374,
+   "event": "record",
+   "kind": "result",
+   "note": "Proving request: No-go at check 2, stopped there. Check 1 passed: the session's push to the records branch was accepted through the git proxy (request 20270101T101616Z-e68804, records commit 7a3232b; the tool waited 120 s and printed 'queued 20270101T101616Z-e68804'). Check 2 failed: records-fold.yml never ran (0 runs by 10:39 UTC). Cause: a push event runs the workflow file from the pushed commit's own tree, and records is an orphan branch holding only records/<session>/<id>.json, so 'on: push: branches: [records]' can never fire. The 10:19 and 10:34 schedules didn't run either (a newly added schedule often lags). Not run: steps 2-4 (the hand re-run, the switch-on PR, the 3307 fix). Suggest a change to sm-records-off-main option C: after push_request, the session's tool dispatches records-fold.yml on ref main (POST actions/workflows/records-fold.yml/dispatches, ref main), so only main's workflow runs; putting the workflow on records instead would run the branch's own code with a write token, which 3229 (1) rules out. The request stays queued and lands at the first fold run.",
+   "role": "Builder",
+   "session": "session_01CXLi5jgLT4QS8BQ6TvBJ8w",
+   "links": [],
+   "evidence": "Proving request: No-go at check 2, stopped there. Check 1 passed: the session's push to the records branch was accepted through the git proxy (request 20270101T101616Z-e68804, records commit 7a3232b; the tool waited 120 s and printed 'queued 20270101T101616Z-e68804'). Check 2 failed: records-fold.yml never ran (0 runs by 10:39 UTC). Cause: a push event runs the workflow file from the pushed commit's own tree, and records is an orphan branch holding only records/<session>/<id>.json, so 'on: push: branches: [records]' can never fire. The 10:19 and 10:34 schedules didn't run either (a newly added schedule often lags). Not run: steps 2-4 (the hand re-run, the switch-on PR, the 3307 fix). Suggest a change to sm-records-off-main option C: after push_request, the session's tool dispatches records-fold.yml on ref main (POST actions/workflows/records-fold.yml/dispatches, ref main), so only main's workflow runs; putting the workflow on records instead would run the branch's own code with a write token, which 3229 (1) rules out. The request stays queued and lands at the first fold run.",
+   "key": "sm-records-off-main",
+   "context_k": 60,
+   "at": "2027-01-01T10:39:49Z"
   }
  ]
 }
