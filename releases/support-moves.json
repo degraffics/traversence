@@ -65567,6 +65567,23 @@
     }
    ],
    "session": "st-3602-270101212956"
+  },
+  {
+   "n": 4834,
+   "task": 3503,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Added site/app/lib/BuildFiles.php (slicesFor + given: whole file if it fits the room, else outline with line numbers plus named slices path#Class::method / Class::method / method with doc comment and line numbers; '' if not even the outline fits). SupportRun::sendBuildJob now reads paths also from the task text and request, passes 150000-$total as room and replaces the drop branch with BuildFiles::given (the 150000 total kept). tools/batch/release_job.py SYSTEM prompt now tells the job that an oversized file comes as outline plus slices and must be changed by PATCH blocks. New test tools/batch-tests/build_files_outline.php PASS x11 (incl. real SupportRun.php, 337 KB, fits 150000 as outline plus sendBuildJob slice); php -l clean; batchrun_test.php all passed. Not done here (not in this task's words): ReleaseJob::parse/send PATCH-block handling and the send.py release; shape_test.php fails in DraftCheck line 675 (not touched by this change). Files are in the site mirror and tools, unreleased.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Release: add ReleaseJob PATCH-block handling (old text exactly once, else CANNOT; never a partial file) and ship BuildFiles.php, SupportRun.php, release_job.py and tools/batch-tests/build_files_outline.php with send.py; then re-run #2254",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3503-270101213005"
   }
  ]
 }
