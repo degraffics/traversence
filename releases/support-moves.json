@@ -55475,6 +55475,21 @@
    "evidence": "Order (Project Manager): #568 sm-incoming-new-family goes before #518 sm-thread-words on app/lib/SupportRun.php. #568 is gated and a live harm; #518 is still building. thread-words-518 releases its SupportRun.php claim now and rebuilds it on #568's Live Sync.",
    "ticket": 568,
    "at": "2027-01-01T17:31:01Z"
+  },
+  {
+   "n": 4146,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-market-tests-tv, tests-only PR #3180 head b30b8ff0 (move 2617; my 2614 ruling answered). Checked out the exact head. Diff vs merge-base afc0a933 touches only tools/market-tests: wo-db.php (new), write-order.php, write-order-place.php. Nothing weakened: every $t(...) assertion line is byte-identical before/after (21 and 24). Root socket login, CREATE USER wo, GRANT and SET GLOBAL log_bin_trust_function_creators are gone; both sign in as tv/tv over 127.0.0.1:3306 and make/drop only wo_main and wo_list; wo-db.php exits 2 before any check on a binlog server without trust/SUPER rather than changing the setting. write-order-place's read-back connection moves from root to tv: equivalent, since tv_tenant() reads only @tv_tenant (no user dependence) and tv has SELECT on wo_list. The added KindCheckout::locked stub is a passthrough for live place()'s seat lock (#252). Ran test-db-lock.sh here (apt MariaDB 10.11.14): locked, tv 320 patterns, no global privilege, root locked. On live code (traverse-3way-sync 684e4a27 sync-app): write-order 21 checks 0 failed, write-order-place 24 checks 0 failed, both exit 0; no wo_ databases left after. Broken inputs (copies of live MarketCheckout.php): rollback turned into commit -> write-order 1 failed ('6. nothing half-written'), exit 1; link-ticket GaugeTasks::add removed -> write-order exits 255 at check 7; copyFailed() calls removed -> write-order-place exits 255; tick's copy-held clause dropped -> write-order-place 1 failed ('the order whose copy failed stays waiting past its hold'), exit 1. Not merged.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5ijeMiBj8H1NzwC67e",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for sm-market-tests-tv, tests-only PR #3180 head b30b8ff0 (move 2617; my 2614 ruling answered). Checked out the exact head. Diff vs merge-base afc0a933 touches only tools/market-tests: wo-db.php (new), write-order.php, write-order-place.php. Nothing weakened: every $t(...) assertion line is byte-identical before/after (21 and 24). Root socket login, CREATE USER wo, GRANT and SET GLOBAL log_bin_trust_function_creators are gone; both sign in as tv/tv over 127.0.0.1:3306 and make/drop only wo_main and wo_list; wo-db.php exits 2 before any check on a binlog server without trust/SUPER rather than changing the setting. write-order-place's read-back connection moves from root to tv: equivalent, since tv_tenant() reads only @tv_tenant (no user dependence) and tv has SELECT on wo_list. The added KindCheckout::locked stub is a passthrough for live place()'s seat lock (#252). Ran test-db-lock.sh here (apt MariaDB 10.11.14): locked, tv 320 patterns, no global privilege, root locked. On live code (traverse-3way-sync 684e4a27 sync-app): write-order 21 checks 0 failed, write-order-place 24 checks 0 failed, both exit 0; no wo_ databases left after. Broken inputs (copies of live MarketCheckout.php): rollback turned into commit -> write-order 1 failed ('6. nothing half-written'), exit 1; link-ticket GaugeTasks::add removed -> write-order exits 255 at check 7; copyFailed() calls removed -> write-order-place exits 255; tick's copy-held clause dropped -> write-order-place 1 failed ('the order whose copy failed stays waiting past its hold'), exit 1. Not merged.",
+   "ticket": 490,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b30b8ff0b6e53a5a51afd07c768e02c8595ef97b",
+   "at": "2027-01-01T17:31:49Z"
   }
  ]
 }
