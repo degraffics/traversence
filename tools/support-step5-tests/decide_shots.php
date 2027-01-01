@@ -1,7 +1,7 @@
 <?php
 // #407 r4 sq-decide-407d (0184 §5's note of 2027-01-01; Tier IV move 1961): the pages the design gate reads, from the real code on MariaDB.
 // (1) decide-event: a ticket whose Diagnostic gave No-go: its question line names its runner, the Project Manager's decide task under Resolution tasks.
-// (2) decide-sweep: a ticket stopped before this release, given its decide task by the one-time sweep: the sweep's line with its Undo.
+// (2) decide-sweep: a ticket stopped before this release, given its decide task by the catch-up for stopped checks: its line with its Undo.
 // (3) faq-0180: the FAQ entry as faq.php draws an entry (its loader and styles read from the site's own faq.php), opened. Like its siblings in
 //     app/ui/faq/180-work-queue/ (0170, 0175), it is a staff entry: that folder has no topic.md, so tv_faq_markdown() leaves it off the public page.
 // Writes <out dir>/decide-event.html, decide-sweep.html, faq-0180.html for decide_shots.mjs.

@@ -1,7 +1,7 @@
 {
  "ticket": 407,
  "release": "sq-decide-407d",
- "checked_against": "degraffics/traverse-3way-sync main 936dd0c (Sync: 2027-01-01 02:44 UTC; the three libraries byte-equal to b5afb4c's, where the suites ran), with release 2 (sq-settle-407b, #942) live",
+ "checked_against": "degraffics/traverse-3way-sync main 999d092 (Sync: 2027-01-01 03:08 UTC; the zip's five files byte-equal to 936dd0c's, Sync 02:44 UTC, where the suites ran), with release 2 (sq-settle-407b, #942) live",
  "path": [
   {
    "kind": "manifest",
@@ -82,6 +82,34 @@
   {
    "kind": "library",
    "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:alarm"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toBatch"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideCodes"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:staffWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
   }
  ],
  "data": [
@@ -110,7 +138,7 @@
    "where": "live-code"
   }
  ],
- "data_note": "No migration and no new column or table. A decide task is a support_tasks row (action 'decide', agent Project Manager), made by SupportQueue::addTask on the stop's event or, in the one-time sweep, inserted with addTask's own 'Task added' line and left for SupportRun::sweep to start in the queue's order. The sweep backs up each ticket's row and tasks in support_settle_backup (release 1's ensureBackup; run sq-decide-407d-backlog, rule 'backlog') and writes its marker row (rule 'marker'); each decide task is made in one transaction with the ticket's tasks locked and read again (stillFree, FOR UPDATE, BUSY_SQL) and its Undo line (support_thread.undo_data, type settle_decide: withdraw the task). Tickets move only through the status engine (SupportQueue::apply: closed_duplicate, closed_set, cause_found, escalate). capacity_wait is set to 0 by the existing ran(). Nothing is deleted.",
+ "data_note": "No migration and no new column or table. A decide task is a support_tasks row (action 'decide', agent Project Manager), made by SupportQueue::addTask on the stop's event or, in the one-time sweep, inserted with addTask's own 'Task added' line and left for SupportRun::sweep to start in the queue's order. The catch-up for stopped checks (standing since the CTO's No-go, move 2057) reads LIMIT tickets a clock run past its cursor (support_settle_backup rule 'cursor', run sq-decide-407d-backlog, wrapping as release 1's 'settle' and 'work' cursors), backs each ticket's row and tasks up once before its decide task is made (rule 'backlog') and keeps its count (rule 'count'); a ticket that ever had a decide task is not read again, so an Undo holds; each decide task is made in one transaction with the ticket's tasks locked and read again (stillFree, FOR UPDATE, BUSY_SQL) and its Undo line (support_thread.undo_data, type settle_decide: withdraw the task). Tickets move only through the status engine (SupportQueue::apply: closed_duplicate, closed_set, cause_found, escalate). capacity_wait is set to 0 by the existing ran(). Nothing is deleted.",
  "reuse": [
   "app/lib/SupportSettle.php:stillFree",
   "app/lib/SupportSettle.php:undoLineIn",
@@ -127,7 +155,8 @@
   "app/lib/SupportRun.php:startReady",
   "app/lib/SupportQueue.php:addTask",
   "app/lib/SupportQueue.php:apply",
-  "app/lib/SupportQueue.php:line"
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportSettle.php:cursor"
  ],
  "new": [
   {
@@ -195,6 +224,29 @@
      "app/ui/faq/180-work-queue/0040-support-task-states.md:1 the task states (unchanged)"
     ]
    }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:staffWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "staffWords",
+     "record numbers out of staff text",
+     "Question to",
+     "stops: "
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/support-ticket-console.php:539 tv_support_ticket_page: #2563's title lines rewritten in people's words on the thread row, the raw line kept behind the ▾ (the pattern followed)",
+     "deliveries/admin-words-1503.json: release #941, record numbers out of staff text (the PM's design move 2078 cites it)"
+    ],
+    "none": "no helper that names a task by its kind or shortens a stopped task's question line, in decisions/, tools/ or the live mirror"
+   }
   }
  ],
  "done_when": [
@@ -203,7 +255,7 @@
    "account": "executive",
    "width": 1280,
    "element": "a ticket in Diagnosing whose Diagnostic gave No-go, its Resolution tasks and thread",
-   "expected": "within an hour of Live, the ticket shows one Project Manager task 'Decide the Diagnostic's No-go on task #N', Queued in line or sent, and the thread's sweep line 'Decide task #M made for task #N' with its Undo; the tickets waiting on 'the Diagnostic gave No-go' with no such task fall to 0",
+   "expected": "within an hour of Live, the ticket shows one Project Manager task 'Decide the Diagnostic's No-go: … choose one: Close as a duplicate (with its link) · Close, already set (with its source) · Cause found · Escalate', Queued in line or sent, and its question line 'The Diagnostic stopped: run it again, change it, or withdraw it? …' with the run's details behind its ▾, and the catch-up's line 'The Project Manager's decision task was made for the stopped Diagnostic …' with its Undo; the tickets waiting on 'the Diagnostic gave No-go' with no such task fall to 0",
    "stage": "Verify",
    "tool": "live-read:support"
   },
@@ -212,7 +264,7 @@
    "account": "executive",
    "width": 390,
    "element": "a ticket in Diagnosing whose Diagnostic gave No-go, its Resolution tasks and thread",
-   "expected": "within an hour of Live, the ticket shows one Project Manager task 'Decide the Diagnostic's No-go on task #N', Queued in line or sent, and the thread's sweep line 'Decide task #M made for task #N' with its Undo; the tickets waiting on 'the Diagnostic gave No-go' with no such task fall to 0",
+   "expected": "within an hour of Live, the ticket shows one Project Manager task 'Decide the Diagnostic's No-go: … choose one: Close as a duplicate (with its link) · Close, already set (with its source) · Cause found · Escalate', Queued in line or sent, and its question line 'The Diagnostic stopped: run it again, change it, or withdraw it? …' with the run's details behind its ▾, and the catch-up's line 'The Project Manager's decision task was made for the stopped Diagnostic …' with its Undo; the tickets waiting on 'the Diagnostic gave No-go' with no such task fall to 0",
    "stage": "Verify",
    "tool": "live-read:support"
   }
