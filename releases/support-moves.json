@@ -56578,6 +56578,33 @@
    "run": "53177152543",
    "evidence": "Actions run 53177152543 started (call st-2553-270101180018)",
    "session": "st-2553-270101180018"
+  },
+  {
+   "n": 4232,
+   "task": 3016,
+   "ticket": 533,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #2549's result. The open question is task #2548's stop: the ADR check was 'open, for the ADR manager' (0184 is the only candidate and it governs the queue, not the crawler), and the duplicate check was no-go against 00139/00146/00148/00017/00051. The cause is known from #2549: release job rel-st2539 got only app/admin/manifests.php, so the crawler task had no source to work from. The job's prompt is not at fault. The job also reported that #2539's Done-when landed in PR #3034 and that the crawler task was withdrawn as unrelated. Nothing needs Jason (Tier I).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2548 stopped on a duplicate no-go and an open ADR check that names only 0184; neither needs a re-run. Withdraw #2548. The cause is recorded by #2549: the build task named no crawler source file, so release_job.py is not to be changed. Do not re-run #2539 unless a new ticket names the crawler hub-assignment source, its tests, and which Open rule changes. Otherwise it stays withdrawn. The remaining step is to confirm category and area (#2550), then merge this ticket into the earliest of its duplicates or close it as a duplicate.",
+     "cite": "task #2549 result; decisions/0184 (support queue); CLAUDE.md R3, R20"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2548,
+     "reason": "Answered by ruling: the cause is known (#2549) and the duplicate check names the tickets to merge into; re-running the ADR check would return the same result."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The cause is recorded (no crawler source in the job packet); the ticket is merged into or closed as a duplicate of its earlier twins; no code change is made to release_job.py.",
+     "cite": "task #2549 result"
+    }
+   ],
+   "session": "st-3016-270101175635"
   }
  ]
 }
