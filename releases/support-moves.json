@@ -33840,6 +33840,23 @@
    "run": "53099271906",
    "evidence": "Actions run 53099271906 started (call st-2165-270101061505)",
    "session": "st-2165-270101061505"
+  },
+  {
+   "n": 2561,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-main-tests-2, PR #3129 head a4eca298 (pm-run.yml and 11 test files). Nothing was weakened. (1) test_support_verify_ticket's FakeGH.artifact now returns live-read.tgz.enc, sealed to a test LIVE_READ_KEY, the way sealed-upload makes it, not a plain zip; the assertions are unchanged. 19 passed; on main 1 failed. test_donewhen_whole: 10 passed; on main 1 failed. (2) test_session_hooks' unittest.main() moved from mid-file to the end, so the classes after it now run as a script too: 43 passed on both. (3) test_workflow_env_2067 is stricter. It guards every workflow and every composite action under .github/actions/**. SAFE is narrowed to github.run_id, run_number, sha, repository, server_url and event_name, runner.*, job.status and needs.*.result, all set by GitHub in a fixed form or as an enum. The old list also let through github.workflow (free text), repository_owner, run_attempt, strategy.*, services and any matrix.*. A matrix value now passes only when the job's matrix is a literal list of numbers. My probe: it flags 26 places on the pre-#3128 copies of the 6 workflows #3128 fixed (pm-run 15, release-send 4, support-live-read 4, and one each in claims-on-live, support-task and rules-registry), and 0 now. 7 passed; on main 3. (4) 7 test scripts keep their checks, add a pytest test_all_checks_pass asserting F == 0, and call sys.exit only under __main__. As scripts they still exit 0 on a pass, and pytest now collects them (1 test each, where main collected none). pm-run.yml: matrix.b, g and p go into job-level env (BATCH_N, GROUP_N, PLAN_N; the matrix context is available there) and are read as ${VAR} in every run: script, with the same commands otherwise. No inline matrix expression is left in a run:. The YAML parses. pm-run can't be run here: it needs GitHub and the secrets.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3129"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-main-tests-2, PR #3129 head a4eca298 (pm-run.yml and 11 test files). Nothing was weakened. (1) test_support_verify_ticket's FakeGH.artifact now returns live-read.tgz.enc, sealed to a test LIVE_READ_KEY, the way sealed-upload makes it, not a plain zip; the assertions are unchanged. 19 passed; on main 1 failed. test_donewhen_whole: 10 passed; on main 1 failed. (2) test_session_hooks' unittest.main() moved from mid-file to the end, so the classes after it now run as a script too: 43 passed on both. (3) test_workflow_env_2067 is stricter. It guards every workflow and every composite action under .github/actions/**. SAFE is narrowed to github.run_id, run_number, sha, repository, server_url and event_name, runner.*, job.status and needs.*.result, all set by GitHub in a fixed form or as an enum. The old list also let through github.workflow (free text), repository_owner, run_attempt, strategy.*, services and any matrix.*. A matrix value now passes only when the job's matrix is a literal list of numbers. My probe: it flags 26 places on the pre-#3128 copies of the 6 workflows #3128 fixed (pm-run 15, release-send 4, support-live-read 4, and one each in claims-on-live, support-task and rules-registry), and 0 now. 7 passed; on main 3. (4) 7 test scripts keep their checks, add a pytest test_all_checks_pass asserting F == 0, and call sys.exit only under __main__. As scripts they still exit 0 on a pass, and pytest now collects them (1 test each, where main collected none). pm-run.yml: matrix.b, g and p go into job-level env (BATCH_N, GROUP_N, PLAN_N; the matrix context is available there) and are read as ${VAR} in every run: script, with the same commands otherwise. No inline matrix expression is left in a run:. The YAML parses. pm-run can't be run here: it needs GitHub and the secrets.",
+   "key": "sm-main-tests-2",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "a4eca2981b8446bdf3b113e2b8ce4b6c594a7fcb",
+   "at": "2027-01-01T06:17:21Z"
   }
  ]
 }
