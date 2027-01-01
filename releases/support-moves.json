@@ -45079,6 +45079,23 @@
    "run": "53126961905",
    "evidence": "Actions run 53126961905 started (call st-2740-270101104030)",
    "session": "st-2740-270101104030"
+  },
+  {
+   "n": 3383,
+   "task": 2740,
+   "ticket": 450,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the duplicate check's No-go lists possible duplicates; task #2041 found the cause (job rel-st2033 answered CANNOT; #2033 is the same stray task as #1614/#1722) and ruling #2507 names tickets 408 (TRV-20261231-00038) and 429 (TRV-20270101-00017), both Resolving in releases/support-numbers.json. The ADR line is only 'open, for the ADR manager' (0184 is the queue itself, nothing sets this). So close as a duplicate of TRV-20261231-00038.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "TRV-20261231-00038",
+     "reason": "Same alert for the same stray task #2033 (#1614/#1722); cause found in task #2041, no fault in ReleaseJob or the Batch lane; the parent Done-when is met on main (PR #3034)."
+    }
+   ],
+   "session": "st-2740-270101104030"
   }
  ]
 }
