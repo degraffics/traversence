@@ -63499,6 +63499,28 @@
    "run": "53197339380",
    "evidence": "Actions run 53197339380 started (call st-3565-270101204639)",
    "session": "st-3565-270101204639"
+  },
+  {
+   "n": 4708,
+   "task": 3560,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: 6 build-job No-gos (#1990, #2703, #2725, #2732, #3367) all CANNOT. Cause: SupportRun::sendBuildJob sends only files named in Done tasks' evidence, capped at 150000 bytes total; app/lib/SupportQueue.php is 279101 bytes, so it is never given, and every build task routes to the Batch job (SupportRun.php:323). Repeating the build task fails the same way; release_job.py's CANNOT rule is correct. Fix: a plan session writes a handoffs/ plan with the exact excerpts, and the build task then names that plan.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided here: do not re-send the build as it stands. A plan task first writes handoffs/rolling-batch-plan.md (under 12000 chars): the current SupportIntake::runApproved body, the SupportQueue/ControlLog method signatures it needs (open, addTask, line, merge, ensure), the support_tickets/control_gauge_tasks columns, the support-intake-map.json first_batch/rolling_ids shape, and the four Done-when checks. Its evidence names that file and app/lib/SupportIntake.php, app/scripts/support_tick.php, app/lib/ControlLog.php, app/data/support-intake-map.json (SupportQueue.php is over the job size limit and is given only as excerpts). Then one build task builds the rolling batch plus tools/support-step5-tests/rolling.php and the dated 0184 note. release_job.py is unchanged.",
+     "cite": "app/lib/SupportRun.php sendBuildJob (150000-byte limit; only evidence-named files); SupportQueue.php is 279101 bytes; tasks #2703, #2725, #2732, #3367 results"
+    },
+    {
+     "type": "task_add",
+     "task": "Write handoffs/rolling-batch-plan.md (under 12000 chars) with the excerpts the build needs: the current SupportIntake::runApproved body; signatures of SupportQueue open, addTask, line, merge, ensure and ControlLog; the support_tickets and control_gauge_tasks columns; the app/data/support-intake-map.json first_batch/rolling_ids shape; the four Done-when checks. In your evidence name the plan file and app/lib/SupportIntake.php, app/scripts/support_tick.php, app/lib/ControlLog.php, app/data/support-intake-map.json.",
+     "action": "plan",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3560-270101204259"
   }
  ]
 }
