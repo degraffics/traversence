@@ -44753,6 +44753,23 @@
    "run": "53125751174",
    "evidence": "Actions run 53125751174 started (call st-2042-270101102908)",
    "session": "st-2042-270101102908"
+  },
+  {
+   "n": 3359,
+   "task": 2042,
+   "ticket": 450,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet and decisions/0184 \u00a71 (line 28: category confirmed in Diagnosing; line 79: Alert = system-raised notice). Category Alert and area config/releases stand (raised by the site's own build-job record build-job-st2033). Tier I stands: task #2041 found the cause (job rel-st2033 answered CANNOT twice, the answer release_job.py's SYSTEM prompt gives when sources are not enough; #2033 is the same stray task as #1614/#1722, not a real fault), so the Batch lane and ReleaseJob work as designed and no higher authority is needed. Priority: the ticket shows Urgent only because the Incoming clock ran out (240 of 240 min); on substance it is Routine (no live harm, duplicate of tickets 408 and 429); no set_field exists for priority, so it is left to the clock and the resolution. Not confirmed: the ADR manager's check (task #2040) is still No-go, the duplicate merge into 408/429 is for the ticket's escalation answer (task #2507).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier is the 0180 tier of whoever holds authority); task #2041 result: cause found, no fault in ReleaseJob or the Batch lane"
+    }
+   ],
+   "session": "st-2042-270101102908"
   }
  ]
 }
