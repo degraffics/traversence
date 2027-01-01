@@ -2,19 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "app/lib/Journeys.php",
-   "functions": [
-    "canMove"
-   ],
-   "kind": "add",
-   "session": "session_01CXLi5ioW2p5F2Pf1FUpWKM",
-   "why": "#555 \u00b7 #555: the Journey workflow's moves through Access, for the admin's Journeys page",
-   "since": "2027-01-01T10:48:09Z",
-   "expires": "2027-01-01T14:48:09Z",
-   "release": "",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportQueue.php",
    "functions": [
     "derive"
@@ -84,8 +71,8 @@
    "session": "session_01CXLi5iC1LBDgkCAkkjm6yz",
    "why": "#575 \u00b7 sm-close-then-done (move 3568): a task whose own action closes its ticket ends Done, every task kind",
    "since": "2027-01-01T14:24:41Z",
-   "expires": "2027-01-01T18:24:41Z",
-   "release": "",
+   "expires": "2027-01-01T18:57:19Z",
+   "release": "sm-close-then-done.zip",
    "callers": {}
   },
   {
@@ -95,12 +82,26 @@
    "session": "session_01CXLi5iC1LBDgkCAkkjm6yz",
    "why": "#575 \u00b7 sm-close-then-done: end task 2675 by code",
    "since": "2027-01-01T14:25:57Z",
-   "expires": "2027-01-01T18:25:57Z",
-   "release": "",
+   "expires": "2027-01-01T18:57:19Z",
+   "release": "sm-close-then-done.zip",
    "callers": {}
   }
  ],
  "lapsed": [
+  {
+   "path": "app/lib/Journeys.php",
+   "functions": [
+    "canMove"
+   ],
+   "kind": "add",
+   "session": "session_01CXLi5ioW2p5F2Pf1FUpWKM",
+   "why": "#555 \u00b7 #555: the Journey workflow's moves through Access, for the admin's Journeys page",
+   "since": "2027-01-01T10:48:09Z",
+   "expires": "2027-01-01T14:48:09Z",
+   "release": "",
+   "callers": {},
+   "lapsed": "2027-01-01T14:57:19Z"
+  },
   {
    "path": "app/admin/support-ticket-console.php",
    "functions": [],
@@ -798,28 +799,6 @@
    "expires": "2026-12-26T10:26:52Z",
    "release": "support-site-share-display-2538.zip",
    "callers": {},
-   "lapsed": "2026-12-26T10:49:03Z"
-  },
-  {
-   "path": "app/lib/SiteShare.php",
-   "functions": [
-    "forTickets",
-    "summary"
-   ],
-   "kind": "change",
-   "session": "session_01CXLi5joPN3vo62VqSd7B9Y",
-   "why": "#2538 \u00b7 #2538 site share display",
-   "since": "2026-12-26T06:05:18Z",
-   "expires": "2026-12-26T10:26:52Z",
-   "release": "support-site-share-display-2538.zip",
-   "callers": {
-    "forTickets": [
-     "website/api/site-share.php"
-    ],
-    "summary": [
-     "website/api/site-share.php"
-    ]
-   },
    "lapsed": "2026-12-26T10:49:03Z"
   }
  ],
