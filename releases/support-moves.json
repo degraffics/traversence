@@ -40255,6 +40255,35 @@
    "ticket": 530,
    "context_k": 60,
    "at": "2027-01-01T08:56:47Z"
+  },
+  {
+   "n": 3033,
+   "task": 2559,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix + re-run, Tier I). Cause (task #1682, confirmed in tools/batch/release_job.py): job() and the --files argparse default [] let a job be built with no source files, so the model can only answer CANNOT (input ~1.5k tokens = system prompt alone); ReleaseJob::cannot/send (app/lib/ReleaseJob.php:12,70) already treats CANNOT as a hand-off and does not resend it, so the 'failed twice' is the builder sending the same empty job. Changes: (1) tools/batch/release_job.py: in job() raise ValueError('a release job needs its source files') when files is empty (or all blank), and make --files nargs='+' required so the CLI refuses too; keep everything else byte-identical. (2) New test tools/batch/test_release_job_files.py: job(1,'x','p',[]) raises; job(1,'x','p',['app/lib/GaugeTasks.php']) returns files intact, system prompt and id unchanged (fails on old code). Run: python3 tools/batch/test_release_job_files.py. (3) Check the site's caller that builds jobs for a support Work ticket (SupportRun/BatchRun; handoffs/2523-release/files) passes the task's named files and, on an empty list, opens a session-build task instead of a batch job (a failure also opened as SupportIntake::receive event, per the door rule). (4) Data step, no code: re-run task #1652 (TRV-20261225-00047) with files app/lib/GaugeTasks.php, app/lib/SupportRun.php, app/lib/SupportQueue.php. Tests name: test_release_job_files.py plus existing tools/batch/test_batch_*.py must still pass. Not duplicates: the five listed tickets are separate tasks' failures of the same class; they get the same re-run once (1) ships. R5: ticks a live harm (build lane failing on its own tickets).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "release_job.py refuses a job with no source files (test_release_job_files.py passes, existing batch tests pass) and task #1652 is re-run with GaugeTasks.php, SupportRun.php and SupportQueue.php and produces a release.",
+     "cite": "task #1682 cause; tools/batch/release_job.py; app/lib/ReleaseJob.php send()"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix: make release_job.py refuse an empty files list, add tools/batch/test_release_job_files.py, and check the site caller routes an empty list to a session build",
+     "action": "build",
+     "agent": "Senior Developer"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1652 (TRV-20261225-00047) with --files app/lib/GaugeTasks.php app/lib/SupportRun.php app/lib/SupportQueue.php once the fix ships",
+     "action": "run",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2559-270101085424"
   }
  ]
 }
