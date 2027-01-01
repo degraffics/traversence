@@ -61248,6 +61248,28 @@
    "run": "53190510358",
    "evidence": "Actions run 53190510358 started (call st-3492-270101194956)",
    "session": "st-3492-270101194956"
+  },
+  {
+   "n": 4555,
+   "task": 3484,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet/thread: build job failed 4 times (#2197,#3140,#3177) with the same CANNOT; cause is the job packet not carrying the file text (machinery tickets TRV-20270101-00196 and -00200). Confirmed tools/release-gate-tests/test_markdelivery_migration.php line 14 still strips only Database.php and Releases.php; the one-line fix is not yet made. Nothing new is set (test repair, Tier II, no money); decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run the build job a fourth time: it cannot see the test file. The work is the one-line fix (add \"require_once __DIR__ . '/DocsRepo.php';\" to the line-14 strip list of tools/release-gate-tests/test_markdelivery_migration.php), made by hand as an expedited machinery fix and sent as a release; the packet fix stays on TRV-20270101-00200.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site; expedited machinery fixes); decisions/0184; tasks #3178, #3192"
+    },
+    {
+     "type": "task_add",
+     "task": "Make the one-line fix by hand: add require_once __DIR__ . '/DocsRepo.php'; to the str_replace strip list on line 14 of tools/release-gate-tests/test_markdelivery_migration.php, prove with php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP (only ok lines), send as a release naming this ticket.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3484-270101194608"
   }
  ]
 }
