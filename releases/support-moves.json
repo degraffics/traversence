@@ -68151,6 +68151,21 @@
    "run": "53217962704",
    "evidence": "Actions run 53217962704 started (call st-3716-270101234246)",
    "session": "st-3716-270101234246"
+  },
+  {
+   "n": 5023,
+   "task": 3409,
+   "ticket": 626,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: support move 4485 (task #3081, session st-3081-270101192855) on TRV-20270101-00132 was refused at task_done because TRV-20270101-00132 was already Closed when the session's result arrived (packet request text; commits 5f6e6cbac started / e34dcf65a done for st-3081 exist in git, so the work ran and only the late task_done was rejected). Not a code fault in the queue: a result landing after a ticket closes is refused by design. No data lost; no other ticket's state is affected. Nothing to re-apply on a closed ticket. Category Alert / area dashboard/support confirmed; tier 1 stands.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosed: move 4485 was refused only because TRV-20270101-00132 was already Closed when task #3081 reported done. The work ran (st-3081 started and done commits exist). Nothing to re-record; this alert can close."
+    }
+   ],
+   "session": "st-3409-270101233945"
   }
  ]
 }
