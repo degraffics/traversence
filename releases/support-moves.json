@@ -40891,6 +40891,23 @@
    "run": "53117264793",
    "evidence": "Actions run 53117264793 started (call st-2594-270101090822)",
    "session": "st-2594-270101090822"
+  },
+  {
+   "n": 3078,
+   "task": 2594,
+   "ticket": 423,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change. Cause (task #1712, #2412): both batch answers were release_job.py's designed one-line CANNOT because the job's packet named the wrong file (app/admin/manifests.php); tools/batch/release_job.py and the Batch lane worked as designed. The real fix for #1689 is already in main: no_ticket_note and the once-per-head session_tell in tools/page-audit/merge_reviewed.py (verified present at lines 104 and 149), test tools/workflow-tests/test_merge_reviewed_pr.py (PR #3084). Files changed: none. Tests: the existing test_merge_reviewed_pr.py covers it. Remaining: check TRV-20261226-00091 against PR #3084 and close it as already fixed; do not re-send the job unchanged.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No release is needed: TRV-20261226-00091 (task #1689) is confirmed fixed by PR #3084 (tools/page-audit/merge_reviewed.py no_ticket_note, test tools/workflow-tests/test_merge_reviewed_pr.py passes) and closed as already fixed; the failed build job is not re-sent unchanged.",
+     "cite": "tasks #1712 and #2412 results; tools/page-audit/merge_reviewed.py lines 104 and 149"
+    }
+   ],
+   "session": "st-2594-270101090822"
   }
  ]
 }
