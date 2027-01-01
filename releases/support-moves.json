@@ -36044,6 +36044,23 @@
    "run": "53105639625",
    "evidence": "Actions run 53105639625 started (call st-2338-270101071542)",
    "session": "st-2338-270101071542"
+  },
+  {
+   "n": 2723,
+   "task": 2337,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code or data change in this ticket. Files: none changed; tools/batch/release_job.py and ReleaseJob stay as is (its SYSTEM prompt's designed CANNOT: exit fired correctly, per #1297/#2334; covered by tools/releases-tests/test_release_job_cannot.php). The fix is task #2336: rebuild #1249's packet on TRV-20261225-00125 (reconcile its stated cause 'crawler assigns only Open hubs' with the release-7 scope; include the crawler hub-assignment files, or split release 7 so SupportQueue.php and support-ticket-console.php fit ~45k input) and re-run; never resend identical inputs. Tests: the ones #1249 names, plus test_release_job_cannot.php unchanged. Done-when set below.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1249 on TRV-20261225-00125 has been re-run with a corrected packet (its stated cause reconciled with its scope, and the files that scope names supplied or the release split to fit) and produced a release that passes its named tests; no build job ends in CANNOT for missing files; release_job.py unchanged.",
+     "cite": "tasks #1297, #2334 results; decisions/0184"
+    }
+   ],
+   "session": "st-2337-270101071443"
   }
  ]
 }
