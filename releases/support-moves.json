@@ -59512,6 +59512,22 @@
    "run": "53186928394",
    "evidence": "Actions run 53186928394 started (call st-2626-270101192000)",
    "session": "st-2626-270101192000"
+  },
+  {
+   "n": 4441,
+   "task": 3382,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3377 No-go (CANNOT) \u2014 GaugeTasks.php is 171542 bytes, over SupportRun::sendBuildJob's 150000-byte limit and the job's 32000 max_tokens; SupportRun.php is also omitted. Same cause as #3376, already found (move cause_found, ticket now Evaluating). A re-run gets the same answer, so cause found, not a rerun.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch build job cannot carry GaugeTasks.php (171KB > 150000-byte packet limit, >32000 max_tokens); same cause as #3376. The fix must be built by a machinery-fix session through send.py, and the packet limit handled at its cause."
+    }
+   ],
+   "session": "st-3382-270101191440"
   }
  ]
 }
