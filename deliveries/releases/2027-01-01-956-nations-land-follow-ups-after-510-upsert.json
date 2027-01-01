@@ -6,42 +6,50 @@
     "zip": "nations-guard-537.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 09:53:36",
     "staged_at": "2027-01-01 09:53:38",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 09:53:44",
+    "live_at": "2027-01-01 09:53:44",
     "files": {
         "app/lib/CrawlerIngest.php": {
             "sha": "e541ed9c455a851e284d8c5d31f1161ccfc6c718e189f261f865724349186614",
             "size": 42930,
-            "live_was": "8b473b20b57f33cf476dbdd14243e3217fc7820024c44e8ef4bd315ca5778dd7"
+            "live_was": "8b473b20b57f33cf476dbdd14243e3217fc7820024c44e8ef4bd315ca5778dd7",
+            "existed": true,
+            "old_sha": "8b473b20b57f33cf476dbdd14243e3217fc7820024c44e8ef4bd315ca5778dd7"
         },
         "app/lib/Nations.php": {
             "sha": "353370378e494e04eae090dd80b08ae39384f7d3b69c7f28a20304a4f13220c1",
             "size": 46434,
-            "live_was": "2b506092d5216c072c2999a50b2e506c7c118130efa15670d39a6b93d62ce295"
+            "live_was": "2b506092d5216c072c2999a50b2e506c7c118130efa15670d39a6b93d62ce295",
+            "existed": true,
+            "old_sha": "2b506092d5216c072c2999a50b2e506c7c118130efa15670d39a6b93d62ce295"
         },
         "website/admin/nations.php": {
             "sha": "536a491964ff11b47c4fbcd3c58cb0b879b314ba78a4855c686413cec23a77dd",
             "size": 21292,
-            "live_was": "07316e3ff5fe8fdb5c0b058704f52e17c66a15d68c08acd75a329ef214770adb"
+            "live_was": "07316e3ff5fe8fdb5c0b058704f52e17c66a15d68c08acd75a329ef214770adb",
+            "existed": true,
+            "old_sha": "07316e3ff5fe8fdb5c0b058704f52e17c66a15d68c08acd75a329ef214770adb"
         },
         "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md": {
             "sha": "fa0696c5596acdd15aba170a18d99f9dd141f5559160e97994c1e36e1b5ee555",
             "size": 963,
-            "live_was": "c15146964647fd3185a4ff6a4469960421eec5cfe2215262910e7d05b619fa91"
+            "live_was": "c15146964647fd3185a4ff6a4469960421eec5cfe2215262910e7d05b619fa91",
+            "existed": true,
+            "old_sha": "c15146964647fd3185a4ff6a4469960421eec5cfe2215262910e7d05b619fa91"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T09:53:40+00:00",
+        "where": "live",
+        "at": "2027-01-01T09:53:48+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -57,21 +65,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "1 endpoint and admin file keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +89,21 @@
             "at": "2027-01-01T09:53:40+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T09:53:44+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T09:53:44+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T09:53:47+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
