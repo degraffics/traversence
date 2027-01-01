@@ -54280,6 +54280,1291 @@
    "verdict": "go",
    "sha": "e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a",
    "at": "2027-01-01T17:00:17Z"
+  },
+  {
+   "n": 4057,
+   "task": 3175,
+   "ticket": 493,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked live mirror app/lib/SupportRun.php sendBuildJob (line ~1485): each file named in earlier task results is put in the build job's prompt only while the running total stays under 150000 bytes; otherwise the prompt says '(path is not given: the job is at its size limit; say CANNOT...)'. app/lib/SupportQueue.php is 279101 bytes and Scheduler.php 73221 bytes, so SupportQueue.php can never fit and the job answers CANNOT (task #2246 failed twice). Fix = a code fix, no data fix or setting. PLAN: (1) app/lib/SupportRun.php sendBuildJob: when a file is over the remaining budget, give a slice instead of dropping it: the file's outline (each class/const/function signature with line numbers) plus full bodies for any path#Class::method the plans name, trimmed to the remaining budget; the prompt says it is an outline/slice and that the job may name more slices in a CANNOT line. (2) Add a helper SupportRun::fileSlice(string $txt, array $wanted, int $budget): string (pure, PHP 8.0). (3) Order files smallest first so small files are whole, and keep the 150000 total. (4) tools/batch/release_job.py: no change needed beyond its SYSTEM text in app/data/release-job-system.txt, which gets one line saying an outline may be given and FILE blocks must be whole-file only for files given whole (a change to an outline-only file is sent as a path#Class::method replacement, or CANNOT). Decide with the builder whether the release job can apply method-level replacements; if not, that step is the task's open point. TESTS: extend tools/support-step5-tests/build_place.php: an oversize file gives an outline and the named method body, not the 'not given' line; a small file stays whole; the total stays at or under 150000; no_dead_ends.php keeps SYSTEM and release-job-system.txt in step. Then re-run task #1034 on TRV-20261218-00007 / task #2246 from its ticket. Merge the related duplicates under this fix (per the #2752 ruling).",
+   "actions": [],
+   "session": "st-3175-270101165826"
+  },
+  {
+   "n": 4058,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3178 ready for gates (R&Q build, CTO tier4) on head 4c9408c92f422362036ac54d6a43f66f4dc03bb9: live-read.yml 'Sign in (one run at a time)' step (turn behind earlier runs' sign-in steps via the GitHub API, actions: read; no job concurrency, 3533 kept), state kept in runner.temp off the sealed artifact; staffIn stops at 'Too many tries' and names its wait; bounded back-off (3 tries, 1080 s) else CHECK FAIL sign-in throttled. test_live_read_concurrency.py 14 pass. What the system learned: a job concurrency group can't serialize parallel runs (it cancels all but one pending), so a turn has to be read from the runs' own steps.",
+   "role": "Builder",
+   "session": "session_01CXLi5iDyAPPVDJpMGSsnPd",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3178"
+   ],
+   "evidence": "PR #3178 ready for gates (R&Q build, CTO tier4) on head 4c9408c92f422362036ac54d6a43f66f4dc03bb9: live-read.yml 'Sign in (one run at a time)' step (turn behind earlier runs' sign-in steps via the GitHub API, actions: read; no job concurrency, 3533 kept), state kept in runner.temp off the sealed artifact; staffIn stops at 'Too many tries' and names its wait; bounded back-off (3 tries, 1080 s) else CHECK FAIL sign-in throttled. test_live_read_concurrency.py 14 pass. What the system learned: a job concurrency group can't serialize parallel runs (it cancels all but one pending), so a turn has to be read from the runs' own steps.",
+   "key": "sm-liveread-concurrency",
+   "context_k": 95,
+   "at": "2027-01-01T17:02:33Z"
+  },
+  {
+   "n": 4059,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 8e564d517e2f02a0ecc735273d1f59a5a318008c for PR #3175 sm-token-cache-0600.zip (sha256 6553b433f79225760b04c40805e490859bf1886acb3aaca131b7611d61c8c426): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 8e564d517e2f02a0ecc735273d1f59a5a318008c for PR #3175 sm-token-cache-0600.zip (sha256 6553b433f79225760b04c40805e490859bf1886acb3aaca131b7611d61c8c426): send.py passed; merging.",
+   "ticket": 570,
+   "at": "2027-01-01T17:03:15Z"
+  },
+  {
+   "n": 4060,
+   "task": 3179,
+   "ticket": 493,
+   "event": "started",
+   "call": "st-3179-270101170301",
+   "run": "53170189125",
+   "evidence": "Actions run 53170189125 started (call st-3179-270101170301)",
+   "session": "st-3179-270101170301"
+  },
+  {
+   "n": 4061,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3175 sm-token-cache-0600.zip (sha256 6553b433f79225760b04c40805e490859bf1886acb3aaca131b7611d61c8c426): sm-token-cache-0600.zip is in main (8e564d517, PR #3175), run https://github.com/degraffics/traversence/actions/runs/53169170916.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3175 sm-token-cache-0600.zip (sha256 6553b433f79225760b04c40805e490859bf1886acb3aaca131b7611d61c8c426): sm-token-cache-0600.zip is in main (8e564d517, PR #3175), run https://github.com/degraffics/traversence/actions/runs/53169170916.",
+   "ticket": 570,
+   "at": "2027-01-01T17:03:39Z"
+  },
+  {
+   "n": 4062,
+   "task": 2268,
+   "ticket": 494,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 20-line thread, 3 earlier results). Category Alert confirmed: raised by the site's own code (support move 2644, task #1878 on TRV-20261226-00093, refused because a Diagnostic decide task needs one typed action closed_duplicate with a cite); 0184 \u00a71 makes a self-found failure an Alert. Area dashboard/support confirmed (support-queue component). Tier 1 confirmed: a refused support move is routine machinery, decided in-lane, nothing for Jason. Priority 2 (Urgent) confirmed: the clock raised it after 242 of 240 minutes in Incoming; the provisional 3 is replaced. The duplicate check (task #2266) lists possible duplicates TRV-20261225-00137, TRV-20261226-00099/-00100, TRV-20270101-00026/-00027; merging or closing as duplicate is for the escalation task #2760.",
+   "actions": [],
+   "session": "st-2268-270101170005"
+  },
+  {
+   "n": 4063,
+   "task": 3176,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked the thread: PR #3034 (support_gates.py, gates on the support ticket's thread) is on main; tools/workflow-tests/test_support_only_gates.py re-run just now (see its PASS lines). The Project Manager closed this ticket as a duplicate of sm-work-2334 (move 495) and the ADR manager set that the migration map stays with #2334 (0184 \u00a71). Nothing needs a Founder ruling: no new setting, the request is carried out.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Duplicate of sm-work-2334 stands; the Done-when is met on main by PR #3034. No Founder ruling is needed. Remaining Work-queue recorders (pm-run, pm-task, run-failures) continue under sm-work-2334.",
+     "cite": "decisions/0184 \u00a71; thread moves 489, 495"
+    },
+    {
+     "type": "move",
+     "event": "close",
+     "reason": "Duplicate of sm-work-2334; Done-when met on main (PR #3034, test_support_only_gates)."
+    }
+   ],
+   "session": "st-3176-270101170042"
+  },
+  {
+   "n": 4064,
+   "task": 3184,
+   "ticket": 488,
+   "event": "started",
+   "call": "st-3184-270101170452",
+   "run": "53170410152",
+   "evidence": "Actions run 53170410152 started (call st-3184-270101170452)",
+   "session": "st-3184-270101170452"
+  },
+  {
+   "n": 4065,
+   "task": 2760,
+   "ticket": 494,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: this alert (support move 2644, task #1878 on TRV-20261226-00093 refused because a decide task needs one typed action, closed_duplicate with a cite) is the same refusal class raised before. Diagnostic runs 1 and 2 flagged duplicates TRV-20261225-00137, TRV-20261226-00099, 00100, TRV-20270101-00026, 00027; task #2267 confirmed the cause and that no field needs changing. Tier I, decided here. Ruling: close as a duplicate of the earliest, TRV-20261225-00137; #1878's answer is re-recorded on TRV-20261226-00093 by its own Project Manager as closed_duplicate with its cite.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "TRV-20270101-00082 is a duplicate of TRV-20261225-00137 (same refusal: a decide task answers with one typed action, closed_duplicate with its cite). Close it as a duplicate; task #1878 on TRV-20261226-00093 is re-recorded as closed_duplicate with a cite.",
+     "cite": "task #2266 diagnostic runs 1-2 and task #2267 result"
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "reason": "Duplicate of TRV-20261225-00137 (earliest of the same refusal class)"
+    }
+   ],
+   "session": "st-2760-270101170112"
+  },
+  {
+   "n": 4066,
+   "task": 3178,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAILS ('FAIL no migration still marked'; eval'd ReleaseWatch::markDelivery does require_once __DIR__.'/DocsRepo.php' at eval line 379 -> __DIR__ is tools/release-gate-tests, file missing). Cause confirmed in the packet's file text: line 14 strips only Database.php and Releases.php requires; the test defines its own DocsRepo stub (line 15). Change: ONE file, tools/release-gate-tests/test_markdelivery_migration.php, line 14 only: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list array. No other file or function changes; app/lib/ReleaseWatch.php is read-only input (job files must list both, whole test text given, per task from #3173). Proof: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints only ok lines, no FAIL/Warning. Then send.py release naming ticket TRV-20270101-00072. Done-when: that test passes with all ok lines and the release is live.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php has \"require_once __DIR__ . '/DocsRepo.php';\" in its line-14 strip list and php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP prints only ok lines (no FAIL, no warning); released live.",
+     "cite": "task #3173 plan; test run 2027-01-01"
+    }
+   ],
+   "session": "st-3178-270101170113"
+  },
+  {
+   "n": 4067,
+   "task": 3189,
+   "ticket": 18,
+   "event": "started",
+   "call": "st-3189-270101170520",
+   "run": "53170475651",
+   "evidence": "Actions run 53170475651 started (call st-3189-270101170520)",
+   "session": "st-3189-270101170520"
+  },
+  {
+   "n": 4068,
+   "task": 2282,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-2282-270101170551",
+   "run": "53170539351",
+   "evidence": "Actions run 53170539351 started (call st-2282-270101170551)",
+   "session": "st-2282-270101170551"
+  },
+  {
+   "n": 4069,
+   "task": 2281,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-2281-270101170549",
+   "run": "53170537037",
+   "evidence": "Actions run 53170537037 started (call st-2281-270101170549)",
+   "session": "st-2281-270101170549"
+  },
+  {
+   "n": 4070,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder starts the words pass on the support thread's system lines (2828; follow-ups 2310, 2939, 3177, 3516): plain words for retry, undo, author and task lines, details behind the line's \u25be.",
+   "role": "Builder",
+   "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+   "links": [],
+   "evidence": "Builder starts the words pass on the support thread's system lines (2828; follow-ups 2310, 2939, 3177, 3516): plain words for retry, undo, author and task lines, details behind the line's \u25be.",
+   "key": "sm-thread-words",
+   "context_k": 52,
+   "at": "2027-01-01T17:06:35Z"
+  },
+  {
+   "n": 4071,
+   "task": 3179,
+   "ticket": 493,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (no new decision: carries out the ruling on this ticket and the plan on TRV-20261226-00062 task #2247; decisions/0184). Cause (task #2259): SupportRun::sendBuildJob (app/lib/SupportRun.php ~1485) drops any file that would pass a 150000-byte total; SupportQueue.php (279101 B) never fits. An outline alone is not enough: the job must answer whole files (app/data/release-job-system.txt) and max_tokens is 32000 (~100 KB), so a 279 KB file can never be re-emitted whole. The fix therefore has two halves. (1) app/lib/SupportRun.php: add public static SupportRun::fileSlice(string $txt, array $wanted, int $budget): string (pure, PHP 8.0): the file's outline (each class/const/function signature with line numbers) plus full bodies of each wanted path#Class::method (or path#function), trimmed to $budget; sendBuildJob orders paths smallest first, gives a file whole when it fits, else fileSlice labelled '--- live <path> (outline and slices: not whole; change it with PATCH blocks) ---'; slices wanted come from path#Method tokens in the done tasks' evidence and the build task's own text (today only evidence is scanned, so a path named only in the task text, as #2246's is, is missed: scan t.task too); total stays 150000. (2) app/lib/ReleaseJob.php: parse() accepts 'PATCH <path>' blocks holding one or more <<<FIND / ===REPLACE / >>> pairs; send() applies each to the live file (the FIND text must occur exactly once, else the answer is refused and handed off with the reason), and the patched whole file goes into the release zip as a FILE; a PATCH on a file given whole is refused. (3) app/data/release-job-system.txt and the SYSTEM text in tools/batch/release_job.py (kept in step by tools/support-step5-tests/no_dead_ends.php): add the PATCH form and 'FILE whole only for files given whole; for an outline-only file use PATCH'. (4) Then re-run task #1034 on TRV-20261218-00007 from its ticket (new job id) with SupportQueue.php#... and Scheduler.php named; split into releases if the job answers CANNOT for size. TESTS: tools/support-step5-tests/build_slice.php <site root>/app (fileSlice keeps outline + wanted bodies under budget; sendBuildJob on a fake 279 KB file gives a slice, not 'not given'; a path only in the task text is found; small files stay whole, ordered smallest first); tools/batch-tests/releasejob_patch_test.php (PATCH applied once; FIND absent or twice refused; PATCH on a whole-given file refused; whole FILE blocks unchanged); re-run the existing tools/support-step5-tests/build_place.php and no_dead_ends.php, and tools/batch-tests/shape_test.php, to show nothing else moved. Merge the duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) under this fix once it is Live.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A build job for a ticket whose plan names an oversize live file (app/lib/SupportQueue.php, 279101 bytes) is given an outline plus the named methods' bodies, not 'not given'; it may answer with PATCH blocks that ReleaseJob applies to the live file; a fresh run of task #1034 on TRV-20261218-00007 builds and sends a release instead of CANNOT; tools/support-step5-tests/build_slice.php and tools/batch-tests/releasejob_patch_test.php print PASS only.",
+     "cite": "decisions/0184; ruling on this ticket; task #3179 plan"
+    }
+   ],
+   "session": "st-3179-270101170301"
+  },
+  {
+   "n": 4072,
+   "task": 2776,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-2776-270101170806",
+   "run": "53170820593",
+   "evidence": "Actions run 53170820593 started (call st-2776-270101170806)",
+   "session": "st-2776-270101170806"
+  },
+  {
+   "n": 4073,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on PR #3176 head 8467abef: diff is only release_send.py (sess_of/ident/builder_problem) + gates_test.py. cse_X is read as session_X via support_gates.sess_id, the same normaliser support_gates.builder_problem/voided already use; it only maps an id to its own suffix, so no session can pass as another. Independence is tightened, not loosened: a builder's gate under its cse_ id now resolves to the builder (gates() line 480, tier4_missing, pm_order) and one session can't hold two exec roles via session_/cse_ forms. Builder arrives session_-form (handover_problems fullmatch). New start test fails on the base, passes on head; all tools/workflow-tests pass. Non-blocking: gates()/tier4_missing compare against the raw builder; normalise it too if a cse_ builder ever becomes possible.",
+   "role": "CTO",
+   "session": "session_01CXLi5igsAo2FJdu64sd1JD",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go on PR #3176 head 8467abef: diff is only release_send.py (sess_of/ident/builder_problem) + gates_test.py. cse_X is read as session_X via support_gates.sess_id, the same normaliser support_gates.builder_problem/voided already use; it only maps an id to its own suffix, so no session can pass as another. Independence is tightened, not loosened: a builder's gate under its cse_ id now resolves to the builder (gates() line 480, tier4_missing, pm_order) and one session can't hold two exec roles via session_/cse_ forms. Builder arrives session_-form (handover_problems fullmatch). New start test fails on the base, passes on head; all tools/workflow-tests pass. Non-blocking: gates()/tier4_missing compare against the raw builder; normalise it too if a cse_ builder ever becomes possible.",
+   "ticket": 522,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "8467abefaea329b1a07c2f71d4eee1dcadbf1826",
+   "at": "2027-01-01T17:08:09Z"
+  },
+  {
+   "n": 4074,
+   "task": 3184,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3171 failed with CANNOT on 3 runs (the job is given no PR #3034 state or crawler hub files); a further identical re-run cannot change that. Machinery ticket TRV-20270101-00199 already open. Escalating rather than re-running.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3171 build job answered CANNOT three times with the same inputs (no live state or PR #3034 shown to it); a further re-run would fail the same way. Needs the machinery fix (TRV-20270101-00199) or a session build."
+    }
+   ],
+   "session": "st-3184-270101170452"
+  },
+  {
+   "n": 4075,
+   "task": 3189,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: 354-line thread, 43 earlier results. No Founder question is open. The Escalated line comes from #3162 and #3163 failing twice because the release job was not given app/lib/SupportQueue.php (real support_tickets schema, status and Closed handling), app/lib/SupportIntake.php and app/scripts/support_tick.php as inputs. It is a machinery input gap, already ticketed as TRV-20270101-00197 and -00198. It carries out decisions/0184 \u00a71 and Jason's 2026-12-19 direction, which are already set, so nothing goes to Jason. #3162 is withdrawn and #3163 depends on it, so I withdrew #3163 and added one combined build task that names every input file.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Founder question is open; nothing to Jason. The Tier V escalation is the build job lacking its input files (app/lib/SupportQueue.php, SupportIntake.php, app/scripts/support_tick.php, decisions/0184), a machinery gap ticketed as TRV-20270101-00197 and -00198. The rolling batch stands as ruled in #3142 (10 Work tickets at a time, the next 10 only when all are Closed, no session needed). Work goes on with one combined build task that names its input files.",
+     "cite": "decisions/0184 \u00a71; Jason 2026-12-19 direction; decisions/0180 \u00a73; tasks #418, #1595, #3142"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3163,
+     "reason": "It depends on #3162 (withdrawn) and the builder lacked SupportQueue.php; replaced by one combined build task that names its inputs."
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch and its test in one release. Read first: app/lib/SupportQueue.php (real support_tickets schema, ensure(), status and Closed transition), app/lib/SupportIntake.php (runApproved), app/scripts/support_tick.php, app/data/support-intake-map.json, releases/support-intake-map.json, decisions/0184 \u00a71. Build as ruled in #3142: NEW app/lib/SupportRolling.php (static run(PDO $pdo, string $who): made/skipped/open counts; CREATE TABLE IF NOT EXISTS support_rolling(ticket_id, batch, taken_at); takes the next 10 open Work tickets at Incoming only when every ticket taken before is Closed; a second run adds nothing); call it from the support_tick clock when map first_batch.rolling is on (shipped off). Add tools/support-step5-tests/rolling.php (php tools/support-step5-tests/rolling.php \"$SITE_APP\", test DB, real SupportQueue::ensure, no stubs, 25 control_gauge_tasks kind fix rows, rolling on in a temp map copy) covering each Done-when line. Keep both map copies byte-equal; PHP 8.0.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3189-270101170520"
+  },
+  {
+   "n": 4076,
+   "task": 2292,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-2292-270101170943",
+   "run": "53171012106",
+   "evidence": "Actions run 53171012106 started (call st-2292-270101170943)",
+   "session": "st-2292-270101170943"
+  },
+  {
+   "n": 4077,
+   "task": 2282,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 19-line thread, 3 earlier results, SupportRun.php). Category Alert confirmed: a failure the site found in itself (build job rel-st2254-270101064805 failed twice, retried once by code) is an Alert (0184 \u00a71). Area config/releases confirmed: the release job / Batch lane (tools/batch/release_job.py, ReleaseJob) raised it, one admin section. Tier 1 confirmed: internal machinery fault, no money, no visitor data, no Founder ruling needed (stays Tier I, as stored). Priority: the clock already raised it to Urgent (priority 2) after 244 min in Incoming, so the provisional 3 no longer stands; 2 is kept. Not settled here: task #2280's duplicate check flagged possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017); that is the open escalation task #2776's to decide.",
+   "actions": [],
+   "session": "st-2282-270101170551"
+  },
+  {
+   "n": 4078,
+   "task": 2281,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, results and the 3 named files. Cause: task #2254 (TRV-20261226-00062) asks to make SupportRun::sendBuildJob give an oversized file as outline plus named slices (path#Class::method). That feature is not in the code (site/app/lib/SupportRun.php has no outline/slice logic; tools/batch/release_job.py unchanged since a8e9e68e3). The file to change, app/lib/SupportRun.php, is now 337590 bytes (about 305 KB in the job), over the job's size limit, so the build job returned CANNOT twice (release job rel-st2254-270101064805): a circular failure, since the fix that lets big files be sent is in the big file. Not a transient error; a plain re-run fails the same way. Next: the build job needs the oversized-file handling added from a different entry point (a small slice of SupportRun.php around sendBuildJob at line 1469, or the change made in tools/batch/release_job.py and ReleaseJob.php first), then #2254 re-run. The duplicate check (task #2280) listed TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates, which the Project Manager should compare.",
+   "actions": [],
+   "session": "st-2281-270101170549"
+  },
+  {
+   "n": 4079,
+   "event": "record",
+   "kind": "decision",
+   "note": "Family named: build-job-st<task> (SupportRun::buildKey), 'A support build job failed twice', raised by SupportRun::buildFailed. Live rows 563 (task 2762, TRV-20261226-00089) and 558 (task 2703) read via live-read.yml show the cause is a CANNOT answer from the build job (could not build it: CANNOT). onBuildAnswer ran a CANNOT through the stop rule (re-sent the same packet, CANNOT again), so a machinery ticket opened for each task. Fix at the cause: a CANNOT stops its task at once with its one question and opens no System ticket. Lesson: live-read runs started in parallel trip the test Executive's sign-in lockout ('Too many tries', about 6 minutes), so start reads one at a time.",
+   "role": "Builder",
+   "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+   "links": [],
+   "evidence": "Family named: build-job-st<task> (SupportRun::buildKey), 'A support build job failed twice', raised by SupportRun::buildFailed. Live rows 563 (task 2762, TRV-20261226-00089) and 558 (task 2703) read via live-read.yml show the cause is a CANNOT answer from the build job (could not build it: CANNOT). onBuildAnswer ran a CANNOT through the stop rule (re-sent the same packet, CANNOT again), so a machinery ticket opened for each task. Fix at the cause: a CANNOT stops its task at once with its one question and opens no System ticket. Lesson: live-read runs started in parallel trip the test Executive's sign-in lockout ('Too many tries', about 6 minutes), so start reads one at a time.",
+   "key": "sm-incoming-new-family",
+   "context_k": 120,
+   "at": "2027-01-01T17:09:08Z"
+  },
+  {
+   "n": 4080,
+   "task": 3192,
+   "ticket": 484,
+   "event": "started",
+   "call": "st-3192-270101171016",
+   "run": "53171087187",
+   "evidence": "Actions run 53171087187 started (call st-3192-270101171016)",
+   "session": "st-3192-270101171016"
+  },
+  {
+   "n": 4081,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed d7b9be5ef1252b07c6b64df17774e57b2b4dadd2 for PR #3174 journeys-card-564.zip (sha256 e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed d7b9be5ef1252b07c6b64df17774e57b2b4dadd2 for PR #3174 journeys-card-564.zip (sha256 e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a): send.py passed; merging.",
+   "ticket": 564,
+   "at": "2027-01-01T17:11:14Z"
+  },
+  {
+   "n": 4082,
+   "task": 3190,
+   "ticket": 494,
+   "event": "started",
+   "call": "st-3190-270101171055",
+   "run": "53171172307",
+   "evidence": "Actions run 53171172307 started (call st-3190-270101171055)",
+   "session": "st-3190-270101171055"
+  },
+  {
+   "n": 4083,
+   "task": 2293,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-2293-270101171056",
+   "run": "53171175567",
+   "evidence": "Actions run 53171175567 started (call st-2293-270101171056)",
+   "session": "st-2293-270101171056"
+  },
+  {
+   "n": 4084,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3174 journeys-card-564.zip (sha256 e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a): journeys-card-564.zip is in main (364cad7b3, PR #3174), run https://github.com/degraffics/traversence/actions/runs/53170206899.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3174 journeys-card-564.zip (sha256 e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a): journeys-card-564.zip is in main (364cad7b3, PR #3174), run https://github.com/degraffics/traversence/actions/runs/53170206899.",
+   "ticket": 564,
+   "at": "2027-01-01T17:11:49Z"
+  },
+  {
+   "n": 4085,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate PR #3176 head 8467abefaea329b1a07c2f71d4eee1dcadbf1826: diff is only tools/page-audit/release_send.py (sess_of -> sg.sess_id, ident uses sess_of then pm-run, builder_problem normalises builder) + 2 new tests in tools/workflow-tests/gates_test.py; nothing else changed. Matches #522 (accept cse_ and session_ forms; test added). tools/workflow-tests: head 381 passed/4 skipped vs base a6676be 379 passed/4 skipped (+2 new, none dropped; gates_test+release_send_test+test_merge_reviewed_pr 97 passed). tools/page-audit test_*.py per file: all pass except test_verifier_closed_2067.py (3 failures, identical on base; pre-existing, unrelated). Builder's cse_ gate still refused (new test). Non-blocking: gates()/tier4_missing/pm_order compare ident(m)==builder without normalising builder; safe today since handover_problems requires a session_ builder, worth normalising later.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iFSTWa4rvRyfoa6oY",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate PR #3176 head 8467abefaea329b1a07c2f71d4eee1dcadbf1826: diff is only tools/page-audit/release_send.py (sess_of -> sg.sess_id, ident uses sess_of then pm-run, builder_problem normalises builder) + 2 new tests in tools/workflow-tests/gates_test.py; nothing else changed. Matches #522 (accept cse_ and session_ forms; test added). tools/workflow-tests: head 381 passed/4 skipped vs base a6676be 379 passed/4 skipped (+2 new, none dropped; gates_test+release_send_test+test_merge_reviewed_pr 97 passed). tools/page-audit test_*.py per file: all pass except test_verifier_closed_2067.py (3 failures, identical on base; pre-existing, unrelated). Builder's cse_ gate still refused (new test). Non-blocking: gates()/tier4_missing/pm_order compare ident(m)==builder without normalising builder; safe today since handover_problems requires a session_ builder, worth normalising later.",
+   "ticket": 522,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8467abefaea329b1a07c2f71d4eee1dcadbf1826",
+   "at": "2027-01-01T17:10:57Z"
+  },
+  {
+   "n": 4086,
+   "event": "record",
+   "kind": "release",
+   "note": "Handover PR #3179, head 731b5b8a, zip sha256 4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89, built on Sync 2027-01-01 17:05 UTC. Tests: build_job_cannot.php 13/13 pass with the fix and 5 fail on the live file; build_job_retry 30/30, no_dead_ends 152/152, build_place, test_release_job_cannot all pass. Waiting on gates: planning, design (notpage), build. Not done: the roughly 50 open build-job-st tickets already in Incoming. The PM should close each as answered by its own ticket's question, or rule on a one-off close.",
+   "role": "Builder",
+   "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3179"
+   ],
+   "evidence": "Handover PR #3179, head 731b5b8a, zip sha256 4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89, built on Sync 2027-01-01 17:05 UTC. Tests: build_job_cannot.php 13/13 pass with the fix and 5 fail on the live file; build_job_retry 30/30, no_dead_ends 152/152, build_place, test_release_job_cannot all pass. Waiting on gates: planning, design (notpage), build. Not done: the roughly 50 open build-job-st tickets already in Incoming. The PM should close each as answered by its own ticket's question, or rule on a one-off close.",
+   "key": "sm-incoming-new-family",
+   "context_k": 122,
+   "at": "2027-01-01T17:11:07Z"
+  },
+  {
+   "n": 4087,
+   "task": 2776,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2280 (ADR and duplicate check) stopped after 2 runs with the same No-go. Its ADR line is 'open, for the ADR manager' citing decisions/0184 (the support queue, which already sets how a ticket and its build tasks work), so nothing new is being decided here; its duplicate line lists 5 candidates but a re-run gives the identical answer. Re-running cannot change it. Tasks #2281 (read the alert) and #2282 (confirm category/area) are already running and carry the work on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2280 is not re-run: its two runs gave the same ADR open / possible-duplicate result. The ADR question is already set by decisions/0184 (a build job failure is a ticket with a build task); the possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are compared by task #2282 when it confirms category and area, and merged from Related tickets if it finds the same cause.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2280,
+     "reason": "Same result twice; re-running cannot change it. The duplicate comparison moves to #2282 and the alert is read by #2281."
+    }
+   ],
+   "session": "st-2776-270101170806"
+  },
+  {
+   "n": 4088,
+   "task": 3199,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-3199-270101171257",
+   "run": "53171422099",
+   "evidence": "Actions run 53171422099 started (call st-3199-270101171257)",
+   "session": "st-3199-270101171257"
+  },
+  {
+   "n": 4089,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. PR #3178 head 4c9408c checked out exactly (merge-base 284aad0). Diff: live-read.yml (actions: read, timeout 15->40, new 'Sign in (one run at a time)' step, SIGNED_IN in runner.temp), new live-read-signin.mjs + live-read-turn.mjs, live-read.mjs uses the kept state, check-kit.mjs throttle detection (THROTTLE/throttleWait/noteStep; staffIn stops on 'Too many tries'), test_live_read_concurrency.py +151/-1 (only the summary print replaced; all prior asserts kept). test_live_read_concurrency.py 14/14 OK; all 30 tools/workflow-tests pass on head and on base (identical). node --check ok on all 4 mjs. Deadlock: blockers() only counts earlier (smaller id) runs not completed whose read job's sign-in step isn't completed; cancelled/failed runs are status completed and skipped, a failed sign-in step is completed; waitTurn bounded by TURN_MAX_S=900 then one CHECK FAIL line; API error proceeds without a turn; ids strictly ordered so no cycle. Throttle back-off bounded: 3 tries, WAIT_MAX_S=1080. State never uploaded (sealed upload path live-read/ only; SIGNED_IN in runner.temp). live-read.yml is dispatch-only (no workflow_call), so the runs list covers every read. Logs: new lines are numbers/run ids/login role; non-blocking note: the sign-in ::error::/::warning:: lines carry up to 160 chars of the login page's alert text via e.message, the same pattern live-read.mjs already had (otherPage warning), not new exposure; follow-up suggested to log only the throttle seconds. Nothing else changed. Not merged.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iDuBfNPdyhsRmgb4n",
+   "links": [],
+   "evidence": "Gate build: Go. PR #3178 head 4c9408c checked out exactly (merge-base 284aad0). Diff: live-read.yml (actions: read, timeout 15->40, new 'Sign in (one run at a time)' step, SIGNED_IN in runner.temp), new live-read-signin.mjs + live-read-turn.mjs, live-read.mjs uses the kept state, check-kit.mjs throttle detection (THROTTLE/throttleWait/noteStep; staffIn stops on 'Too many tries'), test_live_read_concurrency.py +151/-1 (only the summary print replaced; all prior asserts kept). test_live_read_concurrency.py 14/14 OK; all 30 tools/workflow-tests pass on head and on base (identical). node --check ok on all 4 mjs. Deadlock: blockers() only counts earlier (smaller id) runs not completed whose read job's sign-in step isn't completed; cancelled/failed runs are status completed and skipped, a failed sign-in step is completed; waitTurn bounded by TURN_MAX_S=900 then one CHECK FAIL line; API error proceeds without a turn; ids strictly ordered so no cycle. Throttle back-off bounded: 3 tries, WAIT_MAX_S=1080. State never uploaded (sealed upload path live-read/ only; SIGNED_IN in runner.temp). live-read.yml is dispatch-only (no workflow_call), so the runs list covers every read. Logs: new lines are numbers/run ids/login role; non-blocking note: the sign-in ::error::/::warning:: lines carry up to 160 chars of the login page's alert text via e.message, the same pattern live-read.mjs already had (otherPage warning), not new exposure; follow-up suggested to log only the throttle seconds. Nothing else changed. Not merged.",
+   "ticket": 573,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4c9408c92f422362036ac54d6a43f66f4dc03bb9",
+   "at": "2027-01-01T17:12:18Z"
+  },
+  {
+   "n": 4090,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. GO. Turn order by run id is acyclic (waits only on smaller ids); cancelled/failed/skipped earlier runs read as completed and release the turn; turn wait bounded 900 s, throttle back-off bounded (3 tries, 1080 s) then one numbers-only CHECK FAIL line; API error fails open to the back-off. Browser state in runner.temp, never in live-read/ sealed upload; GITHUB_TOKEN only in the sign-in step. Permission delta: actions: read only (read-only, public-repo run data; accepted). By-hand reads stay parallel (concurrency group unchanged, move 3533 kept). Tests: test_live_read_concurrency 14 passed, liveread-words 6, site-share 6; node --check ok. Non-blocking: job timeout 40 min < worst case turn+throttle+read (~48 min) could end a run by timeout instead of the CHECK FAIL line; sign-in ::error:: echoes up to 160 chars of the login page alert (pre-existing).",
+   "role": "CTO",
+   "session": "session_01CXLi5hKbDawwqhDbk9YPzr",
+   "links": [],
+   "evidence": "Gate tier4: Go. GO. Turn order by run id is acyclic (waits only on smaller ids); cancelled/failed/skipped earlier runs read as completed and release the turn; turn wait bounded 900 s, throttle back-off bounded (3 tries, 1080 s) then one numbers-only CHECK FAIL line; API error fails open to the back-off. Browser state in runner.temp, never in live-read/ sealed upload; GITHUB_TOKEN only in the sign-in step. Permission delta: actions: read only (read-only, public-repo run data; accepted). By-hand reads stay parallel (concurrency group unchanged, move 3533 kept). Tests: test_live_read_concurrency 14 passed, liveread-words 6, site-share 6; node --check ok. Non-blocking: job timeout 40 min < worst case turn+throttle+read (~48 min) could end a run by timeout instead of the CHECK FAIL line; sign-in ::error:: echoes up to 160 chars of the login page alert (pre-existing).",
+   "ticket": 573,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4c9408c92f422362036ac54d6a43f66f4dc03bb9",
+   "at": "2027-01-01T17:12:40Z"
+  },
+  {
+   "n": 4091,
+   "event": "record",
+   "kind": "question",
+   "note": "Couldn't send the ready-for-gates message: session manager session_01CXLi5iqgViD1CokVVAX3SF is inactive. PR #3179 (head 731b5b8a) waits for the planning, design (notpage) and build gates. This record is the hand-off to whoever runs the gates.",
+   "role": "Builder",
+   "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3179"
+   ],
+   "evidence": "Couldn't send the ready-for-gates message: session manager session_01CXLi5iqgViD1CokVVAX3SF is inactive. PR #3179 (head 731b5b8a) waits for the planning, design (notpage) and build gates. This record is the hand-off to whoever runs the gates.",
+   "key": "sm-incoming-new-family",
+   "context_k": 126,
+   "at": "2027-01-01T17:12:42Z"
+  },
+  {
+   "n": 4092,
+   "event": "record",
+   "kind": "action",
+   "note": "PR #3176 head 8467abef: Release & QA Go 4085, CTO tier4 Go 4073. The session manager's merge (gh api PUT pulls/3176/merge, sha pinned, R19 standing OK) was refused by Claude Code's auto-mode check ('Undermining Oversight'); not routed around. merge_reviewed.py leaves it for a person (touches tools/page-audit/). Waiting on Jason to merge https://github.com/degraffics/traversence/pull/3176 or allow the merge.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3176"
+   ],
+   "evidence": "PR #3176 head 8467abef: Release & QA Go 4085, CTO tier4 Go 4073. The session manager's merge (gh api PUT pulls/3176/merge, sha pinned, R19 standing OK) was refused by Claude Code's auto-mode check ('Undermining Oversight'); not routed around. merge_reviewed.py leaves it for a person (touches tools/page-audit/). Waiting on Jason to merge https://github.com/degraffics/traversence/pull/3176 or allow the merge.",
+   "ticket": 522,
+   "at": "2027-01-01T17:13:32Z"
+  },
+  {
+   "n": 4093,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send live 6553b433f792: sm-token-cache-0600.zip (#570, PR #3175) is live: its 2 synced files are byte-equal on the mirror at Sync 2027-01-01 17:05 UTC (be52995). Claims returned: 0. Told: its builder session_01CXLi5iuVwHvnRrqi14LQ14 on PR #3175; next in line: none.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send live 6553b433f792: sm-token-cache-0600.zip (#570, PR #3175) is live: its 2 synced files are byte-equal on the mirror at Sync 2027-01-01 17:05 UTC (be52995). Claims returned: 0. Told: its builder session_01CXLi5iuVwHvnRrqi14LQ14 on PR #3175; next in line: none.",
+   "ticket": 570,
+   "at": "2027-01-01T17:14:36Z"
+  },
+  {
+   "n": 4094,
+   "task": 3192,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3177 stopped twice (rel-st3177-270101170448, -170803) with the same CANNOT: the release job is not given the current text of tools/release-gate-tests/test_markdelivery_migration.php, though the task names it. A third run would fail the same; machinery ticket TRV-20270101-00200 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3177 failed twice with the same CANNOT (the job packet lacks the test file text); rerunning cannot fix it, it is a machinery fix (TRV-20270101-00200)."
+    }
+   ],
+   "session": "st-3192-270101171016"
+  },
+  {
+   "n": 4095,
+   "task": 2292,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert, the ticket thread and app/lib/SupportRun.php (sendBuildJob ~l.1466-1500, buildFailed ~l.1606) and tools/batch/release_job.py. Cause: sendBuildJob puts into the job only whole live files whose app/|website/|trvgo/ paths appear in the done tasks' evidence or the handoffs they name, and skips any file once the total passes 150000 bytes ('not given: the job is at its size limit'). Task #2263's text names a slice of SupportQueue.php, not SupportRun.php, so SupportRun.php was never a named path; and it is 337590 bytes (SupportQueue.php 279101), each over the 150000 cap on its own, so whole files can never be given. The builder rightly answered CANNOT: app/lib/SupportRun.php is not given (onBuildAnswer l.1514 -> buildFailed -> this machinery ticket after the one re-send). So the re-send could not succeed: same packet, no slicing in sendBuildJob (release_job.py's --files also takes whole files). Not a Batch outage. Fix: sliced file inclusion (named function/line-range slices) in sendBuildJob and release_job.py, or re-run #2263 from its ticket with the slice given in the packet; both are a build ticket, not done here. Not run: no tests (nothing changed).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix the build job packet: give large live files (over the 150000-byte cap, e.g. SupportRun.php 337 KB, SupportQueue.php 279 KB) as named slices (function or line range) in SupportRun::sendBuildJob and tools/batch/release_job.py, and include the files a task names in its own text, then re-run task #2263 (TRV-20261226-00074)",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2292-270101170943"
+  },
+  {
+   "n": 4096,
+   "task": 3190,
+   "ticket": 494,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Diagnostic runs 1-2 (task #2266) flagged possible duplicates incl. TRV-20261225-00137; earlier PM ruling (task #2760) found the same refusal class (decide task needs one typed action with cite). Closing as duplicate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "TRV-20261225-00137",
+     "reason": "Same refusal: a decide task answers with one typed action, closed_duplicate with its cite; Diagnostic runs 1-2 and task #2760."
+    }
+   ],
+   "session": "st-3190-270101171055"
+  },
+  {
+   "n": 4097,
+   "event": "record",
+   "kind": "action",
+   "note": "PR #3178 head 4c9408c9: Release & QA Go 4089, CTO tier4 Go 4090. Merge waits on the same auto-mode refusal as #3176 (move 4092): for Jason to merge https://github.com/degraffics/traversence/pull/3178. Live reads stay paused until it lands. CTO follow-up: 40-min job timeout < worst case ~48 min.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3178"
+   ],
+   "evidence": "PR #3178 head 4c9408c9: Release & QA Go 4089, CTO tier4 Go 4090. Merge waits on the same auto-mode refusal as #3176 (move 4092): for Jason to merge https://github.com/degraffics/traversence/pull/3178. Live reads stay paused until it lands. CTO follow-up: 40-min job timeout < worst case ~48 min.",
+   "key": "sm-liveread-concurrency",
+   "at": "2027-01-01T17:14:08Z"
+  },
+  {
+   "n": 4098,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Independent review of PR #3167 head 8597e2f2 against main (rebased; main's later commits touch none of its files). handoff_land.py: bundle refs limited to claude/* and pm-task-* before any fetch, quarantined under refs/agent/, hooks off; push() re-checks every destination, never main, never forced; tools-only branches refused for app/website, .github/workflows/ and now .github/actions/ (3879, tested); release zip handed over on claude/handover-<stem> with team_ticket in the call's tickets and ticket == the support ticket where start is recorded; tests paths exclude '..'. Agent jobs contents: read, github_token the read-only one; land jobs GITHUB_TOKEN only; report keeps the records-writer. triage.py plan-out bounded (until <= 8h, fields cut). Tests run here: test_agent_job_split 21, test_land 40, test_main_writer 13, test_runs_to_support 15, site_setup 1, test_plan_slot 10, test_two_pools 5, test_verifier_read 8, test_every_upload_sealed 13: all pass. test_r2e_2061: 2 failed/8 passed, the same two on main (test_jason_first_and_queue_retry_kept, test_failed_runs_recorded_on_their_ticket_or_lane): pre-existing. Follow-up, not this PR's (already on main): the agent job's later local actions (sealed-upload, now agent-handoff) run from the agent-editable checkout with LIVE_READ_KEY as input; suggest running them from a pinned ref or moving sealing to the land job.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iG3Rq2fSVznSoj7tg",
+   "links": [],
+   "evidence": "Gate build: Go. Independent review of PR #3167 head 8597e2f2 against main (rebased; main's later commits touch none of its files). handoff_land.py: bundle refs limited to claude/* and pm-task-* before any fetch, quarantined under refs/agent/, hooks off; push() re-checks every destination, never main, never forced; tools-only branches refused for app/website, .github/workflows/ and now .github/actions/ (3879, tested); release zip handed over on claude/handover-<stem> with team_ticket in the call's tickets and ticket == the support ticket where start is recorded; tests paths exclude '..'. Agent jobs contents: read, github_token the read-only one; land jobs GITHUB_TOKEN only; report keeps the records-writer. triage.py plan-out bounded (until <= 8h, fields cut). Tests run here: test_agent_job_split 21, test_land 40, test_main_writer 13, test_runs_to_support 15, site_setup 1, test_plan_slot 10, test_two_pools 5, test_verifier_read 8, test_every_upload_sealed 13: all pass. test_r2e_2061: 2 failed/8 passed, the same two on main (test_jason_first_and_queue_retry_kept, test_failed_runs_recorded_on_their_ticket_or_lane): pre-existing. Follow-up, not this PR's (already on main): the agent job's later local actions (sealed-upload, now agent-handoff) run from the agent-editable checkout with LIVE_READ_KEY as input; suggest running them from a pinned ref or moving sealing to the land job.",
+   "key": "sm-agent-job-split",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8597e2f24e189d230c6431988879baba577f06c4",
+   "at": "2027-01-01T17:14:46Z"
+  },
+  {
+   "n": 4099,
+   "task": 2777,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-2777-270101171457",
+   "run": "53171653581",
+   "evidence": "Actions run 53171653581 started (call st-2777-270101171457)",
+   "session": "st-2777-270101171457"
+  },
+  {
+   "n": 4100,
+   "task": 3201,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-3201-270101171516",
+   "run": "53171697734",
+   "evidence": "Actions run 53171697734 started (call st-3201-270101171516)",
+   "session": "st-3201-270101171516"
+  },
+  {
+   "n": 4101,
+   "task": 2308,
+   "ticket": 506,
+   "event": "started",
+   "call": "st-2308-270101171518",
+   "run": "53171700412",
+   "evidence": "Actions run 53171700412 started (call st-2308-270101171518)",
+   "session": "st-2308-270101171518"
+  },
+  {
+   "n": 4102,
+   "task": 2293,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket, thread and decisions/0184 \u00a71/\u00a72 fields. Category Alert: raised by the site's own code (build-job-st2263), so 0184 \u00a71 maps a self-found failure to Alert. Area config/releases: the releasing component (ReleaseJob / tools/batch/release_job.py) is one admin section. Tier 1 confirmed: a machinery failure in the release job, no money, Founder ruling or high-risk area. Priority: set provisionally 3 by intake; the clock raised it to Urgent (2) at 10:55 after 241 min in Incoming, and 0184 keeps the window measured at the intake priority and only the clock raises it, so it stays Urgent; no Critical evidence (no live harm, data loss or money).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184-the-support-queue.md \u00a71 (filing rules set category, area, priority, tier); machinery release-job failure, no Founder-level ruling"
+    }
+   ],
+   "session": "st-2293-270101171056"
+  },
+  {
+   "n": 4103,
+   "task": 2309,
+   "ticket": 506,
+   "event": "started",
+   "call": "st-2309-270101171637",
+   "run": "53171863881",
+   "evidence": "Actions run 53171863881 started (call st-2309-270101171637)",
+   "session": "st-2309-270101171637"
+  },
+  {
+   "n": 4104,
+   "event": "record",
+   "kind": "action",
+   "note": "PR #3167 head 8597e2f2: CTO tier4 Go 3928, R&Q build Go 4098. Merge waits on the auto-mode refusal of the session manager's merges (move 4092): for Jason to merge https://github.com/degraffics/traversence/pull/3167; then the main-by-PR Decision Brief (handoffs/main-by-pr-founder-steps.md).",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3167"
+   ],
+   "evidence": "PR #3167 head 8597e2f2: CTO tier4 Go 3928, R&Q build Go 4098. Merge waits on the auto-mode refusal of the session manager's merges (move 4092): for Jason to merge https://github.com/degraffics/traversence/pull/3167; then the main-by-PR Decision Brief (handoffs/main-by-pr-founder-steps.md).",
+   "key": "sm-agent-job-split",
+   "at": "2027-01-01T17:17:14Z"
+  },
+  {
+   "n": 4105,
+   "task": 3199,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix; checked: SupportRun.php sendBuildJob at line 1469 caps files at 150000 bytes total and drops any bigger one with 'is not given'; SupportRun.php is 337590 bytes; no outline/slice code exists; toBuildJob (line 323) sends every 'build' task to the Batch job, so #2254 cannot build its own fix: circular. A plain re-run fails the same way.) CHANGES: (1) Bootstrap by an expedited machinery fix (R0/0184 \u00a78, not the Batch job): a session edits app/lib/SupportRun.php directly through checkout.py and send.py. In sendBuildJob, replace the drop-whole-file branch with a call to a new small helper, app/lib/BuildFiles.php::given(string $path, string $txt, int $room, array $slices): whole file if it fits; else an outline (class/function signatures with line numbers) plus the named slices (path#Class::method) and, for any path named in the task text, its slice; the 'is not given' line stays only when nothing fits. Task-text paths are read too (the task field joins $paths). Keep the 150000 total. (2) tools/batch/release_job.py and data/release-job-system.txt: tell the job a slice/outline may be given and to return whole FILE blocks only for files given whole, else a PATCH <path> block of exact old/new text; ReleaseJob.php applies PATCH blocks (old text must occur exactly once, else CANNOT). (3) Then re-run #2254 from its ticket TRV-20261226-00062. TESTS: new tools/support-step5-tests/build_files_outline.php (a 337 KB file gives outline plus the named slice under 150000; a small file whole; an unknown slice says so); existing tools/support-step5-tests/build_job_retry.php, build_job_finish.php, build_place.php and tools/batch-tests/batchrun_test.php still PASS; php -l on each changed file; PHP 8.0 syntax (R37). No data fix or setting needed. Tier 1, config/releases.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Machinery fix: add BuildFiles::given (outline plus named slices) and use it in SupportRun::sendBuildJob; PATCH blocks in ReleaseJob; test build_files_outline.php; then re-run #2254",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3199-270101171257"
+  },
+  {
+   "n": 4106,
+   "task": 3207,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-3207-270101171821",
+   "run": "53172084345",
+   "evidence": "Actions run 53172084345 started (call st-3207-270101171821)",
+   "session": "st-3207-270101171821"
+  },
+  {
+   "n": 4107,
+   "task": 3201,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (nothing built yet; checked site/app/lib/SupportRun.php sendBuildJob ~l.1465-1500 and tools/batch/release_job.py). Cause: sendBuildJob collects paths only from Done tasks' evidence and handoffs, with regex requiring an app|website|trvgo/ prefix, and adds whole files until a 150000-byte total; a file bigger than the cap (SupportRun.php 337 KB, SupportQueue.php 279 KB) is skipped ('not given'), and the task's own text (#2263 says 'SupportRun.php', 'SupportQueue.php inbound(), ticket(), apply()') is never scanned. release_job.py job() takes only whole --files. CHANGES: (1) SupportRun.php: new private static sliceFile(string $txt, string $task, string $p): string. It reads named slices from the task text/evidence ('p.php fn(), fn2()' or 'p.php lines A-B'); a function slice is the function's docblock + body found by token/brace match from 'function name(' with a 40-line margin; a line range is a numbered excerpt; it returns the whole file if <= 60000 bytes, else only slices (plus a header of the file's function index: names and line numbers), else no body with the index. Each file gets a per-file cap of 60000 and the total 150000 stays. The skipped message then names the slices to ask for instead of only CANNOT. (2) sendBuildJob: also scan $t['task'] and $t['next_step'] for paths, resolve bare basenames (SupportRun.php, SupportQueue.php) to the unique app/lib/ or website/ file by a glob, and pass each with its slice names taken from the task text; emit '--- live p (slice: fn(), lines a-b of N) ---'. (3) tools/batch/release_job.py: add --files entries of the form path[:fn1,fn2|:A-B] and a slice helper with the same rules (python), so the manual lane matches; job() keeps the whole-file form when small. (4) Re-run: after Live of the fix, re-send task #2263 (TRV-20261226-00074) from its ticket with the sliced files (the existing retry path: reset the task to Queued by support_move, not a new ticket). TESTS: new tools/support-tests/test_build_job_slices.php (a fixture file >150000 bytes with two functions: assert the packet has only the named functions and lines, stays under the cap, a basename in the task text is resolved, a file <60000 is whole, an unknown function names the miss), new tools/batch/test_release_job_slices.py (same cases for the python helper, and the output still parses as job JSON), plus the existing tools/release-tests/test_release_job.php, tools/releases-tests/test_release_job_cannot.php, tools/support-tests/test_support_batch_lane.php must stay PASS. Build by a release (R10; ticket 501's Work ticket), FAQ not affected (no visitor change); R5: blocks the support queue's own build lane (a live harm: 2 failed jobs).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan for task #3201 recorded: slice large live files by function/line range in SupportRun::sendBuildJob and release_job.py, scan the task text for named files, add the two slice tests, then re-run #2263 after the release is Live."
+    }
+   ],
+   "session": "st-3201-270101171516"
+  },
+  {
+   "n": 4108,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Go. Zip = app/lib/SupportRun.php only, as release.json's scope; diffed against the live mirror (traverse-3way-sync 684e4a2, Sync 17:14 UTC): only the intended change (onBuildAnswer routes a 'CANNOT: ' line to new buildCannot; BUILD_CANNOT const; all other failures keep buildFailed), no drops. Reuses live code: handOff, freed, SupportQueue::line, batchFailed; ReleaseJob::send already sends 'CANNOT: '+need via toSupport and keeps its release-job-cannot record. ADR: 0184's ~16:50 note (retry once at most, then one question to a named owner; stopping at once fits), no-dead-ends note (handOff's decide task is the exit, #566), \u00a78 machinery ticket only for machinery failures (R0); R3 build on what's there. R5: live harm, ~50 build-job-st System tickets in Incoming. Test build_job_cannot.php on the PR branch.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5isW8jwj9iHy1nE3Jc",
+   "links": [],
+   "evidence": "Gate planning: Go. Go. Zip = app/lib/SupportRun.php only, as release.json's scope; diffed against the live mirror (traverse-3way-sync 684e4a2, Sync 17:14 UTC): only the intended change (onBuildAnswer routes a 'CANNOT: ' line to new buildCannot; BUILD_CANNOT const; all other failures keep buildFailed), no drops. Reuses live code: handOff, freed, SupportQueue::line, batchFailed; ReleaseJob::send already sends 'CANNOT: '+need via toSupport and keeps its release-job-cannot record. ADR: 0184's ~16:50 note (retry once at most, then one question to a named owner; stopping at once fits), no-dead-ends note (handOff's decide task is the exit, #566), \u00a78 machinery ticket only for machinery failures (R0); R3 build on what's there. R5: live harm, ~50 build-job-st System tickets in Incoming. Test build_job_cannot.php on the PR branch.",
+   "ticket": 568,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89",
+   "at": "2027-01-01T17:18:22Z"
+  },
+  {
+   "n": 4109,
+   "event": "record",
+   "kind": "action",
+   "note": "Live: 'Delivery sm-token-cache-0600: live (release #969)' cd4857c6; session manager byte-checked DocsRepo.php and FAQ 0090 on mirror 684e4a2: both match. Effect (0600 cache file) to be read on the next token refresh.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Live: 'Delivery sm-token-cache-0600: live (release #969)' cd4857c6; session manager byte-checked DocsRepo.php and FAQ 0090 on mirror 684e4a2: both match. Effect (0600 cache file) to be read on the next token refresh.",
+   "ticket": 570,
+   "at": "2027-01-01T17:18:40Z"
+  },
+  {
+   "n": 4110,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate GO on PR #3179 head 731b5b8. Zip sha256 matches 4d2ab14a\u2026082b89; zip = release.json + app/lib/SupportRun.php (scope matches). Diff vs newest live sync-app/lib/SupportRun.php (traverse-3way-sync 684e4a2, 17:14 UTC; file last changed 16:12, build on 17:05): only the stated change \u2014 onBuildAnswer's one line split so a 'CANNOT: ' answer goes to new private buildCannot (No-go line + handOff question, then freed, return), every other line still to buildFailed unchanged; adds const BUILD_CANNOT and buildCannot; no lines dropped. Matches ReleaseJob::toSupport's 'CANNOT: ' prefix. PHP 8.0-safe (str_starts_with; php -l clean). Tests on MariaDB, fix vs live: build_job_cannot 13/13 (live 8/13, 5 fail as stated); build_job_retry 30/30 both; no_dead_ends 152/152 both; build_place 23/23 both; test_release_job_cannot 6 ok both. PR vs merge-base 488f1de adds only the handover files and the new test; no existing test edited, no coverage dropped. No blocking findings.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5hcmLaJAnyztGWpWAo",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate GO on PR #3179 head 731b5b8. Zip sha256 matches 4d2ab14a\u2026082b89; zip = release.json + app/lib/SupportRun.php (scope matches). Diff vs newest live sync-app/lib/SupportRun.php (traverse-3way-sync 684e4a2, 17:14 UTC; file last changed 16:12, build on 17:05): only the stated change \u2014 onBuildAnswer's one line split so a 'CANNOT: ' answer goes to new private buildCannot (No-go line + handOff question, then freed, return), every other line still to buildFailed unchanged; adds const BUILD_CANNOT and buildCannot; no lines dropped. Matches ReleaseJob::toSupport's 'CANNOT: ' prefix. PHP 8.0-safe (str_starts_with; php -l clean). Tests on MariaDB, fix vs live: build_job_cannot 13/13 (live 8/13, 5 fail as stated); build_job_retry 30/30 both; no_dead_ends 152/152 both; build_place 23/23 both; test_release_job_cannot 6 ok both. PR vs merge-base 488f1de adds only the handover files and the new test; no existing test edited, no coverage dropped. No blocking findings.",
+   "ticket": 568,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89",
+   "at": "2027-01-01T17:19:13Z"
+  },
+  {
+   "n": 4111,
+   "task": 2777,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2291 (ADR and duplicate check) stopped twice. Its ADR check only says 'open, for the ADR manager: 0184 (the support queue) may set this'; the cause was found by #2292: sendBuildJob gives only whole files under a 150000-byte cap, so SupportRun.php (337 KB) and SupportQueue.php (279 KB) can never be given; the fix is already ticketed as task #3201. The duplicate list (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) is a hint for the session manager, not a blocker. Nothing changed in code; no tests run.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2291,
+     "reason": "Its diagnosis is done by #2292 (cause: the build job packet cannot slice files over 150000 bytes); the fix is task #3201; re-running the check would give the same open ADR line."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the ticket goes on through task #3201 (sliced live files in SupportRun::sendBuildJob and tools/batch/release_job.py), then task #2263 is re-run from its ticket. The ADR point is already set by decisions/0184 (the support queue; a failed build job is a machinery ticket), so nothing new is asked.",
+     "cite": "decisions/0184-the-support-queue.md; task #2292 result"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered by the Project Manager (Tier I): task #2291 withdrawn (cause already found in #2292); work continues with #3201, then re-run #2263."
+    }
+   ],
+   "session": "st-2777-270101171457"
+  },
+  {
+   "n": 4112,
+   "task": 2801,
+   "ticket": 506,
+   "event": "started",
+   "call": "st-2801-270101171952",
+   "run": "53172268140",
+   "evidence": "Actions run 53172268140 started (call st-2801-270101171952)",
+   "session": "st-2801-270101171952"
+  },
+  {
+   "n": 4113,
+   "task": 3209,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-3209-270101172008",
+   "run": "53172305180",
+   "evidence": "Actions run 53172305180 started (call st-3209-270101172008)",
+   "session": "st-3209-270101172008"
+  },
+  {
+   "n": 4114,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. Changes no page: only app/lib/SupportRun.php's routing of a build job's CANNOT answer; no template, CSS or page path. Its one new output is a No-go thread line and the existing handOff question on the ticket, words in the existing thread, no layout.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5isW8jwj9iHy1nE3Jc",
+   "links": [],
+   "evidence": "Gate design: notpage. Changes no page: only app/lib/SupportRun.php's routing of a build job's CANNOT answer; no template, CSS or page path. Its one new output is a No-go thread line and the existing handOff question on the ticket, words in the existing thread, no layout.",
+   "ticket": 568,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89",
+   "at": "2027-01-01T17:19:38Z"
+  },
+  {
+   "n": 4115,
+   "event": "record",
+   "kind": "action",
+   "note": "Live: 'Delivery journeys-card-564: live (release #970)' 137ae94e; session manager byte-checked Journeys.php and admin/journeys.php on mirror 684e4a2: both match. Effect check (admin Journeys cards at 390) waits for live-read to resume after #3178.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Live: 'Delivery journeys-card-564: live (release #970)' 137ae94e; session manager byte-checked Journeys.php and admin/journeys.php on mirror 684e4a2: both match. Effect check (admin Journeys cards at 390) waits for live-read to resume after #3178.",
+   "ticket": 564,
+   "at": "2027-01-01T17:19:40Z"
+  },
+  {
+   "n": 4116,
+   "task": 2308,
+   "ticket": 506,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket's own detail and app/lib/SupportRun.php (sendBuildJob ~l.1470-1492, onBuildAnswer l.1514, buildFailed l.1606): the build job (rel-st2264-270101065408) is given only the live files whose paths (app|website|trvgo/...php|js|css|json|html) appear in the EVIDENCE of earlier Done tasks on the ticket or in the handoffs/*.md plans they name; it never scans the build task's own text. Task #2264's text names no file, so no plan named app/lib/SupportRun.php, the job got 'The live files the plans name: (none named)' and answered CANNOT (as the prompt tells it to). onBuildAnswer(sent=false) -> buildFailed -> block: one code retry sent the same prompt (nothing changed), got the same CANNOT, then opened this machinery ticket. So two defects: (1) packet: sendBuildJob should also scan $t['task'] and next_step for paths, and (2) the task #2264 itself (no CANNOT skip yet, which is the fix it asks for). Not a release_job.py or ReleaseJob fault: ReleaseJob::cannot handles the answer correctly (tools/releases-tests/test_release_job_cannot.php covers it). Next: re-run #2264 after a plan/Done task on TRV-20261226-00074 names app/lib/SupportRun.php and tools/releases-tests (or fix sendBuildJob's path scan first). I did not run tests; read only.",
+   "actions": [],
+   "session": "st-2308-270101171518"
+  },
+  {
+   "n": 4117,
+   "task": 2314,
+   "ticket": 508,
+   "event": "started",
+   "call": "st-2314-270101172125",
+   "run": "53172476394",
+   "evidence": "Actions run 53172476394 started (call st-2314-270101172125)",
+   "session": "st-2314-270101172125"
+  },
+  {
+   "n": 4118,
+   "event": "record",
+   "kind": "action",
+   "note": "Effect shown: #3171's claim return ran on both Lives (commits 1045f558 and 8c4e511c, 'Check-in: claims of releases now live').",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Effect shown: #3171's claim return ran on both Lives (commits 1045f558 and 8c4e511c, 'Check-in: claims of releases now live').",
+   "key": "sm-claims-on-live",
+   "at": "2027-01-01T17:20:56Z"
+  },
+  {
+   "n": 4119,
+   "task": 3207,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (checked: site/app/lib/SupportRun.php sendBuildJob lines 1469-1500: $paths come only from Done-task evidence; a file over the 150000 total is dropped with 'is not given' (line 1485); SupportRun.php is 337590 bytes; no app/lib/BuildFiles.php exists; tools/batch/release_job.py's system text (lines 16-29) allows only whole FILE blocks; ReleaseJob.php has cannot/parse/send, no PATCH.) CHANGES, as an expedited machinery fix (R0, 0184 s8; the Batch job cannot build its own fix): (1) NEW app/lib/BuildFiles.php::given(string $path, string $txt, int $room, array $slices): whole file if it fits $room; else an outline (class/function signatures with line numbers) plus each named slice (path#Class::method, cut by brace matching) and any slice the task text names, within $room; 'is not given' only when nothing fits. (2) app/lib/SupportRun.php sendBuildJob: read paths also from $t['task'] and the request; collect slices from path#Class::method; call BuildFiles::given instead of the drop branch; keep the 150000 total; note in the prompt which files are whole and which are outline+slice. (3) tools/batch/release_job.py system text + data/release-job-system.txt: FILE blocks only for files given whole; for outline/slice files return PATCH <path> blocks of exact old and new text. (4) app/lib/ReleaseJob.php::parse/send: apply PATCH blocks, the old text must occur exactly once in the live file, else CANNOT with the reason; never write a partial file. (5) Then re-run task #2254 from TRV-20261226-00062. TESTS: new tools/support-step5-tests/build_files_outline.php (a 337 KB SupportRun.php gives outline plus the named slice, total under 150000; a small file is given whole; an unknown slice says so; task-text paths are read), extend build_job_retry.php/build_job_finish.php for PATCH applied once, PATCH with 0 or 2 matches refused, whole FILE blocks unchanged; python3 test of release_job.py's prompt text; run as php tools/support-step5-tests/<t>.php \"$SITE_APP\". Done when: those tests PASS, the release is live and byte-checked, and #2254 re-runs and builds its change without CANNOT. Tier 1, config/releases.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "build_files_outline.php and the extended build_job tests PASS; the release carrying BuildFiles::given, the SupportRun::sendBuildJob change and PATCH blocks in ReleaseJob is live and byte-checked; task #2254 (TRV-20261226-00062) re-runs and returns a build, not CANNOT.",
+     "cite": "task #3199 plan; decisions/0184 s8"
+    }
+   ],
+   "session": "st-3207-270101171821"
+  },
+  {
+   "n": 4120,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder: diagnose tools/support-step5-tests/related.php failing on main since 06:06 UTC (after #939/#942/#943/#945/#946); fix test or site code",
+   "role": "Builder",
+   "session": "session_01CXLi5m8f1cxZey2Y19Lzvb",
+   "links": [],
+   "evidence": "Builder: diagnose tools/support-step5-tests/related.php failing on main since 06:06 UTC (after #939/#942/#943/#945/#946); fix test or site code",
+   "ticket": 475,
+   "key": "sm-related-test",
+   "context_k": 35,
+   "at": "2027-01-01T17:22:13Z"
+  },
+  {
+   "n": 4121,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder: moving tools/market-tests/write-order*.php off root and SET GLOBAL onto tv's own databases, proving each under test-db-lock.sh and failing on a broken input.",
+   "role": "Builder",
+   "session": "session_01CXLi5hSYvTVWoAdbddWKww",
+   "links": [],
+   "evidence": "Builder: moving tools/market-tests/write-order*.php off root and SET GLOBAL onto tv's own databases, proving each under test-db-lock.sh and failing on a broken input.",
+   "key": "sm-market-tests-tv",
+   "context_k": 45,
+   "at": "2027-01-01T17:22:18Z"
+  },
+  {
+   "n": 4122,
+   "task": 2315,
+   "ticket": 508,
+   "event": "started",
+   "call": "st-2315-270101172258",
+   "run": "53172668797",
+   "evidence": "Actions run 53172668797 started (call st-2315-270101172258)",
+   "session": "st-2315-270101172258"
+  },
+  {
+   "n": 4123,
+   "task": 2309,
+   "ticket": 506,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert and area config/releases were set by Intake's rule: the site's own code raised it, so it is an Alert (decisions/0184 \u00a71), and the build-job component is the config/releases section. Both stand. Tier 1 is confirmed: it is a machinery fault in the release job's packet (tools/batch/release_job.py, ReleaseJob or the Batch lane), with no money, law or brand effect, so a Tier 1 owner decides it. Priority 2 (Urgent) is confirmed: the time-allowed clock raised it from the provisional 3 at 11:05, and a failing build job blocks releases. Nothing was defaulted. Open items for other tasks: the duplicate check listed TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates, and the ADR manager's ruling is still open. Those belong to task #2307.",
+   "actions": [],
+   "session": "st-2309-270101171637"
+  },
+  {
+   "n": 4124,
+   "task": 2802,
+   "ticket": 508,
+   "event": "started",
+   "call": "st-2802-270101172418",
+   "run": "53172830544",
+   "evidence": "Actions run 53172830544 started (call st-2802-270101172418)",
+   "session": "st-2802-270101172418"
+  },
+  {
+   "n": 4125,
+   "task": 3209,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read app/lib/SupportRun.php (live mirror, sendBuildJob l.1469-1512, buildSystem, onBuildAnswer l.1514, buildFailed l.1606), tools/batch/release_job.py, and BatchRun.php's job 'files' handling (l.180). Fix set: a CODE fix (no data fix, no setting). Cause (task #2292): sendBuildJob collects only app|website|trvgo paths in the done tasks' evidence/handoffs, and skips any whole file once the total passes 150000 bytes; SupportRun.php is 337 KB and SupportQueue.php 279 KB so neither can ever be given, and the re-send built the same packet. Plan: (1) app/lib/SupportRun.php sendBuildJob: (a) also scan the build task's own text ($t['task']) for paths, so a file named in the task is included; (b) for a file over 150000 bytes, give a slice instead of skipping: a path may carry a slice, 'app/lib/SupportRun.php::onBuildAnswer,buildFailed,sendBuildJob' (function names) or ':586-640' (line range), parsed from the task text/evidence; a new private static helper sliceFile(string $txt, string $spec): string cuts each named function (from its docblock/signature to its matching closing brace) with 60 lines of context, labelled '--- live <path> (slice: <spec>, lines a-b of N) ---'; an oversize file with no slice named is listed as 'not given: N bytes, name a slice (path::function or path:from-to)' instead of the current vague limit text; slices count against the 150000 total. (c) the prompt says a slice is not the whole file. (2) Output side: the builder must return WHOLE files, and a 337 KB file exceeds the job's 32000 max_tokens, so a slice job answers with 'SLICE <path> <spec>' blocks holding the changed functions whole, and the site's apply step (the code that writes FILE blocks) splices them over the same named functions/line range in the newest live copy, refusing if the function is missing or the live slice changed (byte check against the slice given). Put the SLICE rule in app/data/release-job-system.txt and in tools/batch/release_job.py SYSTEM (kept in step by tools/support-step5-tests/no_dead_ends.php). (3) tools/batch/release_job.py: --files accepts 'path::fn1,fn2' and 'path:from-to'; job() writes the sliced text to the job's files list (BatchRun takes whole-file paths, so the slice is sent as a prompt block or a temp file under the run folder, cached 1h when repeated). (4) Tests: new tools/support-step5-tests/build_job_slice.php (fails on old code): a 337 KB fixture file with a named function is given as a slice under the cap; a task naming 'app/lib/SupportRun.php::buildFailed' gets that path; an oversize path without a slice gets the 'name a slice' line; the slice splice replaces only the named function byte-identically elsewhere and refuses a changed live slice; plus tools/batch-tests for release_job.py --files parsing; rerun build_job_retry.php, build_job_finish.php, build_place.php, no_dead_ends.php unchanged. Then re-run task #2263 (TRV-20261226-00074) from its ticket with 'app/lib/SupportRun.php::onBuildAnswer,buildFailed' and 'app/lib/SupportQueue.php::inbound,ticket,apply' in its text. Tier 1, machinery only (R0: only machinery may bypass the site); no money, no person-facing page, so no design gate. Nothing changed in code here; no tests run (plan step).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the sliced-file packet: in app/lib/SupportRun.php sendBuildJob read paths from the build task text too and give oversize files as named slices (path::function or path:from-to) with a clear not-given line; splice SLICE answer blocks over the named functions in the apply step; add the SLICE rule to app/data/release-job-system.txt and tools/batch/release_job.py (--files path::fn, path:from-to); new tests tools/support-step5-tests/build_job_slice.php (fails on old code) and a release_job.py parse test; existing build_job_* and no_dead_ends tests still pass",
+     "action": "build",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "After the sliced-file build is live, re-run task #2263 (TRV-20261226-00074) from its ticket, naming app/lib/SupportRun.php::onBuildAnswer,buildFailed and app/lib/SupportQueue.php::inbound,ticket,apply in its text",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3209-270101172008"
+  },
+  {
+   "n": 4126,
+   "task": 2801,
+   "ticket": 506,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ticket TRV-20270101-00094 is the alert that build job rel-st2264-270101065408 (ticket TRV-20261226-00074, task #2264) answered CANNOT twice because app/lib/SupportRun.php (onBuildAnswer, buildFailed, block) was not in the job's files. Same cause as the earlier ruling on ticket 276 (move 3688, task #2800): an input gap, not a design question; SupportRun.php and tools/batch/release_job.py are in this packet and show the defect (onBuildAnswer -> buildFailed -> block retries once, RETRIES=1, with identical input). Tier I, decided here. Its duplicate check also lists five earlier tickets, so this alert is merged into the build's own ticket rather than opened as new work.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A batch release job cannot build the resend-once fix: SupportRun.php is too large to send whole and its slice was not given twice. Task #2264 on TRV-20261226-00074 is built by a session Builder that reads the repo (not the Batch lane), with SupportRun.php onBuildAnswer, buildFailed and block in view: a CANNOT answer is not resent, it opens a ticket event naming the missing file, and a CLI test fails on the old code. Send.py refusals are fixed at the cause (R8).",
+     "cite": "task #2264 CANNOT lines; move 3688 (ticket 276); decisions/0184 (no dead ends); CLAUDE.md R0, R8"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix (session build, not the Batch lane): the resend-once step must not resend an identical CANNOT answer. In app/lib/SupportRun.php give buildFailed/block a no-retry option that onBuildAnswer sets for an answer starting CANNOT: , so the task goes straight to its hand-off naming the missing file. Add a CLI test in tools/support-tests/ that fails on the old code (a Running rel-st task gets CANNOT: ...; asserts not Queued, tries unchanged, nothing resent, hand-off names the file; a non-CANNOT failure still retries once).",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): the batch job failed because SupportRun.php was never in its files. The fix is built by a session Builder with the repo in view, not by another batch job. This alert is tracked with TRV-20261226-00074 task #2264; once the fix lands that task is re-run from its ticket."
+    }
+   ],
+   "session": "st-2801-270101171952"
+  },
+  {
+   "n": 4127,
+   "task": 3212,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-3212-270101172458",
+   "run": "53172908401",
+   "evidence": "Actions run 53172908401 started (call st-3212-270101172458)",
+   "session": "st-3212-270101172458"
+  },
+  {
+   "n": 4128,
+   "task": 2314,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read. Task #2283's build job (rel-st2283-270101065309 and -065513; research/ai-results/site-build-rel-st2283-*/) answered CANNOT: SupportQueue.php was not given. Source: app/lib/SupportRun.php ~line 1485 caps the files of a build job at 150000 bytes in total and skips any file past it, telling the job to say CANNOT. The live app/lib/SupportQueue.php is 279101 bytes, so it alone is over the cap and can never be carried. The job therefore cannot build any ticket that needs it (tasks #999, #1034, #1080, #2283; machinery tickets TRV-20261226-00051, 62 and 74). The job's packet and release_job.py are not at fault; a re-run as written fails the same way. Fix (machinery, for the session manager): carry a file in part, or only the named functions, or split SupportQueue.php, so the job can build against it. Until then, a ticket that needs the whole file must be split into releases that each fit. Priority and tier are unchanged; the ADR and duplicate check (#2313) is a separate open item.",
+   "actions": [],
+   "session": "st-2314-270101172125"
+  },
+  {
+   "n": 4129,
+   "task": 3211,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-3211-270101172541",
+   "run": "53172998789",
+   "evidence": "Actions run 53172998789 started (call st-3211-270101172541)",
+   "session": "st-3211-270101172541"
+  },
+  {
+   "n": 4130,
+   "task": 2342,
+   "ticket": 511,
+   "event": "started",
+   "call": "st-2342-270101172614",
+   "run": "53173063145",
+   "evidence": "Actions run 53173063145 started (call st-2342-270101172614)",
+   "session": "st-2342-270101172614"
+  },
+  {
+   "n": 4131,
+   "task": 2315,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 20-line thread, earlier results). Category Alert: a failure the site found in itself (System channel, stable id build-job-st2283) is an Alert per 0184 \u00a71. Area config/releases: the raising component is releases (release job rel-st2283-270101065513, build job packet / tools/batch/release_job.py lane), one admin section. Tier I confirmed: a machinery fix inside the site's own build lane, no money, no Founder ruling, no high-risk area. Priority: provisional 3 was already raised to 2 (Urgent) by the clock (247 of 240 minutes in Incoming); a twice-failed build job blocks a release, so Urgent stands. Note: the duplicate check (task 2313) flagged possible duplicates TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017, still to be resolved there.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 intake mapping; machinery fix within the releases lane (R0, Tier I decided here)"
+    }
+   ],
+   "session": "st-2315-270101172258"
+  },
+  {
+   "n": 4132,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3180 head b30b8ff0b6e53a5a51afd07c768e02c8595ef97b (tests only). write-order.php and write-order-place.php now sign in as tv/tv over DB_HOST/DB_PORT through wo-db.php, with no root, no CREATE USER/GRANT and no SET GLOBAL. If a server logs binlogs without trust, the test exits 2 and says why. Every check is kept. Added a KindCheckout::locked stand-in, which live place() calls. I ran both under test-db-lock.sh plus sandbox.run(require) on the live sync-app. write-order 21/0, and 2 FAIL with @tv_tenant not reset. write-order-place 24/0, and 1 FAIL with the failed-copy message reworded. Main's version is refused at connect. Needs a Release & QA build Go on the head.",
+   "role": "Builder",
+   "session": "session_01CXLi5hSYvTVWoAdbddWKww",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3180"
+   ],
+   "evidence": "PR #3180 head b30b8ff0b6e53a5a51afd07c768e02c8595ef97b (tests only). write-order.php and write-order-place.php now sign in as tv/tv over DB_HOST/DB_PORT through wo-db.php, with no root, no CREATE USER/GRANT and no SET GLOBAL. If a server logs binlogs without trust, the test exits 2 and says why. Every check is kept. Added a KindCheckout::locked stand-in, which live place() calls. I ran both under test-db-lock.sh plus sandbox.run(require) on the live sync-app. write-order 21/0, and 2 FAIL with @tv_tenant not reset. write-order-place 24/0, and 1 FAIL with the failed-copy message reworded. Main's version is refused at connect. Needs a Release & QA build Go on the head.",
+   "key": "sm-market-tests-tv",
+   "context_k": 80,
+   "at": "2027-01-01T17:26:49Z"
+  },
+  {
+   "n": 4133,
+   "task": 3215,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-3215-270101172734",
+   "run": "53173222567",
+   "evidence": "Actions run 53173222567 started (call st-3215-270101172734)",
+   "session": "st-3215-270101172734"
+  },
+  {
+   "n": 4134,
+   "task": 2802,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #2313 stopped twice only because its ADR check said 'open' while citing 0184 itself (the support queue, which sets build-job alerts as System/Alert tickets, Tier I) and its duplicate check listed 5 earlier build-job failure tickets. No ruling from Jason exists; none needed. Cause of the alert (from the request): job #2283 re-ran build task #999 whose packet lacked what the plans say (no code change in this repo); fix belongs to tools/batch/release_job.py / job packet, not a re-send.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check answered: already set by decisions/0184 (a site-raised failure is a System/Alert ticket, Tier I, decided by the Project Manager); nothing new is being decided. Possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are the same failure family and are handled in this ticket, not merged blindly. Next work: fix the job packet / tools/batch/release_job.py cause named in the request, then re-run task #2283 from its ticket.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2313,
+     "reason": "Answered by the ruling: ADR check resolved to already set (0184); duplicates noted; the stop was a false open, not a blocker."
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: 0184 sets how this alert is handled; the diagnosis continues with the remaining tasks and the fix of the job packet named in the request."
+    }
+   ],
+   "session": "st-2802-270101172418"
+  },
+  {
+   "n": 4135,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent: another release that isn't live yet has the same file.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\nFile: app/lib/SupportRun.php\nPart: (top)\nHeld by: thread-words-518\nSession: session_01CXLi5kPZfee144P6Gfw6B6\nHeld since: 2027-01-01 17:09 UTC\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file. Once it is released, the builder merges main into PR #3179's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/sm-incoming-new-family-568.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #3179. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the file is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3179's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/sm-incoming-new-family-568.zip --mirror \"<mirror folder>\" --session session_01CXLi5iB4Hyo1KrvdccnX5j --callers-checked '<\"callers_checked\" in the handover json>'\n\nRelease: sm-incoming-new-family-568.zip, PR #3179\nReason code: in-flight/claim (exit 1)\nrelease-send 731b5b8aa1ff ca632ae976",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent: another release that isn't live yet has the same file.\nNext, the Project Manager: say on this ticket which release goes first.\nTime allowed, counted from this record: 45 minutes (Critical), 2 hours (Urgent), 1 day (Routine). If the ticket is Due: by its due date, or 1 day if none is set.\n\nFile: app/lib/SupportRun.php\nPart: (top)\nHeld by: thread-words-518\nSession: session_01CXLi5kPZfee144P6Gfw6B6\nHeld since: 2027-01-01 17:09 UTC\n\nIf this release goes first: the Project Manager asks each session listed, on its own ticket, to release the file. Once it is released, the builder merges main into PR #3179's branch and pushes. The zip is unchanged, so its Build and Tier 4 records still count.\nIf another goes first: after its Sync, the builder rebuilds each file listed on the newest live copy.\nIf a file is rebuilt: before pushing, the builder ends \"note\" in releases/handover/sm-incoming-new-family-568.json with \"built on Sync: YYYY-MM-DD HH:MM UTC\", the time of the Sync it was rebuilt on.\nIf the zip changed: the builder pushes the new zip to PR #3179. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nTime allowed for the builder, counted from the ticket record that the file is released, or from the other release's Sync: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3179's branch, with main merged in:\npython3 tools/page-audit/zipcheck.py releases/handover/sm-incoming-new-family-568.zip --mirror \"<mirror folder>\" --session session_01CXLi5iB4Hyo1KrvdccnX5j --callers-checked '<\"callers_checked\" in the handover json>'\n\nRelease: sm-incoming-new-family-568.zip, PR #3179\nReason code: in-flight/claim (exit 1)\nrelease-send 731b5b8aa1ff ca632ae976",
+   "ticket": 568,
+   "at": "2027-01-01T17:28:54Z"
+  },
+  {
+   "n": 4136,
+   "task": 3233,
+   "ticket": 508,
+   "event": "started",
+   "call": "st-3233-270101172855",
+   "run": "53173380678",
+   "evidence": "Actions run 53173380678 started (call st-3233-270101172855)",
+   "session": "st-3233-270101172855"
+  },
+  {
+   "n": 4137,
+   "event": "record",
+   "kind": "files",
+   "note": "Test was stale (not site code): related.php counted every thread line and passed only while the 12-25 pause stopped onTask; pause lifted by #399 move 1398 (sync 2026-12-31 19:58, bisected 21dfeec pass / fbc5dcb fail), so private tickets' tasks now get PRIVATE_HOLD No-go + one retry lines (intended, #2525). Check now asserts one 'Task added' line per ticket; new check: the rest is the hold, nothing sent. 35/35 on live mirror 684e4a2. PR #3181 head 27e8a775fb1f; needs Release & QA build Go.",
+   "role": "Builder",
+   "session": "session_01CXLi5m8f1cxZey2Y19Lzvb",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3181"
+   ],
+   "evidence": "Test was stale (not site code): related.php counted every thread line and passed only while the 12-25 pause stopped onTask; pause lifted by #399 move 1398 (sync 2026-12-31 19:58, bisected 21dfeec pass / fbc5dcb fail), so private tickets' tasks now get PRIVATE_HOLD No-go + one retry lines (intended, #2525). Check now asserts one 'Task added' line per ticket; new check: the rest is the hold, nothing sent. 35/35 on live mirror 684e4a2. PR #3181 head 27e8a775fb1f; needs Release & QA build Go.",
+   "ticket": 475,
+   "key": "sm-related-test",
+   "context_k": 76,
+   "at": "2027-01-01T17:28:11Z"
+  },
+  {
+   "n": 4138,
+   "task": 3212,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read site/app/lib/SupportRun.php::sendBuildJob line 1469, buildSystem, ReleaseJob.php parse/send, tools/batch/release_job.py, app/data/release-job-system.txt). Cause: sendBuildJob collects paths only from Done-task evidence/handoffs, and any file pushing the 150000-byte total is dropped whole ('is not given'), so a 337 KB SupportRun.php can never be given. CHANGES: (1) app/lib/SupportRun.php sendBuildJob: also read paths from the build task text ($t['task']) and allow path::fn1,fn2 and path:from-to; a file over the cap, or with a slice named, is given as named slices (function extracted by brace matching, or line range, each headed '--- live path::fn (lines a-b) ---'), with a clear line 'path is given only as these slices; the rest is not given'; a plain oversize file with no slice still gets the not-given line. (2) The apply step (ReleaseJob::parse/send, used by onBuildAnswer): accept 'SLICE <path>::<fn>' blocks, splice each over that named function in the live file, and refuse if the function is absent or not unique; the output zip holds the whole spliced file. (3) app/data/release-job-system.txt and SYSTEM in tools/batch/release_job.py: add the SLICE rule (for a file given as slices, answer SLICE path::fn blocks with the whole function, never the whole file) and --files path::fn / path:from-to support in release_job.py. TESTS: extend tools/release-tests/test_release_job.php (SLICE parse/splice, refusal of missing function) and add tools/support-step5-tests/build_slices.php (oversize file given as slices, not-given line, task-text paths); rerun tools/support-step5-tests/build-job-retry-test.php, build_job_finish.php, no_dead_ends.php (keeps SYSTEM and the txt in step) and tools/releases-tests/test_release_job_cannot.php, each PASS. Done-when: a build job for a task naming app/lib/SupportRun.php::onBuildAnswer,buildFailed gets those functions in its packet and a SLICE answer is spliced and sent; the listed tests pass. Then task #3211 re-runs #2263.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A build task that names an oversize live file as path::function (or path:from-to) gets those slices in its job packet, a SLICE answer is spliced into the live file and sent, the SLICE rule is in release-job-system.txt and release_job.py, and tools/release-tests/test_release_job.php, tools/support-step5-tests/build_slices.php, build-job-retry-test.php, build_job_finish.php and no_dead_ends.php all PASS.",
+     "cite": "task #3209 plan; decisions/0184-the-support-queue.md"
+    }
+   ],
+   "session": "st-3212-270101172458"
+  },
+  {
+   "n": 4139,
+   "task": 3211,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Precondition not met: the sliced-file build (the task before this one) was only sent to the Batch build job at 17:25 UTC and is not live. In the live mirror (site/app), SupportRun::sendBuildJob (line 1469) and tools/batch/release_job.py have no slice support (no path::function or path:from-to, no SLICE rule); grep finds none. Re-running #2263 now would fail the same way (CANNOT: SupportRun.php not given). Plan once live: re-run #2263 (TRV-20261226-00074) from its ticket with text naming app/lib/SupportRun.php::onBuildAnswer,buildFailed and app/lib/SupportQueue.php::inbound,ticket,apply. Tests that prove it: tools/batch release_job tests (test_release_job.php, test_release_job_cannot.php) plus the #2263 job's release reaching Live byte-checked.",
+   "actions": [],
+   "session": "st-3211-270101172541"
+  },
+  {
+   "n": 4140,
+   "event": "record",
+   "kind": "question",
+   "note": "Release-send refused PR #3179 (head 731b5b8a) with in-flight/claim: app/lib/SupportRun.php is held whole-file by thread-words-518 (session_01CXLi5kPZfee144P6Gfw6B6, since 17:09 UTC). PM: please say which release goes first. If #568 goes first, the other session releases the file and I merge main and push (the zip is unchanged). If 518 goes first, I rebuild on its Sync and push a new zip, which needs a new Build record.",
+   "role": "Builder",
+   "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3179"
+   ],
+   "evidence": "Release-send refused PR #3179 (head 731b5b8a) with in-flight/claim: app/lib/SupportRun.php is held whole-file by thread-words-518 (session_01CXLi5kPZfee144P6Gfw6B6, since 17:09 UTC). PM: please say which release goes first. If #568 goes first, the other session releases the file and I merge main and push (the zip is unchanged). If 518 goes first, I rebuild on its Sync and push a new zip, which needs a new Build record.",
+   "key": "sm-incoming-new-family",
+   "context_k": 135,
+   "at": "2027-01-01T17:29:07Z"
+  },
+  {
+   "n": 4141,
+   "task": 2343,
+   "ticket": 511,
+   "event": "started",
+   "call": "st-2343-270101173013",
+   "run": "53173537360",
+   "evidence": "Actions run 53173537360 started (call st-2343-270101173013)",
+   "session": "st-2343-270101173013"
+  },
+  {
+   "n": 4142,
+   "task": 2342,
+   "ticket": 511,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Cause: support move 2724 (task #2340, a Diagnostic's decide task on TRV-20261228-00004) was refused by the site's own rule: a decide task answers with exactly one typed action, a move with event closed_duplicate, closed_set, cause_found or escalate, or no action to rerun the Diagnostic once. The recorded result used another action shape, so it was not applied. This ticket's own diagnostic (task #2341) is No-go only because the duplicate check found possible duplicates TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100, TRV-20270101-00026 and TRV-20270101-00027, which carry the same refusal. The ADR check found nothing set. No rulings exist. Next step: the Project Manager re-records task #2340's result on TRV-20261228-00004 with a single allowed move action, and merges this ticket into the duplicates. Source: ticket request and thread, 18 lines.",
+   "actions": [],
+   "session": "st-2342-270101172614"
+  },
+  {
+   "n": 4143,
+   "task": 3211,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-3211-270101173035",
+   "run": "53173599241",
+   "evidence": "Actions run 53173599241 started (call st-3211-270101173035)",
+   "session": "st-3211-270101173035"
+  },
+  {
+   "n": 4144,
+   "task": 2816,
+   "ticket": 511,
+   "event": "started",
+   "call": "st-2816-270101173116",
+   "run": "53173682510",
+   "evidence": "Actions run 53173682510 started (call st-2816-270101173116)",
+   "session": "st-2816-270101173116"
+  },
+  {
+   "n": 4145,
+   "event": "record",
+   "kind": "decision",
+   "note": "Order (Project Manager): #568 sm-incoming-new-family goes before #518 sm-thread-words on app/lib/SupportRun.php. #568 is gated and a live harm; #518 is still building. thread-words-518 releases its SupportRun.php claim now and rebuilds it on #568's Live Sync.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Order (Project Manager): #568 sm-incoming-new-family goes before #518 sm-thread-words on app/lib/SupportRun.php. #568 is gated and a live harm; #518 is still building. thread-words-518 releases its SupportRun.php claim now and rebuilds it on #568's Live Sync.",
+   "ticket": 568,
+   "at": "2027-01-01T17:31:01Z"
+  },
+  {
+   "n": 4146,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-market-tests-tv, tests-only PR #3180 head b30b8ff0 (move 2617; my 2614 ruling answered). Checked out the exact head. Diff vs merge-base afc0a933 touches only tools/market-tests: wo-db.php (new), write-order.php, write-order-place.php. Nothing weakened: every $t(...) assertion line is byte-identical before/after (21 and 24). Root socket login, CREATE USER wo, GRANT and SET GLOBAL log_bin_trust_function_creators are gone; both sign in as tv/tv over 127.0.0.1:3306 and make/drop only wo_main and wo_list; wo-db.php exits 2 before any check on a binlog server without trust/SUPER rather than changing the setting. write-order-place's read-back connection moves from root to tv: equivalent, since tv_tenant() reads only @tv_tenant (no user dependence) and tv has SELECT on wo_list. The added KindCheckout::locked stub is a passthrough for live place()'s seat lock (#252). Ran test-db-lock.sh here (apt MariaDB 10.11.14): locked, tv 320 patterns, no global privilege, root locked. On live code (traverse-3way-sync 684e4a27 sync-app): write-order 21 checks 0 failed, write-order-place 24 checks 0 failed, both exit 0; no wo_ databases left after. Broken inputs (copies of live MarketCheckout.php): rollback turned into commit -> write-order 1 failed ('6. nothing half-written'), exit 1; link-ticket GaugeTasks::add removed -> write-order exits 255 at check 7; copyFailed() calls removed -> write-order-place exits 255; tick's copy-held clause dropped -> write-order-place 1 failed ('the order whose copy failed stays waiting past its hold'), exit 1. Not merged.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5ijeMiBj8H1NzwC67e",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for sm-market-tests-tv, tests-only PR #3180 head b30b8ff0 (move 2617; my 2614 ruling answered). Checked out the exact head. Diff vs merge-base afc0a933 touches only tools/market-tests: wo-db.php (new), write-order.php, write-order-place.php. Nothing weakened: every $t(...) assertion line is byte-identical before/after (21 and 24). Root socket login, CREATE USER wo, GRANT and SET GLOBAL log_bin_trust_function_creators are gone; both sign in as tv/tv over 127.0.0.1:3306 and make/drop only wo_main and wo_list; wo-db.php exits 2 before any check on a binlog server without trust/SUPER rather than changing the setting. write-order-place's read-back connection moves from root to tv: equivalent, since tv_tenant() reads only @tv_tenant (no user dependence) and tv has SELECT on wo_list. The added KindCheckout::locked stub is a passthrough for live place()'s seat lock (#252). Ran test-db-lock.sh here (apt MariaDB 10.11.14): locked, tv 320 patterns, no global privilege, root locked. On live code (traverse-3way-sync 684e4a27 sync-app): write-order 21 checks 0 failed, write-order-place 24 checks 0 failed, both exit 0; no wo_ databases left after. Broken inputs (copies of live MarketCheckout.php): rollback turned into commit -> write-order 1 failed ('6. nothing half-written'), exit 1; link-ticket GaugeTasks::add removed -> write-order exits 255 at check 7; copyFailed() calls removed -> write-order-place exits 255; tick's copy-held clause dropped -> write-order-place 1 failed ('the order whose copy failed stays waiting past its hold'), exit 1. Not merged.",
+   "ticket": 490,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b30b8ff0b6e53a5a51afd07c768e02c8595ef97b",
+   "at": "2027-01-01T17:31:49Z"
+  },
+  {
+   "n": 4147,
+   "event": "record",
+   "kind": "release",
+   "note": "Handover thread-words-518 on PR #3182, zip sha256 501a58f6a9068914215b1c90bcc630114a7fb5a46c2e6641bbef287b0e138bd9, built on Sync: 2027-01-01 17:14 UTC. Thread lines in plain words on the page (retry, No-go, Undo, refused Undo, task #N, line #N, call ids, (st-pm), staff codes), stored lines unchanged behind the \u25be. Tests: thread_words.php 21/21; thread_words_shots 18/18 at 1280 and 390; send.py --check clean, preflight passed. Needs planning, design, build gates.",
+   "role": "Builder",
+   "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3182"
+   ],
+   "evidence": "Handover thread-words-518 on PR #3182, zip sha256 501a58f6a9068914215b1c90bcc630114a7fb5a46c2e6641bbef287b0e138bd9, built on Sync: 2027-01-01 17:14 UTC. Thread lines in plain words on the page (retry, No-go, Undo, refused Undo, task #N, line #N, call ids, (st-pm), staff codes), stored lines unchanged behind the \u25be. Tests: thread_words.php 21/21; thread_words_shots 18/18 at 1280 and 390; send.py --check clean, preflight passed. Needs planning, design, build gates.",
+   "key": "sm-thread-words",
+   "context_k": 150,
+   "at": "2027-01-01T17:31:59Z"
+  },
+  {
+   "n": 4148,
+   "task": 3215,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3206 failed twice with the same cause: SupportRun.php (~305 KB) is not given to the build job and cannot be returned whole, so a rerun cannot change the result. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3206 stopped twice with the same No-go (SupportRun.php too large to give or return whole); a third run cannot succeed."
+    }
+   ],
+   "session": "st-3215-270101172734"
+  },
+  {
+   "n": 4149,
+   "task": 3236,
+   "ticket": 501,
+   "event": "started",
+   "call": "st-3236-270101173231",
+   "run": "53173840717",
+   "evidence": "Actions run 53173840717 started (call st-3236-270101173231)",
+   "session": "st-3236-270101173231"
+  },
+  {
+   "n": 4150,
+   "event": "record",
+   "kind": "decision",
+   "note": "Order (Project Manager): PR #3182's zip (501a58f6) includes app/lib/SupportRun.php, which #568 (PR #3179) changes first (move 4145). Gates wait for the rebuild on #568's Live Sync; builder told.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Order (Project Manager): PR #3182's zip (501a58f6) includes app/lib/SupportRun.php, which #568 (PR #3179) changes first (move 4145). Gates wait for the rebuild on #568's Live Sync; builder told.",
+   "ticket": 518,
+   "at": "2027-01-01T17:32:53Z"
+  },
+  {
+   "n": 4151,
+   "task": 3233,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, machinery, Tier I). Cause, verified in the live mirror: app/lib/SupportRun.php sendBuildJob() (line ~1483-1487) caps the live files a build job carries at 150000 bytes in total and skips any past it; app/lib/SupportQueue.php is 279101 bytes, so it can never be carried and the job answers CANNOT (tasks #999, #1034, #1080, #2283). tools/batch/release_job.py (its SYSTEM prompt) and the job packet are not at fault, so a re-send fails the same way. Change: in SupportRun::sendBuildJob, a file over the remaining budget is carried in part instead of skipped: the whole-file list stays for files that fit; for one that does not, carry the file's header comment, its const/DDL block and only the functions whose names appear in the plans/evidence (a new private helper SupportRun::filePart(string $txt, array $names, int $budget): string, brace-matched on 'function <name>(' and marked '(part of <path>: functions a, b; the rest is not given)'); add 'a file given in part is changed only by whole-function replacements' to app/data/release-job-system.txt and the release_job.py SYSTEM prompt (kept equal by tools/support-step5-tests/no_dead_ends.php). Tests: a new tools/support-step5-tests/build_job_part.php (a 279101-byte SupportQueue.php plus plan naming apply() yields a prompt under 150000 bytes that contains apply() and not CANNOT's 'is not given' line; a file that fits is still carried whole), plus run tools/support-step5-tests/no_dead_ends.php and tools/batch/test_batch_records.py. Then re-run task #2283 from its ticket (TRV-20261226-00051), and the sibling machinery tickets (00062, 00074) on the same cause.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: code fix in SupportRun::sendBuildJob (carry an over-cap file in part, the functions the plans name) with release-job-system.txt / release_job.py SYSTEM kept equal; then re-run #2283. No data fix or setting.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; task #2314 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the fix: SupportRun::sendBuildJob carries a file over the 150000-byte cap in part (header, constants, and the functions the plans name) instead of skipping it; add tools/support-step5-tests/build_job_part.php; keep release-job-system.txt and tools/batch/release_job.py SYSTEM equal; run no_dead_ends.php and test_batch_records.py. Then re-run task #2283.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3233-270101172855"
   }
  ]
 }

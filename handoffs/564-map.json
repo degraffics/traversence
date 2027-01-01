@@ -1,0 +1,107 @@
+{
+  "ticket": 564,
+  "path": [
+    {
+      "kind": "manifest",
+      "name": "explore/journeys"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/journeys.php"
+    },
+    {
+      "kind": "render",
+      "name": "website/user/journeys/index.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Journeys.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/Workflow.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/Access.php"
+    },
+    {
+      "kind": "table",
+      "name": "journeys"
+    }
+  ],
+  "data": [
+    {
+      "kind": "table",
+      "name": "journeys",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "journey_media",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "staff_accounts",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "admin_permissions",
+      "access": "read",
+      "where": "live-db"
+    }
+  ],
+  "reuse": [
+    "app/lib/Journeys.php:remove",
+    "app/lib/Journeys.php:canMove",
+    "app/lib/Journeys.php:canEdit",
+    "app/admin/Workflow.php:canMove",
+    "app/admin/Access.php:can",
+    "app/ui/app-shell.php:tv_icon"
+  ],
+  "new": [],
+  "done_when": [
+    {
+      "page": "/admin/journeys.php",
+      "account": "executive",
+      "width": 390,
+      "element": "Journeys",
+      "expected": "each card's views, likes and comments sit on one line as a 30px icon and its count, no sideways scroll",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/journeys.php",
+      "account": "executive",
+      "width": 1280,
+      "element": "Journeys",
+      "expected": "each card's views, likes and comments sit on one line as a 30px icon and its count",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/user/journeys/",
+      "account": "member",
+      "width": 390,
+      "element": "Your journeys",
+      "expected": "opens for the test member; Delete on the member's own journey still works (remove() asks canEdit first), no sideways scroll",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    }
+  ],
+  "placement": {
+    "module": "explore",
+    "aos_workspace": 4,
+    "quote": "Journeys & Exploration (Let's Explore 360° Workspace)"
+  },
+  "public_page": {
+    "pages_entry": "| `/user/journeys/`, `/user/journeys/compose.php` | Your journeys; write or edit one (contributors) | 0056, 0058 | Live |",
+    "menu": "tools",
+    "quote": "Only this part of the site's tools"
+  }
+}

@@ -2,50 +2,6 @@
  "about": "Check-out for site files (decisions/0161). Written by tools/page-audit/checkout.py; don't edit by hand.",
  "claims": [
   {
-   "path": "website/admin/journeys.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iUP5MxbcAQiSYANng",
-   "why": "#564 \u00b7 Journeys admin card counts on one line (30px icon + count); Journeys::remove checks Access itself",
-   "since": "2027-01-01T16:34:47Z",
-   "expires": "2027-01-01T20:34:47Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/Journeys.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iUP5MxbcAQiSYANng",
-   "why": "#564 \u00b7 Journeys admin card counts on one line (30px icon + count); Journeys::remove checks Access itself",
-   "since": "2027-01-01T16:34:47Z",
-   "expires": "2027-01-01T20:34:47Z",
-   "release": "",
-   "callers": {}
-  },
-  {
-   "path": "app/lib/DocsRepo.php",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iuVwHvnRrqi14LQ14",
-   "why": "#570 \u00b7 Token cache created 0600 from the start (sm-token-cache-0600)",
-   "since": "2027-01-01T16:39:12Z",
-   "expires": "2027-01-01T20:39:12Z",
-   "release": "sm-token-cache-0600",
-   "callers": {}
-  },
-  {
-   "path": "app/ui/faq/170-team/0090-which-github-key-does-the-site-save-records-with.md",
-   "functions": [],
-   "kind": "change",
-   "session": "session_01CXLi5iuVwHvnRrqi14LQ14",
-   "why": "#570 \u00b7 FAQ: the kept key is readable by the site only (sm-token-cache-0600)",
-   "since": "2027-01-01T16:41:48Z",
-   "expires": "2027-01-01T20:41:48Z",
-   "release": "sm-token-cache-0600",
-   "callers": {}
-  },
-  {
    "path": "app/lib/SupportRun.php",
    "functions": [
     "onBuildAnswer"
@@ -60,6 +16,23 @@
     "onBuildAnswer": [
      "app/lib/BatchRun.php",
      "app/lib/ReleaseJob.php"
+    ]
+   }
+  },
+  {
+   "path": "app/admin/support-ticket-console.php",
+   "functions": [
+    "tv_support_ticket_page"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+   "why": "#518 \u00b7 sm-thread-words: plain words for the support thread's system lines",
+   "since": "2027-01-01T17:12:25Z",
+   "expires": "2027-01-01T21:12:25Z",
+   "release": "thread-words-518.zip",
+   "callers": {
+    "tv_support_ticket_page": [
+     "app/admin/support-ticket-visibility.php"
     ]
    }
   }

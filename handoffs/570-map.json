@@ -1,0 +1,55 @@
+{
+ "ticket": 570,
+ "release": "sm-token-cache-0600",
+ "checked_against": "degraffics/traverse-3way-sync main d92b391 (Sync 2027-01-01 16:12 UTC)",
+ "path": [
+  {"kind": "library", "name": "app/lib/DocsRepo.php:appToken"},
+  {"kind": "file", "name": "app/ui/faq/170-team/0090-which-github-key-does-the-site-save-records-with.md"}
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/DocsRepo.php:appCacheFile",
+  "app/lib/DocsRepo.php:testing"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/DocsRepo.php:keepSecret",
+   "kind": "other",
+   "search": {
+    "terms": ["umask(0077)", "fopen(", "'x'", "0600", "rename("],
+    "over": ["decisions/", "tools/", ".github/", "live mirror"],
+    "found": ["app/lib/CompanyIdentity.php:255", "app/lib/StagingSite.php:772"]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/decisions",
+   "account": "executive",
+   "width": 1280,
+   "element": "DocsRepo's kept installation token: created 0600 from the start, atomic rename",
+   "expected": "site_app_token.php: every check passes",
+   "stage": "Build",
+   "tool": "tools/docsrepo-tests/site_app_token.php"
+  },
+  {
+   "page": "/faq.php",
+   "account": "guest",
+   "width": 390,
+   "element": "Which GitHub key does the site save its records with?",
+   "expected": "the entry is there and opens, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "guest",
+   "width": 1280,
+   "element": "Which GitHub key does the site save its records with?",
+   "expected": "the entry is there and opens",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "kinds": ["library", "faq"]
+}

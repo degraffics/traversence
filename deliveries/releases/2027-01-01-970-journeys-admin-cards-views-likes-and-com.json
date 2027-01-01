@@ -1,0 +1,95 @@
+{
+    "id": 970,
+    "title": "Journeys admin cards: views, likes and comments on one line (30px icon + count); Journeys::remove asks Access itself",
+    "why": "Support #564 (sm-journeys-card-390, move 3433): #555's render staffcontent-journeys-greyed-390 (PR #3152) showed each Journeys admin card's views, likes and comments as an icon on its own line followed by '0 ·' (the site's svg{display:block} overrides tv-ei's inline icon there), so each card ran tall. Now they are one row under the meta line, each a 30px round brand icon and its count (0058 §11, R17), labelled for screen readers; on the bench each card is 57 px shorter at 1280 and at 390 (161 to 104, 223 to 165), no sideways scroll at either. With it, move 3463 (the CTO's advisory from Go 3460, sm-staffcan-pages): Journeys::remove trusted a staffChecked flag from its caller; it now asks the permission itself (its writer or Traversence staff through canEdit, else a Traversence piece only for whoever the Journey workflow's Publish allows: Journeys::canMove, Workflow::canMove, Access::can) and takes no flag; the admin's Delete calls it bare, and its own page check stays. A journey that's gone now says so. The member's own Delete (/user/journeys/) is unchanged. No visitor-facing change, so no FAQ entry (R16). Undo: revert this release.",
+    "proposals": "",
+    "zip": "journeys-card-564.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2027-01-01 17:11:46",
+    "staged_at": "2027-01-01 17:11:47",
+    "vetted_at": "2027-01-01 17:11:58",
+    "live_at": "2027-01-01 17:11:58",
+    "files": {
+        "app/lib/Journeys.php": {
+            "sha": "112d476ecf828659e69cb16d7e582beaade3083c2bc98d4f212e8b3942c81632",
+            "size": 57620,
+            "live_was": "daa649de47b082e95e963a35c6014eab8f7f76b7bcfef6cc70ada806149163c7",
+            "existed": true,
+            "old_sha": "daa649de47b082e95e963a35c6014eab8f7f76b7bcfef6cc70ada806149163c7"
+        },
+        "website/admin/journeys.php": {
+            "sha": "0ecb56ba6dfdaa3548eb2f59ab45c9f732e951a3b9fa98d9cd297deaf67f2343",
+            "size": 20612,
+            "live_was": "7925bb02e02aad169e78c814eb599b5020926375c4c381ca72a0f20f37f4a2a9",
+            "existed": true,
+            "old_sha": "7925bb02e02aad169e78c814eb599b5020926375c4c381ca72a0f20f37f4a2a9"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2027-01-01T17:12:02+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "2 checked"
+            ],
+            [
+                "Pages answer",
+                null,
+                "Couldn't check 1 page (/admin/journeys.php (302)): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them judges them: the automatic support-live-read.yml run (#2271) reads each page the release's Done-when names and records Go or No-go per item on its ticket (its run is named for this release on https://github.com/degraffics/traversence/actions/workflows/support-live-read.yml); 2 other pages answered"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2027-01-01T17:11:44+00:00",
+            "by": 0,
+            "msg": "Uploaded journeys-card-564.zip: 2 files."
+        },
+        {
+            "at": "2027-01-01T17:11:46+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/journeys-card-564.zip (git ab1c1201d9)."
+        },
+        {
+            "at": "2027-01-01T17:11:46+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-01T17:11:57+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T17:11:58+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T17:11:58+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T17:12:00+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
