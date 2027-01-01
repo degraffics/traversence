@@ -49993,6 +49993,22 @@
    "run": "53157330637",
    "evidence": "Actions run 53157330637 started (call st-2991-270101151542)",
    "session": "st-2991-270101151542"
+  },
+  {
+   "n": 3740,
+   "task": 2829,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and tasks #1362/#1889: the builder's 'files' record is flagged because SiteShare::BUILD_KINDS (traverse-3way-sync/sync-app/lib/SiteShare.php:48) is ['start','result','release','end'] and omits 'files'. Jason's ruling (0184 \u00a78 note 2026-12-26 19:05, decisions/0184-the-support-queue.md:277) exempts a builder's own build records; a builder's files record is one (context_guard.py:31 already lists files in its BUILD_KINDS). So choice (a) carries out the ruled measure, not a change to it; (b) is not needed. Non-Builder files records still flag. Done-when (set in #2370) already states this.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Choose (a): add files to SiteShare::BUILD_KINDS so a Builder-role files record is a build record and does not count against the site share; a non-Builder files record still counts. Tier I, decided here; nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a78 note 2026-12-26 (Jason: builder build records no longer count); tools/page-audit/context_guard.py:31 BUILD_KINDS"
+    }
+   ],
+   "session": "st-2829-270101151615"
   }
  ]
 }
