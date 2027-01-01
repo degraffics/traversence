@@ -46585,6 +46585,21 @@
    "evidence": "CTO done on #562: 3483 (Go, site app), 3485 (No-go, workflows PR: agent jobs and the loop guard), 3487 (Step 1 corrected: a separate Write-role account recommended). Nothing of my own changed.",
    "ticket": 562,
    "at": "2027-01-01T12:03:49Z"
+  },
+  {
+   "n": 3489,
+   "event": "record",
+   "kind": "result",
+   "note": "Re-handover of the guard-rail PR #3155 at head c70d8b9 for the CTO's No-go 3485. (1) The six agent jobs (pm-run triage/review/deliver/plan, pm-task task, support-task task) are off main-writer and the records-writer environment and keep GITHUB_TOKEN (tested). The fold route (a) doesn't fit them: they write main via triage.py, run_record.py and pm-task/land.py, and support_move.py's done form is off records.SCHEMA. Their split, route (b), is a precondition of step 6 and needs its own ticket. (2) release-send loop-guard (run_count.py): its own push starts nothing; bots' push runs past 30 an hour are skipped; people's pushes are never counted; LoopGuard tests the trigger graph. (3) Blank environment proven on run 53133929488. Note step 1 is the CTO's (a), done before step 6; (b) is interim. test_main_writer 13 OK. 20 jobs in 12 workflows switch.",
+   "role": "Builder",
+   "session": "session_01CXLi5hgusLdQozcA9qgnrN",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3155"
+   ],
+   "evidence": "Re-handover of the guard-rail PR #3155 at head c70d8b9 for the CTO's No-go 3485. (1) The six agent jobs (pm-run triage/review/deliver/plan, pm-task task, support-task task) are off main-writer and the records-writer environment and keep GITHUB_TOKEN (tested). The fold route (a) doesn't fit them: they write main via triage.py, run_record.py and pm-task/land.py, and support_move.py's done form is off records.SCHEMA. Their split, route (b), is a precondition of step 6 and needs its own ticket. (2) release-send loop-guard (run_count.py): its own push starts nothing; bots' push runs past 30 an hour are skipped; people's pushes are never counted; LoopGuard tests the trigger graph. (3) Blank environment proven on run 53133929488. Note step 1 is the CTO's (a), done before step 6; (b) is interim. test_main_writer 13 OK. 20 jobs in 12 workflows switch.",
+   "key": "sm-main-writer-apps",
+   "context_k": 185,
+   "at": "2027-01-01T12:08:22Z"
   }
  ]
 }
