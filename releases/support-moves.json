@@ -60773,6 +60773,16 @@
    "run": "53189353253",
    "evidence": "Actions run 53189353253 started (call st-3455-270101194008)",
    "session": "st-3455-270101194008"
+  },
+  {
+   "n": 4524,
+   "task": 2691,
+   "ticket": 553,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read: ticket 28's build task #2687 was re-requested as trimmed excerpts, but the Batch job's packet (tools/batch/release_job.py job(): 'files' list) carried none of the excerpts. The job then answered its defined hand-off 'CANNOT: no source files were given' (release_job.py SYSTEM prompt; ReleaseJob::cannot). Before the fix, SupportRun treated that CANNOT as a failure: it re-sent the identical packet once, got the same CANNOT, then opened one 'build-job-st<task>' System ticket per task. That is this ticket (build-job-st2687) and the family of about 50. The code fix is already in main: commit 3e816d0e6 (sm-incoming-new-family, #568) makes a CANNOT stop its task at once with one question and open no build-job-st ticket. tools/support-step5-tests/build_job_cannot.php covers it. I did not re-run that test here. The duplicate check on this ticket also lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00017 and -00051 as possible duplicates. What remains open is ticket 28's own task #2687: its excerpts still have to be supplied in the task's files and the job requested again (ReleaseJob's detail: 'supply what it names in the task's files and request the job again'). That belongs on ticket 28, not here.",
+   "actions": [],
+   "session": "st-2691-270101193636"
   }
  ]
 }
