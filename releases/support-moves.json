@@ -40573,6 +40573,33 @@
    "evidence": "Checked current origin/main after pull: tools/batch/test_release_job_files.py does not exist; tools/batch/release_job.py line 40 still has --files nargs='*' default=[] (no refusal of an empty list). Task #2568 (the fix) is still being built by the release job (rel-st2568-270101085906), so the fix has not shipped. Re-running #1652 now would repeat the failure. Re-run this task after #2568's release is live and test_release_job_files.py passes.",
    "actions": [],
    "session": "st-2569-270101090013"
+  },
+  {
+   "n": 3056,
+   "task": 2582,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and live code. GaugeTasks.php:1796 supportClosed still only require_once's SupportRun.php (line ~1800); SupportRun::wakeFollowers needs SupportQueue, so the alert stands. Task #2056 stopped twice with CANNOT: the build job was not given the current text of app/lib/GaugeTasks.php, a large file the whole-file rule needs. That is a machinery fault (TRV-20270101-00042), not a fault in the fix's scope. Rerunning the same task would fail the same way.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: task #2056 is withdrawn, not rerun unchanged, because its build job was never given app/lib/GaugeTasks.php and failed twice on that. The fix scope is unchanged: add require_once __DIR__ . /SupportQueue.php beside the SupportRun.php require in GaugeTasks::supportClosed (app/lib/GaugeTasks.php line ~1800), plus a test closing a Work ticket with only GaugeTasks loaded. It is re-added with the files named as inputs. The missing-input fault belongs to machinery ticket TRV-20270101-00042. The watchdog covers the wait. Nothing goes to Jason.",
+     "cite": "decisions/0184; R0 and R20 tiers; task #501 result; TRV-20270101-00042"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2056,
+     "reason": "Build job lacked the live text of app/lib/GaugeTasks.php and failed twice; replaced by a task that names its input files."
+    },
+    {
+     "type": "task_add",
+     "task": "Fix: GaugeTasks::supportClosed (app/lib/GaugeTasks.php, line ~1796) must require_once __DIR__./SupportQueue.php before SupportRun::onWork (Class SupportQueue not found); add a test that closes a Work ticket with only GaugeTasks loaded. Input files to supply in full: app/lib/GaugeTasks.php, app/lib/SupportRun.php, app/lib/SupportQueue.php. Smallest release: the one-line require_once and its test.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2582-270101090014"
   }
  ]
 }
