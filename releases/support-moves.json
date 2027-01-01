@@ -42435,6 +42435,32 @@
    "evidence": "Verify blocked by an older access gate, not by #510 (3182): the page refuses the test Executive and Founder. Ticketed sm-nations-page-access; #510's Verify runs after that fix.",
    "ticket": 510,
    "at": "2027-01-01T09:43:18Z"
+  },
+  {
+   "n": 3190,
+   "task": 2649,
+   "ticket": 360,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #2082 failed twice: no session can read the two guides' text (no place_guides rows in the test DB, nothing in the repo). The merge lost nothing: town:222's guide is kept under its old key with its words as they were, and Undo of run 1 restores both towns. 0164 bars code from merging or editing a person's words. The Done-when allows closing with the reason that both stand.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Both Tucson guides stand (town:228 kept, town:222 folded, kept under its old key with its words untouched). No hand-merge is forced. Nothing is lost, nothing waits, and Undo of run 1 remains. A staff editor may fold wording by hand later at /admin/explore/place_guides. Closing on the Done-when alternative. Decided at Tier III; not Jason.",
+     "cite": "decisions/0164; ticket Done-when"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2082,
+     "reason": "No session can read the guide text; both stand per the ruling, so the by-hand comparison is not needed to close."
+    },
+    {
+     "type": "move",
+     "event": "close",
+     "reason": "Both guides stand (Done-when alternative); the merge lost nothing and is undoable."
+    }
+   ],
+   "session": "st-2649-270101094055"
   }
  ]
 }
