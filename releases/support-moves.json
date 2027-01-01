@@ -34207,6 +34207,23 @@
     }
    ],
    "session": "st-2198-270101062353"
+  },
+  {
+   "n": 2588,
+   "task": 2200,
+   "ticket": 198,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (checked by grep and by running the checks; baseline: playbook_check.py ends 'Go', test_playbook_check.py 'Ran 20 tests ... OK'). Scope: #808 only, the generalising of the Issue playbook's crawler-only leftover step r0; keep id issue.r0 so every ref stays valid (R3: replace in place, drop no step). FILES (whole-file edits, the reason #808's batch said CANNOT): (1) releases/support-queue-playbooks.json: issue.r0 part (line 590) -> 'Fix the cause'; tool.ref (609) -> the named change for the cause found by issue.d2, with its named tests, and a listing never forced; output.fields (613-614) -> 'named tests pass: the fault no longer occurs' and 'the case that raised it stays correct'; inputs (~600) workers/crawler/ + 0164 line -> 'the code or rule issue.d2 names' (crawler hubs kept only as an example); line 809 -> 'issue.r0 released: the cause is fixed, so the correction stays corrected'; refs at 630 (back_to), 667 (after), 708, 847 unchanged (id kept); any line-239 example wording likewise. (2) claude-docs/support-queue-playbooks.md: row r0 (line 51) and list item at line 67 ('The crawler fix itself') reworded the same way; line 54 r3 text 'after r0' unchanged. TESTS (must pass): python3 tools/page-audit/playbook_check.py (Go, no new errors, tools-to-build count stays 48) and python3 tools/playbook-tests/test_playbook_check.py (20 OK); then git grep 'assigns only Open hubs' in both files returns none; then send.py zip check and release as a docs change, Tier 1. DONE-WHEN: both files carry no crawler-only wording in r0, the id issue.r0 and all refs are unchanged, both tests pass, released and synced. FOLLOW-UP (separate ticket, live ReleaseJob code not in this repo): a CANNOT answer should ticket the missing files. Copies in handoffs/ and research/ai-results/ are history and stay.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "releases/support-queue-playbooks.json and claude-docs/support-queue-playbooks.md no longer word issue.r0 as the crawler assigning only Open hubs but as Fix the cause; id issue.r0 and all its refs unchanged; playbook_check.py ends Go and test_playbook_check.py passes; released and synced.",
+     "cite": "task #2193 plan; request of ticket TRV-20261218-00005 task #808"
+    }
+   ],
+   "session": "st-2200-270101062429"
   }
  ]
 }
