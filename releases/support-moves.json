@@ -34190,6 +34190,23 @@
    "run": "53100260549",
    "evidence": "Actions run 53100260549 started (call st-2200-270101062429)",
    "session": "st-2200-270101062429"
+  },
+  {
+   "n": 2587,
+   "task": 2198,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Checked: ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP now: FAIL 'mirrored + migration marked live', FAIL 'all three live:true' (the 'mismatch', 'migrations only' and 'no migration' checks pass), with 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' from ReleaseWatch.php:379 (require_once __DIR__ . '/DocsRepo.php' inside markDelivery). Cause confirmed: line 14 of the test strips only the Database.php and Releases.php requires, so the real require runs from the test's folder. Change: one file, tools/release-gate-tests/test_markdelivery_migration.php, line 14: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list (the test's own DocsRepo stub, defined after the eval, then serves). No site file, data or setting changes; ReleaseWatch.php stays byte-identical. Re-run task #819 (queued as #2197) with the test file and app/lib/ReleaseWatch.php in its files, so the answer is the whole corrected test. Proof: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print ok on all 5 checks and exit 0; it fails today, so it fails on the old test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php has \"require_once __DIR__ . '/DocsRepo.php';\" in its line-14 str_replace strip list (no other line changed, no site file changed), and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints ok for all 5 checks and exits 0 (it prints 2 FAIL today).",
+     "cite": "task #821 cause; test run on ReleaseWatch.php:379"
+    }
+   ],
+   "session": "st-2198-270101062353"
   }
  ]
 }
