@@ -38,6 +38,8 @@ gate wins (a later No-go undoes a Go):
 - tier4, #2578: every executive tier4_roles() derives waits for its own Go on this zip's sha (exec_role of the record's --role), each from
   its own session: a territory's owner (TIER4_OWNER: money the CFO; data, address, privacy the CTO), the CTO for any other high-risk
   reason, and any the handover json, release.json or the ticket's moves name in "tier4_roles". One executive's Go never stands for another's.
+- tier4, sm-guard-required (support move 2749; 0066, R33): a zip touching NATIONS_PATHS (nations' land code) is high-risk and waits for the
+  Privacy & 0066 Guard's own Go on its sha (role 'Privacy & 0066 Guard') as well as the CTO's (tools/workflow-tests/test_guard_required.py).
 #2522: a refusal is also told on the PR (tell_pr, once per head and reason), and a builder's `release_send.py preflight` (and the git-push hook)
 runs the same pre-door refusals (handover_refusals) before the push. Its test: tools/release-tests/release-send-refusal-test.py.
 #2558, move 23040 (session_tell.py): the handover's session is told on its PR at each refusal, wait, merge and Live, and on Live the releases
@@ -247,6 +249,8 @@ def high_risk(names, plan, ho, terr=()):
             return 'it carries a migration (%s)' % n
         if n in PIPELINE:
             return 'it changes the release pipeline (%s)' % n
+        if nations_paths([n]):
+            return 'it touches nations\' land code (%s: decisions/0066, R33)' % n
         if n.startswith('app/lib/') and n.count('/') == 2 and os.path.basename(n) in SERVICE_DEFS:
             return 'it changes the outside services\' lists (%s): their php check is not run on a handover' % n
         t = in_territory(n, terr) if terr else ''
@@ -261,6 +265,21 @@ def high_risk(names, plan, ho, terr=()):
 # address and privacy are the CTO's). A territory not named here, and every other high-risk reason (a migration, the pipeline, the
 # services' lists, data_reason, drops, release.json's high_risk, unreadable territories), is the platform's: the CTO.
 TIER4_OWNER = {'money': 'cfo', 'data': 'cto', 'address': 'cto', 'privacy': 'cto'}
+
+# sm-guard-required (support move 2749; decisions/0066, CLAUDE.md R33): the nations'-land code. A zip touching any of these needs the
+# Privacy & 0066 Guard's own Tier 4 Go on its sha as well as the CTO's, whatever TeamRunner::TERRITORIES says (#489, #510: releases #950,
+# #954 touched them). The one list: an entry ending '/' or '-' matches as a prefix (app/ui/faq/020-*: the FAQ's tribal-land entries),
+# any other as the exact path. Test: tools/workflow-tests/test_guard_required.py.
+NATIONS_PATHS = ('app/lib/Nations.php', 'app/lib/Landmarks.php', 'app/lib/ListingIdentity.php', 'app/lib/SearchIndex.php',
+                 'app/lib/Geocoder.php', 'app/lib/IntakeStager.php', 'app/lib/CrawlerIngest.php', 'website/admin/nations.php',
+                 'app/ui/faq/020-')
+GUARD = 'guard'   # the role key tier4_roles() and tier4_missing() use for the Privacy & 0066 Guard
+ROLE_LABEL = {GUARD: 'Privacy & 0066 Guard'}
+
+
+def nations_paths(names):
+    """Pure: the zip's paths that are nations'-land code (NATIONS_PATHS), in order."""
+    return [n for n in names or () if any(n.startswith(e) if e.endswith(('/', '-')) else n == e for e in NATIONS_PATHS)]
 EXECS = {'ceo': 'executive officer', 'coo': 'operating officer', 'cfo': 'financial officer', 'cto': 'technology officer',
          'cio': 'information officer', 'cmo': 'marketing officer'}
 
@@ -268,6 +287,8 @@ EXECS = {'ceo': 'executive officer', 'coo': 'operating officer', 'cfo': 'financi
 def exec_role(role):
     """Pure: 'cfo', 'cto', … from a recorded role ('CFO', 'Chief Financial Officer (4)'); '' when it names no executive."""
     r = str(role or '').strip().lower()
+    if re.search(r'\b0066\b.*\bguards?\b', r):   # 'Privacy & 0066 Guard', 'Privacy & Decision 0066 Guards' (sm-guard-required)
+        return GUARD
     for k, words in EXECS.items():
         if re.search(r'\b%s\b' % k, r) or words in r:
             return k
@@ -305,6 +326,8 @@ def tier4_roles(names, plan, ho, terr=(), moves=(), ticket=None):
             roles.add(TIER4_OWNER.get(t.split(':')[0], 'cto'))
         elif high_risk([n], {}, {}, ()):
             platform = True
+    if nations_paths(names):   # sm-guard-required: the Guard's Go, in addition to the CTO's (0066, R33)
+        roles |= {GUARD, 'cto'}
     if platform or not roles:
         roles.add('cto')
     return tuple(sorted(roles))
@@ -352,16 +375,18 @@ def tier4_missing(mine, builder, zsha, roles, ticket='<support id>'):
     identified session that is not the builder's and that no other required executive's Go came from (one session, one role)."""
     missing, by = [], {}
     for role in roles:
+        label = ROLE_LABEL.get(role, role.upper())
+        hint = '"%s"' % ROLE_LABEL[role] if role in ROLE_LABEL else role
         ms = [m for m in mine if (m.get('record') or {}).get('gate') == 'tier4' and (m['record'].get('verdict') in ('go', 'nogo'))
               and exec_role(m['record'].get('role')) == role]
         if not ms:
             missing.append('tier4 (%s): no Tier 4 record from the %s (support_move.py record decision --ticket <support id> --gate tier4 --role %s --verdict go --sha <zip sha256>)'
-                           % (role, role.upper(), role))
+                           % (role, label, hint))
             continue
         m = latest_on(ms, zsha)   # #2625: a Go on another sha (a PR head) never replaces this zip's
         r, who = m['record'], ident(m)
         if not on_zip(r, zsha):   # support move 487: nothing on this zip's sha; never name another zip's record
-            missing.append(no_record_on('tier4 (%s)' % role, 'tier4', ticket, zsha, role))
+            missing.append(no_record_on('tier4 (%s)' % role, 'tier4', ticket, zsha, hint))
         elif r['verdict'] != 'go':
             missing.append('tier4 (%s): its latest record is No-go (move %s)' % (role, m.get('n')))
         elif not who:
@@ -372,7 +397,7 @@ def tier4_missing(mine, builder, zsha, roles, ticket='<support id>'):
             missing.append('tier4 (%s): its Go (move %s) cites %s, not this zip (%s)' % (role, m.get('n'), (r.get('sha') or 'no zip')[:12], zsha[:12]))
         elif who in by:
             missing.append('tier4 (%s): its Go (move %s) comes from the session that gave the %s\'s (%s); each executive\'s from its own session'
-                           % (role, m.get('n'), by[who].upper(), who))
+                           % (role, m.get('n'), ROLE_LABEL.get(by[who], by[who].upper()), who))
         else:
             by[who] = role
     return missing
