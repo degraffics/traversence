@@ -77,6 +77,8 @@ try {
     $u = SupportRun::undoOf($l);
     $r = $undo($a1, (int) $l['id']);
     $ok('Undo on that line brings the merged ticket back on its own', $r[0]['ok'] && $tk((int) $u['old'])['merged_into'] === null && $tk((int) $u['old'])['status'] === 'Diagnosing', $r);
+    $q = $pdo->prepare('SELECT * FROM support_thread WHERE ticket_id = ? ORDER BY id DESC LIMIT 1'); $q->execute([(int) $u['old']]); $nl = $q->fetch(PDO::FETCH_ASSOC);
+    $ok('#407 (CTO move 2170): the ticket that came back has a line with its next step, Escalate as a button (no task of its own stopped)', $nl && $R::nextOf($nl) === ['run' => 0, 'escalate' => 1] && strpos((string) $nl['body'], 'Next: Escalate the ticket') !== false, $nl);
     $r = $undo($a1, (int) $l['id']);
     $ok('...and can\'t be undone twice', !$r[0]['ok'], $r);
 
@@ -94,8 +96,14 @@ try {
     $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND kind = 'status' ORDER BY id DESC LIMIT 1"); $q->execute([$b1]);
     $ok('...the status line is code\'s own words', strpos((string) $q->fetchColumn(), 'Closed: the alert\'s condition has cleared') === 0);
     $l = $undoLine($b1, 'settle_close');
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, tries, next_step) VALUES (?, UTC_TIMESTAMP(), 'Read what raised the alert', 'task', 'Project Manager', 'No-go', 1, 'No-go: test · Question to Project Manager: run it again?')")->execute([$b1]);
+    $b1stop = (int) $pdo->lastInsertId();   // #407 (CTO move 2170): a task of its own that stopped: the Undo points to its Run
     $r = $undo($b1, (int) $l['id']);
     $ok('Undo reopens it in Diagnosing, its closed reason cleared', $r[0]['ok'] && $tk($b1)['status'] === 'Diagnosing' && (string) $tk($b1)['closed_reason'] === '', [$r, $tk($b1)['status']]);
+    $q = $pdo->prepare('SELECT * FROM support_thread WHERE id = ?'); $q->execute([(int) ($r[0]['line_id'] ?? 0)]); $ul = $q->fetch(PDO::FETCH_ASSOC);
+    $ok('#407 (CTO move 2170): the Undo\'s line points to Run on its stopped task, or Escalate', $ul && $R::nextOf($ul) === ['run' => $b1stop, 'escalate' => 1] && strpos((string) $ul['body'], 'Next: Run its stopped task again, or Escalate the ticket.') !== false, $ul);
+    $ok('...and Run does it (the button\'s action, SupportRun::rerun)', strpos($R::rerun($pdo, $b1stop, $b1), 'Run: ') === 0 && $task($b1stop)['status'] !== 'No-go', $task($b1stop));
+    $pdo->prepare("UPDATE support_tasks SET status = 'Done', call_id = '' WHERE id = ?")->execute([$b1stop]);
     $ok('...and can\'t be undone twice', !$undo($b1, (int) $l['id'])[0]['ok']);
     $r = $R::applyActions($pdo, $b2, [['type' => 'move', 'event' => 'closed_cleared', 'reason' => 'I say so', 'cite' => 'x']], 'Project Manager', 'page');
     $ok('a person can\'t make code\'s own move', !$r[0]['ok'] && $tk($b2)['status'] === 'Diagnosing', $r);
@@ -115,7 +123,10 @@ try {
     $ok('...an "already set" by AI is left for a person', $tk($q3)['status'] === 'Diagnosing');
     $ok('...an open one is left alone', $tk($q4)['status'] === 'Diagnosing');
     $l = $undoLine($q1, 'settle_close');
-    $ok('...its Undo reopens it', $l !== null && $undo($q1, (int) $l['id'])[0]['ok'] && $tk($q1)['status'] === 'Diagnosing');
+    $r = $l !== null ? $undo($q1, (int) $l['id']) : [['ok' => false]];
+    $ok('...its Undo reopens it', $r[0]['ok'] && $tk($q1)['status'] === 'Diagnosing');
+    $q = $pdo->prepare('SELECT * FROM support_thread WHERE id = ?'); $q->execute([(int) ($r[0]['line_id'] ?? 0)]); $ul = $q->fetch(PDO::FETCH_ASSOC);
+    $ok('#407 (CTO move 2170): ...and its line points to Escalate when no task is stopped', $ul && $R::nextOf($ul) === ['run' => 0, 'escalate' => 1] && strpos((string) $ul['body'], 'Next: Escalate the ticket') !== false, $ul);
 
     // 4. the event path: the Diagnostic task of a new duplicate alert settles it before anything is sent
     $e1 = $mk('System', 'Alert', 'The scheduler could not renew its jobs lock', 'The scheduler could not renew its jobs lock Detail: 2026-12-30 01:00', 'system:dispatcher-beat-jobs');
@@ -211,7 +222,56 @@ try {
     $ok('...the cursor moves past what stayed, and the older duplicate is merged on the next run', (int) $tk($o2)['merged_into'] === $o1 && $swept === 2, [$swept, $tk($o2)['merged_into']]);
     $read3 = SupportSettle::sweep($pdo)[2] ?? [];
     $ok('...and it wraps to the top again', in_array(max($stay), $read3, true), [count($read3)]);
+
+    // 9. sm-start-closed-ticket (#418, move 1789; Release & QA's advisory, move 1787): the send and the start read the ticket's status again under the
+    // lock a close or merge by code takes (the ticket's task rows), and stand down with the reason kept when it was closed or merged just before
+    $ok('#418: the send and the start have their test seam just before the lock', property_exists('SupportRun', 'beforeClaim'));
+    $R::$capSeam = 100;   // RUN_CAP's places are another test's (run_cap.php): here every send is free to go
+    $x1 = $mk('Agent', 'Request', 'A session ticket about the trip map', 'sm-418 one', 'session:418-1'); $xt = $add($x1, 'Read the trip map code', 'Queued', 'task');
+    $sent = []; $R::$beforeClaim = function (PDO $p, int $tid) use ($xt, $x1) { if ($tid === $xt) $p->prepare("UPDATE support_tickets SET status = 'Closed', closed_reason = 'test: closed a moment before the send' WHERE id = ?")->execute([$x1]); };
+    $w = $R::onTask($pdo, $xt);
+    $ok('#418: a ticket closed between the start\'s read and its send: nothing is sent', !in_array($xt, $sent, true) && strpos($w, 'stood down: its ticket was closed') !== false, [$w, $sent]);
+    $ok('...the task stands down, Queued with no call, its reason kept', $task($xt)['status'] === 'Queued' && $task($xt)['call_id'] === '' && strpos((string) $task($xt)['next_step'], SupportRun::STOOD_DOWN . 'its ticket was closed') === 0, $task($xt));
+    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND body LIKE 'Stood down: %was not sent%closed just before%'"); $q->execute([$x1]);
+    $ok('...and the thread says why', (int) $q->fetchColumn() === 1);
+    $R::$beforeClaim = null; $R::sweep($pdo);
+    $ok('...the clock never sends it for the closed ticket', !in_array($xt, $sent, true) && $task($xt)['call_id'] === '', $sent);
+    $x2 = $mk('Agent', 'Request', 'Another session ticket', 'sm-418 two', 'session:418-2'); $x2k = $mk('Agent', 'Request', 'The ticket it is merged into', 'sm-418 keep', 'session:418-k'); $xt2 = $add($x2, 'Read the code', 'Queued', 'task');
+    $R::$beforeClaim = function (PDO $p, int $tid) use ($xt2, $x2, $x2k) { if ($tid === $xt2) $p->prepare('UPDATE support_tickets SET merged_into = ? WHERE id = ?')->execute([$x2k, $x2]); };
+    $w = $R::onTask($pdo, $xt2);
+    $ok('#418: merged just before the send: nothing is sent, the reason names the ticket it went into', !in_array($xt2, $sent, true) && strpos((string) $task($xt2)['next_step'], 'its ticket was merged into ' . $tk($x2k)['ticket_no']) !== false, [$w, $task($xt2)]);
+    $R::$beforeClaim = null;
+    // a send already made, then the ticket closed before the run confirms its start
+    $x3 = $mk('Agent', 'Request', 'A third session ticket', 'sm-418 three', 'session:418-3'); $xt3 = $add($x3, 'Read the code', 'Queued', 'task');
+    $R::onTask($pdo, $xt3); $c3 = (string) $task($xt3)['call_id'];
+    $ok('#418: an open ticket\'s task is sent as before', in_array($xt3, $sent, true) && $c3 !== '' && strpos((string) $task($xt3)['next_step'], SupportRun::SENT) === 0, $task($xt3));
+    $ok('...and its run gets its packet', $R::packetFor($pdo, $xt3, $c3)[1] === '', $R::packetFor($pdo, $xt3, $c3)[1]);
+    $pdo->prepare("UPDATE support_tickets SET status = 'Closed', closed_reason = 'test: a person closed it' WHERE id = ?")->execute([$x3]);
+    $ok('#418: once the ticket is closed its run gets no packet', $R::packetFor($pdo, $xt3, $c3)[0] === null && strpos($R::packetFor($pdo, $xt3, $c3)[1], 'closed: its run stands down') !== false);
+    $w = $R::onStarted($pdo, ['task' => $xt3, 'ticket' => $x3, 'call' => $c3, 'run' => '42'], 'test run');
+    $ok('#418: its start stands down: not Running, its call taken back, the reason kept', strpos($w, 'stood down: its ticket was closed') !== false && $task($xt3)['status'] === 'Queued' && $task($xt3)['call_id'] === '' && strpos((string) $task($xt3)['next_step'], SupportRun::STOOD_DOWN) === 0, [$w, $task($xt3)]);
+    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND body LIKE 'Stood down: %did not start%'"); $q->execute([$x3]);
+    $ok('...and the thread says why', (int) $q->fetchColumn() === 1);
+    $x4 = $mk('Agent', 'Request', 'A fourth session ticket', 'sm-418 four', 'session:418-4'); $xt4 = $add($x4, 'Read the code', 'Queued', 'task');
+    $R::onTask($pdo, $xt4); $c4 = (string) $task($xt4)['call_id'];
+    $ok('#418: an open ticket\'s start is Running as before', strpos($R::onStarted($pdo, ['task' => $xt4, 'ticket' => $x4, 'call' => $c4, 'run' => '43'], 'test run'), 'Running') !== false && $task($xt4)['status'] === 'Running');
+    // the same lock: a close by code holding the ticket's tasks (SupportSettle::stillFree's lock) makes the send wait for it, then read it closed
+    $x5 = $mk('Agent', 'Request', 'A fifth session ticket', 'sm-418 five', 'session:418-5'); $xt5 = $add($x5, 'Read the code', 'Queued', 'task');
+    $p2 = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $p2->beginTransaction(); $q = $p2->prepare('SELECT status, call_id FROM support_tasks WHERE ticket_id = ? FOR UPDATE'); $q->execute([$x5]); $q->fetchAll();
+    $p2->prepare("UPDATE support_tickets SET status = 'Closed', closed_reason = 'test: a close by code, not yet committed' WHERE id = ?")->execute([$x5]);
+    $pdo->exec('SET SESSION innodb_lock_wait_timeout = 1'); $waited = '';
+    $elog = tempnam(sys_get_temp_dir(), 'sm418'); $wasLog = ini_set('error_log', $elog);
+    try { $R::onTask($pdo, $xt5); } catch (Throwable $e) { $waited = $e->getMessage(); } finally { ini_set('error_log', (string) $wasLog); }
+    $waited .= ' ' . (string) file_get_contents($elog); @unlink($elog);   // the run's stop is logged: with the test's 1 s wait the lock is never given
+    $after = $task($xt5); if ($pdo->inTransaction()) $pdo->rollBack();
+    $ok('#418: while a close holds the ticket\'s tasks, the send waits on that same lock and sends nothing', !in_array($xt5, $sent, true) && $after['call_id'] === '' && stripos($waited . ' ' . (string) $after['next_step'], 'lock wait') !== false, [$waited, $after, $sent]);
+    $p2->commit(); $pdo->exec('SET SESSION innodb_lock_wait_timeout = 50');
+    $pdo->prepare("UPDATE support_tasks SET next_step = '' WHERE id = ?")->execute([$xt5]);
+    $w = $R::onTask($pdo, $xt5);
+    $ok('...once the close commits, the send reads the ticket closed and stands down', !in_array($xt5, $sent, true) && strpos((string) $task($xt5)['next_step'], SupportRun::STOOD_DOWN . 'its ticket was closed') === 0, [$w, $task($xt5)]);
+    $p2 = null; $R::$capSeam = null;
 } catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
-finally { if (class_exists('SupportSettle', false) && property_exists('SupportSettle', 'beforeMove')) SupportSettle::$beforeMove = null; try { $pdo->exec('DROP TRIGGER IF EXISTS settle_line_fails'); } catch (Throwable $x) { echo ''; } if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
+finally { if (property_exists('SupportRun', 'beforeClaim')) SupportRun::$beforeClaim = null; if (class_exists('SupportSettle', false) && property_exists('SupportSettle', 'beforeMove')) SupportSettle::$beforeMove = null; try { $pdo->exec('DROP TRIGGER IF EXISTS settle_line_fails'); } catch (Throwable $x) { echo ''; } if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
 echo ($fails ? "$fails of $n failed" : "all $n passed") . "\n";
 exit($fails ? 1 : 0);
