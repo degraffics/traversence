@@ -54673,6 +54673,27 @@
    "key": "sm-incoming-new-family",
    "context_k": 122,
    "at": "2027-01-01T17:11:07Z"
+  },
+  {
+   "n": 4087,
+   "task": 2776,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2280 (ADR and duplicate check) stopped after 2 runs with the same No-go. Its ADR line is 'open, for the ADR manager' citing decisions/0184 (the support queue, which already sets how a ticket and its build tasks work), so nothing new is being decided here; its duplicate line lists 5 candidates but a re-run gives the identical answer. Re-running cannot change it. Tasks #2281 (read the alert) and #2282 (confirm category/area) are already running and carry the work on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2280 is not re-run: its two runs gave the same ADR open / possible-duplicate result. The ADR question is already set by decisions/0184 (a build job failure is a ticket with a build task); the possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are compared by task #2282 when it confirms category and area, and merged from Related tickets if it finds the same cause.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2280,
+     "reason": "Same result twice; re-running cannot change it. The duplicate comparison moves to #2282 and the alert is read by #2281."
+    }
+   ],
+   "session": "st-2776-270101170806"
   }
  ]
 }
