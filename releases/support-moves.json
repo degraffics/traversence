@@ -55543,6 +55543,28 @@
    "evidence": "Order (Project Manager): PR #3182's zip (501a58f6) includes app/lib/SupportRun.php, which #568 (PR #3179) changes first (move 4145). Gates wait for the rebuild on #568's Live Sync; builder told.",
    "ticket": 518,
    "at": "2027-01-01T17:32:53Z"
+  },
+  {
+   "n": 4151,
+   "task": 3233,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, machinery, Tier I). Cause, verified in the live mirror: app/lib/SupportRun.php sendBuildJob() (line ~1483-1487) caps the live files a build job carries at 150000 bytes in total and skips any past it; app/lib/SupportQueue.php is 279101 bytes, so it can never be carried and the job answers CANNOT (tasks #999, #1034, #1080, #2283). tools/batch/release_job.py (its SYSTEM prompt) and the job packet are not at fault, so a re-send fails the same way. Change: in SupportRun::sendBuildJob, a file over the remaining budget is carried in part instead of skipped: the whole-file list stays for files that fit; for one that does not, carry the file's header comment, its const/DDL block and only the functions whose names appear in the plans/evidence (a new private helper SupportRun::filePart(string $txt, array $names, int $budget): string, brace-matched on 'function <name>(' and marked '(part of <path>: functions a, b; the rest is not given)'); add 'a file given in part is changed only by whole-function replacements' to app/data/release-job-system.txt and the release_job.py SYSTEM prompt (kept equal by tools/support-step5-tests/no_dead_ends.php). Tests: a new tools/support-step5-tests/build_job_part.php (a 279101-byte SupportQueue.php plus plan naming apply() yields a prompt under 150000 bytes that contains apply() and not CANNOT's 'is not given' line; a file that fits is still carried whole), plus run tools/support-step5-tests/no_dead_ends.php and tools/batch/test_batch_records.py. Then re-run task #2283 from its ticket (TRV-20261226-00051), and the sibling machinery tickets (00062, 00074) on the same cause.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: code fix in SupportRun::sendBuildJob (carry an over-cap file in part, the functions the plans name) with release-job-system.txt / release_job.py SYSTEM kept equal; then re-run #2283. No data fix or setting.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; task #2314 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the fix: SupportRun::sendBuildJob carries a file over the 150000-byte cap in part (header, constants, and the functions the plans name) instead of skipping it; add tools/support-step5-tests/build_job_part.php; keep release-job-system.txt and tools/batch/release_job.py SYSTEM equal; run no_dead_ends.php and test_batch_records.py. Then re-run task #2283.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3233-270101172855"
   }
  ]
 }
