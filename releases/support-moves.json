@@ -31132,6 +31132,28 @@
    "run": "53090301841",
    "evidence": "Actions run 53090301841 started (call st-2054-270101044607)",
    "session": "st-2054-270101044607"
+  },
+  {
+   "n": 2354,
+   "task": 2054,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: open question is task #1652 stopped after two build-job batches ended with no release (rel-st1652-270101000504, -002005); machinery ticket TRV-20270101-00007 is open for the build job. Cause (#501) unchanged: GaugeTasks::supportClosed needs require_once SupportQueue.php. Watchdog (support_tick.php loads SupportQueue) wakes followers meanwhile, so nothing waits for good. Tier I, within PM authority; nothing to Jason. No site test run (read-only).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: task #1652 is run again, not changed or withdrawn; the fix scope is unchanged (require_once SupportQueue.php in GaugeTasks::supportClosed, plus a test closing a Work ticket with only GaugeTasks loaded). The build-job failure is the machinery ticket TRV-20270101-00007 and is not this ticket. Nothing goes to Jason.",
+     "cite": "decisions/0184; task #501 result; R20 tiers"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix: GaugeTasks::supportClosed loads SupportQueue.php before SupportRun::onWork (Class SupportQueue not found); add a test that closes a Work ticket with only GaugeTasks loaded (re-run of #1652 after its build job ended with no release; smaller release: the one-line require_once and its test)",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2054-270101044607"
   }
  ]
 }
