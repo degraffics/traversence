@@ -42008,6 +42008,27 @@
    "verdict": "nogo",
    "sha": "b5ca86516b9fa4983e3ec1fb5941764c0e33b55b",
    "at": "2027-01-01T09:36:35Z"
+  },
+  {
+   "n": 3159,
+   "task": 2430,
+   "ticket": 438,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: move 2233 on task #1797 (TRV-20261225-00108) was refused because a Diagnostic decide task takes one closed_duplicate action with a cite. This ticket only reports that refusal; its own duplicate check flagged TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100 (same alert class, in releases/support-numbers.json). Tier I, decided here: close as a duplicate of the oldest, TRV-20261225-00137. The fix to task #1797 is recorded on TRV-20261225-00108, not here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "This alert duplicates TRV-20261225-00137 (same refused-support-move class); closed as a duplicate, no separate work.",
+     "cite": "TRV-20261225-00137; diagnostic run 2 duplicate check"
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "reason": "Duplicate of TRV-20261225-00137 (oldest of the three flagged by the duplicate check)."
+    }
+   ],
+   "session": "st-2430-270101093357"
   }
  ]
 }
