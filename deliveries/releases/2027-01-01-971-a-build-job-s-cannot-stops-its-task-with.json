@@ -1,0 +1,34 @@
+{
+    "id": 971,
+    "title": "A build job's CANNOT stops its task with one question, with no System ticket for each task",
+    "why": "Support #568 (move 3475): Incoming grew by about 50 System tickets after 10:49 UTC on 2027-01-01. The family is build-job-st<task> (SupportRun::buildKey), 'A support build job failed twice (<ticket>, task #<n>)', raised by SupportRun::buildFailed. Live rows 563 (task 2762) and 558 (task 2703) were read through live-read.yml and show that its cause is a CANNOT answer: the build job said it needs more to build. ReleaseJob::send treats a CANNOT as a hand-off, not a failure ('not re-sent unchanged'), but SupportRun::onBuildAnswer sent it through buildFailed's stop rule. The same packet was re-sent once, came back CANNOT again, and the second CANNOT opened one machinery ticket per task. The fix is at the source: a CANNOT now stops its task at once, with one No-go line naming what the job needs and its one question on its own ticket. It re-sends nothing and opens no build-job-st ticket. Every other failure (not sent, refused, lost, or ended by the Batch service) keeps the stop rule and its one machinery ticket.",
+    "proposals": "",
+    "zip": "sm-incoming-new-family-568.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "2bed34524562847de8986656ae8476b198355777a447dd1e165ea2e19e6b975c",
+            "size": 339843,
+            "live_was": "b065f995519aafe2aca9a66180b1ac47536e7df774779bf446f8dd84660eebff"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T17:43:54+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-incoming-new-family-568.zip: 1 files."
+        }
+    ]
+}
