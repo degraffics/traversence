@@ -65714,6 +65714,22 @@
     }
    ],
    "session": "st-3625-270101213419"
+  },
+  {
+   "n": 4845,
+   "task": 3626,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3622 got CANNOT from the batch job: SupportRun.php, the only file it changes, was not in its packet. The thread says the same packet gets the same answer, so a re-run would fail again. This is the same failure as #1703, #2618 and #3551. The path finder that would fix it is the change #3622 itself carries. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3622 stopped with CANNOT because app/lib/SupportRun.php was not in its packet. Re-running sends the same packet and gets the same answer. The path finder in sendBuildJob is the fix it needs, so it must be done as a hand machinery fix (0184 s8) or by a higher tier."
+    }
+   ],
+   "session": "st-3626-270101213529"
   }
  ]
 }
