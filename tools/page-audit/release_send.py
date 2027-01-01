@@ -237,9 +237,9 @@ def in_territory(name, terr):
 
 
 def high_risk(names, plan, ho, terr=(), nations=()):
-    """terr: parse_territories()'s dict; () when not read here (pick without a mirror), None when unreadable (fails closed).
-    nations: zip_nations()'s paths (the readers found in the zip's text; the listed paths are matched from names here)."""
-    """Pure: why the release needs its Tier 4 record ('' when it doesn't)."""
+    """Pure: why the release needs its Tier 4 record ('' when it doesn't). terr: parse_territories()'s dict; () when not read here (pick
+    without a mirror), None when unreadable (fails closed). nations: zip_nations()'s paths (the readers found in the zip's text; the listed
+    paths are matched from names here)."""
     if plan.get('data_reason'):
         return 'it changes live data (data_reason: territory 2, 0180)'
     if (ho.get('drops') or '').strip():
@@ -272,7 +272,8 @@ TIER4_OWNER = {'money': 'cfo', 'data': 'cto', 'address': 'cto', 'privacy': 'cto'
 # Privacy & 0066 Guard's own Tier 4 Go on its sha as well as the CTO's, whatever TeamRunner::TERRITORIES says (#489, #510: releases #950,
 # #954 touched it). Two rules, kept here and nowhere else: NATIONS_PATHS, exact zip paths (the guard's own code, the pages and endpoints
 # that show or take nations' places, and the FAQ's tribal-land entries, by file); and NATIONS_READERS, any PHP or JS file in the zip whose
-# text calls the guard (Nations::, HeldNames::, Landmarks::visible…, publicPlace(), nation_held_points), so a new caller is caught
+# text calls the guard (Nations::, HeldNames::, Landmarks::visible…/isProtected/publiclyKnown/NATION…/SENSITIVE/STORY_ONLY, publicPlace(),
+# nation_held_points), so a new caller is caught
 # without being listed. Test: tools/workflow-tests/test_guard_required.py.
 NATIONS_PATHS = ('app/lib/Nations.php', 'app/lib/Landmarks.php', 'app/lib/HeldNames.php', 'app/lib/ListingIdentity.php',
                  'app/lib/SearchIndex.php', 'app/lib/Geocoder.php', 'app/lib/crawler/IntakeStager.php', 'app/lib/CrawlerIngest.php',
@@ -285,7 +286,8 @@ NATIONS_PATHS = ('app/lib/Nations.php', 'app/lib/Landmarks.php', 'app/lib/HeldNa
                  'app/ui/faq/030-the-directory-get-local/1590-where-do-the-visitor-rules-on-a-tribal-place-come-from.md',
                  'app/ui/faq/030-the-directory-get-local/2340-what-does-traversence-show-on-a-tribal-nation-s-land.md',
                  'app/ui/faq/060-posting-guidelines-and-safety/0020-what-about-private-property-and-tribal-lands.md')
-NATIONS_READERS = re.compile(rb'\b(?:Nations|HeldNames)::|\bLandmarks::visible|\bpublicPlace\s*\(|\bnation_held_points\b')
+NATIONS_READERS = re.compile(rb'\b(?:Nations|HeldNames)::|\bLandmarks::(?:visible\w*|isProtected|publiclyKnown|NATION\w*|SENSITIVE|STORY_ONLY)\b'
+                             rb'|\bpublicPlace\s*\(|\bnation_held_points\b')   # R&Q moves 3141, 3158
 GUARD = 'guard'   # the role key tier4_roles() and tier4_missing() use for the Privacy & 0066 Guard
 ROLE_LABEL = {GUARD: 'Privacy & 0066 Guard'}
 

@@ -103,6 +103,8 @@ class GuardRequired(unittest.TestCase):
 
     def test_a_new_caller_of_the_guard_is_caught_by_its_text(self):
         for call in (b'<?php $n = Nations::at($lat, $lng);', b'<?php $w = Landmarks::visibleSql("l");', b'<?php HeldNames::held($x);',
+                     b'<?php if (Landmarks::isProtected($l)) return;', b'<?php $c = Landmarks::NATION_TOOLS;', b'<?php $s = Landmarks::SENSITIVE;',
+                     b'<?php Landmarks::publiclyKnown($l);', b'<?php $k = Landmarks::STORY_ONLY;',
                      b'<?php $p = ListingIdentity::publicPlace($a, $b);', b'<?php $db->query("SELECT 1 FROM nation_held_points");'):
             z = zip_of({'release.json': '{}', 'app/lib/NewReader.php': call, 'website/new.php': b'<?php echo 1;'})
             nations = rs.zip_nations(z, ['app/lib/NewReader.php', 'website/new.php'])
@@ -110,7 +112,7 @@ class GuardRequired(unittest.TestCase):
             names = ['app/lib/NewReader.php', 'website/new.php']
             self.assertTrue(rs.high_risk(names, {}, {}, TERR, nations))
             self.assertEqual(rs.tier4_roles(names, {}, {}, TERR, nations=nations), ('cto', 'guard'))
-        z = zip_of({'app/lib/Other.php': b'<?php // says Nations but calls nothing', 'app/ui/faq/x.md': b'Nations::at'})
+        z = zip_of({'app/lib/Other.php': b'<?php // says Nations but calls nothing; Landmarks::get($id);', 'app/ui/faq/x.md': b'Nations::at'})
         self.assertEqual(rs.zip_nations(z, ['app/lib/Other.php', 'app/ui/faq/x.md']), [])
 
     def test_the_handover_facts_carry_the_readers(self):
@@ -137,6 +139,12 @@ class GuardRequired(unittest.TestCase):
                     if rs.NATIONS_READERS.search(body):
                         name = zp + full[len(os.path.join(MIRROR, top)):]
                         self.assertEqual(rs.nations_paths([name], lambda n: body), [name])
+        for f in ('Gemini', 'GuideAudits', 'HelpFind', 'LiveEvents', 'SupportQueue', 'StockLibrary'):   # R&Q move 3158: guard use by isProtected etc.
+            live = os.path.join(MIRROR, 'sync-app', 'lib', f + '.php')
+            if os.path.isfile(live):
+                with open(live, 'rb') as fh:
+                    body = fh.read()
+                self.assertEqual(rs.nations_paths(['app/lib/%s.php' % f], lambda n: body), ['app/lib/%s.php' % f], f)
         for n in rs.NATIONS_PATHS:   # every listed path is a live file (a wrong path matches nothing: R&Q move 3141)
             live = n.replace('app/', 'sync-app/', 1) if n.startswith('app/') else n.replace('website/', 'sync-storage/', 1)
             self.assertTrue(os.path.isfile(os.path.join(MIRROR, live)), n)
