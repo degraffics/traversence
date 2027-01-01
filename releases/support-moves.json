@@ -36817,6 +36817,16 @@
    "evidence": "Diagnosis (CTO, read-only; live reads 07:00-07:50 UTC through live-read.yml, numbers only by expect patterns, every run deleted). Diagnosing falls ~3/h because half the run places are held by refused decide answers and the rest go to new tickets first. Neither the AI cap nor the test accounts hold anything.\n\nNumbers. Decide tasks: 466 (action=decide). The newest 100: about 62 Queued, 37 Done, 1 No-go, 0 Running by status, 0 Withdrawn. Tasks Queued: 662, of them 638 'in line for a free place'; AI-held: 0; sent, not yet confirmed: 3; Running: 4 (2340, 1878, 1873, 1800). Three of those four are decide tasks whose run ended long before (1878 at 06:48, 1873 at 06:23, 1800 at 06:03): their result moves (2644, 2576, 2525) were refused by decideAnswerRefusal. 2644 and 2576 send closed_duplicate with the duplicate named in 'reason' but no 'cite'. 2525 sends two actions (cause_found plus a reply). applyResult throws before its onCannot path, so the task stays Running with its call. It keeps its place until lostCalls times it out at 90 minutes. Then it runs once more (1800 was sent again at 07:30) and is likely refused the same way. support_moves_applied: 180 refused in all, 9 of them this decide refusal (newest 2724). So at the read, inFlight was 7 against RUN_CAP 6, with only 3 real runs. support-task.yml runs started per hour: 00h 33, 01h 19, 02h 69, 03h 85, 04h 28, 05h 57, 06h 43. Mean runs actually under way (run time): 04h 1.5, 05h 3.1, 06h 2.5 of 6. Of the 125 starts since 04:34, 34 were decide answers. The rest were chained tasks on the newest machinery tickets (ids 296-366), which queue order (priority, tier) serves first. Incoming: 64, all of them ids 448-511, made 04:17-07:18, channel System. A sample of 17 of the new System tickets: 8 are intake keys release-job-<ticket>-<call> or release-job-cannot-<ticket>-<call> (ReleaseJob::send), 7 are build-job-end-<call> (BatchRun), and 1 is support-. Each is keyed by its call, so every failed Batch job opens its own ticket:",
    "ticket": 407,
    "at": "2027-01-01T07:41:01Z"
+  },
+  {
+   "n": 2780,
+   "task": 1887,
+   "ticket": 324,
+   "event": "started",
+   "call": "st-1887-270101073806",
+   "run": "53107984335",
+   "evidence": "Actions run 53107984335 started (call st-1887-270101073806)",
+   "session": "st-1887-270101073806"
   }
  ]
 }
