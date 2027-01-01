@@ -50381,6 +50381,27 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: refusal_reasons_test.py hangs past 900 s on main"
+  },
+  {
+   "n": 3768,
+   "task": 3006,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked on main: PR #3085 head bfa432fae is an ancestor of main; 3385e26db fixed the test fixture. python3 tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. Release & QA re-review was Go. Done-when met (records via support_move, nothing new in queue-moves.json, test passes). The escalation came only from the release job failing on repo tooling; no Founder question exists, nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No Founder ruling needed. The work is done and in main (PR #3085, 3385e26db; test_runs_to_support 15/15). Build tasks fail because the release job builds site files, not repo tooling; do not run them again. Move the ticket to Verifying, then Resolved.",
+     "cite": "decisions/0184 section 1; R2 (work is in main)"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met on main; test 15/15"
+    }
+   ],
+   "session": "st-3006-270101152543"
   }
  ]
 }
