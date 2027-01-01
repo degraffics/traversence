@@ -24333,6 +24333,39 @@
    "run": "53063082157",
    "evidence": "Actions run 53063082157 started (call st-427-270101003504)",
    "session": "st-427-270101003504"
+  },
+  {
+   "n": 1822,
+   "task": 427,
+   "ticket": 11,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and rulings: task 81 (Fix the cause: the crawler assigns only Open hubs) is generic playbook text that does not match ticket 11 (a verify judging step on the Batch lane). Its build answer was CANNOT with no FILE/RELEASE blocks, because TaskCall.php and pm-task.yml were never given to it. Tasks 117 and 137 already ruled to replace it, not rerun it. Plan: handoffs/2067-r6i-plan-ticket11.md; design: handoffs/2067-r6i-design.md. Named tests and live app code not run or read.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #81 is replaced, not rerun, as already ruled in tasks #117 and #137. Two Build tasks follow the plan split for ticket 11. Each gets app/lib/TaskCall.php, UsageMeter.php, BatchFeeder.php, BatchRun.php and .github/workflows/pm-task.yml in full, and release.json names TRV-20261218-00011. The ticket-event failure (no map for system) is a separate machinery issue for the session manager.",
+     "cite": "handoffs/2067-r6i-plan-ticket11.md; tasks 117, 137"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 81,
+     "reason": "Replaced: its title does not match ticket 11 and its build answer was CANNOT (no FILE/RELEASE blocks). Two Build tasks replace it, per tasks 117 and 137 and the plan handoffs/2067-r6i-plan-ticket11.md."
+    },
+    {
+     "type": "task_add",
+     "task": "Build 1 of 2 for ticket 11 (verify judging on the Batch lane): the evidence step and the pm-task.yml workflow (the verify job posts Evidence of call <call> and skips the Claude session), with the named test r6i_2067_db.php written first. Give it app/lib/TaskCall.php, UsageMeter.php, BatchFeeder.php, BatchRun.php and .github/workflows/pm-task.yml in full. Plan: handoffs/2067-r6i-plan-ticket11.md; design: handoffs/2067-r6i-design.md. release.json ticket TRV-20261218-00011.",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    },
+    {
+     "type": "task_add",
+     "task": "Build 2 of 2 for ticket 11 (after Build 1): the judge kind (thinking-only) in BATCH_KINDS, KINDS and BatchFeeder::KINDS, the start split, parseBatchAnswer/applyBatchAnswer, call-lost handling, the session fallback via BatchFeeder::why, and a FAQ entry, in one release with ticket 11. Give it the same files in full. Plan: handoffs/2067-r6i-plan-ticket11.md; design: handoffs/2067-r6i-design.md. release.json ticket TRV-20261218-00011.",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    }
+   ],
+   "session": "st-427-270101003504"
   }
  ]
 }
