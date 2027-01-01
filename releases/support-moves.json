@@ -68116,6 +68116,21 @@
    "run": "53217830531",
    "evidence": "Actions run 53217830531 started (call st-3708-270101234134)",
    "session": "st-3708-270101234134"
+  },
+  {
+   "n": 5020,
+   "task": 3408,
+   "ticket": 626,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read move 4485 in releases/support-moves.json: task #3081 (session st-3081-270101192855, ticket 544) returned outcome done with actions task_withdraw #2624, ruling and reply. Its task_done for #3081 was refused because TRV-20270101-00132 was already closed, so the step's own completion could not be recorded; the substantive actions (withdraw, ruling, reply) are in the move. Cause: a result arrived after its ticket closed; the closed-ticket refusal is the designed guard, not a fault. Nothing to replay: the work is recorded and the ticket is closed. No code change needed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause found: move 4485 (task #3081) was a finished result whose task_done was refused because its ticket TRV-20270101-00132 was already closed. The guard worked as designed and the move carried its other actions. Nothing to re-apply."
+    }
+   ],
+   "session": "st-3408-270101233640"
   }
  ]
 }
