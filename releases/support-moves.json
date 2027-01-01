@@ -60177,6 +60177,31 @@
    "run": "53188504749",
    "evidence": "Actions run 53188504749 started (call st-2653-270101193303)",
    "session": "st-2653-270101193303"
+  },
+  {
+   "n": 4485,
+   "task": 3081,
+   "ticket": 544,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2624 (ADR and duplicate check) stopped at No-go twice. Its ADR check only says 'open' for the ADR manager, and its duplicate check lists five old tickets by similarity. Task #2625's finding shows the cause: rel-st2614 answered CANNOT by design, because release_job.py's SYSTEM prompt covers only PHP site releases and #2614 is Python/CI work. The alert is the system working as designed. Decision (Tier I, in lane per R20): withdraw #2624, because a third run would give the same No-go and this ticket adds no new decision. The fix is to build #2614 in a session with its three files supplied, from TRV-20270101-00016. release_job.py and ReleaseJob stay as they are.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2624,
+     "reason": "Its No-go is a similarity list, not a fault. The CANNOT was the designed answer (release_job.py is PHP-only). A third run would give the same result."
+    },
+    {
+     "type": "ruling",
+     "text": "No change to release_job.py or ReleaseJob. The Batch release lane is for PHP site releases and answers CANNOT for Python/CI work. Task #2614 is built in a session from TRV-20270101-00016, with json_gate.py, queue-json-gate.yml and support-task.yml supplied.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt; task #2625 result; decisions/0184; R20 (Tier I resolves in lane)"
+    },
+    {
+     "type": "reply",
+     "body": "Answered: the twice-failed build job was the Batch lane answering CANNOT as designed (it builds PHP site releases only). Task #2624 is withdrawn. Work on #2614 continues as a session build on TRV-20270101-00016; no machinery change is needed."
+    }
+   ],
+   "session": "st-3081-270101192855"
   }
  ]
 }
