@@ -37042,6 +37042,29 @@
    "run": "53108656699",
    "evidence": "Actions run 53108656699 started (call st-1939-270101074450)",
    "session": "st-1939-270101074450"
+  },
+  {
+   "n": 2798,
+   "task": 1939,
+   "ticket": 439,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request is support move 2239 (task #1867, TRV-20261230-00029) refused because a Diagnostic's decide task must answer with one typed action, closed_set, naming its cite. Confirmed: category Alert (a failure the site found in itself, 0184 \u00a71); area dashboard/support (support queue machinery); channel System. Priority: Urgent (2), as the clock set it after 242 of 240 minutes. Tier: I, confirmed (a machinery fault in a support move, decided in its lane, no Founder ruling). Done-when was empty, so I set it. Duplicate check listed TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100 and TRV-20270101-00026 as possible duplicates. Task #1937 (ADR and duplicate check) stopped on that No-go, and the escalation task #2431 decides it. Task #1938 reads the alert's source.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71: machinery fault in a support move, decided in its lane; no Founder ruling needed"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Support move 2239 (task #1867) is recorded again with closed_set naming its cite and applied on TRV-20261230-00029, or this ticket is closed or merged as a duplicate of the ticket it repeats, citing it.",
+     "cite": "the ticket request"
+    }
+   ],
+   "session": "st-1939-270101074450"
   }
  ]
 }
