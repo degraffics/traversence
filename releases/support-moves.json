@@ -60715,6 +60715,26 @@
    "run": "53189264605",
    "evidence": "Actions run 53189264605 started (call st-2717-270101193923)",
    "session": "st-2717-270101193923"
+  },
+  {
+   "n": 4521,
+   "task": 3165,
+   "ticket": 551,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #2676 stopped only because the ADR check found 0184 (support queue) sets the rule (already set: decisions/0184-the-support-queue.md) and the duplicate check listed related tickets. Verified the underlying work is on main: commit 3385e26db exists and tools/workflow-tests/test_runs_to_support.py runs 15/15 OK. So the job failure (no files to build, work already on main) needs no new build.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2676,
+     "reason": "ADR check answered: already set in decisions/0184; duplicates are handled as related tickets; the underlying work is already on main (3385e26db, test 15/15 OK)."
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I, Project Manager): task #2676 is withdrawn, because its ADR check resolves to 0184 (already set) and the fix the failed job was asked to build is already on main (commit 3385e26db; test_runs_to_support.py 15/15). Remaining diagnose tasks (#2677, #2678) go on; the ticket can close as a duplicate/already done once they confirm."
+    }
+   ],
+   "session": "st-3165-270101193520"
   }
  ]
 }
