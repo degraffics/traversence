@@ -66929,6 +66929,33 @@
    "run": "53209646172",
    "evidence": "Actions run 53209646172 started (call st-3672-270101223017)",
    "session": "st-3672-270101223017"
+  },
+  {
+   "n": 4933,
+   "task": 3670,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and rulings. The open item is the stopped Batch job #3662, which cannot take SupportRun.php (345253 B, over the 150000 B cap) and SupportQueue.php. It is not a Founder ruling. 0184 \u00a78 and R0 send machinery fixes to expedited sessions. Release A2 (PR #3184) is live and byte-checked. Release B is being built from the approved design (PR #3185). Jason's move 4735 direction stands, and nothing goes to Jason. The ticket goes back to Tier IV (CTO), as the CEO ruled at task #3640 and task #3659.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a Founder ruling. The Batch job cannot take SupportRun.php and SupportQueue.php, so the fix is built by the expedited machinery session on Release B (PR #3185), not by a job. The CTO owns the split. Nothing goes to Jason. Do not re-send the Batch job for this ticket.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R20; CTO move 4747/4750; Jason move 4735"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 4,
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R20 (Tier 4 resolves machinery fixes in its lane)"
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "The CEO answered it: the size-capped Batch job is the wrong tool; Release B (session build, PR #3185) carries the fix"
+    }
+   ],
+   "session": "st-3670-270101222809"
   }
  ]
 }
