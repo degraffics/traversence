@@ -60405,6 +60405,27 @@
     }
    ],
    "session": "st-2632-270101193157"
+  },
+  {
+   "n": 4499,
+   "task": 3143,
+   "ticket": 545,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2630 (ADR and duplicate check) ran twice with the same No-go: ADR check is Go/open (0184 is the source, decisions/0184-the-support-queue.md), duplicate check flags TRV-20261225-00139/00146/00148, TRV-20261226-00017/00051. Re-running gives the same answer, so it is withdrawn. The failure itself (build job for #2618 got only app/admin/manifests.php, unrelated to #1703) is diagnosed by the open tasks #2631 (read what raised the alert) and #2632 (confirm category/area); Tier I stays.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2630,
+     "reason": "Same No-go on both runs (possible duplicates of earlier release-job tickets); ADR is set by decisions/0184. Re-running cannot change it; duplicate handling goes through Related tickets once #2631 reads the alert."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: task #2630 is withdrawn, not re-run. Work continues with #2631 and #2632; the fix is to name #1703 files in the packet when re-running #2618, then merge into the related tickets if #2631 confirms duplicates.",
+     "cite": "decisions/0184-the-support-queue.md; R20"
+    }
+   ],
+   "session": "st-3143-270101193159"
   }
  ]
 }
