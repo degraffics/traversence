@@ -28015,6 +28015,16 @@
    "evidence": "Read the alert, the two failed jobs' answers (research/ai-results/site-build-rel-st1630-261231232926 and -261231233117: cost.json, .md), tools/batch/release_job.py and handoffs/support-step3-ticket1-plan.md. Cause: the job is not broken in the Batch lane. Both runs (msgbatch_01E6FtWAxf6GiPRSMm5BFHLo, msgbatch_01FU2KHoANLyREWxBzPaGngF) ended normally (stop_reason end_turn, none blank, about 51.5k tokens in, $0.053 each). Each answered 'CANNOT', because the packet did not carry app/lib/Releases.php, the Permissions seed migration or app/scripts/releases_tick.php. The job was told to answer CANNOT when it needs a file it wasn't given, and a CANNOT has no RELEASE block, so ReleaseJob logged 'no release, not handled' and the retry gave the same result. Task #1630 was too large for one job: it asked for pages(), the checks_ok retry tick, the slots, the permission row and send.py together, with the central file missing. Fix (no code change in release_job.py): re-run #1630 from TRV-20261218-00001 split as the plan allows (handoffs/support-step3-ticket1-plan.md 'Order and size': 'If it doesn't fit, split: pages() first'). Release 1 carries Releases.php (pages() without the / and /faq.php fallback) plus its test. Release 2 carries the checks_ok retry tick and releases_tick.php. Release 3 carries ReleaseEnv/AuditClock slots and the Permissions seed migration with its table shape, each with every source file it needs named in --files. The ticket also has a possible-duplicate flag (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) that the Project Manager's tasks #1641 and #1643 are handling. Note that app/lib/Releases.php is not in this working folder (the packet's copy was truncated at the file size limit), so the split has to be checked against the live mirror.",
    "actions": [],
    "session": "st-1642-270101025804"
+  },
+  {
+   "n": 2109,
+   "task": 1643,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet + decisions/0184 \u00a71 and 0183 \u00a71 (priority definitions). Category Alert: a failure the site found in itself (System channel, component releases) is an Alert (0184 \u00a71). Area config/releases: the raising component, build job rel-st1630-261231233117 / Releases. Tier 1 confirmed: 0184 item 4 has code set tier 1-4 at intake and only escalation raises it; time alone never changes a tier. Priority 3 (Due) confirmed for now: no live harm or Founder test (not Critical), and no evidence yet in the thread that it blocks a Launch Checklist item (Urgent); task #1642 (Read what raised the alert) is still running and can raise it on evidence. Unchanged: category, area, priority, tier.",
+   "actions": [],
+   "session": "st-1643-270101025835"
   }
  ]
 }
