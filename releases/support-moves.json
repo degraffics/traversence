@@ -66714,6 +66714,28 @@
    "run": "53207588115",
    "evidence": "Actions run 53207588115 started (call st-3656-270101221250)",
    "session": "st-3656-270101221250"
+  },
+  {
+   "n": 4916,
+   "task": 3658,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause of the loop: SupportRun.php l.323 routes every task with action 'build' to toBuildJob (the size-capped release job), so the machinery-fix tasks #3330, #3513 and #3647 were each sent to the same job and got the same CANNOT (SupportRun.php is 349398 bytes on the mirror, SupportQueue.php 279101, cap 150000). Action 'task' is in SESSION_ACTIONS (l.13, l.324) and goes to toSession, a session with the whole mirror; that is the lane for 0184 s8 machinery work. tools/support-step5-tests/build_job_excerpt.php does not exist yet (not_found), so no test was run; the session writes it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided here (CEO): the three rulings stand (excerpt fix by a session, machinery work, #2510 re-run after). What failed is the lane: a task with action build always goes to the size-capped release job (SupportRun.php l.323), so #3330, #3513 and #3647 repeated the same CANNOT. The machinery fix is re-added with action task (a session action, l.13/l.324), never build, and the build job is not used for it again. Done-when stays as set; the session adds SupportRun::excerptFile and the excerpt in sendBuildJob, writes tools/support-step5-tests/build_job_excerpt.php, runs it plus build_job_cannot, build_job_finish and build_job_retry, releases through send.py, then re-runs #2510 from TRV-20261219-00005. Nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (0184 s8 machinery fixes); decisions/0184; SupportRun.php l.13, l.323-324; thread of #3330, #3513, #3647"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (0184 s8): in app/lib/SupportRun.php add SupportRun::excerptFile and make sendBuildJob carry any file over 150000 bytes as an excerpt of the functions the plans name (header says excerpt, never dropped whole; a CANNOT is still not re-sent unchanged); add tools/support-step5-tests/build_job_excerpt.php (PASS) and keep build_job_cannot, build_job_finish, build_job_retry passing (cite PASS lines); release through send.py; then re-run #2510 from TRV-20261219-00005",
+     "action": "task",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3658-270101221248"
   }
  ]
 }
