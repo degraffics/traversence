@@ -37674,6 +37674,23 @@
    "run": "53109909232",
    "evidence": "Actions run 53109909232 started (call st-2454-270101075721)",
    "session": "st-2454-270101075721"
+  },
+  {
+   "n": 2845,
+   "task": 2453,
+   "ticket": 371,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, #1478/#2380/#2441 results and decisions/0184 (\u00a78, move 22459). Scope: code fix, Tier 1, no data fix or setting. Files (site repo, not in this checkout; named from tools/page-audit/support_move.py RECORD_KINDS mirror ~line 275 and 0184 \u00a78): (1) SupportIntake in app/lib: when a session's 'answer' record answers a ticket's open question, the site applies it itself as a 'reply' action by the asked owner, so no session records it by hand; (2) the alert rule site-share-support-record-answer stops raising when the answer goes through that site step and still raises for a by-hand record. Tests: a tools/support-tests case (php tools/support-tests/<t>.php \"$SITE_APP\") proving an answer to an open question is applied by the site with no alert, and a hand-recorded answer with no open question still raises one; PASS/FAIL cited as evidence. Not run: plan only. Duplicates TRV-20261226-00093/94/97, 20261230-00010/18 are unread similarity hits; merge stays on Related tickets.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A session answer to a ticket open question is applied by the site itself as a reply by the asked owner, with no by-hand support move; the alert site-share-support-record-answer does not raise for it and still raises for a hand-recorded answer; the new support-tests case prints PASS for both, and the release is live and byte-checked.",
+     "cite": "decisions/0184 \u00a78, move 22459"
+    }
+   ],
+   "session": "st-2453-270101075654"
   }
  ]
 }
