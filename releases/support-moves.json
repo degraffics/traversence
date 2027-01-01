@@ -58804,6 +58804,22 @@
    "run": "53184954937",
    "evidence": "Actions run 53184954937 started (call st-3065-270101190352)",
    "session": "st-3065-270101190352"
+  },
+  {
+   "n": 4392,
+   "task": 3366,
+   "ticket": 540,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3363 is the machinery fix (tools/batch/release_job.py plus its new test), which is repo-only. The site release job answered CANNOT because a release zip can't carry it, and it won't re-send the same packet. Running #3363 again would fail the same way. The cause is already found (#2587, ruling of #3056): a wrong route, so it needs a session machinery fix (R0), not the site build job.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Wrong route: repo-only tools/batch/release_job.py fix was sent to the site build job. It needs a session machinery fix (R0), then re-run #2568 from TRV-20270101-00007."
+    }
+   ],
+   "session": "st-3366-270101190044"
   }
  ]
 }
