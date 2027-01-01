@@ -51565,6 +51565,21 @@
    "run": "53162624965",
    "evidence": "Actions run 53162624965 started (call st-2158-270101160036)",
    "session": "st-2158-270101160036"
+  },
+  {
+   "n": 3856,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-batch-no-place (PR #3168; zip sha256 9d5733c8 matches). Diffed against the live mirror: SupportRun.php (inFlight, lostSends, the BUILD_PLACE_MIN comment) and the FAQ; php -l is clean. It builds the later step of my 3548. A rel-st build job counts as a place only while Queued on its call (claimed and being sent), and once Batch confirms (BatchRun::send's batch id, sendBuildJob to Running) it holds none. Other calls count as before. lostSends settles a claim whose send never came back after BUILD_PLACE_MIN, judged by the ai_batches ledger: sent or done goes on Running without a place, and its answer still applies. Otherwise it's buildFailed's one re-send, then its question (R26). An unreadable ledger is left for the next sweep, never judged. The AI reservation (aiHeld), RUN_CAP and the queue order are unchanged. Tests per the builder (build_place 23/23, 16 failing on live); not rerun here.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-batch-no-place (PR #3168; zip sha256 9d5733c8 matches). Diffed against the live mirror: SupportRun.php (inFlight, lostSends, the BUILD_PLACE_MIN comment) and the FAQ; php -l is clean. It builds the later step of my 3548. A rel-st build job counts as a place only while Queued on its call (claimed and being sent), and once Batch confirms (BatchRun::send's batch id, sendBuildJob to Running) it holds none. Other calls count as before. lostSends settles a claim whose send never came back after BUILD_PLACE_MIN, judged by the ai_batches ledger: sent or done goes on Running without a place, and its answer still applies. Otherwise it's buildFailed's one re-send, then its question (R26). An unreadable ledger is left for the next sweep, never judged. The AI reservation (aiHeld), RUN_CAP and the queue order are unchanged. Tests per the builder (build_place 23/23, 16 failing on live); not rerun here.",
+   "key": "sm-batch-no-place",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea",
+   "at": "2027-01-01T16:01:52Z"
   }
  ]
 }
