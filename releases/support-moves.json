@@ -65983,6 +65983,28 @@
     }
    ],
    "session": "st-3637-270101214138"
+  },
+  {
+   "n": 4864,
+   "task": 3590,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: build jobs #3246 (x2) and #3507 all returned CANNOT because the fix edits app/lib/SupportRun.php (345 KB), which sendBuildJob skips as over the 150000-byte cap. The cap is the defect, so the build job can never build its own fix; a rerun gets the same packet. Tier III decision: this is a machinery fix (CLAUDE.md R0, 0184 \u00a78: only machinery bypasses the site), made by a session on TRV-20270101-00209, not by the release job. The Done-when stands. Not sent to Jason: nothing here is a Founder ruling.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (Tier III, not sent to Jason): do not send the cap fix to the build job again (#3246, #3507 failed the same way). A session-managed machinery session edits app/lib/SupportRun.php directly: sendBuildJob carries an over-cap file in part (header, constants, named functions) with a marker; add tools/support-step5-tests/build_job_part.php; keep app/data/release-job-system.txt and tools/batch/release_job.py SYSTEM equal; run build_job_part.php, no_dead_ends.php and test_batch_records.py (cite their PASS lines); release through send.py; then re-run task #2283 from this ticket. Done-when stands. Other tickets stopped on the same cap (TRV-20261226-00051, TRV-20270101-00042, -00109, -00124) re-run after this release.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184 \u00a78; app/lib/SupportRun.php sendBuildJob"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery session fix (not the build job): edit app/lib/SupportRun.php directly so sendBuildJob carries a file over the 150000-byte cap in part with a marker; add tools/support-step5-tests/build_job_part.php; keep release-job-system.txt and release_job.py SYSTEM equal; run build_job_part.php, no_dead_ends.php, test_batch_records.py; release via send.py; then re-run task #2283",
+     "action": "machinery fix",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3590-270101214255"
   }
  ]
 }
