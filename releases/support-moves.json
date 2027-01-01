@@ -43953,6 +43953,21 @@
     }
    ],
    "session": "st-2693-270101100904"
+  },
+  {
+   "n": 3300,
+   "event": "record",
+   "kind": "result",
+   "note": "Result: PR #3147 head 5269f676af6981ea52d214ef0f4c11a616a07dba fixes the No-gos on 697f6b84. CTO (3278): a fold lands only releases/support-moves.json, queue-moves.json, checkouts.json and records-folded.json (records.LANDS). fold_commit refuses any other path; records_fold.off_paths checks each request's commits and the batch before the push. A request that would write another path is rolled back and becomes its refusal move on the ticket, and the rest of the batch lands (test_path_limit_refuses_and_the_batch_goes_on, test_off_paths_catches_any_other_commit). R&Q (3287): subcommands and flags whitelisted per tool. queue.py batch (reads a runner file) and switch (writes proving-set.json) are off. A claim's --mirror never reads the requested path; the fold uses its own live-mirror checkout. TV_RECORD_AT is honoured only inside a fold (test_record_at_only_in_a_fold). Tests: test_records_fold.py 13 pass; checkout, claims, session-hook, release-send and support-move tests pass. Needs: CTO and R&Q to record again on this head.",
+   "role": "Builder",
+   "session": "session_01CXLi5m9cK7WazGm7KMwTRz",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3147"
+   ],
+   "evidence": "Result: PR #3147 head 5269f676af6981ea52d214ef0f4c11a616a07dba fixes the No-gos on 697f6b84. CTO (3278): a fold lands only releases/support-moves.json, queue-moves.json, checkouts.json and records-folded.json (records.LANDS). fold_commit refuses any other path; records_fold.off_paths checks each request's commits and the batch before the push. A request that would write another path is rolled back and becomes its refusal move on the ticket, and the rest of the batch lands (test_path_limit_refuses_and_the_batch_goes_on, test_off_paths_catches_any_other_commit). R&Q (3287): subcommands and flags whitelisted per tool. queue.py batch (reads a runner file) and switch (writes proving-set.json) are off. A claim's --mirror never reads the requested path; the fold uses its own live-mirror checkout. TV_RECORD_AT is honoured only inside a fold (test_record_at_only_in_a_fold). Tests: test_records_fold.py 13 pass; checkout, claims, session-hook, release-send and support-move tests pass. Needs: CTO and R&Q to record again on this head.",
+   "key": "sm-records-off-main",
+   "context_k": 190,
+   "at": "2027-01-01T10:12:11Z"
   }
  ]
 }
