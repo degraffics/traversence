@@ -26301,6 +26301,29 @@
    "evidence": "Read the packet (request, 454-line thread, 2 earlier results), decisions/0184 and the source. Cause: this is a code-raised System Alert from SiteShare::afterMoves (#2534; handoffs/2534-build.md, handoffs/2534-release/files/SiteShare.php, 0140 FAQ entry). It fires once per kind of step when a session move with a session id lands on a ticket that isn't machinery work (0184 \u00a78, move 22459). Here the step kind is 'record decision', meaning a 'support_move.py record decision' move, which support_move.py supports (RECORD_KINDS, line 275). First trigger: move 489 by session_01CXLi5hGiKqAZHjw8avKjVP on TRV-20261226-00089. The thread has since appended about 440 'Another session move' lines for the same kind, the latest being moves 1946 and 1960 on TRV-20261231-00032 and -00037 (status Diagnosing, area config/workflows). So sessions still record gate decisions by hand, and the site has no code path that records them itself. Tier and priority stay at the provisional 1 and 3 (nothing defaulted silently). Task #1153's duplicate check flagged TRV-20261226-00093, -00097, TRV-20261230-00010, -00018 and -00021 as possible duplicates, which are likely sibling alerts for other hand-made step kinds. Nothing was changed on the site.",
    "actions": [],
    "session": "st-1154-270101022259"
+  },
+  {
+   "n": 1972,
+   "task": 1040,
+   "ticket": 264,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, task #1039's result and decisions/0184 \u00a71. Category Alert confirmed: a failure the site found in itself (System channel, stable id build-job-st1034) is an Alert (0184 \u00a71). Area config/releases confirmed: the build job is raised by the releases component, one admin section. Tier 1 confirmed: internal, no money or people-facing change, fix is re-running the build job with the missing sources. Priority 3 kept as stored: one build job waiting on an input gap, no live harm. Cause (from #1039): both batches ended with the model's 'CANNOT:' line because the job's files lacked SupportQueue.php, Scheduler.php and the comms_mail/comms_route schema; release_job.py and the Batch lane are not at fault.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier confirmed in Diagnosing); task #1039 result"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1034 on TRV-20261218-00007 is re-run with app/lib/SupportQueue.php, app/lib/Scheduler.php and the comms_mail/comms_route schema added to its --files, and its build job returns a release instead of CANNOT.",
+     "cite": "task #1039 result (cause and fix)"
+    }
+   ],
+   "session": "st-1040-270101022252"
   }
  ]
 }
