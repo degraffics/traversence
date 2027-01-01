@@ -9,6 +9,23 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audi
 sys.path.insert(0, HERE)
 import support_verify as sv  # noqa: E402
 
+KEY = 'test-key-not-a-secret'
+os.environ['LIVE_READ_KEY'] = KEY   # sm-liveread-artifact: the verifier opens only an artifact sealed to LIVE_READ_KEY
+
+
+def sealed_zip(files):
+    """live-read.yml's artifact as sealed-upload makes it: the files tarred, sealed to LIVE_READ_KEY, in the artifact's zip."""
+    import io, tarfile, zipfile
+    import sealed
+    t = io.BytesIO()
+    with tarfile.open(fileobj=t, mode='w:gz') as tf:
+        for n, c in files.items():
+            d = c.encode(); ti = tarfile.TarInfo(n); ti.size = len(d); tf.addfile(ti, io.BytesIO(d))
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('live-read.tgz.enc', sealed.seal(t.getvalue(), KEY))
+    return b.getvalue()
+
 
 def test_items_from_the_site():
     raw = json.dumps([{'text': 'On TRV-20261218-00002, "Verify now" records it', 'pages': ['/admin/dashboard/support/2', 'javascript:x']}, 'Bare text', {'text': ' '}, 7])
@@ -246,11 +263,7 @@ class FakeGH:
         return self.runs('')[0]
 
     def artifact(self, rid, name='live-read'):
-        import io, zipfile
-        b = io.BytesIO()
-        with zipfile.ZipFile(b, 'w') as z:
-            z.writestr('donewhen.json', json.dumps({'pages': self.pages}))
-        return b.getvalue()
+        return sealed_zip({'live-read/donewhen.json': json.dumps({'pages': self.pages})})
 
 
 def test_whole_run_records_one_move_per_ticket():

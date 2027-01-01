@@ -13,6 +13,22 @@ import support_move as sm  # noqa: E402
 import support_verify as sv  # noqa: E402
 import verifier_read as vr  # noqa: E402
 
+KEY = 'test-key-not-a-secret'
+os.environ['LIVE_READ_KEY'] = KEY   # sm-liveread-artifact: the verifier opens only an artifact sealed to LIVE_READ_KEY
+
+
+def sealed_zip(files):
+    """live-read.yml's artifact as sealed-upload makes it: the files tarred, sealed to LIVE_READ_KEY, in the artifact's zip."""
+    import io, tarfile, zipfile
+    t = io.BytesIO()
+    with tarfile.open(fileobj=t, mode='w:gz') as tf:
+        for n, c in files.items():
+            d = c.encode(); ti = tarfile.TarInfo(n); ti.size = len(d); tf.addfile(ti, io.BytesIO(d))
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('live-read.tgz.enc', vr.sealed.seal(t.getvalue(), KEY))
+    return b.getvalue()
+
 ITEMS9 = [('Item %d: on /admin/dashboard/support the ticket shows "check %d" at 1280 and 390, and tools/support-step5-tests/done_when_whole.php '
            'passes; ' % (i, i) + 'the evidence names the page, the account and the width it was read at. ' * 4).strip() for i in range(1, 10)]
 ITEMS9[8] += ' Then the live Report lists it.'   # a "report" word only in item 9: past the old 2,000-character cut
@@ -122,11 +138,7 @@ def test_a_read_whose_checks_were_not_carried_is_not_a_pass():
             return {'id': 1, 'status': 'completed', 'conclusion': 'success', 'html_url': 'u'}
 
         def artifact(self, rid):
-            import io, zipfile
-            b = io.BytesIO()
-            with zipfile.ZipFile(b, 'w') as z:
-                z.writestr('donewhen.json', json.dumps({'pages': [{'page': '/admin/p0', 'width': 1280, 'read': True, 'shows': [{'words': 'z', 'found': True}]}]}))
-            return b.getvalue()
+            return sealed_zip({'live-read/donewhen.json': json.dumps({'pages': [{'page': '/admin/p0', 'width': 1280, 'read': True, 'shows': [{'words': 'z', 'found': True}]}]})})
     big = {'done_when': 'y' * 5000, 'pages': [{'page': '/admin/p%d' % i, 'shows': ['z' * 500] * 10} for i in range(30)]}
     r = vr.one(GH(), 'verify', big['pages'], big, 1, 'sv-1', wait=5, sleep=lambda s: None)
     assert r['status'] == 'unread' and 'over GitHub' in r['line'], r
