@@ -13,7 +13,9 @@ artifact (PR #3093, sm-beforeafter-screens).
   Never an empty box, never a broken image, no request to GitHub for a screen main no longer has.
 - `app/admin/sections.php`: the card passes the fold. `control-console.php`'s ticket fold goes through `tv_ba_screens_for_zip`.
 - FAQ 0880 (before-and-after check): where the screens are.
-- Test: `tools/design-gate-tests/screens.php` (24/24; now also runs with one argument, as a named test runs).
+- A look that couldn't be judged says why where the run knows it (the test accounts that couldn't sign in, by key only)
+  and links the run (design review, ticket 390).
+- Test: `tools/design-gate-tests/screens.php` (26/26; now also runs with one argument, as a named test runs).
 
 ## What the system learned
 - A reader of committed artifacts must be changed in the same release that stops committing them, or its fold goes blank:

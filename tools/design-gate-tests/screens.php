@@ -60,15 +60,19 @@ BeforeAfter::$readFn = fn ($p) => $p === 'site-audit/results/beforeafter/9.json'
 $v9 = BeforeAfter::verdict(9);
 $t('the committed verdict: its sealed screens counted, none listed', $v9['screens_sealed'] === 4 && $v9['screens'] === []);
 BeforeAfter::keepFold(9, $v9); $f9 = BeforeAfter::fold(9);
-$t('kept with the release: verdict, problems, views, sealed and run only', $f9 === ['verdict' => 'pass', 'blocks' => 0, 'views' => 70, 'sealed' => 4, 'run' => $run] && BeforeAfter::fold(10) === null);
-$t('… a run from elsewhere or words in it are never kept', BeforeAfter::foldOf(['verdict' => '<b>x', 'run' => 'https://evil.example/actions/runs/1', 'first' => 'Listing name', 'blocks' => -3]) === ['verdict' => '', 'blocks' => 0, 'views' => 0, 'sealed' => 0, 'run' => '']);
+$t('kept with the release: verdict, problems, views, sealed and run only', $f9 === ['verdict' => 'pass', 'blocks' => 0, 'views' => 70, 'sealed' => 4, 'run' => $run, 'signins' => []] && BeforeAfter::fold(10) === null);
+$t('… a run from elsewhere or words in it are never kept', BeforeAfter::foldOf(['verdict' => '<b>x', 'run' => 'https://evil.example/actions/runs/1', 'first' => 'Listing name', 'blocks' => -3, 'signins_failed' => ['ops-staff' => 'Listing name said this', 'Bad Key!' => 'x']]) === ['verdict' => '', 'blocks' => 0, 'views' => 0, 'sealed' => 0, 'run' => '', 'signins' => ['ops-staff']]);
 $h9 = tv_ba_screens(9, [], $f9);
 $t('no screens held: one line with pass and the counts, never an empty box', str_contains($h9, 'Before and after: passed · 70 views compared · no problems') && !str_contains($h9, '<img') && !str_contains($h9, '<details') && !str_contains($h9, 'dashed'));
 $t('… says the 4 screens are in the run\'s sealed record for signed-in staff, with the run', str_contains($h9, '4 screens at 1280 and 390 are in the run&#039;s sealed record, for signed-in staff') === false && str_contains($h9, "4 screens at 1280 and 390 are in the run's sealed record, for signed-in staff") && str_contains($h9, 'href="' . $run . '"') && str_contains($h9, 'rel="noopener"'));
 $t('… never a screen\'s address (the staff endpoint isn\'t linked)', !str_contains($h9, 'action=screen'));
 $hb = tv_ba_screens(9, [], ['verdict' => 'block', 'blocks' => 2, 'views' => 12, 'sealed' => 1, 'run' => '']);
 $t('blocked: the problems counted; one screen said once', str_contains($hb, 'Before and after: blocked: 2 problems · 12 views compared.') && str_contains($hb, '1 screen at 1280 and 390 is in the run') && !str_contains($hb, 'href='));
-$t('couldn\'t be judged: said so', str_contains(tv_ba_screens(9, [], ['verdict' => 'incomplete', 'blocks' => 0, 'views' => 0, 'sealed' => 0, 'run' => '']), 'couldn&#039;t be judged'));
+$hi = tv_ba_screens(9, [], ['verdict' => 'incomplete', 'blocks' => 0, 'views' => 0, 'sealed' => 0, 'run' => $run, 'signins' => ['ops-staff', 'member']]);
+$t('couldn\'t be judged: why (the accounts that couldn\'t sign in, by key only) and the run, never a dead end', str_contains($hi, 'couldn&#039;t be judged: ops-staff, member couldn&#039;t sign in') && str_contains($hi, 'Why, in full: <a href="' . $run . '"') && !str_contains($hi, 'said this'));
+$t('… with no run known: still says why', str_contains(tv_ba_screens(9, [], ['verdict' => 'incomplete', 'blocks' => 0, 'views' => 0, 'sealed' => 0, 'run' => '', 'signins' => ['member']]), 'member couldn&#039;t sign in.'));
+BeforeAfter::keepFold(13, ['verdict' => 'incomplete', 'signins_failed' => ['ops-staff' => 'Connection refused at /admin/x'], 'run' => $run]);
+$t('… kept from the verdict: the key, never what it said', BeforeAfter::fold(13)['signins'] === ['ops-staff'] && !str_contains((string) file_get_contents("$S/app/storage/ba-screens/13-fold.json"), 'Connection'));
 $t('nothing to say: nothing drawn', tv_ba_screens(9, [], ['verdict' => '', 'blocks' => 0, 'views' => 0, 'sealed' => 0, 'run' => '']) === '');
 // an older release: its list kept, but main no longer has the screens and the site held none
 BeforeAfter::keepScreens(11, [['page' => '/a', 'size' => 1280, 'before' => 'site-audit/results/beforeafter/screens/11/a-1280-before.jpg', 'after' => 'site-audit/results/beforeafter/screens/11/a-1280-after.jpg']]);
