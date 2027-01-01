@@ -24975,6 +24975,154 @@
    "evidence": "PR #3113 merged at the reviewed head e56e5b42 (build Go 1865). The staged .htaccess (sha a6b0ef69) is in main as handoffs/sm-dirslash-hop/_htaccess-staged.txt and also carries sm-htaccess-404-rule (1855). It goes live only through the sync's staged promotion: a copy saved as website/_htaccess-staged.txt in OneDrive. That's a live-site action, so it waits on the Founder's call (R7), and the Founder has been asked. Once the next sync promotes it, check /claim, a missing page and the canonical sha.",
    "key": "sm-dirslash-hop",
    "at": "2027-01-01T00:59:38Z"
+  },
+  {
+   "n": 1867,
+   "event": "record",
+   "kind": "result",
+   "note": "sq-settle-407b handed over on PR #3115, zip sha256 fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b, on mirror fafb766 (Sync 00:43). Rebased on release 1 as live (#939), reusing close() (gains a $during step), stillFree, undoLineIn, cursor(run 'work'), ensureBackup, BUSY_SQL; no copies kept. The earlier patch applied except SupportSettle rule 4, which was redone by hand. Also: rule 4 reads and re-checks use BUSY_SQL, reopenOne never runs inside a caller's transaction, and the reopen, Work-event and undoReopen failures each open a system ticket (FAILURE-IS-A-TICKET; preflight's finding). Claims: whole-file --change on SupportSettle, SupportQueue, SupportRun, TaskCall, Corrections, QueueReview, and --add on FAQ 0175, under this session. Tests on MariaDB 10.11 with a fresh DB each: settle_work 50/50 (5 new: sent-not-started, sent between the read and the move, event path in-transaction and its rollback), settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. support-step5 before and after differ only in settle_work and the flaky build_job_retry pair; queue_review_db, e2e_chain, support-tests, step3, create and numbers are the same. zipcheck --session clean, map_check Go, release_send preflight passed (waits on tier4 and build for this sha). No gates recorded by the builder.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3115"
+   ],
+   "evidence": "sq-settle-407b handed over on PR #3115, zip sha256 fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b, on mirror fafb766 (Sync 00:43). Rebased on release 1 as live (#939), reusing close() (gains a $during step), stillFree, undoLineIn, cursor(run 'work'), ensureBackup, BUSY_SQL; no copies kept. The earlier patch applied except SupportSettle rule 4, which was redone by hand. Also: rule 4 reads and re-checks use BUSY_SQL, reopenOne never runs inside a caller's transaction, and the reopen, Work-event and undoReopen failures each open a system ticket (FAILURE-IS-A-TICKET; preflight's finding). Claims: whole-file --change on SupportSettle, SupportQueue, SupportRun, TaskCall, Corrections, QueueReview, and --add on FAQ 0175, under this session. Tests on MariaDB 10.11 with a fresh DB each: settle_work 50/50 (5 new: sent-not-started, sent between the read and the move, event path in-transaction and its rollback), settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. support-step5 before and after differ only in settle_work and the flaky build_job_retry pair; queue_review_db, e2e_chain, support-tests, step3, create and numbers are the same. zipcheck --session clean, map_check Go, release_send preflight passed (waits on tier4 and build for this sha). No gates recorded by the builder.",
+   "ticket": 407,
+   "context_k": 150,
+   "at": "2027-01-01T01:00:50Z"
+  },
+  {
+   "n": 1868,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on sq-settle-407b: a Work-queue import still in Diagnosing whose Work ticket is cleared or withdrawn closes by code, citing Work #N's done_how, with Undo, under the CTO's seven conditions (1699; the 0184 \u00a75 note is PR #3109). It is rebased on #939's helpers, so the same busy check, FOR UPDATE and Undo-in-transaction apply.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on sq-settle-407b: a Work-queue import still in Diagnosing whose Work ticket is cleared or withdrawn closes by code, citing Work #N's done_how, with Undo, under the CTO's seven conditions (1699; the 0184 \u00a75 note is PR #3109). It is rebased on #939's helpers, so the same busy check, FOR UPDATE and Undo-in-transaction apply.",
+   "ticket": 407,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b",
+   "at": "2027-01-01T01:01:09Z"
+  },
+  {
+   "n": 1869,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. No page changes; the thread's existing 'Settled by code' line with Undo.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: notpage. No page changes; the thread's existing 'Settled by code' line with Undo.",
+   "ticket": 407,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b",
+   "at": "2027-01-01T01:01:12Z"
+  },
+  {
+   "n": 1870,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go on sq-settle-407b (PR #3115 head 9fd67dc; zip sha256 fa500761 matches). I diffed it against live mirror fafb766, where release 1 is live and SupportSettle.php is byte-equal to 0843c50a. The changes are the stated hunks only: Corrections, TaskCall and QueueReview each gain a guarded workReopened call; SupportRun's onWork('closed') settles before it wakes followers, and its Undo takes settle_wait; SupportQueue adds closed_work as code-only with a required reason and a 'Work done: ' prefix; SupportSettle adds rule 4. Against move 1699: (1) holds: importLine needs the door's own first line naming legacy_task_id, never a title. (2) holds: cleared or withdrawn; consolidated into an open root waits on the root's support ticket (pend, Other ticket, waits_on link, resumed by resumeWaiters); no support ticket for the root means the normal route; a loop or a chain past 10 is left to a person. (3) holds: Diagnosing, not busy (BUSY_SQL), no reply or note, and no line after the import whose writer isn't code (unknown counts as a person), in staff channels only. (4) holds: release 1's close() does the move, the withdrawals and the Undo in one transaction; the backup comes first, and the backlog sweep runs once behind its marker. (6) holds: closedKind and workDoneCount count these apart. (5), blocking: reopenCandidates reads the first 60 by id of Closed 'Work done: Work #%' tickets plus every Pending, Other ticket import whose Work ticket is open, with no cursor. A Pending, Other ticket import that a person set, or that rule 4 didn't set, never reopens here (reopenOne finds no work line) but stays in those 60 on every tick. Enough of them hold back an older rule-4 ticket whose Work was reopened by a path with no event, for example GaugeTasks' undo of a withdrawal, which only the catch-up covers. Then the 'reopens by itself' condition fails. It's the same class as 1706. Next: rework in Build, owner the builder (move 1867), within Build's time allowed. (a) Narrow reopenCandidates' Pending branch to tickets whose thread holds a rule-4 settle_wait line not yet undone, or give it a kept cursor that wraps, like workCandidates. (b) Add a settle_work.php case with more than LIMIT Pending, Other ticket imports with open Work ahead of an older rule-4 close whose Work is reopened with no event; the catch-up must still reopen it. Then re-hand over with the new sha. Not blocking: STAFF includes Founder, so a Founder's import whose Work ticket is done closes as 'Work done' with its Undo; that is within 1699's 'staff or the system', and the FAQ should say so. Hand-off for the session manager: builder session_01CXLi5k2mmMREVb19shekwF is at 165k context, past 150k, so no further round from that session: it writes handoffs/407-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: No-go on sq-settle-407b (PR #3115 head 9fd67dc; zip sha256 fa500761 matches). I diffed it against live mirror fafb766, where release 1 is live and SupportSettle.php is byte-equal to 0843c50a. The changes are the stated hunks only: Corrections, TaskCall and QueueReview each gain a guarded workReopened call; SupportRun's onWork('closed') settles before it wakes followers, and its Undo takes settle_wait; SupportQueue adds closed_work as code-only with a required reason and a 'Work done: ' prefix; SupportSettle adds rule 4. Against move 1699: (1) holds: importLine needs the door's own first line naming legacy_task_id, never a title. (2) holds: cleared or withdrawn; consolidated into an open root waits on the root's support ticket (pend, Other ticket, waits_on link, resumed by resumeWaiters); no support ticket for the root means the normal route; a loop or a chain past 10 is left to a person. (3) holds: Diagnosing, not busy (BUSY_SQL), no reply or note, and no line after the import whose writer isn't code (unknown counts as a person), in staff channels only. (4) holds: release 1's close() does the move, the withdrawals and the Undo in one transaction; the backup comes first, and the backlog sweep runs once behind its marker. (6) holds: closedKind and workDoneCount count these apart. (5), blocking: reopenCandidates reads the first 60 by id of Closed 'Work done: Work #%' tickets plus every Pending, Other ticket import whose Work ticket is open, with no cursor. A Pending, Other ticket import that a person set, or that rule 4 didn't set, never reopens here (reopenOne finds no work line) but stays in those 60 on every tick. Enough of them hold back an older rule-4 ticket whose Work was reopened by a path with no event, for example GaugeTasks' undo of a withdrawal, which only the catch-up covers. Then the 'reopens by itself' condition fails. It's the same class as 1706. Next: rework in Build, owner the builder (move 1867), within Build's time allowed. (a) Narrow re",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b",
+   "handoff_for": [
+    "session_01CXLi5k2mmMREVb19shekwF"
+   ],
+   "at": "2027-01-01T01:02:28Z"
+  },
+  {
+   "n": 1871,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO tier4 gate done: sq-settle-407b No-go, move 1870, on zip fa500761 (PR #3115). Reopen catch-up starvation (condition 5). Nothing of my own changed. Needed: the builder's rework and a new sha for this gate.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO tier4 gate done: sq-settle-407b No-go, move 1870, on zip fa500761 (PR #3115). Reopen catch-up starvation (condition 5). Nothing of my own changed. Needed: the builder's rework and a new sha for this gate.",
+   "ticket": 407,
+   "at": "2027-01-01T01:02:39Z"
+  },
+  {
+   "n": 1872,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-settle-407b (zip fa500761 verified = PR #3115 head 9fd67dc6), on live mirror fafb766 (Sync 00:43), whose SupportSettle.php is release 1's 0843c50a byte for byte. Diff read in full (7 files). The CTO's conditions (1699): (1) importLine() needs the ticket's first line to be the work_queue door's 'Imported from Work-queue ticket #N as received', never a title match (tested). (2) cleared_at set and undone_at null, or undone_at set. 'Consolidated into' an open root waits through pend (Pending, Other ticket) on the root's support ticket, with a waits_on link, the chain followed up to 10 and a loop left alone; with no root ticket, the normal route. (3) Diagnosing, nothing busy, no reply or note, no non-code writer after the import (byCode; unknown counts as a person), channel Founder, Staff, Agent, System or Audit only. (4) closed_work is code-only through the one engine. The reason cites 'Work #N: <done_how>' with the UTC time. Event: TaskCall onWork('closed') calls workClosed before wakeFollowers, and it never throws. The one-time backlog backs up every candidate first (run sq-settle-407b-backlog), then settles each, then writes its marker. A second call returns at once; after a stop mid-way, one()'s own guards hold. There's no migration, so no data_reason is needed. (5) Undo (restore) puts back status_at, due_at, capacity_wait and the withdrawn tasks in one transaction. Reopen hooks: Corrections reopen, TaskCall reopenSweep, QueueReview unconsolidate and unretire; reopenCandidates is the catch-up for the rest. (6) closed_reason 'Work done: Work #\u2026' is counted apart (workDoneCount, closedKind) and goes to Closed, never Resolved. (7) All tested. 1770's fixes carry over: BUSY_SQL (Running, or Queued with a call_id) in one(), workCandidates and stillFree's FOR UPDATE re-read; the Undo line is written inside close()'s transaction, with the new $during step before it. MariaDB 10.11, fresh database each, both arguments: settle_work 50/50, twice (live 1 of 1 failed: no rule 4). Its checks: cleared, withdrawn, consolidated-open-root, person-written, Running, sent-not-started, the rerun and 'runs once', past the limit, Undo, reopen by event and by catch-up, unconsolidate, Done again. settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. Lint clean, nothing past PHP 8.0. Zip check as the handover's session (session_01CXLi5jqa5UsF1RGKVtPs2f), with main's claims: clean, nothing dropped. map_check Go. Advisory (1706's pattern, not blocking: the main reopen routes have events). reopenCandidates reads the oldest 60 with no cursor. It also reads any Pending 'ticket' wait on an import whose Work ticket is open, even one a person set, which reopenOne leaves alone, so it is read again every tick. The reopen paths with no event (DecidingPm lines 1795 and 1855, FlowGuard 146) would starve behind 60 such tickets. Fix at the next touch: an EXISTS on a rule-4 line not yet undone, or a cursor like 'work'. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3115"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-settle-407b (zip fa500761 verified = PR #3115 head 9fd67dc6), on live mirror fafb766 (Sync 00:43), whose SupportSettle.php is release 1's 0843c50a byte for byte. Diff read in full (7 files). The CTO's conditions (1699): (1) importLine() needs the ticket's first line to be the work_queue door's 'Imported from Work-queue ticket #N as received', never a title match (tested). (2) cleared_at set and undone_at null, or undone_at set. 'Consolidated into' an open root waits through pend (Pending, Other ticket) on the root's support ticket, with a waits_on link, the chain followed up to 10 and a loop left alone; with no root ticket, the normal route. (3) Diagnosing, nothing busy, no reply or note, no non-code writer after the import (byCode; unknown counts as a person), channel Founder, Staff, Agent, System or Audit only. (4) closed_work is code-only through the one engine. The reason cites 'Work #N: <done_how>' with the UTC time. Event: TaskCall onWork('closed') calls workClosed before wakeFollowers, and it never throws. The one-time backlog backs up every candidate first (run sq-settle-407b-backlog), then settles each, then writes its marker. A second call returns at once; after a stop mid-way, one()'s own guards hold. There's no migration, so no data_reason is needed. (5) Undo (restore) puts back status_at, due_at, capacity_wait and the withdrawn tasks in one transaction. Reopen hooks: Corrections reopen, TaskCall reopenSweep, QueueReview unconsolidate and unretire; reopenCandidates is the catch-up for the rest. (6) closed_reason 'Work done: Work #\u2026' is counted apart (workDoneCount, closedKind) and goes to Closed, never Resolved. (7) All tested. 1770's fixes carry over: BUSY_SQL (Running, or Queued with a call_id) in one(), workCandidates and stillFree's FOR UPDATE re-read; the Undo line is written inside close()'s transaction, with the new $during step before it. MariaDB 10.11, fresh database each, both arguments: settle_work 50/50, t",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b",
+   "at": "2027-01-01T01:03:51Z"
+  },
+  {
+   "n": 1873,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 8b894f4b09a71c8fdb66577362f6e72e020920d2 for PR #3114 admin-words-1503.zip (sha256 9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 8b894f4b09a71c8fdb66577362f6e72e020920d2 for PR #3114 admin-words-1503.zip (sha256 9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a): send.py passed; merging.",
+   "ticket": 339,
+   "at": "2027-01-01T01:06:01Z"
+  },
+  {
+   "n": 1874,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3114 admin-words-1503.zip (sha256 9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a): admin-words-1503.zip is in main (8b894f4b0, PR #3114), run https://github.com/degraffics/traversence/actions/runs/53065708781.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3114 admin-words-1503.zip (sha256 9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a): admin-words-1503.zip is in main (8b894f4b0, PR #3114), run https://github.com/degraffics/traversence/actions/runs/53065708781.",
+   "ticket": 339,
+   "at": "2027-01-01T01:06:14Z"
+  },
+  {
+   "n": 1875,
+   "task": 428,
+   "ticket": 16,
+   "event": "started",
+   "call": "st-428-270101011005",
+   "run": "53067158945",
+   "evidence": "Actions run 53067158945 started (call st-428-270101011005)",
+   "session": "st-428-270101011005"
+  },
+  {
+   "n": 1876,
+   "task": 428,
+   "ticket": 16,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json: no new question is open; the escalation is the Tier I task made after the tier reset (task #229 withdrawn). Prior rulings stand: #101/#171 (half 1, moves only through support_move.py, already set by 0184 Package row and FAILURE-IS-A-TICKET; half 2, refusing an unparseable releases/*.json, is open, a live harm under R5, CTO Tier 4 review: pass) and #180's plan (new tools/page-audit/json_gate.py check/revert plus queue-json-gate.yml on push to main, a test with a conflict-marked file, the support-task brief stating moves only via support_move.py). Checked the repo: json_gate.py and queue-json-gate.yml do not exist yet, so the build is still to do. Within Tier I: no ADR change, no money, reversible via git.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the open half is decided as in #101/#171/#180: build it as planned, with no further escalation. Add json_gate.py (check and revert, recording a ticket event through support_move.py) and the queue-json-gate.yml push check on releases/*.json, with a test using a conflict-marked file; state in support-task.yml brief that moves are written only through support_move.py.",
+     "cite": "tasks #101, #171, #180; decisions/0184 Package row and FAILURE-IS-A-TICKET; CLAUDE.md R5"
+    },
+    {
+     "type": "task_add",
+     "task": "Build per task #180 plan: tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml, the conflict-marked-file test, and the support-task.yml brief line (moves only through support_move.py)",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-428-270101011005"
   }
  ]
 }
