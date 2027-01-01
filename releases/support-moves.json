@@ -34764,6 +34764,22 @@
    "run": "53101804614",
    "evidence": "Actions run 53101804614 started (call st-1877-270101063901)",
    "session": "st-1877-270101063901"
+  },
+  {
+   "n": 2627,
+   "task": 1877,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #1082's result: both batch answers (rel-st1080-261226133439 and -135002) were the designed one-line 'CANNOT: app/lib/SupportQueue.php is not given' from tools/batch/release_job.py's SYSTEM prompt; not a Batch or ReleaseJob fault. The #1080 job was built without SupportQueue.php (273 KB) in --files, and the resend repeated the same input. The duplicate No-go lists five tickets but none is confirmed as the same request, so I did not close as a duplicate. The ADR check is open (0184 is background, not a ruling), so I did not close as already set. Cause found; fix is to re-run #1080 with a sliced SupportQueue.php in --files.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1080 build job got CANNOT twice because SupportQueue.php was missing from its --files (see task #1082). Re-run #1080 from TRV-20261218-00007 with a sliced SupportQueue.php (inbound(), ticket(), apply(), support_thread schema). The resend-once step should not resend an identical CANNOT answer."
+    }
+   ],
+   "session": "st-1877-270101063901"
   }
  ]
 }
