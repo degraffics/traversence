@@ -39983,6 +39983,23 @@
    "run": "53115289771",
    "evidence": "Actions run 53115289771 started (call st-2402-270101084900)",
    "session": "st-2402-270101084900"
+  },
+  {
+   "n": 3011,
+   "task": 2402,
+   "ticket": 416,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread: the duplicate check named TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 on runs 1-4. git grep shows TRV-20261226-00017 is the open machinery ticket for 'build job failed twice' (batch ends with no release). This ticket is the same failure for task #1634. The earlier Escalate at #1969 gave no new cause.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "TRV-20261226-00017",
+     "reason": "Same machinery failure as TRV-20261226-00017: a support build job whose batch ended with no release and failed on its re-send. The fix is tracked there; task #1634 is re-sent when it is fixed."
+    }
+   ],
+   "session": "st-2402-270101084900"
   }
  ]
 }
