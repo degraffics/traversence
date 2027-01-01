@@ -43559,6 +43559,28 @@
    "key": "sm-records-off-main",
    "context_k": 140,
    "at": "2027-01-01T10:05:58Z"
+  },
+  {
+   "n": 3274,
+   "task": 2011,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and task #2010's result. Category Alert and area config/releases confirmed from intake (a failure the site found in itself is an Alert, 0184 \u00a71; release job is a releases component). Tier I confirmed (already stored, release-job failure inside Tier I lane; no money or high-risk area). Priority: Urgent (2) already set by the clock after 243 min in Incoming; confirmed since the live build queue for #1990 is blocked though no live harm. Cause per #2010: task #1990 was sent without app/scripts/support_tick.php, so release_job.py answered CANNOT as designed; fix is the task's file list, not the job.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: tier confirmed in Diagnosing; release-job failure is Tier I"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2011,
+     "evidence": "Category Alert, area config/releases, tier I, priority Urgent confirmed with sources"
+    }
+   ],
+   "session": "st-2011-270101100306"
   }
  ]
 }
