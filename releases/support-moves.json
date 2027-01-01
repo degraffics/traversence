@@ -48638,6 +48638,27 @@
     }
    ],
    "session": "st-2876-270101144002"
+  },
+  {
+   "n": 3642,
+   "task": 2831,
+   "ticket": 368,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread, rulings, #2452/#2440 plans, decisions/0184 \u00a78 (note, move 22459) and the two named files. Task #2455's build job failed twice (rel-st2455-270101075918, -080106) for one cause: the task spans tools/page-audit/support_move.py and release_send.py (repo tooling, not site files) plus SupportIntake.php, and the job's packet can only carry site files; the SupportIntake.php change cannot stand alone. Its test tools/workflow-tests/test_release_record_by_code.py does not exist yet. The build job's own failure already opened machinery ticket TRV-20270101-00109. Fix to the repo tools is machinery work, the one work a session may do beyond site functions (0184 \u00a78). Decision (Tier I, mine): do not run #2455 a third time; withdraw it and carry the whole change, in one piece, on the machinery ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2455 is not run again: its build spans repo tools (support_move.py add_record, release_send.py cmd_land) the release job cannot be given, and SupportIntake.php alone cannot stand. The whole change (refuse a session-written release record, cmd_land writes it once by the site, keyed on zip sha and PR, SupportIntake RECORD_KINDS mirror, test_release_record_by_code.py) is done as one machinery fix on TRV-20270101-00109, where a session may act (machinery fix, expedited). Done-when and the #2452 plan stand unchanged.",
+     "cite": "decisions/0184 \u00a78 note, move 22459; #2452 plan"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2455,
+     "reason": "Build job cannot take tool files; carried as one machinery fix on TRV-20270101-00109 (decisions/0184 \u00a78)."
+    }
+   ],
+   "session": "st-2831-270101144006"
   }
  ]
 }
