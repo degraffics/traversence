@@ -27158,6 +27158,16 @@
    "evidence": "Read packet: alert raised by site share (code), id site-share-support-record-question (support-queue). Cause: the thread logs repeated session moves (688, 759, 774, 886, 928, 983, 1010, 1011, 1215, 1216, 1219, 1449, 1939, 1944) each recording a ticket's question by hand via support_move.py, which 0184 \u00a78 / move 22459 says is not machinery work; the site should record the question itself. Source text not found in repo (git grep for the alert id and phrase: no hits), so the detector lives on the live mirror, not here. Only named file read: decisions/0184 (already set per ADR check). Duplicate check flagged TRV-20261226-00093/00094/00097, TRV-20261230-00010/00021 as possible duplicates (task #1352, for the Project Manager).",
    "actions": [],
    "session": "st-1353-270101024245"
+  },
+  {
+   "n": 2041,
+   "task": 1362,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read. Source: SiteShare::stepWords (handoffs/2534-release/files/SiteShare.php:256) turns every session support move with event=record, kind=files into 'recording the ticket's files by hand', one machinery ticket per step kind (stepKind, move 22538), under decisions/0184 \u00a78 (move 22459). releases/support-moves.json has 10 such moves (kind=files); the thread lists nine: 746, 866, 925, 964, 974, 976, 981, 1046, 1061, 1229. Checked 746, 866, 925, 1061 and 1229: all are hand-over records of built work (PR/zip sha256/mockups: C3 design gate on PR #3050, r2c build, PR #3059, r3c3 zip on PR #3073, r1 zip). Six are by Builder roles and one by the Session manager; I read the roles of only those seven. Cause: the 0184 \u00a78 note of 2026-12-26 exempts a builder's own build records (start, results, release, end), but the builder hand-over with its files is recorded as kind 'files', which isn't exempt, so it counts as a session step the site didn't take. Not a one-off: the alert is one ticket per step kind and keeps collecting moves. Discrepancy: the ticket text says move 746 was on TRV-20261230-00008, while the move record says ticket 322. Next (for the owner): either (a) SiteShare counts a builder's kind=files hand-over as a build record (changes the ruled measure: Jason's/PM's call), or (b) the site records a release's files itself from the zip/PR (send.py/ReleaseWatch) so no session records them (machinery fix). Not decided here. Also: the packet's ticket thread shows task #1361 stopped on a possible-duplicate No-go (TRV-20261226-00093/94/97, TRV-20261230-00010/18); that merge is the Project Manager's. I ran no tests; this was reading only.",
+   "actions": [],
+   "session": "st-1362-270101024310"
   }
  ]
 }
