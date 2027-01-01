@@ -1,0 +1,30 @@
+{
+ "id": "20270101T171913Z-783819",
+ "session": "session_01CXLi5hcmLaJAnyztGWpWAo",
+ "at": "2027-01-01T17:19:13Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "568",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5hcmLaJAnyztGWpWAo",
+  "--self",
+  "session_01CXLi5hcmLaJAnyztGWpWAo",
+  "--note",
+  "Build gate GO on PR #3179 head 731b5b8. Zip sha256 matches 4d2ab14a…082b89; zip = release.json + app/lib/SupportRun.php (scope matches). Diff vs newest live sync-app/lib/SupportRun.php (traverse-3way-sync 684e4a2, 17:14 UTC; file last changed 16:12, build on 17:05): only the stated change — onBuildAnswer's one line split so a 'CANNOT: ' answer goes to new private buildCannot (No-go line + handOff question, then freed, return), every other line still to buildFailed unchanged; adds const BUILD_CANNOT and buildCannot; no lines dropped. Matches ReleaseJob::toSupport's 'CANNOT: ' prefix. PHP 8.0-safe (str_starts_with; php -l clean). Tests on MariaDB, fix vs live: build_job_cannot 13/13 (live 8/13, 5 fail as stated); build_job_retry 30/30 both; no_dead_ends 152/152 both; build_place 23/23 both; test_release_job_cannot 6 ok both. PR vs merge-base 488f1de adds only the handover files and the new test; no existing test edited, no coverage dropped. No blocking findings."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hcmLaJAnyztGWpWAo"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hcmLaJAnyztGWpWAo)"
+}
