@@ -63997,6 +63997,22 @@
    "evidence": "Founder's stated direction (R20), 20:58 UTC, said to session_01CXLi5i9BvotZMgLbweXvpN and relayed to the session manager: 'this is a failure in processing tickets. 6 tickets at a time should allow for those tickets to be processed completely start to finish and as one is completed the next is pickup by the queue. You need to get the queue functional!' Seen behind it: Diagnosing 341 (16 Due, 325 Routine); top rows TRV-20270101-00214..00218 'A support move was not applied', Alert, Diagnosing, 'Queued: its next task starts on its turn'. Reading: the 6 places go to 6 tickets, each held start to finish; a freed place takes the next ticket in queue order. This answers the Decision Brief of 4621 (neither A nor B as written). Actions: an expedited machinery fix for failed support moves opening new System tickets (SupportRun.php ~3356), and the CTO maps the per-ticket hold onto RUN_CAP and SupportRun::inFlight.",
    "ticket": 407,
    "at": "2027-01-01T20:58:58Z"
+  },
+  {
+   "n": 4736,
+   "task": 3576,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3572's No-go on the thread: the release job needs SupportRun.php's whole current text, which is over the job's size limit, and it says the same packet gets the same answer. Running it again would fail the same way. Earlier rulings (tasks #2804, #3361) already say this fix goes to a session with the live files, not the Batch whole-file job. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3572 stopped on the Batch job's whole-file size limit (SupportRun.php text not supplied). A rerun gets the same answer. The fix needs a session with the live files, as earlier rulings on #2804 and #3361 say."
+    }
+   ],
+   "session": "st-3576-270101205602"
   }
  ]
 }
