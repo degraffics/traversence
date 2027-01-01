@@ -60960,6 +60960,16 @@
    "evidence": "Cause read from SupportRun::sendBuildJob (app/lib/SupportRun.php ~1535-1547) and handoffs/plan-2334-rolling-batch.md. The packer inlines only files whose path matches (app|website|trvgo)/...ext in a Done task's evidence or in a named handoffs/*.md plan (first 12000 chars), total 150000 bytes. The plan for task #2689 deliberately wrote paths WITHOUT the app/ prefix (lib/SupportIntake.php) so the packer would skip the oversize SupportQueue/QueueTruth, but that also left out SupportIntake.php itself (63,766 bytes on the live mirror, well under 150000). Job A must output the WHOLE SupportIntake.php, so the job correctly answered CANNOT (only excerpts given), and the one code re-send had the same packet, so it failed again. Cause is the plan's path spelling, not release_job.py or ReleaseJob. Fix: amend the plan (or the re-request task's evidence) to name app/lib/SupportIntake.php with its prefix (keep SupportQueue/QueueTruth as excerpts, un-prefixed), then re-run task #2700 from TRV-20270101-00028. Also the ADR/duplicate check on this ticket flagged duplicates (TRV-20261225-00139/00146/00148, TRV-20261226-00017/00051): merge if the same cause.",
    "actions": [],
    "session": "st-2714-270101193815"
+  },
+  {
+   "n": 4535,
+   "task": 2724,
+   "ticket": 558,
+   "event": "started",
+   "call": "st-2724-270101194247",
+   "run": "53189671098",
+   "evidence": "Actions run 53189671098 started (call st-2724-270101194247)",
+   "session": "st-2724-270101194247"
   }
  ]
 }
