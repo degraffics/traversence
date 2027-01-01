@@ -28596,6 +28596,16 @@
    "evidence": "Read support-packet.json, decisions/0184 \u00a71 and tools/batch/release_job.py. Category Alert: a failure the site found in its own build job is an Alert (0184 \u00a71; Intake mapped it by rule). Area config/releases: the release/batch lane raised it, one admin section. Priority 3 (Due) and tier 1 (Tier I, a build-lane failure with no money, member or live-data harm) are the provisional values and stand; they need no change. Nothing was defaulted. Note for other tasks: the duplicate check (#1681) lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates; the cause is for #1682 to read.",
    "actions": [],
    "session": "st-1683-270101031247"
+  },
+  {
+   "n": 2153,
+   "task": 1682,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket and both answers in research/ai-results/site-build-rel-st1652-270101000504 and ...002005 (cost.json + .md). Cause: both batches ended end_turn with a one-line 'CANNOT:' (not blank, no error). Job 1 (00:05): needs whole app/lib/GaugeTasks.php plus SupportRun::onWork/SupportQueue::ensure signatures, none given. Job 2 (00:20): 'no source files were given' (input only ~1.5k tokens, cache_creation 678 = the system prompt alone). tools/batch/release_job.py requires the whole file as output (SYSTEM: 'WHOLE file after the change') and says CANNOT when sources are missing; the job was built with an empty files list (--files default []), so it can never succeed and the resend repeats it. Not a Batch/ReleaseJob bug in release_job.py itself. Fix: re-run task #1652 with --files app/lib/GaugeTasks.php app/lib/SupportRun.php app/lib/SupportQueue.php, or have the site's job builder refuse/route a CANNOT with an empty files list to a session build instead of resending unchanged. Also the duplicate check lists earlier similar tickets (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), same class.",
+   "actions": [],
+   "session": "st-1682-270101031245"
   }
  ]
 }
