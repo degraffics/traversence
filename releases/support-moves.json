@@ -49561,6 +49561,26 @@
    "run": "53155979510",
    "evidence": "Actions run 53155979510 started (call st-2956-270101150426)",
    "session": "st-2956-270101150426"
+  },
+  {
+   "n": 3707,
+   "task": 2956,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: the fix (require_once SupportQueue.php in GaugeTasks::supportClosed, guarded load in SupportRun::onWork/wakeFollowers, plus test) is right and unchanged, but the release job has failed on it 6 times (tasks #1652, #2056, #2589, #2928) on one cause: whole-file release of app/lib/GaugeTasks.php and SupportRun.php exceeds the job's input size limit. Rerunning or rescoping the task cannot work. Machinery tickets TRV-20270101-00166 (and 00130, 00042, 00007) track the job fault.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided by the Project Manager: the alert stands and the fix scope is unchanged. No further build-job reruns of the GaugeTasks/SupportRun whole-file fix (same size-limit cause every time). It goes as an expedited machinery fix by a session (0184 \u00a78, the one work allowed to bypass site functions), under machinery ticket TRV-20270101-00166, shipped through send.py with the whole-file zip check and test_gauge_closed_loads_queue.php passing. Until then the watchdog (SupportRun::wakeFollowers on its clock run) covers the wait. Nothing goes to Jason.",
+     "cite": "decisions/0184; CLAUDE.md R0 (only machinery bypasses the site); thread tasks #1652/#2056/#2589/#2928 No-gos"
+    },
+    {
+     "type": "reply",
+     "body": "PM ruling: the fix is right but the build job cannot take the two large files whole. Routed to machinery ticket TRV-20270101-00166 as an expedited session fix; the build-job size limit is the machinery fault to correct there."
+    }
+   ],
+   "session": "st-2956-270101150426"
   }
  ]
 }
