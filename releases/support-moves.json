@@ -29898,6 +29898,39 @@
     }
    ],
    "session": "st-1942-270101033955"
+  },
+  {
+   "n": 2254,
+   "task": 1984,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #1703 (build) stopped after two build-job runs ended with no release (rel-st1703-270101005712, rel-st1703-270101011015); machinery ticket TRV-20270101-00014 is open for the job failure. Prior Ruling Check PASS (#418) and plan (#1595) stand; the request is unchanged, Tier I, nothing to Jason. Decision: the task was sized too large for one build (code and test together); per R6 a big ticket is split into releases that each fit. Retry is exhausted, so #1703 is withdrawn and replaced by two smaller build tasks in order: (1) the runApproved rolling batch, (2) tools/support-step5-tests/rolling.php. The job-failure cause is left to the machinery ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): #1703 stopped after two build-job runs with no release; machinery ticket TRV-20270101-00014 covers the job failure. The work goes on by splitting the build into two smaller releases (code, then test) in place of #1703. Tier I, nothing to Jason. Not Jason's ruling.",
+     "cite": "decisions/0184 \u00a71; CLAUDE.md R6 (a big ticket is split into releases that each fit); Prior Ruling Check #418; plan #1595"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1703,
+     "reason": "Build job failed twice with no release; too big for one release, split into two smaller build tasks"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch in SupportIntake::runApproved: map first_batch.rolling (size 10, shipped off); when on, take the next 10 open Work tickets in at Incoming only when every ticket the rolling batch took is Closed; a second run adds nothing",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "Add tools/support-step5-tests/rolling.php covering each Done-when line: 10 taken in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-1984-270101034048"
   }
  ]
 }
