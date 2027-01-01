@@ -57041,6 +57041,34 @@
    "run": "53178916403",
    "evidence": "Actions run 53178916403 started (call st-3294-270101181434)",
    "session": "st-3294-270101181434"
+  },
+  {
+   "n": 4267,
+   "task": 3290,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause unchanged: build jobs #1080, #2263, #2264, #2954 all ended in release_job.py's designed one-line CANNOT because the source they must change was not in --files (SupportQueue.php for #1080; app/lib/SupportRun.php onBuildAnswer ~1508, buildFailed ~1570, block ~592 for the resend fix). Plain re-runs get the same CANNOT, so the only fix is new tasks that name the slices. It is an input gap, not a design question, so Tier II decides it here and nothing goes to Jason. tools/batch/release_job.py needs no change.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not plain re-run stopped build tasks #2263/#2264/#2954: they would get the same CANNOT. Replace them with two new build tasks whose --files name the slices: (1) the #1080 re-run with a sliced app/lib/SupportQueue.php (inbound(), ticket(), apply(), Pending/Requester-reply return, support_thread schema); (2) the resend fix with a sliced app/lib/SupportRun.php (onBuildAnswer, buildFailed, block) plus the test helpers it needs. Each sliced file must be well under the 200k-token limit.",
+     "cite": "task #1877, #2800, #2955 results on this ticket; tools/batch/release_job.py SYSTEM prompt (answers CANNOT when a needed file is not given)"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix: in app/lib/SupportRun.php the resend-once step (onBuildAnswer, buildFailed, block) must not resend an identical CANNOT answer; it opens a ticket event naming the missing file via SupportIntake::receive; with a CLI test that fails on the old code. --files MUST include a slice of app/lib/SupportRun.php (onBuildAnswer ~1508, buildFailed ~1570, block ~592, with signatures) and the SupportIntake::receive signature.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1080 (TRV-20261218-00007: inbound filing core) with --files including a sliced app/lib/SupportQueue.php (inbound(), ticket(), apply(), Pending/Requester-reply return, support_thread schema); it must return a release, not CANNOT. Run after the resend fix so any further CANNOT is not resent identically.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3290-270101181008"
   }
  ]
 }
