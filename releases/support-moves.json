@@ -58251,6 +58251,28 @@
    "key": "sm-thread-words",
    "context_k": 105,
    "at": "2027-01-01T18:47:27Z"
+  },
+  {
+   "n": 4354,
+   "task": 3334,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: builds fail CANNOT from missing inputs (truncated support_intake_batch schema; marker column conflict). Fixed at the cause in handoffs/plan-2334-rolling-batch.md: full marker-table schema, no SupportQueue change, open-ticket SQL test, one job. tools/support-tests/rolling_batch.php does not exist yet; the build creates it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided by the Project Manager: the marker is a new table support_intake_batch (full schema in handoffs/plan-2334-rolling-batch.md), no column on support_tickets, no SupportQueue change; open Work ticket = cleared_at IS NULL AND undone_at IS NULL in SQL. Build as one job from the plan plus SupportIntake.php and support_tick.php whole.",
+     "cite": "handoffs/plan-2334-rolling-batch.md; decisions/0184; CLAUDE.md R3, R20"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch in one release per handoffs/plan-2334-rolling-batch.md (ruling of task #3334): SupportIntake::runRolling, guarded migration for support_intake_batch, one call from app/scripts/support_tick.php, tools/support-tests/rolling_batch.php; sources app/lib/SupportIntake.php and app/scripts/support_tick.php whole.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3334-270101184437"
   }
  ]
 }
