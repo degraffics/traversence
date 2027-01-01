@@ -40447,6 +40447,16 @@
    "run": "53116086605",
    "evidence": "Actions run 53116086605 started (call st-2570-270101085700)",
    "session": "st-2570-270101085700"
+  },
+  {
+   "n": 3046,
+   "task": 2569,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not runnable yet: the task says re-run once the fix ships. The fix is task #2568 (release_job.py refusing an empty files list), and it has not shipped. On current main, tools/batch/test_release_job_files.py does not exist, and tools/batch/release_job.py:40 still has --files nargs='*' default=[] with no refusal. Task #2568's build job rel-st2568-270101085725 ended No-go at 08:59 UTC (CANNOT: the fix needs tools/batch/release_job.py and SupportRun::toBuildJob, neither of which was given to it). Its retry rel-st2568-270101085906 was still running when I checked. A re-run of #1652 now would run against the unfixed tool and could fail the same way. Re-run task #2569 after #2568 is live and its test passes.",
+   "actions": [],
+   "session": "st-2569-270101085729"
   }
  ]
 }
