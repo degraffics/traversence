@@ -1,0 +1,28 @@
+{
+ "id": "20270101T183731Z-8b3664",
+ "session": "session_01CXLi5kABztBnKh2bpyBAKQ",
+ "at": "2027-01-01T18:37:31Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "518",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "4ed0207d86220874c33a3a9508fc840afbb4c34f29d9e4ccc758613aa6f80484",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5kABztBnKh2bpyBAKQ",
+  "--note",
+  "Build gate go: zip sha256 4ed0207d…0484 matches (PR #3182 head e0bd330). Diffed vs newest live degraffics/traverse-3way-sync c41396d (Sync 17:45 UTC, after #971): SupportRun.php only adds taskKind/threadWords/systemLine/whoWords and moves the existing kind expression into taskKind unchanged; support-ticket-console.php only passes system lines (kind action/status) through threadWords, Who via whoWords, Latest from the shown words; no other line removed, #971's lines intact, no drops; FAQ 0187 new (no 0187 live). Write paths untouched: stored lines and people's words (reply, note, page-action words, Undo why) unchanged, ▾ holds raw body. php -l clean, no 8.1+ syntax (PHP 8.0). thread_words.php 30/30; thread_words_shots.php+.mjs on MariaDB 10.11 24/24 at 1280/390. 61 support suites touching SupportRun run on live vs live+zip: identical results; build_job_retry flaky on both trees (0-2 fails, test 9), other non-zero suites equal on both (environment, not this build)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5kABztBnKh2bpyBAKQ"
+ },
+ "msg": "Support move: decision record (session_01CXLi5kABztBnKh2bpyBAKQ)"
+}
