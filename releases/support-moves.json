@@ -64212,6 +64212,31 @@
    "evidence": "CTO ruling on Jason's direction (move 4735, R20; answers 4621, 3465, 3541): the 6 places are 6 TICKETS held start to finish. Read from live SupportRun.php (RUN_CAP, inFlight, inPlace, freed, startReady, sweep, alertMove) and SupportQueue.php. Two releases, in this order.\n\nRELEASE A (expedited machinery fix, first, small): alertMove (SupportRun.php ~3356) stops opening a 'system' intake ticket (failPayload 'support-move-<md5>') when the move's ticket exists. The thread line 'Alert: <key> was not applied' on that ticket and its ControlAlarm (raised once per move key) are the record: the ticket that owns the move is the failure's ticket (FAILURE-IS-A-TICKET kept, no second ticket). Today each distinct failed move key opens a new Alert ticket, which takes a place, runs moves of its own that can fail and opens more: a self-feeding loop that would also flood Release B's Alert lane. The no-ticket path (SupportIntake::noGo) is unchanged. Data fix (data_reason, backed up, Undo): each open system ticket whose intake_key starts 'support-move-' is merged into the ticket its detail names (merge, never delete). Tests: a failed move on ticket A writes one thread line and one alarm and opens 0 tickets; the same move again opens 0 and writes no second line; a failed move with no ticket still takes noGo. Ships before B.\n\nRELEASE B (the ticket-held place, one release):\n1. The place. New column support_tickets.run_place DATETIME NULL (migration guarded by information_schema, R34). A ticket holds a place while run_place IS NOT NULL. The cap counts tickets: placesHeld() = COUNT(tickets with run_place set, not Closed/merged). inFlight stays only as a report; inPlace tests placesHeld, not inFlight.\n2. Taking one. inPlace, under its existing cap lock: if the ticket already holds a place, its task starts (AI cap still checked, R36) with no cap test; if not and placesHeld < RUN_CAP, it sets run_place = NOW(), writes one thread line ('holds one of the 6 places'), then starts; else the task sta",
    "ticket": 407,
    "at": "2027-01-01T21:03:09Z"
+  },
+  {
+   "n": 4748,
+   "task": 3575,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: #2263, #3210 and #3498 all failed with the same CANNOT (SupportRun.php 337 KB, SupportQueue.php 279 KB, release_job.py and release-job-system.txt are over the 150000-byte job cap). The build job can't build its own prerequisite, and re-sending gives the same answer. The PM's Tier II ruling (machinery fix under TRV-20270101-00206, CLAUDE.md R0 / 0184 \u00a78) stands. It is a Tier III call: decided here, nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided here: the sliced-file packet is built by hand as an expedited machinery fix by the session manager (the one work allowed to bypass the site), not by the release job. Tasks #3210 and #3498 are not re-sent. The fix: oversize live files go to build jobs as named slices (path::function or path:from-to) with a not-given line; a SLICE answer is spliced into the live file; the SLICE rule goes in app/data/release-job-system.txt and tools/batch/release_job.py. It is done when the Done-when tests all PASS (test_release_job.php, build_slices.php, build-job-retry-test.php, build_job_finish.php, no_dead_ends.php), the fix is live and synced. Then task #2263 (TRV-20261226-00074) is re-run from its ticket with the functions named in its text. The Done-when stays as set. Nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184-the-support-queue.md \u00a78"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3498,
+     "reason": "The job cannot build its own prerequisite; the same packet gets the same answer. Replaced by the session manager's hand-built machinery fix."
+    },
+    {
+     "type": "reply",
+     "body": "CEO (Tier III): decided. The sliced-file packet is a machinery fix made by hand by the session manager under TRV-20270101-00206. The release job is not re-sent, because the size limit is what stops it. When the fix is live and the Done-when tests PASS, task #2263 is re-run from its ticket."
+    }
+   ],
+   "session": "st-3575-270101210103"
   }
  ]
 }
