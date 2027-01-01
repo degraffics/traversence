@@ -60783,6 +60783,23 @@
    "evidence": "Cause read: ticket 28's build task #2687 was re-requested as trimmed excerpts, but the Batch job's packet (tools/batch/release_job.py job(): 'files' list) carried none of the excerpts. The job then answered its defined hand-off 'CANNOT: no source files were given' (release_job.py SYSTEM prompt; ReleaseJob::cannot). Before the fix, SupportRun treated that CANNOT as a failure: it re-sent the identical packet once, got the same CANNOT, then opened one 'build-job-st<task>' System ticket per task. That is this ticket (build-job-st2687) and the family of about 50. The code fix is already in main: commit 3e816d0e6 (sm-incoming-new-family, #568) makes a CANNOT stop its task at once with one question and open no build-job-st ticket. tools/support-step5-tests/build_job_cannot.php covers it. I did not re-run that test here. The duplicate check on this ticket also lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00017 and -00051 as possible duplicates. What remains open is ticket 28's own task #2687: its excerpts still have to be supplied in the task's files and the job requested again (ReleaseJob's detail: 'supply what it names in the task's files and request the job again'). That belongs on ticket 28, not here.",
    "actions": [],
    "session": "st-2691-270101193636"
+  },
+  {
+   "n": 4525,
+   "task": 2683,
+   "ticket": 552,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read request and thread. Category Alert and area dashboard/support follow Intake's rule (0184 \u00a71: a failure the site found in itself is an Alert). Source: support move 3247 (task #2675) on TRV-20270101-00027 was refused because that ticket is closed, so task_done could not apply. It is a system-raised support-queue fault with no data or money at risk, so tier 1 stays. Priority is Urgent (2) after the clock escalated it past the 240 minutes allowed. It's a duplicate candidate of TRV-20261225-00137, TRV-20261226-00099/100 and TRV-20270101-00035/39 (task #2681 covers that).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "Intake mapping confirmed at Diagnose step 4; decisions/0184 \u00a71"
+    }
+   ],
+   "session": "st-2683-270101193635"
   }
  ]
 }
