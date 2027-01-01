@@ -40625,6 +40625,23 @@
    "verdict": "go",
    "sha": "84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3",
    "at": "2027-01-01T09:04:42Z"
+  },
+  {
+   "n": 3059,
+   "task": 2585,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no new code in this ticket; the defect was the packet). Files: tools/batch/release_job.py (unchanged; its SYSTEM 'CANNOT:' path is what fired), app/lib/ReleaseJob.php cannot() (unchanged, hands off the need), app/lib/TaskCall.php, .github/workflows/pm-task.yml, tools/deciding-pm-tests/r6h_2067_db.php (all three exist; they are the files task #1694 edits). Work: task #2584 re-runs #1694 (TRV-20261218-00011) as two releases, each with those three files attached and release.json ticket 11: (1) evidence step + pm-task.yml workflow + test; (2) the 'judge' kind in TaskCall. Tests: tools/releases-tests/test_release_job_cannot.php and tools/support-step5-tests/build_job_retry.php (passed at task #2572: 6 ok/0 FAIL, 30 checks/0 failed) prove the machinery; php tools/deciding-pm-tests/r6h_2067_db.php $SITE_APP now gives 1 of 13 failed (FAIL 'live: and counts as no failure, incident or help request'): that is the target behaviour release 1 or 2 must make pass. Done-when set below. Duplicate flags are possible matches only.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1694 on TRV-20261218-00011 is built as two releases (release.json ticket 11, job files incl. app/lib/TaskCall.php, .github/workflows/pm-task.yml, tools/deciding-pm-tests/r6h_2067_db.php), each live and byte-checked; php tools/deciding-pm-tests/r6h_2067_db.php passes 13 of 13; test_release_job_cannot.php and build_job_retry.php still pass; no further build-job failure ticket for #1694.",
+     "cite": "task #2572 plan; tasks #1705, #2408; decisions/0184"
+    }
+   ],
+   "session": "st-2585-270101090214"
   }
  ]
 }
