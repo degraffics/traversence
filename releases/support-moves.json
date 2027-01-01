@@ -67400,6 +67400,27 @@
    "run": "53213469865",
    "evidence": "Actions run 53213469865 started (call st-3684-270101230326)",
    "session": "st-3684-270101230326"
+  },
+  {
+   "n": 4967,
+   "task": 3689,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Read packet and thread: #2584, #3383, #3518, #3665 and #3676 all ended CANNOT. Cause in code: site/app/lib/SupportRun.php:323 sends every 'build' task to the Batch release job, whose file cap (150000 bytes, sendBuildJob) cannot hold app/lib/TaskCall.php (about 310 KB); the CEO's task #3672 re-queued it as a 'build' task (#3676), so it looped back to the same job. No Founder ruling is needed: R0's machinery-fix exception already authorizes a session with the live files, and the queue cannot carry this build. Withdrawn the looping task; no build task is to be re-queued for it. Needed: a machinery session (Session Manager) makes the two targeted-edit releases with release.json ticket 11, release 1 app/lib/TaskCall.php judge kind, release 2 .github/workflows/pm-task.yml evidence step, running php tools/deciding-pm-tests/r6h_2067_db.php after each (0 of N failed); the test was not run here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 3676,
+     "reason": "A build task goes to the Batch release job, which cannot hold the 310 KB TaskCall.php; re-running gives the same CANNOT (five times)."
+    },
+    {
+     "type": "ruling",
+     "text": "Do not queue this as a build task again: the Batch release job cannot carry app/lib/TaskCall.php. A machinery session with the live files makes release 1 (TaskCall.php judge kind) and release 2 (pm-task.yml evidence step, r6h_2067_db.php if its asserts change) as targeted edits, release.json ticket 11, r6h_2067_db.php = 0 of N failed after each. No Founder ruling is needed (R0, machinery-fix exception).",
+     "cite": "CLAUDE.md R0; site/app/lib/SupportRun.php:323 and sendBuildJob 150000-byte cap"
+    }
+   ],
+   "session": "st-3689-270101230044"
   }
  ]
 }
