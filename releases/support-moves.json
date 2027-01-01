@@ -49432,6 +49432,21 @@
    "run": "53155469564",
    "evidence": "Actions run 53155469564 started (call st-2957-270101150011)",
    "session": "st-2957-270101150011"
+  },
+  {
+   "n": 3698,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3166 head f9d398a7 (sm-liveread-concurrency). The workflow change is one line in the concurrency group: a read started by hand now runs in live-read-<run id>, where before they all shared 'live-read'. A verify call keeps live-read-<call>, and cancel-in-progress stays false. The two kinds of group can't collide: call ids are st-/rel- strings, never a bare run id. The sealed upload, the words-free log, the permissions (contents: read) and the steps are untouched.\nRunning reads side by side is already today's pattern: each verify's read has had its own group since #2067 r5. Signing in doesn't end another session: Auth bumps session_version only outside login (login.php reads it, no write), so two reads signed in as the test Executive don't log each other out.\ntest_live_read_concurrency passes.\nAdvisory: unlimited by-hand reads now run in parallel against the live site. R38 (polite outside) rests on people not starting bursts. A bound is cheap, for example a group per reader kind, if that's ever needed.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3166 head f9d398a7 (sm-liveread-concurrency). The workflow change is one line in the concurrency group: a read started by hand now runs in live-read-<run id>, where before they all shared 'live-read'. A verify call keeps live-read-<call>, and cancel-in-progress stays false. The two kinds of group can't collide: call ids are st-/rel- strings, never a bare run id. The sealed upload, the words-free log, the permissions (contents: read) and the steps are untouched.\nRunning reads side by side is already today's pattern: each verify's read has had its own group since #2067 r5. Signing in doesn't end another session: Auth bumps session_version only outside login (login.php reads it, no write), so two reads signed in as the test Executive don't log each other out.\ntest_live_read_concurrency passes.\nAdvisory: unlimited by-hand reads now run in parallel against the live site. R38 (polite outside) rests on people not starting bursts. A bound is cheap, for example a group per reader kind, if that's ever needed.",
+   "key": "sm-liveread-concurrency",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "f9d398a710cdf7a5ca3e0d3446914325f442bc68",
+   "at": "2027-01-01T15:02:59Z"
   }
  ]
 }
