@@ -61510,6 +61510,28 @@
    "run": "53191202629",
    "evidence": "Actions run 53191202629 started (call st-2918-270101195544)",
    "session": "st-2918-270101195544"
+  },
+  {
+   "n": 4573,
+   "task": 3486,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #3206 (build job) failed twice, same cause: app/lib/SupportRun.php is 337590 bytes, over sendBuildJob's 150000 total, so it is dropped as 'is not given' and the Batch job cannot edit it; all 'build' tasks go to that job (toBuildJob), so the fix is circular (plans #3199/#3207 already found this). A third run cannot change it. Decision (Tier II, within authority): carry out the plan as the one kind of work R0/0184 s8 lets bypass the site, an expedited machinery fix made by a session, not the Batch job. No new code checked by test here; tests named in Done-when run in that task.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3206 (Batch build) is not re-run; the machinery fix is made by a session as an expedited machinery fix: new app/lib/BuildFiles.php::given (whole file if it fits, else outline plus named slices path#Class::method), SupportRun::sendBuildJob calling it, PATCH blocks in ReleaseJob::parse/send (old text must occur exactly once, else CANNOT; never a partial file), release_job.py prompt updated, tests/build_files_outline.php PASS, shipped by send.py, then #2254 re-run. Not Jason approval; Tier II, decided here.",
+     "cite": "CLAUDE.md R0 (Only machinery bypasses the site; 0184 s8); plan of tasks #3199/#3207"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by session (the Batch job cannot build its own fix): add app/lib/BuildFiles.php::given(path, txt, room, slices) (whole file if it fits, else outline with line numbers plus named slices path#Class::method and slices the task text names); use it in SupportRun::sendBuildJob in place of the drop branch (read paths also from task text and request; keep the 150000 total); update tools/batch/release_job.py system text and data/release-job-system.txt so files given as outline+slice are answered with PATCH <path> blocks of exact old/new text; ReleaseJob::parse/send applies PATCH (old text must occur exactly once in the live file, else CANNOT with the reason). Add tools/*-tests/build_files_outline.php and extend the build_job tests; run them and cite PASS lines; release through send.py; then re-run task #2254 from TRV-20261226-00062.",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3486-270101195032"
   }
  ]
 }
