@@ -28485,6 +28485,16 @@
    "evidence": "Cause: not a fault in release_job.py or the Batch lane. Both job attempts (rel-st1636-261231233519, msgbatch_014SpT8hVfEE54qsAa5kZiMi; rel-st1636-261231235012, msgbatch_01WtxjvmWNrjY3FJarGcw5Yj) ended normally (stop_reason end_turn, blank: []) with the one-line answer the prompt allows: 'CANNOT: no live source file is given.' They name the missing sources: the crawler's hub-assignment class, TeamRunner::auditReader and TaskCall::auditRouteLine, plus what the 'Open' filter should become. The job was sent without --files (input ~3.4k tokens), so the release_job.py SYSTEM rule 'CANNOT: <why and what it needs>' fired, and the site counted it as no release. The retry resent the same packet, so it failed again. Source: research/ai-results/site-build-rel-st1636-261231233519/ and ...235012/ (answer .md and cost.json), tools/batch/release_job.py. Fix: re-run task #1636 on TRV-20261218-00010 with the named source files attached (crawler hub-assignment file, TeamRunner, TaskCall) and the intended change for the Open filter. Or have a session build it, since the job can't see the files. Ticket fields confirmed: Alert, config/releases, tier 1, priority 3 (task #1662). Possible duplicates (00139, 00146, 00148, 20261226-00003, -00017) belong to task #1660.",
    "actions": [],
    "session": "st-1661-270101030918"
+  },
+  {
+   "n": 2144,
+   "task": 1667,
+   "ticket": 417,
+   "event": "started",
+   "call": "st-1667-270101031118",
+   "run": "53080489658",
+   "evidence": "Actions run 53080489658 started (call st-1667-270101031118)",
+   "session": "st-1667-270101031118"
   }
  ]
 }
