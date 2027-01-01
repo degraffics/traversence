@@ -26181,6 +26181,21 @@
    "ticket": 407,
    "context_k": 95,
    "at": "2027-01-01T02:22:41Z"
+  },
+  {
+   "n": 1961,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier IV (CTO) on move 1960 (A): APPROVE WITH CONDITIONS; a rule decision, the sha is the docs PR's head. Prior Ruling Check (decisions/0184 and the queue's records): (a) 0184's note of 2026-12-23: every stopped task is handed at once to its next owner as a task that runs, and it runs again with the answer. (b) The ~16:50 UTC note: a No-go retries once at most, then stops with one question to a named owner, with no re-handing and one runner per task (TeamRunner::route); it supersedes the chain where they differ. (c) \u00a72: time never changes a tier; a capacity wait counts as no failure, and waiting, not working, is timed (2026-12-24 note). (d) R26, R36, R38. The gap is real: the one question has no runner, so (b)'s 'one question' exists but (a)'s 'exit that runs by itself' doesn't. A decide task is that question's runner, not a re-hand. Conditions: (1) handOff makes one PM decide task, at most one per stopped Diagnostic, in queue order under the run cap and the AI cap. (2) It answers only with typed actions: duplicate or set (cited), cause_found, the Diagnostic rerun once, or escalate at tier; the stopped task then runs with that answer or is withdrawn. (3) If the decide task stops, there is no further hand-off: the ticket escalates by \u00a72's table, and the Escalated watchdog reuses the open question (never two tasks for one question). (4) ran() on the block path starts an import's clock; its tier never changes by time. (5) A one-time backlog sweep, behind a marker and safe twice, makes one decide task per stopped ticket, each with its Undo, and reports the count. (6) no_dead_ends.php gets these cases. (B) needs no rule change (R38). Next: the builder plans the release on #407 under these conditions (owner the CTO's builder, Planning's time allowed). The note goes into 0184 \u00a75 through a docs PR.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier IV (CTO) on move 1960 (A): APPROVE WITH CONDITIONS; a rule decision, the sha is the docs PR's head. Prior Ruling Check (decisions/0184 and the queue's records): (a) 0184's note of 2026-12-23: every stopped task is handed at once to its next owner as a task that runs, and it runs again with the answer. (b) The ~16:50 UTC note: a No-go retries once at most, then stops with one question to a named owner, with no re-handing and one runner per task (TeamRunner::route); it supersedes the chain where they differ. (c) \u00a72: time never changes a tier; a capacity wait counts as no failure, and waiting, not working, is timed (2026-12-24 note). (d) R26, R36, R38. The gap is real: the one question has no runner, so (b)'s 'one question' exists but (a)'s 'exit that runs by itself' doesn't. A decide task is that question's runner, not a re-hand. Conditions: (1) handOff makes one PM decide task, at most one per stopped Diagnostic, in queue order under the run cap and the AI cap. (2) It answers only with typed actions: duplicate or set (cited), cause_found, the Diagnostic rerun once, or escalate at tier; the stopped task then runs with that answer or is withdrawn. (3) If the decide task stops, there is no further hand-off: the ticket escalates by \u00a72's table, and the Escalated watchdog reuses the open question (never two tasks for one question). (4) ran() on the block path starts an import's clock; its tier never changes by time. (5) A one-time backlog sweep, behind a marker and safe twice, makes one decide task per stopped ticket, each with its Undo, and reports the count. (6) no_dead_ends.php gets these cases. (B) needs no rule change (R38). Next: the builder plans the release on #407 under these conditions (owner the CTO's builder, Planning's time allowed). The note goes into 0184 \u00a75 through a docs PR.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "43d2aedeb46be429137094ab4f52038a0b5f36c3",
+   "at": "2027-01-01T02:24:10Z"
   }
  ]
 }
