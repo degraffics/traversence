@@ -44780,6 +44780,26 @@
    "run": "53126016991",
    "evidence": "Actions run 53126016991 started (call st-2507-270101103133)",
    "session": "st-2507-270101103133"
+  },
+  {
+   "n": 3361,
+   "task": 2507,
+   "ticket": 450,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and task #2041's cause: job rel-st2033 answered CANNOT twice (release_job.py SYSTEM prompt's answer when sources are insufficient; it was given only manifests.php). #2033 is the same stray task as #1614/#1722 (tickets 408, 429), so the Batch lane and ReleaseJob work as designed. The parent's Done-when is met on main (PR #3034; test_support_only_gates.py 14 tests OK per #2041). Not re-verified here: the crawler code isn't in this repo. Tier I stands, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run task #2033; withdraw it. This alert is a duplicate of the #1614/#1722 alerts (tickets 408, 429): no fault in ReleaseJob or the Batch lane. Resolve and close with that citation.",
+     "cite": "task #2041 result; decisions/0184 section 1; PR #3034"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered (Tier I, Project Manager): #2033 is not re-run; it is withdrawn as the same stray task as tickets 408/429, and this alert is closed as their duplicate. TRV-20261226-00089 is Resolving, not Closed, so its own resolution is for its ticket."
+    }
+   ],
+   "session": "st-2507-270101103133"
   }
  ]
 }
