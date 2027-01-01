@@ -53962,6 +53962,22 @@
    "evidence": "Session manager takes over from session_01CXLi5iqgViD1CokVVAX3SF (16:55 hand-off, R6). First: the live-read sign-in lockout incident (sm-liveread-concurrency).",
    "ticket": 407,
    "at": "2027-01-01T16:54:07Z"
+  },
+  {
+   "n": 4033,
+   "task": 3150,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3141 failed twice with the same No-go (Done-when already on main via PR #3034, 14/14 tests, ticket closed as duplicate of sm-work-2334; CEO already ruled this in #3133). A third run would fail the same way, and machinery ticket TRV-20270101-00195 is open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3141 (Fix the cause) has failed twice with the same No-go: the Done-when is already on main (PR #3034, test_support_only_gates 14/14) and the ticket is a duplicate of sm-work-2334. Running it again cannot change that. Needs the higher tier to close the ticket or withdraw the task."
+    }
+   ],
+   "session": "st-3150-270101165004"
   }
  ]
 }
