@@ -65786,6 +65786,29 @@
    "key": "sm-queue-six-tickets",
    "context_k": 100,
    "at": "2027-01-01T21:40:28Z"
+  },
+  {
+   "n": 4850,
+   "task": 3604,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the thread and the live mirror: site/app/lib/SupportRun.php wakeFollowers (line ~1803) and onWork closed (~1827) have no SupportQueue require; tools/support-tests/test_support_closed_loads_queue.php does not exist yet; test_support_run_loads_queue.php covers only fromGit. The Batch whole-file job failed on #2748 (twice), #3368 and #3572 for one cause: the live SupportRun.php text is not in its packet, so a build task routed there cannot succeed and a rerun repeats it. Ruling: Tier IV, CEO: no more Batch reruns; the fix is a machinery fix by a session with the live files (0184 \u00a78, R0), within Tier IV authority, not for Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, CEO: the Batch whole-file lane is not re-run for #2056 (failed on #2748, #3368, #3572: live SupportRun.php not in its packet). A machinery-fix session with the live files adds the SupportQueue.php class_exists/require_once guard to SupportRun::wakeFollowers and SupportRun::onWork (closed), adds test_support_closed_loads_queue.php, runs it and test_support_run_loads_queue.php, ships with send.py, and tickets the release_job.py packet gap. Decided here; nothing goes to Jason.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78; CLAUDE.md R0"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3572,
+     "reason": "Stopped on the Batch whole-file limit; a rerun gets the same answer. Replaced by the machinery-fix session."
+    }
+   ],
+   "session": "st-3604-270101213558",
+   "to": "Session Manager",
+   "question": "Start one machinery-fix session with the live files (R0/0184 \u00a78) for #2056: add the class_exists/require_once SupportQueue.php guard to SupportRun::wakeFollowers and the closed branch of SupportRun::onWork, add tools/support-tests/test_support_closed_loads_queue.php, ship with send.py, and ticket the release_job.py packet gap (live text of changed files). Task #3572 is not re-run through the Batch lane."
   }
  ]
 }
