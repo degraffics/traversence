@@ -45244,6 +45244,21 @@
    "ticket": 524,
    "context_k": 160,
    "at": "2027-01-01T10:46:21Z"
+  },
+  {
+   "n": 3395,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on PR #3150 head e241f358 (the fold's trigger fix). Files: records-fold.yml, records.py, records_fold.py, the test and the note; the other main commits on the branch aren't in the PR's diff. The finding is right. A push runs the workflow file in the pushed commit's own tree, and the orphan records branch has no .github/, so push: [records] could never fire. Putting the workflow on records would run the branch's code with a write token, which 3229 (1) rules out. So removing the push trigger and having the session's tool dispatch records-fold.yml on ref main right after push_request is the right shape: only main's copy ever runs. dispatch() is a warning, never an exit, and parses the origin through the proxy's /git/ path; tests cover the order push \u2192 dispatch \u2192 wait and no push trigger. The proof (moves 3374, 3386; run 53126943272) landed one commit, 9c9badfc, touching only support-moves.json and records-folded.json, n 3381, with both dispatches and a second run landing 0. That meets 3229 (3)'s live proof for the fold itself. Before the switch goes on, not blocking this PR: the proof was dispatched by hand, so the first switched-on request must show the session tool's own dispatch accepted through the session proxy (it reads the workflow, and this session's GET of the workflow works). If the proxy refuses the POST, the fallback is the schedule, which this repo runs hours apart. Then add a backstop that dispatches records-fold.yml from a workflow that runs often (release-send's land step or support-task.yml) before relying on the switch.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on PR #3150 head e241f358 (the fold's trigger fix). Files: records-fold.yml, records.py, records_fold.py, the test and the note; the other main commits on the branch aren't in the PR's diff. The finding is right. A push runs the workflow file in the pushed commit's own tree, and the orphan records branch has no .github/, so push: [records] could never fire. Putting the workflow on records would run the branch's code with a write token, which 3229 (1) rules out. So removing the push trigger and having the session's tool dispatch records-fold.yml on ref main right after push_request is the right shape: only main's copy ever runs. dispatch() is a warning, never an exit, and parses the origin through the proxy's /git/ path; tests cover the order push \u2192 dispatch \u2192 wait and no push trigger. The proof (moves 3374, 3386; run 53126943272) landed one commit, 9c9badfc, touching only support-moves.json and records-folded.json, n 3381, with both dispatches and a second run landing 0. That meets 3229 (3)'s live proof for the fold itself. Before the switch goes on, not blocking this PR: the proof was dispatched by hand, so the first switched-on request must show the session tool's own dispatch accepted through the session proxy (it reads the workflow, and this session's GET of the workflow works). If the proxy refuses the POST, the fallback is the schedule, which this repo runs hours apart. Then add a backstop that dispatches records-fold.yml from a workflow that runs often (release-send's land step or support-task.yml) before relying on the switch.",
+   "key": "sm-records-off-main",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "e241f35812e182a5d67d723adcfeae3c7f56542d",
+   "at": "2027-01-01T10:47:00Z"
   }
  ]
 }
