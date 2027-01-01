@@ -48957,6 +48957,21 @@
    "ticket": 571,
    "context_k": 176,
    "at": "2027-01-01T14:49:13Z"
+  },
+  {
+   "n": 3663,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-close-then-done (PR #3163; zip sha256 acbdbf71 matches). Diffed against the live mirror: SupportRun.php (applyResult) and a one-off migration; php -l is clean. applyResult now marks a task Done when its own actions closed or merged a ticket that was open before them (openBefore), for every task kind, as the decide path already did. It no longer throws on taskDone's refusal of a closed ticket. A ticket closed by something else beforehand still takes the normal path. The migration for task 2675 (ticket 439) has its data_reason (R11). It's guarded to act only while 2675 is Running on 439 and 439 is Closed, safe twice, and its thread line is written once. The Undo is stated. This closes my 3562 follow-up. It also explains why lostCalls never freed 2675: inFlight and lostCalls leave out Closed tickets, so it held no place either. Tests per the builder (close_then_done 14/14, 8/14 on live); not rerun here.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-close-then-done (PR #3163; zip sha256 acbdbf71 matches). Diffed against the live mirror: SupportRun.php (applyResult) and a one-off migration; php -l is clean. applyResult now marks a task Done when its own actions closed or merged a ticket that was open before them (openBefore), for every task kind, as the decide path already did. It no longer throws on taskDone's refusal of a closed ticket. A ticket closed by something else beforehand still takes the normal path. The migration for task 2675 (ticket 439) has its data_reason (R11). It's guarded to act only while 2675 is Running on 439 and 439 is Closed, safe twice, and its thread line is written once. The Undo is stated. This closes my 3562 follow-up. It also explains why lostCalls never freed 2675: inFlight and lostCalls leave out Closed tickets, so it held no place either. Tests per the builder (close_then_done 14/14, 8/14 on live); not rerun here.",
+   "ticket": 575,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "acbdbf71f7cd699255eb6fb733561e033d782593a13d30761075bcb7d0e9a530",
+   "at": "2027-01-01T14:49:39Z"
   }
  ]
 }
