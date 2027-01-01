@@ -1,0 +1,34 @@
+name: An agent job's hand-off (sm-agent-job-split)
+description: >
+  sm-agent-job-split (support move 3493; the CTO's Go, move 3609). An agent job holds contents: read only, so it pushes nothing. Its
+  record requests (records.py's 'out' way: the job's TV_RECORDS_OUT folder), its execution file and any files its pusher job needs
+  are put in one folder and uploaded sealed to LIVE_READ_KEY (a public repository: a call's steps are live data). Its pusher job,
+  which runs only our code, opens it with .github/actions/agent-land. Everything in it is data the pusher checks, never code it runs.
+inputs:
+  name: { description: "The artifact's name (unique in the run: add the matrix value)", required: true }
+  key: { description: 'secrets.LIVE_READ_KEY', required: true }
+  exec-file: { description: "The agent step's execution file ('' when it didn't run)", required: false, default: '' }
+  paths: { description: 'More files or folders for the pusher, one per line, put under files/ by their path', required: false, default: '' }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        EXEC_FILE: ${{ inputs.exec-file }}
+        PATHS: ${{ inputs.paths }}
+      run: |
+        h="$RUNNER_TEMP/agent-handoff"; rm -rf "$h"; mkdir -p "$h/records" "$h/files"
+        echo "run $GITHUB_RUN_ID job $GITHUB_JOB" > "$h/job.txt"   # keeps the folder the sealed tar's root
+        if [ -n "${TV_RECORDS_OUT:-}" ] && [ -d "$TV_RECORDS_OUT" ]; then cp -p "$TV_RECORDS_OUT"/*.json "$h/records/" 2>/dev/null || true; fi
+        if [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ]; then cp "$EXEC_FILE" "$h/exec.json"; fi
+        printf '%s\n' "$PATHS" | while IFS= read -r p; do
+          [ -n "$p" ] && [ -e "$p" ] || continue
+          mkdir -p "$h/files/$(dirname "$p")"; cp -r "$p" "$h/files/$p"
+        done
+        echo "hand-off: $(ls "$h/records" | wc -l) record request(s)$([ -f "$h/exec.json" ] && echo ', the execution file')"
+    - uses: ./.github/actions/sealed-upload
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ runner.temp }}/agent-handoff/
+        key: ${{ inputs.key }}
+        retention-days: '1'

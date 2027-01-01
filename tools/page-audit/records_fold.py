@@ -3,6 +3,14 @@
 handoffs/sm-records-off-main.md, option C). Run by .github/workflows/records-fold.yml as github-actions, with main's code.
 
     python3 tools/page-audit/records_fold.py [--docs <repo>] [--no-push] [--out <file>]
+    python3 tools/page-audit/records_fold.py --from-dir <folder> --allow <tool:command,...> [--docs <repo>] [--no-push] [--out <file>]
+
+--from-dir (sm-agent-job-split, move 3493; the CTO's Go 3609) is an agent job's pusher: the requests its agent job wrote with
+TV_RECORDS_OUT (records.py's 'out' way), in their seq order, each checked against records.SCHEMA and the job's own --allow list,
+rerun the same way with main's code and no token, and landed under the same records.LANDS limit, one commit per move. Who a record
+names (QUEUE_AS, AS, GITHUB_WORKFLOW, GITHUB_RUN_ID) is the pusher's own job environment, never the request's. The records branch's
+marker is not touched; each request's Records-Request trailer on main makes it safe twice. A refused request is a decision move on
+its ticket, as in a fold.
 
 The requests are the files records/<session>/<id>.json added on `records` since the marker's `last`, taken in the
 branch's commit order. Each is rerun with main's code against the fold's own ref (records.py's 'fold' way): the same
@@ -105,15 +113,25 @@ def needs_mirror(docs):
     return any(uses_mirror(r) for _, r in requests_after(docs, m['last']) if r.get('id') not in done)
 
 
+# --from-dir: the run's own names, from the pusher's job environment (the agent job's is the same run's), never from a request
+RUN_ENV = ('QUEUE_AS', 'AS', 'PM_AS', 'GITHUB_WORKFLOW', 'GITHUB_RUN_ID', 'GITHUB_SERVER_URL', 'GITHUB_REPOSITORY', 'GITHUB_ACTIONS')
+_from_dir = {'on': False}
+
+
 def run_one(docs, req):
     """(results, refused): the request's command rerun with main's code on HEAD."""
     out = tempfile.mktemp(prefix='fold-out-')
     env = {'PATH': os.environ.get('PATH', '/usr/bin:/bin'), 'HOME': os.environ.get('HOME', '/tmp'), 'LANG': 'C.UTF-8',
            'TV_FOLD_HEAD': HEAD, 'TV_FOLD_REQUEST': req['id'], 'TV_FOLD_OUT': out, 'TV_RECORD_AT': req['at'],
            'GIT_TERMINAL_PROMPT': '0'}
-    for k, v in (req.get('env') or {}).items():
-        if k in records.ENV_KEEP and isinstance(v, str):
-            env[k] = v[:200]
+    if _from_dir['on']:
+        for k in RUN_ENV:
+            if os.environ.get(k):
+                env[k] = os.environ[k][:200]
+    else:
+        for k, v in (req.get('env') or {}).items():
+            if k in records.ENV_KEEP and isinstance(v, str):
+                env[k] = v[:200]
     try:
         r = subprocess.run([sys.executable, os.path.join(docs, req['tool'])] + argv_here(req['argv']), cwd=docs, env=env,
                            capture_output=True, text=True, timeout=300)
@@ -138,9 +156,9 @@ def run_one(docs, req):
 
 
 def ticket_of(req):
-    a = req.get('argv') or []
+    a = req.get('argv') if isinstance(req.get('argv'), list) else []
     for flag in ('--key', '--ticket'):
-        if flag in a and a.index(flag) + 1 < len(a):
+        if flag in a and a.index(flag) + 1 < len(a) and re.fullmatch(r'[A-Za-z0-9_.#-]{1,80}', str(a[a.index(flag) + 1])):
             return flag, a[a.index(flag) + 1]
     return '--key', 'sm-records-off-main'
 
@@ -256,13 +274,103 @@ def fold(docs, push=True):
     raise SystemExit('Main kept moving: the fold didn\'t land after 5 tries; the next dispatch (the next request), or the schedule, runs it again.')
 
 
+def allow_problem(req, allow):
+    """'' when the request's tool and command are on the job's --allow list ({'support_move.py:result', …}); else why not."""
+    tool = os.path.basename(str(req.get('tool') or ''))
+    cmd = records.command_of(req.get('tool'), req.get('argv') or [])
+    if '%s:%s' % (tool, cmd) in allow or '%s:*' % tool in allow:
+        return ''
+    return '%s %s is not one this job may record (its --allow list)' % (tool[:40], str(cmd)[:40])
+
+
+def requests_in(folder):
+    """[(file name, request)] in the folder, in seq order (the file name's number); a file that is not a request is one that is refused."""
+    got = []
+    names = sorted((n for n in os.listdir(folder) if n.endswith('.json')), key=lambda n: (int(n.split('-', 1)[0]) if n.split('-', 1)[0].isdigit() else 10 ** 9, n)) \
+        if os.path.isdir(folder) else []
+    for name in names[:MAX_ARGS]:
+        path = os.path.join(folder, name)
+        try:
+            req = json.load(open(path)) if os.path.isfile(path) and not os.path.islink(path) and os.path.getsize(path) < 400000 else None
+        except ValueError:
+            req = None
+        if not isinstance(req, dict):
+            req = {'bad': 'not a request (%s)' % name[:60]}
+        if not re.match(r'^\d{4,}-[0-9]{8}T[0-9]{6}Z-[0-9a-f]+\.json$', name) or '%04d-%s.json' % (req.get('seq') or 0, req.get('id')) != name:
+            req.setdefault('bad', 'its file name is not its seq and id (%s)' % name[:60])
+        got.append((name, req))
+    return got
+
+
+def fold_dir(docs, folder, allow, push=True):
+    """An agent job's pusher: (landed, refused) for the requests in `folder` (see the docstring). 0, 0: nothing to do."""
+    _from_dir['on'] = True
+    todo = requests_in(folder)
+    for attempt in range(5):
+        git(docs, 'fetch', '-q', 'origin', 'main')
+        git(docs, 'update-ref', HEAD, 'origin/main')
+        n = bad = 0
+        for name, req in todo:
+            rid = req.get('id')
+            if rid and re.match(r'^[0-9]{8}T[0-9]{6}Z-[0-9a-f]+$', str(rid)) and on_main(docs, rid):
+                continue
+            why = problem(req) or allow_problem(req, allow)
+            results, commits = [], []
+            _, pre, _ = git(docs, 'rev-parse', HEAD)
+            if not why:
+                results, commits, why = run_one(docs, req)
+                off = off_paths(docs, pre)
+                if off:
+                    git(docs, 'update-ref', HEAD, pre)
+                    results, commits, why = [], [], 'it would write %s; a pusher lands only %s' % (', '.join(off[:5]), ', '.join(records.LANDS[:3]))
+            if why and not commits:
+                bad += 1
+                print('refused: %s: %s' % (name[:60], why[:200]))
+                if not re.match(r'^[0-9]{8}T[0-9]{6}Z-[0-9a-f]+$', str(rid or '')):
+                    req = dict(req, id='%s-000000' % records.now().strftime('%Y%m%dT%H%M%SZ'))
+                _, pre2, _ = git(docs, 'rev-parse', HEAD)
+                record_refusal(docs, dict(req, session=req.get('session') or 'agent job'), why)
+                if off_paths(docs, pre2):
+                    git(docs, 'update-ref', HEAD, pre2)
+            else:
+                n += 1
+        _, head, _ = git(docs, 'rev-parse', HEAD)
+        _, base, _ = git(docs, 'rev-parse', 'origin/main')
+        if head == base:
+            return n, bad
+        off = off_paths(docs, base)
+        if off:
+            raise SystemExit('refused: the pusher would land %s; nothing pushed' % ', '.join(off[:5]))
+        if not push:
+            return n, bad
+        rc, _, err = git(docs, *(auth() + ['push', '-q', 'origin', HEAD + ':refs/heads/main']))
+        if rc == 0:
+            return n, bad
+        if 'rejected' not in err and 'non-fast-forward' not in err and 'fetch first' not in err:
+            raise SystemExit('Couldn\'t push the records to main: ' + err)
+        print('main moved: landing again on the new main (try %d)' % (attempt + 2))
+    raise SystemExit('Main kept moving: the records didn\'t land after 5 tries.')
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(prog='records_fold.py')
     a.add_argument('--docs', default=DOCS)
     a.add_argument('--no-push', action='store_true')
     a.add_argument('--out', default='', help='a file for "landed=<n>" (the workflow\'s output)')
     a.add_argument('--needs-mirror', action='store_true', help='print mirror=1 when a pending request reads the live mirror')
+    a.add_argument('--from-dir', default='', help='an agent job\'s request folder (TV_RECORDS_OUT), folded by its pusher job')
+    a.add_argument('--allow', default='', help='with --from-dir: the job\'s tool:command list, comma-separated (tool:* for all)')
     x = a.parse_args(argv)
+    if x.from_dir:
+        allow = set(w.strip() for w in x.allow.split(',') if w.strip())
+        if not allow:
+            raise SystemExit('refused: --from-dir needs the job\'s --allow list')
+        n, bad = fold_dir(x.docs, x.from_dir, allow, push=not x.no_push)
+        print('landed %d refused %d' % (n, bad))
+        if x.out:
+            with open(x.out, 'a') as f:
+                f.write('landed=%d\nrefused=%d\n' % (n, bad))
+        return 0
     if x.needs_mirror:
         line = 'mirror=%d' % int(needs_mirror(x.docs))
         print(line)

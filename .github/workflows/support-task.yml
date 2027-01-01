@@ -3,6 +3,11 @@ run-name: 'support-task #${{ github.event.client_payload.ticket }} task ${{ gith
 # #2263 r5f: a support-queue task whose agent is a session (SupportRun::toSession sends repository_dispatch support-task). The session acts as the
 # role in `as`, does the task, and records it with tools/page-audit/support_move.py (refused without evidence); the push pings the site, which
 # applies releases/support-moves.json. Separate from pm-task.yml, whose gates read the Work queue. Undo: gh api -X PUT repos/degraffics/traversence/actions/workflows/support-task.yml/disable
+# sm-agent-job-split (support move 3493; the CTO's Go 3609): three jobs. start (our code: the packet, and the run's start on main),
+# task (the agent: contents read only, no credential kept, claude-code-action on the read-only token; its records go out as requests,
+# records.py's 'out' way, in a sealed hand-off) and land (our code only, never the agent: the requests folded into main by
+# records_fold.py --from-dir, schema-checked and limited to ALLOW; the plan pool; the site asked to apply the moves).
+# Tests: tools/workflow-tests/test_agent_job_split.py.
 on:
   repository_dispatch:
     types: [support-task]
@@ -10,23 +15,21 @@ concurrency:
   group: support-task-${{ github.event.client_payload.task }}
   cancel-in-progress: false
 permissions: {}
+env:
+  ALLOW: support_move.py:result,support_move.py:cannot,support_move.py:done,support_move.py:record   # the records the task may make
 jobs:
-  task:
+  start:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event.client_payload.minutes || 20 }}
+    timeout-minutes: 5
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     permissions:
-      contents: write
-      id-token: write
+      contents: write   # the run's start (or its cannot) on main, before the session begins
     steps:
       - uses: actions/checkout@v6
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
         with:
-          fetch-depth: 0
-      # #2377 (move 20815): the one test setup (the live mirror as site/app and site/website, MariaDB, Chromium), so a task that runs a
-      # Done-when's tests runs them here (task #191 on ticket 2 couldn't: support move 249)
-      - uses: ./.github/actions/site-test-setup
-        timeout-minutes: 14   # a hung download fails fast, never the job's 20 minutes held (#428, R38; CTO, #2377 round 1)
-        with:
-          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: Git identity for the call's record
         run: |
           git config --global user.name "Support task call"
@@ -75,24 +78,61 @@ jobs:
           RUN: ${{ github.run_id }}
         run: |
           python3 tools/page-audit/support_move.py started "$TASK" --ticket "$TICKET" --call "$CALL" --run "$RUN"
+      # sm-agent-job-split: the packet goes to the task job sealed (live data, a public repository), and leaves with the run
+      - uses: ./.github/actions/sealed-upload
+        with:
+          name: support-packet
+          path: support-packet.json
+          key: ${{ secrets.LIVE_READ_KEY }}
+          retention-days: '1'
+      - run: rm -f support-packet.json packet.b64
+  task:
+    needs: start
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event.client_payload.minutes || 20 }}
+    permissions:
+      contents: read   # sm-agent-job-split: the agent never holds a token that can write (its records go out as requests)
+    env:
+      TV_RECORDS_OUT: /tmp/tv-records-out   # records.py 'out': support_move.py writes its request here; the land job folds it
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false   # no credential in the checkout the agent works in
+      # #2377 (move 20815): the one test setup (the live mirror as site/app and site/website, MariaDB, Chromium), so a task that runs a
+      # Done-when's tests runs them here (task #191 on ticket 2 couldn't: support move 249)
+      - uses: ./.github/actions/site-test-setup
+        timeout-minutes: 14   # a hung download fails fast, never the job's 20 minutes held (#428, R38; CTO, #2377 round 1)
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+      - name: Git identity for the call's record
+        run: |
+          git config --global user.name "Support task call"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: ./.github/actions/sealed-download
+        with:
+          name: support-packet
+          path: .
+          key: ${{ secrets.LIVE_READ_KEY }}
       # Jason, 2026-12-19: the plan first; while it is out, tasks go by the site's Batch lane on the API credit (SupportRun::toBatch), no key here.
       - id: plan
         uses: anthropics/claude-code-action@v1
         continue-on-error: true
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
           prompt: |
             ${{ github.event.client_payload.brief }}
             - The site's tests run in this job (#2377): the live mirror is laid out as a site root at $SITE_ROOT ($SITE_APP is its app/, beside website/), a test MariaDB is up (127.0.0.1, user tv, password tv, lv_main; DB_* and BENCH_DB_* set; never a live database), and Playwright with Chromium is installed. Run a test the task names as it says, with $SITE_APP as <site root>/app: php tools/<x>-tests/<t>.php "$SITE_APP", node tools/<x>-tests/<t>.mjs "$SITE_APP", python3 tools/<x>-tests/<t>.py; cite its PASS/FAIL lines as the evidence.
           claude_args: --max-turns ${{ github.event.client_payload.max_turns }} --allowedTools "Bash(php tools/*),Bash(node tools/*),Bash(python3 tools/*),Bash(python3 -m pytest *)"   # #2377: the named tests, run here
-      - name: The plan pool's state (out sends the site's next tasks by Batch; used clears it)
+      - name: The plan pool's state, read here (the land job writes it on main)
+        id: pool
         if: always() && steps.plan.outputs.execution_file != ''
         env:
           EXEC_FILE: ${{ steps.plan.outputs.execution_file }}
-          GH_TOKEN: ${{ github.token }}
           PLAN_OUTCOME: ${{ steps.plan.outcome }}   # through env, never pasted into the script (#2067; sm-workflow-env-inject)
         run: |
-          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step support-task --commit | tee pool.txt
+          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step support-task | tee pool.txt
           if [ "$PLAN_OUTCOME" = failure ] && ! grep -q '^out=1' pool.txt; then echo "::error::The task call failed for another reason than the plan's limit."; exit 1; fi
       - name: A failed call with no execution file is a failure
         if: steps.plan.outcome == 'failure' && steps.plan.outputs.execution_file == ''
@@ -101,6 +141,47 @@ jobs:
       - name: The packet leaves with the run (CIO, #2379)
         if: always()
         run: rm -f support-packet.json packet.b64
+      - name: The hand-off to the land job (its record requests and the execution file, sealed)
+        if: always()
+        uses: ./.github/actions/agent-handoff
+        with:
+          name: support-task-handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+          exec-file: ${{ steps.plan.outputs.execution_file }}
+  land:
+    needs: [start, task]
+    if: always() && needs.start.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
+    permissions:
+      contents: write   # the task's records and the plan pool's state on main; our code only, never the agent
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # the fold reads main's history for each request's trailer (safe twice)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - name: Git identity for the call's record
+        run: |
+          git config --global user.name "Support task call"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: fold
+        name: The task's records on main (schema-checked, ALLOW only, main's code)
+        uses: ./.github/actions/agent-land
+        with:
+          name: support-task-handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+          allow: ${{ env.ALLOW }}
+      - name: The plan pool's state (out sends the site's next tasks by Batch; used clears it)
+        if: always() && steps.fold.outputs.exec-file != ''
+        env:
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step support-task --commit
       # #407 r3 (sq-places-407c; support move 1960): a run's place frees only when the site applies its result, on a queue ping. This job
       # commits its moves (started, result, cannot) with GITHUB_TOKEN, whose pushes start no workflow, so queue-ping.yml never ran for them
       # and the */10 look was the only way (it fired once in ~13 h): 2 or 3 of the 6 places in use. The run asks the site itself, once its

@@ -7,6 +7,11 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'page-audit'))
 import run_record   # noqa: E402
 
 WF = {w: os.path.join(ROOT, '.github', 'workflows', w + '.yml') for w in ('pm-run', 'pm-task', 'run-failures')}
+
+
+def pm_run_text():
+    """pm-run.yml with the plan group it calls (sm-agent-job-split: its plan job is .github/workflows/pm-run-plan.yml)"""
+    return open(WF['pm-run']).read() + open(os.path.join(ROOT, '.github', 'workflows', 'pm-run-plan.yml')).read()
 # each workflow's own record: (Work id, kind, who it acts as, as its env sets it)
 CASES = {'pm-run': ('2035', 'result', 'Project Manager (pm-run 51)'),
          'pm-task': ('43', 'outcome', 'Verifier (session_x)'),
@@ -28,7 +33,7 @@ class Workflows(unittest.TestCase):
         t = open(os.path.join(ROOT, 'tools', 'pm-run', 'triage.py')).read()
         self.assertNotIn("'page-audit', 'queue.py')", t[t.index("if a.cmd == 'record-acts'"):][:600])
         self.assertNotIn('python3 tools/page-audit/queue.py record ', t, "the agents' briefs name the support writer")
-        self.assertIn('Bash(python3 tools/page-audit/run_record.py:*)', open(WF['pm-run']).read())
+        self.assertIn('Bash(python3 tools/page-audit/run_record.py:*)', pm_run_text())
 
     def test_run_failures_dedupe_reads_both(self):
         self.assertIn('releases/support-moves.json releases/queue-moves.json', open(WF['run-failures']).read())
@@ -173,7 +178,7 @@ class Readers(unittest.TestCase):
         self.assertEqual(land.call_zip(mv, 'Builder (pm-task 8)'), '')
 
     def test_the_workflow_and_batch_point_at_both(self):
-        t = open(WF['pm-run']).read()
+        t = pm_run_text()
         self.assertEqual(t.count('--support-moves releases/support-moves.json'), 3, 'taken, do-groups and plan-take read main\'s support moves')
         self.assertIn('--moves moves-now.json --support-moves support-now.json', t)
         self.assertIn('git show origin/main:releases/support-moves.json > support-now.json', t)

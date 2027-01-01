@@ -271,6 +271,7 @@ jobs:
           python3 tools/page-audit/run_record.py record 2035 result --note "PM $word run ${{ github.run_id }}: $what; cost \$0. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
   triage:
     # site-tests: none (it sorts tickets into lanes; a test runs in deliver, through the one setup; #2377)
+    # sm-agent-job-split (support move 3493; the CTO's Go 3609): the agent's job, contents read only; triage-land (our code) writes main
     needs: read
     if: needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane != 'batch'
     runs-on: ubuntu-latest
@@ -281,18 +282,20 @@ jobs:
       matrix:
         b: ${{ fromJSON(needs.read.outputs.matrix) }}
     permissions:
-      contents: write          # #2067 r5b: the plan pool's state on main and the route record
-      id-token: write
-      actions: write           # #2067 r5b: the batch taken again on the Batch lane (pm-run, lane batch)
+      contents: read   # sm-agent-job-split: no token that can write; the plan pool, the route record and the Batch lane go from triage-land
     env:
       BATCH_N: ${{ matrix.b }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
+      TV_RECORDS_OUT: /tmp/tv-records-out   # records.py 'out': a record made here is a request, folded by triage-land
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false   # no credential in the checkout the agent works in
       - uses: actions/checkout@v6
         with:
           repository: degraffics/traverse-3way-sync
           token: ${{ secrets.MIRROR_READ_TOKEN }}
           path: traverse-3way-sync
+          persist-credentials: false
           sparse-checkout: |
             sync-app
             sync-storage
@@ -307,23 +310,76 @@ jobs:
           { echo 'text<<EOF_BRIEF_2035'; python3 tools/pm-run/triage.py brief batches/b${BATCH_N}.json verdicts/b${BATCH_N}.json; echo 'EOF_BRIEF_2035'; } >> "$GITHUB_OUTPUT"
       - id: claude
         uses: anthropics/claude-code-action@v1
-        continue-on-error: true   # #2067 r5b: the next step reads why it ended; a batch with no checked verdicts still fails the job below
+        continue-on-error: true   # #2067 r5b: triage-land reads why it ended; a batch with no checked verdicts still fails there
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
           prompt: ${{ steps.brief.outputs.text }}
           claude_args: --max-turns 80 --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/pm-run/triage.py:*)"
+      - name: The hand-off to triage-land (the verdicts and the execution file, sealed)
+        if: always()
+        uses: ./.github/actions/agent-handoff
+        with:
+          name: triage-handoff-${{ matrix.b }}
+          key: ${{ secrets.LIVE_READ_KEY }}
+          exec-file: ${{ steps.claude.outputs.execution_file }}
+          paths: verdicts
+  triage-land:
+    # sm-agent-job-split: our code only, never the agent. The batch's verdicts are checked here, with main's code, before review reads them.
+    needs: [read, triage]
+    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane != 'batch' && needs.triage.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        b: ${{ fromJSON(needs.read.outputs.matrix) }}
+    permissions:
+      contents: write          # #2067 r5b: the plan pool's state on main and the route record
+      actions: write           # #2067 r5b: the batch taken again on the Batch lane (pm-run, lane batch)
+    env:
+      BATCH_N: ${{ matrix.b }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # the fold reads main's history for each request's trailer (safe twice)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: fold
+        name: The agent's records on main (none are allowed in triage)
+        uses: ./.github/actions/agent-land
+        with:
+          name: triage-handoff-${{ matrix.b }}
+          key: ${{ secrets.LIVE_READ_KEY }}
+          allow: none:none
+      - name: The batch's files from the hand-off (data only)
+        env:
+          H: ${{ steps.fold.outputs.dir }}
+        run: |
+          mkdir -p verdicts batches
+          cp "$H/files/verdicts/b${BATCH_N}.json" verdicts/ 2>/dev/null || true
+      - uses: ./.github/actions/sealed-download
+        with:
+          key: ${{ secrets.LIVE_READ_KEY }}
+          name: batches
+          path: batches
       # #2067 r5b (decisions/0183 note 8; pm-runs 50082144872, 50083129794): a call that ended in error having used no model means the
       # plan pool is out. That is a route, not a failure: the pool's state goes on main (releases/plan-pool.json, read by every run's
       # routes), "route: batch, because …" on #2035, and the run is asked again on the Batch lane (the API credit, a separate pool).
       - id: pool
         name: The plan pool (two pools, decisions/0183 note 8)
-        if: always() && steps.claude.outputs.execution_file != ''
+        if: always() && steps.fold.outputs.exec-file != ''
         env:
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
           GH_TOKEN: ${{ github.token }}
           QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
         run: |
-          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step triage --commit | tee pool.txt
           out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
           echo "out=$out" >> "$GITHUB_OUTPUT"
@@ -335,7 +391,7 @@ jobs:
       - name: The verdicts' check (a batch that fails is left for the next run)
         if: always() && steps.pool.outputs.out != '1'
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
         run: |
           python3 tools/pm-run/triage.py check batches/b${BATCH_N}.json verdicts/b${BATCH_N}.json
           python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//' > verdicts/b${BATCH_N}.cost
@@ -403,22 +459,27 @@ jobs:
           retention-days: 3
   review:
     # site-tests: none (it reviews ticket plans against the decisions; it runs no test; #2377)
-    needs: [read, triage, triage-batch]
+    # sm-agent-job-split (support move 3493; the CTO's Go 3609): the agent's job, contents read only; review-land (our code) writes main
+    needs: [read, triage, triage-land, triage-batch]
     if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
-      contents: write          # #2067 r5b: the plan pool's state and the wait record
-      id-token: write
+      contents: read   # sm-agent-job-split: no token that can write; the plan pool and the wait record go from review-land
+    env:
+      TV_RECORDS_OUT: /tmp/tv-records-out   # records.py 'out': a record made here is a request, folded by review-land
     outputs:
-      waits: ${{ steps.pool.outputs.out }}
+      n: ${{ steps.s.outputs.n }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false   # no credential in the checkout the agent works in
       - uses: actions/checkout@v6
         with:
           repository: degraffics/traverse-3way-sync
           token: ${{ secrets.MIRROR_READ_TOKEN }}
           path: traverse-3way-sync
+          persist-credentials: false
           sparse-checkout: |
             sync-app
             sync-storage
@@ -442,19 +503,61 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
           prompt: ${{ steps.s.outputs.text }}
           claude_args: --max-turns 50 --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/pm-run/triage.py:*)"
-        continue-on-error: true   # #2067 r5b: the next step reads why it ended
-      # #2067 r5b: the executives' spot-check needs a session's tools (git grep), so with the plan pool out it waits (recorded, not a
-      # failure) and nothing is applied unreviewed: apply needs this job's review (waits != 1)
+        continue-on-error: true   # #2067 r5b: review-land reads why it ended
+      - name: The hand-off to review-land (the sample, the review and the execution file, sealed)
+        if: always()
+        uses: ./.github/actions/agent-handoff
+        with:
+          name: review-handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+          exec-file: ${{ steps.claude.outputs.execution_file }}
+          paths: review
+  review-land:
+    # sm-agent-job-split: our code only, never the agent. The review is checked here, with main's code, before apply reads it.
+    # #2067 r5b: the executives' spot-check needs a session's tools (git grep), so with the plan pool out it waits (recorded, not a
+    # failure) and nothing is applied unreviewed: apply needs this job's review (waits != 1)
+    needs: [read, review]
+    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
+    permissions:
+      contents: write          # #2067 r5b: the plan pool's state and the wait record
+    outputs:
+      waits: ${{ steps.pool.outputs.out }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # the fold reads main's history for each request's trailer (safe twice)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - run: |
+          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: fold
+        name: The agent's records on main (none are allowed in review)
+        uses: ./.github/actions/agent-land
+        with:
+          name: review-handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+          allow: none:none
+      - name: The review's files from the hand-off (data only)
+        env:
+          H: ${{ steps.fold.outputs.dir }}
+        run: |
+          mkdir -p review
+          cp "$H/files/review/sample.json" "$H/files/review/review.json" review/ 2>/dev/null || true
       - id: pool
         name: The plan pool (two pools, decisions/0183 note 8)
-        if: always() && steps.claude.outputs.execution_file != ''
+        if: always() && steps.fold.outputs.exec-file != ''
         env:
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
           QUEUE_AS: Project Manager (pm-run ${{ github.run_id }})
         run: |
-          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step review --commit | tee pool.txt
           out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
           echo "out=$out" >> "$GITHUB_OUTPUT"
@@ -462,8 +565,8 @@ jobs:
       - name: The review's check
         if: steps.pool.outputs.out != '1'
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
-          REVIEW_N: ${{ steps.s.outputs.n }}
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          REVIEW_N: ${{ needs.review.outputs.n }}
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
         run: |
           if [ "$REVIEW_N" = "0" ]; then echo '{"reviews": []}' > review/review.json; fi
           python3 tools/pm-run/triage.py check-review review/sample.json review/review.json
@@ -475,8 +578,8 @@ jobs:
           path: review/
           retention-days: 3
   apply:
-    needs: [read, triage, triage-batch, review]
-    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result == 'success' && needs.review.outputs.waits != '1'
+    needs: [read, triage, triage-batch, review, review-land]
+    if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review-land.result == 'success' && needs.review-land.outputs.waits != '1'
     runs-on: ubuntu-latest
     environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 20
@@ -735,118 +838,28 @@ jobs:
   plan:
     # site-tests: none (it writes a ticket's scope and Done-when; it runs no test; #2377)
     # #2035 r3 (the CEO's order 2): the Do tickets whose scope or Done when is missing, one PM call per group, by the plan step's route now
+    # sm-agent-job-split (support move 3493; the CTO's Go 3609): each group runs .github/workflows/pm-run-plan.yml, three jobs (its route
+    # records, the agent with contents read only, and the pusher of our code), so one group's records land before the next group starts
     needs: read
     if: needs.read.outputs.pn != '' && needs.read.outputs.pn != '0'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.read.outputs.pmatrix) }}
     permissions:
-      contents: write
-      id-token: write
-      actions: write          # queue-ping at once (R38)
-    env:
-      QUEUE_AS: Project Manager (pm-run ${{ github.run_id }}, plan ${{ matrix.p }})
-      PLAN_N: ${{ matrix.p }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - uses: actions/checkout@v6
-        with:
-          repository: degraffics/traverse-3way-sync
-          token: ${{ secrets.MIRROR_READ_TOKEN }}
-          path: traverse-3way-sync
-          sparse-checkout: |
-            sync-app
-            sync-storage
-      - uses: ./.github/actions/sealed-download
-        with:
-          key: ${{ secrets.LIVE_READ_KEY }}
-          name: plans
-          path: plans
-      - id: r
-        name: The plan step's route now (should use, because), recorded on each ticket
-        env:
-          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
-          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
-        run: |
-          git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          P=plans/p${PLAN_N}.json
-          # #2061 r2e: never plan a ticket a session or another run took since the read (pm-run 49969130394 planned #2061, taken at move 14521)
-          # #2067 r6 (move 17277): with none of its tickets left, the run takes the first of its next candidates nobody took (lock.py spare_next),
-          # so its one plan slot is used (pm-run 50109067020 dropped #2090 and planned nothing while the expedited #2109 waited)
-          git pull -q --ff-only origin main || true
-          python3 tools/pm-run/triage.py plan-take "$P" --run "${{ github.run_id }}" --moves releases/queue-moves.json --support-moves releases/support-moves.json --locks releases/pm-locks.json > take.txt || echo "ids=" > take.txt
-          while IFS=$'\t' read -r i w; do
-            [ -n "$i" ] || continue
-            python3 tools/page-audit/run_record.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e)." || true
-          done < <(sed -n 's/^left=//p' take.txt)
-          took=$(sed -n 's/^took_next=//p' take.txt)
-          if [ -n "$took" ]; then
-            python3 tools/page-audit/run_record.py record 2035 decision --note "PM plan (#2035): pm-run ${{ github.run_id }} takes its next candidate, \"$took\" (#$(sed -n 's/^ids=//p' take.txt | sed 's/ /, #/g')): its own were taken since the read (#2067 r6)." || true
-          fi
-          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
-          code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
-          urgent=$(python3 -c "import json; print('--urgent' if json.load(open('$P')).get('urgent') else '')")
-          python3 tools/pm-run/triage.py route health.json plan "$code" $urgent --plan-state releases/plan-pool.json | tee r.txt
-          r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
-          # #2067 r2g: an Audit ticket's plan opens its Work ticket (queue.py open-work), which the site's scope call (batch) doesn't do
-          if [ "$r" = batch ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$P')).get('audit') else 1)"; then r=agent; because="an Audit ticket's plan opens its Work ticket (queue.py open-work), an agent's step, not the scope call's (#2067 r2g)"; fi
-          # #2067 r2i: a replan (twice withdrawn on staging) is the PM's choice of split, rescope or close, an agent's step, not the scope call's
-          if [ "$r" = batch ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$P')).get('replan') else 1)"; then r=agent; because="its releases were withdrawn on staging twice: the PM chooses split, rescope or close, an agent's step, not the scope call's (#2067 r2i; decisions/0183 §5)"; fi
-          ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$P'))['tickets']))")
-          [ -n "$ids" ] || r=none   # every ticket was taken since the read: no plan call
-          echo "route=$r" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
-          if [ "$r" = wait ]; then
-            python3 tools/page-audit/run_record.py record 2035 decision --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} plan ${PLAN_N} (#${ids// /, #}): route: wait, because $because. The site starts it again on the event that frees capacity (DecidingPm::resume)."
-          else
-            for i in $ids; do
-              python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --note "PM plan (#2035): route: $r, because $because. pm-run ${{ github.run_id }} plans its scope and Done when (with #${ids// /, #})$([ "$r" = batch ] && echo '; the site'"'"'s scope call does it by the Batch API (DecidingPm::plans)')."
-            done
-          fi
-          { echo 'text<<EOF_PLAN_2035'; python3 tools/pm-run/triage.py plan-brief "$P" --key "${{ github.run_id }}"; echo 'EOF_PLAN_2035'; } >> "$GITHUB_OUTPUT"
-          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
-      - id: claude
-        if: steps.r.outputs.route == 'agent' || steps.r.outputs.route == 'session'
-        uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          prompt: ${{ steps.r.outputs.text }}
-          claude_args: --max-turns 60 --allowedTools "Read,Glob,Grep,Bash(git grep:*),Bash(git log:*),Bash(python3 tools/page-audit/queue.py:*),Bash(python3 tools/page-audit/run_record.py:*)"
-        continue-on-error: true   # #2067 r5b: the next step reads why it ended
-      - name: The plan call's result and cost on #2035
-        if: always() && steps.claude.outcome != 'skipped' && (steps.r.outputs.route == 'agent' || steps.r.outputs.route == 'session')
-        env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
-          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
-          IDS: ${{ steps.r.outputs.ids }}
-        run: |
-          # #2067 r5b (decisions/0183 note 8): the plan pool out is a route, not a failure: each ticket gets "PM plan (#2035): route: batch,
-          # because …", which the site's scope call takes by the Batch API (DecidingPm::plans), and the pool's state goes on main
-          python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step plan --commit | tee pool.txt
-          if [ "$(sed -n 's/^out=//p' pool.txt)" = 1 ]; then
-            because=$(sed -n 's/^because=//p' pool.txt)
-            for i in $IDS; do python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --note "PM plan (#2035): route: batch, because $because. pm-run ${{ github.run_id }}'s plan call found the plan pool out; the site's scope call does it by the Batch API (DecidingPm::plans)." || true; done
-            python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${PLAN_N} (#${IDS// /, #}): route: batch, because $because" || true
-            gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
-            exit 0
-          fi
-          python3 tools/pm-run/triage.py result "$EXEC_FILE" > res.txt || echo "status=failed" > res.txt
-          st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
-          cost=$(python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//')
-          ids="$IDS"
-          python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${PLAN_N} (#${ids// /, #}): $st · $line · cost \$$cost"
-          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+      contents: write   # the ceiling for the called jobs: only its plan-start and plan-land (our code) write; its agent job holds read
+      actions: write    # queue-ping at once (R38)
+    uses: ./.github/workflows/pm-run-plan.yml
+    with:
+      p: ${{ matrix.p }}
+    secrets: inherit
   end:
     # #2035 r3g (item 0): the run's one end record. A plan or group result is posted while other jobs still run (plan 000 of 49940076198
     # at 00:26 UTC while its deliver job ran), so the site read it as the run's end and asked 49941374887 mid-run. Only this record,
     # "PM run <id> ended (#2035)", is the run's end (DecidingPm::RUN_END → outcome()); the jobs' own results are steps, read with the
     # run still counted as going. It runs whatever the jobs did (always()), so the chain never stops silently.
-    needs: [read, triage, triage-batch, review, apply, deliver, plan]
+    needs: [read, triage, triage-land, triage-batch, review, review-land, apply, deliver, plan]
     if: always()
     runs-on: ubuntu-latest
     environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
@@ -868,7 +881,7 @@ jobs:
       - name: The run's end on #2035 (the event the site asks the next run on)
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          jobs="read ${{ needs.read.result }}, triage ${{ needs.triage.result }}, triage-batch ${{ needs.triage-batch.result }}, review ${{ needs.review.result }}, apply ${{ needs.apply.result }}, deliver ${{ needs.deliver.result }}, plan ${{ needs.plan.result }}"
+          jobs="read ${{ needs.read.result }}, triage ${{ needs.triage.result }}, triage-land ${{ needs.triage-land.result }}, triage-batch ${{ needs.triage-batch.result }}, review ${{ needs.review.result }}, review-land ${{ needs.review-land.result }}, apply ${{ needs.apply.result }}, deliver ${{ needs.deliver.result }}, plan ${{ needs.plan.result }}"
           # #2061 (Jason's move 14443): claims end at every run end, and with their release's Live and byte check
           python3 tools/page-audit/checkout.py release-run "${{ github.run_id }}" || true
           python3 tools/page-audit/checkout.py release-live || true

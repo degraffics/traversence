@@ -15,7 +15,9 @@ def ok(c, what):
     print(('PASS ' if c else 'FAIL ') + what)
     fails += 0 if c else 1
 
-steps = yaml.safe_load(open(WF))['jobs']['task']['steps']
+# sm-agent-job-split (move 3493): the moves land from the land job (our code; the agent's task job holds read only), so the ping is its last step
+_jobs = yaml.safe_load(open(WF))['jobs']
+steps = _jobs['land']['steps']
 last = steps[-1]
 run = last.get('run', '')
 names = [s.get('name', '') for s in steps]
@@ -26,7 +28,9 @@ ok(re.search(r'for try in 1 2; do', run) is not None and 'while' not in run, 'at
 ok('sleep 25' in run and '429' in run, 'a 429 is waited past the site\'s 20 s window once')
 ok('sleep 10' in run, 'any other failure is backed off before its one retry')
 ok('head -c' not in run and 'cat pull.txt' not in run, 'no words of the answer are printed (counts only)')
-ok(any('start' in n.lower() and 'running' in n.lower() for n in names[:-1]) and any(s.get('id') == 'plan' for s in steps[:-1]),
+ok(any('start' in (s.get('name') or '').lower() and 'running' in (s.get('name') or '').lower() for s in _jobs['start']['steps'])
+   and any(s.get('id') == 'plan' for s in _jobs['task']['steps']) and set(_jobs['land']['needs']) == {'start', 'task'}
+   and any(s.get('id') == 'fold' for s in steps[:-1]),
    'it comes after the run\'s start and its session (the moves are on main by then)')
 ok('GITHUB_TOKEN' not in run and 'secrets.' not in run, 'it carries no secret (nothing in the request decides anything)')
 print('%d failed' % fails)

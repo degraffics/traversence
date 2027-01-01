@@ -170,7 +170,9 @@ A workflow that asks for more still gets it: step 6 is what stops that reaching 
 - Steps 3 and 4 have been checked: both apps are seen as pushers on main.
 - The agent jobs above are off direct main writes. That is a separate ticket: each job is split into an agent job with `contents: read`
   and a follow-on pusher job without the agent, which takes only its record output and pushes with main-writer inside
-  `records.LANDS`' limits (3485 (b)).
+  `records.LANDS`' limits (3485 (b)). Ticket `sm-agent-job-split` (move 3493; the CTO's Go, move 3609): release 1 splits
+  support-task's task and pm-run's triage, review and plan (`handoffs/sm-agent-job-split.md`); release 2 splits the two landers,
+  pm-task's task and pm-run's deliver. Step 6 waits for release 2 too.
 
 Until then, the ruleset would refuse those jobs' records. Open
 https://github.com/degraffics/traversence/settings/rules/new?target=branch.
