@@ -36259,6 +36259,23 @@
    "run": "53106573855",
    "evidence": "Actions run 53106573855 started (call st-2347-270101072433)",
    "session": "st-2347-270101072433"
+  },
+  {
+   "n": 2738,
+   "task": 2347,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. tools/batch/release_job.py is correct: its SYSTEM prompt tells the job to answer 'CANNOT: <why and what it needs>' when its sources can't build the release whole and safe, and both failed jobs (rel-st1247-261228172106, rel-st1247-261229231508; 1 answer each, 0 blank, end_turn) did exactly that, per task #1304's result. The cause is an under-supplied job, so the fix is to re-run task #1247 on TRV-20261225-00124 with SupportIntake.php, SupportQueue.php (create and visibility signatures), app/config/support-intake-map.json, upload-targets.php and support-ticket-console.php in its --files. If the job would exceed its size (last run was 40.7k input tokens), split it into one file per job, with release 1's access code and the SupportIntake::receive contract in the files of the staff 'Create ticket' form job. Files changed: none. Tests: none needed for this ticket, since no code changes; the re-run's own release.json names its test, which send.py's door checks. Proof: read support-packet.json, tools/batch/release_job.py and the results of tasks #1304, #1305 and #1886. I ran no test.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1247 (TRV-20261225-00124) as a Batch job with its files supplied: SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php, support-ticket-console.php (split into one file per job if over the size limit)",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2347-270101072433"
   }
  ]
 }
