@@ -40010,6 +40010,22 @@
    "run": "53115303335",
    "evidence": "Actions run 53115303335 started (call st-2404-270101084906)",
    "session": "st-2404-270101084906"
+  },
+  {
+   "n": 3013,
+   "task": 2404,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #1667 already found the cause (batch answers for #1633 ended in a one-line CANNOT: reply because the packet lacked DecidingPm.php and TaskCall.php; fix is a re-run with a full packet, after ticket 11). The Diagnostic's duplicate check only lists five possible duplicates without confirming any, and the ADR check is open, not already set. So: cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found in task #1667: the build job packet lacked DecidingPm.php and TaskCall.php; fix is a re-run of #1633 with a full packet, built after ticket 11."
+    }
+   ],
+   "session": "st-2404-270101084906"
   }
  ]
 }
