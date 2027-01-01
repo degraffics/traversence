@@ -24946,6 +24946,23 @@
    "verdict": "go",
    "sha": "9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a",
    "at": "2027-01-01T00:57:30Z"
+  },
+  {
+   "n": 1865,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-dirslash-hop with sm-htaccess-404-rule: the staged .htaccess handoffs/sm-dirslash-hop/_htaccess-staged.txt (sha256 a6b0ef69 verified at PR #3113 head e56e5b42). Diffed against the live mirror's canonical/public_html-traversence.htaccess (traverse-3way-sync fafb766): only two insertions, nothing changed or removed. (1) Rule 1b, after rule 1 and before rule 2: host traversence.com or www, the URI not under /website/, %{DOCUMENT_ROOT}/website/$1 a folder, ^(.*[^/])$ sent with a 301 to /$1/, with no QSD so the query is kept. (2) Rule 7 at the end, 'ErrorDocument 404 /website/_errors/404.php' with its two comment lines, byte-identical to sync-storage/_htaccess-backups/20261023-111617Z.htaccess (diff of the rule's block: none). Live's canonical file is that backup minus rule 7, and website/_errors/404.php is on the mirror. tools/htaccess-tests/test_dirslash_hop.py on Apache 2.4 (Ubuntu), with the canonical copy: Ran 10, OK. Extra probes on the same rig, staged vs live: /claim, //claim and ///claim go by 301 to http://traversence.com/claim/ (live: /website/claim/), so no protocol-relative or open redirect. /claim?x=1&y=%2F keeps its query; /guides/coast gets its slash; /claim/ and /claim.php 200; /app 403; /website/claim still 301 to /claim (rule 1); /nope and /%2Fclaim 404. Each answer is as on live except the hop. One redirect hop only: /claim/ ends in a slash, so it doesn't match again, and rule 2's internal /website/ path is excluded. Not run: the sync's staged promotion itself (that runs on the server).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3113"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-dirslash-hop with sm-htaccess-404-rule: the staged .htaccess handoffs/sm-dirslash-hop/_htaccess-staged.txt (sha256 a6b0ef69 verified at PR #3113 head e56e5b42). Diffed against the live mirror's canonical/public_html-traversence.htaccess (traverse-3way-sync fafb766): only two insertions, nothing changed or removed. (1) Rule 1b, after rule 1 and before rule 2: host traversence.com or www, the URI not under /website/, %{DOCUMENT_ROOT}/website/$1 a folder, ^(.*[^/])$ sent with a 301 to /$1/, with no QSD so the query is kept. (2) Rule 7 at the end, 'ErrorDocument 404 /website/_errors/404.php' with its two comment lines, byte-identical to sync-storage/_htaccess-backups/20261023-111617Z.htaccess (diff of the rule's block: none). Live's canonical file is that backup minus rule 7, and website/_errors/404.php is on the mirror. tools/htaccess-tests/test_dirslash_hop.py on Apache 2.4 (Ubuntu), with the canonical copy: Ran 10, OK. Extra probes on the same rig, staged vs live: /claim, //claim and ///claim go by 301 to http://traversence.com/claim/ (live: /website/claim/), so no protocol-relative or open redirect. /claim?x=1&y=%2F keeps its query; /guides/coast gets its slash; /claim/ and /claim.php 200; /app 403; /website/claim still 301 to /claim (rule 1); /nope and /%2Fclaim 404. Each answer is as on live except the hop. One redirect hop only: /claim/ ends in a slash, so it doesn't match again, and rule 2's internal /website/ path is excluded. Not run: the sync's staged promotion itself (that runs on the server).",
+   "key": "sm-dirslash-hop",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "a6b0ef6993c7a11ca6ee48c38bec6ed968f775bd377b15d8f0090f7af7923fb3",
+   "at": "2027-01-01T00:58:53Z"
   }
  ]
 }
