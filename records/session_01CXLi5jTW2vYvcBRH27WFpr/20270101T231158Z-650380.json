@@ -1,0 +1,28 @@
+{
+ "id": "20270101T231158Z-650380",
+ "session": "session_01CXLi5jTW2vYvcBRH27WFpr",
+ "at": "2027-01-01T23:11:58Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "planning",
+  "--verdict",
+  "go",
+  "--sha",
+  "03bf005ffe1b595a61ededb84a04000acadec2fd8effbcca91533bb542844aac",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5jTW2vYvcBRH27WFpr",
+  "--note",
+  "Gate planning: Go. PR #3186 zip sha256 03bf005f matches; mirror main still ee76377 (Sync 21:57), zip built on it. Matches design handoffs/sm-queue-six-tickets-B.md rev 2 (R&Q Go 4840) and CTO 4747/4750/4758 point by point: run_place add-only via information_schema guard + addOnly (R34); placesHeld counts tickets (open, unmerged, not System Alert), inFlight kept as report; grant only in inPlace after aiHeld under the cap lock; restricted never granted; Alert no place; one paid task at a time per holder; release() from after() on Resolved/Closed/Escalated/Pending and merge() post-commit, parkIfIdle, freeOwed in transactions; backstop idleHolders 90 min (HOLD_IDLE_MIN=LOST_CALL_MIN) naming the session manager; nextInLine/walk, freed never writes run_place; §8 step keyed on site_release_settings support_run_place_s8, safe twice, data_reason set (R11). Deviation recorded on ticket (move 4929): Escalated tickets in line only for their Answer-the-escalation task; accepted, within 4750's §3/§4. ADR: 0184 §1 queue order (priority, tier, due, id) kept; 0184 §8 machinery fix; 0183 cap/guard rails; R0 code does the routine work. Scope: the 4 extra fixes are in scope, not separate: each is a fault the new rule itself surfaced in the same 2 files (r5h NULL legacy_task_id in the new startableSql; founder_wait's answeredBy once tasks run one at a time; r5f waiting siblings eating the sweep limit under the new hold; the Escalated wait words), and no release can ship B without them. R5: Jason's direction move 4735 and a live harm (341 tickets stuck in Diagnosing with no ticket held to finish). No drops: diff vs live mirror ee76377 removes no function in SupportRun/SupportQueue (10 added, 1 added), the 24 removed SupportRun lines are replaced in place; FAQ 0115 heading kept. php -l clean. Minor, non-blocking: placeStep's §8 Confirm term uses k.legacy_task_id > 0 without COALESCE (same NULL pattern as r5h): a needs-mapping Confirm of a new ticket isn't pre-lined PLACE by §8 and gets its words on its next event; no wrong grant. Suggest the builder COALESCE it in a follow-up."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jTW2vYvcBRH27WFpr"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jTW2vYvcBRH27WFpr)"
+}
