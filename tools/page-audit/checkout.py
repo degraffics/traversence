@@ -1013,14 +1013,107 @@ def live_releases(docs=DOCS):
             out |= {z, stem(z), name, name + '.zip'}
     return out
 
+# sm-claims-on-live (move 3787): release-send's own commit for a release moves releases/handover/<stem>.zip into releases/inbox/ and names
+# its builder ("Handover: {...}"); main keeps it after the site takes the zip from the inbox, and it is the one place the builder is named.
+SENT_SUBJECT = 'Release %s.zip: sent by release-send.yml'
+# CTO Tier 4 No-go (move 3940): only a commit that adds releases/inbox/<stem>.zip counts (the log is path-limited, renames off so the
+# handover -> inbox move reads as an add), and its whole subject must be the exact form release-send writes: a commit that only quotes
+# the subject (or spoofs it without adding the zip) can neither release another session's claims nor shadow the real send (#963/#965).
+SENT_RE = r'Release %s\.zip: sent by release-send\.yml for #[^\s()]+ \(handover sha256 ([0-9a-f]{16})\)'
+HANDOVER_LINE = re.compile(r'^Handover: (\{.*\})\s*$', re.M)
+_SENT, _DEEPENED = {}, set()
+
+
+def handover_session(body):
+    """Pure: the builder session a release-send commit's "Handover: {...}" line names, or ''."""
+    m = HANDOVER_LINE.search(str(body or ''))
+    try:
+        return str(json.loads(m.group(1)).get('session') or '') if m else ''
+    except (ValueError, AttributeError):
+        return ''
+
+
+def release_commit(name, docs=DOCS, zsha=''):
+    """(sha, builder session) of release-send's commit on origin/main for release `name`: the newest commit that adds
+    releases/inbox/<stem>.zip with release-send's exact subject (with zsha, the one whose handover sha256 starts with it), or ('', '').
+    A shallow clone is deepened once when it isn't found (claims-on-live fetches 50 commits).
+    Its builder: the commit's Handover line, else the handover json its parent held. Never raises."""
+    s = stem(name)
+    key = (os.path.abspath(docs), s, zsha[:16])
+    if key in _SENT:
+        return _SENT[key]
+    subject = re.compile(r'\A' + (SENT_RE % re.escape(s)) + r'\Z')
+    args = ['log', 'origin/main', '--no-renames', '--diff-filter=A', '--format=%x01%H%x00%B', '--', 'releases/inbox/%s.zip' % s]
+    sha = body = ''
+    for attempt in (0, 1):
+        rc, out, _ = git(*args, docs=docs)
+        for rec in (out or '').split('\x01') if rc == 0 else []:
+            h, _, b = rec.partition('\x00')
+            m = subject.match(b.split('\n', 1)[0].strip())
+            if h.strip() and m and (not zsha or m.group(1) == zsha[:16].lower()):
+                sha, body = h.strip(), b
+                break
+        if sha:
+            break
+        if attempt or os.path.abspath(docs) in _DEEPENED or git('rev-parse', '--is-shallow-repository', docs=docs)[1] != 'true':
+            break
+        _DEEPENED.add(os.path.abspath(docs))
+        git('fetch', '-q', '--deepen=3000', 'origin', 'main', docs=docs)
+    who = handover_session(body) if sha else ''
+    if sha and not who:
+        rc, txt, _ = git('show', '%s^:releases/handover/%s.json' % (sha, s), docs=docs)
+        try:
+            who = str(json.loads(txt).get('session') or '') if rc == 0 else ''
+        except (ValueError, AttributeError):
+            who = ''
+    _SENT[key] = (sha, who) if sha else ('', '')
+    return _SENT[key]
+
+
+def _when(text):
+    """A claim's 'since' or a delivery's 'recorded' ("2027-01-01 14:11 UTC") as a UTC datetime, or None."""
+    t = str(text or '').strip().replace(' UTC', '').replace('T', ' ').rstrip('Z')
+    for fmt in ('%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M'):
+        try:
+            return datetime.datetime.strptime(t[:19] if fmt.endswith('%S') else t[:16], fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def builder_claims(claims, records, docs=DOCS):
+    """sm-claims-on-live (move 3787): the claims with no release that a live release's builder took on its files before it was sent: the
+    builder named by release-send's commit (handover session), whatever that session's state (archived or not). records: {stem: delivery
+    record}; only Live and byte-checked ones count. #965 (2027-01-01): SupportRun.php::inFlight and FAQ 0115, taken 13:43-13:45 by the #572
+    builder, sent 14:11, live 14:11, held until a hand release at 15:33, because sent_by() read only the Work queue's release moves."""
+    live = {}
+    for s, r in records.items():
+        files = r.get('files') if isinstance(r, dict) and isinstance(r.get('files'), dict) else {}
+        if r.get('status') == 'live' and files and all((v or {}).get('live') for v in files.values()):
+            live[stem(r.get('zip') or s)] = (set(files), _when(r.get('recorded')))
+    out = []
+    for c in claims:
+        if c.get('release') or not c.get('session'):
+            continue
+        since = _when(c.get('since'))
+        for s, (files, sent) in live.items():
+            if c.get('path') in files and (not (since and sent) or since <= sent) and release_commit(s, docs)[1] == c['session']:
+                out.append(c)
+                break
+    return out
+
+
 def release_live(d, docs=DOCS, only=None):
     """Release every claim whose release is live, and report lapsed ones. Returns (released, lapsed). #2061 (move 14443): a claim
     taken with no --release goes too once a zip its session sent, carrying that file, is Live and byte-checked (#722's TeamRunner.php).
     sm-claims-on-live: a claim's release matches with or without '.zip'. only (the stems the claims-on-live push's commit text names) never
-    releases anything by itself: a claim goes only when main's delivery record for its release is live (Release & QA, move 1180)."""
+    releases anything by itself: a claim goes only when main's delivery record for its release is live (Release & QA, move 1180).
+    Move 3787: and its builder's claims with no release on its files (builder_claims), the builder read from release-send's commit."""
     live = {stem(z) for z in live_releases(docs)}
     gone = [c for c in d['claims'] if (c.get('release') and stem(c['release']) in live) or
             (not c.get('release') and holder(c, docs, run_state=lambda _r: None)[1].endswith('is Live and byte-checked'))]
+    mine = builder_claims([c for c in d['claims'] if c not in gone], delivery_records(docs), docs)
+    gone += [c for c in mine if c not in gone]
     d['claims'] = [c for c in d['claims'] if c not in gone]
     return gone, lapse(d)
 
