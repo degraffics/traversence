@@ -43,7 +43,8 @@ $a = $mk('A stop'); $ta = $S::addTask($pdo, $a, 'Write the plan', 'plan', 'Proje
 $calls = []; $n0 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn(); $r = $stop($ta);
 $ok('a stop runs the task once more at once (a new call), no task made', $task($ta)['status'] === 'Queued' && (int) $task($ta)['tries'] === 1 && count($calls) === 1 && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n0, [$r, $task($ta), count($calls)]);
 $calls = []; $r = $stop($ta);
-$ok('a second stop is not run again: ONE question to the Project Manager, its why kept, no task made', $task($ta)['status'] === 'No-go' && !$calls && strpos((string) $task($ta)['next_step'], 'No-go: a test stop') === 0 && strpos((string) $task($ta)['next_step'], ' · Question to Project Manager: ') !== false && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n0 && $byText('Resolve task #' . $ta . ':%') === null, [$r, $task($ta)]);
+// sm-stopped-question-runner (move 3454; 1961 extended, CTO's diagnosis 3451 (3)): its one question now has its one runner, the Project Manager's decide task (§13)
+$ok('a second stop is not run again: ONE question to the Project Manager, its why kept, no task made but its one decide task', $task($ta)['status'] === 'No-go' && strpos((string) $task($ta)['next_step'], 'No-go: a test stop') === 0 && strpos((string) $task($ta)['next_step'], ' · Question to Project Manager: ') !== false && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n0 + 1 && $byText('Resolve task #' . $ta . ':%') === null && $byText(SupportRun::DECIDE_STOP_PREFIX . $ta . ':%') !== null && !array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === $ta), [$r, $task($ta)]);
 $ok('the question is applied through the one applier, with a thread line', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $a AND body LIKE 'Applied (code, the system): question: task #$ta stops:%'")->fetchColumn() === 1);
 // 3. the owner's answer is its Run: it runs again with its one retry afresh
 $calls = []; SupportRun::rerun($pdo, $ta, $a);
@@ -392,6 +393,119 @@ $ok('r6 (5): the Undo stays undone: neither the sweep, the tick nor the decide t
 $ok('r6 (5): the Undo line says so, and the ticket that came back names its next step', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $o1 AND body LIKE '%code never merges these two again%'")->fetchColumn() >= 2 && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d8 AND body LIKE 'Back on its own after the merge by code was undone. The Project Manager\\'s decision task decides it in its turn.%'")->fetchColumn() === 1);
 $ok('r6: the one other decide task on the pair\'s tickets is untouched (the first merge stands)', (int) $S::ticket($pdo, $d1)['merged_into'] === $o1);
 
+// 13. sm-stopped-question-runner (support move 3454; the CTO's diagnosis, move 3451 (3); move 1961's decide task extended): any other stopped
+// task's one question to the Project Manager gets the same one runner, a decide task, once; the same typed answers; no re-handing; code answers
+// it first where it can; the ones stopped before it had a runner get theirs from the watchdog's catch-up, once, with an Undo.
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+$SP = SupportRun::DECIDE_STOP_PREFIX;
+$sdec = function (int $tid) use ($pdo, $SP) { $q = $pdo->prepare("SELECT * FROM support_tasks WHERE action = 'decide' AND task LIKE ? ORDER BY id"); $q->execute([$SP . $tid . ':%']); return $q->fetchAll(PDO::FETCH_ASSOC); };
+$inStatus = function (string $subj, string $st) use ($mk, $pdo) { $k = $mk($subj); $pdo->prepare('UPDATE support_tickets SET status = ?, capacity_wait = 0 WHERE id = ?')->execute([$st, $k]); return $k; };
+$old = function (int $k, string $words, string $action = 'plan', string $q = 'Question to Project Manager: task #%d (Old, Project Manager) stopped: run it again with what it needs, change it, or withdraw it?') use ($pdo) {   // a task stopped with its question before this release: No-go, the question asked, no runner
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, tries) VALUES (?, UTC_TIMESTAMP() - INTERVAL 3 HOUR, ?, ?, 'Build & QA Sessions', 'No-go', 1)")->execute([$k, $words, $action]);
+    $id = (int) $pdo->lastInsertId(); $ns = 'No-go: an old stop · ' . sprintf($q, $id);
+    $pdo->prepare('UPDATE support_tasks SET next_step = ? WHERE id = ?')->execute([$ns, $id]);
+    $pdo->prepare("INSERT INTO support_thread (ticket_id, at, tz, kind, agent, body) VALUES (?, UTC_TIMESTAMP() - INTERVAL 3 HOUR, 'UTC', 'action', 'the system', ?)")->execute([$k, 'Applied (code, the system): question: task #' . $id . ' stops: ' . $ns]);
+    return $id; };
+// the event path: a non-Diagnostic No-go with a question to the Project Manager gets exactly one decide task
+$s1 = $inStatus('Stopped plan', 'Resolving'); $ts1 = $S::addTask($pdo, $s1, 'Write the release plan', 'plan', 'Build & QA Sessions', 'test');
+$stop($ts1); $calls = []; $stop($ts1); $sd1 = $sdec($ts1);
+$ok('q1: a non-Diagnostic task stopped twice asks its one question and gets exactly ONE Project Manager decide task, sent in its turn', $task($ts1)['status'] === 'No-go' && strpos((string) $task($ts1)['next_step'], 'Question to Project Manager: ') !== false
+    && count($sd1) === 1 && $sd1[0]['agent'] === 'Project Manager' && SupportRun::isStopDecide($sd1[0]) === $ts1 && SupportRun::isDecide($sd1[0]) === 0 && $sd1[0]['status'] === 'Queued' && array_filter($calls, fn ($p) => (int) $p['task'] === (int) $sd1[0]['id']), [$task($ts1), $sd1]);
+$ok('q1: its question\'s thread line names its runner; the decide task offers only the moves its ticket takes (Resolving: Escalate), in plain words', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $s1 AND body LIKE 'Applied (code, the system): question: task #$ts1 stops:%Its answer is run by code: the Project Manager%'")->fetchColumn() === 1
+    && strpos((string) $sd1[0]['task'], 'choose one: Escalate. With no choice, the stopped task runs again once.') !== false && strpos((string) $sd1[0]['task'], 'Close as a duplicate') === false, $sd1[0]['task']);
+$bq = array_values(array_filter($calls, fn ($p) => (int) $p['task'] === (int) $sd1[0]['id']))[0]['brief'] ?? '';
+$ok('q1: its runner is told the typed answer by its code, only those its ticket takes, and that no action runs the stopped task again once', strpos((string) $bq, 'escalate (event escalate); no action runs the stopped task (#' . $ts1 . ') again once.') !== false && strpos((string) $bq, 'closed_duplicate') === false && strpos((string) $bq, '[{"type":"move","event":"escalate","reason":"…"}], or [] for no action') !== false, $bq);
+SupportRun::watchdog($pdo); SupportRun::watchdog($pdo);
+$ref13 = new ReflectionMethod('SupportRun', 'handOff'); $ref13->invoke(null, $pdo, $task($ts1), $S::ticket($pdo, $s1), 'asked again', '');
+$ok('q2: a second run adds none: the watchdog twice and a hand-off asked again make no second decide task (one runner per question)', count($sdec($ts1)) === 1, $sdec($ts1));
+$ok('q1: the staff words leave out its key and name it as the Project Manager\'s decision', SupportRun::staffWords((string) $sd1[0]['task']) === 'Decide the stopped task: ' . substr((string) $sd1[0]['task'], strpos((string) $sd1[0]['task'], ': ') + 2)
+    && strpos(SupportRun::staffWords('Applied (code, the system): question: task #' . (int) $sd1[0]['id'] . ' stops: No-go: x · Question to Project Manager: task #' . (int) $sd1[0]['id'] . ' (' . $sd1[0]['task'] . ', Project Manager) stopped: run it again with what it needs, change it, or withdraw it?'), 'The Project Manager\'s decision stopped') === 0);
+// not for a Diagnostic's own No-go (it has its own), a decide task's own stop (condition 3), or a question to another owner
+$ok('q3: a Diagnostic\'s No-go keeps its own decide task only, and no stopped-task one', !$sdec($th) && count($decides($h)) === 1);
+$ok('q3: a decide task is never given one (its stop escalates), and a question to the session manager or the CEO gets none', !SupportRun::wantsStopDecide(['action' => 'decide', 'task' => 'Answer the escalation: x'], 'Project Manager') && !SupportRun::wantsStopDecide(['action' => 'plan', 'task' => 'x'], SupportRun::MACHINERY_OWNER) && !SupportRun::wantsStopDecide(['action' => 'task', 'task' => 'x'], 'CEO') && SupportRun::wantsStopDecide(['action' => 'task', 'task' => 'x'], 'Project Manager'));
+// typed answers: none runs the stopped task again once; its second stop escalates, no second decide task
+$calls = []; $w13 = $result((int) $sd1[0]['id'], [], 'Nothing new: run the plan again');
+$ok('q4: no action: the decide task is Done and the stopped task runs again once with that answer (its retry spent)', $task((int) $sd1[0]['id'])['status'] === 'Done' && (int) $task($ts1)['tries'] === SupportRun::RETRIES && array_filter($calls, fn ($p) => (int) $p['task'] === $ts1)
+    && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $s1 AND body LIKE 'The stopped task runs once more: the Project Manager%s decision answered so; a second stop escalates%'")->fetchColumn() === 1, [$w13, $task($ts1)]);
+$stop($ts1);
+$ok('q4: its second stop makes no second hand-off: no second decide task, the ticket escalates by §2\'s table', count($sdec($ts1)) === 1 && $task($ts1)['status'] === 'No-go' && $S::ticket($pdo, $s1)['status'] === 'Escalated', [$sdec($ts1), $task($ts1), $S::ticket($pdo, $s1)['status']]);
+// a move answer withdraws the stopped task; a refused one changes nothing
+$s2 = $inStatus('Stopped verify', 'Verifying'); $ts2 = $S::addTask($pdo, $s2, 'Verify each Done-when item', 'task', 'Build & QA Sessions', 'test'); $stop($ts2); $stop($ts2); $sd2 = $sdec($ts2);
+$no13 = SupportRun::decideAnswerRefusal(SupportRun::decideCite([['type' => 'task_add', 'task' => 'x']]), 'the stopped task');
+$ok('q5: an answer that is not one typed action is refused, naming the stopped task', strpos($no13, 'or no action to run the stopped task again once') !== false, $no13);
+$cf13 = [['type' => 'move', 'event' => 'cause_found', 'reason' => 'x']];
+$ok('q5: a stopped task\'s refusal names only its ticket\'s moves (Verifying: escalate), in the check and in the words staff read; the Diagnostic\'s stay whole', SupportRun::decideAnswerRefusal($cf13, 'the stopped task', SupportRun::stopMoves('Verifying')) === 'a move with one of escalate, or no action to run the stopped task again once'
+    && SupportRun::decideRefusalWords($cf13, 'the stopped task', SupportRun::stopMoves('Verifying')) === 'it was not one of its choices (escalate, or run the stopped task again).' && SupportRun::decideAnswerRefusal($cf13) === ''
+    && SupportRun::decideRefusalWords([['type' => 'task_add']], 'the stopped task', []) === 'it was not one of its choices (its one choice is to run the stopped task again).' && strpos(SupportRun::decideRefusalWords([['type' => 'task_add']]), 'close as a duplicate, close as already set, cause found, escalate, or run the Diagnostic again') !== false);
+$w13 = $result((int) $sd2[0]['id'], [['type' => 'move', 'event' => 'escalate', 'reason' => 'needs its tier']]);
+$ok('q5: an escalate answer moves the ticket and withdraws the stopped task by it', count($sd2) === 1 && $task((int) $sd2[0]['id'])['status'] === 'Done' && $S::ticket($pdo, $s2)['status'] === 'Escalated' && $task($ts2)['status'] === 'Withdrawn'
+    && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $s2 AND body LIKE 'The stopped task is withdrawn: the Project Manager%'")->fetchColumn() === 1, [$w13, $task($ts2), $S::ticket($pdo, $s2)['status']]);
+// code answers it first where it can: the stopped task was run again by its owner before the decide task's turn
+$s3 = $inStatus('Stopped reply', 'Resolving'); $ts3 = $S::addTask($pdo, $s3, 'Draft the answer', 'task', 'Build & QA Sessions', 'test');
+SupportRun::$capSeam = 0; $stop($ts3); $stop($ts3); SupportRun::$capSeam = 1000; $sd3 = $sdec($ts3);
+$pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn', next_step = 'Withdrawn by its owner' WHERE id = ?")->execute([$ts3]);
+$calls = []; $w13 = SupportRun::onTask($pdo, (int) $sd3[0]['id']);
+$ok('q6: a decide task whose stopped task no longer waits is answered by code at $0: Done, nothing sent', count($sd3) === 1 && $task((int) $sd3[0]['id'])['status'] === 'Done' && strpos((string) $task((int) $sd3[0]['id'])['evidence'], 'Checked by code: the stopped task no longer waits on this question') === 0 && !array_filter($calls, fn ($p) => (int) $p['task'] === (int) $sd3[0]['id']), [$w13, $task((int) $sd3[0]['id'])]);
+// a runner's own question to the Project Manager gets its decide task on the event
+$s4 = $inStatus('Runner asks', 'Resolving'); $ts4 = $S::addTask($pdo, $s4, 'Check the ticket', 'task', 'Build & QA Sessions', 'test');
+$w13 = SupportRun::applyResult($pdo, ['task' => $ts4, 'outcome' => 'question', 'evidence' => 'Read the thread', 'to' => 'Project Manager', 'question' => 'Which of the two pages is meant?'], 'Build & QA (st-b)');
+$ok('q7: a runner\'s own question to the Project Manager (the return contract\'s question) gets exactly one decide task on its event', $task($ts4)['status'] === 'No-go' && count($sdec($ts4)) === 1, [$w13, $task($ts4)]);
+$s5 = $inStatus('Runner asks the CEO', 'Resolving'); $ts5 = $S::addTask($pdo, $s5, 'Check the price', 'task', 'Build & QA Sessions', 'test');
+SupportRun::applyResult($pdo, ['task' => $ts5, 'outcome' => 'question', 'evidence' => 'Read the thread', 'to' => 'CEO', 'question' => 'Which plan?'], 'Build & QA (st-b)');
+$ok('q7: ...and a question to another owner gets none', $task($ts5)['status'] === 'No-go' && !$sdec($ts5));
+// the catch-up: the ones stopped before this release get theirs from the watchdog, once, with an Undo, counted
+$s6 = $inStatus('Old stop A', 'Resolving'); $to6 = $old($s6, 'Build the fix', 'build');
+$s7 = $inStatus('Old stop B', 'Evaluating'); $to7 = $old($s7, 'Plan the fix');
+$s8 = $inStatus('Old stop, answered', 'Resolving'); $to8 = $old($s8, 'Send the release', 'release');
+$pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Rule on it', 'decide', 'Project Manager', 'Done', UTC_TIMESTAMP(), ?)")->execute([$s8, 'Ruled: task #' . $to8 . ' is not needed; withdraw it']);
+$pdo->prepare("INSERT INTO support_thread (ticket_id, at, tz, kind, agent, body) VALUES (?, UTC_TIMESTAMP(), 'UTC', 'action', 'test', 'Task added: Rule on it')")->execute([$s8]);
+$s9 = $inStatus('Old stop, machinery', 'Resolving'); $to9 = $old($s9, 'Send it', 'task', 'Question to session manager: task #%d (Send it) stopped: run it again?');
+$s10 = $inStatus('Old stop, closed', 'Resolving'); $to10 = $old($s10, 'Plan it'); $pdo->exec("UPDATE support_tickets SET status = 'Closed' WHERE id = $s10");
+$calls = []; $n13 = SupportRun::stopDecideBacklog($pdo);
+$ok('q8: the catch-up gives each task stopped with its question before it had a runner exactly one decide task (in line, sent in its turn)', $n13 === 2 && count($sdec($to6)) === 1 && count($sdec($to7)) === 1 && array_filter($calls, fn ($p) => (int) $p['task'] === (int) $sdec($to6)[0]['id']), [$n13, $sdec($to6), $sdec($to7)]);
+$ok('q8: its words offer the moves of each ticket\'s own status (Evaluating: Escalate)', strpos((string) $sdec($to7)[0]['task'], 'choose one: Escalate.') !== false, $sdec($to7));
+$ok('q9: one already answered on the thread adds none, nor one asked of the session manager, nor one on a closed ticket', !$sdec($to8) && !$sdec($to9) && !$sdec($to10));
+$ok('q10: a second run adds none (the watchdog\'s own catch-up too)', SupportRun::stopDecideBacklog($pdo) === 0 && SupportRun::watchdog($pdo) >= 0 && count($sdec($to6)) === 1 && count($sdec($to7)) === 1 && !$sdec($to8));
+$ul13 = $pdo->query("SELECT * FROM support_thread WHERE ticket_id = $s7 AND undo_data LIKE '%\"type\":\"" . SupportRun::STOP_DECIDE_UNDO . "\"%' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$ok('q11: each made by the catch-up has its Undo line, naming it and its stopped task', $ul13 && strpos((string) $ul13['body'], SupportRun::STOP_DECIDE_NAME) !== false && (int) (json_decode((string) $ul13['undo_data'], true)['stopped'] ?? 0) === $to7, $ul13);
+$pdo->exec("UPDATE support_tasks SET call_id = '' WHERE id = " . (int) $sdec($to7)[0]['id']);   // back from its session, unsent
+$ru13 = SupportRun::applyActions($pdo, $s7, [['type' => 'undo', 'line_id' => (int) $ul13['id'], 'reason' => 'test: not needed']], 'Project Manager', 'page');
+$nx13 = $pdo->query("SELECT evidence, body FROM support_thread WHERE ticket_id = $s7 ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$ok('q11: Undo withdraws it, its line gives the next step (Run the stopped task, or Escalate), and the catch-up never makes it again', !empty($ru13[0]['ok']) && $task((int) $sdec($to7)[0]['id'])['status'] === 'Withdrawn' && (SupportRun::nextOf($nx13)['run'] ?? 0) === $to7
+    && strpos((string) $nx13['body'], 'Nothing runs the stopped task') !== false && SupportRun::stopDecideBacklog($pdo) === 0 && count($sdec($to7)) === 1, [$ru13, $nx13]);
+// a private ticket's task goes to no run (#2525, PRIVATE_HOLD): its question is answered on its page by a person who can see it, so no decide task is made for it
+$s11 = $inStatus('Private stop', 'Resolving'); $pdo->exec("UPDATE support_tickets SET visibility = 'restricted' WHERE id = $s11"); $ts11 = $S::addTask($pdo, $s11, 'Write the plan', 'plan', 'Build & QA Sessions', 'test');
+$to11 = $old($s11, 'Plan it too');
+$ok('q13: a private ticket\'s stopped task gets no decide task, by its event or the catch-up, and the ticket is not escalated by one', $task($ts11)['status'] === 'No-go' && strpos((string) $task($ts11)['next_step'], SupportRun::PRIVATE_HOLD) !== false && !$sdec($ts11) && SupportRun::stopDecideBacklog($pdo) === 0 && !$sdec($to11) && $S::ticket($pdo, $s11)['status'] === 'Resolving', [$task($ts11), $sdec($ts11), $S::ticket($pdo, $s11)['status']]);
+// a decide task whose run the machinery could not send is the machinery's to run again, never an escalation
+$s12 = $inStatus('Machinery stop', 'Resolving'); $ts12 = $S::addTask($pdo, $s12, 'Plan the copy', 'plan', 'Build & QA Sessions', 'test'); $stop($ts12); $stop($ts12); $sd12 = $sdec($ts12)[0];
+$pdo->exec("UPDATE support_tasks SET status = 'No-go', call_id = '' WHERE id = " . (int) $sd12['id']);
+$w12 = $ref13->invoke(null, $pdo, $task((int) $sd12['id']), $S::ticket($pdo, $s12), 'no runner for Project Manager (decide): support-task.yml is disabled', '', SupportRun::MACHINERY_OWNER);
+$ok('q14: a decide task stopped by the machinery (its question to the session manager) does not escalate the ticket and makes no task', $S::ticket($pdo, $s12)['status'] === 'Resolving' && count($sdec($ts12)) === 1 && strpos((string) $task((int) $sd12['id'])['next_step'], 'Question to session manager') !== false, [$w12, $S::ticket($pdo, $s12)['status'], $task((int) $sd12['id'])]);
+$s13 = $inStatus('Stopped while escalated', 'Escalated'); $to13 = $old($s13, 'Check the copy');
+$ok('q15: a task stopped on an Escalated ticket gets none (its "Answer the escalation" task is the ticket\'s runner)', SupportRun::stopDecideBacklog($pdo) === 0 && !$sdec($to13));
+// q16 (the CTO's No-go, move 3500): the catch-up never starves. 31 and more Diagnostic No-gos (their own decide task's kind) and 31 and more stops
+// already answered on the thread (skipped in PHP) are older than the stops it is for; each of those still gets its decide task within a bounded
+// number of runs, and one that starts waiting behind the cursor is reached when it wraps.
+if ($pdo->query("SHOW TABLES LIKE 'support_settle_backup'")->fetchColumn()) $pdo->prepare("DELETE FROM support_settle_backup WHERE rule = 'cursor' AND run = ?")->execute([SupportRun::STOP_DECIDE_RUN]);   // this test's own cursor, from its start
+$diag16 = []; for ($i = 0; $i < 33; $i++) { $k = $inStatus('Old Diagnostic No-go ' . $i, 'Diagnosing'); $diag16[] = $old($k, 'ADR check: is this set already?', 'diagnose', 'the Diagnostic gave No-go · Question to Project Manager: task #%d (ADR check, Project Manager) stopped: run it again with what it needs, change it, or withdraw it?'); }
+$ans16 = []; for ($i = 0; $i < 32; $i++) { $k = $inStatus('Old stop, answered ' . $i, 'Resolving'); $t = $old($k, 'Send it ' . $i, 'release'); $ans16[] = $t;
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Rule on it', 'decide', 'Project Manager', 'Done', UTC_TIMESTAMP(), ?)")->execute([$k, 'Ruled: task #' . $t . ' is not needed; withdraw it']);
+    $pdo->prepare("INSERT INTO support_thread (ticket_id, at, tz, kind, agent, body) VALUES (?, UTC_TIMESTAMP(), 'UTC', 'action', 'test', 'Task added: Rule on it')")->execute([$k]); }
+$late16 = $inStatus('Stop behind the cursor', 'Resolving'); $tl16 = $S::addTask($pdo, $late16, 'Plan the late one', 'plan', 'Build & QA Sessions', 'test');
+$pdo->exec("UPDATE support_tasks SET status = 'Running', call_id = 'x-16' WHERE id = $tl16");   // not stopped yet when the catch-up first reads past it
+$tgt16 = []; foreach (['Resolving', 'Evaluating', 'Verifying', 'Resolving'] as $i => $st) $tgt16[] = $old($inStatus('Old stop, no runner ' . $i, $st), 'Fix part ' . $i, 'build');
+$ref16 = new ReflectionMethod('SupportRun', 'stopDecideCandidates');
+$sql16 = $ref16->invoke(null, $pdo, 200, 0); $ids16 = array_map(fn ($r) => (int) $r['id'], $sql16);
+$ok('q16: the catch-up\'s SQL leaves out every Diagnostic No-go (the LIMIT never reads them)', !array_intersect($ids16, $diag16) && !array_diff($tgt16, $ids16), [count($ids16)]);
+$runs16 = 0; do { $runs16++; SupportRun::stopDecideBacklog($pdo); } while ($runs16 < 6 && array_filter($tgt16, fn ($t) => !$sdec($t)));
+$ok('q16: with 33 older Diagnostic No-gos and 32 older answered stops, every stop it is for gets its decide task within 3 runs of 30 (the cursor moves past what it read)', $runs16 <= 3 && !array_filter($tgt16, fn ($t) => count($sdec($t)) !== 1), [$runs16, array_map(fn ($t) => count($sdec($t)), $tgt16)]);
+$ok('q16: none for the Diagnostic No-gos or the answered stops', !array_filter($diag16, fn ($t) => $sdec($t)) && !array_filter($ans16, fn ($t) => $sdec($t)));
+$pdo->prepare("UPDATE support_tasks SET status = 'No-go', call_id = '', next_step = ? WHERE id = ?")->execute([sprintf('No-go: a late stop · Question to Project Manager: task #%d (Plan the late one, Project Manager) stopped: run it again with what it needs, change it, or withdraw it?', $tl16), $tl16]);
+$runs16b = 0; do { $runs16b++; SupportRun::stopDecideBacklog($pdo); } while ($runs16b < 6 && !$sdec($tl16));
+$ok('q16: a stop behind the cursor (read before it stopped) is reached when the cursor wraps, within 3 runs, and gets exactly one', $runs16b <= 3 && count($sdec($tl16)) === 1 && !array_filter($tgt16, fn ($t) => count($sdec($t)) !== 1), [$runs16b, $sdec($tl16)]);
+$ok('q16: the cursor is kept (support_settle_backup, rule cursor, its run)', (int) $pdo->query("SELECT COUNT(*) FROM support_settle_backup WHERE rule = 'cursor' AND run = " . $pdo->quote(SupportRun::STOP_DECIDE_RUN))->fetchColumn() === 1);
+$ok('q12: the catch-up runs inside the watchdog, after its No-go loop (so a question asked now is made once, by its event)', strpos($wd = substr((string) file_get_contents($app . '/lib/SupportRun.php'), strpos((string) file_get_contents($app . '/lib/SupportRun.php'), 'public static function watchdog('), 4000), 'self::stopDecideBacklog($pdo') > strpos($wd, 'self::handOff($pdo, $t, $ticket'));
 // sm-dup-answer-live (support move 3453, #565): the shapes read on live (live-read runs 53131839171, 53134776701, 53135167384, 53133350313): 1420 of
 // 3329 ADR lines are "ADR check (Go: open, for the ADR manager at Planning)" with evidence answer "ask" (an answer code can't settle goes on as
 // open), which pureDup read as not open, so code answered none; System keys are the rekeyed family (#516: release-job-cannot-<ticket>, no

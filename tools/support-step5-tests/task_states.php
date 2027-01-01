@@ -2,7 +2,8 @@
 // #2263 Release A2 (Jason, 2026-12-23 ~16:50 UTC; decisions/0184 §5's note): true task states, the stop rule, the clock raises priority never tier.
 //  (c) no task shows Running before its start is confirmed (a sent session call is Queued; the run's own first step, support_move.py started,
 //      makes it Running; with the queue paused a task says Queued and the pause's reason);
-//  (d) a twice-failed task becomes ONE question to a named owner, through the one applier, with no new task;
+//  (d) a twice-failed task becomes ONE question to a named owner, through the one applier, with no new task but, for the Project Manager's question,
+//      its one runner, the decide task (sm-stopped-question-runner, move 3454; no_dead_ends.php §13);
 //  (e) the clock never changes tier (it raises priority; a person's Escalate still raises the tier, with its reason).
 // Also: rows written before A2 (Open, Working, Blocked) move once to Queued and No-go, safe twice. Real SupportQueue/SupportRun on MariaDB.
 //   MYSQL_TEST_DSN=… php task_states.php <site root>/app
@@ -85,19 +86,20 @@ $R::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] =
 $n0 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn();
 $tb = $S::addTask($pdo, $b, 'Write the plan', 'plan', 'Project Manager', 'test');
 $t = $task($tb);
-$ok('(d) it was tried twice (the first run and its one retry), then stopped', count($calls) === 2 && $t['status'] === 'No-go' && (int) $t['tries'] === 1 && $lines($b, 'Retry 1 of 1: task #' . $tb . ' runs once more%') === 1, [count($calls), $t]);
+$mine = function (int $id) use (&$calls) { return count(array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === $id)); };   // its own calls (its decide task's are its own)
+$ok('(d) it was tried twice (the first run and its one retry), then stopped', $mine($tb) === 2 && $t['status'] === 'No-go' && (int) $t['tries'] === 1 && $lines($b, 'Retry 1 of 1: task #' . $tb . ' runs once more%') === 1, [count($calls), $t]);
 $ok('(d) it is ONE question to a named owner, its why kept', strpos((string) $t['next_step'], 'No-go: the call to Project Manager\'s session did not start (HTTP 502)') === 0 && substr_count((string) $t['next_step'], 'Question to ') === 1 && strpos((string) $t['next_step'], ' · Question to Project Manager: task #' . $tb . ' (Write the plan, Project Manager) stopped: run it again with what it needs, change it, or withdraw it?') !== false, $t);
 $ok('(d) through the one applier: an Applied question line, once', $lines($b, 'Applied (code, the system): question: task #' . $tb . ' stops:%') === 1);
-$ok('(d) no new task: only the task itself was added, no "Resolve task" chain', (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n0 + 1 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE 'Resolve task #%'")->fetchColumn() === 0);
+$ok('(d) no new task: only the task itself and its one decide task were added, no "Resolve task" chain', (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n0 + 2 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE '" . SupportRun::DECIDE_STOP_PREFIX . $tb . ":%'")->fetchColumn() === 1 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE 'Resolve task #%'")->fetchColumn() === 0);
 $R::$sender = function (string $ev, array $p) use (&$calls): string { $calls[] = $p; return ''; };
 $calls = []; $R::watchdog($pdo); $R::sweep($pdo);
-$ok('(d) nothing re-hands it: the watchdog and the sweep leave a No-go that asked its question for its owner', $task($tb)['status'] === 'No-go' && !$calls && $lines($b, 'Applied (code, the system): question: task #' . $tb . '%') === 1, [$task($tb), $calls]);
+$ok('(d) nothing re-hands it: the watchdog and the sweep leave a No-go that asked its question for its owner', $task($tb)['status'] === 'No-go' && !$mine($tb) && $lines($b, 'Applied (code, the system): question: task #' . $tb . '%') === 1, [$task($tb), $calls]);
 // a result's nogo, twice: the same rule
 $c = $mk('Nogo twice'); $tc = $S::addTask($pdo, $c, 'Find the cause', 'task', 'Support agent', 'test'); $n1 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn();
 $move(['task' => $tc, 'ticket' => $c, 'event' => 'result', 'outcome' => 'nogo', 'evidence' => 'the log it names is not in the packet', 'session' => 'st-c1']);
 $ok('(d) a result\'s nogo runs it once more', $task($tc)['status'] === 'Queued' && (int) $task($tc)['tries'] === 1, $task($tc));
 $move(['task' => $tc, 'ticket' => $c, 'event' => 'result', 'outcome' => 'nogo', 'evidence' => 'still not in the packet', 'session' => 'st-c2']);
-$ok('(d) a second nogo: one question, no new task', $task($tc)['status'] === 'No-go' && strpos((string) $task($tc)['next_step'], ' · Question to Project Manager: ') !== false && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n1, $task($tc));
+$ok('(d) a second nogo: one question, no new task', $task($tc)['status'] === 'No-go' && strpos((string) $task($tc)['next_step'], ' · Question to Project Manager: ') !== false && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n1 + 1, $task($tc));
 // a result's question: one question to its named owner, no task
 $tq = $S::addTask($pdo, $c, 'Reply to the requester', 'task', 'Support agent', 'test'); $n2 = (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn();
 $move(['task' => $tq, 'ticket' => $c, 'event' => 'result', 'outcome' => 'question', 'evidence' => 'two pages fit the request', 'to' => 'Customer Support Lead', 'question' => 'Which page is meant?', 'session' => 'st-q']);
@@ -116,7 +118,7 @@ $ok('(d) timed out twice: one question, nothing sent, no task', $task($tb)['stat
 // ---- (e) the clock never changes tier ------------------------------------------------------------------------------------------------------
 $back = function (int $id, int $min) use ($pdo) { $at = gmdate('Y-m-d H:i:s', time() - $min * 60); $pdo->exec("UPDATE support_tickets SET status_at = '$at' WHERE id = $id"); $pdo->exec("UPDATE support_thread SET at = '$at' WHERE ticket_id = $id"); $pdo->exec("UPDATE support_tasks SET at = '$at', done_at = IF(done_at IS NULL, NULL, '$at') WHERE ticket_id = $id"); };
 $to = function (int $id, string $st) use ($S, $pdo) { $S::apply($pdo, $id, 'picked_up', ['owner' => 'Walker', 'reason' => 'step'], 'Walker'); };
-$idle = function (int $id) use ($pdo) { $pdo->exec("UPDATE support_tasks SET status = 'No-go', call_id = '', next_step = 'Question to Project Manager: test (it waits for its answer)' WHERE ticket_id = $id AND status IN ('Queued', 'Running')"); };   // #2385: waiting on a person, no call under way (a sent call is work: SupportQueue::working)
+$idle = function (int $id) use ($pdo) { $pdo->exec("UPDATE support_tasks SET status = 'No-go', call_id = '', next_step = 'Question to CEO: test (it waits for its answer)' WHERE ticket_id = $id AND status IN ('Queued', 'Running')"); };   // #2385: waiting on a person, no call under way (a sent call is work: SupportQueue::working)
 $e = $mk('Urgent, late', 2, 2); $to($e, 'Diagnosing'); $back($e, 61); $idle($e);
 $S::tick($pdo); $k = $S::ticket($pdo, $e);
 $ok('(e) past its time allowed: Escalated, priority Urgent → Critical, the tier stays II', (string) $k['status'] === 'Escalated' && (int) $k['priority'] === 1 && (int) $k['tier'] === 2, $k);

@@ -21,6 +21,7 @@ $page = function (int $id) use ($pdo, $S) { return tv_support_ticket_page($pdo, 
 
 $id = $S::open($pdo, ['channel' => 'Customer', 'category' => 'Question', 'area' => 'local/listings', 'subject' => "Where do I change my listing's hours? <b>x</b>", 'request' => "I can't find it.\nLine <script>alert(1)</script>", 'sent_by' => 'User 4821', 'priority' => 2, 'tier' => 2], 'Code');
 foreach (['Confirm which listing and page', 'Find the page that edits opening hours', 'Ask the member for the listing\'s name', 'Reply with the steps', 'Add the steps to the FAQ'] as $i => $task) { $tk = $S::addTask($pdo, $id, $task, 'reply', 'Support agent', 'Support agent'); if ($i < 2) $S::taskDone($pdo, $tk, 'seen', 'Support agent'); }
+$pdo->exec("DELETE FROM support_tasks WHERE action = 'decide' AND task LIKE 'Decide the stopped task #%'");   // sm-stopped-question-runner: the tasks above stop here only because no runner is set in this test; their decide tasks' rows are not what it draws
 $S::apply($pdo, $id, 'picked_up', ['owner' => 'Support agent'], 'Code'); $S::apply($pdo, $id, 'cause_found', [], 'Support agent'); $S::apply($pdo, $id, 'tasks_set', [], 'Support agent');
 $S::apply($pdo, $id, 'pend', ['kind' => 'requester', 'detail' => 'Asked for the listing\'s name'], 'Support agent');
 $h = $page($id); file_put_contents("$out/ticket.html", $shell($h));

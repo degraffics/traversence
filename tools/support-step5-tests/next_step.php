@@ -31,7 +31,8 @@ $R::$sender = function (string $ev, array $p) use (&$sent, &$down): string { if 
 $R::$runnerState = function (string $file) use (&$state): ?string { return $state; };
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 $verifies = function () use (&$sent) { return array_values(array_filter($sent, fn ($s) => $s[0] === 'support-verify')); };
-$tasksSent = function () use (&$sent) { return array_values(array_filter($sent, fn ($s) => $s[0] === 'support-task')); };
+$tasksSent = function () use (&$sent) { return array_values(array_filter($sent, fn ($s) => $s[0] === 'support-task' && strpos((string) ($s[1]['brief'] ?? ''), SupportRun::DECIDE_STOP_PREFIX) === false)); };   // sm-stopped-question-runner: a stopped task's decide task is its own run (no_dead_ends.php §13)
+if (property_exists('SupportRun', 'capSeam')) SupportRun::$capSeam = 1000;   // those decide tasks' runs, never started here, would hold the six places: this test is about something else (run_cap.php is the cap's)
 $tk = fn (int $id) => $S::ticket($pdo, $id);
 $tasks = fn (int $id) => $pdo->query("SELECT * FROM support_tasks WHERE ticket_id = $id ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 $readers = fn (int $id) => array_values(array_filter($tasks($id), fn ($k) => strpos((string) $k['task'], 'Read Done-when item ') === 0));

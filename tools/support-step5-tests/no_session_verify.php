@@ -28,7 +28,7 @@ $pf = $app . '/data/support-paused.json'; $kept = is_file($pf) ? (string) file_g
 SupportQueue::reset(); $S::ensure($pdo);
 
 $sent = []; $down = false;
-$R::$sender = function (string $ev, array $p) use (&$sent, &$down): string { if ($down) return 'GitHub said 500.'; $sent[] = [$ev, $p]; return ''; };
+$R::$sender = function (string $ev, array $p) use (&$sent, &$down): string { if ($down && strpos((string) ($p['brief'] ?? ''), SupportRun::DECIDE_STOP_PREFIX) === false) return 'GitHub said 500.'; $sent[] = [$ev, $p]; return ''; };   // sm-stopped-question-runner: a stop task's decide task is sent (this test is about Verify's stop; what a decide task's own stop does is no_dead_ends.php §13's)
 $R::$runnerState = fn (string $file): ?string => 'active';
 $R::$replySender = fn ($p, $t, $title, $body, $thing) => ['pulse' => 'delivered', 'email' => 'held', 'detail' => 'quiet hours (test)'];   // #2393: the Reply step's runner drafts it at the Go; held here, so these cases deliver it by hand as before (the drafted reply's own cases: reply_step.php)
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];

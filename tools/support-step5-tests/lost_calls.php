@@ -1,7 +1,7 @@
 <?php
 // Jason, 2026-12-23: tasks sent to a session whose run never recorded a result stayed Working for 3.5 days. #2263 A2: SupportRun::lostCalls finds
 // a call older than LOST_CALL_MIN that never confirmed its start (Queued) or never returned (Running): a timeout, the stop rule's. It runs again
-// once at most (a new call), then stops with ONE question to the Project Manager, and no task is made. Real SupportQueue/SupportRun on MariaDB.
+// once at most (a new call), then stops with ONE question to the Project Manager, and no task is made but its one runner, the decide task. Real SupportQueue/SupportRun on MariaDB.
 //   MYSQL_TEST_DSN=… php lost_calls.php <site root>/app
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $fails = 0; $n = 0;
@@ -28,6 +28,7 @@ $r = SupportRun::lostCalls($pdo);
 $ok('a call 4 days old with no result is a timeout: it runs once more (a new call, Queued until its start is confirmed), said on the thread', $r === 1 && count($calls) === 1 && $st()['status'] === 'Queued' && (int) $st()['tries'] === 1 && $st()['call_id'] !== '' && strpos((string) $st()['next_step'], 'Queued: sent to its session') === 0, [$r, $st(), count($calls)]);
 $set('st-' . $tid . '-' . gmdate('ymdHis', time() - 4 * 86400), 'Queued'); $calls = [];
 $r = SupportRun::lostCalls($pdo);
-$ok('the retry\'s run never confirmed its start either: it is not sent a third time; it stops with ONE question to the Project Manager and no task is made', $r === 1 && !$calls && $st()['status'] === 'No-go' && strpos((string) $st()['next_step'], 'No-go: timed out: call st-' . $tid . '-') === 0 && strpos((string) $st()['next_step'], 'its run never confirmed its start') !== false && strpos((string) $st()['next_step'], ' · Question to Project Manager: ') !== false && $tasks() === $n0, [$st(), $calls, $tasks(), $n0]);
+// sm-stopped-question-runner (move 3454): the one task made is its question's runner, the Project Manager's decide task (no_dead_ends.php §13)
+$ok('the retry\'s run never confirmed its start either: it is not sent a third time; it stops with ONE question to the Project Manager and no task is made but its decide task', $r === 1 && !array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === $tid) && $st()['status'] === 'No-go' && strpos((string) $st()['next_step'], 'No-go: timed out: call st-' . $tid . '-') === 0 && strpos((string) $st()['next_step'], 'its run never confirmed its start') !== false && strpos((string) $st()['next_step'], ' · Question to Project Manager: ') !== false && $tasks() === $n0 + 1 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE task LIKE '" . SupportRun::DECIDE_STOP_PREFIX . $tid . ":%'")->fetchColumn() === 1, [$st(), $calls, $tasks(), $n0]);
 $ok('a stopped task is not timed out again', SupportRun::lostCalls($pdo) === 0 && $st()['status'] === 'No-go');
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);
