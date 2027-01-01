@@ -33590,6 +33590,22 @@
    "evidence": "Builder (CTO) starts: sandbox for release-send's named tests (own PID/net/mount namespaces, process group killed, no egress, only the test DB relayed, mirror hidden), with workflow tests.",
    "key": "sm-release-test-sandbox",
    "at": "2027-01-01T06:07:47Z"
+  },
+  {
+   "n": 2542,
+   "task": 1801,
+   "ticket": 187,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #777's two lines are ADR check Go (already set, faq.md) and duplicate check No-go (five possible duplicates, -00106/108/129/131/133). I could not open those five tickets' bodies here (only their numbers are in releases/support-numbers.json), so I can't confirm they are the same job and won't close this as a duplicate on a guess. Task #778 already found the cause: job rel-st764-261225145406 (batch msgbatch_016knby3xbUZvUgxxmvTM8cM) answered with the allowed one-line CANNOT, not FILE/RELEASE blocks, because tools/release-gate-tests/test_markdelivery_migration.php (needs a require_once DocsRepo.php at line 14) was not in its file list. That is a job-input gap, not a site failure. Choice: Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job input gap: the release job was not given tools/release-gate-tests/test_markdelivery_migration.php, so it answered CANNOT (no FILE/RELEASE blocks). Fix: re-request with that file in --files, or make the one-line test repair (add require_once DocsRepo.php to its strip list, line 14) in a session. Possible duplicates -00106/108/129/131/133 to be merged from Related tickets once confirmed."
+    }
+   ],
+   "session": "st-1801-270101060440"
   }
  ]
 }
