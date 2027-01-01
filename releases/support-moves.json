@@ -42336,6 +42336,18 @@
    "verdict": "go",
    "sha": "de8bedd993c7f40f96cbef9fad485e47f0e709012b2da7656b5d3539fda03507",
    "at": "2027-01-01T09:42:14Z"
+  },
+  {
+   "n": 3182,
+   "event": "record",
+   "kind": "result",
+   "note": "Verify (CTO 3062), live read numbers only, release #954: /admin/nations.php?held=1 at 1280 and 390 and /admin/nations.php read as the test Executive (run 53119362107) and the test Founder (run 53120185269): every page shows 'Staff only' (PASS), none shows the held view (heading, Undo, rows, rollback count: FAIL; no 403/500 text). First run 53118491589: the same. So the Undo page can't be verified with the test logins: nations.php's own gate (Journeys::staffCan content, unchanged since before #510) refuses both, before the new view. Needs: a content-role test login, or the Project Manager's call on whether the test Executive should pass nations.php's gate (R14: access through Access::can). Nothing changed on the site.",
+   "role": "CTO",
+   "session": "session_01CXLi5gqXGWcx1DvnNPv5ja",
+   "links": [],
+   "evidence": "Verify (CTO 3062), live read numbers only, release #954: /admin/nations.php?held=1 at 1280 and 390 and /admin/nations.php read as the test Executive (run 53119362107) and the test Founder (run 53120185269): every page shows 'Staff only' (PASS), none shows the held view (heading, Undo, rows, rollback count: FAIL; no 403/500 text). First run 53118491589: the same. So the Undo page can't be verified with the test logins: nations.php's own gate (Journeys::staffCan content, unchanged since before #510) refuses both, before the new view. Needs: a content-role test login, or the Project Manager's call on whether the test Executive should pass nations.php's gate (R14: access through Access::can). Nothing changed on the site.",
+   "key": "sm-nations-guard-2",
+   "at": "2027-01-01T09:42:19Z"
   }
  ]
 }
