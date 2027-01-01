@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T18:40:46.653Z",
+ "at": "2027-01-01T19:51:20.906Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -6652,7 +6652,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/release-watch-tests: with 41+ checked live releases a new one is still byte-checked; a byte check records an outcome on each ticket its release names; a first mismatch an hour late asks one more sync, not a ticket. On live after Live: sw:483..sw:515 reach 'checked' (or a named mismatch), and #42 reaches Done (control_log 'Task #42 done').",
-   "session": "",
+   "session": "PM task call (921-270101184807)",
    "returned": "",
    "help": [
     "Help request: task call 921-261212000519 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -6687,7 +6687,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "tools/queue-dispatch-tests draftcheck tests: '- none' parses to no question; a guessed-API, moved-file or unanswered-mirror check records 'redraft', is redrafted at once and failedChecks stays 0; two real questions still escalate; the redraft after a moved file tells the model the file is carried fresh. On live after Live: no new 'Help request (escalation): … draft checks' whose counted checks are of those kinds.",
-   "session": "",
+   "session": "PM task call (924-270101184802)",
    "returned": "",
    "help": [
     "Help request: task call 924-261212000223 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -9944,7 +9944,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -10479,7 +10479,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -21540,7 +21540,7 @@
    "item": "Alarm: The Work queue's drain stays down",
    "what": "Alarm: The Work queue's drain stays down",
    "was": "task",
-   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (4 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
+   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (5 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
    "source": "The system: an alarm (dispatch:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21557,7 +21557,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -21568,6 +21568,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2676,
+   "at_utc": "2027-01-01T18:44:28Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 18:40 UTC: a new ticket #2675) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 317 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://git",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -22009,8 +22042,44 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 109,
+   "count": 114,
    "last_day": [
+    {
+     "record": 49005,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:46 UTC · A fetched batch answer (Jan 1, 19:37 UTC) not applied: no file…"
+    },
+    {
+     "record": 48998,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:28 UTC · A fetched batch answer (Jan 1, 19:22 UTC) not applied: no file…"
+    },
+    {
+     "record": 48988,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:19 UTC · A fetched batch answer (Jan 1, 19:14 UTC) not applied: no file…"
+    },
+    {
+     "record": 48980,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:10 UTC · A fetched batch answer (Jan 1, 19:05 UTC) not applied: no file…"
+    },
+    {
+     "record": 48968,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:59 UTC · A fetched batch answer (Jan 1, 18:51 UTC) not applied: no file…"
+    },
+    {
+     "record": 48913,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:44 UTC · A fetched batch answer (Jan 1, 18:36 UTC) not applied: no file…"
+    },
     {
      "record": 48900,
      "ticket": 2263,
@@ -22094,42 +22163,6 @@
      "ticket": 82,
      "kind": "incident",
      "words": "0182: ticket #82 · task #82 · 2027-01-01 17:26 UTC · No activity for 6 hours at Building (Priority 2: its stall time is…"
-    },
-    {
-     "record": 48609,
-     "ticket": 1033,
-     "kind": "incident",
-     "words": "R6: PM task call (1033-270101052620) · task #1033 · 2027-01-01 17:26 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 48608,
-     "ticket": 1033,
-     "kind": "incident",
-     "words": "0182: ticket #1033 · task #1033 · 2027-01-01 17:26 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 48607,
-     "ticket": 711,
-     "kind": "incident",
-     "words": "R6: PM task call (711-270101052623) · task #711 · 2027-01-01 17:26 UTC · claim held with no sign of work since Jan 1, 0…"
-    },
-    {
-     "record": 48593,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 17:19 UTC · A fetched batch answer (Jan 1, 17:10 UTC) not applied: no file…"
-    },
-    {
-     "record": 48585,
-     "ticket": 2334,
-     "kind": "incident",
-     "words": "0182: ticket #2334 · task #2334 · 2027-01-01 17:10 UTC · A fetched batch answer (Jan 1, 17:03 UTC) not applied: no file…"
-    },
-    {
-     "record": 48575,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 17:03 UTC · A fetched batch answer (Jan 1, 16:58 UTC) not applied: no file…"
     }
    ]
   },
@@ -22162,13 +22195,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4878,
+   "agent": 4950,
    "escalation": 0,
    "substitution": 1719,
-   "person": 600,
+   "person": 601,
    "governance": 0
   },
-  "agent_share": 0.739,
+  "agent_share": 0.742,
   "days": [
    {
     "day": "2026-12-19",
@@ -22276,10 +22309,10 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 833,
+    "agent": 905,
     "escalation": 0,
     "substitution": 0,
-    "person": 34,
+    "person": 35,
     "governance": 0
    }
   ],
@@ -22353,7 +22386,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 437,
-    "person": 118,
+    "person": 119,
     "governance": 0
    },
    {
@@ -22374,7 +22407,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1875,
+    "agent": 1921,
     "escalation": 0,
     "substitution": 1124,
     "person": 346,
@@ -22406,7 +22439,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1516,
+    "agent": 1538,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22414,7 +22447,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 419,
+    "agent": 423,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23360,6 +23393,15 @@
    },
    {
     "day": "2027-01-01",
+    "role": "Editorial Director",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
     "role": "Guard rails",
     "agent": 17,
     "escalation": 0,
@@ -23370,7 +23412,7 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 588,
+    "agent": 634,
     "escalation": 0,
     "substitution": 0,
     "person": 28,
@@ -23397,7 +23439,7 @@
    {
     "day": "2027-01-01",
     "role": "result vs time (#2067)",
-    "agent": 146,
+    "agent": 168,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23406,7 +23448,7 @@
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 74,
+    "agent": 78,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23593,7 +23635,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 392,
+  "planning": 393,
   "briefs_being_completed": 10,
   "building": 7,
   "implementation": 0,
