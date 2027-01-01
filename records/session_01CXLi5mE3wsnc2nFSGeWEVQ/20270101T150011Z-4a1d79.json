@@ -1,0 +1,26 @@
+{
+ "id": "20270101T150011Z-4a1d79",
+ "session": "session_01CXLi5mE3wsnc2nFSGeWEVQ",
+ "at": "2027-01-01T15:00:11Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "result",
+  "--key",
+  "sm-agent-job-split",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5mE3wsnc2nFSGeWEVQ",
+  "--context",
+  "185",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3164",
+  "--note",
+  "Release 1 built. Guard-rail PR #3164 at head 4fe1c67c548d9b0a169da84d78ca01cf5f831452, per the CTO's Go 3609. Agent jobs now hold contents: read only: support-task task, pm-run triage and review, and the plan group's agent (pm-run-plan.yml, called per group with max-parallel 1). They have no id-token/actions/pull-requests write, no persisted credential, and claude-code-action runs on the read-only github_token. Records leave as requests (records.py 'out'). Pusher jobs of our code (triage-land, review-land, plan-land, support-task land) fold them with records_fold.py --from-dir --allow: records.SCHEMA plus a per-job allow list, records.LANDS, one commit per move, refusals recorded on the ticket, and run names taken from the pusher's environment. Verdict and review checks and the plan-pool commit moved to the pushers. SCHEMA gains run_record.py record and the done form. The #3155 loop guard is unchanged. Tests: test_agent_job_split 7 OK (the agent jobs hold no write; seven bad requests refused; records land as today, in order, safe twice). All tools/workflow-tests pass except refusal_reasons_test, which timed out at 900 s with no output. Also OK: checkout, claims, pm-run, pm-task and sealed-upload tests. Not proven until the first runs: claude-code-action with a read-only token, and the matrix over a reusable workflow. Release 2 (pm-task task, pm-run deliver, under the CTO's bundle condition) is for a fresh session. Handoff: handoffs/sm-agent-job-split.md."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mE3wsnc2nFSGeWEVQ"
+ },
+ "msg": "Support move: result record (session_01CXLi5mE3wsnc2nFSGeWEVQ)"
+}
