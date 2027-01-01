@@ -23983,6 +23983,20 @@
    "evidence": "Built r3f (handover place-funnel-r3f, zip dfd56bee, PR #3111) on Sync 2027-01-01 00:02 UTC. Plan carried out: (1) every single-row read in ZoneSuggester goes through one()/cell(), which close the cursor (30 sites); PlaceCleanup 3 and PlaceResolver 3 close inline; (2) namesGiven(): a task with no '<address> = <name>' line keeps zone_naming.refused (the CTO's 1722 advisory, move 1742). Tests on mirror aacfe3a with the zip laid over: zone-guard 252 ok (7 new; 4 fail on the live copy), zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed; the same under Xdebug 3.2 develop mode. Preflight passed. No staff-facing words changed. What the system learned: the data API's rows list carries only _pk/_label/_status/_updated, so an expect pattern on another column passes on nothing; count with column=value and read total.",
    "ticket": 409,
    "at": "2027-01-01T00:24:58Z"
+  },
+  {
+   "n": 1794,
+   "event": "record",
+   "kind": "result",
+   "note": "Live read first (live-read.yml rows, table geo_hubs, numbers only; each run's log deleted by live_read_words.py): geo_hubs holds 15 rows, 0 with role 'zone' (filter role=zone: total 0). No zone is in use on live, so no live zone address holds a nation's word and nothing needs planning with the Privacy & 0066 Guard now. A zone-guard test pins the fail-closed line for a zone in use whose address holds a nation's word: slug '' and name '', 'the address holds a nation's name (Navajo Nation): a nation's land is shown as its own, never inside a zone's name or address'. It ships on #409's PR #3111 (zip dfd56bee). If an adopted zone ever holds one, the Guard decides how it gets named (e.g. a new address through the 301 forwarding), as move 1746 says.",
+   "role": "CTO",
+   "session": "session_01CXLi5mEcSWgTceNep6HNcn",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3111"
+   ],
+   "evidence": "Live read first (live-read.yml rows, table geo_hubs, numbers only; each run's log deleted by live_read_words.py): geo_hubs holds 15 rows, 0 with role 'zone' (filter role=zone: total 0). No zone is in use on live, so no live zone address holds a nation's word and nothing needs planning with the Privacy & 0066 Guard now. A zone-guard test pins the fail-closed line for a zone in use whose address holds a nation's word: slug '' and name '', 'the address holds a nation's name (Navajo Nation): a nation's land is shown as its own, never inside a zone's name or address'. It ships on #409's PR #3111 (zip dfd56bee). If an adopted zone ever holds one, the Guard decides how it gets named (e.g. a new address through the 301 forwarding), as move 1746 says.",
+   "ticket": 413,
+   "at": "2027-01-01T00:25:01Z"
   }
  ]
 }
