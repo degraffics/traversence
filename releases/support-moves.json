@@ -59147,6 +59147,16 @@
    "run": "53186013229",
    "evidence": "Actions run 53186013229 started (call st-3383-270101191224)",
    "session": "st-3383-270101191224"
+  },
+  {
+   "n": 4416,
+   "task": 2621,
+   "ticket": 543,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from source. Ticket 12's task #2610 (build job rel-st2610-270101092308) answered CANNOT because SupportRun::sendBuildJob (app/lib/SupportRun.php ~1546) gives the Batch job live files only up to 150000 bytes in total. The task names app/lib/TaskCall.php, which is 310232 bytes, so it was left out as 'not given: the job is at its size limit; say CANNOT if you need it'. The job obeyed and answered CANNOT. Before the fix, onBuildAnswer treated that as a failure: buildFailed re-sent the same packet once, got the same CANNOT, and opened this System ticket (build-job-st2610). The cause is the packet (file over the size cap), not the release job, ReleaseJob::cannot or tools/batch/release_job.py, which state the CANNOT rule correctly. The machinery side is already fixed in main: SupportRun::onBuildAnswer now stops a CANNOT at once with its one question on the task's own ticket (sm-incoming-new-family, support #568), with no re-send and no System ticket. What is left is ticket 12's own task: it cannot be built from a 310 KB whole file. It needs a smaller target (split the change or name only the functions), a session build, or an excerpt packet (DraftCheck excerpts). Limits of this read: pm-task.yml, r6h_2067_db.php, release_job.py and decision 0184 were not carried in the packet, so I read release_job.py and the app files from the repo and mirror, and did not run r6h_2067_db.php. Nothing on the site was changed.",
+   "actions": [],
+   "session": "st-2621-270101190838"
   }
  ]
 }
