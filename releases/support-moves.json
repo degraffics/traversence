@@ -26291,6 +26291,16 @@
    "run": "53075359523",
    "evidence": "Actions run 53075359523 started (call st-1152-270101022258)",
    "session": "st-1152-270101022258"
+  },
+  {
+   "n": 1971,
+   "task": 1154,
+   "ticket": 296,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 454-line thread, 2 earlier results), decisions/0184 and the source. Cause: this is a code-raised System Alert from SiteShare::afterMoves (#2534; handoffs/2534-build.md, handoffs/2534-release/files/SiteShare.php, 0140 FAQ entry). It fires once per kind of step when a session move with a session id lands on a ticket that isn't machinery work (0184 \u00a78, move 22459). Here the step kind is 'record decision', meaning a 'support_move.py record decision' move, which support_move.py supports (RECORD_KINDS, line 275). First trigger: move 489 by session_01CXLi5hGiKqAZHjw8avKjVP on TRV-20261226-00089. The thread has since appended about 440 'Another session move' lines for the same kind, the latest being moves 1946 and 1960 on TRV-20261231-00032 and -00037 (status Diagnosing, area config/workflows). So sessions still record gate decisions by hand, and the site has no code path that records them itself. Tier and priority stay at the provisional 1 and 3 (nothing defaulted silently). Task #1153's duplicate check flagged TRV-20261226-00093, -00097, TRV-20261230-00010, -00018 and -00021 as possible duplicates, which are likely sibling alerts for other hand-made step kinds. Nothing was changed on the site.",
+   "actions": [],
+   "session": "st-1154-270101022259"
   }
  ]
 }
