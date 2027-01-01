@@ -57205,6 +57205,22 @@
    "run": "53179537598",
    "evidence": "Actions run 53179537598 started (call st-3303-270101181924)",
    "session": "st-3303-270101181924"
+  },
+  {
+   "n": 4279,
+   "task": 3297,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: stale build tasks #1695/#2797 failed because the fix is not PHP and already merged. Verified: e3fed4e3d is an ancestor of main; python3 tools/workflow-tests/gates_test.py: Ran 21 tests, OK (incl. test_no_record_on_this_zip_names_no_other_zips_move). Done-when met.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II decision: the stopped build tasks #1695 and #2797 are stale (the fix is Python, already in main via PR #3084, e3fed4e3d, tested). They are not run again; the fix stands and the ticket goes on to Verifying. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a71; tools/workflow-tests/gates_test.py"
+    }
+   ],
+   "session": "st-3297-270101181609"
   }
  ]
 }
