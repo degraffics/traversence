@@ -26748,6 +26748,28 @@
    "evidence": "Read research/ai-results/site-build-rel-st1242-261229231502 (batch msgbatch_01HxG1tKKDc116iFgBEYZWiM) and -261228171637: both ended end_turn, not blank, 147/277 output tokens, answer is a one-line 'CANNOT' (release_job.py's SYSTEM rule), which the apply step treats as no release. Cause: the job for task #1242 (TRV-20261225-00120, 'Fix the cause: the crawler assigns only Open hubs') was sent with no source files and a plan about a different change (release 2 of the support-queue list: SupportQueue.php, support-console.php, design/mockups/2487/build-notes.md), so the title and plan contradict and the model refused. Not a bug in release_job.py or the Batch lane; a re-send cannot fix it. Next: re-run #1242 on TRV-20261225-00120 only after its plan names the real files for the crawler Open-hubs fix and they are passed in --files, or fix the plan/title mismatch there. Related tickets already flagged as possible duplicates: TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017.",
    "actions": [],
    "session": "st-1287-270101023417"
+  },
+  {
+   "n": 2009,
+   "task": 1185,
+   "ticket": 302,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: category Alert and area dashboard/support follow from a System-raised failure (0184 \u00a71). Task 1184 shows the refusal was the queue rightly rejecting a stale call's result (task #1177 re-queued onto call 231502 while 214501 was still running). No harm to a visitor or to money, and no data lost, so priority 3 and tier 1 stand. The Done-when was empty, so I set one. The duplicate check flagged TRV-20261225-00137 and TRV-20261226-00099; I did not read them, so the merge is left to a later task.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1177 on TRV-20261218-00005 has its result recorded from its current call, and this ticket is merged into or closed against its duplicate.",
+     "cite": "task 1184 result; decisions/0184 \u00a71"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1185,
+     "evidence": "Category Alert, area dashboard/support, priority 3 and tier 1 confirmed from the thread and task 1184."
+    }
+   ],
+   "session": "st-1185-270101023413"
   }
  ]
 }
