@@ -1,0 +1,190 @@
+{
+ "ticket": 390,
+ "release": "ba-screen-fold",
+ "checked_against": "degraffics/traverse-3way-sync main 9fdb91c (Sync: 2027-01-01 04:27 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "config/releases"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/sections.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/ba-screens.php"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/control-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/BeforeAfter.php:verdict"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/BeforeAfter.php:advance"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/BeforeAfter.php:screens"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/BeforeAfter.php:screen"
+  },
+  {
+   "kind": "table",
+   "name": "site_releases"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "site_releases",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "file",
+   "name": "app/storage/ba-screens/<id>-fold.json",
+   "access": "write",
+   "where": "zip"
+  }
+ ],
+ "reuse": [
+  "app/lib/BeforeAfter.php:verdict",
+  "app/lib/BeforeAfter.php:screens",
+  "app/lib/BeforeAfter.php:screensFile",
+  "app/admin/ba-screens.php:tv_ba_screens",
+  "app/admin/ba-screens.php:tv_ba_screens_for_zip"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/BeforeAfter.php:keepFold",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "BeforeAfter::screen",
+     "keepScreens",
+     "screens_sealed",
+     "ba-screens"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "sync-app/lib/BeforeAfter.php:235",
+     "sync-app/lib/BeforeAfter.php:584",
+     "sync-app/admin/sections.php:2232",
+     "sync-app/admin/control-console.php:1697",
+     "sync-storage/admin/api.php:570",
+     "tools/page-audit/ba_public.py:131"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/BeforeAfter.php:fold",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "BeforeAfter::screen",
+     "keepScreens",
+     "screens_sealed",
+     "ba-screens"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "sync-app/lib/BeforeAfter.php:235",
+     "sync-app/lib/BeforeAfter.php:584",
+     "sync-app/admin/sections.php:2232",
+     "sync-app/admin/control-console.php:1697",
+     "sync-storage/admin/api.php:570",
+     "tools/page-audit/ba_public.py:131"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/BeforeAfter.php:foldOf",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "BeforeAfter::screen",
+     "keepScreens",
+     "screens_sealed",
+     "ba-screens"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "sync-app/lib/BeforeAfter.php:235",
+     "sync-app/lib/BeforeAfter.php:584",
+     "sync-app/admin/sections.php:2232",
+     "sync-app/admin/control-console.php:1697",
+     "sync-storage/admin/api.php:570",
+     "tools/page-audit/ba_public.py:131"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/BeforeAfter.php:screenHeld",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "BeforeAfter::screen",
+     "keepScreens",
+     "screens_sealed",
+     "ba-screens"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "sync-app/lib/BeforeAfter.php:235",
+     "sync-app/lib/BeforeAfter.php:584",
+     "sync-app/admin/sections.php:2232",
+     "sync-app/admin/control-console.php:1697",
+     "sync-storage/admin/api.php:570",
+     "tools/page-audit/ba_public.py:131"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/releases",
+   "account": "executive",
+   "width": 1280,
+   "element": "a release card checked after 2026-12-31 18:24 UTC",
+   "expected": "Before and after: passed · N views compared · no problems. N screens at 1280 and 390 are in the run's sealed record, for signed-in staff (open the run).",
+   "stage": "Verify",
+   "tool": "live-read:pages"
+  },
+  {
+   "page": "/admin/config/releases",
+   "account": "executive",
+   "width": 390,
+   "element": "the same line",
+   "expected": "the same words, no sideways scroll, no empty box or broken image",
+   "stage": "Verify",
+   "tool": "live-read:pages"
+  }
+ ]
+}
