@@ -55617,6 +55617,16 @@
    "run": "53174115398",
    "evidence": "Actions run 53174115398 started (call st-3241-270101173451)",
    "session": "st-3241-270101173451"
+  },
+  {
+   "n": 4156,
+   "task": 3211,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Precondition not met: the sliced-file build (task #3210, release job rel-st3210-270101173006) is still running at the Batch service, not live. Checked at 17:3x UTC on latest origin/main and the live mirror: no SLICE rule in app/data/release-job-system.txt or tools/batch/release_job.py (0 matches), tools/support-step5-tests/build_slices.php does not exist. Re-running #2263 now would fail the same way (SupportRun.php not given). Re-run after #3210 is Live and build_slices.php/test_release_job.php PASS; the re-run text must name app/lib/SupportRun.php::onBuildAnswer,buildFailed and app/lib/SupportQueue.php::inbound,ticket,apply.",
+   "actions": [],
+   "session": "st-3211-270101173035"
   }
  ]
 }
