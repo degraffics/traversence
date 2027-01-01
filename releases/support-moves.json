@@ -57506,6 +57506,22 @@
    "run": "53180442573",
    "evidence": "Actions run 53180442573 started (call st-3312-270101182642)",
    "session": "st-3312-270101182642"
+  },
+  {
+   "n": 4300,
+   "task": 3309,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3306 'Fix the cause' got a No-go (CANNOT): the fault is in Python tooling merge_reviewed.py, already fixed in main by PR #3084 (e3fed4e3d, Release & QA Go 2026-12-31 15:21, test_no_ticket_is_told_once_per_head_and_names_what_to_add). Ruling of #3296 already says no rebuild. Same packet gets the same answer, so a re-run would repeat the No-go; escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3306 (Fix the cause) is obsolete: the fix is already in main (PR #3084, Release & QA Go) and the build job returns CANNOT for the same packet; a re-run would repeat it. Needs a higher tier to close the ticket on the existing fix or withdraw the task."
+    }
+   ],
+   "session": "st-3309-270101182323"
   }
  ]
 }
