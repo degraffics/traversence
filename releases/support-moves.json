@@ -34066,6 +34066,23 @@
    "run": "53099891706",
    "evidence": "Actions run 53099891706 started (call st-2192-270101062058)",
    "session": "st-2192-270101062058"
+  },
+  {
+   "n": 2578,
+   "task": 2162,
+   "ticket": 187,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL 'no migration still marked' (and the other markDelivery checks); warning: require_once tools/release-gate-tests/DocsRepo.php missing, from the eval'd ReleaseWatch::markDelivery (ReleaseWatch.php line 379). Scope: ONE file, tools/release-gate-tests/test_markdelivery_migration.php, line 14: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip array beside the Database.php and Releases.php entries (the test defines its own DocsRepo stub after the eval). No site code changes (app/lib/ReleaseWatch.php already skips app/migrations/ and requires matched>=1). Tests: rerun that same test with $SITE_APP; every line ok, exit 0; it must still fail if markDelivery stops skipping app/migrations or requiring matched>=1. Why tasks #2161 failed twice: the release job was never given the test file (its --files list), so it answered CANNOT; re-requesting must pass that file, or a session builds the one-line edit.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php has the DocsRepo.php require_once in its line-14 strip list; php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP prints ok for every check and exits 0; it is sent as a one-file release for this ticket and live; no site code (app/lib/ReleaseWatch.php) is changed.",
+     "cite": "task #2152 plan and the test run on this ticket"
+    }
+   ],
+   "session": "st-2162-270101061218"
   }
  ]
 }
