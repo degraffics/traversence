@@ -29339,6 +29339,16 @@
    "evidence": "Read the two batch answers (research/ai-results/site-build-rel-st1480-261231014954 and -270101015848, cost.json + .md). Both jobs ended stop_reason=end_turn, blank=[]: the model answered a one-line 'CANNOT:' (release_job.py SYSTEM's own escape), not a release, so no files/release.json were parsed and the batch counted as 'no release'. Cause of each CANNOT (same both times): the job's packet was built for the wrong work: task #1480 is 'the crawler assigns only Open hubs' (TRV-20261225-00125), but the packet carried support-queue release 7 (reply/drafts) plans, with only support-console.php and website/api/support.php; SupportQueue.php (at the job size limit) and app/admin/support-ticket-console.php were not supplied, and the stated build task was withdrawn in the plans. Not a fault in release_job.py's prompt (CANNOT is its designed answer); the fault is the packet/plan selection for task #1480 and the lane treating CANNOT as an unhandled blank, so the retry resent the identical packet and failed identically. Fix: re-run #1480 from TRV-20261225-00125 with the crawler hub-assignment files as its packet (not release 7's), or split; and have the lane record a CANNOT answer's text as the reason instead of retrying unchanged. Also noted: duplicate check listed TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates.",
    "actions": [],
    "session": "st-1736-270101032841"
+  },
+  {
+   "n": 2214,
+   "task": 1774,
+   "ticket": 434,
+   "event": "started",
+   "call": "st-1774-270101032843",
+   "run": "53082316693",
+   "evidence": "Actions run 53082316693 started (call st-1774-270101032843)",
+   "session": "st-1774-270101032843"
   }
  ]
 }
