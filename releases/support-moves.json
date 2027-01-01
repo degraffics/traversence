@@ -29398,6 +29398,16 @@
     }
    ],
    "session": "st-1775-270101032913"
+  },
+  {
+   "n": 2218,
+   "task": 1774,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the two batch answers for job rel-st1484 (research/ai-results/site-build-rel-st1484-261231025119 and -270101025544, each with cost.json: stop_reason end_turn, not blank, ~208 tokens out). Both answers are a one-line 'CANNOT:' from the release_job.py system prompt (tools/batch/release_job.py: 'When what you are given is not enough... answer only one line: CANNOT'). Cause: the job packet was mismatched. Its prompt asked for 'release 6 (Create ticket for staff)' (0184 \u00a71 note 2026-12-25 #2487) and supplied only support-console.php and website/api/support.php, while task #1484's ticket (TRV-20261225-00124) is 'the crawler assigns only Open hubs'. The model said it lacked SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php, and said the task text does not match the ticket. The resend repeated the same packet, so it failed identically. The lane treated CANNOT as 'not handled' and opened this alert. Not a code fault in release_job.py. Next: re-run task #1484 from ticket TRV-20261225-00124 with a packet built from that ticket's own request and files (the crawler hub-assignment code); do not resend the same packet. The duplicate check lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates; the Project Manager should decide the merge (task #1773/#1775).",
+   "actions": [],
+   "session": "st-1774-270101032843"
   }
  ]
 }
