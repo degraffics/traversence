@@ -26820,6 +26820,16 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Hook: prefixes hide commands, and a here-string hides the lines after it"
+  },
+  {
+   "n": 2014,
+   "task": 1257,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the two failed Batch answers (research/ai-results/site-build-rel-st1211-261227183205 and -261228231008, .md and cost.json) and tools/batch/release_job.py. Cause: both runs ended stop_reason=end_turn with no blanks, but each answer is the one-line 'CANNOT: ...' that release_job.py's SYSTEM prompt tells the model to give when it lacks sources. Both say the job carried only app/data/support-paused.json (already matching the ruling) and no crawler source that assigns hubs, no SupportRun class and no tools/support-step5-tests/support-allow-list-test.php. So the batch ended with no release because the packet for task #1211 of TRV-20261225-00126 lacked the files, not because of a Batch lane or release_job.py fault. Re-sending the same packet (the code retry) fails identically. Fix: re-run #1211 with the crawler hub-assignment file(s), the SupportRun source and the allow-list test in --files, or close it as check-and-close if the allow-list is verified live. Also note the duplicate check lists the same failure on TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017.",
+   "actions": [],
+   "session": "st-1257-270101023414"
   }
  ]
 }
