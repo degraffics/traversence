@@ -39552,6 +39552,23 @@
    "evidence": "Correction to my Go 2976 on b48c0bc2: when I recorded it, the test database had stopped, so the 'system_ticket_key 23 of 23' in that note had not run. I've now run it on the mirror with the zip laid over: 23 of 23 pass. The verdict stands.",
    "ticket": 516,
    "at": "2027-01-01T08:36:26Z"
+  },
+  {
+   "n": 2980,
+   "task": 2508,
+   "ticket": 414,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix set: nothing needed in code, data or settings. Checked task #1654's result (both batch runs ended end_turn, ~$0.004, each answer a one-line CANNOT: because task #1476's packet carried no live source files and its task was withdrawn as unrelated) and tools/batch/release_job.py: its SYSTEM prompt correctly answers CANNOT when sources are insufficient, so the job code and Batch lane behave as designed. No files or tests change. Follow-up is on TRV-20261225-00120: confirm #1476 is still wanted, and if so re-plan it naming the real source files; do not re-run as it stands. Merge with the listed duplicates is a queue matter.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No change to tools/batch/release_job.py or the Batch lane is needed (cause: task #1476 packet named no live source files and was withdrawn); task #1476 is not re-run as it stands, and the owner of TRV-20261225-00120 has been told to re-plan it with real source files if still wanted.",
+     "cite": "task #1654 result; tools/batch/release_job.py SYSTEM prompt (CANNOT rule); decisions/0184"
+    }
+   ],
+   "session": "st-2508-270101083354"
   }
  ]
 }
