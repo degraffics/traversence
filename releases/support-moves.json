@@ -37065,6 +37065,23 @@
     }
    ],
    "session": "st-1939-270101074450"
+  },
+  {
+   "n": 2799,
+   "task": 2375,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code for this alert. Read site/app/lib/SiteShare.php: afterMoves() files one System ticket per step kind (id site-share-<kind>; stepKind/stepWords give 'recording the ticket's action by hand' = support event 'record', kind 'action') and appends each further session move to it as 'Another session move' (lines ~240-262). Builder build records are already exempt (isBuild, move 23454); new-request and refused moves are skipped. So the alert is the 0184 \u00a78 measure (move 22459) working as decided, not a fault; changing SiteShare to silence it would hide the measure (R3). The thread's 31+ moves are sessions (19) hand-recording actions on TRV-20261230-00008/-00009/-00012 and others, i.e. stage/planning/gate records the site should take itself; that gap belongs to the tickets that own those steps, each proved by test_site_share.php (tools/support-step5-tests) once the site records them. No test run needed since no file changes. Priority 3/tier 1 stand (#1330). Done when: no new session move of this kind is flagged for a week.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No new session \"record\" move (recording a ticket action by hand) is flagged by SiteShare for 7 days, because the site records those actions itself; SiteShare and its alert are unchanged.",
+     "cite": "decisions/0184 \u00a78 (move 22459); site/app/lib/SiteShare.php afterMoves/stepKind"
+    }
+   ],
+   "session": "st-2375-270101074451"
   }
  ]
 }
