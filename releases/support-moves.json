@@ -44213,6 +44213,16 @@
    "evidence": "Cause read from research/ai-results/site-build-rel-st2014-270101035419/rel-st2014-270101035419.md (cost.json: $0.0693, batch msgbatch_012SaRDK3E72FPdpyzrTKtaA): the Batch job for task 2014 answered CANNOT. Its task text is 'the crawler assigns only Open hubs' with files support-console.php, api/support.php, staging-tables.php, none of which holds hub assignment. That text is a playbook example (claude-docs/support-queue-playbooks.md; site-audit/results/build-requests.json:16979 notes tickets 1 and 11 carried it as a failed task and asks to find what turned the example into a task). So the alert is not a missing-file problem to supply: task 2014 is an example wrongly made a build task, with nothing to build (the Jason's-answer flow, #2529, is already live per handoffs/2529-build.md). No crawler hub filter exists in workers/crawler/*.py matching it. Fix: do not re-request the job; withdraw task 2014 with a data_reason and close this alert. Also a possible duplicate of TRV-20270101-00023/24/28/29/31 (PM's duplicate check). No file changed.",
    "actions": [],
    "session": "st-2017-270101101313"
+  },
+  {
+   "n": 3320,
+   "task": 2721,
+   "ticket": 445,
+   "event": "started",
+   "call": "st-2721-270101101505",
+   "run": "53124280123",
+   "evidence": "Actions run 53124280123 started (call st-2721-270101101505)",
+   "session": "st-2721-270101101505"
   }
  ]
 }
