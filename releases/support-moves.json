@@ -62025,6 +62025,21 @@
     }
    ],
    "session": "st-3347-270101200223"
+  },
+  {
+   "n": 4607,
+   "task": 2925,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: task #2798 (ticket 00096) is a tools-only fix (run_record.py / test_runs_to_support.py, no site file), but it was sent to the Batch release-job lane (tools/batch/release_job.py), whose SYSTEM prompt answers 'CANNOT: <why>' when no site file is given; the job had no files, so it answered CANNOT twice. Not a defect in release_job.py: its CANNOT is intended. Tools-only changes take the path in queue.py:368 / pm-run triage (commit on pm-task branch, no zip/send.py). Work itself is already on main: 3385e26db is an ancestor of HEAD (git merge-base --is-ancestor: yes); commits 0c0677c8d and bfa432fae are in log; python3 tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. Nothing to rebuild; task #2798 should be closed by records, not re-run through the Batch lane.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: #2798 is a tools-only fix already on main (3385e26db; test_runs_to_support.py 15/15 OK). It was routed to the site-file release-job lane, which correctly answers CANNOT when no site file is named. Close #2798 by records; do not re-run it through release_job.py. Possible follow-up (suggestion only): route tools-only tasks away from the Batch release lane."
+    }
+   ],
+   "session": "st-2925-270101200233"
   }
  ]
 }
