@@ -44066,6 +44066,21 @@
    "verdict": "go",
    "sha": "5269f676af6981ea52d214ef0f4c11a616a07dba",
    "at": "2027-01-01T10:13:24Z"
+  },
+  {
+   "n": 3308,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-records-off-main at 9086ea92 (PR #3147). This replaces 3303 on 5269f676. Diff against 5269f676: records_fold.off_paths now uses git diff --name-only against the pre-apply tree, not a per-commit diff-tree. That's sound, because fold_commit still refuses any path outside the three record files for every commit, so no single commit can carry another path. queue.py switch keeps the direct path to main (land(direct=True)) because it also writes proving-set.json (R&Q 3297), and inside a fold direct is ignored. Advisory for 3229's order, not blocking now: once 'main by PR' is on, a session's direct switch push to main will be refused. So before that ruleset, switch must move to a PR or to an Actions job, or proving-set.json must join the fold's set under its own schema. 3303's reading otherwise stands.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-records-off-main at 9086ea92 (PR #3147). This replaces 3303 on 5269f676. Diff against 5269f676: records_fold.off_paths now uses git diff --name-only against the pre-apply tree, not a per-commit diff-tree. That's sound, because fold_commit still refuses any path outside the three record files for every commit, so no single commit can carry another path. queue.py switch keeps the direct path to main (land(direct=True)) because it also writes proving-set.json (R&Q 3297), and inside a fold direct is ignored. Advisory for 3229's order, not blocking now: once 'main by PR' is on, a session's direct switch push to main will be refused. So before that ruleset, switch must move to a PR or to an Actions job, or proving-set.json must join the fold's set under its own schema. 3303's reading otherwise stands.",
+   "key": "sm-records-off-main",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "9086ea92072c26bae205875d00edeb421773bf1a",
+   "at": "2027-01-01T10:13:41Z"
   }
  ]
 }
