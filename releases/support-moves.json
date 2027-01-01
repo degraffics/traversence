@@ -38391,6 +38391,28 @@
    "run": "53111529128",
    "evidence": "Actions run 53111529128 started (call st-2429-270101081254)",
    "session": "st-2429-270101081254"
+  },
+  {
+   "n": 2900,
+   "task": 2483,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Tasks #1585 and #2390 show both batches (msgbatch_01X2FEuJWsyZcnGR1kRDYyqc, msgbatch_01KSSVLJ4vpA6oBn8UgeKSoe) returned a one-line CANNOT: task #1391 on TRV-20261225-00122 was sent with another ticket's sources and release 4 (#872) is already live. Batch lane and release_job.py worked as designed. Plan: no data fix, setting or code fix on this ticket; nothing needed in the machinery. The remaining step is on TRV-20261225-00122: re-scope #1391 with the crawler files named, or close it as already live. Do not re-send the same job. Close this ticket once that is recorded. No test applies (no file changes).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "TRV-20261225-00122 task #1391 is re-scoped with the crawler files named, or closed as already live (release 4 #872); no identical job is re-sent.",
+     "cite": "tasks #1585 and #2390 results on this ticket"
+    },
+    {
+     "type": "ruling",
+     "text": "Fix: nothing needed in the Batch lane or release_job.py. The cause is a mis-scoped task #1391 on TRV-20261225-00122. Re-scope it or close it as already live.",
+     "cite": "task #1585 result; task #2390 result"
+    }
+   ],
+   "session": "st-2483-270101081230"
   }
  ]
 }
