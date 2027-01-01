@@ -43808,6 +43808,29 @@
    "evidence": "CTO tier4 gate done: nations-page-548 Go, on zip 1f9e0a6b (PR #3148). Nothing of my own changed.",
    "ticket": 548,
    "at": "2027-01-01T10:09:05Z"
+  },
+  {
+   "n": 3290,
+   "task": 2702,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN for #2334 (rolling batch). Cause of the CANNOTs: the build job reads only files whose full path appears in a Done task's evidence (150000 bytes total); earlier jobs lacked the sources. This evidence names them, so they are packed: app/lib/SupportIntake.php (60259 bytes, whole) and app/scripts/support_tick.php (4532 bytes); the plan is handoffs/plan-2334-rolling-batch.md. Checked in the live mirror: SupportIntake::receive(string $source, array $payload, ?PDO, string $who, string $tz, bool $follow): array (created, ticket_no, flags) at line 174; fromWorkQueue(PDO, int $id): ?array (control_gauge_tasks kind='fix') at 477; linkWork(PDO, int, string): ?array at 433 (never throws, refuses inside a transaction); noGo(PDO, what, next, owner) at 516; receive('work_queue') is already idempotent by support_tickets.legacy_task_id (lines 182, 199). Open Work ticket = cleared_at IS NULL AND undone_at IS NULL (QueueTruth::closed is private; repeat the test in SQL). CHANGES, ONE RELEASE (job A then B, B needs A's function): (1) app/lib/SupportIntake.php: add public static runRolling(PDO $pdo, int $limit = 10): int: SELECT id FROM control_gauge_tasks WHERE kind='fix' AND cleared_at IS NULL AND undone_at IS NULL AND NOT EXISTS (SELECT 1 FROM support_tickets WHERE legacy_task_id = control_gauge_tasks.id) ORDER BY id ASC LIMIT $limit; for each call fromWorkQueue then receive('work_queue', $p, $pdo, 'Intake (rolling migration)') in its own try/catch, a failure goes to noGo and never stops the rest or throws; count only created tickets; first thread line wording 'Linked from Work ticket #N by the rolling migration' (no new column). (2) app/scripts/support_tick.php: one try/catch call to SupportIntake::runRolling($pdo, 10) after runApproved (line 16), its failure through noGo, echo the count. (3) tools/support-tests/rolling_batch.php (new; php tools/support-tests/rolling_batch.php \"$SITE_APP\"): on the test DB 12 open + 1 cleared + 1 withdrawn kind='fix' Work tickets; run 1 links 10, run 2 links 2, run 3 links 0; the cleared and withdrawn never linked; PASS/FAIL lines. FAQ: no visitor-facing change. Not yet run: the test file does not exist (tools/support-tests/rolling_batch.php not found).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportIntake::runRolling links 10 open old Work tickets per clock tick, never a cleared or withdrawn one, none twice (run 1: 10, run 2: 2, run 3: 0), a failure recorded as a No-go and never thrown; tools/support-tests/rolling_batch.php prints PASS on every line.",
+     "cite": "handoffs/plan-2334-rolling-batch.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch in one release from app/lib/SupportIntake.php and app/scripts/support_tick.php (named in full so they are packed) and handoffs/plan-2334-rolling-batch.md: add SupportIntake::runRolling, call it once from support_tick.php, and add tools/support-tests/rolling_batch.php",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2702-270101100532"
   }
  ]
 }
