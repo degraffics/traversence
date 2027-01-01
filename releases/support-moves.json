@@ -38740,6 +38740,22 @@
    "run": "53112196786",
    "evidence": "Actions run 53112196786 started (call st-2394-270101081910)",
    "session": "st-2394-270101081910"
+  },
+  {
+   "n": 2924,
+   "task": 2394,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #1642 already found the cause (job #1630 too large and its packet lacked app/lib/Releases.php, the Permissions seed migration and releases_tick.php; both runs answered CANNOT, so no RELEASE block). The ADR check is open only because the site can't tell which decision sets it (0184 support queue); the duplicate flag lists 5 earlier tickets, but none was verified as the same failure. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1642 found the cause: build job #1630 was too large for one job and its packet lacked Releases.php, the Permissions seed migration and releases_tick.php. Fix is to re-run it split per handoffs/support-step3-ticket1-plan.md."
+    }
+   ],
+   "session": "st-2394-270101081910"
   }
  ]
 }
