@@ -51494,6 +51494,34 @@
    "verdict": "notpage",
    "sha": "9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea",
    "at": "2027-01-01T15:59:59Z"
+  },
+  {
+   "n": 3852,
+   "task": 2719,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: ticket thread, task 2146 result, release_job.py, the test, decisions/0184. Decision: task 2145's No-go is the ADR manager's open flag (0184 sets the queue; nothing new is asked) plus a duplicate-candidate list. Task 2146 found the cause: #2122's job got neither the test nor ReleaseWatch.php, so it answered CANNOT twice. The test also fails on its own because eval'd ReleaseWatch.php requires DocsRepo.php relative to the tests folder. Tier I, decided here. Nothing was run: the named fix has not been applied yet.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php passes self-contained (the DocsRepo require_once stripped from the eval source, inline stub used), delivered by a release job that was given both that file and app/lib/ReleaseWatch.php.",
+     "cite": "task 2146 result; decisions/0184 stage checks"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the defect is the job packet (the files list for #2122 omitted the test and ReleaseWatch.php), plus the test needing the DocsRepo require stripped. Re-run #2122 with both files named; do not change release_job.py. Check the listed possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) and merge this ticket into one if it is the same failure.",
+     "cite": "task 2146 result; tools/batch/release_job.py SYSTEM rule"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #2122 on TRV-20261225-00129 with tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php both in its files list, and check the duplicate candidates for a merge",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2719-270101155916"
   }
  ]
 }
