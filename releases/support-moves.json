@@ -39772,6 +39772,22 @@
    "run": "53114346570",
    "evidence": "Actions run 53114346570 started (call st-2400-270101083935)",
    "session": "st-2400-270101083935"
+  },
+  {
+   "n": 2996,
+   "task": 2400,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #1661 already found the cause: both job attempts ended normally with 'CANNOT: no live source file is given' because the job was sent without --files (release_job.py SYSTEM rule), so the retry resent the same packet. Not a fault in release_job.py or the Batch lane. The duplicate candidates were not confirmed as the same cause, and the ADR check only says 0184 is the governing decision, not that this is already set. Choice: cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Build job sent without source files (no --files), so it answered CANNOT twice; fix is to re-run task #1636 with the named sources attached (task #1661)."
+    }
+   ],
+   "session": "st-2400-270101083935"
   }
  ]
 }
