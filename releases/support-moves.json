@@ -40297,6 +40297,22 @@
    "key": "sm-preflight-send-drift",
    "context_k": 60,
    "at": "2027-01-01T08:56:59Z"
+  },
+  {
+   "n": 3035,
+   "task": 2410,
+   "ticket": 422,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1708's result on the thread. Both build jobs got a valid 'CANNOT' answer because task #1691 is a Python repo-tooling fix, not a site-release job. The fault is not in release_job.py or the Batch lane. The five listed tickets are only similar, not confirmed duplicates. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1708 found the cause: #1691 is Python tooling that does not fit a site-release job, so the model answered CANNOT twice. The lane is not at fault."
+    }
+   ],
+   "session": "st-2410-270101085405"
   }
  ]
 }
