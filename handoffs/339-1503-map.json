@@ -1,0 +1,68 @@
+{
+  "ticket": 339,
+  "release": "admin-words-1503",
+  "checked_against": "degraffics/traverse-3way-sync main fafb766 (Sync: 2027-01-01 00:43 UTC)",
+  "path": [
+    {
+      "kind": "manifest",
+      "name": "insights/cleanup"
+    },
+    {
+      "kind": "render",
+      "name": "app/admin/cleanup-console.php:tv_admin_mod_cleanup"
+    }
+  ],
+  "data": [],
+  "data_note": "Words only: no table, file or setting is read or written differently. Each changed file changes only the text inside strings and the page's HTML (a record number taken out of a sentence); PHP, JS and CSS comments are unchanged.",
+  "reuse": [
+    "app/admin/cleanup-console.php:tv_admin_mod_cleanup",
+    "app/lib/DataCleanup.php:ready"
+  ],
+  "new": [],
+  "done_when": [
+    {
+      "page": "/admin/insights/cleanup",
+      "account": "executive",
+      "width": 1280,
+      "element": ".ak-note",
+      "expected": "Brings what the crawler made before today's rules into line",
+      "stage": "Verify",
+      "tool": "live-read:expected"
+    },
+    {
+      "page": "/admin/insights/cleanup",
+      "account": "executive",
+      "width": 390,
+      "element": ".ak-note",
+      "expected": "Brings what the crawler made before today's rules into line",
+      "stage": "Verify",
+      "tool": "live-read:expected"
+    },
+    {
+      "page": "/admin/insights/cleanup",
+      "account": "executive",
+      "width": 1280,
+      "element": "the intro line and the How Data cleanup works box",
+      "expected": "no record number: 'Brings what the crawler made before today's rules into line'; the box lists what a pass does, rule by rule (no stray 'x')",
+      "stage": "Verify",
+      "tool": "tools/admin-words-tests/no_record_numbers.php"
+    },
+    {
+      "page": "/admin/insights/cleanup",
+      "account": "executive",
+      "width": 390,
+      "element": "the same, on a phone",
+      "expected": "the same words, no sideways scroll",
+      "stage": "Verify",
+      "tool": "tools/admin-words-tests/no_record_numbers.php"
+    }
+  ],
+  "placement": {
+    "module": "insights",
+    "aos_workspace": 10,
+    "quote": "On-demand search engine workbench, 5 W's lexicon parser"
+  },
+  "kinds": [
+    "admin"
+  ]
+}
