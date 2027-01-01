@@ -35347,6 +35347,22 @@
    "run": "53103697234",
    "evidence": "Actions run 53103697234 started (call st-1881-270101065716)",
    "session": "st-1881-270101065716"
+  },
+  {
+   "n": 2670,
+   "task": 1881,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #1180 ADR check was Go (nothing set covers it); duplicate check flagged TRV-20261225-00137 and TRV-20261226-00100 as only 'possible' and I can't verify them from the packet alone, so not closing as a duplicate. Task #1181 already found the cause: move 511 (task #1175) was refused because #1175 was Queued on a newer call, so the older call's result was stale. The guard worked and the task was re-dispatched. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Support move 511 for task #1175 came from a stale older call (st-1175-261226213502) after the task was re-queued on st-1175-261226230547. The site guard refused it correctly. Found in task #1181. The possible duplicates TRV-20261225-00137 and TRV-20261226-00100 can be merged from Related tickets."
+    }
+   ],
+   "session": "st-1881-270101065716"
   }
  ]
 }
