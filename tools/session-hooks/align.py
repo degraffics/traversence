@@ -8,6 +8,8 @@ Run by .claude/settings.json for every cloud session on this repo:
     align.py pre     PreToolUse (Bash): refuses a push or a live-site action outside the gated tools. Allowed: send.py, queue.py, support_move.py
                      (and the other tools/page-audit scripts), and `git push` of a claude/ branch for a PR. Refused: a push to main or any
                      other branch, a write to main through the GitHub API (contents, git refs, merges), a mutating request to the live site.
+                     A script run through bash, sh, source or . is read and its lines checked the same way, one level of nesting deep; a script
+                     that can't be read is refused (sm-hook-script-gap).
     align.py stop    Stop: refuses to end a turn that changed something (a dirty tree, or commits not in origin/main) unless this session recorded
                      on its ticket (releases/support-moves.json by support_move.py record, or queue-moves.json, on origin/main) after the change.
 
@@ -305,33 +307,79 @@ def site_problem(tk, c):
     return ''
 
 
-def pre(event, env, root=ROOT):
-    """(code, message): 2 refuses the Bash command."""
-    if not held(env) or event.get('tool_name') != 'Bash':
-        return 0, ''
-    c = cfg(root)
-    rp = role_params(role_of(env), root)
-    command = str((event.get('tool_input') or {}).get('command') or '')
-    rel = 'a release is handed over on a claude/ PR (releases/handover/)' if c.get('release_send_only') else 'a release goes through send.py'
+SCRIPT_SHELLS = ('bash', 'sh', 'zsh', 'dash', 'ksh')   # sm-hook-script-gap: `bash <file>` and the like run the file's lines
+SCRIPT_DEPTH = 1   # one level of nesting: a script the command runs, and a script that script runs; deeper is refused
+SCRIPT_BYTES = 512 * 1024
+
+
+def script_of(tk):
+    """The script file a segment runs through a shell (`bash [-e …] <file> …`, `sh <file>`, `source <file>`, `. <file>`), or None.
+    `bash -c "…"` is read by segments() itself; a shell with no file reads stdin."""
+    if not tk:
+        return None
+    cmd = os.path.basename(tk[0])
+    if cmd in ('source', '.'):
+        return tk[1] if len(tk) > 1 else None
+    if cmd not in SCRIPT_SHELLS:
+        return None
+    k = 1
+    while k < len(tk):
+        a = tk[k]
+        if a in ('-c', '-lc', '-s') or (a.startswith('-') and not a.startswith('--') and ('c' in a[1:] or 's' in a[1:])):
+            return None   # a command string (read by segments) or stdin
+        if a in ('-o', '+o', '-O', '+O', '--rcfile', '--init-file') and k + 1 < len(tk):
+            k += 2; continue
+        if a == '--':
+            return tk[k + 1] if k + 1 < len(tk) else None
+        if a.startswith(('-', '+')):
+            k += 1; continue
+        return a
+    return None
+
+
+def read_script(path, where, env):
+    """(text, '') or (None, why): the script a segment runs, resolved against the folder the command runs in."""
+    env = env or {}
+    p = os.path.expanduser(re.sub(r'\$\{?([A-Za-z_]\w*)\}?', lambda m: env.get(m.group(1), os.environ.get(m.group(1), m.group(0))), path))
+    if '$' in p or '`' in p or any(ch in p for ch in '*?['):
+        return None, 'its path `%s` cannot be worked out before it runs' % path
+    full = p if os.path.isabs(p) else os.path.join(where, p)
+    try:
+        with open(full, 'rb') as f:
+            data = f.read(SCRIPT_BYTES + 1)
+    except OSError as e:
+        return None, 'it cannot be read (%s)' % (e.strerror or type(e).__name__)
+    if len(data) > SCRIPT_BYTES:
+        return None, 'it is larger than %d KB, too large to check' % (SCRIPT_BYTES // 1024)
+    return data.decode('utf-8', 'replace'), ''
+
+
+def check(command, c, rp, where, env, rel, depth=0, via=''):
+    """(code, message) for one command line: each simple command checked, and each script it runs through a shell read and checked
+    line by line the same way (sm-hook-script-gap), one level of nesting deep."""
     for seg in segments(command):
         tk = words(seg)
         if not tk:
             continue
         cmd = os.path.basename(tk[0])
-        why = release_problem(tk, c, event.get('cwd') or root)
+        shown = ('%s, in `%s`' % (seg[:120], via)) if via else seg[:120]
+        if cmd == 'cd' and len(tk) == 2 and '$' not in tk[1]:   # where a later script path is read from
+            d = os.path.expanduser(tk[1])
+            where = d if os.path.isabs(d) else os.path.join(where, d)
+        why = release_problem(tk, c, where)
         if why:
             return 2, ('Refused by the session-alignment hook (#2383): %s, in `%s`. Next: commit releases/handover/<stem>.zip and <stem>.json '
                        '({"ticket", "note": "… built on Sync: <time>", "session"}) on a claude/ branch and open its PR; record each gate with '
-                       'support_move.py record decision --ticket <support id> --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, seg[:120]))
+                       'support_move.py record decision --ticket <support id> --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, shown))
         if rp['tools'] is not None and cmd not in rp['tools']:
-            return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s). Next: do it through the role that owns it, or '
-                       'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), rp['escalation']))
+            return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s)%s. Next: do it through the role that owns it, or '
+                       'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), (', in `%s`' % via) if via else '', rp['escalation']))
         if cmd == 'git' and 'push' in tk:
-            why = push_problem(tk, event.get('cwd') or root, c)
+            why = push_problem(tk, where, c)
             if why:
                 nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; %s, a ticket move through queue.py' % rel
             else:
-                at, sends = push_sources(tk, event.get('cwd') or root)
+                at, sends = push_sources(tk, where)
                 pf = handover_preflight(at, c, sends)
                 if pf:
                     return 2, ('Refused by the session-alignment hook (#2522): release-send would refuse this handover: %s. Next: fix it on the branch '
@@ -345,8 +393,34 @@ def pre(event, env, root=ROOT):
         if why:
             return 2, ('Refused by the session-alignment hook (#2276 move 20505): %s, in `%s`. Work reaches main and the live site only through the gated tools '
                        '(%s, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (
-                           why, seg[:120], 'the release handover' if c.get('release_send_only') else 'send.py', nxt))
+                           why, shown, 'the release handover' if c.get('release_send_only') else 'send.py', nxt))
+        script = script_of(tk)
+        if script is None:
+            continue
+        here = '%s (run by `%s`)' % (script, via) if via else script
+        if depth > SCRIPT_DEPTH:
+            return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s more than %d levels deep, which is not checked. '
+                       'Next: run the inner script directly, or put its commands in the command itself; owner this session, now.' % (seg[:120], here, SCRIPT_DEPTH + 1))
+        text, why = read_script(script, where, env)
+        if text is None:
+            return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s, and %s, so its pushes, GitHub API writes and '
+                       'live-site writes cannot be checked. Next: give a script path that exists and can be read (absolute, or relative to the folder the command runs in), '
+                       'or run its commands directly; owner this session, now.' % (seg[:120], here, why))
+        code, msg = check(text, c, rp, where, env, rel, depth + 1, here)
+        if code:
+            return code, msg
     return 0, ''
+
+
+def pre(event, env, root=ROOT):
+    """(code, message): 2 refuses the Bash command."""
+    if not held(env) or event.get('tool_name') != 'Bash':
+        return 0, ''
+    c = cfg(root)
+    rp = role_params(role_of(env), root)
+    command = str((event.get('tool_input') or {}).get('command') or '')
+    rel = 'a release is handed over on a claude/ PR (releases/handover/)' if c.get('release_send_only') else 'a release goes through send.py'
+    return check(command, c, rp, event.get('cwd') or root, env, rel)
 
 
 # --------------------------------------------------------------------------------------------------------------- Stop
