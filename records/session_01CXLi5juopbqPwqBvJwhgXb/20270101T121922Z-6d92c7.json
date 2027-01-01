@@ -1,0 +1,26 @@
+{
+ "id": "20270101T121922Z-6d92c7",
+ "session": "session_01CXLi5juopbqPwqBvJwhgXb",
+ "at": "2027-01-01T12:19:22Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "--ticket",
+  "565",
+  "result",
+  "--note",
+  "Cause: SupportSettle::pureDup took only 'ADR check (Go)' with evidence answer open; live's Diagnostic writes an answer code can't settle as 'ADR check (Go: open, for the ADR manager at Planning)' with answer ask (1420 of 3329 ADR lines; live-read 53133739487, 53131526219), so condition 1 failed on those. Run pairing, the duplicate half's No-go and found[].ticket, and the families (#516's rekeyed release-job-cannot-<T>, build-job-end-<T>) read correctly. Fix: pureDup takes both open marks, each only with its own answer; the six conditions of 2787 unchanged; FAQ 0185 names the mark. Handover PR #3157, zip sha256 60dea06f10e8e85e8576115dd6f83dbfc35502d35c923bfaa862859be257d1ea; no_dead_ends 113/113 (3 new live-shape checks fail before), settle_by_code 71/71, others equal before/after. Expect few answers on live even so: the decide tasks waiting are mostly keyless Work-queue imports, or System tickets whose duplicate check names other findings by words (e.g. build-job-end-725 beside -2056), and #516's fold merges same-family ones first. Suggest a change to 0184 §5 (CTO): a System ticket's duplicate check should not name another intake family's ticket. Live-read runs kept: 53131505589 53131526219 53131839171 53132084332 53132282864 53132666933 53132967113 53133226347 53133350313 53133612839 53133739487 53133934879 53134077147 53134196459 53134355802 53134582483 53134776701 53134914150 53135012523 53135167384 53135293299 53135484619 53135626487 53135763752 53135889716 53136010022.",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5juopbqPwqBvJwhgXb",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3157",
+  "--context",
+  "150"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5juopbqPwqBvJwhgXb"
+ },
+ "msg": "Support move: result record (session_01CXLi5juopbqPwqBvJwhgXb)"
+}
