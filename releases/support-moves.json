@@ -56372,6 +56372,28 @@
    "session": "st-3270-270101175100",
    "to": "Session manager",
    "question": "Machinery fix (expedited, TRV-20270101-00181): make the site's release job pass every repo file a build task names (here tools/release-gate-tests/test_markdelivery_migration.php, which exists in the repo) in its packet's files, not only live site files; then re-run the build task with the line-12 wording. Or, if that can't be done soon, apply the one-line fix by hand as a machinery fix."
+  },
+  {
+   "n": 4216,
+   "task": 3272,
+   "ticket": 515,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Finding: the Done-when (re-run #1247 as a release) rests on a wrong premise. #1247's text 'Fix the cause: the crawler assigns only Open hubs' is the leftover example of playbook step issue.r0 (releases/support-queue-playbooks.json ~l.586-625), not real work; it sits on ticket 176 (Create ticket for staff), where task #1247 was already withdrawn by the Project Manager (releases/support-moves.json move n=1071, Tier I ruling; support-create-ticket-test 80/80, release #871). The same example already failed as CANNOT on other tickets (#82,#83,#84,#1484; support-moves.json l.609-625, 29408) and Work move 22220 covers removing it from the playbook. Re-running it as a Batch job can only return CANNOT again (research/ai-results/site-build-rel-st2348-270101073607: no request text, 1 of 5 files). release_job.py is correct and unchanged. Plan by file: (1) no code change in tools/batch/release_job.py; (2) releases/support-queue-playbooks.json: issue.r0's example title/outputs must not be instantiated as a task: build tasks take their title from the ticket's Scope, not the step's example (tests: tools/playbook-tests/test_playbook_check.py passes, plus a check that no task is titled from issue.r0's example); (3) close this alert once #1247's withdrawal is cited and the playbook fix is on move 22220's ticket. Tier 1, no Jason.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1247 stays withdrawn (ticket 176, move 1071) and is not re-run; the issue.r0 example (crawler assigns only Open hubs) no longer turns into a build task (tools/playbook-tests/test_playbook_check.py passes), or is confirmed covered by Work move 22220; no further build job fails CANNOT for it.",
+     "cite": "support-moves.json move 1071; move 22220; tasks #2366, #2997"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3271,
+     "reason": "Re-running #1247 is wrong: it was withdrawn on ticket 176 (move 1071) as leftover playbook example text; a re-run returns CANNOT again."
+    }
+   ],
+   "session": "st-3272-270101175145"
   }
  ]
 }
