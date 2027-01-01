@@ -59087,6 +59087,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4412,
+   "task": 3374,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: thread, #3052/#3069 No-gos, release_job.py, the test, SupportRun::sendBuildJob (live mirror app/lib/SupportRun.php ~1525-1540). Cause: sendBuildJob collects the files a task names only with regex #\\b(?:app|website|trvgo)/...# over the done tasks' evidence and handoffs, so a tools/ path (tools/release-gate-tests/test_markdelivery_migration.php) is never attached, and the task text itself is never scanned. Repeat reruns (#2122, #3052, #3069) cannot change that packet, so the job rightly answers CANNOT. The test edit itself is small (add the DocsRepo require_once to the str_replace strip list, line 12; DocsRepo is stubbed inline at line 17). Not duplicates of release_job.py: that file passes whatever files it is given.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided by the Project Manager: the defect is SupportRun::sendBuildJob, which attaches only app/website/trvgo paths found in done-task evidence. It omits tools/ paths and paths in the build task text. Fix it as a machinery fix (expedited machinery fixes may bypass site functions, CLAUDE.md R0): scan the task text too and allow tools/ paths in the regex. Do not re-run #2122, #3052 or #3069 until that is live. tools/batch/release_job.py needs no change.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; CLAUDE.md R0; decisions/0184"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix in app/lib/SupportRun.php sendBuildJob: extend the path regex to include tools/ and also scan the build task text, so files a task names reach the release job; test that a task naming tools/release-gate-tests/test_markdelivery_migration.php gets it in its packet; send as a release naming this ticket. Then re-run #3069.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3374-270101190654"
   }
  ]
 }
