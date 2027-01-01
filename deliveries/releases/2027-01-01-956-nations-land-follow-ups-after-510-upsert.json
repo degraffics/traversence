@@ -1,0 +1,49 @@
+{
+    "id": 956,
+    "title": "Nations' land follow-ups after #510: upsertEntity's point and its hold in one transaction; the Undo's Editor picked from accounts; the rollback for incident tic",
+    "why": "Support #537 (sm-nations-guard-3, move 3029), from the Privacy & 0066 Guard's advisories on #510 (move 3009 (a), (b), (c)) and the CTO's (3026, 3062); R33, decisions/0066. (1) CrawlerIngest::upsertEntity wrote the listing's point (its insert, or the unclaimed re-crawl's update) and then, after the metadata, guarded it with Nations::guardNow in a second transaction: called outside a transaction, a crash or a failed hold between the two left the raw point on a nation's land stored unheld (search still hid it). Now each write of the point goes through CrawlerIngest::pointAndHold: the write and Nations::guardEntity together, in the caller's transaction when there is one (api/ingest.php, IntakeStager), else in one of its own; any failure rolls the write back and is thrown. No DDL inside it (Nations::holdReady's rule, R&Q 3037): the hold table is made before the transaction opens. No point written: the write alone, as before. (2) /admin/nations.php?held=1's Undo took 'Editor who confirmed it' as free text. It is now a choice of the staff accounts data.nations allows (Nations::confirmers: active staff logins that Access::canAs allows with data.nations's saved rule, else an Editor in Content or above, and the Founder; never a test login, an ended one or an Assistant), each named with its level and staff ID, with who can be picked said under it in plain words (R25); none to pick greys Undo with why and where to set one up (R26). Nations::undoHold records the account (its name, level and staff ID), never a typed name: from a page a typed name or a disallowed account is refused in plain words; from the command line an account number is resolved the same, and a name still needs the Guard's recorded Go (unchanged since #510). (3) The rollback of the check over stored pins is for incident tickets only: the page says so ('For an incident only', the field is 'Incident ticket'), and Nations::undoSource, from a page or endpoint, reads the ticket's category in the support queue before anything is put back (Nations::rollbackTicket: Issue or Alert, SupportQueue::CATEGORIES' incidents); a Request, a Question or a number the queue hasn't got is refused with why and the way forward (use the listing's Undo; open an Issue). From the command line the Guard's recorded Go stays the check. FAQ 0500 says the confirming staff account is recorded.",
+    "proposals": "",
+    "zip": "nations-guard-537.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/CrawlerIngest.php": {
+            "sha": "e541ed9c455a851e284d8c5d31f1161ccfc6c718e189f261f865724349186614",
+            "size": 42930,
+            "live_was": "8b473b20b57f33cf476dbdd14243e3217fc7820024c44e8ef4bd315ca5778dd7"
+        },
+        "app/lib/Nations.php": {
+            "sha": "353370378e494e04eae090dd80b08ae39384f7d3b69c7f28a20304a4f13220c1",
+            "size": 46434,
+            "live_was": "2b506092d5216c072c2999a50b2e506c7c118130efa15670d39a6b93d62ce295"
+        },
+        "website/admin/nations.php": {
+            "sha": "536a491964ff11b47c4fbcd3c58cb0b879b314ba78a4855c686413cec23a77dd",
+            "size": 21292,
+            "live_was": "07316e3ff5fe8fdb5c0b058704f52e17c66a15d68c08acd75a329ef214770adb"
+        },
+        "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md": {
+            "sha": "fa0696c5596acdd15aba170a18d99f9dd141f5559160e97994c1e36e1b5ee555",
+            "size": 963,
+            "live_was": "c15146964647fd3185a4ff6a4469960421eec5cfe2215262910e7d05b619fa91"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T09:53:34+00:00",
+            "by": 0,
+            "msg": "Uploaded nations-guard-537.zip: 4 files."
+        }
+    ]
+}
