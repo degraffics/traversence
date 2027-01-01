@@ -53622,6 +53622,23 @@
    "evidence": "release-send live b0596dcf08b3: clean-claim-url.zip (#330, PR #3095) is live: its 2 synced files are byte-equal on the mirror at Sync 2027-01-01 16:12 UTC (d92b391). Claims returned: 0. Told: its builder session_01CXLi5hwmaEoiTpEi1tKFn3 on PR #3095; next in line: none.",
    "ticket": 330,
    "at": "2027-01-01T16:49:28Z"
+  },
+  {
+   "n": 4008,
+   "task": 2234,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: raised by the site's own code (build-job-st2209, component releases) so channel System, category Alert, area config/releases are confirmed (decisions/0184 \u00a71: a failure the site finds in itself is an Alert). Tier 1 confirmed: a failed Batch build job in tools/batch/release_job.py / ReleaseJob touches no money, no people's data and no high-risk area. Priority stays 2 (Urgent; the clock raised it after 245 of 240 minutes in Incoming). Note: the duplicate check flagged possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017); task #2232 is stopped on that, handled by the escalation task #2747.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: System Alert from a failed build job, no money or high-risk area; Tier 1"
+    }
+   ],
+   "session": "st-2234-270101164442"
   }
  ]
 }
