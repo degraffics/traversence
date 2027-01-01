@@ -59916,6 +59916,22 @@
    "run": "53187872328",
    "evidence": "Actions run 53187872328 started (call st-3404-270101192748)",
    "session": "st-3404-270101192748"
+  },
+  {
+   "n": 4468,
+   "task": 3400,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and #3383's two No-gos: the re-run stopped twice for the same cause. r6h_2067_db.php reports '1 of 13 failed' (the judge-kind case), and that case only passes once release 2 (TaskCall.php) is live. The task's wording asks for the test to pass in each release, which release 1 cannot do. A third run would stop the same way, so I escalate rather than let it run again.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3383 stopped twice: its words require r6h_2067_db.php to pass in release 1, but the judge-kind case depends on release 2 (TaskCall.php). It needs re-scoping: the test passes only after release 2."
+    }
+   ],
+   "session": "st-3400-270101192406"
   }
  ]
 }
