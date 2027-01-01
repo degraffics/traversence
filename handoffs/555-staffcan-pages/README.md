@@ -28,6 +28,11 @@ staffCan publish the nations read shows refused. All four are refused, so none i
 7. `website/admin/nations.php`: Save is `data.nations` (`Nations::UNDO_RULE`) through Access, as the Undo; greyed with why.
 8. FAQ 3090 (Get Local): who opens Landmarks, Journeys and Nations, each step's permission.
 
+## The map
+`handoffs/555-map.json` places the release in Local (AOS workspace 3), the module of two of its three sections (Landmarks, Nations);
+the map's rules take one module, so Journeys & Exploration → Journeys (explore/journeys) is named by its render step
+(website/admin/journeys.php) and here, not as a second manifest step.
+
 ## Tests
 MariaDB as in handoffs/489-nations-guard/handoff-r2.md; app = mirror sync-app with build/app over it. staffcan-pages-555-db 38/38 (the
 live code stops at (1)); staffcan-pages-555-paths 17/17; nations-guard-537-db 38/38; 537-paths 23/23 (its (4) now pins Save to
