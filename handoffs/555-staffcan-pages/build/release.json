@@ -39,7 +39,8 @@
     "nations-guard-489-db": "85/85 on build.",
     "nations-guard-489-paths": "46/46 on build (with #489's migration laid in).",
     "bench": "The real bootstrap and StaffLogin (staff logins enforced) over a seeded MariaDB, a session per account: the build's landmarks.php, journeys.php, nations.php?id=1 and suggestion.php 200 for the test Executive and the test Founder, landmarks/journeys/nations 200 for an Editor in Content and Staff in Content (Save greyed with data.nations' reason), 403 with why for Staff in Sales, the staff-login redirect for a member; suggestion.php?id=7 says Shown at once for the test Executive. Live's code on the same bench: 403 Staff only on landmarks and journeys for all, Saving needs an Editor on nations, and once an Editor approves it on suggestion.",
-    "renders": "handoffs/555-staffcan-pages/renders: as the test Executive landmarks, journeys, a nation's Save and a suggestion; Staff in Content's greyed journeys and Save; Sales' refusal; at 1280 and 390, no sideways scroll."
+    "renders": "handoffs/555-staffcan-pages/renders: as the test Executive landmarks, journeys, a nation's Save and a suggestion; Staff in Content's greyed journeys and Save; Sales' refusal; at 1280 and 390, no sideways scroll.",
+    "staffcan-pages-555-post": "tools/identity-tests/staffcan-pages-555-post.py 15/15 on the bench (R&Q's No-go, move 3438): every journeys.php action POSTed through the page (publish, unpublish, hide, restore, delete, a contributor's delete refused, an unknown action) and its notice read after the redirect, and the row checked; Staff in Content's refused publish, hide, delete and pg_hide with their reasons; landmarks' approve and a nation's Save refused with why for Staff in Content; the test Executive's Save. 1/15 on live's code. The first build's delete said Unknown action. after deleting (a comment swallowed $done = 'Deleted.'; break;): fixed, and the test fails on that build."
   },
   "scope": [
     "app/admin/AdminModules.php",
@@ -54,6 +55,7 @@
   "tests": [
     "tools/identity-tests/staffcan-pages-555-db.php",
     "tools/identity-tests/staffcan-pages-555-paths.py",
+    "tools/identity-tests/staffcan-pages-555-post.py",
     "tools/identity-tests/nations-guard-537-db.php",
     "tools/identity-tests/nations-guard-537-paths.py",
     "tools/identity-tests/nations-guard-510-db.php",
@@ -61,6 +63,6 @@
     "tools/identity-tests/nations-guard-489-db.php",
     "tools/identity-tests/nations-guard-489-paths.py"
   ],
-  "evidence": "staffcan-pages-555-db 38/38, 555-paths 17/17, 537-db 38/38, 537-paths 23/23, 510-db 37/37, 510-paths 28/28, 489-db 85/85, 489-paths 46/46; php -l clean; the bench: 200 for the test Executive and the test Founder on all four (live: Staff only, Saving needs an Editor).",
+  "evidence": "staffcan-pages-555-db 38/38, 555-paths 17/17, 555-post 15/15 (through the pages), 537-db 38/38, 537-paths 23/23, 510-db 37/37, 510-paths 28/28, 489-db 85/85, 489-paths 46/46; php -l clean; the bench: 200 for the test Executive and the test Founder on all four (live: Staff only, Saving needs an Editor).",
   "map": "handoffs/555-map.json"
 }

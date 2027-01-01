@@ -2,7 +2,7 @@
 
 Ticket: support #555 (key sm-staffcan-pages), move 3284, after #548 (release #957). Builder: session_01CXLi5ioW2p5F2Pf1FUpWKM (start
 move 3366, decision 3404). Built on the mirror's Sync: 2027-01-01 10:47 UTC (e11a586; 10:23 3d59b5d first, none of the zip's files changed between). Zip: `releases/handover/staffcan-pages-555.zip`
-(sha256 `bea1ffc054f2d5acd0a34788e702dfdff31b0b916af304c5628cfe47800041ee`). `build/` holds the zip's files; `renders/` the pages at
+(sha256 `58593cb833bf383bb06ccb8deecd5ab4bcab6724345bd77dc4eeecb050f2e139`). `build/` holds the zip's files; `renders/` the pages at
 1280 and 390.
 
 ## Live today (numbers-only reads, kept one day, not deleted)
@@ -44,7 +44,16 @@ data.nations' reason, journeys' steps greyed); 403 with why for Staff in Sales; 
 needs an Editor" on nations, "once an Editor approves it" on suggestion. suggestion.php's own gate (IntakeStager: is_admin or
 super_admin) refuses an Editor and Staff in Content on both, unchanged here.
 
+## Rebuild after R&Q's build No-go (move 3438)
+The first zip (sha256 bea1ffc0…) put `// #555: …` before `$done = 'Deleted.'; break;` on journeys.php's Delete line, so a delete
+(which can't be undone) happened and then fell through to "Unknown action.". Fixed: the comment follows the `break`. The other cases of
+that switch (and every changed line of the zip) have code before their comments. New: `tools/identity-tests/staffcan-pages-555-post.py`
+POSTs every action through the real pages on the bench (`staffcan-pages-555-bench/`: setup.php, tables.sql) and reads the notice:
+15/15 on this build, 14/15 on the first (its delete check fails), 1/15 on live's code. All the other tests pass again on the rebuild.
+
 ## What the system learned
+- An edit that rewrites part of a line must check what follows it on the line: a comment put in the middle turns the rest into
+  comment, and php -l and every static check pass. Only a test that runs the action through the page and reads its notice caught it.
 - A page gate moved onto Access isn't done until the library it calls stops asking the member roles: `Journeys::setEditorial` refused
   the pipeline's and the page's Publish for every staff login; a page's action check and its library's must be the same permission.
 - A link to a page that another gate decides (the member composer) keeps that gate's answer on the link, greyed with its reason, or

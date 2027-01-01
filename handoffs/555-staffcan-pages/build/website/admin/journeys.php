@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 Journeys::setHidden($pdo, $id, false, ''); $done = 'Restored.'; break;
             case 'delete':
                 if ($j['voice'] !== 'traversence' || !$can['publish']) throw new InvalidArgumentException('Only Traversence pieces can be deleted, by whoever may publish them. Hide a contributor\'s journey instead.');
-                Journeys::remove($pdo, $uid, $id, true);   // #555: its own check is the one just asked (the Journey workflow's Publish) $done = 'Deleted.'; break;
+                Journeys::remove($pdo, $uid, $id, true); $done = 'Deleted.'; break;   // #555: its own check is the one just asked (the Journey workflow's Publish)
             default: throw new InvalidArgumentException('Unknown action.');
         }
         $_SESSION['jm_flash'] = [true, $done];
