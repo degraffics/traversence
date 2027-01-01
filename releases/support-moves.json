@@ -58589,6 +58589,16 @@
    "run": "53184362135",
    "evidence": "Actions run 53184362135 started (call st-2593-270101185909)",
    "session": "st-2593-270101185909"
+  },
+  {
+   "n": 4378,
+   "task": 2592,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (read from research/ai-results/site-build-rel-st2584-270101090306 and ...090508, the two answers, plus tools/batch/release_job.py and app/lib/ReleaseJob.php): release_job.py worked as designed and both jobs answered its 'CANNOT:' line. The fault is the job's packet. (1) Only ReleaseJob.php was attached; app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, the files task #1694 edits, were not. (2) Task #1694 is too big for one release; the answer says split it: 1) evidence step + workflow + test, 2) the 'judge' kind in TaskCall. (3) The job was requested with release.json ticket 2263 but the task is on ticket 11, so ReleaseJob::send would refuse a mismatch. The automatic resend repeated the same packet and failed identically (about 0.01 USD total). Fix: re-run #1694 as two releases, each with those three files attached and release.json ticket 11, from TRV-20261218-00011. Do not re-send #2584 as it stands. No code change to release_job.py is needed for this ticket.",
+   "actions": [],
+   "session": "st-2592-270101185453"
   }
  ]
 }
