@@ -36779,6 +36779,16 @@
    "evidence": "Re-ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: 3 FAIL (mirrored + migration marked live; all three live:true; no migration still marked), 2 ok. Cause: the test eval()s app/lib/ReleaseWatch.php, so __DIR__ is tools/release-gate-tests/ and markDelivery's require_once __DIR__.'/DocsRepo.php' (ReleaseWatch.php:379) fails; the test defines its own DocsRepo stub but never strips that require (line 14 strips only Database and Releases). PLAN: one file, tools/release-gate-tests/test_markdelivery_migration.php, in the top-level str_replace list at line 14: add \"require_once __DIR__ . '/DocsRepo.php';\" to the stripped strings. No site files change (ReleaseWatch::markDelivery already has the migrations fix). Test: rerun the same command; expect all 5 checks ok, exit 0. Delivery: build in a session as a one-line test repair, or re-request the batch job via tools/batch/release_job.py with that test file in --files. Record the cause (job input gap: file missing from --files, so the model answered CANNOT) on the ticket. Done-when unchanged.",
    "actions": [],
    "session": "st-2361-270101073632"
+  },
+  {
+   "n": 2777,
+   "task": 1889,
+   "ticket": 335,
+   "event": "started",
+   "call": "st-1889-270101073816",
+   "run": "53107998626",
+   "evidence": "Actions run 53107998626 started (call st-1889-270101073816)",
+   "session": "st-1889-270101073816"
   }
  ]
 }
