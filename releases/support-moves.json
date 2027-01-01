@@ -58002,6 +58002,22 @@
    "run": "53182205351",
    "evidence": "Actions run 53182205351 started (call st-3326-270101184101)",
    "session": "st-3326-270101184101"
+  },
+  {
+   "n": 4336,
+   "task": 3329,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #3322's No-go: job rel-st3322-270101183339 answered CANNOT because app/lib/TaskCall.php (~30k chars) is withheld from the job. The same packet gives the same answer, so a rerun would fail identically. Same cause as #2584 and #3321 (machinery ticket TRV-20270101-00129). Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3322 failed because TaskCall.php is withheld from the release job; a rerun with the same packet fails the same way. This needs the machinery fix under TRV-20270101-00129."
+    }
+   ],
+   "session": "st-3329-270101183649"
   }
  ]
 }
