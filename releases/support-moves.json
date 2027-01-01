@@ -54401,6 +54401,23 @@
     }
    ],
    "session": "st-2760-270101170112"
+  },
+  {
+   "n": 4066,
+   "task": 3178,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAILS ('FAIL no migration still marked'; eval'd ReleaseWatch::markDelivery does require_once __DIR__.'/DocsRepo.php' at eval line 379 -> __DIR__ is tools/release-gate-tests, file missing). Cause confirmed in the packet's file text: line 14 strips only Database.php and Releases.php requires; the test defines its own DocsRepo stub (line 15). Change: ONE file, tools/release-gate-tests/test_markdelivery_migration.php, line 14 only: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list array. No other file or function changes; app/lib/ReleaseWatch.php is read-only input (job files must list both, whole test text given, per task from #3173). Proof: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints only ok lines, no FAIL/Warning. Then send.py release naming ticket TRV-20270101-00072. Done-when: that test passes with all ok lines and the release is live.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php has \"require_once __DIR__ . '/DocsRepo.php';\" in its line-14 strip list and php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP prints only ok lines (no FAIL, no warning); released live.",
+     "cite": "task #3173 plan; test run 2027-01-01"
+    }
+   ],
+   "session": "st-3178-270101170113"
   }
  ]
 }
