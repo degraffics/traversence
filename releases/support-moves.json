@@ -52885,6 +52885,21 @@
    "key": "sm-batch-no-place",
    "context_k": 125,
    "at": "2027-01-01T16:32:08Z"
+  },
+  {
+   "n": 3954,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3173, head de736361614f29f25a5c8a9cc6361679c8186e09. Cause: the test's World copied rules.json with records_fold on, so each record in its non-GitHub origin waited records.WAIT 120 s. Fix: world rules with records_fold off; release_send step 240 s limit with stdin closed; a part past 800 s stopped, failing all clauses. refusal_reasons_test 61/61 ran, 3 PASS, rc 0, 34 s; test_refusal_reaches_builder 8 OK; test_records_fold 17 OK; release-send-refusal-test 17 OK. What the system learned: a test world that copies rules.json inherits live switches; pin those it depends on.",
+   "role": "Builder",
+   "session": "session_01CXLi5iXqhD4X9zrFqmghMc",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3173"
+   ],
+   "evidence": "PR #3173, head de736361614f29f25a5c8a9cc6361679c8186e09. Cause: the test's World copied rules.json with records_fold on, so each record in its non-GitHub origin waited records.WAIT 120 s. Fix: world rules with records_fold off; release_send step 240 s limit with stdin closed; a part past 800 s stopped, failing all clauses. refusal_reasons_test 61/61 ran, 3 PASS, rc 0, 34 s; test_refusal_reaches_builder 8 OK; test_records_fold 17 OK; release-send-refusal-test 17 OK. What the system learned: a test world that copies rules.json inherits live switches; pin those it depends on.",
+   "key": "sm-refusal-test-hang",
+   "context_k": 70,
+   "at": "2027-01-01T16:32:21Z"
   }
  ]
 }
