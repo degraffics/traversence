@@ -59650,6 +59650,28 @@
    "evidence": "Not re-run as worded. php tools/deciding-pm-tests/r6h_2067_db.php $SITE_APP prints '1 of 13 failed': 'FAIL live: and counts as no failure, incident or help request'. That case depends on the judge-kind change in app/lib/TaskCall.php, which live lacks (the packet's TaskCall.php is the live copy). The task's order (release 1 = pm-task.yml + r6h_2067_db.php, release 2 = TaskCall.php) can't meet 'test passes in each': release 1 has the test without the fix, so it fails, and the release check would refuse it as #2584 was. Fix: swap the order. Release 1 = TaskCall.php + r6h_2067_db.php (test passes 13 of 13), release 2 = pm-task.yml, each with release.json ticket 11. The swap needs the Done-when changed and a new task for a builder; I made no release.",
    "actions": [],
    "session": "st-3383-270101191800"
+  },
+  {
+   "n": 4449,
+   "task": 2307,
+   "ticket": 506,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st2264 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 06:57 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #2264 on TRV-20261226-00074 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation: this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC, SupportRun::buildCannot), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st2264 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #2264 on TRV-20261226-00074 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
   }
  ]
 }
