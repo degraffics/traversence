@@ -53364,6 +53364,22 @@
    "run": "53167893767",
    "evidence": "Actions run 53167893767 started (call st-3134-270101164352)",
    "session": "st-3134-270101164352"
+  },
+  {
+   "n": 3988,
+   "task": 3112,
+   "ticket": 477,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3082's job rel-st3082-270101162928 answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php was not in its sources, the same cause ruled in #2738 (file missing from the job's --files). A plain re-run gives the job the same sources, so it would fail the same way; machinery ticket TRV-20270101-00189 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3082 failed because the file it edits (tools/release-gate-tests/test_markdelivery_migration.php) is not in the build job sources; a re-run with the same inputs fails the same way. Needs the file passed in --files (machinery ticket TRV-20270101-00189)."
+    }
+   ],
+   "session": "st-3112-270101163834"
   }
  ]
 }
