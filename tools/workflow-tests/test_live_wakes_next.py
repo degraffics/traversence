@@ -128,6 +128,17 @@ class Wake(unittest.TestCase):
         again = self.wake(m)   # recorded: never told twice
         self.assertEqual((again.posted, len(self.records)), ({}, 2))
 
+    def test_missing_zip_skips_it_and_wakes_the_rest(self):   # sm-wake-nozip: show() gives None for a zip gone from the inbox
+        gone = 'a' * 64
+        rs.main_moves = lambda cwd=None: [{'session': rs.WORKFLOW, 'id': 2540, 'record': {'kind': 'release', 'body':
+                                           'Sent and merged by code (release-send): PR #2970 gone-1.zip (sha256 %s): ok' % gone}},
+                                          {'session': rs.WORKFLOW, 'id': 2543, 'record': {'kind': 'release', 'body':
+                                           'Sent and merged by code (release-send): PR #2973 live-1.zip (sha256 %s): ok' % self.zsha}}]
+        rs.show = lambda ref, path, cwd=None: (None if 'gone-1' in path else self.zb) if path.endswith('.zip') else json.dumps({'session': BUILDER}).encode()
+        gh = self.wake(mirror_with(FILES, self.tmp))
+        self.assertIn('release-send → %s: live' % BUILDER, gh.posted[2973][0])
+        self.assertNotIn(2970, gh.posted)
+
 
 if __name__ == '__main__':
     unittest.main()

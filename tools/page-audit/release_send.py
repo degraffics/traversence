@@ -1538,6 +1538,8 @@ def cmd_wake(a, gh=None, cwd=DOCS):
         try:
             zb = show('origin/main', INBOX + rel['stem'] + '.zip', cwd)
             builder = str(json.loads(show('origin/main', HANDOVER + rel['stem'] + '.json', cwd) or b'{}').get('session') or '')
+            if zb is None:   # sm-wake-nozip: a merged release whose zip is no longer in the inbox is skipped, never the rest of the list
+                raise ValueError('no inbox zip')
         except (RuntimeError, ValueError):
             if done:
                 return_claims(rel['stem'], cwd=cwd)
