@@ -51705,6 +51705,22 @@
    "run": "53162920990",
    "evidence": "Actions run 53162920990 started (call st-3053-270101160257)",
    "session": "st-3053-270101160257"
+  },
+  {
+   "n": 3867,
+   "task": 1800,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-recorded with one typed action (SupportRun::DECIDE_SHAPE allows one at most; move 2525 sent 2). Cause: job rel-st764-261225145128 answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php was not among its files (research/ai-results/site-build-rel-st764-261225145128/); ReleaseWatch::markDelivery already has the fix; job-input gap, not a release_job.py fault. Next: re-request the job with that test file, or build the test-only repair in a session.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php was not among its files; the send step counted that as no FILE or RELEASE blocks. Re-request with that file, or build the test-only repair in a session."
+    }
+   ],
+   "session": "st-3053-270101160257"
   }
  ]
 }
