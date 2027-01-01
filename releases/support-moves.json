@@ -39649,6 +39649,22 @@
    "evidence": "release-send refused head 6b144774b because the named test session_door.php fails. Its two failing checks fail on the live copy too (the callers' components map to areas; four callers' stable ids). Both are outside this release. Its intake-map byte check passes, and release-send's records check holds that file too. So session_door is no longer named, and the zip is rebuilt. New zip sha256 3942eb12d4edadd2c109211b9a978e9670d247cf567a10c7068ee893c060268c (head 2db5edffa). Every named test passes through donewhen.py on the mirror, and preflight passed. Needed: a new build record on this sha.",
    "ticket": 407,
    "at": "2027-01-01T08:39:50Z"
+  },
+  {
+   "n": 2987,
+   "task": 2523,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. The open question is the stale claim on app/lib/PlaceCoverage.php held by st-1616-261231224252, the timed-out earlier call of task #1616. releases/checkouts.json marks it lapsed 2027-01-01T03:00:06Z, and 'checkout.py expire' reports 0 more to lapse, so a lapsed claim no longer holds the file. Task #2049 (claim afresh and send place-coverage-oos.zip) is already queued from the #2048 answer, so no duplicate task is added. Scope is unchanged from the Done-when: MH and the other non-continental states are listed apart as out of scope, no hub_counties row is typed by hand, and AK and PR stay gaps. Machinery only, Tier III, nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Reaffirmed (CEO, #2523): the lapsed claim on app/lib/PlaceCoverage.php by st-1616-261231224252 does not block task #2049, which claims it afresh and sends place-coverage-oos.zip. Nothing needs Jason.",
+     "cite": "decisions/0161 check-out; R6; decisions/0170 \u00a75; support #340 task #2048 ruling"
+    }
+   ],
+   "session": "st-2523-270101083708"
   }
  ]
 }
