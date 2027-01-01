@@ -54461,6 +54461,23 @@
    "key": "sm-thread-words",
    "context_k": 52,
    "at": "2027-01-01T17:06:35Z"
+  },
+  {
+   "n": 4071,
+   "task": 3179,
+   "ticket": 493,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (no new decision: carries out the ruling on this ticket and the plan on TRV-20261226-00062 task #2247; decisions/0184). Cause (task #2259): SupportRun::sendBuildJob (app/lib/SupportRun.php ~1485) drops any file that would pass a 150000-byte total; SupportQueue.php (279101 B) never fits. An outline alone is not enough: the job must answer whole files (app/data/release-job-system.txt) and max_tokens is 32000 (~100 KB), so a 279 KB file can never be re-emitted whole. The fix therefore has two halves. (1) app/lib/SupportRun.php: add public static SupportRun::fileSlice(string $txt, array $wanted, int $budget): string (pure, PHP 8.0): the file's outline (each class/const/function signature with line numbers) plus full bodies of each wanted path#Class::method (or path#function), trimmed to $budget; sendBuildJob orders paths smallest first, gives a file whole when it fits, else fileSlice labelled '--- live <path> (outline and slices: not whole; change it with PATCH blocks) ---'; slices wanted come from path#Method tokens in the done tasks' evidence and the build task's own text (today only evidence is scanned, so a path named only in the task text, as #2246's is, is missed: scan t.task too); total stays 150000. (2) app/lib/ReleaseJob.php: parse() accepts 'PATCH <path>' blocks holding one or more <<<FIND / ===REPLACE / >>> pairs; send() applies each to the live file (the FIND text must occur exactly once, else the answer is refused and handed off with the reason), and the patched whole file goes into the release zip as a FILE; a PATCH on a file given whole is refused. (3) app/data/release-job-system.txt and the SYSTEM text in tools/batch/release_job.py (kept in step by tools/support-step5-tests/no_dead_ends.php): add the PATCH form and 'FILE whole only for files given whole; for an outline-only file use PATCH'. (4) Then re-run task #1034 on TRV-20261218-00007 from its ticket (new job id) with SupportQueue.php#... and Scheduler.php named; split into releases if the job answers CANNOT for size. TESTS: tools/support-step5-tests/build_slice.php <site root>/app (fileSlice keeps outline + wanted bodies under budget; sendBuildJob on a fake 279 KB file gives a slice, not 'not given'; a path only in the task text is found; small files stay whole, ordered smallest first); tools/batch-tests/releasejob_patch_test.php (PATCH applied once; FIND absent or twice refused; PATCH on a whole-given file refused; whole FILE blocks unchanged); re-run the existing tools/support-step5-tests/build_place.php and no_dead_ends.php, and tools/batch-tests/shape_test.php, to show nothing else moved. Merge the duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) under this fix once it is Live.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A build job for a ticket whose plan names an oversize live file (app/lib/SupportQueue.php, 279101 bytes) is given an outline plus the named methods' bodies, not 'not given'; it may answer with PATCH blocks that ReleaseJob applies to the live file; a fresh run of task #1034 on TRV-20261218-00007 builds and sends a release instead of CANNOT; tools/support-step5-tests/build_slice.php and tools/batch-tests/releasejob_patch_test.php print PASS only.",
+     "cite": "decisions/0184; ruling on this ticket; task #3179 plan"
+    }
+   ],
+   "session": "st-3179-270101170301"
   }
  ]
 }
