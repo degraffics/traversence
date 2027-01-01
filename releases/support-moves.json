@@ -51111,6 +51111,32 @@
    "run": "53161386243",
    "evidence": "Actions run 53161386243 started (call st-2642-270101155003)",
    "session": "st-2642-270101155003"
+  },
+  {
+   "n": 3824,
+   "task": 2642,
+   "ticket": 459,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Verified on main: tools/workflow-tests/test_runs_to_support.py lines 119 and 136 pass context=40 to support_move.add_record; python3 -m unittest tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. Cause (task #2093): the build job for #2085 got no source files, so it answered CANNOT twice; the work is already in main. Task #2092 stopped only on an ADR check that names 0184 as the governing decision (open, Tier I, no new setting) and a duplicate flag; the answer is: withdraw #2092, the diagnosis is complete.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2092,
+     "reason": "Diagnosis is complete (tasks 2093, 2094): 0184 governs and nothing new is being set; the #2085 change is already on main and tested, so the ADR/duplicate check adds nothing."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: #2085 is already fixed on main (context=40 at lines 119 and 136, 15/15 tests OK). The build job failed only because its packet carried no source files. No rebuild; close as already fixed.",
+     "cite": "decisions/0184 (support queue); task #2093 result"
+    },
+    {
+     "type": "move",
+     "event": "Resolved",
+     "reason": "Already fixed on main (commit 3385e26db): test_runs_to_support.py passes context=40; 15 tests OK. The failed build job lacked source files in its packet."
+    }
+   ],
+   "session": "st-2642-270101155003"
   }
  ]
 }
