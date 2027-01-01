@@ -1,0 +1,24 @@
+{
+ "id": "20270101T142613Z-ff6e35",
+ "session": "session_01CXLi5mE3wsnc2nFSGeWEVQ",
+ "at": "2027-01-01T14:26:13Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-agent-job-split",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5mE3wsnc2nFSGeWEVQ",
+  "--context",
+  "100",
+  "--note",
+  "Design (route b), for the CTO's Tier 4 before the build. (1) Records leave the agent job as requests, not pushes: records.py gets a fourth way, 'out'. A job that sets TV_RECORDS_OUT runs land() as today's dry run on origin/main (a refusal shows at once), then writes the request (the records branch's shape: tool, argv, at, id, plus seq) to that folder, prints 'queued <id>' and exits 0, the records way's contract. records.SCHEMA gains run_record.py record (not batch: it reads a runner file) and support_move.py's done form ('<task> --ticket --evidence --session') and cannot without --push; in 'out' and in a fold those two land through land() instead of today's local-file write, which a read-only job can't push. (2) The pusher is records_fold.py --from-dir <folder> --allow <tool:command,...>: the same problem() schema check plus a per-job allowlist of commands, the same rerun with main's code in a clean environment with no token, the same records.LANDS path limit, one commit per move with its Records-Request trailer (safe twice by on_main), a refusal recorded as a decision move on its ticket (role 'Records fold'), the push retried. Who a run record names (QUEUE_AS, AS, GITHUB_WORKFLOW, GITHUB_RUN_ID) comes from the pusher's own job environment, never the request. The branch's marker is untouched. (3) Each agent job becomes pre (our code: records that must land before the agent, e.g. support-task's started, deliver's and plan's route and stage records), agent (permissions contents: read only; no id-token, actions or pull-requests write; checkout persist-credentials false; claude-code-action given github_token: github.token so it mints no Claude-app token; no main-writer; TV_RECORDS_OUT set job-wide; uploads the requests, the execution file and, for a lander, a git bundle of its pm-task-*/claude/* branches plus its unsent inbox zip, delivery record and tests, sealed with LIVE_READ_KEY) and land (our code only: fresh checkout of main, main-writer, fold the requests, then the steps that today follow the agent: triage.py plan-out --commit from the execution file, the verdict and review checks, land.py from the bundle (branches pushed as claude/ or pm-task- names only, files restored only under releases/inbox/, deliveries/ and tools/*-tests/), claims release, results, dispatches and queue ping). The matrix jobs with ordering (deliver and plan, max-parallel 1; triage, 2) become reusable workflows called per matrix entry, so each group's pre, agent and land run before the next group's. Record content and order stay as today; only n can differ (taken at landing, as the fold does). The loop guard from #3155 is kept unchanged. (4) Tests: no job with a claude-code-action step holds contents write, id-token, actions or pull-requests write, persisted credentials or main-writer (workflow test over all workflows); an off-schema, off-allowlist, malformed or off-path request is refused by the pusher and recorded; for each command these six jobs use, the 'out' request folded from the folder writes the same move as today's direct path; the existing workflow and records tests pass. (5) Size (R6): one release may not fit one session. Proposed: release 1, the machinery (1, 2), the tests and the four records-only jobs (support-task task, pm-run triage, review, plan); release 2, the two landers (pm-task task, pm-run deliver) with the bundle transport for land.py, a fresh session. Both before step 6. No GitHub setting changes."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mE3wsnc2nFSGeWEVQ"
+ },
+ "msg": "Support move: decision record (session_01CXLi5mE3wsnc2nFSGeWEVQ)"
+}
