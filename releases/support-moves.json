@@ -42410,6 +42410,19 @@
    "run": "53120706563",
    "evidence": "Actions run 53120706563 started (call st-2649-270101094055)",
    "session": "st-2649-270101094055"
+  },
+  {
+   "n": 3188,
+   "event": "new",
+   "key": "sm-nations-page-access",
+   "subject": "The Nations admin page refuses the test Executive and Founder ('Staff only')",
+   "request": "#510's Verify (moves 3182, 3183) found that website/admin/nations.php shows 'Staff only' to both the test Executive and the test Founder at 1280 and 390, so no one but a Content role can open the held-points page. Cause: line 21 gates on Journeys::staffCan(pdo, uid, 'content'), the older Roles::can path, not Access::can() as R14 and decisions/0109 require. Fix: gate the page on Access::can() for the Local module's Nations section (view), and the Undo on data.nations as it already is; disallowed actions greyed with the reason (R14). Test with both test logins; then run #510's and #537's Verify (numbers-only live read of /admin/nations.php?held=1). Build after #537 (nations-guard-537, PR #3145) is live: same file.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: The Nations admin page refuses the test Executive and Founder ('Staff only')"
   }
  ]
 }
