@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T19:51:20.906Z",
+ "at": "2027-01-01T20:49:36.773Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -9190,7 +9190,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "catcher-chain-test.php passes; readiness-line-test.php passes; browser-error-test.php passes; research/ai-results/2109/inventory.md's NOBODY count re-run falls to the expected-user-error rows",
-   "session": "",
+   "session": "PM task call (2125-270101200902)",
    "returned": "",
    "help": [
     "Help request: task call 2125-261217194518 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -10490,7 +10490,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (5,623 ms for 20 records (usual 11 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,650 ms for 6 records (usual 15 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-68",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21540,7 +21540,7 @@
    "item": "Alarm: The Work queue's drain stays down",
    "what": "Alarm: The Work queue's drain stays down",
    "was": "task",
-   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (5 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
+   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (6 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
    "source": "The system: an alarm (dispatch:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22042,8 +22042,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 114,
+   "count": 118,
    "last_day": [
+    {
+     "record": 49077,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:45 UTC · A fetched batch answer (Jan 1, 20:37 UTC) not applied: no file…"
+    },
+    {
+     "record": 49071,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:35 UTC · A fetched batch answer (Jan 1, 20:25 UTC) not applied: no file…"
+    },
+    {
+     "record": 49050,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:11 UTC · A fetched batch answer (Jan 1, 20:05 UTC) not applied: no file…"
+    },
+    {
+     "record": 49018,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:02 UTC · A fetched batch answer (Jan 1, 19:56 UTC) not applied: no file…"
+    },
     {
      "record": 49005,
      "ticket": 2263,
@@ -22139,30 +22163,6 @@
      "ticket": 2161,
      "kind": "incident",
      "words": "0182: ticket #2161 · task #2161 · 2027-01-01 17:28 UTC · A fetched batch answer (Jan 1, 01:31 UTC) not applied: no file…"
-    },
-    {
-     "record": 48713,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "0182: ticket #2162 · task #2162 · 2027-01-01 17:28 UTC · A fetched batch answer (Dec 31, 23:52 UTC) not applied: no fil…"
-    },
-    {
-     "record": 48616,
-     "ticket": 741,
-     "kind": "incident",
-     "words": "R6: PM task call (741-270101052644) · task #741 · 2027-01-01 17:27 UTC · claim held with no sign of work since Jan 1, 0…"
-    },
-    {
-     "record": 48611,
-     "ticket": 82,
-     "kind": "incident",
-     "words": "R6: PM task call (82-270101052617) · task #82 · 2027-01-01 17:26 UTC · claim held with no sign of work since Jan 1, 05:…"
-    },
-    {
-     "record": 48610,
-     "ticket": 82,
-     "kind": "incident",
-     "words": "0182: ticket #82 · task #82 · 2027-01-01 17:26 UTC · No activity for 6 hours at Building (Priority 2: its stall time is…"
     }
    ]
   },
@@ -22195,13 +22195,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4950,
+   "agent": 5000,
    "escalation": 0,
    "substitution": 1719,
    "person": 601,
    "governance": 0
   },
-  "agent_share": 0.742,
+  "agent_share": 0.744,
   "days": [
    {
     "day": "2026-12-19",
@@ -22309,7 +22309,7 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 905,
+    "agent": 955,
     "escalation": 0,
     "substitution": 0,
     "person": 35,
@@ -22407,7 +22407,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1921,
+    "agent": 1958,
     "escalation": 0,
     "substitution": 1124,
     "person": 346,
@@ -22439,7 +22439,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1538,
+    "agent": 1547,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22447,7 +22447,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 423,
+    "agent": 427,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23412,7 +23412,7 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 634,
+    "agent": 671,
     "escalation": 0,
     "substitution": 0,
     "person": 28,
@@ -23439,7 +23439,7 @@
    {
     "day": "2027-01-01",
     "role": "result vs time (#2067)",
-    "agent": 168,
+    "agent": 177,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23448,7 +23448,7 @@
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 78,
+    "agent": 82,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
