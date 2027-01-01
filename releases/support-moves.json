@@ -34362,6 +34362,23 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Session hook refuses a command substitution as if it were a script run"
+  },
+  {
+   "n": 2598,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for sm-run-failures-list r2, PR #3131 head 4442ee38. My 2581 is answered: runs with event pull_request are skipped by the job's if:. Queue ping, and the failed-runs workflow itself, dispatch no queue ping (NO_PING), and a held repeat writes nothing and pings nothing, so the loop is gone. One record per workflow and failure kind per 6 h (due(): new, repeat or held from support-moves.json, where these records are; moves carry 'at'). A repeat's note counts the runs since the last one (gh api, non-PR only) and names the latest. test_r2e_2061 10 passed; sync --check 0. NEW BLOCK, from the cooldown's key: due() keys only on workflow name and conclusion, not the ticket. For the workflows whose runs name their ticket ('support-task #N \u2026', 'pm-task #N \u2026', 'before-after #N \u2026'; where() sends the record to ticket N), a failure on one ticket holds every other ticket's failure of that workflow for 6 h. My probe: a Support task call failure recorded on #500 at 06:00, then one for #501 at 07:00: due() gives held, so nothing is ever written on #501, and #501's failure lives only in GitHub's list, the gap #2061 r2e closes. Fix: key the cooldown on the ticket where() picks as well (the record's ticket field, or the '#N' in the note), so each ticket gets its first failure of a workflow and repeats on the same ticket are held. Add a test: two tickets' failures of one workflow inside 6 h are each recorded once, and a third on the first ticket is held.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3131"
+   ],
+   "evidence": "Gate build: No-go. Build gate No-go for sm-run-failures-list r2, PR #3131 head 4442ee38. My 2581 is answered: runs with event pull_request are skipped by the job's if:. Queue ping, and the failed-runs workflow itself, dispatch no queue ping (NO_PING), and a held repeat writes nothing and pings nothing, so the loop is gone. One record per workflow and failure kind per 6 h (due(): new, repeat or held from support-moves.json, where these records are; moves carry 'at'). A repeat's note counts the runs since the last one (gh api, non-PR only) and names the latest. test_r2e_2061 10 passed; sync --check 0. NEW BLOCK, from the cooldown's key: due() keys only on workflow name and conclusion, not the ticket. For the workflows whose runs name their ticket ('support-task #N \u2026', 'pm-task #N \u2026', 'before-after #N \u2026'; where() sends the record to ticket N), a failure on one ticket holds every other ticket's failure of that workflow for 6 h. My probe: a Support task call failure recorded on #500 at 06:00, then one for #501 at 07:00: due() gives held, so nothing is ever written on #501, and #501's failure lives only in GitHub's list, the gap #2061 r2e closes. Fix: key the cooldown on the ticket where() picks as well (the record's ticket field, or the '#N' in the note), so each ticket gets its first failure of a workflow and repeats on the same ticket are held. Add a test: two tickets' failures of one workflow inside 6 h are each recorded once, and a third on the first ticket is held.",
+   "key": "sm-run-failures-list",
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "4442ee38ef765fd12bfacf38f6635d4066d5f5e3",
+   "at": "2027-01-01T06:32:10Z"
   }
  ]
 }
