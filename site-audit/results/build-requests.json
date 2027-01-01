@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T23:51:44.833Z",
+ "at": "2027-01-01T00:49:33.933Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10614,7 +10614,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 9 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 1 (received 3, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-alar",
+   "why": "It stays down: open since Jan 1, 00:21 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#c",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10862,7 +10862,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Ready",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -21995,8 +21995,38 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 34,
+   "count": 37,
    "last_day": [
+    {
+     "record": 47708,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 00:41 UTC · A fetched batch answer (Jan 1, 00:22 UTC) not applied: no file…"
+    },
+    {
+     "record": 47702,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 00:20 UTC · A fetched batch answer (Jan 1, 00:07 UTC) not applied: no file…"
+    },
+    {
+     "record": 47698,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 00:05 UTC · A fetched batch answer (Dec 31, 22:52 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47693,
+     "ticket": 2174,
+     "kind": "incident",
+     "words": "0182: ticket #2174 · task #2174 · 2027-01-01 00:00 UTC · A fetched batch answer (Dec 31, 23:55 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47680,
+     "ticket": 2174,
+     "kind": "incident",
+     "words": "0182: ticket #2174 · task #2174 · 2026-12-31 23:55 UTC · A fetched batch answer (Dec 31, 23:49 UTC) not applied: no fil…"
+    },
     {
      "record": 47676,
      "ticket": 2162,
@@ -22086,36 +22116,6 @@
      "ticket": 2529,
      "kind": "incident",
      "words": "0182: ticket #2529 · task #2529 · 2026-12-31 03:30 UTC · A fetched batch answer (Dec 30, 03:28 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47456,
-     "ticket": 2335,
-     "kind": "incident",
-     "words": "R6: PM task call (2335-261230111928) · task #2335 · 2026-12-31 03:20 UTC · claim held with no sign of work since Dec 30…"
-    },
-    {
-     "record": 47454,
-     "ticket": 2334,
-     "kind": "incident",
-     "words": "R6: PM task call (2334-261230111925) · task #2334 · 2026-12-31 03:20 UTC · claim held with no sign of work since Dec 30…"
-    },
-    {
-     "record": 47453,
-     "ticket": 2334,
-     "kind": "incident",
-     "words": "0182: ticket #2334 · task #2334 · 2026-12-31 03:20 UTC · No activity for 15.9 hours at Planning (Priority 2: its stall …"
-    },
-    {
-     "record": 47451,
-     "ticket": 2333,
-     "kind": "incident",
-     "words": "R6: PM task call (2333-261230111931) · task #2333 · 2026-12-31 03:20 UTC · claim held with no sign of work since Dec 30…"
-    },
-    {
-     "record": 47450,
-     "ticket": 2333,
-     "kind": "incident",
-     "words": "0182: ticket #2333 · task #2333 · 2026-12-31 03:20 UTC · No activity for 15.9 hours at Planning (Priority 2: its stall …"
     }
    ]
   },
@@ -22138,7 +22138,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-12-18T00:00:00Z",
+   "from_utc": "2026-12-19T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -22148,22 +22148,14 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 7218,
-   "escalation": 7,
-   "substitution": 1845,
-   "person": 1673,
-   "governance": 44
+   "agent": 4067,
+   "escalation": 0,
+   "substitution": 1719,
+   "person": 569,
+   "governance": 0
   },
-  "agent_share": 0.796,
+  "agent_share": 0.703,
   "days": [
-   {
-    "day": "2026-12-18",
-    "agent": 3177,
-    "escalation": 7,
-    "substitution": 126,
-    "person": 1107,
-    "governance": 44
-   },
    {
     "day": "2026-12-19",
     "agent": 427,
@@ -22262,17 +22254,25 @@
    },
    {
     "day": "2026-12-31",
-    "agent": 119,
+    "agent": 123,
     "escalation": 0,
     "substitution": 0,
     "person": 20,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
+    "agent": 22,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 3,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 380,
+    "agent": 360,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22283,7 +22283,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 44,
+    "person": 27,
     "governance": 0
    },
    {
@@ -22296,7 +22296,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 19,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22304,7 +22304,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 19,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22331,31 +22331,23 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 16,
+    "person": 1,
     "governance": 0
    },
    {
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 446,
-    "person": 657,
-    "governance": 7
-   },
-   {
-    "role": "Guard rails",
-    "agent": 686,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
+    "substitution": 437,
+    "person": 118,
     "governance": 0
    },
    {
-    "role": "Marketing Director",
-    "agent": 0,
+    "role": "Guard rails",
+    "agent": 579,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 0,
     "governance": 0
    },
    {
@@ -22368,63 +22360,31 @@
    },
    {
     "role": "Project Manager",
-    "agent": 3684,
-    "escalation": 7,
-    "substitution": 1171,
-    "person": 587,
-    "governance": 8
+    "agent": 1309,
+    "escalation": 0,
+    "substitution": 1124,
+    "person": 320,
+    "governance": 0
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 228,
-    "person": 276,
-    "governance": 29
-   },
-   {
-    "role": "Sales Director",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 1,
-    "governance": 0
-   },
-   {
-    "role": "System Architect",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 6,
+    "substitution": 158,
+    "person": 103,
     "governance": 0
    },
    {
     "role": "Ticket guard",
-    "agent": 64,
+    "agent": 43,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
     "governance": 0
    },
    {
-    "role": "Unrouted",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 78,
-    "governance": 0
-   },
-   {
-    "role": "before-and-after check",
-    "agent": 7,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 7,
-    "governance": 0
-   },
-   {
     "role": "failed runs (#2061)",
-    "agent": 4,
+    "agent": 1,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22432,7 +22392,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1660,
+    "agent": 1370,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22440,15 +22400,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 659,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "role": "the queue review (#618)",
-    "agent": 2,
+    "agent": 345,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22456,177 +22408,6 @@
    }
   ],
   "day_role": [
-   {
-    "day": "2026-12-18",
-    "role": "ADR check",
-    "agent": 20,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Accounting Manager",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 18,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Chief Information Officer",
-    "agent": 6,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 6,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Customer Service Manager",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 15,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Editorial Director",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 9,
-    "person": 539,
-    "governance": 7
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Guard rails",
-    "agent": 107,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Marketing Director",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 1,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Project Manager",
-    "agent": 2401,
-    "escalation": 7,
-    "substitution": 47,
-    "person": 269,
-    "governance": 8
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Release & QA Engineering Lead",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 70,
-    "person": 173,
-    "governance": 29
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Sales Director",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 1,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "System Architect",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 6,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Ticket guard",
-    "agent": 21,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "Unrouted",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 78,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "before-and-after check",
-    "agent": 7,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 7,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "failed runs (#2061)",
-    "agent": 3,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "result vs time (#2067)",
-    "agent": 290,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "the deciding PM (#2035)",
-    "agent": 314,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-18",
-    "role": "the queue review (#618)",
-    "agent": 2,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-19",
     "role": "ADR check",
@@ -23530,7 +23311,7 @@
    {
     "day": "2026-12-31",
     "role": "Project Manager",
-    "agent": 79,
+    "agent": 83,
     "escalation": 0,
     "substitution": 0,
     "person": 10,
@@ -23543,6 +23324,24 @@
     "escalation": 0,
     "substitution": 0,
     "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
+    "role": "Accounting Manager",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
+    "role": "Project Manager",
+    "agent": 22,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 2,
     "governance": 0
    }
   ],
