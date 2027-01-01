@@ -1,0 +1,63 @@
+{
+ "ticket": 530,
+ "release": "sq-intake-map-530",
+ "checked_against": "degraffics/traverse-3way-sync main e8448f6 (Sync: 2027-01-01 08:55 UTC), with release #953 (sq-dup-407f) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:receive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportIntake.php:conform"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration, no new column or table, nothing deleted. Only the intake map's sources.system area table (app/data/support-intake-map.json, and its record releases/support-intake-map.json) gains six entries; tickets already open keep the area they opened with.",
+ "reuse": [
+  "app/lib/SupportIntake.php:receive",
+  "app/lib/SupportIntake.php:conform",
+  "app/lib/SupportIntake.php:map"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a System ticket opened by billing, the cart, domains, claims, legal texts or our own GO Codes",
+   "expected": "its area is its own section (backoffice/plans, backoffice/orders, local/claims, config/content or market/codes), not config/alarms, and no 'needs mapping: area' flag",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket",
+   "expected": "the same area, whole, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
