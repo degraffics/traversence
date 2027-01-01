@@ -31427,6 +31427,22 @@
     }
    ],
    "session": "st-2068-270101050441"
+  },
+  {
+   "n": 2376,
+   "task": 1797,
+   "ticket": 160,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Task #691's ADR check was Go (already set in faq.md); its duplicate check only listed possible matches (00106, 00129, 00131, 00133, 00135) without a confirmed link, and I could not verify their subjects from the packet, so I did not close as a duplicate. Task #692 found the cause: the drafted job named tools/release-gate-tests/markdelivery-migration.php, but send.py needs tools/<area>-tests/test_<name>.php. release_job.py's SYSTEM prompt already states that rule, and test_markdelivery_migration.php exists. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job #2266 draft named its test tools/release-gate-tests/markdelivery-migration.php, not tools/<area>-tests/test_<name>.php (task #692). Request the job again naming test_markdelivery_migration.php. No code fault in tools/batch/release_job.py."
+    }
+   ],
+   "session": "st-1797-270101050503"
   }
  ]
 }
