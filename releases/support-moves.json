@@ -26807,6 +26807,19 @@
    "evidence": "Read research/ai-results/site-build-rel-st1249-261228172406 and ...261229231515 (cost.json + answer .md), tools/batch/release_job.py, decisions/0184. Cause: both batch answers (msgbatch_01M5SJPAsZYtefTzk59g5bfL, msgbatch_01EoWwfGAYjy2BwJwAb3cjA8) are stop_reason end_turn, not blank, but each is a one-line 'CANNOT:' (release_job.py SYSTEM prompt's designed exit), so no release came out and the job counted as failed. The packet was wrong for the task: it named scope for 'release 7' (SupportQueue.php reply/replyHeld/note/replyWhy, support-ticket-console.php, tests/support-step5-tests/support-reply-drafts.mjs) but supplied none of those files (only support-console.php and website/api/support.php), at ~45k input tokens (size limit). Run 2 also says the task's stated cause ('the crawler assigns only Open hubs', task #1249) does not match that scope. The retry repeated the same inputs, so it could not differ. Not a defect in release_job.py or the Batch lane. Fix: re-run #1249 from TRV-20261225-00125 with the crawler hub-assignment files, or split release 7 so SupportQueue.php and support-ticket-console.php fit; the duplicate tickets flagged by #1296 (00139, 00146, 00148, 20261226-00003/00017) likely share this cause.",
    "actions": [],
    "session": "st-1297-270101023420"
+  },
+  {
+   "n": 2013,
+   "event": "new",
+   "key": "sm-hook-prefix-gap",
+   "subject": "Hook: prefixes hide commands, and a here-string hides the lines after it",
+   "request": "Left open after PR #3120 (R&Q 2011). (1) Prefixes hide the command: 'timeout 30 git push origin main' passes, and so do xargs, env, nice, nohup, sudo, find -exec and xargs bash. Unwrap them before checking. (2) \"cat <<<'x'\" followed by a new line hides the lines after it, because the regex reads the here-string as a heredoc. (3) A script written by a heredoc and run in the same command is refused as unreadable; keep that refusal. Tests for each.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Hook: prefixes hide commands, and a here-string hides the lines after it"
   }
  ]
 }
