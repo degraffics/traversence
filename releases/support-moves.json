@@ -65295,6 +65295,22 @@
    "run": "53201926830",
    "evidence": "Actions run 53201926830 started (call st-3599-270101212449)",
    "session": "st-3599-270101212449"
+  },
+  {
+   "n": 4816,
+   "task": 3612,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3610 No-go says the fix is in tools/page-audit/merge_reviewed.py, already in main via PR #3084 (Release & QA Go 2026-12-31 15:21); the CEO ruled 2027-01-01 21:18 to close on it with no rebuild. A rerun gets the same No-go, so escalate for closing.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3610 is obsolete: the fix is already in main (PR #3084, Release & QA Go) and is Python gate code outside the PHP site release, so a rerun gives the same No-go; the higher tier should close the ticket as the CEO ruled."
+    }
+   ],
+   "session": "st-3612-270101212009"
   }
  ]
 }
