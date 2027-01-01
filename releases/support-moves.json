@@ -40209,6 +40209,19 @@
    "evidence": "CTO tier4 gate done: nations-guard-510 Go, move 3026, on zip c333e990 (PR #3140). Nothing of my own changed.",
    "ticket": 510,
    "at": "2027-01-01T08:56:24Z"
+  },
+  {
+   "n": 3029,
+   "event": "new",
+   "key": "sm-nations-guard-3",
+   "subject": "Nations guard follow-ups: one transaction in upsertEntity; Editor as an account; rollback scope",
+   "request": "From the Guard's Go on #510 (move 3009) and the CTO's (3020): (1) CrawlerIngest::upsertEntity writes the point and its nation hold outside one transaction; wrap the write and the hold together so a crash can't leave a point unheld. (2) The Undo form's 'Editor who confirmed it' is free text; make it a pick of real Editor accounts (Access::can). (3) The page rollback of the stored-points check is for incident tickets only; say so and check the ticket's category. Build after #510 is live.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Nations guard follow-ups: one transaction in upsertEntity; Editor as an account; rollback scope"
   }
  ]
 }
