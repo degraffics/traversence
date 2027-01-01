@@ -83,6 +83,32 @@ async function freshStep(id) {
 /** A staff login signs in on the admin's page: staff ID and password, then the two-step code (a fresh step; once more on
  * the next step if another check took this one). A request that can't reach the site is tried again (reaching(), #284),
  * without spending one of the code's tries. */
+// sm-liveread-concurrency (incident 2027-01-01 16:41): the site's sign-in limit answers "Too many tries" (AuthThrottled:
+// "Wait N minute(s)"; StaffLogin's lock: "Try again after 4:57 pm" or "Try again later", LOCK_MINUTES 15). Each further
+// try while it holds is one more failure, so a sign-in stops at that answer and says how long it holds (seconds).
+export const THROTTLE = /Too many tries/i;
+export const LOCK_S = 15 * 60;   // StaffLogin::LOCK_MINUTES, the longest the site's answer can mean
+export function throttleWait(text, now = new Date()) {
+  const t = String(text || '');
+  if (!THROTTLE.test(t)) return 0;
+  const m = /Wait\s+(\d{1,3})\s+minute/i.exec(t);
+  if (m) return Math.max(60, Math.min(+m[1], 60) * 60);
+  const c = /after\s+(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(t);
+  if (c) {   // the server's own clock: read as UTC; anything past the lock's length means another zone, so the lock's length
+    const h = (+c[1] % 12) + (/pm/i.test(c[3]) ? 12 : 0);
+    const at = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h, +c[2]);
+    const s = Math.ceil((at - now.getTime()) / 1000) + 60;   // its minute is whole: the minute after it
+    if (s > 0 && s <= LOCK_S + 60) return s;
+  }
+  return LOCK_S;
+}
+/** The last two-step step another runner used for this login (live-read-signin.mjs: the earlier run's sign-in). */
+export function noteStep(id, step) {
+  const all = readSteps(); if (Number(all[id] || 0) >= step) return;
+  all[id] = step; try { writeFileSync(STEP_FILE, JSON.stringify(all)); } catch {}
+}
+const alertText = async (p) => ((await p.locator('p.no[role=alert], [data-tv-flash], [data-tv-status="bad"]').first().innerText().catch(() => '')) || '');
+
 export async function staffIn(ctx, a, site = SITE, o = {}) {
   const p = await ctx.newPage();
   // up to 8 steps, starting after a random 0–25 s (the session manager, 2026-11-28: #331–#333's looks ran at once on other
@@ -110,10 +136,11 @@ export async function staffIn(ctx, a, site = SITE, o = {}) {
       await p.waitForLoadState('domcontentloaded').catch(() => {});
       if ((await p.locator('#code').count().catch(() => 0)) && (await p.inputValue('#code').catch(() => '')) === code) await Promise.all([p.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}), p.click('button.b')]);
       if (!/\/admin\/login\.php/.test(p.url())) break;
+      if (THROTTLE.test(await alertText(p))) break;   // the site's limit: another try is another failure
     }
     const ok = !/\/admin\/login\.php/.test(p.url());
-    const said = ok ? '' : ((await p.locator('p.no[role=alert], [data-tv-flash], [data-tv-status="bad"]').first().innerText().catch(() => '')) || '').slice(0, 160);
-    if (!ok) throw new Error(`staff sign-in ${a.staff_id} didn't get past the sign-in page${said ? ': ' + said : ''}`);
+    const full = ok ? '' : await alertText(p), said = full.slice(0, 160);
+    if (!ok) { const e = new Error(`staff sign-in ${a.staff_id} didn't get past the sign-in page${said ? ': ' + said : ''}`); e.throttled = throttleWait(full); throw e; }
   } finally { await p.close().catch(() => {}); }
 }
 

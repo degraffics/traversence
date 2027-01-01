@@ -23,6 +23,7 @@
 // setting and money action (StaffLogin::asTest). A block without staff.founder: those pages are not read, and said so (never a pass).
 import { chromium } from 'playwright';
 import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SITE, ACC, staffIn, checkContext } from './check-kit.mjs';
 import { readQueue, OPEN_SECTIONS } from './live-read-queue.mjs';
@@ -113,10 +114,23 @@ const summary = [];   // declared before EXPECT's lines use it (a bad expect log
 const EXPECT = parseChecks(process.env.EXPECT);
 for (const l of badLines(EXPECT.bad)) { summary.push(l); console.log(l); }
 const browser = await chromium.launch();
+// sm-liveread-concurrency (incident 2027-01-01 16:41): in the workflow, the step before this one signed each login in, one run at a
+// time (live-read-signin.mjs), and kept its state in SIGNED_IN; this read uses it and signs nothing in. Run by hand without it, it
+// signs in itself; the site's sign-in limit ("Too many tries") ends the read with a CHECK FAIL line, never a page read failure.
+const signedIn = async (who) => {
+  const state = process.env.SIGNED_IN ? join(process.env.SIGNED_IN, `${who}.json`) : '';
+  if (state && existsSync(state)) return checkContext(browser, { context: { viewport: { width: 1280, height: 900 }, storageState: state } });
+  if (process.env.SIGNED_IN) throw new Error(`the sign-in step kept no signed-in state for ${NAME[who] || who}`);
+  const c = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } });
+  try { await staffIn(c, ACC.staff[who]); } catch (e) {
+    if (e.throttled && who === AS) { console.log(`CHECK FAIL sign-in throttled: the site's sign-in limit holds about ${e.throttled} s more for ${NAME[who]} (start the read again after it)`); process.exit(1); }
+    throw e;
+  }
+  return c;
+};
 try {
   // one sign-in for both sizes: a two-step code works once, so a second sign-in in the same 30 s is refused
-  const ctx = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } });
-  await staffIn(ctx, exec);
+  const ctx = await signedIn(AS);
   let refused = 0;
   await ctx.route('**/*', (r) => (['GET', 'HEAD'].includes(r.request().method()) ? r.continue() : (refused++, r.abort())));   // nothing but reads from here
   const p = await ctx.newPage();
@@ -166,8 +180,7 @@ try {
     const other = {}; const otherPage = async (who) => {
       if (other[who] !== undefined) return other[who];
       const a = ACC?.staff?.[who]; if (!a) return (other[who] = null);
-      const c = await checkContext(browser, { context: { viewport: { width: 1280, height: 900 } } });
-      try { await staffIn(c, a); } catch (e) { console.log(`::warning::${NAME[who] || who} couldn't sign in: ${String(e.message || e).slice(0, 160)}`); return (other[who] = null); }
+      let c; try { c = await signedIn(who); } catch (e) { console.log(`::warning::${NAME[who] || who} couldn't sign in: ${String(e.message || e).slice(0, 160)}`); return (other[who] = null); }
       await c.route('**/*', (r) => (['GET', 'HEAD'].includes(r.request().method()) ? r.continue() : r.abort()));
       return (other[who] = await c.newPage());
     };
