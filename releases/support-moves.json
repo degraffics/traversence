@@ -56461,6 +56461,22 @@
    "at": "2027-01-01T17:58:11Z",
    "work": 515,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 4223,
+   "task": 3268,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #2465's two No-go lines are an ADR check that found nothing set (0184 is only a pointer) and a fuzzy duplicate match on five older tickets not confirmed as the same failure. Task #2998 already ruled the cause: the Batch release job builds PHP site files only, and #2455 names Python machinery (tools/page-audit/*.py), so it is a machinery fix for a session (R0, 0184 \u00a78), not a job fault. Cause found; no duplicate closure.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Not a job fault: the release job builds PHP site files only; #2455 is a machinery change for an expedited session fix (ruling on task #2998)."
+    }
+   ],
+   "session": "st-3268-270101175440"
   }
  ]
 }
