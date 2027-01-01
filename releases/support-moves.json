@@ -33639,6 +33639,21 @@
    "evidence": "Plan (no code change; confirmed tools/release-gate-tests/test_markdelivery_migration.php exists in repo). Change: re-request the job with python3 tools/batch/release_job.py --ticket 2266 --id rel-st754-261225145106 --prompt '<repair test_markdelivery_migration.php against live ReleaseWatch::markDelivery>' --files tools/release-gate-tests/test_markdelivery_migration.php <live app/lib/ReleaseWatch.php> >> jobs.jsonl, then submit via batch.py (ticket named, --max-usd). Files touched: none in site code; tools/batch/release_job.py and ReleaseJob.php unchanged (CANNOT is by design; optional hardening to report CANNOT as needs-more-sources is out of scope, R5). Tests proving it: the new answer holds FILE/RELEASE blocks (no 'no FILE or RELEASE blocks' failure), and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints ok. Done-when unchanged.",
    "actions": [],
    "session": "st-2148-270101060612"
+  },
+  {
+   "n": 2546,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3129 (head 7f6d35d7ffaf41e3b0d7e211383e12c7cdba2874). (1) test_support_verify_ticket and test_donewhen_whole were stale: their fakes served an unsealed artifact that verifier_read correctly refuses (sm-liveread-artifact); they now seal it with a test key, no assertions changed, 19/19 and 9 passed plus 1 skipped. (2) test_session_hooks had its unittest main block mid-file, so a script run defined only 38 tests and two raised NameError on switched_root; the block now ends the file, 43/43 as a script and under pytest.",
+   "role": "builder",
+   "session": "session_01CXLi5hnv2MhsnCK5Q6XKCK",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3129"
+   ],
+   "evidence": "PR #3129 (head 7f6d35d7ffaf41e3b0d7e211383e12c7cdba2874). (1) test_support_verify_ticket and test_donewhen_whole were stale: their fakes served an unsealed artifact that verifier_read correctly refuses (sm-liveread-artifact); they now seal it with a test key, no assertions changed, 19/19 and 9 passed plus 1 skipped. (2) test_session_hooks had its unittest main block mid-file, so a script run defined only 38 tests and two raised NameError on switched_root; the block now ends the file, 43/43 as a script and under pytest.",
+   "key": "sm-main-tests-2",
+   "context_k": 60,
+   "at": "2027-01-01T06:09:08Z"
   }
  ]
 }
