@@ -1,0 +1,28 @@
+{
+ "id": "20270101T214634Z-0109db",
+ "session": "session_01CXLi5igxNp9W4vUsapDNne",
+ "at": "2027-01-01T21:46:34Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "fe5bafc944e4c8d2a4e2ec373e008d5e244a79046152983c8f3f026aafab6091",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5igxNp9W4vUsapDNne",
+  "--note",
+  "Build Go, A2 (PR #3184 head 65e36666aa): zip sha256 matches. Zip = app/lib/SupportRun.php + FAQ 180-work-queue/0188 (new) + release.json, scope matches. Diff vs live sync-app (3way-sync dbd5f2d9, 2027-01-01 21:22 UTC): only alertMove (no SupportIntake::receive, PM question line, one open alarm per source ticket via ControlAlarms::ensure + reading check), new foldAlertTickets, and one call after the ping's moves; no drops. foldAlertTickets: skips 'Merge undone:' (SupportQueue::unmerge writes exactly that, kind action), pages id>last LIMIT 200, at most 50 pages, break under 200 rows: terminates, bounded at 10k rows per ping, one query when none open; chain walk cached per ticket_no and guarded by seen set (no cycle); merged-target followed one hop; merge by SupportQueue::merge only, per-row throw caught. PHP 8.0 syntax only. MariaDB 10.11 + PHP 8.3: test_move_fail_no_ticket.php 19/19 on fix, 12 FAIL on live. Merge/queue suites identical live vs fix: queue_turn 62/0, system_ticket_key 31/0, related 35/0, r4a 32/1, r4b 38/1, founder_remind 122/13, task_contract 28/3 (same pre-existing fails, none from this change). Nit: merge() returning 'already merged into' would count toward n under a race; count only, no effect."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5igxNp9W4vUsapDNne"
+ },
+ "msg": "Support move: decision record (session_01CXLi5igxNp9W4vUsapDNne)"
+}
