@@ -52046,6 +52046,16 @@
    "run": "53164018283",
    "evidence": "Actions run 53164018283 started (call st-2734-270101161158)",
    "session": "st-2734-270101161158"
+  },
+  {
+   "n": 3893,
+   "task": 2190,
+   "ticket": 477,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read. Task #2161's release job answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php (the file to edit) was not among the sources it was given; the job's SYSTEM prompt (tools/batch/release_job.py) tells it to answer CANNOT when sources are short, so the retry failed the same way (same inputs). The underlying defect is real: running php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP now prints 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' from ReleaseWatch::markDelivery (eval'd code, line 14 strip list only removes Database.php and Releases.php requires) and FAIL 'no migration still marked'. Fix is one line: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list at line 14. Cause is in the job's packet (file missing from its sources), not in release_job.py's prompt. Next: re-run #2161 with test_markdelivery_migration.php passed as --files; duplicates to merge: TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017 (from the duplicate check).",
+   "actions": [],
+   "session": "st-2190-270101161200"
   }
  ]
 }
