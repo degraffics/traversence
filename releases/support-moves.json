@@ -40482,6 +40482,23 @@
    "run": "53116315176",
    "evidence": "Actions run 53116315176 started (call st-2572-270101085925)",
    "session": "st-2572-270101085925"
+  },
+  {
+   "n": 3049,
+   "task": 2572,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change. Cause (task #1705/#2408): both batches for task #1694 answered one-line CANNOT because the packet lacked app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, the scope was unsplit, and the ticket id was wrong (2161, not 11). Checked: the three files exist in the live mirror/repo; ReleaseJob::cannot() already turns a CANNOT into a handed-off need with one ticket event, and php tools/releases-tests/test_release_job_cannot.php $SITE_APP gave 6 ok, 0 FAIL; php tools/support-step5-tests/build_job_retry.php $SITE_APP gave 30 checks, 0 failed (a failed build job is re-sent once, then one machinery ticket). So the machinery works as built; the defect was the packet. Fix = re-run task #1694 on TRV-20261218-00011 as two releases (1: evidence step + pm-task.yml workflow + test; 2: the judge kind), each with TaskCall.php, pm-task.yml and r6h_2067_db.php attached and release.json ticket 11. Tests proving it: test_release_job_cannot.php and build_job_retry.php (unchanged, passing) plus the new releases' own tests.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1694 (TRV-20261218-00011) as two releases with app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php in the job files and release.json ticket 11",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2572-270101085925"
   }
  ]
 }
