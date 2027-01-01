@@ -23631,6 +23631,27 @@
    "run": "53060141787",
    "evidence": "Actions run 53060141787 started (call st-1656-270101001005)",
    "session": "st-1656-270101001005"
+  },
+  {
+   "n": 1768,
+   "task": 1656,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question from Jason; the escalation is the 244-min time-allowed pass. Tasks 809-811 done. Cause (task 810): QbProbe::stuck raised the designed alert for run qbprobe:run:43868 left 'running' >600s; not a site defect. Tier I stands (sandbox probe, no real money, R29). Decision: no Jason input needed; the work goes on with a live read of the job's last run by the IT manager, then re-ask with a new asking record (claim is once per record).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The hung step of QuickBooks sandbox run 43868 is identified from the job-qb_probe_tick last run, and the probe is asked again on a new asking record and ends done or failed (not running); the stale qbprobe:run:43868 entry is left as stuck.",
+     "cite": "handoffs/2415-qb-probe.md; QbProbe::stuck/run (task 810 result)"
+    },
+    {
+     "type": "reply",
+     "body": "Decided at Tier I (not sent to Jason): the alert is the designed stuck-run alert, not a site defect. Next: the IT manager reads https://traversence.com/admin/config/scheduler#job-qb_probe_tick last run to find the hung step, then asks again with a new asking record."
+    }
+   ],
+   "session": "st-1656-270101001005"
   }
  ]
 }
