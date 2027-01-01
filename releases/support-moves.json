@@ -50647,6 +50647,19 @@
     }
    ],
    "session": "st-2878-270101153209"
+  },
+  {
+   "n": 3787,
+   "event": "new",
+   "key": "sm-claims-on-live",
+   "subject": "A release's claims aren't returned when it goes live if its builder session was archived",
+   "request": "Seen twice today: the archived #566 builder's claims (released by hand at 12:35) and the archived #572 builder's SupportRun.php::inFlight and FAQ 0115 claims (until 17:43; #965 live at 14:11), which release-live didn't free. Find why release-live or the Live wake (release_send.py cmd_wake, return_claims) skips them (the claim's release name, the session's archived state, the zip read from the inbox vs the merge commit: sm-wake-nozip follow-up 2973), and return every claim of a release the moment it's Live, with a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: A release's claims aren't returned when it goes live if its builder session was archived"
   }
  ]
 }
