@@ -36645,6 +36645,23 @@
    "evidence": "One more: after map-view.js's locate returns ok:false for a held point moved to a public place, the card says 'Pin moved to the street address', which isn't true. Make it say it was moved to the nation's public place (from #489 r2b, move 2762).",
    "key": "sm-nations-guard-2",
    "at": "2027-01-01T07:36:17Z"
+  },
+  {
+   "n": 2767,
+   "task": 2356,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: fails 'FAIL no migration still marked' (exit 1). Cause: the test eval()s ReleaseWatch.php, so __DIR__ is the test's folder and ReleaseWatch::markDelivery's require_once __DIR__.'/DocsRepo.php' (app/lib/ReleaseWatch.php:379) fails; the test defines its own DocsRepo stub but never strips that require. The batch job answered CANNOT because this test file was not among its files. PLAN (code fix, test-only, no site file changes): in tools/release-gate-tests/test_markdelivery_migration.php add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace list that strips the Database/Releases requires (line ~14) so the stub is used. Proof: rerun the test, expect all 5 checks ok and exit 0. Then re-request the batch job via tools/batch/release_job.py including that test file in --files, or build this one-line test repair in a session. Record cause on the ticket.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for ticket #2266 is re-requested with tools/release-gate-tests/test_markdelivery_migration.php among its files (or the one-line test repair is built in a session) and its answer has FILE and RELEASE blocks; the test passes all 5 checks; the cause is recorded.",
+     "cite": "task #2356 plan; test run at ReleaseWatch.php:379"
+    }
+   ],
+   "session": "st-2356-270101073342"
   }
  ]
 }
