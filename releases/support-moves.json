@@ -28698,6 +28698,26 @@
    "run": "53080951288",
    "evidence": "Actions run 53080951288 started (call st-1776-270101031535)",
    "session": "st-1776-270101031535"
+  },
+  {
+   "n": 2162,
+   "task": 1778,
+   "ticket": 356,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, Done-when, 25-line thread, results of #1431/#1432/#1433, decisions/0164 (R2 curators not controllers; never overwrite a person's words). Open question: #1431's duplicate check flagged TRV-20261230-00029..33 as possible duplicates. Decided at Tier III: this ticket covers the guide pair place_guides town:93 / town:181 (Albuquerque); the others are other guide pairs from the same re-place run 1, so they are siblings, not duplicates. The ADR check is Go (already set: 0164). Nothing waits on the merge; Undo of run 1 restores both towns.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate: TRV-20261230-00029 to 00033 are other guide pairs from the same re-place run 1; this ticket is the pair place_guides town:93 and town:181. Each pair is compared by hand on its own ticket, and no code merges or edits words. Task #1431 stopped only on the sibling flag; the flag is cleared, so its ADR check stands as Go (already set: 0164).",
+     "cite": "decisions/0164 (R2: curators not controllers; never overwrite a person's words)"
+    },
+    {
+     "type": "reply",
+     "body": "CEO (Tier III): kept as its own ticket, not closed as a duplicate. The guide pair town:93 and town:181 is compared by a person by hand; the Done-when stands. Nothing waits on it and Undo of run 1 remains."
+    }
+   ],
+   "session": "st-1778-270101031607"
   }
  ]
 }
