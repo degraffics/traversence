@@ -36714,6 +36714,23 @@
    "run": "53107724434",
    "evidence": "Actions run 53107724434 started (call st-2357-270101073531)",
    "session": "st-2357-270101073531"
+  },
+  {
+   "n": 2772,
+   "task": 2357,
+   "ticket": 435,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code written this step). Cause per tasks 1786/1787/2355: the batch job for #2525 got the generic playbook part issue.r0 ('crawler assigns only Open hubs', releases/support-queue-playbooks.json ~line 590) instead of #2525's real work (handoffs/2525-plan.md; handoffs/2525-build.md line 3: release 1a mid-build, NOT live; files in handoffs/2525-release/build/), and was not given its files. CHANGES: (1) Job input, no code: replace the failed task with a build task scoped from handoffs/2525-plan.md, files app/lib/SupportQueue.php, app/lib/UniversalSearch.php, app/admin/support-ticket-console.php (newest copy from $SITE_APP), stating release 1a is mid-build and not live (drop the 'release 1 live #866' claim); proof: tools/support-step5-tests/test_support_visibility.php $SITE_APP (49/0 per 2525-build.md), plus the five older tests named there. (2) Playbook fix in releases/support-queue-playbooks.json, part issue.r0 (and its copy app/data/support-queue-playbooks.json via the normal release): give issue.r0 a condition so it loads only when the ticket's area is the crawler (workers/crawler/), per the playbook loader's 'step with a condition only when a person adds it' rule (SupportQueue load); other tickets take their part from their plan. Proof: add a case to tools/playbook-tests/test_playbook_check.py that a non-crawler ticket (area config/releases) never gets issue.r0's crawler text; the existing 20 tests in that file pass now (ran: OK, 20 tests) and must still pass. Tier 1, priority unchanged, no harm to visitors or data; no money or tribal-land area.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2525 job is replaced by a build task naming handoffs/2525-plan.md and its real files (app/lib/SupportQueue.php, app/lib/UniversalSearch.php, app/admin/support-ticket-console.php) and stating release 1a is not live; issue.r0 in the playbook loads only for crawler-area tickets; tools/playbook-tests/test_playbook_check.py has a passing case that a config/releases ticket never gets issue.r0 text, and its existing 20 tests still pass; tools/support-step5-tests/test_support_visibility.php passes.",
+     "cite": "tasks 1786, 1787, 2355 results; handoffs/2525-plan.md; handoffs/2525-build.md"
+    }
+   ],
+   "session": "st-2357-270101073531"
   }
  ]
 }
