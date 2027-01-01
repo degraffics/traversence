@@ -54576,6 +54576,19 @@
    "evidence": "Read the request, thread, results and the 3 named files. Cause: task #2254 (TRV-20261226-00062) asks to make SupportRun::sendBuildJob give an oversized file as outline plus named slices (path#Class::method). That feature is not in the code (site/app/lib/SupportRun.php has no outline/slice logic; tools/batch/release_job.py unchanged since a8e9e68e3). The file to change, app/lib/SupportRun.php, is now 337590 bytes (about 305 KB in the job), over the job's size limit, so the build job returned CANNOT twice (release job rel-st2254-270101064805): a circular failure, since the fix that lets big files be sent is in the big file. Not a transient error; a plain re-run fails the same way. Next: the build job needs the oversized-file handling added from a different entry point (a small slice of SupportRun.php around sendBuildJob at line 1469, or the change made in tools/batch/release_job.py and ReleaseJob.php first), then #2254 re-run. The duplicate check (task #2280) listed TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates, which the Project Manager should compare.",
    "actions": [],
    "session": "st-2281-270101170549"
+  },
+  {
+   "n": 4079,
+   "event": "record",
+   "kind": "decision",
+   "note": "Family named: build-job-st<task> (SupportRun::buildKey), 'A support build job failed twice', raised by SupportRun::buildFailed. Live rows 563 (task 2762, TRV-20261226-00089) and 558 (task 2703) read via live-read.yml show the cause is a CANNOT answer from the build job (could not build it: CANNOT). onBuildAnswer ran a CANNOT through the stop rule (re-sent the same packet, CANNOT again), so a machinery ticket opened for each task. Fix at the cause: a CANNOT stops its task at once with its one question and opens no System ticket. Lesson: live-read runs started in parallel trip the test Executive's sign-in lockout ('Too many tries', about 6 minutes), so start reads one at a time.",
+   "role": "Builder",
+   "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+   "links": [],
+   "evidence": "Family named: build-job-st<task> (SupportRun::buildKey), 'A support build job failed twice', raised by SupportRun::buildFailed. Live rows 563 (task 2762, TRV-20261226-00089) and 558 (task 2703) read via live-read.yml show the cause is a CANNOT answer from the build job (could not build it: CANNOT). onBuildAnswer ran a CANNOT through the stop rule (re-sent the same packet, CANNOT again), so a machinery ticket opened for each task. Fix at the cause: a CANNOT stops its task at once with its one question and opens no System ticket. Lesson: live-read runs started in parallel trip the test Executive's sign-in lockout ('Too many tries', about 6 minutes), so start reads one at a time.",
+   "key": "sm-incoming-new-family",
+   "context_k": 120,
+   "at": "2027-01-01T17:09:08Z"
   }
  ]
 }
