@@ -186,13 +186,9 @@ def auth():
 
 
 def off_paths(docs, since):
-    """The paths the commits since `since` on HEAD write that a fold may not land (records.LANDS)."""
-    _, revs, _ = git(docs, 'rev-list', since + '..' + HEAD)
-    off = set()
-    for rev in revs.split():
-        _, names, _ = git(docs, 'diff-tree', '--no-commit-id', '--name-only', '-r', rev)
-        off |= set(n for n in names.splitlines() if n and n not in records.LANDS)
-    return sorted(off)
+    """The paths changed from `since` to HEAD (git diff --name-only against the pre-apply tree) that a fold may not land (records.LANDS)."""
+    _, names, _ = git(docs, 'diff', '--name-only', since, HEAD)
+    return sorted(n for n in names.splitlines() if n and n not in records.LANDS)
 
 
 def on_main(docs, rid):

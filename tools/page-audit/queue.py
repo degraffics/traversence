@@ -619,7 +619,8 @@ def commit_switch(act, me):
         if new != '':
             files[SET] = json.dumps(new, indent=1) + '\n'
         return res, files
-    return checkout.land(build, 'Queue: %s switch 1126 %s' % (me, act), docs)
+    # R&Q move 3297: switch also writes releases/proving-set.json, off the fold's paths, so it keeps the direct path to main
+    return checkout.land(build, 'Queue: %s switch 1126 %s' % (me, act), docs, direct=True)
 
 
 def commit(apply, msg, local):
