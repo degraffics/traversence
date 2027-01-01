@@ -40172,6 +40172,21 @@
    "evidence": "r6 sq-dup-407f live: release #953, byte-checked; I checked its five files byte-equal on the live mirror at Sync 08:55 UTC (zip 3942eb12). Code now answers pure-duplicate No-gos by merging into the oldest of the intake family, with Undo.",
    "ticket": 407,
    "at": "2027-01-01T08:55:48Z"
+  },
+  {
+   "n": 3026,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-510 (PR #3140 head fb89d1d; zip sha256 c333e990 matches). Diffed against live mirror e8448f6: CrawlerIngest (+11), Nations (+72), Geocoder (+5), AddBusiness (+10), locate.php (+5), admin/nations.php (+84), map-view.js (+3), plus the FAQ. php -l is clean. My #489 follow-ups: (1) the one write path. The guard now sits in CrawlerIngest::upsertEntity itself, whenever that call wrote a point, so TrustScore's path and any future caller can't skip it; api/ingest and IntakeStager guarding again is safe twice. AddBusiness's ZIP-middle start is held in its own transaction, and a person's pin stays theirs. (3) Nations::at caches decoded rings by MD5 of the stored JSON. It is bounded (400; live has 140), a changed shape is read afresh, and each call still runs one bounding-box query. The hold table is now made before any transaction, which fixes the implicit-commit trap the builder found. Undo from the command line now needs the Guard's recorded Go, as the rollback does (R&Q 2833). The Undo page (/admin/nations.php?held=1) is greyed with its reason through Nations::undoAllowed and Access, has CSRF, and asks for a ticket, a reason, the confirmer and the source (R23, R24). locate and map-view tell the truth when a pin moves to a nation's public place (2766). The Guard's three advisories (3009) stand, and I add nothing blocking. On (a): where upsertEntity runs outside a caller's transaction, guardNow's own transaction follows the upsert's commit. If the hold fails there, the raw point stays stored, though search still hides it. Wrapping upsertEntity's callers, or upsertEntity itself, in one transaction closes that window. Tests per the builder (510-db 32/32, 510-paths 26/26, 489 suites); not rerun here.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-510 (PR #3140 head fb89d1d; zip sha256 c333e990 matches). Diffed against live mirror e8448f6: CrawlerIngest (+11), Nations (+72), Geocoder (+5), AddBusiness (+10), locate.php (+5), admin/nations.php (+84), map-view.js (+3), plus the FAQ. php -l is clean. My #489 follow-ups: (1) the one write path. The guard now sits in CrawlerIngest::upsertEntity itself, whenever that call wrote a point, so TrustScore's path and any future caller can't skip it; api/ingest and IntakeStager guarding again is safe twice. AddBusiness's ZIP-middle start is held in its own transaction, and a person's pin stays theirs. (3) Nations::at caches decoded rings by MD5 of the stored JSON. It is bounded (400; live has 140), a changed shape is read afresh, and each call still runs one bounding-box query. The hold table is now made before any transaction, which fixes the implicit-commit trap the builder found. Undo from the command line now needs the Guard's recorded Go, as the rollback does (R&Q 2833). The Undo page (/admin/nations.php?held=1) is greyed with its reason through Nations::undoAllowed and Access, has CSRF, and asks for a ticket, a reason, the confirmer and the source (R23, R24). locate and map-view tell the truth when a pin moves to a nation's public place (2766). The Guard's three advisories (3009) stand, and I add nothing blocking. On (a): where upsertEntity runs outside a caller's transaction, guardNow's own transaction follows the upsert's commit. If the hold fails there, the raw point stays stored, though search still hides it. Wrapping upsertEntity's callers, or upsertEntity itself, in one transaction closes that window. Tests per the builder (510-db 32/32, 510-paths 26/26, 489 suites); not rerun here.",
+   "ticket": 510,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "c333e990e8b741d7a55310f20a2b1316b5c31516e358f0f62e39c3866123f3bc",
+   "at": "2027-01-01T08:56:09Z"
   }
  ]
 }
