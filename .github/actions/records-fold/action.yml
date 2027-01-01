@@ -1,0 +1,65 @@
+name: The records fold's steps (sm-records-off-main)
+description: >
+  Folds the records branch's requests into main with main's code (tools/page-audit/records_fold.py). It checks out the live
+  mirror only when a pending request reads it (checkout.py claim --mirror), then wakes release-send and the site. Both jobs
+  of records-fold.yml run these same steps and differ only in the push token they pass.
+inputs:
+  push-token:
+    description: The one credential the fold's push to main uses (the records-writer app's token, else GITHUB_TOKEN)
+    required: true
+  mirror-token:
+    description: MIRROR_READ_TOKEN, read only, for a claim that reads the live mirror
+    required: false
+    default: ''
+  dispatch-token:
+    description: GITHUB_TOKEN with actions write, for the dispatches
+    required: true
+outputs:
+  landed:
+    description: The number of requests folded and pushed
+    value: ${{ steps.fold.outputs.landed }}
+runs:
+  using: composite
+  steps:
+    - name: Does a pending request read the live mirror?
+      id: need
+      shell: bash
+      run: |
+        git config user.name "records-fold"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git config --local core.hooksPath /dev/null
+        python3 tools/page-audit/records_fold.py --needs-mirror --out "$GITHUB_OUTPUT"
+    - name: The live mirror (read only, no credential kept), only for such a request
+      if: steps.need.outputs.mirror == '1' && inputs.mirror-token != ''
+      uses: actions/checkout@v4
+      with:
+        repository: degraffics/traverse-3way-sync
+        token: ${{ inputs.mirror-token }}
+        path: .fold-mirror
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          sync-app/
+          sync-storage/
+          sync-trvgo/
+    - name: Fold the requests into main (main's code; each request is data, schema-checked)
+      id: fold
+      shell: bash
+      env:
+        FOLD_PUSH_TOKEN: ${{ inputs.push-token }}
+      run: |
+        if [ -d .fold-mirror ]; then
+          mkdir -p "$RUNNER_TEMP/fold-mirror"
+          mv .fold-mirror/sync-app .fold-mirror/sync-storage .fold-mirror/sync-trvgo "$RUNNER_TEMP/fold-mirror/" 2>/dev/null || true
+          export FOLD_MIRROR="$RUNNER_TEMP/fold-mirror"
+        fi
+        python3 tools/page-audit/records_fold.py --out "$GITHUB_OUTPUT"
+    - name: Wake release-send and the site (a GITHUB_TOKEN push starts no workflow; the app's does, and a second run only queues)
+      if: steps.fold.outputs.landed != '' && steps.fold.outputs.landed != '0'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.dispatch-token }}
+        REPO: ${{ github.repository }}
+      run: |
+        for wf in release-send.yml queue-ping.yml; do
+          gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main >/dev/null || echo "::warning::$wf wasn't dispatched; its schedule takes it"
+        done

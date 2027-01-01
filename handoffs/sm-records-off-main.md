@@ -121,12 +121,24 @@ by `releases/rules.json` (`session_hooks.records_fold`), so false sends the sess
 - `releases/rules.json` `session_hooks.records_fold: false`. **Off in this PR.** Turning it on is a one-line PR of its own,
   after one request is proven with `TV_RECORDS_FOLD=1`.
 - `tools/session-hooks/align.py` `stop`: a request of this session's on `records` counts as a record made.
+- The CTO's Tier 4 Go (move 3229) set four conditions, and all four are met. (1) Whitelisted and schema-checked:
+  `records.SCHEMA` names each tool's record commands and their flags (support_move.py's record, record void, new,
+  result, started and cannot; queue.py's moving commands; checkout.py's claim, release, renew and expire). A request off
+  the schema is refused twice: in the session before it's pushed, and in the fold, where it becomes its refusal move. A
+  claim's `--mirror` points at the fold's own read-only checkout of the live mirror, made only when a pending request
+  needs it (`records_fold.py --needs-mirror`). (2) One concurrency group, safe twice, dispatching release-send and
+  queue-ping. (3) The switch is off. (4) `align.py` counts pending requests.
+- The push token comes from one place (the CTO, move 3229): `records-fold.yml`'s job `fold-app` mints the records-writer
+  app's token (`actions/create-github-app-token`, key `RECORDS_WRITER_KEY` in the main-only environment `records-writer`)
+  once the repository variable `RECORDS_WRITER_APP_ID` is set. Until then, job `fold` uses `GITHUB_TOKEN`. Both run
+  `.github/actions/records-fold` with the token as their only difference, so the switch-over is a settings change. The
+  CTO's revised order for the bypass list (no GitHub Actions on it) is in move 3229.
 - Only the three tools record through the fold (`records.TOOLS`). With the switch on, another tool that calls
   `commit_to_main` from a session (`deliveries.py`, `support_verify.py`) is refused by name. Today those run in Actions,
   which is unchanged.
 - Not proven here: whether the session git proxy lets a session push a branch named `records`. The proving request
   answers it. If the proxy refuses, the branch needs a name the proxy allows, a one-line change (`records.BRANCH`).
-- Tests: `tools/workflow-tests/test_records_fold.py` (7). The existing checkout, claims, support-move, gate, release-send and
+- Tests: `tools/workflow-tests/test_records_fold.py` (10). The existing checkout, claims, support-move, gate, release-send and
   session-hook tests pass unchanged. Five older queue tests fail the same way on main without this change
   (`test_queue_new_goal`, `test_queue_plan`, `test_queue_corrections`, `test_queue_brief`, `test_verifier_closed_2067`).
 

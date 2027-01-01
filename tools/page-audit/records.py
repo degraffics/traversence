@@ -31,6 +31,80 @@ STEP = 3
 KEEP = 500          # the marker keeps its newest KEEP entries; `last` says where the fold reached on the branch
 _state = {'id': None, 'k': 0}
 
+# The CTO's condition (1) (Tier 4, move 3229): a request is data, never code. The fold reruns only these commands of the three tools,
+# with only these flags: {tool: {command: (flags taking a value, flags taking none, most positional words after the command)}}.
+# Read-only commands (find, list, report, callers…) and Actions' own (release-live, release-run, batch) are not here.
+_SM_RECORD = {'--ticket', '--key', '--note', '--role', '--session', '--link', '--context', '--cost', '--gate', '--verdict', '--sha', '--self'}
+_Q_VALUE = {'--replaces', '--type', '--words', '--ref', '--gauge', '--goal', '--what', '--why', '--source', '--due', '--done-when', '--note',
+            '--role', '--verdict', '--link', '--scope', '--gate', '--sha', '--priority', '--asked-by', '--expedite', '--brief', '--etype', '--eby',
+            '--match', '--adds', '--live-only', '--context', '--cost', '--as'}
+_Q_CMDS = ('new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief',
+           'hold', 'unhold', 'plan', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review',
+           'undo-review', 'clean', 'correct', 'switch', 'pm', 'open-work')
+SCHEMA = {
+    'tools/page-audit/support_move.py': {
+        'record': (_SM_RECORD, set(), 1),
+        'record void': ({'--move', '--reason', '--role', '--session', '--self'}, set(), 0),
+        'new': ({'--subject', '--request', '--category', '--area', '--role', '--session', '--done-when', '--asked-by', '--why', '--key', '--tier',
+                 '--priority', '--link', '--work'}, set(), 0),
+        'result': ({'--ticket', '--outcome', '--evidence', '--actions', '--to', '--question', '--session'}, set(), 1),
+        'started': ({'--ticket', '--call', '--run'}, set(), 1),
+        'cannot': ({'--ticket', '--why', '--session'}, {'--push'}, 1),
+    },
+    'tools/page-audit/queue.py': {c: (_Q_VALUE, {'--take'}, 3) for c in _Q_CMDS},
+    'tools/page-audit/checkout.py': {
+        'claim': ({'--why', '--page', '--mirror', '--release', '--ticket', '--session'}, {'--add', '--change'}, 200),
+        'release': ({'--release', '--session'}, set(), 200),
+        'renew': ({'--session'}, set(), 0),
+        'expire': ({'--session'}, set(), 0),
+    },
+}
+MIRROR_FLAG = '--mirror'   # its path is the session's; the fold puts its own checkout of the live mirror there (FOLD_MIRROR)
+
+
+def command_of(tool, argv):
+    """The schema's command name for argv ('' when none): 'record void' for support_move.py record void."""
+    if not argv:
+        return ''
+    if tool == 'tools/page-audit/support_move.py' and argv[0] == 'record' and len(argv) > 1 and argv[1] == 'void':
+        return 'record void'
+    return argv[0]
+
+
+def schema_problem(tool, argv):
+    """'' when argv is one of the schema's commands with only its flags; else why not."""
+    cmds = SCHEMA.get(tool)
+    if cmds is None:
+        return 'the tool is not one of ' + ', '.join(TOOLS)
+    if not isinstance(argv, list) or not all(isinstance(a, str) for a in argv):
+        return 'its arguments are not a list of words'
+    cmd = command_of(tool, argv)
+    if cmd not in cmds:
+        return 'the command %r is not one the fold takes for %s' % (cmd[:40], tool)
+    value, none, most = cmds[cmd]
+    words = argv[len(cmd.split()):]
+    pos, i = 0, 0
+    while i < len(words):
+        w = words[i]
+        if w.startswith('--'):
+            f = w.split('=', 1)[0]
+            if f in none and '=' not in w:
+                i += 1
+                continue
+            if f not in value:
+                return 'the flag %s is not one the fold takes for %s %s' % (f[:40], os.path.basename(tool), cmd)
+            i += 1 if '=' in w else 2
+            if '=' not in w and i > len(words):
+                return 'the flag %s has no value' % f
+            continue
+        if w.startswith('-') and len(w) > 1:
+            return 'the short flag %s is not one the fold takes' % w[:10]
+        pos += 1
+        i += 1
+    if pos > most:
+        return '%s %s takes at most %d words after it' % (os.path.basename(tool), cmd, most)
+    return ''
+
 
 def now():
     """The moment a record is made: the session's (TV_RECORD_AT, in a fold), else now."""
@@ -132,6 +206,9 @@ def new_request(docs, msg, argv=None, env=None):
     tool = tool_path(docs, (argv or sys.argv)[0])
     if not tool:
         raise SystemExit('refused: only %s record through the fold (this is %s)' % (', '.join(TOOLS), (argv or sys.argv)[0]))
+    bad = schema_problem(tool, [str(a) for a in (argv or sys.argv)[1:]])
+    if bad:
+        raise SystemExit('refused: this command can\'t record through the fold: ' + bad)
     t = now()
     rid = '%s-%s' % (t.strftime('%Y%m%dT%H%M%SZ'), secrets.token_hex(3))
     return {'id': rid, 'session': session_name(env), 'at': t.strftime('%Y-%m-%dT%H:%M:%SZ'), 'tool': tool,

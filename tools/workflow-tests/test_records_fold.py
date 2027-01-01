@@ -171,6 +171,45 @@ class Fold(unittest.TestCase):
         self.assertEqual(m[1]['key'], 'sm-records-off-main')   # no ticket named: the fold's own ticket
         self.assertIn('20270101T100000Z-aaaaaa', m[0]['note'])
 
+    def test_schema(self):
+        sp = records.schema_problem
+        self.assertEqual(sp('tools/page-audit/support_move.py', ['record', 'decision', '--key', 'k', '--note=x', '--role', 'CTO']), '')
+        self.assertEqual(sp('tools/page-audit/support_move.py', ['record', 'void', '--move', '3', '--reason', 'r']), '')
+        self.assertEqual(sp('tools/page-audit/queue.py', ['record', '12', 'start', '--note', 'n', '--take']), '')
+        self.assertEqual(sp('tools/page-audit/checkout.py', ['claim', 'app/a.php', 'app/b.php', '--change', '--why', 'w', '--mirror', '/m']), '')
+        self.assertIn('not one of', sp('tools/page-audit/send.py', []))
+        self.assertIn('command', sp('tools/page-audit/support_move.py', ['find', '--key', 'k']))          # read-only: not folded
+        self.assertIn('command', sp('tools/page-audit/checkout.py', ['release-live', '--push', 'a', 'b']))  # Actions' own
+        self.assertIn('--local', sp('tools/page-audit/support_move.py', ['record', 'decision', '--local']))
+        self.assertIn('--exec', sp('tools/page-audit/queue.py', ['record', '1', '--exec', 'x']))
+        self.assertIn('no value', sp('tools/page-audit/support_move.py', ['record', 'decision', '--note']))
+        self.assertIn('at most', sp('tools/page-audit/support_move.py', ['record', 'decision', 'extra']))
+        self.assertIn('short flag', sp('tools/page-audit/queue.py', ['record', '1', '-x']))
+
+    def test_session_refuses_a_command_off_the_schema(self):
+        tool = os.path.join(self.s, 'tools', 'page-audit', 'checkout.py')
+        with self.assertRaises(SystemExit) as e:   # Actions' own command, from a session: refused before any request is made
+            records.new_request(self.s, 'm', argv=[tool, 'release-live', '--push', 'a', 'b'])
+        self.assertIn("can't record through the fold", str(e.exception))
+        req = records.new_request(self.s, 'm', argv=[tool, 'renew'], env={'CLAUDE_CODE_REMOTE_SESSION_ID': S1})
+        self.assertEqual((req['tool'], req['argv'], req['session']), ('tools/page-audit/checkout.py', ['renew'], S1))
+
+    def test_mirror_is_the_folds_own(self):
+        base = {'session': S1, 'at': '2027-01-01T10:00:00Z', 'env': {'CLAUDE_CODE_REMOTE_SESSION_ID': S1}, 'msg': 'x',
+                'tool': 'tools/page-audit/checkout.py'}
+        self.push_raw(dict(base, id='20270101T100000Z-cccccc', argv=['claim', 'app/lib/X.php', '--add', '--why', 'w', '--mirror', '/home/s/m']))
+        import records_fold
+        sh('git', '-C', self.f, 'fetch', '-q', 'origin', '+refs/heads/records:refs/remotes/origin/records')
+        self.assertTrue(records_fold.needs_mirror(self.f))
+        os.environ.pop('FOLD_MIRROR', None)
+        self.assertIn('live mirror', records_fold.problem(dict(base, id='20270101T100000Z-cccccc', argv=['claim', 'a', '--mirror', '/m'])))
+        os.environ['FOLD_MIRROR'] = self.tmp
+        try:
+            self.assertEqual(records_fold.argv_here(['claim', 'a', '--mirror', '/m', '--mirror=/n']),
+                             ['claim', 'a', '--mirror', self.tmp, '--mirror=' + self.tmp])
+        finally:
+            os.environ.pop('FOLD_MIRROR', None)
+
     def test_stop_hook_counts_a_pending_request(self):
         r = self.record(S1, 'pending')
         self.assertIn('queued', r.stdout)

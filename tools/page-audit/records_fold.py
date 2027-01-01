@@ -64,16 +64,45 @@ def problem(req):
         return req['bad']
     if not re.match(r'^[0-9]{8}T[0-9]{6}Z-[0-9a-f]+$', str(req.get('id', ''))):
         return 'no request id'
-    if req.get('tool') not in records.TOOLS:
-        return 'the tool is not one of ' + ', '.join(records.TOOLS)
     argv = req.get('argv')
     if not isinstance(argv, list) or len(argv) > MAX_ARGS or not all(isinstance(a, str) and len(a) <= MAX_ARG for a in argv):
         return 'its arguments are not a list of words'
-    if '--local' in argv:
-        return '--local writes the working copy, not main'
+    bad = records.schema_problem(req.get('tool'), argv)   # the CTO's condition (1), move 3229: whitelisted, schema-checked
+    if bad:
+        return bad
+    if not isinstance(req.get('env') or {}, dict):
+        return 'its environment is not a list of names'
+    if uses_mirror(req) and not os.path.isdir(os.environ.get('FOLD_MIRROR') or '/nonexistent'):
+        return 'it reads the live mirror (--mirror) and the fold has no copy of it'
     if not re.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$', str(req.get('at', ''))):
         return 'no moment (at)'
     return ''
+
+
+def uses_mirror(req):
+    return any(a == records.MIRROR_FLAG or a.startswith(records.MIRROR_FLAG + '=') for a in (req.get('argv') or []))
+
+
+def argv_here(argv):
+    """The request's words, with --mirror pointed at the fold's own checkout of the live mirror."""
+    out, i = [], 0
+    while i < len(argv):
+        a = argv[i]
+        if a == records.MIRROR_FLAG:
+            out += [a, os.environ['FOLD_MIRROR']]; i += 2; continue
+        if a.startswith(records.MIRROR_FLAG + '='):
+            out.append(records.MIRROR_FLAG + '=' + os.environ['FOLD_MIRROR']); i += 1; continue
+        out.append(a); i += 1
+    return out
+
+
+def needs_mirror(docs):
+    """records-fold.yml: whether a pending request reads the live mirror (then it checks one out)."""
+    git(docs, 'fetch', '-q', 'origin', 'main')
+    git(docs, 'fetch', '-q', 'origin', '+refs/heads/%s:%s' % (records.BRANCH, records.TRACK))
+    m = records.marker(docs)
+    done = set(e.get('id') for e in m['folded'])
+    return any(uses_mirror(r) for _, r in requests_after(docs, m['last']) if r.get('id') not in done)
 
 
 def run_one(docs, req):
@@ -86,7 +115,7 @@ def run_one(docs, req):
         if k in records.ENV_KEEP and isinstance(v, str):
             env[k] = v[:200]
     try:
-        r = subprocess.run([sys.executable, os.path.join(docs, req['tool'])] + req['argv'], cwd=docs, env=env,
+        r = subprocess.run([sys.executable, os.path.join(docs, req['tool'])] + argv_here(req['argv']), cwd=docs, env=env,
                            capture_output=True, text=True, timeout=300)
         rc, err = r.returncode, (r.stderr or '').strip()
     except subprocess.TimeoutExpired:
@@ -214,7 +243,15 @@ def main(argv=None):
     a.add_argument('--docs', default=DOCS)
     a.add_argument('--no-push', action='store_true')
     a.add_argument('--out', default='', help='a file for "landed=<n>" (the workflow\'s output)')
+    a.add_argument('--needs-mirror', action='store_true', help='print mirror=1 when a pending request reads the live mirror')
     x = a.parse_args(argv)
+    if x.needs_mirror:
+        line = 'mirror=%d' % int(needs_mirror(x.docs))
+        print(line)
+        if x.out:
+            with open(x.out, 'a') as f:
+                f.write(line + '\n')
+        return 0
     n = fold(x.docs, push=not x.no_push)
     print('landed %d' % n)
     if x.out:

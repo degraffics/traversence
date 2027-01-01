@@ -4,12 +4,16 @@ name: Records fold (the sessions' records, from the records branch into main)
 # to the `records` branch instead of pushing to main (tools/page-audit/records.py). This workflow reruns each request with main's
 # code and lands it on main as github-actions, one commit per move, n taken on main, the marker releases/records-folded.json
 # alongside (tools/page-audit/records_fold.py). So a "main by PR" ruleset can leave the sessions off its bypass list.
-# Only main's code runs here; a request is data (one of three tools, its arguments as a list, a clean environment, no token).
-# The push's credential is given to the push alone (FOLD_PUSH_TOKEN), never to the reruns.
-# A push made with GITHUB_TOKEN starts no workflow, so after a landing this dispatches release-send.yml (a gate move wakes it) and
-# queue-ping.yml (the site applies the moves), as support-task.yml learned in #407 r3. Their own schedules stay as the fallback.
-# One fold at a time, never cancelled; the schedule recovers a missed push. Stop it: gh workflow disable records-fold.yml, and the
-# switch off (records_fold false) sends the sessions back to main directly. Tests: tools/workflow-tests/test_records_fold.py.
+# Only main's code runs here; a request is data, checked against records.SCHEMA (the CTO's condition (1), move 3229: three tools, their
+# record commands and flags only), rerun with a clean environment and no token. The push's credential goes to the push alone.
+# The push token comes from one place (the CTO, move 3229): the records-writer GitHub App's, minted from its key in the main-only
+# Actions environment `records-writer`, once the repository variable RECORDS_WRITER_APP_ID is set (job fold-app); GITHUB_TOKEN until
+# then (job fold). The switch-over is that setting, not a rewrite. Both jobs run .github/actions/records-fold.
+# After a landing it dispatches release-send.yml (a gate move wakes it) and queue-ping.yml (the site applies the moves), because a
+# GITHUB_TOKEN push starts no workflow (support-task.yml learned it in #407 r3). Their own schedules stay as the fallback.
+# One fold at a time, never cancelled, safe twice (releases/records-folded.json); the schedule recovers a missed push. Stop it:
+# gh workflow disable records-fold.yml; releases/rules.json session_hooks.records_fold false sends the sessions back to main directly.
+# Tests: tools/workflow-tests/test_records_fold.py.
 on:
   push:
     branches: [records]
@@ -25,7 +29,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  fold:
+  fold:   # until the records-writer app exists: GITHUB_TOKEN
+    if: vars.RECORDS_WRITER_APP_ID == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -37,19 +42,34 @@ jobs:
           ref: main
           fetch-depth: 0              # on_main() reads main's history for a request's trailer; release_send's gates read it too
           persist-credentials: false  # the reruns hold no credential
-      - name: Fold the requests into main (main's code; each request is data)
-        id: fold
-        env:
-          FOLD_PUSH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "records-fold"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --local core.hooksPath /dev/null
-          python3 tools/page-audit/records_fold.py --out "$GITHUB_OUTPUT"
-      - name: Wake release-send and the site (a GITHUB_TOKEN push starts no workflow)
-        if: steps.fold.outputs.landed != '' && steps.fold.outputs.landed != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for wf in release-send.yml queue-ping.yml; do
-            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$wf/dispatches" -f ref=main || echo "::warning::$wf wasn't dispatched; its schedule takes it"
-          done
+      - uses: ./.github/actions/records-fold
+        with:
+          push-token: ${{ github.token }}
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          dispatch-token: ${{ github.token }}
+
+  fold-app:   # the records-writer app (the CTO, move 3229): its key only in the environment main alone may use
+    if: vars.RECORDS_WRITER_APP_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: records-writer
+    permissions:
+      contents: read    # the app's token pushes; GITHUB_TOKEN only dispatches
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The push token, from the records-writer app
+        id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - uses: ./.github/actions/records-fold
+        with:
+          push-token: ${{ steps.app.outputs.token }}
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+          dispatch-token: ${{ github.token }}
