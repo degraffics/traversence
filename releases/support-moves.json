@@ -41283,6 +41283,23 @@
     }
    ],
    "session": "st-2603-270101091555"
+  },
+  {
+   "n": 3106,
+   "task": 2605,
+   "ticket": 425,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change. Files changed: none (tools/batch/release_job.py's SYSTEM prompt CANNOT rule worked as designed; ReleaseJob untouched). Tests: none needed; tools/batch/release_job.py unchanged. Cause (task #1720): both batch answers were one-line CANNOT because the packet held the release-send wait-message fix (release_send.py, manifests.php), not the crawler Open-hubs task. Work: re-scope task #1695 on TRV-20261226-00092 with the crawler hub-assignment source files as --files and its own plan, then re-run it from that ticket so the old packet is not resent. Done-when: #1695's build job on TRV-20261226-00092 returns a release (not CANNOT) and this ticket is closed with that cite. Duplicate list (#1719) is unverified similarity, left to that ticket's owner.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1695 on TRV-20261226-00092 is re-scoped with the crawler hub-assignment files and its own plan, and its build job re-run from that ticket returns a release (no CANNOT); no change to release_job.py is needed.",
+     "cite": "task #1720 result; task #2599 ruling; tools/batch/release_job.py SYSTEM (CANNOT rule)"
+    }
+   ],
+   "session": "st-2605-270101091556"
   }
  ]
 }
