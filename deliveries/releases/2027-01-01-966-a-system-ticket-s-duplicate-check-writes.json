@@ -1,0 +1,44 @@
+{
+    "id": 966,
+    "title": "A System ticket's duplicate check writes another intake family's match as Related, not a No-go (support #571, sm-dup-cross-family)",
+    "why": "Support #571 (move 3511), the CTO's Tier IV ruling (move 3508) on #565's finding (move 3503): on live, System tickets' duplicate checks name other findings by their words (706 'possible duplicate of' lines; build-job-end-725 beside -2056), so their No-go only feeds decide tasks a session must answer. Now, on the System channel only, SupportQueue::diagnose splits the matches by SupportSettle::family (the intake map's families, else the stable id): another family's ticket is written 'Related (another finding): TRV-…' on its own line and the duplicate half is Go; same-family matches keep today's No-go and #953/#962's merge by code. Every other channel, and a System ticket with no key, keep today's check. The tick reports dup_related. Undo is reverting the release. FAQ 0186 explains the line.",
+    "proposals": "",
+    "zip": "sm-dup-cross-family.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0186-support-related-another-finding.md": {
+            "sha": "5c4537bcd2560b7c105179772121d83d587df17d0b4bc7b058092e57d8e540cf",
+            "size": 1704,
+            "live_was": null
+        },
+        "app/lib/SupportSettle.php": {
+            "sha": "e3a7f937217d6428d3640917abaa157940457e197288cba5aae7370ae2c89735",
+            "size": 81346,
+            "live_was": "48d6f9fa8f3b25eac1f42fc32f84afe8c5d573a52d7cc4c80403bbe88423f581"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "47b7000df0a297866ffd44af525a8d6481cf8ecf7120bbb86ae8f695b8a0ff04",
+            "size": 279101,
+            "live_was": "1724aa3e2409971867b8131c284001f92521de82097dc930b8a5af63c1bc77fd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T14:19:05+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-dup-cross-family.zip: 3 files."
+        }
+    ]
+}
