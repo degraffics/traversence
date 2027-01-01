@@ -45674,6 +45674,16 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: queue.py switch still pushes straight to main"
+  },
+  {
+   "n": 3424,
+   "task": 2761,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Cannot submit task #874 through the Batch lane from this session: BATCH_API_KEY (also TRV_ANTHROPIC_API_KEY/ANTHROPIC_API_KEY) is not set in the environment, and tools/batch/batch.py exits 'BATCH_API_KEY isn't set: Jason adds it in the cloud environment's settings'. Not routed around (no hand edit of the test, per R0: only machinery bypasses the site). Current state checked: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints FAIL 'no migration still marked' (Failed opening required tools/release-gate-tests/DocsRepo.php), because line 12's str_replace strip list lacks the third entry for the DocsRepo require_once; the needed change is unchanged and still open. Done once the key is present in the environment and the job is submitted.",
+   "actions": [],
+   "session": "st-2761-270101105711"
   }
  ]
 }
