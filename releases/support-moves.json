@@ -43471,6 +43471,16 @@
     }
    ],
    "session": "st-2688-270101100158"
+  },
+  {
+   "n": 3268,
+   "task": 2010,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert and release_job.py. Cause: task #1990 (write tools/support-step5-tests/rolling.php) was sent to the Batch release job with files that did not include app/scripts/support_tick.php, where runApproved's rolling batch lives (it exists: site/app/scripts/support_tick.php and traverse-3way-sync/sync-app/scripts/support_tick.php). release_job.py's SYSTEM prompt tells the model to answer 'CANNOT: ...' when sources are insufficient, so it answered CANNOT twice; the resend by code used the same files, so it failed the same way. The file tools/support-step5-tests/rolling.php does not exist yet. Not a job or release_job.py bug: the fault is the task's input list. Fix: re-run task #1990 with --files including app/scripts/support_tick.php (and the SupportIntake it calls), or build it by a session. Ticket fields: category Alert, area config/releases confirmed from intake; priority/tier left for #2011.",
+   "actions": [],
+   "session": "st-2010-270101100234"
   }
  ]
 }
