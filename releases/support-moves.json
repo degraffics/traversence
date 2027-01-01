@@ -52363,6 +52363,22 @@
    "key": "sm-agent-job-split",
    "context_k": 60000,
    "at": "2027-01-01T16:20:33Z"
+  },
+  {
+   "n": 3917,
+   "task": 3073,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3005's question and both No-gos: the task text is truncated (schema cut at 'take'), #2805 (creates support_intake_batch) never finished, and the one retry is used; running it again would fail the same way. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3005 failed twice: its text is truncated and the table it tests comes from #2805, which is not Done. A rerun fails again, so it needs the higher tier."
+    }
+   ],
+   "session": "st-3073-270101161729"
   }
  ]
 }
