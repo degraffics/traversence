@@ -46516,6 +46516,21 @@
    "verdict": "go",
    "sha": "10fd41e73000bbbbf54651d3346a8724fe6be210b7de3d79462fd1ae9e3672b4",
    "at": "2027-01-01T11:59:15Z"
+  },
+  {
+   "n": 3484,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on site-app-token-562, zip 10fd41e7 (sha verified), PR #3154. With no app configured, DocsRepo behaves as today. A direct probe of token() and canSave() with the app variables unset returns the same on live and on build: ('', false) with no PAT, (trimmed PAT, true) with one. http() sends Authorization: Bearer <PAT> under the same condition as before ($auth true and a token set). The bearer-string form is used only for the app's own JWT calls. The new why() branches need appConfigured() or tokenFrom 'app', so the PAT messages are unchanged. Nothing is minted or kept. With the app: the JWT is RS256 over iat now-60 to exp now+540. The token is narrowed to this repository with contents write. It is cached in app/storage/docs (never synced or served) under the app/installation it was minted for. A 401 on it forgets it. A failed mint falls back to the PAT and is asked again only after 300 s. Nothing logs the token; reasons carry only codes and GitHub's message. site_app_token.php passes 32/32 on the zip over mirror bcb5cf5 and fails on live. zipcheck (as the handover's session) and php -l are clean. Advisory: file_put_contents then chmod leaves a moment where the cache file has the umask's mode. Create it 0600 first (umask(077) around the write, or tempnam plus rename) to close that.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on site-app-token-562, zip 10fd41e7 (sha verified), PR #3154. With no app configured, DocsRepo behaves as today. A direct probe of token() and canSave() with the app variables unset returns the same on live and on build: ('', false) with no PAT, (trimmed PAT, true) with one. http() sends Authorization: Bearer <PAT> under the same condition as before ($auth true and a token set). The bearer-string form is used only for the app's own JWT calls. The new why() branches need appConfigured() or tokenFrom 'app', so the PAT messages are unchanged. Nothing is minted or kept. With the app: the JWT is RS256 over iat now-60 to exp now+540. The token is narrowed to this repository with contents write. It is cached in app/storage/docs (never synced or served) under the app/installation it was minted for. A 401 on it forgets it. A failed mint falls back to the PAT and is asked again only after 300 s. Nothing logs the token; reasons carry only codes and GitHub's message. site_app_token.php passes 32/32 on the zip over mirror bcb5cf5 and fails on live. zipcheck (as the handover's session) and php -l are clean. Advisory: file_put_contents then chmod leaves a moment where the cache file has the umask's mode. Create it 0600 first (umask(077) around the write, or tempnam plus rename) to close that.",
+   "ticket": 562,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "10fd41e73000bbbbf54651d3346a8724fe6be210b7de3d79462fd1ae9e3672b4",
+   "at": "2027-01-01T12:01:08Z"
   }
  ]
 }
