@@ -42321,6 +42321,21 @@
    "run": "53120612651",
    "evidence": "Actions run 53120612651 started (call st-2388-270101094003)",
    "session": "st-2388-270101094003"
+  },
+  {
+   "n": 3181,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-537 (PR #3145 head f6d11ea; zip sha256 de8bedd9 matches). Diffed against live mirror 84ac987: CrawlerIngest (+50), Nations (+81), admin/nations.php (+16), plus the FAQ. php -l is clean. The #510 advisories: (a) CrawlerIngest::pointAndHold wraps each point write (insert or update) and Nations::guardEntity in one transaction: the caller's when it has one, else its own. So a failed hold rolls the raw point back with it, and none is left unheld. holdReady runs before its own beginTransaction, honouring 3062's no-DDL-in-a-transaction rule. (b) The Undo's confirmer is a <select> of Nations::confirmers: active, non-test staff that Access::canAs(data.nations) allows (or the Founder), never an Assistant or vendor, recorded as the account's label. A typed name from a page is refused, and from the command line a name needs the Guard's Go. Access::canAs, Workspaces::levelOf, isTestLogin, StaffLogin::NOT_TEST and levelName all exist on the live mirror, and their files require Workspaces. (c) From a page, the walk's rollback needs an incident ticket (support category Issue or Alert, rollbackTicket), checked before anything is put back, and its refusal names the way forward (R26); the command line still needs the Guard's Go. With no confirmer, the Undo is greyed with the Staff logins link (R23, R24). Tests per the builder (move 3170); not rerun here (no MariaDB).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-537 (PR #3145 head f6d11ea; zip sha256 de8bedd9 matches). Diffed against live mirror 84ac987: CrawlerIngest (+50), Nations (+81), admin/nations.php (+16), plus the FAQ. php -l is clean. The #510 advisories: (a) CrawlerIngest::pointAndHold wraps each point write (insert or update) and Nations::guardEntity in one transaction: the caller's when it has one, else its own. So a failed hold rolls the raw point back with it, and none is left unheld. holdReady runs before its own beginTransaction, honouring 3062's no-DDL-in-a-transaction rule. (b) The Undo's confirmer is a <select> of Nations::confirmers: active, non-test staff that Access::canAs(data.nations) allows (or the Founder), never an Assistant or vendor, recorded as the account's label. A typed name from a page is refused, and from the command line a name needs the Guard's Go. Access::canAs, Workspaces::levelOf, isTestLogin, StaffLogin::NOT_TEST and levelName all exist on the live mirror, and their files require Workspaces. (c) From a page, the walk's rollback needs an incident ticket (support category Issue or Alert, rollbackTicket), checked before anything is put back, and its refusal names the way forward (R26); the command line still needs the Guard's Go. With no confirmer, the Undo is greyed with the Staff logins link (R23, R24). Tests per the builder (move 3170); not rerun here (no MariaDB).",
+   "ticket": 537,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "de8bedd993c7f40f96cbef9fad485e47f0e709012b2da7656b5d3539fda03507",
+   "at": "2027-01-01T09:42:14Z"
   }
  ]
 }
