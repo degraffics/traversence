@@ -24771,6 +24771,27 @@
    "run": "53065037989",
    "evidence": "Actions run 53065037989 started (call st-1697-270101005145)",
    "session": "st-1697-270101005145"
+  },
+  {
+   "n": 1854,
+   "task": 1696,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read the thread: tasks #179, #421, #1607 already ruled the progress wheel is live (support #2527 r3, #2536 r2b). Re-ran tools/support-step5-tests/one_line.php: 100 checks, 0 failed. Nothing to build. The ticket stays Escalated because the earlier move used an unknown event ('verify'); this one uses all_tasks_done (SupportQueue::EVENT_WORDS).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): answered within Tier I, never sent to Jason. The progress wheel is live and tested, so no build is needed. Every task is done; the ticket moves on to Verifying to check the Done-when at 1280 and 390.",
+     "cite": "tools/support-step5-tests/one_line.php PASS (100 checks, 0 failed); decisions/0184 section 2; R20"
+    },
+    {
+     "type": "move",
+     "event": "all_tasks_done",
+     "reason": "The wheel is already live; no task is open; Verifying checks the Done-when."
+    }
+   ],
+   "session": "st-1696-270101005141"
   }
  ]
 }
