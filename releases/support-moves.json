@@ -49688,6 +49688,22 @@
    "run": "53156694472",
    "evidence": "Actions run 53156694472 started (call st-2981-270101151020)",
    "session": "st-2981-270101151020"
+  },
+  {
+   "n": 3717,
+   "task": 2862,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #1695 ('crawler assigns only Open hubs') does not match this ticket (release-send wait message). Its build job failed twice with no release (rel-st1695-270101004633, -011008), machinery ticket TRV-20270101-00013 open. The real fix is already in main (PR #3084, e3fed4e3d; gates_test passes per earlier results #1148/#1658). A third identical run would fail again, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #1695 is a stale, mismatched build task that failed twice with no release; the actual fix is already in main (e3fed4e3d). Rerunning would fail again; needs the tier owner to withdraw or reconcile it."
+    }
+   ],
+   "session": "st-2862-270101150906"
   }
  ]
 }
