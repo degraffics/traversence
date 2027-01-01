@@ -45732,6 +45732,19 @@
    "evidence": "Not submitted. tools/batch/release_job.py only writes the job line; submitting needs tools/batch/batch.py with BATCH_API_KEY (or TRV_ANTHROPIC_API_KEY/ANTHROPIC_API_KEY for batch), and BATCH_API_KEY is unset in this job, the same as in tasks #889, #1874, #2235. I did not borrow the session's own Anthropic credentials for the separate API-credit Batch lane, and did not hand-edit the test (R0). The test file has not been run, because no release was returned. What is needed: the site's Batch lane, which holds the key, must run: release_job.py --ticket 219 --id <id> --prompt <change> --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php, then batch.py submit with a --max-usd limit.",
    "actions": [],
    "session": "st-2761-270101105959"
+  },
+  {
+   "n": 3429,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder starts sm-queue-switch-fold (move 3423): queue.py switch off the direct push to main.",
+   "role": "Builder",
+   "session": "session_01CXLi5j9BDKopYjFyS6t3gB",
+   "links": [],
+   "evidence": "Builder starts sm-queue-switch-fold (move 3423): queue.py switch off the direct push to main.",
+   "key": "sm-queue-switch-fold",
+   "context_k": 45,
+   "at": "2027-01-01T11:01:30Z"
   }
  ]
 }
