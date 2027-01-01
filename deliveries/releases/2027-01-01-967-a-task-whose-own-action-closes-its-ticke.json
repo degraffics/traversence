@@ -6,15 +6,15 @@
     "zip": "sm-close-then-done.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 14:58:26",
     "staged_at": "2027-01-01 14:58:27",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 14:58:39",
+    "live_at": "2027-01-01 14:58:40",
     "files": {
         "app/migrations/2027-01-01_task_2675_done.sql": {
             "sha": "04cbdd1348410d98a3e2a447a4a2005f314555e4b0467f931a9f791ec17843fb",
@@ -24,7 +24,9 @@
         "app/lib/SupportRun.php": {
             "sha": "c66af46a9079dabdc1fbec87bea2a284ff798e8951a6933c43f2d47d04e5c5d0",
             "size": 334011,
-            "live_was": "6d0b9743fbc64227b374267ced9819563471c252da0179cc573b00f3cdb53a47"
+            "live_was": "6d0b9743fbc64227b374267ced9819563471c252da0179cc573b00f3cdb53a47",
+            "existed": true,
+            "old_sha": "6d0b9743fbc64227b374267ced9819563471c252da0179cc573b00f3cdb53a47"
         }
     },
     "migrations": [
@@ -32,8 +34,8 @@
     ],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T14:58:37+00:00",
+        "where": "live",
+        "at": "2027-01-01T14:58:45+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,44 +43,14 @@
                 "1 checked"
             ],
             [
-                "Migrations only add",
-                true,
-                "1 checked"
-            ],
-            [
-                "Data changes have a reason",
-                true,
-                "2027-01-01_task_2675_done.sql change rows: Task 2675 has stayed Running since 09:58 UTC on Closed ticket 439 because applyResult threw after its own closed_set (support ticket #575, move 3568). The migration sets only that task Done (its call cleared), only while it is Running on ticket 439 and 439 is Closed, and adds one thread line saying  (a copy of every table they touch is kept first)"
-            ],
-            [
-                "Migrations ran on staging",
-                true,
-                "Ran 2027-01-01_task_2675_done.sql"
-            ],
-            [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "1 file read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -103,6 +75,21 @@
             "at": "2027-01-01T14:58:37+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T14:58:39+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T14:58:40+00:00",
+            "by": 0,
+            "msg": "Published: 1 files, after its 1 migration ran first (2027-01-01_task_2675_done.sql; a copy of what each touched is kept 14 days); everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T14:58:44+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
