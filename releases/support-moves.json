@@ -63435,6 +63435,28 @@
    "run": "53197095728",
    "evidence": "Actions run 53197095728 started (call st-3563-270101204438)",
    "session": "st-3563-270101204438"
+  },
+  {
+   "n": 4703,
+   "task": 3559,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: handoffs/plan-2334-rolling-batch.md (read from the repo) had no support_intake_batch schema, though the PM ruling of task #3334 named it, so job rel-st3352 answered CANNOT. Fixed at the cause: appended a RULING section with the full CREATE TABLE IF NOT EXISTS, the open-ticket SQL (cleared_at/undone_at NULL), runRolling steps, the support_tick.php hook line and the test shape, using verbatim signatures of receive/fromWorkQueue/noGo from the live mirror. Committed locally as dbc9ad14a (push refused 403 from this job; the result move commits to main). tools/support-tests/rolling_batch.php does not exist yet: the build creates it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO: the marker is the new table support_intake_batch, defined in full in handoffs/plan-2334-rolling-batch.md (RULING section); no column on support_tickets; open = cleared_at IS NULL AND undone_at IS NULL in SQL. The build is one release from that plan alone; CANNOT for a missing schema is closed.",
+     "cite": "handoffs/plan-2334-rolling-batch.md; decisions/0184; CLAUDE.md R3, R20"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch in one release from handoffs/plan-2334-rolling-batch.md (its RULING section holds the full support_intake_batch schema and steps): SupportIntake::runRolling, the guarded table, one call in app/scripts/support_tick.php, tools/support-tests/rolling_batch.php",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3559-270101204104"
   }
  ]
 }
