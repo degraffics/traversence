@@ -33753,6 +33753,23 @@
    "run": "53098990068",
    "evidence": "Actions run 53098990068 started (call st-2160-270101061217)",
    "session": "st-2160-270101061217"
+  },
+  {
+   "n": 2555,
+   "task": 2159,
+   "ticket": 191,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked live app/lib/ReleaseWatch.php: markDelivery already has the fix (skips app/migrations, requires a mirrored match); the only gap is the test. Plan: a code fix, test only. File tools/release-gate-tests/test_markdelivery_migration.php line 12: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace array so the eval'd source doesn't load the real DocsRepo and the stub at line 15 is used. No site file changes; release.json scope is that test alone, tests = itself, ticket 191. Proof: before the change, php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP fails ('Failed opening required .../DocsRepo.php', 'FAIL no migration still marked'); after it, all five checks must print ok and exit 0. Task 725 then re-runs from TRV-20261218-00006 with this test file given as a source to the job, since the CANNOT came from not having its text.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php strips the DocsRepo require_once and all its checks print ok when run with $SITE_APP; task 725 is re-run with the test file as a source.",
+     "cite": "task 791 result and task 2159 plan"
+    }
+   ],
+   "session": "st-2159-270101061140"
   }
  ]
 }
