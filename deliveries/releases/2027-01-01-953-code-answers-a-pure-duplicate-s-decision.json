@@ -1,0 +1,54 @@
+{
+    "id": 953,
+    "title": "Code answers a pure duplicate's decision itself: the merge into the oldest ticket of its intake family, with its Undo (support #407, release 6, sq-dup-407f)",
+    "why": "Support #407 release 6, built on release 5 sq-refused-407e (live, release #951), from the CTO's diagnosis (support move 2779 (2)) and the CTO's Tier IV Go with six conditions (move 2787; 0184 §5's note of 2027-01-01, later, in main via PR #3136). Decide tasks whose Diagnostic stopped only on its duplicate check took the run places a session at a time (62 of the newest 100 decide tasks Queued at the diagnosis). Now, when the Diagnostic's ADR half is Go (open) and its duplicate check is the only No-go, naming an open, older ticket of the same intake source and key family (SupportSettle::family, from the intake map's new sources.system.families: release-job-<ticket>, release-job-cannot-<ticket>, build-job-end-rel-st<task>; any other id is its own family; never a text match), on a System, Agent or Audit ticket with nothing a person wrote after intake, no reply and nothing busy, code gives the decide task's typed answer (closed_duplicate with its cite) at $0: SupportQueue::merge into the oldest such ticket, in one transaction with the ticket's tasks locked and re-read, the decide task Done, the Diagnostic Withdrawn, the Undo line on the kept ticket, counted. An Undo is final: the ticket is back in Diagnosing, its Diagnostic back to its question and its decide task Queued (started in its turn), and code never answers it by a merge again. Event first (SupportRun::startTask on the decide task), then the tick's catch-up (SupportSettle::dupSweep, reported as dup_merged), which reads decide tasks waiting for a place too.",
+    "proposals": "",
+    "zip": "sq-dup-407f.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportQueue.php": {
+            "sha": "4425c05169ceda977bdd07740caa10543817801aeae7dc5f1c5b9bb82ec0b7ce",
+            "size": 274243,
+            "live_was": "284c2afe328ff41bf4999dab184f56986f7124158a9769d54853d783c969c03b"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "1ae46a6f855a45e6ed2620d3a4ad38eb5251c12ff9dbb1aa893c67908b11ebb8",
+            "size": 311024,
+            "live_was": "b234fbe822e29a2f207f9702f607bd53316dfe49c8783cbe446fb52f1fbe1b9a"
+        },
+        "app/lib/SupportSettle.php": {
+            "sha": "fd62396434c2a27d426ee2ff0d02f705972c3f9975695fa2e21e3ab6d4951324",
+            "size": 78802,
+            "live_was": "2528e1ccceabc86a9b308c9de79ebec16880ff5f8001349ff7de532b01a6396d"
+        },
+        "app/data/support-intake-map.json": {
+            "sha": "0740fc29cab39d2c55ca6c99b6f96f3c1805b7f0213bcf6e4d5c17462413d02b",
+            "size": 15130,
+            "live_was": "fe04a20bac0d6ad98a1c887e4c1472d6707f1e122094283473e03722ae30b06c"
+        },
+        "app/ui/faq/180-work-queue/0185-support-duplicate-answered-by-code.md": {
+            "sha": "f09587ddcbd19c517ba4770c4d15b62d894ca42b454dc606528df0bedd031b53",
+            "size": 2050,
+            "live_was": null
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T08:53:22+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-dup-407f.zip: 5 files."
+        }
+    ]
+}
