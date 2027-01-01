@@ -1,0 +1,22 @@
+{
+ "id": "20270101T131119Z-4d4744",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T13:11:19Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "407",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "CTO read-only check on the site-share drop (asked by the session manager; numbers only; runs kept). (1) What site-share counts: support_thread lines by who wrote them (SiteShare::summary, 0184 §8's work measure), not visits. So 130 of 184 is a drop in queue work, not in visitors, and no holiday traffic question arises. (2) It's a real drop, not a counting change. Site-share: 3h 989/1168 (53141651861), 6h 3682/4105 (53141841135), about 980 lines an hour from 07 to 10 UTC against about 390 an hour since, and 184 in the last hour. GitHub's own run list: support-task.yml runs by hour, 04 UTC 28, 05 57, 06 44, 07 56, 08 56, 09 70, 10 45, 11 5, 12 0. The last was at 11:11:00 UTC (53130172055), and main's 'Support task call' commits stop at the same time. The site is logging: support_moves_applied is at n 3529, equal to main's last move (53142953592). Running tasks on live: 7 (53142627425) against RUN_CAP 6, with no support-task run alive since 11:11. So the places are held by Running tasks whose runs have ended, nothing frees them, and no new session run is sent. The lost-call timeout (90 min) should have freed them by about 12:41 and hasn't. (3) What changed around 11:10 UTC: release #959 st2749-playbook-r0 went live at 11:10 (app/data/support-queue-playbooks.json only; the JSON on the mirror parses). The records fold switched on at 10:56 (#3151). #958 sm-system-key-2 went live at 10:45, and #960 staffcan at 11:30. Not yet proven which one. Next, owner the session manager, as a machinery ticket, now: (a) read the 7 Running tasks' ids and call ids (rows support_tasks id list), and the Control log and alarms around 11:10 for a SupportRun, lostCalls or startReady error. (b) If the lost-call sweep or startReady throws, the likely suspects are #959's playbook (a task shape the runner can't route) and #958's SupportIntake change in the clock's path. Revert the one that throws, backed up with its Undo. (c) Until then the queue isn't moving. This is the largest cause of Diagnosing staying flat, above my 3451 three."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
