@@ -38,11 +38,16 @@ jobs:
   start:
     if: github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: Which delivery just went live with Support files
         id: which
         env:   # input and event values through env, never pasted into the script (#2067; sm-workflow-env-inject)
@@ -74,6 +79,7 @@ jobs:
   ticket:
     if: github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 30
     env:
       TICKET: ${{ github.event.client_payload.ticket }}
@@ -86,6 +92,10 @@ jobs:
       # #2263 B4: an item's named tests run here (a check the item proves by a test is read through that test's own PASS line).
       # #2377 (move 20815): the one test setup: the live mirror (traverse-3way-sync, laid out as site/app and site/website), the test
       # MariaDB (lv_main, tv/tv; MYSQL_TEST_DSN and DB_* set) and Chromium for a .mjs test (none: said as not run, Unread, never a pass)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: ./.github/actions/site-test-setup
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}

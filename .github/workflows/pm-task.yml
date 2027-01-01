@@ -15,6 +15,7 @@ jobs:
     # work any more"): every call runs. The job stays so task.needs keeps its shape; releases/proving-set.json is kept on record, unread.
     # Undo: put back this job's earlier step from git history (git log -p .github/workflows/pm-task.yml).
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     permissions:
       contents: write   # r6g: a skipped call's outcome is a queue record
     outputs:
@@ -25,6 +26,10 @@ jobs:
       # tools/pm-task/gate.py reads the ticket's History from the queue read; one it can't read lets the call run. The skipped call ends
       # "asked" with the gap and its owner (neither a failure nor a help request). Undo: this step back to `echo "ok=true"`.
       - uses: actions/checkout@v6
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - id: g
         env:
           TICKET: ${{ github.event.client_payload.ticket }}
@@ -261,6 +266,7 @@ jobs:
     needs: task
     if: always()
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 5
     permissions:
       contents: write
@@ -279,6 +285,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - run: |
           git config --global user.name "PM task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"

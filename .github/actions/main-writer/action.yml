@@ -1,0 +1,59 @@
+name: Main writer (the records-writer app's push credential, once it is set)
+description: >
+  sm-main-writer-apps (support ticket #562, move 3425; the CTO's move 3229 (C)). A "main by PR" ruleset can bypass only two apps:
+  the site's and the records writer. Every workflow job that pushes to main runs this step right after its checkout of this
+  repository. With the repository variable RECORDS_WRITER_APP_ID unset (today) it does nothing, and the job pushes with
+  GITHUB_TOKEN exactly as before. With it set, the job runs in the main-only Actions environment `records-writer` (the job's
+  `environment:` line, the same expression in every job), and this step mints the records-writer app's installation token
+  (Contents write, this repository only) from RECORDS_WRITER_KEY and puts it in place of GITHUB_TOKEN as this checkout's git
+  credential, so every later `git push` of the job (and the record tools': checkout.commit_to_main, queue.py, support_move.py)
+  pushes as the app. A failed mint is a warning, and the job keeps GITHUB_TOKEN (the ruleset, once on, then refuses its push:
+  never silently). API calls (GH_TOKEN) stay on GITHUB_TOKEN. The token is revoked when the job ends
+  (actions/create-github-app-token's post step). records-fold.yml keeps its own two jobs (its push token goes to its push alone).
+  Tests: tools/workflow-tests/test_main_writer.py.
+inputs:
+  app-id:
+    description: vars.RECORDS_WRITER_APP_ID ('' until the Founder sets it)
+    required: false
+    default: ''
+  private-key:
+    description: secrets.RECORDS_WRITER_KEY (held in the environment records-writer only)
+    required: false
+    default: ''
+outputs:
+  token:
+    description: The credential the job's pushes use now (the app's token, else GITHUB_TOKEN)
+    value: ${{ steps.app.outputs.token || github.token }}
+  from:
+    description: app or github-token
+    value: ${{ steps.app.outputs.token != '' && 'app' || 'github-token' }}
+runs:
+  using: composite
+  steps:
+    - name: The records-writer app's token
+      id: app
+      if: inputs.app-id != ''
+      continue-on-error: true
+      uses: actions/create-github-app-token@v1
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.private-key }}
+        permission-contents: write
+    - name: The job's git credential is the app's token
+      if: inputs.app-id != ''
+      shell: bash
+      env:
+        APP_TOKEN: ${{ steps.app.outputs.token }}
+      run: |
+        if [ -z "$APP_TOKEN" ]; then
+          echo "::warning::RECORDS_WRITER_APP_ID is set, but the records-writer app gave no token (is RECORDS_WRITER_KEY in the environment records-writer, and the app installed on this repository?). This job pushes with GITHUB_TOKEN, as before the switch."
+          exit 0
+        fi
+        # actions/checkout keeps GITHUB_TOKEN as http.https://github.com/.extraheader: v4 in .git/config, v6 in a file that
+        # .git/config includes (includeIf). Both are taken out, so git sends only the app's header.
+        git config --local --unset-all http.https://github.com/.extraheader || true
+        for k in $(git config --local --name-only --get-regexp '^includeif\.' || true); do git config --local --unset-all "$k" || true; done
+        b=$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)
+        echo "::add-mask::$b"
+        git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $b"
+        echo "Pushes from this job go as the records-writer app."
