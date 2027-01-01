@@ -67911,6 +67911,33 @@
     }
    ],
    "session": "st-3703-270101232502"
+  },
+  {
+   "n": 5004,
+   "task": 3705,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #3694 (CTO, build) returned CANNOT because the Related tickets merge (SupportQueue::merge) is a live-site machinery action, not a code change; no repo tool or typed action merges tickets (checked support_move.py, queue.py, ticket.py: no merge). CEO ruling #3693 already authorizes the merge as an expedited machinery fix (CLAUDE.md R0, 0184 \u00a78); only the lane was wrong. Both Tucson guides stay (decisions/0164), which meets the Done-when's first part.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 3694,
+     "reason": "Wrong lane: a live-site merge is machinery, not a code build; the release job cannot run it and a rerun gives the same CANNOT."
+    },
+    {
+     "type": "ruling",
+     "text": "The sibling merge (TRV-20261230-00029 to 00033, 00050, 00052 into TRV-20261230-00051) goes to the Session manager as an expedited machinery fix, run through the site's own Related tickets merge (SupportQueue::merge) and recorded on this thread; not a release build. No guide is merged or edited; both stay.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site; 0184 \u00a78); CEO ruling #3693; decisions/0164"
+    },
+    {
+     "type": "task_add",
+     "task": "Run the Related tickets merge (SupportQueue::merge) of TRV-20261230-00029 to 00033, 00050 and 00052 into TRV-20261230-00051 through the site, record it on this thread, then close this ticket (expedited machinery fix; both Tucson guides stay)",
+     "action": "machinery",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3705-270101232613"
   }
  ]
 }
