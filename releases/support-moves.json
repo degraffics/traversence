@@ -56637,6 +56637,21 @@
    "run": "53177247045",
    "evidence": "Actions run 53177247045 started (call st-3283-270101180058)",
    "session": "st-3283-270101180058"
+  },
+  {
+   "n": 4236,
+   "task": 3275,
+   "ticket": 523,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code change). Cause: support move 2883 (task #2388 on TRV-20261231-00007) was refused because a Diagnostic decide task takes one typed action, closed_duplicate, with its cite; the result was recorded without it. The refusal worked as designed. Same class as earlier tickets TRV-20261225-00137, TRV-20261226-00099/00100, TRV-20270101-00026/00027, already handled; the typed closed_duplicate shape exists in app/lib/SupportQueue.php across the release records (handoffs/25xx-release). Diagnostic run 3 duplicate check was Go, and the related tickets are another intake family, so no merge. No files changed and no tests needed. Residual: task #2388 on TRV-20261231-00007 should be re-recorded with closed_duplicate and its cite; that ticket's own owner does it.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed. The refusal of move 2883 (task #2388) was correct: a Diagnostic decide task answers with one typed closed_duplicate action naming its cite. Re-record task #2388 on TRV-20261231-00007 in that shape. No data, setting or code change."
+    }
+   ],
+   "session": "st-3275-270101175633"
   }
  ]
 }
