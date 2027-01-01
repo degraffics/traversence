@@ -1,0 +1,24 @@
+{
+ "id": "20270101T135041Z-044af8",
+ "session": "session_01CXLi5hC7mHXSQX8NKN9ra8",
+ "at": "2027-01-01T13:50:41Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "--key",
+  "sm-queue-stalled-1111",
+  "decision",
+  "--note",
+  "Cause (numbers-only live reads, runs kept): six build jobs on the Batch lane (tasks 2725, 2732, 2709, 2753, 2748, 2805; ai_batches 795-805 still 'sent' after 16-21 looks) hold all six RUN_CAP places. SupportRun::inFlight counts a build job for as long as it waits at Batch (up to 24 h), and lostBuilds never judges a batch in progress, so inPlace holds every session task in line. support-task.yml and the records fold are not involved: every run to 11:11 succeeded and its moves reached main. The 7th Running task (2675) is on Closed ticket 439, so it takes no place. Fix: a build job holds a place for BUILD_PLACE_MIN (= LOST_CALL_MIN, 90) after its call, then waits without one (its answer is still applied, the aiHeld budget is unchanged). Code frees the places through the clock's sweep; Undo is reverting the release.",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5hC7mHXSQX8NKN9ra8",
+  "--context",
+  "130"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hC7mHXSQX8NKN9ra8"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hC7mHXSQX8NKN9ra8)"
+}
