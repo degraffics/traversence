@@ -62398,6 +62398,22 @@
    "evidence": "Plan: no files change and no tests are needed. Job rel-st2795 answered CANNOT because the ticket's Done-when already landed in main (PR #3034). tools/batch/release_job.py's SYSTEM prompt allows that answer, so release_job.py, ReleaseJob and the Batch lane are not at fault. Tasks 2916, 2917, 3347 and 3519 all reach the same conclusion. Done-when is already set on the ticket ('Nothing to fix...'). I did not re-run any test for this plan; the 14 passing tests of test_support_only_gates.py are cited from tasks 2916 and 2917. Scope: nothing to change. Optional follow-up, not part of this ticket: record CANNOT as done-already and not a build failure, under sm-work-2334.",
    "actions": [],
    "session": "st-3526-270101201131"
+  },
+  {
+   "n": 4633,
+   "task": 3522,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: e3fed4e3d (PR #3084) is an ancestor of main; python3 tools/workflow-tests/gates_test.py: Ran 21 tests, OK, incl. test_no_record_on_this_zip_names_no_other_zips_move. The escalation's open point is stale build task #3305 (and #1695/#2797): the fix is Python in release_send.py, already merged, so the PHP build job rightly says CANNOT; all are already withdrawn by the PM's decisions. Done-when met. Tier III decision, nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: stopped build tasks #1695, #2797, #3305 are stale (fix is Python, already in main via PR #3084 e3fed4e3d, tested by gates_test.py, 21 OK). None is run again; the fix stands, Done-when is met, the ticket goes on to Release & QA / Verifying. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a71; tools/workflow-tests/gates_test.py"
+    }
+   ],
+   "session": "st-3522-270101201308"
   }
  ]
 }
