@@ -34093,6 +34093,23 @@
    "run": "53099938862",
    "evidence": "Actions run 53099938862 started (call st-2193-270101062126)",
    "session": "st-2193-270101062126"
+  },
+  {
+   "n": 2580,
+   "task": 2192,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: the fix is a re-run, not a site change. Checked the packet: task #821 found both batch answers for #819 were end_turn 'CANNOT' replies because the job packet omitted tools/release-gate-tests/test_markdelivery_migration.php. I read that file: line 14 strips only the Database.php and Releases.php require_once lines, then defines its own DocsRepo stub, while ReleaseWatch.php:379 (per #821) now requires DocsRepo.php inside markDelivery. So the #819 change is real and needs exactly that test edit (add the DocsRepo.php require_once to the str_replace list on line 14). Files changed: none of the site's now; no data fix or setting. Action: re-run #819 with tools/release-gate-tests/test_markdelivery_migration.php (and ReleaseWatch.php) in the job's files, so the answer is the whole corrected test. Proof test: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print ok on all 5 checks after the edit. I did not run it here, because the fix is not yet written.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run build task #819 with tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php listed in the job files; the answer is the whole corrected test (DocsRepo.php require_once added to the line-14 strip list); then run php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP and cite its ok/FAIL lines",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2192-270101062058"
   }
  ]
 }
