@@ -59672,6 +59672,16 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4450,
+   "task": 2625,
+   "ticket": 544,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the two failed job answers (research/ai-results/site-build-rel-st2614-270101092206 and ...092406, batch msgbatch_0152gASrSYRW91fwkCTqifiR, each stop_reason end_turn, ~$0.007) and tools/batch/release_job.py. Cause: not a machinery fault. Both runs answered 'CANNOT': the release job's lane is PHP-only (SYSTEM prompt in release_job.py: one small PHP release, site files in scope). Task #2614's remaining work is Python and CI (tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml, its conflict-marked-file test, the support-task.yml brief line), and support-task.yml, support_move.py and checkout.py were not supplied. ReleaseJob::cannot()/send() already hand off a CANNOT answer, so the failure alert is the system working as designed. Confirmed json_gate.py and queue-json-gate.yml do not exist yet in the repo, so the work is not done. Fix: run #2614 as a session build (not the Batch release lane) with those three files supplied, from its ticket TRV-20270101-00016; no change to release_job.py or ReleaseJob needed. Also: the duplicate-check No-go on #2624 lists TRV-20261225-00139/00146/00148, TRV-20261226-00017/00051 as possible duplicates; the PM should compare them.",
+   "actions": [],
+   "session": "st-2625-270101191828"
   }
  ]
 }
