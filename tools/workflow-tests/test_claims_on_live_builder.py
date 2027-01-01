@@ -133,12 +133,43 @@ class BuilderClaimsOnLive(unittest.TestCase):
 
     def test_handover_json_of_the_parent_when_no_handover_line(self):
         git(self.seed, 'fetch', '-q', 'origin')
+        write(self.seed, 'releases/handover/old-1.zip', b'old-1')
         write(self.seed, 'releases/handover/old-1.json', json.dumps({'session': B963}))
         git(self.seed, 'add', '-A'); git(self.seed, 'commit', '-qm', 'handover old-1')
+        os.makedirs(os.path.join(self.seed, 'releases', 'inbox'), exist_ok=True)
+        git(self.seed, 'mv', 'releases/handover/old-1.zip', 'releases/inbox/old-1.zip')
         git(self.seed, 'rm', '-q', 'releases/handover/old-1.json')
-        git(self.seed, 'commit', '-qm', 'Release old-1.zip: sent by release-send.yml for #1 (handover sha256 0000)')
+        git(self.seed, 'commit', '-qm', 'Release old-1.zip: sent by release-send.yml for #1 (handover sha256 %s)' % ('0' * 16))
         git(self.seed, 'push', '-q', 'origin', 'main'); git(self.docs, 'fetch', '-q', 'origin', 'main')
         self.assertEqual(C.release_commit('old-1', self.docs)[1], B963)
+
+    def spoof_and_quote(self):
+        """CTO Tier 4 No-go (move 3940): newer commits naming OTHER as the builder of both releases: one with release-send's exact subject
+        that adds no inbox zip (a spoof), one that only quotes the subject (a revert), one that adds the inbox zip under a quoting subject."""
+        git(self.seed, 'fetch', '-q', 'origin')
+        for s, (n, ticket, who, sent, files) in CASES.items():
+            subj = 'Release %s.zip: sent by release-send.yml for #%d (handover sha256 %s)' % (s, ticket, hashlib.sha256(self.zips[s]).hexdigest()[:16])
+            line = '\n\nHandover: %s' % json.dumps({'session': OTHER, 'ticket': ticket}, sort_keys=True)
+            git(self.seed, 'commit', '-q', '--allow-empty', '-m', subj + line)                      # the spoof: exact subject, no zip added
+            git(self.seed, 'commit', '-q', '--allow-empty', '-m', 'Revert "%s"%s' % (subj, line))     # the quote
+            write(self.seed, 'releases/inbox/%s.zip' % s, self.zips[s])
+            git(self.seed, 'add', '-A'); git(self.seed, 'commit', '-qm', 'notes: %s%s' % (subj, line))   # adds the zip, subject not anchored
+            git(self.seed, 'rm', '-q', 'releases/inbox/%s.zip' % s); git(self.seed, 'commit', '-qm', 'tidy')
+        git(self.seed, 'push', '-q', 'origin', 'main'); git(self.docs, 'fetch', '-q', 'origin', 'main')
+
+    def test_spoof_and_quoting_commits_are_not_the_send(self):
+        self.spoof_and_quote()
+        for s, (n, ticket, who, sent, files) in CASES.items():
+            real = C.release_commit(s, self.docs)
+            self.assertEqual(real[1], who)
+            self.assertEqual(git(self.docs, 'log', '-1', '--format=%s', real[0]).split(' for #')[0], 'Release %s.zip: sent by release-send.yml' % s)
+            C._SENT.clear()
+            self.assertEqual(C.release_commit(s, self.docs, hashlib.sha256(self.zips[s]).hexdigest())[1], who)
+
+    def test_spoof_cannot_release_another_sessions_claims(self):
+        self.spoof_and_quote()
+        C.cmd_release_live(types.SimpleNamespace(push=[self.before, self.after]), docs=self.docs)
+        self.assertEqual(sorted(c['why'] for c in self.main_claims()), sorted(STAY))   # OTHER's claim on SupportQueue.php stays
 
     def test_wake_reads_the_zip_and_builder_from_the_merge_commit(self):   # move 2973 (sm-wake-nozip): the inbox zip is gone on main
         s = 'sm-queue-stalled-1111'

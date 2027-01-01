@@ -1016,6 +1016,10 @@ def live_releases(docs=DOCS):
 # sm-claims-on-live (move 3787): release-send's own commit for a release moves releases/handover/<stem>.zip into releases/inbox/ and names
 # its builder ("Handover: {...}"); main keeps it after the site takes the zip from the inbox, and it is the one place the builder is named.
 SENT_SUBJECT = 'Release %s.zip: sent by release-send.yml'
+# CTO Tier 4 No-go (move 3940): only a commit that adds releases/inbox/<stem>.zip counts (the log is path-limited, renames off so the
+# handover -> inbox move reads as an add), and its whole subject must be the exact form release-send writes: a commit that only quotes
+# the subject (or spoofs it without adding the zip) can neither release another session's claims nor shadow the real send (#963/#965).
+SENT_RE = r'Release %s\.zip: sent by release-send\.yml for #[^\s()]+ \(handover sha256 ([0-9a-f]{16})\)'
 HANDOVER_LINE = re.compile(r'^Handover: (\{.*\})\s*$', re.M)
 _SENT, _DEEPENED = {}, set()
 
@@ -1030,27 +1034,31 @@ def handover_session(body):
 
 
 def release_commit(name, docs=DOCS, zsha=''):
-    """(sha, builder session) of release-send's commit on origin/main for release `name` (the newest; with zsha, the one whose handover
-    sha256 starts with it), or ('', ''). A shallow clone is deepened once when it isn't found (claims-on-live fetches 50 commits).
+    """(sha, builder session) of release-send's commit on origin/main for release `name`: the newest commit that adds
+    releases/inbox/<stem>.zip with release-send's exact subject (with zsha, the one whose handover sha256 starts with it), or ('', '').
+    A shallow clone is deepened once when it isn't found (claims-on-live fetches 50 commits).
     Its builder: the commit's Handover line, else the handover json its parent held. Never raises."""
     s = stem(name)
     key = (os.path.abspath(docs), s, zsha[:16])
     if key in _SENT:
         return _SENT[key]
-    args = ['log', 'origin/main', '-n', '1', '-F', '--format=%H%x00%B', '--grep', SENT_SUBJECT % s]
-    if zsha:
-        args += ['--grep', 'handover sha256 %s' % zsha[:16], '--all-match']
+    subject = re.compile(r'\A' + (SENT_RE % re.escape(s)) + r'\Z')
+    args = ['log', 'origin/main', '--no-renames', '--diff-filter=A', '--format=%x01%H%x00%B', '--', 'releases/inbox/%s.zip' % s]
+    sha = body = ''
     for attempt in (0, 1):
         rc, out, _ = git(*args, docs=docs)
-        if rc == 0 and out:
+        for rec in (out or '').split('\x01') if rc == 0 else []:
+            h, _, b = rec.partition('\x00')
+            m = subject.match(b.split('\n', 1)[0].strip())
+            if h.strip() and m and (not zsha or m.group(1) == zsha[:16].lower()):
+                sha, body = h.strip(), b
+                break
+        if sha:
             break
         if attempt or os.path.abspath(docs) in _DEEPENED or git('rev-parse', '--is-shallow-repository', docs=docs)[1] != 'true':
-            out = ''
             break
         _DEEPENED.add(os.path.abspath(docs))
         git('fetch', '-q', '--deepen=3000', 'origin', 'main', docs=docs)
-    sha, _, body = (out or '').partition('\x00')
-    sha = sha.strip()
     who = handover_session(body) if sha else ''
     if sha and not who:
         rc, txt, _ = git('show', '%s^:releases/handover/%s.json' % (sha, s), docs=docs)
