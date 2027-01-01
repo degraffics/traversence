@@ -52493,6 +52493,21 @@
     }
    ],
    "session": "st-2215-270101162005"
+  },
+  {
+   "n": 3926,
+   "task": 2214,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request and repo. (1) The job's CANNOT says the two files to edit were not given: release_job.py takes them only via --files (default empty; tools/batch/release_job.py:40), so the job for task #2199 was built with no file bodies. (2) Even if given, they cannot be returned whole by one job: releases/support-queue-playbooks.json is 203,580 bytes and claude-docs/support-queue-playbooks.md 44,705 bytes (~60k+ tokens) against job max_tokens=16000 (release_job.py:32), so a whole-file answer is impossible; the retry failed the same way. Fix: for task #2199, split the change into releases each fitting the limit, or edit by section with a small patch step rather than whole-file; the packet builder must pass the named files. Related tickets TRV-20261225-00146/00139/00148 are the duplicate-check hits, merge there. Not tested: no test was named.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: build job for task #2199 got no file bodies (release_job.py --files empty) and the two files (203 KB and 45 KB) exceed its 16000-token whole-file answer, so it failed twice. Next: split #2199 into releases that fit, or use a section patch; ensure the packet passes the named files; merge with TRV-20261225-00146."
+    }
+   ],
+   "session": "st-2214-270101162003"
   }
  ]
 }
