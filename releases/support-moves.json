@@ -45271,6 +45271,21 @@
    "evidence": "CTO tier4 gate done: Go on PR #3150 head e241f358. Nothing of my own changed.",
    "key": "sm-records-off-main",
    "at": "2027-01-01T10:47:03Z"
+  },
+  {
+   "n": 3397,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3150 head e241f358 (sm-records-off-main, dispatch). The diagnosis is right. A push event runs the workflow file in the pushed commit's own tree, and the records branch holds only requests, so `push: branches: [records]` could never fire. Dispatching with ref=main runs only main's copy, which keeps the CTO's condition (1) from 3229. records.dispatch() runs once per request, after push_request. A failure is only a warning: the wait goes on, and the next dispatch or the schedule folds it. Dispatches that pile up collapse into one pending run in the records-fold concurrency group, and each fold takes every pending request, so none is lost. github_repo() handles origin through the proxy's /git/ path. The only other change in records_fold.py is a message. test_records_fold passes 15/15, and test_session_hooks passes. My 3307 advisory was closed by 9086ea92's tree diff (3312), so the is-ancestor check isn't needed. Advisory, already in the design \u00a72: any branch a session pushes that carries its own workflow file runs with the default token's permissions. Setting the repository's default workflow permissions to read narrows that.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3150 head e241f358 (sm-records-off-main, dispatch). The diagnosis is right. A push event runs the workflow file in the pushed commit's own tree, and the records branch holds only requests, so `push: branches: [records]` could never fire. Dispatching with ref=main runs only main's copy, which keeps the CTO's condition (1) from 3229. records.dispatch() runs once per request, after push_request. A failure is only a warning: the wait goes on, and the next dispatch or the schedule folds it. Dispatches that pile up collapse into one pending run in the records-fold concurrency group, and each fold takes every pending request, so none is lost. github_repo() handles origin through the proxy's /git/ path. The only other change in records_fold.py is a message. test_records_fold passes 15/15, and test_session_hooks passes. My 3307 advisory was closed by 9086ea92's tree diff (3312), so the is-ancestor check isn't needed. Advisory, already in the design \u00a72: any branch a session pushes that carries its own workflow file runs with the default token's permissions. Setting the repository's default workflow permissions to read narrows that.",
+   "key": "sm-records-off-main",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e241f35812e182a5d67d723adcfeae3c7f56542d",
+   "at": "2027-01-01T10:47:12Z"
   }
  ]
 }
