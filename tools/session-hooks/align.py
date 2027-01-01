@@ -102,6 +102,9 @@ def split(command):
     while i < len(text):
         c = text[i]
         end = subst_end(text, i) if q != "'" else None
+        if not end and not q and text[i:i + 2] in ('<(', '>(') and (not i or text[i - 1] in ' \t;&|('):
+            end = subst_end('$' + text[i + 1:], 0)   # sm-hook-compound-gap: a process substitution <( ) or >( ) runs its commands too
+            end = end + i if end else None
         if end:   # sm-hook-subst-false: a $( ) is not a file; its commands are checked as their own, and it stands as one word in its segment
             subs.append(text[i + 2:end - 1]); cur.append(SUBST); i = end
             continue
@@ -317,11 +320,55 @@ def commands(seg):
     out, seen, raw = [], [], words(seg, strip=False)
     while raw and re.match(r'^[A-Za-z_]\w*=', raw[0]):
         raw = raw[1:]
-    for tk, added in [(words(seg), False)] + layers(raw) + layers(words(seg))[1:]:
+    base, todo = [(words(seg), False)] + layers(raw) + layers(words(seg))[1:], []
+    for tk, added in base:   # sm-hook-compound-gap: each command also read with its compound keywords taken off, and that one unwrapped in turn
+        todo.append((tk, added))
+        u = unkeyword(tk)
+        if u != tk:
+            todo += layers(u, added)
+            todo += [(t, a) for t0, a0 in layers(u, added) for t, a in [(unkeyword(t0), a0)] if t != t0 for t, a in layers(t, a)]
+    for tk, added in todo:
         if tk and tk not in seen:
             seen.append(tk)
             out.append((tk, added, os.path.basename(tk[0]) in OLD_STRIPPED and bool(inner(tk))))
     return out
+
+
+COMPOUND_WORDS = ('{', '}', '!', 'if', 'then', 'elif', 'else', 'fi', 'while', 'until', 'do', 'done', 'esac', 'coproc', ';;', ';&', ';;&')
+FUNC_HEAD = r'^[A-Za-z_][\w.:-]*\(\)\{?$'
+
+
+def unkeyword(tk):
+    """sm-hook-compound-gap: the command a compound form's words put in front of: `{ git push …`, `if git …`, `then git …`, `do git …`,
+    `! git …`, `f() { git …`, `function f { git …`, `case $x in a) git …`, `b) git …` (a case arm) all give `git …`. tk itself when none leads."""
+    tk = list(tk)
+    for _ in range(32):
+        if not tk:
+            break
+        t = tk[0]
+        if t in COMPOUND_WORDS or re.match(FUNC_HEAD, t):
+            tk = tk[1:]
+        elif t == 'case':
+            tk = tk[tk.index('in') + 1:] if 'in' in tk else []
+        elif t == 'function' and len(tk) > 1:
+            tk = tk[2:]
+            if tk and tk[0] == '()':
+                tk = tk[1:]
+        elif len(tk) > 1 and tk[1] == '()' and re.match(r'^[A-Za-z_][\w.:-]*$', t):
+            tk = tk[2:]
+        elif t != ')' and re.match(r'^\(?[^()\s]*\)$', t):
+            tk = tk[1:]   # a case arm's pattern: a) *) (x) — never a command's first word otherwise
+        else:
+            break
+    return tk
+
+
+def unparsed(tk):
+    """sm-hook-compound-gap: a compound form the hook can't read once its keywords are off (`{git …`, `f(){git …`), or ''."""
+    u = unkeyword(tk)
+    if u and (re.match(r'^[{}].', u[0]) or re.match(r'^[A-Za-z_][\w.:-]*\(\)\{.', u[0])):
+        return u[0]
+    return ''
 
 
 def split_reads(seg):
@@ -632,6 +679,10 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
         for n, (tk, added, wrapper) in enumerate(commands(seg)):
             cmd = os.path.basename(tk[0])
             shown = ('%s, in `%s`' % (seg[:120], via)) if via else seg[:120]
+            bad = unparsed(tk)
+            if bad:
+                return 2, ('Refused by the session-alignment hook (sm-hook-compound-gap): `%s` starts a compound command the hook can\'t read (`%s`), so what it runs '
+                           'cannot be checked. Next: put a space after `{` and before `}` (`{ cmd; }`), or run the commands directly; owner this session, now.' % (shown, bad[:40]))
             if added and cmd in ADDED_REFUSED + SCRIPT_SHELLS and (cmd != 'git' or 'push' in tk):
                 return 2, ('Refused by the session-alignment hook (sm-hook-prefix-gap): `%s` runs `%s` with arguments added when it runs (xargs, find -exec), '
                            'so what it pushes, writes or runs cannot be checked. Next: name the arguments in the command itself, or loop over them '
