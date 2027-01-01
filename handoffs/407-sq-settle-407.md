@@ -37,3 +37,11 @@ In the shape release 2's rule 4 was built in (`handoffs/407-sq-settle-407b.patch
 - Release 2's patch must be re-based on this: `ensureBackup` and `cursor` now exist here, and `cursor()` takes a run name (`cursor($pdo, 'work')` for rule 4). Its sweep hunk and its own `stillFree`/`undoLineIn`/`ensureBackup` copies become duplicates to drop.
 - `SupportQueue::merge` always opened its own transaction, so no caller could add a guard or a line to it; the `$within` callback is how a caller's check and line go inside it.
 - A MariaDB trigger that SIGNALs on a body pattern is a clean way to test "the line insert failed" without a seam in production code.
+
+## Rework r2 (Release & QA's No-go, move 1770)
+New zip sha256 0843c50a197f9a7a71adbe0ffaa5a443f1233f6ad428a89afac4757611788bb8, on aacfe3a.
+- A task sent to its session and not yet started (Queued with a call id, `SupportRun::SENT`) is busy: `SupportSettle::BUSY_SQL` in `running()` and `candidates()`, and the same test in `stillFree()` inside the move's transaction.
+- The event path's Diagnostic task is marked Done inside the move's transaction (`one()`'s `$inside` callback from `SupportRun::settled`), per the advisory.
+- Whole-file change claims on SupportQueue.php and staging-tables.php (`checkout.py claim <file>:: --change`); `zipcheck.py --session session_01CXLi5k2mmMREVb19shekwF` is clean.
+- settle_by_code 48/48 (4 new: sweep, one(), event path, in-transaction re-check); 4 of 48 fail on 346ea300. support-step5 before/after: only settle_by_code and the flaky build_job_retry pair differ.
+- Learned: "busy" for a support task is Running or Queued with a call_id (the run cap's inFlight), not Running alone; and a claim that names functions doesn't cover a file's top-level lines (`<file>::` does).

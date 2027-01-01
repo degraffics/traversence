@@ -5,7 +5,8 @@
 // person can't make code's own moves; a ticket with a Running task, a restricted one, a Founder's question and a different number are left alone; the
 // event path (the Diagnostic task) settles before anything is sent; the clock's tick counts what it settled. The rework (support moves 1706, 1717):
 // the sweep reads only tickets a rule can reach and moves past what it read (no starving an older alert behind LIMIT that stay); a task that starts
-// between the read and the move stops it; a failed Undo line rolls its move back (no move stands without its Undo).
+// between the read and the move stops it, and so does one sent to its session and not yet started (move 1770); a failed Undo line rolls its move
+// back (no move stands without its Undo).
 // Real SupportQueue/SupportRun on MariaDB. Run it on a copy of the site, never the live folder.
 //   MYSQL_TEST_DSN=… php settle_by_code.php <site root copy>/app
 declare(strict_types=1);
@@ -155,6 +156,30 @@ try {
     SupportSettle::$beforeMove = null;
     $pdo->prepare("UPDATE support_tasks SET status = 'Queued' WHERE id IN (?, ?)")->execute([$mt, $gt]);
     $ok('...once it is no longer Running, the same move goes through', SupportSettle::one($pdo, $m2) !== '' && (int) $tk($m2)['merged_into'] === $m1 && SupportSettle::one($pdo, $g1) !== '' && $tk($g1)['status'] === 'Closed');
+    }
+
+    // 6b. a task sent to its session and not yet started (Queued with a call id, SupportRun::SENT; Release & QA's finding, move 1770) is busy too
+    $sent1 = $mk('System', 'Alert', 'The feed import stalled', 'The feed import stalled Detail: 2026-12-30', 'system:feed-1');
+    $sent2 = $mk('System', 'Alert', 'The feed import stalled', 'The feed import stalled Detail: 2026-12-31', 'system:feed-2');
+    $stk = $add($sent2, 'Read what raised the alert');
+    $pdo->prepare("UPDATE support_tasks SET call_id = 'st-test-sent', next_step = ? WHERE id = ?")->execute([SupportRun::SENT . ' (test)', $stk]);
+    $rd6 = SupportSettle::sweep($pdo)[2] ?? [];
+    $ok('a sent-not-started task keeps its ticket out of the sweep', !in_array($sent2, $rd6, true) && $tk($sent2)['merged_into'] === null, [$tk($sent2)['merged_into']]);
+    $ok('...and one() leaves it alone', SupportSettle::one($pdo, $sent2) === '' && $tk($sent2)['merged_into'] === null);
+    $sent3 = $mk('System', 'Alert', 'The feed import stalled', 'The feed import stalled Detail: 2027-01-01', 'system:feed-3');
+    $rd3 = $add($sent3, 'Read what raised the alert');
+    $dt3 = null; $sentNow = []; 
+    $R::$sender = function (string $ev, array $p) use (&$sentNow) { $sentNow[] = (int) ($p['task'] ?? 0); return ''; };
+    $pdo->prepare("UPDATE support_tasks SET call_id = 'st-test-sent3', next_step = ? WHERE id = ?")->execute([SupportRun::SENT . ' (test)', $rd3]);
+    $dt3 = $S::addTask($pdo, $sent3, 'ADR and duplicate check (Diagnose steps 1-2)', 'diagnose', 'Project Manager', 'Code');   // the event path
+    $ok('...the Diagnostic\'s event path does not settle a ticket with a sent task', $tk($sent3)['merged_into'] === null, $tk($sent3)['merged_into']);
+    $R::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = (int) ($p['task'] ?? 0); return ''; };
+    if (property_exists('SupportSettle', 'beforeMove')) {
+        $pdo->prepare("UPDATE support_tasks SET call_id = '', next_step = '' WHERE id = ?")->execute([$stk]);
+        SupportSettle::$beforeMove = function (PDO $p, int $id) use ($stk, $sent2) { if ($id === $sent2) $p->prepare("UPDATE support_tasks SET call_id = 'st-test-sent-late', next_step = ? WHERE id = ?")->execute([SupportRun::SENT . ' (test)', $stk]); };
+        $w = SupportSettle::one($pdo, $sent2);
+        $ok('...and a task sent between the read and the move stops it inside the transaction', $w === '' && $tk($sent2)['merged_into'] === null && $undoLine($sent1, 'settle_merge') === null, [$w, $tk($sent2)['merged_into']]);
+        SupportSettle::$beforeMove = null;
     }
 
     // 7. a failed Undo line (move 1717): the move rolls back with it, so no merge or close stands without its Undo
