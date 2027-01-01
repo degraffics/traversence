@@ -53333,6 +53333,27 @@
     }
    ],
    "session": "st-2746-270101163947"
+  },
+  {
+   "n": 3986,
+   "task": 3133,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: tools/workflow-tests/test_support_only_gates.py runs 14 tests OK on main; tools/page-audit/support_gates.py is on main (PR #3034), so all four Done-when parts hold (release names its support ticket, release-send reads gates from the thread, queue.py refuses new records with a pointer, a support-only test exists). The ticket was already closed as a duplicate of sm-work-2334 (PM, move 495). Every rerun fails for that reason, so no more builds.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Done-when met on main by PR #3034 (test_support_only_gates 14/14 OK). Duplicate of sm-work-2334: no further build; close. Follow-up (pm-run/pm-task/run-failures still recording on the Work queue) belongs to sm-work-2334.",
+     "cite": "decisions/0184 \u00a71; thread: PM move 495, Builder result PR #3034"
+    },
+    {
+     "type": "move",
+     "event": "resolve",
+     "reason": "Done-when met on main (PR #3034); duplicate of sm-work-2334; nothing left to build."
+    }
+   ],
+   "session": "st-3133-270101164010"
   }
  ]
 }
