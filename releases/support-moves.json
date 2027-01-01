@@ -38141,6 +38141,19 @@
    "verdict": "notpage",
    "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
    "at": "2027-01-01T08:11:08Z"
+  },
+  {
+   "n": 2881,
+   "event": "new",
+   "key": "sm-sess-of-cse",
+   "subject": "release_send.sess_of reads only session_ ids, not cse_ ids",
+   "request": "From the #516 builder (moves 2819, 2854, 2858). release_send.sess_of() recognises only session_\u2026 ids, so a start recorded under a cse_\u2026 id isn't found and the builder check misfires. Accept both forms, or normalise to one id at record time in support_move.py, and add a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: release_send.sess_of reads only session_ ids, not cse_ ids"
   }
  ]
 }
