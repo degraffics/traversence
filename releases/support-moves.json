@@ -49936,6 +49936,23 @@
     }
    ],
    "session": "st-2827-270101151327"
+  },
+  {
+   "n": 3735,
+   "task": 2370,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix; cause found by tasks #1362/#1889). Cause: SiteShare::afterMoves skips a session's record only when SiteShare::isBuild(role,kind) is true, and isBuild allows kinds in BUILD_KINDS = [start,result,release,end] (app/lib/SiteShare.php:48-54). A builder's hand-over recorded as kind 'files' is not in that list, so stepWords (line ~315) reports 'recording the ticket's files by hand' and opens/increments this ticket (moves 746, 866, 925, 964, 974, 976, 981, 1046, 1061, 1229, 2072, 3535). The 0184 \u00a78 note of 2026-12-26 19:05 (Jason's 'Yes') exempts a builder's own build records; a builder's files record is one. Change: (1) app/lib/SiteShare.php line 48: BUILD_KINDS = ['start','result','release','end','files']; this one constant also feeds buildLineSql (line 57), buildMoveSql (line 63/78) and the share counts (lines 148-204), so the flag, the ticket share and the queue share all agree. Role check stays: only a role starting 'Builder' is exempt, so a non-builder's files record still flags. (2) Tests in tools/support-step5-tests/test_site_share.php near line 142: add isBuild('Builder','files') true and isBuild('Release & QA','files') false; add a case that afterMoves with a Builder role kind 'files' record flags 0, and a non-Builder 'files' record still flags 1. Run: php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" and tools/support-step5-tests/site_share_display.php. (3) Add a line to the 0184 \u00a78 note (2026-12-26) naming 'files' among the build records, so the doc matches the code. Tier 1; released through send.py as a machinery fix (0184 \u00a78). No data fix needed: the existing flags stay as history.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SiteShare::BUILD_KINDS includes files; test_site_share.php passes with a Builder files record flagging 0 and a non-Builder files record flagging 1; no new move of kind files by a Builder role adds to this ticket after the release is live.",
+     "cite": "tasks #1362, #1889; decisions/0184 \u00a78 note 2026-12-26"
+    }
+   ],
+   "session": "st-2370-270101151354"
   }
  ]
 }
