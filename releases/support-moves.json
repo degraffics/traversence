@@ -57573,6 +57573,33 @@
    "verdict": "go",
    "sha": "4ed0207d86220874c33a3a9508fc840afbb4c34f29d9e4ccc758613aa6f80484",
    "at": "2027-01-01T18:29:27Z"
+  },
+  {
+   "n": 4305,
+   "task": 3311,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #2736 (re-run of #1633) failed twice with the same CANNOT: its packet lacked app/lib/TaskCall.php and app/lib/DecidingPm.php (and pm-run.yml etc.); a third run with the same packet changes nothing. Plan handoffs/2067-r6i-plan-ticket9.md lists them in its Integration map; both files exist in the live mirror. The packet builder is machinery, already ticketed as TRV-20270101-00148. Tier II decision: do not re-run blind; withdraw stopped #2736; the re-run waits on the packet fix.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2736 is not re-run until the build job packet for #1633 includes app/lib/DecidingPm.php, app/lib/TaskCall.php, .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/UsageMeter.php, app/lib/BatchFeeder.php (plus BatchRun.php if needed); the packet fix belongs to machinery ticket TRV-20270101-00148, not to this ticket or to Jason (Tier II).",
+     "cite": "handoffs/2067-r6i-plan-ticket9.md Integration map; thread: task #2736 CANNOT x2; R0 (only machinery bypasses the site)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2736,
+     "reason": "Failed twice with the same CANNOT (packet lacks TaskCall.php and DecidingPm.php); replaced by a re-run once TRV-20270101-00148 fixes the packet."
+    },
+    {
+     "type": "task_add",
+     "task": "Confirm TRV-20270101-00148 has fixed the build job packet (it must carry DecidingPm.php, TaskCall.php, pm-run.yml, triage.py, UsageMeter.php, BatchFeeder.php) and ticket 11 is live; then re-run task #1633 with that packet",
+     "action": "decide",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3311-270101182557"
   }
  ]
 }
