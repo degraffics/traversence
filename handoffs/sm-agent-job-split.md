@@ -27,6 +27,12 @@ the Claude app's own installation token, which can write too. Once "main by PR" 
   per move with its `Records-Request` trailer, so the pusher is safe twice (`on_main`). A refused request is a decision move on its
   ticket (role "Records fold"), and the rest land. Who a run record names (`QUEUE_AS`, `AS`, `PM_AS`, `GITHUB_WORKFLOW`, `GITHUB_RUN_ID`,
   `GITHUB_ACTIONS`) comes from the pusher's own job environment (the same run), never the request. The records branch's marker is not touched.
+- **Its own identity only (Release & QA's No-go, move 3693).** The flags that name who (`--session`, `--ticket`, `--as`, `--role`)
+  and a support task's id, or a run record's Work ticket (`@task`, `@work`), must be the job's own. These are given to the pusher as `FOLD_BIND` by a step that
+  reads the dispatch (support-task: its call, ticket and task; a plan group: its `QUEUE_AS`, the PM's role, its tickets and #2035),
+  never the hand-off. `--gate`, `--verdict`, `--sha` and `--self` are never taken from an agent job. An allow list other than
+  `none:none` without `FOLD_BIND` is refused outright. support-task's list dropped `support_move.py record` (no task call ever made
+  one), and the plan group's is the plan brief's own four queue.py commands and `run_record.py record`.
 - **Two composite actions.** `.github/actions/agent-handoff` puts the requests, the execution file and any named files in one folder
   and uploads it sealed to `LIVE_READ_KEY`. `.github/actions/agent-land` opens it in the pusher and folds it.
 - **The jobs.**
@@ -42,12 +48,13 @@ the Claude app's own installation token, which can write too. Once "main by PR" 
     on every checkout, `github_token: ${{ github.token }}` given to claude-code-action (so it mints no Claude-app token), no
     main-writer and no environment. Each pusher job takes main-writer right after its checkout, as every main writer does (#3155).
     The loop guard from #3155 is unchanged.
-- **Tests.** `tools/workflow-tests/test_agent_job_split.py`, seven tests:
+- **Tests.** `tools/workflow-tests/test_agent_job_split.py`, nine tests:
   - the workflow rules above, release 2's list shrinking only;
   - the agent job pushes nothing;
   - a dry-run refusal writes no request;
   - seven bad requests are refused and recorded, with nothing else landing;
   - the run's names come from the pusher;
+  - a forged gate, session, task, ticket, `--as`, role or Work ticket is refused, and an allow list without its identity is refused (3693);
   - each command the jobs use lands the same move as today, in order, safe twice.
 
   `test_main_writer.py`'s `AGENT_JOBS` is now release 2's two jobs, and a reusable-workflow call is skipped, because its own jobs are

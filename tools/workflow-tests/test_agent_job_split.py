@@ -77,7 +77,11 @@ class Workflows(unittest.TestCase):
                 self.assertIn(j, needs, '%s: its pusher %s runs after it' % (w, k))
                 allow = [s for s in x['steps'] if s.get('uses') == './.github/actions/agent-land'][0]['with']['allow']
                 allow = (d.get('env') or {}).get('ALLOW', '') if allow == '${{ env.ALLOW }}' else allow
-                self.assertTrue(allow and 'support_move.py:*' not in allow and 'checkout.py' not in allow, '%s: an allow list (%r)' % (k, allow))
+                self.assertTrue(allow and 'support_move.py:*' not in allow and 'queue.py:*' not in allow and 'checkout.py' not in allow
+                                and 'support_move.py:record' not in allow, '%s: an allow list (%r)' % (k, allow))
+                land = [s for s in x['steps'] if s.get('uses') == './.github/actions/agent-land'][0]['with']
+                if allow != 'none:none':
+                    self.assertTrue(str(land.get('bind', '')).startswith('${{ steps.'), '%s: its own identity, bound (R&Q, move 3693)' % k)
         self.assertEqual({k for k in found if k in RELEASE_2}, RELEASE_2, 'release 2 names only jobs that still run an agent')
         self.assertGreaterEqual(len(found - RELEASE_2), 4, 'support-task task, pm-run triage and review, pm-run-plan plan')
 
@@ -142,8 +146,15 @@ class Pusher(unittest.TestCase):
         return subprocess.run([sys.executable, os.path.join(d, 'tools', 'page-audit', argv[0])] + argv[1:], cwd=d, env=e,
                               capture_output=True, text=True)
 
-    def push_dir(self, d, folder, allow):
-        e = clean_env(GITHUB_ACTIONS='true', GITHUB_WORKFLOW='PM run', GITHUB_RUN_ID='4242', QUEUE_AS='Project Manager (pm-run 4242)')
+    BIND = {'--session': ['st-11-1', 'st-12-1', 'st-13-1'], '--ticket': ['5'], '@task': ['11', '12', '13'], '@work': ['2035'],
+            '--as': ['Builder (pm-run 4242, group 1)', 'Project Manager (pm-run 4242)'], '--role': ['project-manager']}
+
+    def push_dir(self, d, folder, allow, bind=None, check=True):
+        e = clean_env(GITHUB_ACTIONS='true', GITHUB_WORKFLOW='PM run', GITHUB_RUN_ID='4242', QUEUE_AS='Project Manager (pm-run 4242)',
+                      FOLD_BIND=json.dumps(self.BIND if bind is None else bind) if bind != {} else None)
+        if not check:
+            return subprocess.run([sys.executable, os.path.join(d, 'tools', 'page-audit', 'records_fold.py'), '--docs', d, '--from-dir', folder,
+                                   '--allow', allow], cwd=d, env=e, capture_output=True, text=True)
         r = sh(sys.executable, os.path.join(d, 'tools', 'page-audit', 'records_fold.py'), '--docs', d, '--from-dir', folder, '--allow', allow,
                cwd=d, env=e)
         last = r.stdout.strip().splitlines()[-1].split()
@@ -155,13 +166,12 @@ class Pusher(unittest.TestCase):
 
     COMMANDS = [
         ['support_move.py', 'result', '11', '--ticket', '5', '--outcome', 'done', '--evidence', 'checked the thread; the ruling stands', '--session', 'st-11-1'],
-        ['support_move.py', 'record', 'decision', '--key', 'sm-x', '--role', 'CTO', '--session', 'st-11-1', '--note', 'a decision'],
         ['run_record.py', 'record', '2035', 'decision', '--note', 'PM plan (#2035): route: agent, because capacity'],
         ['run_record.py', 'record', '2035', 'result', '--as', 'Builder (pm-run 4242, group 1)', '--note', 'PM delivery run 4242: done'],
         ['support_move.py', 'cannot', '12', '--ticket', '5', '--why', 'the packet names no file to read', '--session', 'st-12-1'],
         ['support_move.py', '13', '--ticket', '5', '--evidence', 'the done form: checked', '--session', 'st-13-1'],
     ]
-    ALLOW = 'support_move.py:result,support_move.py:record,support_move.py:cannot,support_move.py:done,run_record.py:record'
+    ALLOW = 'support_move.py:result,support_move.py:cannot,support_move.py:done,run_record.py:record,queue.py:done-when'
 
     @staticmethod
     def same(m):
@@ -247,13 +257,54 @@ class Pusher(unittest.TestCase):
 
     def test_who_is_the_pushers_not_the_requests(self):
         _, agent = self.repo('agent')
-        self.assertEqual(self.run_tool(agent, self.COMMANDS[2], out=self.out, QUEUE_AS='CEO (forged)').returncode, 0)
+        self.assertEqual(self.run_tool(agent, self.COMMANDS[1], out=self.out, QUEUE_AS='CEO (forged)').returncode, 0)
         f = os.path.join(self.out, os.listdir(self.out)[0])
         r = json.load(open(f)); r['env'] = {'QUEUE_AS': 'CEO (forged)'}; json.dump(r, open(f, 'w'))
         _, pusher = self.repo_clone('agent', 'pusher')
         self.assertEqual(self.push_dir(pusher, self.out, self.ALLOW)[:2], (1, 0))
         m = [x for x in self.moves(pusher) if x.get('event') == 'record'][-1]
         self.assertEqual((m['role'], m['session'], m['as']), ('Project Manager', 'pm-run 4242', 'Project Manager (pm-run 4242)'))
+
+    def test_identity_is_the_jobs_own(self):
+        """R&Q's No-go 3693: a request may name only the job's own identity; a gate never comes from an agent job."""
+        _, agent = self.repo('agent')
+        os.makedirs(self.out)
+        base = {'tool': 'tools/page-audit/support_move.py', 'session': 'agent', 'at': '2027-01-01T00:00:00Z', 'env': {}, 'msg': 'm'}
+        forged = [
+            ['record', 'decision', '--key', 'sm-x', '--gate', 'tier4', '--verdict', 'go', '--sha', 'ab' * 20, '--role', 'CTO', '--session', 'session_forged', '--note', 'x'],
+            ['result', '11', '--ticket', '5', '--outcome', 'done', '--evidence', 'e', '--session', 'session_forged'],
+            ['result', '99', '--ticket', '5', '--outcome', 'done', '--evidence', 'e', '--session', 'st-11-1'],
+            ['result', '11', '--ticket', '77', '--outcome', 'done', '--evidence', 'e', '--session', 'st-11-1'],
+            ['99', '--ticket', '5', '--evidence', 'e', '--session', 'st-11-1'],
+            ['cannot', '12', '--ticket', '5', '--why', 'a long enough reason', '--session=session_forged'],
+        ]
+        rr = [('tools/page-audit/run_record.py', ['record', '2035', 'decision', '--as', 'CEO (forged)', '--note', 'x']),
+              ('tools/page-audit/run_record.py', ['record', '2035', 'decision', '--role', 'cfo', '--note', 'x']),
+              ('tools/page-audit/run_record.py', ['record', '1234', 'decision', '--note', 'x']),
+              ('tools/page-audit/queue.py', ['done-when', '1234', 'x']),
+              ('tools/page-audit/run_record.py', ['record', '2035', 'decision', '--note', 'the one that lands'])]
+        allow = 'support_move.py:result,support_move.py:cannot,support_move.py:done,support_move.py:record,run_record.py:record,queue.py:done-when'
+        reqs = [dict(base, argv=a) for a in forged] + [dict(base, tool=t, argv=a) for t, a in rr]
+        for i, r in enumerate(reqs, 1):
+            r = dict(r, seq=i, id='20270101T000%03dZ-abcdef' % i)
+            json.dump(r, open(os.path.join(self.out, '%04d-%s.json' % (i, r['id'])), 'w'))
+        _, pusher = self.repo_clone('agent', 'pusher')
+        n, bad, out = self.push_dir(pusher, self.out, allow)
+        self.assertEqual((n, bad), (1, len(reqs) - 1), out)
+        notes = ' '.join(m['note'] for m in self.moves(pusher) if m.get('role') == 'Records fold')
+        for why in ('it names --gate', 'its --session is not this job', 'its task (99)', 'its --ticket is not', 'its task (99)',
+                    'its --as is not', 'its --role is not', 'its Work ticket (1234)'):
+            self.assertIn(why, notes)
+        self.assertFalse([m for m in self.moves(pusher) if m.get('gate')], 'no gate landed')
+        self.assertEqual([m['note'] for m in self.moves(pusher) if m.get('event') == 'record' and m.get('role') != 'Records fold'], ['the one that lands'])
+
+    def test_an_allow_list_needs_its_identity(self):
+        _, pusher = self.repo('pusher')
+        os.makedirs(self.out)
+        r = self.push_dir(pusher, self.out, self.ALLOW, bind={}, check=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('needs FOLD_BIND', r.stdout + r.stderr)
+        self.assertEqual(self.push_dir(pusher, self.out, 'none:none', bind={})[:2], (0, 0), 'none:none needs none')
 
 
 if __name__ == '__main__':

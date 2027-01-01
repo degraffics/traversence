@@ -283,6 +283,61 @@ def allow_problem(req, allow):
     return '%s %s is not one this job may record (its --allow list)' % (tool[:40], str(cmd)[:40])
 
 
+# R&Q's No-go 3693: who a record names travels in its flags too, so an agent job's request may name only its own dispatched identity.
+# FOLD_BIND (the pusher job's environment, from the dispatch it was started by, never from the hand-off) is JSON {flag: [values]}: a
+# request naming such a flag with another value is refused. '@task' binds a support task's own id (result, cannot, done: the first word).
+# These are never taken from an agent job: a gate is a reviewer's, recorded by a session on the ticket (support_gates), never a workflow agent's.
+NEVER = ('--gate', '--verdict', '--sha', '--self')
+
+
+def flag_values(argv):
+    """[(flag, value)] of the request's words, both `--f v` and `--f=v` (a flag with no value gives '')."""
+    out, i = [], 0
+    while i < len(argv):
+        w = argv[i]
+        if w.startswith('--'):
+            if '=' in w:
+                f, v = w.split('=', 1); out.append((f, v)); i += 1; continue
+            nxt = argv[i + 1] if i + 1 < len(argv) and not argv[i + 1].startswith('--') else None
+            out.append((w, nxt if nxt is not None else '')); i += 2 if nxt is not None else 1; continue
+        i += 1
+    return out
+
+
+def bind_problem(req, bind):
+    """'' when every identity the request names is the job's own (bind); else why not."""
+    argv = req.get('argv') if isinstance(req.get('argv'), list) else []
+    for f, v in flag_values(argv):
+        if f in NEVER:
+            return 'it names %s, which an agent job never records (a gate is a reviewer\'s, on the ticket)' % f
+        if f in bind and v not in bind[f]:
+            return 'its %s is not this job\'s own (%s)' % (f, ', '.join(str(x)[:60] for x in bind[f]) or 'none')
+    cmd = records.command_of(req.get('tool'), argv)
+    if '@task' in bind and os.path.basename(str(req.get('tool'))) == 'support_move.py' and cmd in ('result', 'cannot', 'done'):
+        task = argv[0] if cmd == 'done' else (argv[1] if len(argv) > 1 else '')
+        if task not in bind['@task']:
+            return 'its task (%s) is not this job\'s own (%s)' % (task[:20], ', '.join(bind['@task']))
+    if '@work' in bind and os.path.basename(str(req.get('tool'))) in ('run_record.py', 'queue.py'):
+        # the first word after the command is the Work ticket (flags' values are skipped: positional words come first in these tools)
+        first = argv[1] if len(argv) > 1 and not argv[1].startswith('--') else ''
+        if first.lstrip('#') not in bind['@work']:
+            return 'its Work ticket (%s) is not one of this job\'s own (%s)' % ((first or 'none')[:20], ', '.join(bind['@work']))
+    return ''
+
+
+def bind_from_env():
+    raw = os.environ.get('FOLD_BIND', '')
+    if not raw:
+        return {}
+    try:
+        b = json.loads(raw)
+    except ValueError:
+        raise SystemExit('refused: FOLD_BIND is not JSON; nothing folded')
+    if not isinstance(b, dict) or not all(isinstance(v, list) for v in b.values()):
+        raise SystemExit('refused: FOLD_BIND is {flag: [values]}; nothing folded')
+    return {str(k): [str(x) for x in v if str(x)] for k, v in b.items()}
+
+
 def requests_in(folder):
     """[(file name, request)] in the folder, in seq order (the file name's number); a file that is not a request is one that is refused."""
     got = []
@@ -305,6 +360,7 @@ def requests_in(folder):
 def fold_dir(docs, folder, allow, push=True):
     """An agent job's pusher: (landed, refused) for the requests in `folder` (see the docstring). 0, 0: nothing to do."""
     _from_dir['on'] = True
+    bind = bind_from_env()
     todo = requests_in(folder)
     for attempt in range(5):
         git(docs, 'fetch', '-q', 'origin', 'main')
@@ -314,7 +370,7 @@ def fold_dir(docs, folder, allow, push=True):
             rid = req.get('id')
             if rid and re.match(r'^[0-9]{8}T[0-9]{6}Z-[0-9a-f]+$', str(rid)) and on_main(docs, rid):
                 continue
-            why = problem(req) or allow_problem(req, allow)
+            why = problem(req) or allow_problem(req, allow) or bind_problem(req, bind)
             results, commits = [], []
             _, pre, _ = git(docs, 'rev-parse', HEAD)
             if not why:
@@ -365,6 +421,8 @@ def main(argv=None):
         allow = set(w.strip() for w in x.allow.split(',') if w.strip())
         if not allow:
             raise SystemExit('refused: --from-dir needs the job\'s --allow list')
+        if allow != {'none:none'} and not os.environ.get('FOLD_BIND'):
+            raise SystemExit('refused: --from-dir with an allow list needs FOLD_BIND, the job\'s own identity (R&Q, move 3693)')
         n, bad = fold_dir(x.docs, x.from_dir, allow, push=not x.no_push)
         print('landed %d refused %d' % (n, bad))
         if x.out:

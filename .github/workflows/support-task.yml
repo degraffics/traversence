@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 permissions: {}
 env:
-  ALLOW: support_move.py:result,support_move.py:cannot,support_move.py:done,support_move.py:record   # the records the task may make
+  ALLOW: support_move.py:result,support_move.py:cannot,support_move.py:done   # the records the task may make (its result forms; never a record or a gate)
 jobs:
   start:
     runs-on: ubuntu-latest
@@ -168,13 +168,22 @@ jobs:
         run: |
           git config --global user.name "Support task call"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: bind
+        name: The task's own identity (its dispatch's call, ticket and task; R&Q, move 3693)
+        env:
+          CALL: ${{ github.event.client_payload.call }}
+          TICKET: ${{ github.event.client_payload.ticket }}
+          TASK: ${{ github.event.client_payload.task }}
+        run: |
+          python3 -c 'import json,os; e=os.environ; print("json=" + json.dumps({"--session": [e["CALL"]], "--ticket": [e["TICKET"]], "@task": [e["TASK"]]}))' >> "$GITHUB_OUTPUT"
       - id: fold
-        name: The task's records on main (schema-checked, ALLOW only, main's code)
+        name: The task's records on main (schema-checked, ALLOW and its own identity only, main's code)
         uses: ./.github/actions/agent-land
         with:
           name: support-task-handoff
           key: ${{ secrets.LIVE_READ_KEY }}
           allow: ${{ env.ALLOW }}
+          bind: ${{ steps.bind.outputs.json }}
       - name: The plan pool's state (out sends the site's next tasks by Batch; used clears it)
         if: always() && steps.fold.outputs.exec-file != ''
         env:

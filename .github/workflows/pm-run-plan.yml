@@ -14,7 +14,7 @@ on:
         type: string
 permissions: {}
 env:
-  ALLOW: queue.py:*,run_record.py:record   # the records the plan agent may make (its allowed tools, #2035 r3)
+  ALLOW: queue.py:done-when,queue.py:goal,queue.py:plan,queue.py:open-work,run_record.py:record   # the plan brief's own commands (triage.py plan_brief)
 jobs:
   plan-start:
     runs-on: ubuntu-latest
@@ -154,13 +154,20 @@ jobs:
           private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: bind
+        name: The plan call's own identity (its QUEUE_AS, the PM's role, its group's tickets and #2035; R&Q, move 3693)
+        env:
+          IDS: ${{ needs.plan-start.outputs.ids }}
+        run: |
+          python3 -c 'import json,os; e=os.environ; print("json=" + json.dumps({"--as": [e["QUEUE_AS"]], "--role": ["project-manager", "Project Manager"], "@work": e["IDS"].split() + ["2035"]}))' >> "$GITHUB_OUTPUT"
       - id: fold
-        name: The plan agent's records on main (schema-checked, ALLOW only, main's code)
+        name: The plan agent's records on main (schema-checked, ALLOW and its own identity only, main's code)
         uses: ./.github/actions/agent-land
         with:
           name: plan-handoff-${{ inputs.p }}
           key: ${{ secrets.LIVE_READ_KEY }}
           allow: ${{ env.ALLOW }}
+          bind: ${{ steps.bind.outputs.json }}
       - name: The plan call's result and cost on #2035
         if: always() && needs.plan.outputs.ran == '1'
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
