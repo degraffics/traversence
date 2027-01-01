@@ -63881,6 +63881,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4730,
+   "task": 3570,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and app/lib/SupportRun.php: sendBuildJob (line 1530) only gathers paths matching app|website|trvgo/ (lines 1541-1542), so bare scripts/ or lib/ paths and class names are never given, and its 150000-byte cap (line 1546) drops SupportRun.php (345253 bytes). Task #3403 failed on that cap, a rerun gets the same packet, so the release job cannot build this fix. tools/support-step5-tests/build_paths.php and rolling.php do not exist yet. Machinery fix ticket TRV-20270101-00187 is already open. Decided at Tier III, nothing goes to Jason. CLAUDE.md R0 (0184 \u00a78) allows a session to make an expedited machinery fix.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO: the release job cannot build the sendBuildJob fix because SupportRun.php is over its 150000-byte cap, so a rerun is not allowed. An expedited machinery session makes the fix (R0, 0184 \u00a78): resolve bare scripts/, lib/ and class names to app/ files in sendBuildJob, with tools/support-step5-tests/build_paths.php. Then task #2137 is re-planned as small new files plus a minimal call-site edit. Authorized on its ticket; nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (0184 \u00a78); app/lib/SupportRun.php 1541-1546; TRV-20270101-00187"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (expedited, 0184 \u00a78): in SupportRun::sendBuildJob resolve bare scripts/, lib/ paths and bare class names to app/ files, and lift or route around the 150000-byte cap for the one file it edits; add tools/support-step5-tests/build_paths.php and run it. Then re-plan TRV-20261219-00005 task #2137 as small new files plus a minimal call-site edit.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3570-270101205350"
   }
  ]
 }
