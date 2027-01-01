@@ -36077,6 +36077,22 @@
     }
    ],
    "session": "st-2340-270101071518"
+  },
+  {
+   "n": 2725,
+   "task": 2338,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both batch results (research/ai-results/site-build-rel-st1211-261227183205 and -261228231008): each ended stop_reason end_turn, ~170 output tokens, not blank, with one line 'CANNOT: ... no crawler source file (and no SupportRun class) is given; only app/data/support-paused.json'. So the job was sent with no crawler source, and the model correctly declined; ReleaseJob handles this as a hand-off, not a parse failure (tools/releases-tests/test_release_job_cannot.php: all ok). The Batch lane and release_job.py are working, so there is nothing to fix there and a re-run would give the same CANNOT. The real cause is upstream: 'Fix the cause: the crawler assigns only Open hubs' is the Issue playbook's leftover example step (issue.r0; design/mockups/2487/audit.md B13, REC5: remove it, ticketed as move 22220), copied onto real tickets with no crawler work behind it. Task #1211 should be withdrawn and the playbook step removed, not re-run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause of the twice-empty build job for task #1211: no crawler source was in its packet, so both batch answers were the one-line CANNOT the lane already handles. The step is the Issue playbook example (issue.r0), not real work. Withdraw task #1211 on TRV-20261225-00126 and remove the playbook step; do not re-run.",
+     "cite": "research/ai-results/site-build-rel-st1211-*/; tools/releases-tests/test_release_job_cannot.php; design/mockups/2487/audit.md B13"
+    }
+   ],
+   "session": "st-2338-270101071542"
   }
  ]
 }
