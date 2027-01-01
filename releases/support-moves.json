@@ -32557,6 +32557,37 @@
    "run": "53096120227",
    "evidence": "Actions run 53096120227 started (call st-1931-270101054339)",
    "session": "st-1931-270101054339"
+  },
+  {
+   "n": 2463,
+   "task": 1929,
+   "ticket": 366,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1461's duplicate check flagged TRV-20261230-00029..33 as possible duplicates; #1462 found they are sibling pair alerts from the same kind of run (PlaceCleanup::reviewTasks), one per guide pair, this one being town:228 vs town:229. ADR 0164: code never merges or edits a person's words; a person compares and keeps what is worth keeping. Tier III, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of TRV-20261230-00029..33: each is a separate guide pair (this one town:228 vs town:229). Keep it open on its own; do not merge or close it as a duplicate. Guides are compared and kept by a person, never by code.",
+     "cite": "decisions/0164; task #1462 result"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person has compared the guides town:228 and town:229 at /admin/explore/place_guides and kept what is worth keeping (words never merged or edited by code), and the alert is closed with what was kept.",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1461,
+     "reason": "Duplicate check answered by ruling: the listed tickets are sibling pair alerts, not duplicates."
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III): this alert stays open on its own. The merge is done and nothing waits; the two guides are reviewed by hand at /admin/explore/place_guides per 0164."
+    }
+   ],
+   "session": "st-1929-270101054318"
   }
  ]
 }
