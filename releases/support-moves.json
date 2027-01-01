@@ -68361,6 +68361,22 @@
    "run": "53218973376",
    "evidence": "Actions run 53218973376 started (call st-3739-270101235149)",
    "session": "st-3739-270101235149"
+  },
+  {
+   "n": 5037,
+   "task": 3715,
+   "ticket": 626,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: move 4485 (task #3081, TRV-20270101-00132) was refused at task_done only because that ticket was already Closed; tasks 3408/3409 confirm the withdraw, ruling and reply actions were recorded and nothing is lost. A late result on a closed ticket is refused by design, so no code fault and nothing to replay. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Move 4485 needs no re-application: its task_done was refused by the closed-ticket guard, which is designed behaviour; the work is recorded and the ticket stays closed. No code change.",
+     "cite": "ticket thread, results of tasks 3408 and 3409"
+    }
+   ],
+   "session": "st-3715-270101234759"
   }
  ]
 }
