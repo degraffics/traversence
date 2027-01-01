@@ -31742,6 +31742,23 @@
    "run": "53092844999",
    "evidence": "Actions run 53092844999 started (call st-2071-270101051136)",
    "session": "st-2071-270101051136"
+  },
+  {
+   "n": 2398,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go, correcting my Go 2395 on the same zip. 2395 said no path goes from held to cleared. That was wrong, as the Guard's 2390 found. publicPlace drops a ZIP-centre point before Nations::at. Before, a ZIP centre inside a nation's land held the pair by itself. Now, if the twin has a real point off the land, the ZIP centre is gone and the twin's point clears it, so the pair is no longer held. Fix: keep checking a ZIP-centre point against Nations::at for holding (on a nation's land, hold), and only refuse to let it clear containment. When the new zip comes, I'll probe this exact case: a ZIP centre on a nation's land with a twin's point off it must hold, and a failed read must hold.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3125"
+   ],
+   "evidence": "Gate build: No-go, correcting my Go 2395 on the same zip. 2395 said no path goes from held to cleared. That was wrong, as the Guard's 2390 found. publicPlace drops a ZIP-centre point before Nations::at. Before, a ZIP centre inside a nation's land held the pair by itself. Now, if the twin has a real point off the land, the ZIP centre is gone and the twin's point clears it, so the pair is no longer held. Fix: keep checking a ZIP-centre point against Nations::at for holding (on a nation's land, hold), and only refuse to let it clear containment. When the new zip comes, I'll probe this exact case: a ZIP centre on a nation's land with a twin's point off it must hold, and a failed read must hold.",
+   "ticket": 393,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "2176ded513a1e65359d3d2169a1f09294ec3c95a9c7199717c0ecc53cb4adac9",
+   "at": "2027-01-01T05:14:24Z"
   }
  ]
 }
