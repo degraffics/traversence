@@ -35933,6 +35933,23 @@
    "evidence": "release-send 3f3e11b8acab 3a12a332f4: PR #3135 (nations-guard-489.zip) not merged: it is high-risk (release.json marks it high-risk (True)) and design: no approve or notpage on the ticket (DesignGate; support_move.py record decision --ticket 489 --gate design --verdict notpage --role \u2026 --note \u2026). Next: record the missing gate, then push to the branch.",
    "ticket": 489,
    "at": "2027-01-01T07:14:22Z"
+  },
+  {
+   "n": 2715,
+   "task": 2334,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix = nothing needed in code or data; a re-run of #1249 with the right inputs. Checked: research/ai-results/site-build-rel-st1249-261229231515/ answer is a one-line designed 'CANNOT:' naming the missing SupportQueue.php and support-ticket-console.php and noting the stated cause (crawler assigns only Open hubs) does not match the release-7 scope supplied; tools/batch/release_job.py SYSTEM prompt's CANNOT exit works as designed (tools/releases-tests/test_release_job_cannot.php covers the CANNOT path, so no file change). Plan: no files change in this ticket; #1249's packet is rebuilt on TRV-20261225-00125 with the files its actual cause names (crawler hub-assignment files) or release 7 split so each job's files fit ~45k input; tests are the ones #1249 names. The retry repeated identical inputs, so re-sending unchanged would fail again.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run #1249 on TRV-20261225-00125 with a corrected packet: first reconcile its stated cause (crawler assigns only Open hubs) with its scope; supply the files that cause names (crawler hub-assignment code), or split release 7 so SupportQueue.php and support-ticket-console.php fit. Do not resend the same inputs.",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2334-270101071147"
   }
  ]
 }
