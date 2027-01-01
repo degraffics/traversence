@@ -41320,6 +41320,16 @@
    "run": "53118172897",
    "evidence": "Actions run 53118172897 started (call st-2607-270101091653)",
    "session": "st-2607-270101091653"
+  },
+  {
+   "n": 3109,
+   "task": 2606,
+   "ticket": 427,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change; release_job.py is unchanged and works as designed, its SYSTEM prompt says CANNOT when a source is absent, per #1727 and #2600). Files: none edited. Action: re-run task #1692 from TRV-20261218-00011 (ticket 11) through tools/batch/release_job.py --ticket 11 --id <new id> --prompt <task #1692's change> --files app/lib/TaskCall.php .github/workflows/pm-task.yml tools/deciding-pm-tests/r6h_2067_db.php (plus the task's other named sources), so the batch input carries all three files and names ticket 11 (not 2161). Tests: tools/deciding-pm-tests/r6h_2067_db.php is the task's own test (php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\"); tools/batch/test_batch_ticket.py confirms the job names its ticket. Proof of done: the fetched batch answer has FILE and RELEASE release.json sections naming ticket 11, not CANNOT, and r6h_2067_db.php passes. I read the packet and the named files; I did not run the batch job or tests in this step.",
+   "actions": [],
+   "session": "st-2606-270101091629"
   }
  ]
 }
