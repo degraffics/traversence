@@ -65750,6 +65750,27 @@
    "run": "53203791784",
    "evidence": "Actions run 53203791784 started (call st-3636-270101214035)",
    "session": "st-3636-270101214035"
+  },
+  {
+   "n": 4848,
+   "task": 3605,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3577 (the machinery-fix task the CEO and PM rulings #3455/#3566 routed to a session) was sent to the Batch release job, which refused it with the same CANNOT: SupportRun.php is 345253 bytes, over the 150000-byte whole-file cap, so the job is never given it; the PM's #3578 escalated for that reason. A Batch rerun gives the same packet and the same No-go. The fix is an in-place edit of sendBuildJob, which only a session with the live file can make (CLAUDE.md R0, 0184 \u00a78). Tier IV within authority; nothing for Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3577 must not run in the Batch lane again: SupportRun.php (345253 bytes) exceeds the 150000-byte cap, so the same packet gives the same CANNOT. The fix (sendBuildJob carries files named in the task text and next_step, path regex widened to (app|website|trvgo|scripts|tools)/, one newest app/migrations file as conventions, test tools/support-step5-tests/build_job_packet.php) is made by an expedited machinery session as an in-place edit, released through send.py and tracked on TRV-20270101-00194. Once live, re-run task #2136 from TRV-20261219-00005. The same fix clears the other tickets waiting on it (TRV-20270101-00042, -00096, -00124 and related). Nothing for Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184 \u00a78; thread #3067, #3489, #3577, #3578 No-gos"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3577,
+     "reason": "Batch lane cannot be given SupportRun.php (over the 150000-byte cap); the work moves to the expedited machinery session on TRV-20270101-00194."
+    }
+   ],
+   "session": "st-3605-270101213619"
   }
  ]
 }
