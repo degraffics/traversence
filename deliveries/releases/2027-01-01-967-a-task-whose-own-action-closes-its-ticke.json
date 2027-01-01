@@ -6,13 +6,13 @@
     "zip": "sm-close-then-done.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 14:58:26",
-    "staged_at": null,
+    "staged_at": "2027-01-01 14:58:27",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -30,7 +30,59 @@
     "migrations": [
         "app/migrations/2027-01-01_task_2675_done.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2027-01-01T14:58:37+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2027-01-01_task_2675_done.sql change rows: Task 2675 has stayed Running since 09:58 UTC on Closed ticket 439 because applyResult threw after its own closed_set (support ticket #575, move 3568). The migration sets only that task Done (its call cleared), only while it is Running on ticket 439 and 439 is Closed, and adds one thread line saying  (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2027-01-01_task_2675_done.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                true,
+                "0 endpoint and admin files keep every guard"
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "1 file read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                true,
+                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2027-01-01T14:58:25+00:00",
@@ -46,6 +98,11 @@
             "at": "2027-01-01T14:58:26+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-01T14:58:37+00:00",
+            "by": 0,
+            "msg": "Put on staging (2 files); its checks passed."
         }
     ]
 }
