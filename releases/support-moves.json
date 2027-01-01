@@ -38284,6 +38284,22 @@
     }
    ],
    "session": "st-2475-270101080913"
+  },
+  {
+   "n": 2892,
+   "task": 2392,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: Diagnostic runs 3 and 4 gave the ADR check as open (for the ADR manager; 0184 only names the queue) and the duplicate check as a possible duplicate of five earlier tickets, without saying which one matches this failure. I can't confirm a duplicate or an already-set source from the packet, so I won't close on either. Task #1622 already found the cause: both batch answers for job rel-st1614 were one-line CANNOT replies, which release_job.py's SYSTEM prompt tells the model to give when it lacks enough to build the release (the packet for #1614 carried the wrong files, or the work had already landed as PR #3034). The batch lane treats CANNOT as no release, so the re-send failed the same way. Not checked: the live state of TRV-20261226-00089.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by task #1622: the job answered CANNOT twice because its packet lacked the crawler hub-assignment source (or the work already landed as PR #3034). The Batch lane is not at fault. Next: check TRV-20261226-00089; close if done or merged, otherwise re-run #1614 with the right files."
+    }
+   ],
+   "session": "st-2392-270101081014"
   }
  ]
 }
