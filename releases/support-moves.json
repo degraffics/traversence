@@ -29138,6 +29138,16 @@
    "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1692-270101005704/ and -270101013009/, cost.json stop_reason end_turn, 1 answer, 0 blank) are a CANNOT reply, not a release: the job's source files omitted app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php (the files the task says to return whole), and the task names release ticket 2161 while the plans say TRV-20261218-00011 (ticket 11). release_job.py's prompt tells the model to say CANNOT when a source is absent, so code reported 'no release'. Fix is in the input, not release_job.py: re-run task #1692 from TRV-20261218-00011 with those 3 files in --files and the ticket id settled. Also note #1726 duplicate check flagged TRV-20261225-00139/146/148, TRV-20261226-00003/17 as possible duplicates.",
    "actions": [],
    "session": "st-1727-270101032446"
+  },
+  {
+   "n": 2195,
+   "task": 1730,
+   "ticket": 428,
+   "event": "started",
+   "call": "st-1730-270101032513",
+   "run": "53081958081",
+   "evidence": "Actions run 53081958081 started (call st-1730-270101032513)",
+   "session": "st-1730-270101032513"
   }
  ]
 }
