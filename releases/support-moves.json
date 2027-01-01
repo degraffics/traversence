@@ -66886,6 +66886,19 @@
     }
    ],
    "session": "st-3667-270101222242"
+  },
+  {
+   "n": 4929,
+   "event": "record",
+   "kind": "decision",
+   "note": "Build decisions within the approved design (B rev 2): (1) applyActions' end also parks an idle holder after a run ended (not on a question: block/noRunner park after the decide task is made), so a finished ticket frees at once, not at the 90-min backstop; (2) nextInLine keeps Pending out but lets an Escalated ticket in for its watchdog 'Answer the escalation' task only (else that CEO task never runs: no dead end); (3) AI_HELD tasks leave the line only while their hold holds (build and session apart), so the event after the budget returns reaches them (run_cap 5 proves it); (4) a PM stop's decide task runs on the ticket's own place; (e)'s stop-frees case is the decide task's own stop (escalation); (5) run_place stamped in UTC (gmdate), as the backstop reads it; (6) FAQ 0115 rewritten in place (R3), not a second entry; (7) R&Q 4840: freed's holders pass never breaks on placesHeld>=cap",
+   "role": "Builder",
+   "session": "session_01CXLi5k18JXK3PKq2fRSvuT",
+   "links": [],
+   "evidence": "Build decisions within the approved design (B rev 2): (1) applyActions' end also parks an idle holder after a run ended (not on a question: block/noRunner park after the decide task is made), so a finished ticket frees at once, not at the 90-min backstop; (2) nextInLine keeps Pending out but lets an Escalated ticket in for its watchdog 'Answer the escalation' task only (else that CEO task never runs: no dead end); (3) AI_HELD tasks leave the line only while their hold holds (build and session apart), so the event after the budget returns reaches them (run_cap 5 proves it); (4) a PM stop's decide task runs on the ticket's own place; (e)'s stop-frees case is the decide task's own stop (escalation); (5) run_place stamped in UTC (gmdate), as the backstop reads it; (6) FAQ 0115 rewritten in place (R3), not a second entry; (7) R&Q 4840: freed's holders pass never breaks on placesHeld>=cap",
+   "key": "sm-queue-six-tickets",
+   "context_k": 150,
+   "at": "2027-01-01T22:26:44Z"
   }
  ]
 }
