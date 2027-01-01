@@ -28091,6 +28091,27 @@
    "run": "53079398681",
    "evidence": "Actions run 53079398681 started (call st-1761-270101030059)",
    "session": "st-1761-270101030059"
+  },
+  {
+   "n": 2116,
+   "task": 1762,
+   "ticket": 349,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task 1410's duplicate check flagged TRV-20261230-00029..33 as possible duplicates; their content is not in the packet, but this ticket's finding id names one specific pair (place_guides town:93 and town:146), so it is not the same record as any sibling alert. ADR 0164 R4 (never overwrite a person's words) keeps the comparison by hand; merge is done, nothing waits, Undo of run 1 exists.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task 1410 stops: the duplicate check only suggests possible siblings from the same merge run; each alert names its own guide pair, so this ticket stays open for pair town:93/town:146. The guide comparison is done by hand by an editor; code never merges or edits the words.",
+     "cite": "decisions/0164 R4"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1410,
+     "reason": "Diagnostic duplicate check is advisory; this alert is for its own guide pair and the ADR check is already set (0164). Work goes on with the by-hand comparison."
+    }
+   ],
+   "session": "st-1762-270101030135"
   }
  ]
 }
