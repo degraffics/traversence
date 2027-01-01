@@ -29212,6 +29212,23 @@
    "run": "53081846635",
    "evidence": "Actions run 53081846635 started (call st-1724-270101032408)",
    "session": "st-1724-270101032408"
+  },
+  {
+   "n": 2202,
+   "task": 1731,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: intake mapped channel System, category Alert (0184 \u00a71: a failure the site finds in itself is an Alert), area config/releases (the releases component that raised it, build-job-st1715). Confirmed all three. Priority 3 (Due) and tier 1 were stored provisionally. Confirmed both: a failed Batch build job is a non-member, non-money, non-urgent machinery fault, and the 0184 Note 2026-12-25 item 4 gives tiers 1-4 to system intake. Tier 1 stays, and it rises on escalation. The ADR check (task #1729) returned open and the duplicate check listed possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017. Neither affects the mapping. Those are for the duplicate/merge step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier is the 0180 tier of whoever holds authority; raised on escalation) and the Note 2026-12-25 item 4 (intake sets tier 1-4); confirmed at Diagnosing step 4"
+    }
+   ],
+   "session": "st-1731-270101032537"
   }
  ]
 }
