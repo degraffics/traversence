@@ -50971,6 +50971,27 @@
     }
    ],
    "session": "st-3031-270101154443"
+  },
+  {
+   "n": 3813,
+   "task": 2612,
+   "ticket": 456,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: alert reports move 2393 (task #1867 on TRV-20261230-00029) refused because a Diagnostic decide task needs one closed_set action with a cite. Recording error in that move, not a site fault (#2079). Intake's duplicate check (runs 1 and 2) lists TRV-20261225-00137, -20261226-00099, -20261226-00100, -20270101-00026, -20270101-00027 as the same alert; the earliest is TRV-20261225-00137. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Duplicate of TRV-20261225-00137 (same alert: a support move refused for a decide task lacking closed_set cite). Close this ticket as a duplicate. TRV-20261230-00029s decide task is re-recorded with a closed_set action naming its cite.",
+     "cite": "Intake duplicate check runs 1-2 on this ticket; #2079 result"
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Duplicate of TRV-20261225-00137 (duplicate check, runs 1 and 2)"
+    }
+   ],
+   "session": "st-2612-270101154522"
   }
  ]
 }
