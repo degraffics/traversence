@@ -55759,6 +55759,23 @@
    "key": "sm-wake-nozip",
    "context_k": 50000,
    "at": "2027-01-01T17:37:44Z"
+  },
+  {
+   "n": 4167,
+   "task": 3247,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (checked against live SupportRun.php 1469-1490, release_job.py SYSTEM, app/data/release-job-system.txt; cause: sendBuildJob skips any file past a 150000-byte running total, SupportQueue.php is 279101 bytes, so the job answers CANNOT). CHANGES: (1) app/lib/SupportRun.php: in sendBuildJob's file loop, a file that does not fit the remaining budget is carried in part via a new private static SupportRun::filePart(string $txt, array $names, int $budget): string (PHP 8.0): header comment block, const/DDL block, and only functions whose names appear in the plans/evidence (brace-matched from 'function <name>('), marked '(part of <path>: functions a, b; the rest is not given)'; if even the part exceeds the remaining budget or no named function is found, keep the old 'is not given' line. A file that fits is carried whole as before. (2) app/data/release-job-system.txt and tools/batch/release_job.py SYSTEM: add the same sentence 'A file given in part is changed only by whole-function replacements; output it as FILE with only the changed functions if the door allows, else say CANNOT' kept equal (no_dead_ends.php checks). (3) New tools/support-step5-tests/build_job_part.php: a 279101-byte SupportQueue.php stub plus a plan naming apply() yields a prompt under 150000 bytes containing apply() and the 'part of' marker, no 'is not given' line for it; a small file is still whole; unknown names fall back to the old line; must fail on old code. Files: app/lib/SupportRun.php, app/data/release-job-system.txt, tools/batch/release_job.py, tools/support-step5-tests/build_job_part.php. Tests: php tools/support-step5-tests/build_job_part.php \"$SITE_APP\", php tools/support-step5-tests/no_dead_ends.php \"$SITE_APP\", python3 tools/batch/test_batch_records.py. After release live, re-run task #2283 from its ticket. Open point for the builder: a part-file answer must still yield whole files at the door (send.py wants whole files), so the builder must decide how whole-function replacements are merged into the live file (by code, before send) or else split the plan; flagged, not decided.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportRun::sendBuildJob carries a file over the 150000-byte cap in part (header, constants, named functions) with a marker instead of skipping it; tools/support-step5-tests/build_job_part.php, no_dead_ends.php and test_batch_records.py all PASS; release-job-system.txt and release_job.py SYSTEM equal; the release is Live and synced; task #2283 re-run builds with SupportQueue.php carried in part (no CANNOT for size).",
+     "cite": "task #3233 plan; app/lib/SupportRun.php sendBuildJob"
+    }
+   ],
+   "session": "st-3247-270101173420"
   }
  ]
 }
