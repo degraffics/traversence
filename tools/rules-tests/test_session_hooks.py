@@ -317,6 +317,26 @@ class HeredocsPipesAndDirectRuns(unittest.TestCase):
         for cmd in ('git log | head -3', 'echo hi | tee x.txt', 'ls | grep bash', 'echo a || bash %s' % self.script('echo ok\n'), 'cat x | bash -c "cat"'):
             self.assertEqual(pre(cmd)[0], 0, cmd)   # a pipe into anything but a shell reading stdin, or || (not a pipe)
 
+    def test_a_command_substitution_is_checked_as_commands_not_run_as_a_file(self):
+        # sm-hook-subst-false (moves 2597, 2618): a $( ) is not a file; its inner commands are checked like any other segment
+        for cmd in ('S=/home/user/traversence; F=$(cd $S/tools && find . -name "*.py" | head -1)', 'F=$(cd $S/x && find . -type f)',
+                    'echo "$(cd /tmp && ls)"', 'N=$(git log --oneline | wc -l); echo $N', 'echo $((1+2))'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+        for cmd in ('$(git push origin main)', 'echo "$(git push origin main)"', "echo '$(git push origin main)'", 'x=$(echo $(git push origin main))',
+                    'F=$(cd /x && git push origin main)', 'y=$( (git push origin main) )', 'V=$(bash -c "git push origin main")', 'bash $(echo x.sh)',
+                    'F=$(cd $S/x && find .', 'R=$(curl -X POST https://traversence.com/api/queue-pull.php)'):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+
+    def test_a_script_s_leading_shebang_is_not_a_command(self):
+        # sm-hook-subst-false: `bash <script>` reads the script's lines; its '#!/usr/bin/env bash' names the shell and is skipped
+        for sb in ('#!/usr/bin/env bash', '#!/bin/bash', '#!/usr/bin/env -S bash -e', '#! /bin/sh'):
+            f = self.script('%s\nset -e\necho hi\n' % sb)
+            for cmd in ('bash %s' % f, 'sh %s' % f, 'source %s' % f):
+                self.assertEqual(pre(cmd), (0, ''), (sb, cmd))
+            self.assertEqual(pre('bash %s' % self.script('%s\ngit push origin main\n' % sb))[0], 2, sb)
+        self.assertEqual(pre('bash %s' % self.script('#!/usr/bin/env bash'))[0], 0)   # a shebang alone
+        self.assertEqual(pre('bash %s' % self.script('echo hi\n#!/nonexistent/x\n'))[0], 2)   # only a leading line is skipped
+
     def test_a_script_run_by_its_path_is_read_by_its_shebang(self):
         d = tempfile.mkdtemp()
         for body in ('#!/bin/bash\ngit push origin main\n', '#!/usr/bin/env bash\nset -e\ngit push origin main\n', '#!/usr/bin/env -S sh -e\ngit push origin main\n',

@@ -98,9 +98,13 @@ def split(command):
             skip = (m.group(2), any(reads_stdin(t) for x, _ in split(rest) for t, _a, _w in commands(x)))
             ln = rest   # what follows the heredoc's word (`| bash`, `2>&1`) is still part of the line
         out.append(ln)
-    text, segs, cur, q, i, piped = '\n'.join(out), [], [], '', 0, False
+    text, segs, cur, q, i, piped, subs = '\n'.join(out), [], [], '', 0, False, []
     while i < len(text):
         c = text[i]
+        end = subst_end(text, i) if q != "'" else None
+        if end:   # sm-hook-subst-false: a $( ) is not a file; its commands are checked as their own, and it stands as one word in its segment
+            subs.append(text[i + 2:end - 1]); cur.append(SUBST); i = end
+            continue
         if q:
             cur.append(c)
             if c == q and text[i - 1] != '\\':
@@ -123,7 +127,7 @@ def split(command):
     more = []
     for s, _ in segs:
         more += [(x, False) for x in re.findall(r'\$\(([^()]*)\)', s) + re.findall(r'`([^`]*)`', s)]
-    res = []
+    res = [x for sub in subs for x in split(sub)]
     for s, pp in segs + more:
         s = s.strip().lstrip('(').rstrip(')').strip()
         if s:
@@ -135,6 +139,32 @@ def split(command):
             if len(tk) >= 3 and os.path.basename(tk[0]) in ('bash', 'sh', 'zsh') and tk[1] in ('-c', '-lc'):
                 res += split(tk[2])
     return res
+
+
+SUBST = '$__SUBST__'   # what a $( ) reads as in its segment: a word that can't be worked out before it runs, like any other $ word
+
+
+def subst_end(text, i):
+    """sm-hook-subst-false: the index just past the `)` closing a command substitution `$(` at i, or None (not one, `$((` arithmetic, or
+    unclosed, which is read as before)."""
+    if text[i:i + 2] != '$(' or text[i:i + 3] == '$((' or (i and text[i - 1] == '\\'):
+        return None
+    depth, q, k = 1, '', i + 2
+    while k < len(text):
+        c = text[k]
+        if q:
+            if c == q and text[k - 1] != '\\':
+                q = ''
+        elif c in '\'"`':
+            q = c
+        elif c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if not depth:
+                return k + 1
+        k += 1
+    return None
 
 
 def words(seg, strip=True):
@@ -670,6 +700,8 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
                 return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s more than %d levels deep, which is not checked. '
                            'Next: run the inner script directly, or put its commands in the command itself; owner this session, now.' % (seg[:120], here, SCRIPT_DEPTH + 1))
             text, why = read_script(script, where, env)
+            if text is not None and text.startswith('#!'):
+                text = text.split('\n', 1)[1] if '\n' in text else ''   # sm-hook-subst-false: the shebang names the shell, it is not a command
             if text is None:
                 return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s, and %s, so its pushes, GitHub API writes and '
                            'live-site writes cannot be checked. Next: give a script path that exists and can be read (absolute, or relative to the folder the command runs in), '
