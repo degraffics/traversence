@@ -43454,6 +43454,23 @@
    "run": "53122949335",
    "evidence": "Actions run 53122949335 started (call st-2010-270101100234)",
    "session": "st-2010-270101100234"
+  },
+  {
+   "n": 3267,
+   "task": 2688,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing to change, no files, no tests. Read the packet and thread: the build job (rel-st1306-261231055503) ended with a one-line CANNOT because task #1306 is withdrawn (task #1498 result; ruling on #2661; cause found on #2680). tools/batch/release_job.py's SYSTEM prompt allows that CANNOT line, so the lane worked as designed. The 'counts as a stated result, not an alert' change is logged only under R5: no tooling unless it blocks a gate. Proof is the thread itself, so no test is run.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No change needed: the job failure was a correct CANNOT on withdrawn task #1306; the ticket closes with that cause recorded and no release.",
+     "cite": "task #1498 result; ruling on #2661; tools/batch/release_job.py SYSTEM prompt; CLAUDE.md R5"
+    }
+   ],
+   "session": "st-2688-270101100158"
   }
  ]
 }
