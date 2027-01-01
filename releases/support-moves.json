@@ -40388,6 +40388,19 @@
    "at": "2027-01-01T08:58:28Z",
    "work": 417,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 3041,
+   "event": "new",
+   "key": "sm-nations-ddl-tx",
+   "subject": "Live: the nations guard's CREATE TABLE commits the caller's transaction (ingest, intake)",
+   "request": "R&Q found, with proof on the live Nations.php (moves 3037, 3040): live since #489 (release #950), guardEntity's holdReady runs CREATE TABLE IF NOT EXISTS inside the caller's transaction. MariaDB commits implicitly on DDL, so in crawler ingest and intake the raw point is committed before its hold, and the caller's commit or rollback then throws 'no active transaction'. Fix: no DDL inside a transaction (read information_schema; create only outside one, else throw, or a migration), with a test that runs guardEntity inside a transaction. Being fixed inside #510 (nations-guard-510, PR #3140), which changes Nations.php; this ticket tracks the live harm until #510 is live.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Live: the nations guard's CREATE TABLE commits the caller's transaction (ingest, intake)"
   }
  ]
 }
