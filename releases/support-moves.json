@@ -32614,6 +32614,22 @@
     }
    ],
    "session": "st-1931-270101054339"
+  },
+  {
+   "n": 2466,
+   "task": 2072,
+   "ticket": 160,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code. Checked tools/batch/release_job.py: SYSTEM prompt already states the door rule (FILE tools/<area>-tests/test_<name>.php). tools/release-gate-tests/test_markdelivery_migration.php exists; the name tools/release-gate-tests/markdelivery-migration.php in the draft does not. The draft broke the rule; no code, data or setting fault. Files changed: none. Fix: request job #2266 again (tools/batch/release_job.py --ticket 2266 ...) with its test named tools/release-gate-tests/test_markdelivery_migration.php, or build in a session; then send.py accepts it (proof: its test-path check and e2e). Possible duplicates 00106/00129/00131/00133/00135 are merged from Related tickets if confirmed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: nothing needed in code; re-request job #2266 with its test named tools/release-gate-tests/test_markdelivery_migration.php.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt; task #692 result"
+    }
+   ],
+   "session": "st-2072-270101054412"
   }
  ]
 }
