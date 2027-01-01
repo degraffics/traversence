@@ -132,6 +132,11 @@ def land(build, msg, docs=DOCS, tries=5):
     how = records.mode(docs)   # queue.py switch too, since sm-queue-switch-fold (move 3423): its one file is in records.LANDS
     if how == 'fold':
         return records.fold_commit(build, msg, docs)
+    if how == 'out':   # sm-agent-job-split: an agent job's request, folded by its pusher job
+        rc, _, err = git('fetch', '-q', 'origin', 'main', docs=docs)
+        if rc != 0:
+            raise SystemExit('Couldn\'t fetch main: ' + err)
+        return records.emit(build, msg, docs)
     if how == 'records':
         rc, _, err = git('fetch', '-q', 'origin', 'main', docs=docs)
         if rc != 0:

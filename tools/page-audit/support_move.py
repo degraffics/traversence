@@ -199,6 +199,30 @@ def send_result(task, ticket, outcome, evidence, session, actions=None, to='', q
         checkout.REL, checkout.norm = old, old_norm
 
 
+def lands_here(env=None):
+    """sm-agent-job-split (move 3493): an agent job's request ('out', TV_RECORDS_OUT) or its fold (TV_FOLD_HEAD). There the done form and a
+    cannot without --push land through checkout.land like every record: a read-only job's local file would reach nobody."""
+    env = os.environ if env is None else env
+    return bool(env.get('TV_FOLD_HEAD') or env.get('TV_RECORDS_OUT'))
+
+
+def send_done(task, ticket, evidence, session):
+    """The done form's move (task_done), landed on main as send_cannot lands a cannot; add()'s checks first, before anything is written."""
+    import tempfile
+    t = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); t.write('{"moves": []}'); t.close()
+    add(t.name, task, ticket, evidence, session)
+    m = json.load(open(t.name))['moves'][0]; os.unlink(t.name)
+    import checkout
+    old, checkout.REL = checkout.REL, REL
+    old_norm, checkout.norm = checkout.norm, (lambda d: d if isinstance(d, dict) and isinstance(d.get('moves'), list) else {'moves': []})
+    def apply(d):
+        m['n'] = max([int(x.get('n', 0)) for x in d['moves']] + [0]) + 1; d['moves'].append(dict(m)); return m['n']
+    try:
+        return checkout.commit_to_main(apply, 'Support move: task %s done (%s)' % (task, str(session)[:40]))
+    finally:
+        checkout.REL, checkout.norm = old, old_norm
+
+
 def add_started(d, task, ticket, call, run):
     """#2263 A2: the run confirmed its start {n, task, ticket, event: started, call, run, evidence, session}. Pure: edits d, returns n."""
     call, run = str(call).strip(), str(run).strip()
@@ -601,9 +625,9 @@ if __name__ == '__main__':
         a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--why', default=''); a.add_argument('--session', default='')
         a.add_argument('--push', action='store_true', help='#2379: commit it to main at once (a run that stops before its session, e.g. no packet)')
         x = a.parse_args(sys.argv[2:])
-        print('move', send_cannot(x.task, x.ticket, x.why, x.session) if x.push else add_cannot(FILE, x.task, x.ticket, x.why, x.session))
+        print('move', send_cannot(x.task, x.ticket, x.why, x.session) if (x.push or lands_here()) else add_cannot(FILE, x.task, x.ticket, x.why, x.session))
         sys.exit(0)
     a = argparse.ArgumentParser()
     a.add_argument('task'); a.add_argument('--ticket', required=True); a.add_argument('--evidence', default=''); a.add_argument('--session', default='')
     x = a.parse_args()
-    print('move', add(FILE, x.task, x.ticket, x.evidence, x.session))
+    print('move', send_done(x.task, x.ticket, x.evidence, x.session) if lands_here() else add(FILE, x.task, x.ticket, x.evidence, x.session))

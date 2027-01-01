@@ -1,0 +1,46 @@
+name: An agent job's pusher (sm-agent-job-split)
+description: >
+  sm-agent-job-split (support move 3493; the CTO's Go, move 3609). Runs in the pusher job, which never runs the agent: after this
+  repository's checkout of main and the main-writer step, it opens the agent job's sealed hand-off into $RUNNER_TEMP/agent-land and
+  folds its record requests into main with tools/page-audit/records_fold.py --from-dir: each checked against records.SCHEMA and the
+  job's --allow list and its own identity (--bind: the flags that name who, R&Q's move 3693), rerun with main's code, a clean environment and no token, under records.LANDS, one commit per move. A refused
+  request is a decision move on its ticket. Outputs the hand-off's folder, so the pusher's own steps read the execution file from it.
+inputs:
+  name: { description: "The hand-off artifact's name", required: true }
+  key: { description: 'secrets.LIVE_READ_KEY', required: true }
+  allow: { description: "The job's tool:command list (comma-separated): the only records its agent may make", required: true }
+  bind: { description: "FOLD_BIND, JSON {flag: [values]}: the job's own identity, from its dispatch (R&Q, move 3693); '' only with allow none:none", required: false, default: '' }
+outputs:
+  dir:
+    description: The opened hand-off (exec.json, files/)
+    value: ${{ steps.fold.outputs.dir }}
+  exec-file:
+    description: The agent's execution file, or '' when it had none
+    value: ${{ steps.fold.outputs.exec }}
+  landed:
+    value: ${{ steps.fold.outputs.landed }}
+    description: Requests landed
+  refused:
+    value: ${{ steps.fold.outputs.refused }}
+    description: Requests refused (each recorded on its ticket)
+runs:
+  using: composite
+  steps:
+    - id: dl
+      uses: ./.github/actions/sealed-download
+      continue-on-error: true   # an agent job that uploaded nothing (it never started) lands nothing
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ runner.temp }}/agent-land
+        key: ${{ inputs.key }}
+    - id: fold
+      shell: bash
+      env:
+        ALLOW: ${{ inputs.allow }}
+        FOLD_BIND: ${{ inputs.bind }}
+      run: |
+        d="$RUNNER_TEMP/agent-land"; mkdir -p "$d/records"
+        echo "dir=$d" >> "$GITHUB_OUTPUT"
+        if [ -f "$d/exec.json" ] && [ ! -L "$d/exec.json" ]; then echo "exec=$d/exec.json" >> "$GITHUB_OUTPUT"; else echo "exec=" >> "$GITHUB_OUTPUT"; fi
+        git config --local core.hooksPath /dev/null
+        python3 tools/page-audit/records_fold.py --from-dir "$d/records" --allow "$ALLOW" --out "$GITHUB_OUTPUT"

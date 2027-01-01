@@ -23,10 +23,11 @@ EXEMPT = {
     ('claude.yml', 'claude'): 'the Claude app\'s own assistant on issue comments: it reaches main through a PR, never the writer\'s key',
 }
 # the CTO's No-go (1), move 3485: a job that runs an agent never holds the records-writer token (its ticket text is prompt-injectable).
-# These keep GITHUB_TOKEN; once "main by PR" is on, their writes to main are refused until they move off it (a split agent job and
-# pusher job, the note's step 6 precondition).
-AGENT_JOBS = {('pm-run.yml', 'triage'), ('pm-run.yml', 'review'), ('pm-run.yml', 'deliver'), ('pm-run.yml', 'plan'),
-              ('pm-task.yml', 'task'), ('support-task.yml', 'task')}
+# sm-agent-job-split (move 3493; the CTO's Go 3609), release 1: support-task's task and pm-run's triage, review and plan hold contents:
+# read only now, their records landed by a pusher job of our code (tools/workflow-tests/test_agent_job_split.py). These two still hold
+# GITHUB_TOKEN with contents: write until release 2 (the landers, with the bundle transport): once "main by PR" is on, their writes to
+# main are refused until then (the note's step 6 precondition).
+AGENT_JOBS = {('pm-run.yml', 'deliver'), ('pm-task.yml', 'task')}
 for _k in AGENT_JOBS:
     EXEMPT[_k] = 'runs an agent: never the writer\'s key (move 3485)'
 
@@ -54,6 +55,8 @@ class MainWriter(unittest.TestCase):
                 if not writes(d, job):
                     continue
                 if (name, j) in EXEMPT:
+                    continue
+                if job.get('uses'):   # a call of a reusable workflow (pm-run.yml plan): its permissions are a ceiling; its own jobs are checked
                     continue
                 seen += 1
                 self.assertEqual(job.get('environment'), ENV, '%s %s: the environment expression' % (name, j))

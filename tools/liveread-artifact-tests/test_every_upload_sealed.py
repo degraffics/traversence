@@ -13,6 +13,8 @@ import yaml
 DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GH = os.path.join(DOCS, '.github')
 UP = './.github/actions/sealed-upload'
+WRAPS = ('./.github/actions/agent-handoff', './.github/actions/agent-land')   # sm-agent-job-split: each seals or opens with the key it is given
+WRAP_FILES = ('.github/actions/agent-handoff/action.yml', '.github/actions/agent-land/action.yml')
 DOWN = './.github/actions/sealed-download'
 KEY = '${{ secrets.LIVE_READ_KEY }}'
 
@@ -72,8 +74,10 @@ class EveryUpload(unittest.TestCase):
                         seen.add(k)
                     else:
                         bad.append('%s: upload-artifact %r (step %r) is neither sealed nor allowed' % (k[0], k[1], st.get('name')))
-                elif uses in (UP, DOWN):
-                    if str(w.get('key', '')) != KEY:
+                elif uses in (UP, DOWN) or uses in WRAPS:
+                    # sm-agent-job-split: an action that wraps the two (agent-handoff, agent-land) passes its own key input on; its callers pass the key
+                    wrapped = rel(p) in WRAP_FILES and str(w.get('key', '')) == '${{ inputs.key }}'
+                    if str(w.get('key', '')) != KEY and not wrapped:
                         bad.append('%s: %s %r without key %s' % (rel(p), uses, w.get('name') or w.get('pattern'), KEY))
         self.assertEqual(bad, [], '\n'.join(bad))
         self.assertEqual(sorted(set(ALLOWED) - seen), [], 'an allowlisted upload no longer exists: take it off ALLOWED')

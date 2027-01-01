@@ -19,6 +19,11 @@ land() calls mode() here, which gives one of three ways:
   commits on that local ref, one commit per move with a `Records-Request: <id>#<k>` trailer, and pushes nothing.
   records_fold.py adds the marker, releases/records-folded.json, and pushes the ref to main as github-actions.
 
+- 'out' (sm-agent-job-split, move 3493; the CTO's Go 3609): an agent job in Actions, which holds no write token (contents: read),
+  sets TV_RECORDS_OUT to a folder. land() runs the same dry run on origin/main (a refusal shows at once), then writes the request
+  (the records branch's shape, plus its `seq`) to <folder>/<seq>-<id>.json, prints `queued <id>` and exits 0, as the records way does.
+  The job's pusher (records_fold.py --from-dir, our code only, in a job without the agent) folds the folder into main.
+
 TV_RECORD_AT carries the session's moment into the fold, so a move's `at` is when the session made it (now()).
 """
 import datetime, json, os, re, secrets, subprocess, sys, tempfile, time
@@ -28,7 +33,8 @@ TRACK = 'refs/remotes/origin/' + BRANCH
 MARKER = 'releases/records-folded.json'
 # The CTO's path limit (Tier 4 No-go, move 3278): a fold lands these files and no other.
 LANDS = ('releases/support-moves.json', 'releases/queue-moves.json', 'releases/checkouts.json', MARKER)
-TOOLS = ('tools/page-audit/support_move.py', 'tools/page-audit/queue.py', 'tools/page-audit/checkout.py')
+TOOLS = ('tools/page-audit/support_move.py', 'tools/page-audit/queue.py', 'tools/page-audit/checkout.py', 'tools/page-audit/run_record.py')
+OUT_ENV = 'TV_RECORDS_OUT'   # an agent job's folder for its requests ('out'); never read by the fold's reruns
 ENV_KEEP = ('CLAUDE_CODE_REMOTE_SESSION_ID', 'CHECKOUT_SESSION', 'QUEUE_AS', 'QUEUE_TICKET')
 WAIT = 120
 FOLD_WORKFLOW = 'records-fold.yml'
@@ -50,6 +56,7 @@ _Q_CMDS = ('new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 
 # `switch 1126 front-off|front-on` (WORDS): the two acts left since the proving set's retirement (#2035), each one queue move and no other file.
 SCHEMA = {
     'tools/page-audit/support_move.py': {
+        'done': ({'--ticket', '--evidence', '--session'}, set(), 1),   # the done form, `<task> --ticket … --evidence … --session …` (sm-agent-job-split)
         'record': (_SM_RECORD, set(), 1),
         'record void': ({'--move', '--reason', '--role', '--session', '--self'}, set(), 0),
         'new': ({'--subject', '--request', '--category', '--area', '--role', '--session', '--done-when', '--asked-by', '--why', '--key', '--tier',
@@ -67,9 +74,16 @@ SCHEMA = {
         'renew': ({'--session'}, set(), 0),
         'expire': ({'--session'}, set(), 0),
     },
+    # run_record.py record <Work id> <kind> (sm-agent-job-split): a workflow run's record on the support queue. Not batch (it reads a
+    # file on the runner) and not --local (a fold lands, it never writes its working copy).
+    'tools/page-audit/run_record.py': {
+        'record': ({'--note', '--as', '--role', '--link', '--context', '--cost'}, set(), 2),
+    },
 }
 # The words a command may take after it, one set per place ({(tool, command): (words at 1, words at 2, …)}); a command not here takes any.
-WORDS = {('tools/page-audit/queue.py', 'switch'): ({'1126', '#1126'}, {'front-off', 'front-on'})}
+WORDS = {('tools/page-audit/queue.py', 'switch'): ({'1126', '#1126'}, {'front-off', 'front-on'}),
+         ('tools/page-audit/run_record.py', 'record'): (None, {'start', 'end', 'decision', 'question', 'answer', 'files', 'release', 'result',
+                                                              'outcome', 'incident'})}   # None: any word (the Work id, checked as a number)
 MIRROR_FLAG = '--mirror'   # its path is the session's; the fold puts its own checkout of the live mirror there (FOLD_MIRROR)
 
 
@@ -79,6 +93,8 @@ def command_of(tool, argv):
         return ''
     if tool == 'tools/page-audit/support_move.py' and argv[0] == 'record' and len(argv) > 1 and argv[1] == 'void':
         return 'record void'
+    if tool == 'tools/page-audit/support_move.py' and re.fullmatch(r'\d{1,9}', argv[0]):
+        return 'done'   # the done form's first word is its task id
     return argv[0]
 
 
@@ -93,7 +109,7 @@ def schema_problem(tool, argv):
     if cmd not in cmds:
         return 'the command %r is not one the fold takes for %s' % (cmd[:40], tool)
     value, none, most = cmds[cmd]
-    words = argv[len(cmd.split()):]
+    words = argv[1:] if cmd == 'done' else argv[len(cmd.split()):]
     pos, i = 0, 0
     while i < len(words):
         w = words[i]
@@ -111,10 +127,12 @@ def schema_problem(tool, argv):
         if w.startswith('-') and len(w) > 1:
             return 'the short flag %s is not one the fold takes' % w[:10]
         allowed = WORDS.get((tool, cmd))
-        if allowed is not None and (pos >= len(allowed) or w not in allowed[pos]):
+        if allowed is not None and (pos >= len(allowed) or (allowed[pos] is not None and w not in allowed[pos])):
             return 'the word %r is not one the fold takes for %s %s' % (w[:40], os.path.basename(tool), cmd)
         pos += 1
         i += 1
+    if tool == 'tools/page-audit/run_record.py' and (not words or not re.fullmatch(r'\d{1,9}', words[0])):
+        return 'run_record.py record names its Work ticket by number first'
     if (tool, cmd) in WORDS and pos != len(WORDS[(tool, cmd)]):
         return '%s %s takes exactly %d words after it' % (os.path.basename(tool), cmd, len(WORDS[(tool, cmd)]))
     if pos > most:
@@ -141,6 +159,8 @@ def mode(docs, env=None):
     env = os.environ if env is None else env
     if env.get('TV_FOLD_HEAD'):
         return 'fold'
+    if env.get(OUT_ENV):
+        return 'out'
     if env.get('GITHUB_ACTIONS'):
         return 'main'
     force = env.get('TV_RECORDS_FOLD', '')
@@ -337,6 +357,29 @@ def request(build, msg, docs):
         print('queued %s: records-fold.yml lands it on main' % _state['id'])
         sys.exit(0)
     return got
+
+
+def emit(build, msg, docs):
+    """An agent job's write ('out'): the dry run on origin/main, then the request in TV_RECORDS_OUT, then `queued <id>` and exit 0.
+    The whole command is the request, so its later writes are folded with it when the pusher reruns it with main's code."""
+    _state['k'] += 1
+    res, files = build('origin/main')
+    if not files or refused(res):
+        return res
+    tree = tree_with('origin/main', files, docs)
+    _, ctree, _ = git(docs, 'rev-parse', 'origin/main^{tree}')
+    if tree == ctree:
+        return res   # nothing changes
+    folder = os.environ[OUT_ENV]
+    os.makedirs(folder, exist_ok=True)
+    req = new_request(docs, msg)
+    seq = 1 + max([int(n.split('-', 1)[0]) for n in os.listdir(folder) if re.match(r'^\d{4,}-.*\.json$', n)] + [0])
+    req['seq'] = seq
+    with open(os.path.join(folder, '%04d-%s.json' % (seq, req['id'])), 'w') as f:
+        json.dump(req, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    print('queued %s: the job\'s pusher lands it on main' % req['id'])
+    sys.exit(0)
 
 
 def pending_for(docs, session, fetch=True):
