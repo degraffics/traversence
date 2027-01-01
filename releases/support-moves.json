@@ -61882,6 +61882,28 @@
    "ticket": 407,
    "key": "sm-diagnosing-share",
    "at": "2027-01-01T20:03:34Z"
+  },
+  {
+   "n": 4599,
+   "task": 3501,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #3330's release job answered CANNOT because app/lib/SupportRun.php (345253 bytes) is itself over the 150000-byte cap, so the build job can never be given the file it must edit; a re-run repeats the No-go (thread 18:46, 18:53). The fix lifts that cap, so the build lane can't carry it. Ruling: a machinery fix, the one work CLAUDE.md R0 (0184 \u00a78) lets bypass the site; decided at Tier II, not sent to Jason. Packet gave SupportRun.php, release_job.py etc. as not found (71-byte stubs), and tools/support-step5-tests/build_job_excerpt.php does not exist yet, so I ran no tests; the session writes and runs it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided here: task #3330 is not re-run through the build job (same packet, same CANNOT). SupportRun::sendBuildJob and the new SupportRun::excerptFile (an excerpt of the functions the plans name, with a header saying it is an excerpt, never dropping a file whole) are built as an expedited machinery fix by a session, the one work that may bypass the site. Done-when stays as set; the session also writes tools/support-step5-tests/build_job_excerpt.php and re-runs build_job_cannot, build_job_finish and build_job_retry. Afterwards #2510 is re-run from TRV-20261219-00005.",
+     "cite": "CLAUDE.md R0 (0184 \u00a78 machinery fixes); decisions/0184; thread of #3330 and #3350"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix: in app/lib/SupportRun.php add SupportRun::excerptFile and make sendBuildJob carry any file over 150000 bytes as an excerpt of the functions the plans name (header says excerpt, never dropped whole); add tools/support-step5-tests/build_job_excerpt.php (PASS) and keep build_job_cannot, build_job_finish, build_job_retry passing; release through send.py; then re-run #2510 from TRV-20261219-00005",
+     "action": "build",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3501-270101200017"
   }
  ]
 }
