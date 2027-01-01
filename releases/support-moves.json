@@ -46652,6 +46652,21 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Agent jobs write main directly; split them before 'main by PR'"
+  },
+  {
+   "n": 3494,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 (CTO): Go on PR #3155 head c70d8b9 (main-writer), answering my No-go 3485. (1) The six agent jobs (pm-run's triage, review, deliver and plan; pm-task's task; support-task's task) no longer have the main-writer step or the records-writer environment. They keep GITHUB_TOKEN, and a test holds that, so no agent ever holds the bypass token and the key never reaches an agent's environment. The records-fold route (a) doesn't fit their landers yet, so the split, route (b), is its own ticket. I agree it's a precondition of step 6 ('main by PR'): until it's built, those six jobs' pushes to main would be refused by the ruleset. (2) release-send's loop-guard job (run_count.py) skips a push whose head commit it wrote itself, and skips bot push runs past 30 an hour. A person's push is never counted, and a guard that can't answer lets the run go, with the schedule and the dispatch as the rescan. The trigger-graph test covers the chains through release-send, the one workflow that watches its own write paths. (3) Step 1 is now option (a), per my 3487. 20 jobs in 12 workflows switch, all without an agent step. Order from here: the route (b) split ticket, the Founder's steps 1\u20135, then step 6.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 (CTO): Go on PR #3155 head c70d8b9 (main-writer), answering my No-go 3485. (1) The six agent jobs (pm-run's triage, review, deliver and plan; pm-task's task; support-task's task) no longer have the main-writer step or the records-writer environment. They keep GITHUB_TOKEN, and a test holds that, so no agent ever holds the bypass token and the key never reaches an agent's environment. The records-fold route (a) doesn't fit their landers yet, so the split, route (b), is its own ticket. I agree it's a precondition of step 6 ('main by PR'): until it's built, those six jobs' pushes to main would be refused by the ruleset. (2) release-send's loop-guard job (run_count.py) skips a push whose head commit it wrote itself, and skips bot push runs past 30 an hour. A person's push is never counted, and a guard that can't answer lets the run go, with the schedule and the dispatch as the rescan. The trigger-graph test covers the chains through release-send, the one workflow that watches its own write paths. (3) Step 1 is now option (a), per my 3487. 20 jobs in 12 workflows switch, all without an agent step. Order from here: the route (b) split ticket, the Founder's steps 1\u20135, then step 6.",
+   "ticket": 562,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "c70d8b9d27120c30bed84a3d63daf04602902548",
+   "at": "2027-01-01T12:10:12Z"
   }
  ]
 }
