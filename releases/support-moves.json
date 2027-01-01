@@ -26797,6 +26797,16 @@
    "verdict": "go",
    "sha": "be3c8ca2f8afa805e75ea70dac1f94495262646b",
    "at": "2027-01-01T02:36:57Z"
+  },
+  {
+   "n": 2012,
+   "task": 1297,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st1249-261228172406 and ...261229231515 (cost.json + answer .md), tools/batch/release_job.py, decisions/0184. Cause: both batch answers (msgbatch_01M5SJPAsZYtefTzk59g5bfL, msgbatch_01EoWwfGAYjy2BwJwAb3cjA8) are stop_reason end_turn, not blank, but each is a one-line 'CANNOT:' (release_job.py SYSTEM prompt's designed exit), so no release came out and the job counted as failed. The packet was wrong for the task: it named scope for 'release 7' (SupportQueue.php reply/replyHeld/note/replyWhy, support-ticket-console.php, tests/support-step5-tests/support-reply-drafts.mjs) but supplied none of those files (only support-console.php and website/api/support.php), at ~45k input tokens (size limit). Run 2 also says the task's stated cause ('the crawler assigns only Open hubs', task #1249) does not match that scope. The retry repeated the same inputs, so it could not differ. Not a defect in release_job.py or the Batch lane. Fix: re-run #1249 from TRV-20261225-00125 with the crawler hub-assignment files, or split release 7 so SupportQueue.php and support-ticket-console.php fit; the duplicate tickets flagged by #1296 (00139, 00146, 00148, 20261226-00003/00017) likely share this cause.",
+   "actions": [],
+   "session": "st-1297-270101023420"
   }
  ]
 }
