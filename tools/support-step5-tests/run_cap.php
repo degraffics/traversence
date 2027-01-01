@@ -60,6 +60,11 @@ try {
     $ok('with six running, the Diagnostic is still done by code at once', $task($adr)['status'] === 'Done' && count($sent) === 6, $task($adr));
 
     // 3. one finishes: on that event (its result), the 7th starts now, no sweep
+    // #407 r4 (sq-decide-407d): the seven tickets' playbook Diagnostic stops (their subjects look alike), and its question now gets a decide task that waits
+    // in line like any run, ticket 1's first in the queue's order (0184 §5's note of 2027-01-01; no_dead_ends.php tests it). This test is about its own
+    // seven, so the decide tasks waiting or sent are set aside before a place frees.
+    $aside = fn () => $pdo->exec("UPDATE support_tasks SET status = 'Withdrawn', call_id = '', next_step = 'Withdrawn: set aside by run_cap.php (no_dead_ends.php tests decide tasks)' WHERE action = 'decide' AND status IN ('Queued', 'Running')");
+    $aside();
     $r = $R::applyResult($pdo, ['task' => $ids[1], 'outcome' => 'done', 'evidence' => 'Checked the decisions: it is set in 0184 §1.'], 'test');
     $ok('task 1 is Done', $task($ids[1])['status'] === 'Done', [$r, $task($ids[1])]);
     $ok('on that event the 7th is sent at once (R38)', in_array($ids[7], $sent, true) && (string) $task($ids[7])['call_id'] !== '' && strpos((string) $task($ids[7])['next_step'], $R::SENT) === 0, [$sent, $task($ids[7])]);
@@ -112,7 +117,7 @@ try {
     $R::onTask($pdo, $f1); $R::freed($pdo);
     $ok('a full stop: nothing starts, the task waits with the pause\'s reason', count($sent) === $sentBefore && $task($f1)['status'] === 'Queued' && strpos((string) $task($f1)['next_step'], 'Queued: the support queue is paused: test full stop.') === 0, [$task($f1), $sent]);
     $put(['off' => true, 'why' => 'test full stop', 'since' => '2026-12-23T15:40:00Z']);
-    $R::freed($pdo);
+    $aside(); $R::freed($pdo);
     $ok('turned off again: its event starts it in its place', in_array($f1, $sent, true), $sent);
 } catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
 finally {
