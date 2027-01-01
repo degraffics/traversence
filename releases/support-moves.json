@@ -62646,6 +62646,29 @@
    "run": "53194535369",
    "evidence": "Actions run 53194535369 started (call st-3536-270101202310)",
    "session": "st-3536-270101202310"
+  },
+  {
+   "n": 4650,
+   "task": 2927,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the request, thread and tasks #2925/#2926. Category Alert: a failure the site found in itself (0184 \u00a71). Area config/releases: the release job (tools/batch/release_job.py, Batch lane) raised it. Tier I confirmed: a tools-only ticket, no site file, no money or member data. Priority: the ticket shows Urgent (2) after time allowed passed; kept. Cause (#2925, #2926): task #2798 is a tools-only fix already on main (3385e26db is an ancestor; test_runs_to_support.py Ran 15, OK). release_job.py's 'CANNOT' is its intended answer when no site file is given. Nothing to rebuild.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: tier confirmed in Diagnosing; tools-only, no site file, no money"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2798 on TRV-20261226-00096 is closed as already resolved (work on main, test_runs_to_support.py passes 15/15), not re-run through the Batch release-job lane.",
+     "cite": "tasks #2925 and #2926 results"
+    }
+   ],
+   "session": "st-2927-270101201849"
   }
  ]
 }
