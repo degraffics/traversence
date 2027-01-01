@@ -49838,6 +49838,22 @@
    "run": "53157004526",
    "evidence": "Actions run 53157004526 started (call st-2815-270101151307)",
    "session": "st-2815-270101151307"
+  },
+  {
+   "n": 3729,
+   "task": 2986,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #2806's thread: the build failed twice (rel-st2806-270101142429, -145406) with CANNOT: the plan's ruling keeps the batch marker out of SupportQueue, yet the task names a support_intake_batch table no source defines. The cause is in the plan, so a third run would fail the same way; machinery ticket TRV-20270101-00175 is open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2806 failed twice on a plan contradiction (batch marker kept out of SupportQueue vs. an undefined support_intake_batch table); another run would repeat it."
+    }
+   ],
+   "session": "st-2986-270101151246"
   }
  ]
 }
