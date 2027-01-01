@@ -58135,6 +58135,23 @@
    "evidence": "release-send pushed 5ee86b1b375eb9da54f27288d83dbbf9c6ce79cb for PR #3182 thread-words-518-3.zip (sha256 4ed0207d86220874c33a3a9508fc840afbb4c34f29d9e4ccc758613aa6f80484): send.py passed; merging.",
    "ticket": 518,
    "at": "2027-01-01T18:46:25Z"
+  },
+  {
+   "n": 4345,
+   "task": 3331,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Scope checked against the plan of #3324 and live site/app/lib/SupportRun.php sendBuildJob (150000-byte cap drops SupportQueue.php, 279101 bytes); the no-retry half is already live (BUILD_CANNOT -> buildCannot), so scope is one function plus one helper. Scope: app/lib/SupportRun.php only: sendBuildJob and new private static SupportRun::excerptFile(txt, evidenceText, budget). Out of scope: tools/batch/release_job.py (passes files through, not at fault), ReleaseJob, retry logic. Tests: new tools/support-step5-tests/build_job_excerpt.php (not yet present; built by task #3330) plus existing build_job_cannot.php, build_job_finish.php, build_job_retry.php re-run. Done-when set below.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportRun::sendBuildJob carries a file over the 150000-byte cap (app/lib/SupportQueue.php, 279101 bytes) as an excerpt of the functions the plans name, with a header saying it is an excerpt, never dropping it whole; a CANNOT is still not re-sent unchanged; tools/support-step5-tests/build_job_excerpt.php prints PASS and build_job_cannot.php, build_job_finish.php and build_job_retry.php still PASS; task #2510 is re-run from TRV-20261219-00005 and its job no longer answers CANNOT for the size limit.",
+     "cite": "ruling of task #3048; task #2562 cause; task #3324 plan; decisions/0184"
+    }
+   ],
+   "session": "st-3331-270101183910"
   }
  ]
 }
