@@ -33372,6 +33372,21 @@
    "run": "53097772359",
    "evidence": "Actions run 53097772359 started (call st-2123-270101060033)",
    "session": "st-2123-270101060033"
+  },
+  {
+   "n": 2527,
+   "task": 2123,
+   "ticket": 181,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: only 'FAIL no migration still marked'; others ok. Root cause (sharper than task #2111's): the test already defines DocsRepo inline (line 15), but ReleaseWatch::markDelivery (live lib line 379) does require_once __DIR__.'/DocsRepo.php'; the test eval()s the source so __DIR__ is tools/release-gate-tests/ and the require fails. PLAN: one test-only change. File: tools/release-gate-tests/test_markdelivery_migration.php; in the source rewrite (line ~12 str_replace list) also strip \"require_once __DIR__ . '/DocsRepo.php';\" so the inline stub is used (no stub file needed, no app change; ReleaseWatch::markDelivery and release_job.py unchanged). Tests/proof: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP prints ok for all 5 checks incl. 'no migration still marked', exit 0. Done-when stands: rerun job gives FILE/RELEASE blocks or the test passes via the fix in task #2122 (a session build if the Batch answer again lacks blocks). Duplicates 00106/108/131/133/135 not confirmed same job; not merged.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan: in tools/release-gate-tests/test_markdelivery_migration.php add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list (the inline DocsRepo stub at line 15 is then used; eval made __DIR__ the test folder). Proof: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP all ok."
+    }
+   ],
+   "session": "st-2123-270101060033"
   }
  ]
 }
