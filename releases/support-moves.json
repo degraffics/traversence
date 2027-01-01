@@ -51731,6 +51731,22 @@
    "run": "53163051828",
    "evidence": "Actions run 53163051828 started (call st-3054-270101160405)",
    "session": "st-3054-270101160405"
+  },
+  {
+   "n": 3869,
+   "task": 3054,
+   "ticket": 461,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Duplicate check (runs 1 and 2) listed TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100, TRV-20270101-00026, TRV-20270101-00027. Shared cause: a support move sent a decide task answer with 2 typed actions where SupportRun::DECIDE_SHAPE allows one, so the move was refused and a 'support move was not applied' alert was raised each time. Closing as a duplicate of those; re-recording task #1800 is task #3053's work.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Duplicate of TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100, TRV-20270101-00026, TRV-20270101-00027. Shared cause: a decide task answered with more than one typed action, refused by SupportRun::DECIDE_SHAPE (one action at most)."
+    }
+   ],
+   "session": "st-3054-270101160405"
   }
  ]
 }
