@@ -1,0 +1,34 @@
+{
+    "id": 958,
+    "title": "System-ticket fold: BUSY_SQL inside the lock, and an always-refused merge backs off",
+    "why": "Support #524 (sm-system-key-2, move 2895), the follow-ups of #516 (release #952) from the CTO's 2888 and Release & QA's 2893. (1) The fold's re-check inside SupportQueue::merge's transaction locks the member's tasks FOR UPDATE and reads each by SupportSettle::BUSY_SQL itself, no longer a copy of its test (the read before the merge already used BUSY_SQL since #952 r2). (2) The fold is named for what it does, SupportIntake::foldSystemDuplicates, a sweep safe twice (since #952 r2); a test now keeps the old name foldSystemOnce out. (3) A merge SupportQueue::merge refuses every time (for one, a member that has tickets merged into it) no longer runs a transaction and a No-go on every clock run: the refused ticket gets one line saying why in plain words, with the pair's state (both tickets' status and merge, and who is merged into the member) as its evidence, and one No-go; the clock tries that pair again only once that state changes. r2 (Release & QA's No-go 3346): only merge's own refusals back off (a plain RuntimeException thrown before the callback); a PDOException such as a deadlock, or a throw from the callback, is not a refusal: it is reported with its No-go and tried again on the next clock run, with no back-off line.",
+    "proposals": "",
+    "zip": "sm-system-key-2.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportIntake.php": {
+            "sha": "51ab3a6df26d342f4e819d0112e4ad67b53f7d09b71c6c853411956a42c7cc18",
+            "size": 63766,
+            "live_was": "1c5ac7e9abc7420f9ef3cbfa6a620a7043216e18f5520dd47f4447d5ba50a9fa"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T10:45:36+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-system-key-2.zip: 1 files."
+        }
+    ]
+}
