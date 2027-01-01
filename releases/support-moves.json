@@ -40110,6 +40110,22 @@
    "run": "53115618346",
    "evidence": "Actions run 53115618346 started (call st-2554-270101085212)",
    "session": "st-2554-270101085212"
+  },
+  {
+   "n": 3021,
+   "task": 2406,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and earlier results. #2405 No-go lines: ADR check is Go/open; duplicate check lists five similar tickets by keyword only (each a separate build-job failure for its own task, not the same job). Cause already found by #1682: both batches ended with a one-line CANNOT because tools/batch/release_job.py gave no source files (input ~1.5k tokens). So cause found; not closing as duplicate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1682 found the cause: release_job.py sent the batch no source files for task #1652, so the job answered CANNOT twice; the duplicate list is keyword matches only."
+    }
+   ],
+   "session": "st-2406-270101085120"
   }
  ]
 }
