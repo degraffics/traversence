@@ -37472,6 +37472,23 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Support thread: system lines show record numbers and nested brackets"
+  },
+  {
+   "n": 2829,
+   "task": 2440,
+   "ticket": 368,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix kind: a code fix (no data fix or setting; not 'nothing needed', since the flag fires on every handover). Cause (task 1468): no code records a handover PR's release on its ticket, so builders run 'support_move.py record <ticket> release' by hand (moves 937, 942, 1393) and SiteShare::stepWords/stepKind (handoffs/2534-release/files/SiteShare.php) flags it as 'recording the ticket's release by hand' (0184 \u00a78, move 22459). Plan: (1) tools/page-audit/release_send.py: in the 'land' path (after merge, where it records on the ticket), and at 'next'/'send' when the handover pair is first accepted, add record_release(ho, zsha, head, gates): writes a kind=release record on the support ticket's thread with PR number, zip sha256, head sha, gates read by gates(), authored as the site's code (no session id), so SiteShare::isSession is false and it counts as a site move. It is idempotent: skipped if a release record with the same zip sha already exists (read via support_gates). (2) tools/page-audit/support_move.py: keep 'record release' working, but when a session calls it and release_send already wrote the same sha, it refuses with 'the site records this' (refusal code, per #2397) so the step isn't repeated by hand. (3) SiteShare.php needs no change: once sessions stop making the move the flag stops; the open duplicates (00093, 00094, 00097, 00010, 00018) are the same step key (support-record-release) and get merged via Related tickets. Tests: new tools/workflow-tests/test_release_recorded_by_site.py (handover fixture lands -> one release record with sha, head, PR and gates, author not a session; a second land adds none; a session's record release on that sha is refused), plus rerun existing tools/workflow-tests/release_send_test.py, test_handover_records.py, test_support_only_gates.py and test_gate_per_sha.py (none may change), and a SiteShare stepKind check in tools/support-tests that a site-authored release record isn't counted as a session move. Release: one machinery-fix release, its ticket naming this one (R5: blocks the zero-session-moves goal of 0184 \u00a78).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "After a handover PR lands, its ticket thread shows a release record (PR, zip sha256, head, gates) written by the site, with no session move; a second land adds none; a session repeating it by hand is refused; SiteShare raises no support-record-release flag for a new handover; the tests named in the plan pass.",
+     "cite": "decisions/0184 \u00a78 note, move 22459"
+    }
+   ],
+   "session": "st-2440-270101075300"
   }
  ]
 }
