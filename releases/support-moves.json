@@ -50316,6 +50316,22 @@
    "evidence": "Builder handed off at its context guard (205k). PR #3164 head 4e6c3506: R&Q build Go 3709; CTO tier4 on this head still due. Unrelated, from the builder: refusal_reasons_test.py runs past 900 s with no output (exit 124) on origin/main without this change (15:08-15:23 UTC), ticketed as sm-refusal-test-hang. Release 2 (pm-task task, pm-run deliver; CTO 3609 bundle condition; keep plan-out's plan-pool write bounded, its why truncated) planned in handoffs/sm-agent-job-split.md on the PR branch.",
    "key": "sm-agent-job-split",
    "at": "2027-01-01T15:25:10Z"
+  },
+  {
+   "n": 3763,
+   "task": 2867,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet thread: #2568 failed twice with the same CANNOT (fix is in tools/batch/release_job.py, not given to the site release job); #2866 already escalated the ticket. #2569 depends on #2568, so a rerun would fail the same way.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#2569 waits on #2568, which the site release job cannot build (tools/batch/release_job.py is not a site file); needs a session build."
+    }
+   ],
+   "session": "st-2867-270101152413"
   }
  ]
 }
