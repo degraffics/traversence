@@ -27644,6 +27644,32 @@
    "evidence": "Cause: both batch answers (research/ai-results/site-build-rel-st1299-261230015545 and -261231033005, cost.json: stop_reason end_turn, 223-335 tokens out, not blank) are one-line 'CANNOT:' answers (allowed by tools/batch/release_job.py SYSTEM prompt), so no FILE/RELEASE blocks existed and the job ended with no release; the retry got the same inputs and failed the same way. Why CANNOT: task #1299's title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part (issue.r0) and does not match ticket TRV-20261225-00123 (support-queue release 5, Founder-answer flow, already live as release #867 per the answers); the packet was not given app/lib/SupportQueue.php, SupportRun.php or support-ticket-console.php, nor any crawler file. Same pattern as earlier replaced tasks #81-#84 in releases/support-moves.json. Fix is at the task, not release_job.py or the Batch lane: do not rerun #1299 as written; check whether ticket 123 is already closed by #867, else replace with a build task carrying the right title and the needed files. Suggest the duplicate check's related tickets (00139, 00146, 00148, 20261226-00003, -00017) be merged here.",
    "actions": [],
    "session": "st-1489-270101025137"
+  },
+  {
+   "n": 2080,
+   "task": 1756,
+   "ticket": 348,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 24-line thread, results of #1407-#1409, and decisions/0164 (R2 curators not controllers; code never merges or edits a person's words). Cause: re-place run 1 folded town #127 into Phoenix #201, leaving guides town:198 and town:113 side by side (one town, many guides). Nothing is broken; Undo of run 1 restores both towns. The #1407 duplicate flag (-00029 to -00033) reads as sibling alerts from the same merge run, not a reason to hold this ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO. Both Phoenix guides (town:198 and town:113) stay as they are. Code does not merge or edit either. An Editor compares them by hand in /admin/explore/place_guides and keeps what is worth keeping; nothing waits on it and the site is not harmed meanwhile. Sibling alerts TRV-20261230-00029 to -00033 from the same merge run are handled the same way. Nothing goes to Jason.",
+     "cite": "decisions/0164 R2 (curators not controllers; code never overwrites a person's words)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An Editor has compared the Phoenix guides town:198 and town:113 in /admin/explore/place_guides and kept what is worth keeping by hand, or the re-place run 1 was undone.",
+     "cite": "decisions/0164 R2"
+    },
+    {
+     "type": "reply",
+     "body": "Ruling: keep both guides untouched by code. An Editor compares them and keeps what is worth keeping; the merge stands and nothing waits on this."
+    }
+   ],
+   "session": "st-1756-270101025136"
   }
  ]
 }
