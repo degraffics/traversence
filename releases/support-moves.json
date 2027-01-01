@@ -33227,6 +33227,23 @@
    "run": "53097459884",
    "evidence": "Actions run 53097459884 started (call st-2111-270101055721)",
    "session": "st-2111-270101055721"
+  },
+  {
+   "n": 2516,
+   "task": 2111,
+   "ticket": 181,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: ReleaseWatch.php at $SITE_APP/lib already has the fix (line 311 and 386 skip app/migrations/; line 392 needs at least one mirrored match), so no app/site code change is needed. Job rel-st754-261225144914 answered the allowed one-line CANNOT only because its --files lacked tools/release-gate-tests/test_markdelivery_migration.php (release_job.py behaved as designed; no change to release_job.py). Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL 'no migration still marked' because the test requires tools/release-gate-tests/DocsRepo.php, which is missing (stub absent from the repo). PLAN: one code fix, test only. File: tools/release-gate-tests/test_markdelivery_migration.php (+ new stub tools/release-gate-tests/DocsRepo.php, or have the test define the stub inline); function ReleaseWatch::markDelivery is unchanged. Proof: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP prints ok for every check, including 'no migration still marked'. Build it in a session (not a new Batch job): the test is small and the job needs the test, stub and failing output, which this plan now supplies. Duplicates 00106/108/131/133/135 not confirmed as the same job, so not merged.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix the release-gate test: make test_markdelivery_migration.php self-contained (add tools/release-gate-tests/DocsRepo.php stub or define it inline) so it passes against the live ReleaseWatch::markDelivery; run php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP and cite ok lines",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-2111-270101055721"
   }
  ]
 }
