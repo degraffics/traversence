@@ -47589,6 +47589,21 @@
    "verdict": "go",
    "sha": "85a604da0cf43f25326aedf122a886c8f4d837e5608c7ddb4cb770271d4fd38a",
    "at": "2027-01-01T13:56:48Z"
+  },
+  {
+   "n": 3563,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go (expedited) on sm-queue-stalled-1111, zip 85a604da (sha verified), PR #3161.\nWhat changes: only SupportRun::inFlight. A rel-st build job whose call suffix (ymdHis, UTC, as toBuildJob writes it: 'rel-st<id>-'.gmdate('ymdHis')) is older than BUILD_PLACE_MIN (= LOST_CALL_MIN, 90) no longer counts as a run. st- calls are unchanged.\nThe late answer still applies. BatchRun::finish calls SupportRun::onBuildAnswer, which selects by call_id with status Running and never reads the place. My own probe (the real code on MariaDB, zip over mirror f594af6): 6 builds past the window, then onBuildAnswer(sent) marks the task Done.\nThe cap holds. Same probe: 6 builds past the window and 8 session tasks in line; two sweeps send exactly 6 (6 with calls, inFlight 6), and the 7th and 8th wait. After the late answer it is still at most 6. The start door stays under its lock.\nThe base includes #566 (stopDecideBacklog is on the mirror and in the zip), so there's no stale-base clash.\nTests on the zip: build_place 11/11 (it throws on live code, with no BUILD_PLACE_MIN), run_cap 22/22, sweep_starve 10/10, no_dead_ends 143/143, settle_by_code 71/71, lost_calls 4/4. zipcheck (as the handover's session) and php -l are clean.\nNote: #571's zip (e4fb596f) changes SupportQueue and SupportSettle, not SupportRun, so the two don't overlap.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go (expedited) on sm-queue-stalled-1111, zip 85a604da (sha verified), PR #3161.\nWhat changes: only SupportRun::inFlight. A rel-st build job whose call suffix (ymdHis, UTC, as toBuildJob writes it: 'rel-st<id>-'.gmdate('ymdHis')) is older than BUILD_PLACE_MIN (= LOST_CALL_MIN, 90) no longer counts as a run. st- calls are unchanged.\nThe late answer still applies. BatchRun::finish calls SupportRun::onBuildAnswer, which selects by call_id with status Running and never reads the place. My own probe (the real code on MariaDB, zip over mirror f594af6): 6 builds past the window, then onBuildAnswer(sent) marks the task Done.\nThe cap holds. Same probe: 6 builds past the window and 8 session tasks in line; two sweeps send exactly 6 (6 with calls, inFlight 6), and the 7th and 8th wait. After the late answer it is still at most 6. The start door stays under its lock.\nThe base includes #566 (stopDecideBacklog is on the mirror and in the zip), so there's no stale-base clash.\nTests on the zip: build_place 11/11 (it throws on live code, with no BUILD_PLACE_MIN), run_cap 22/22, sweep_starve 10/10, no_dead_ends 143/143, settle_by_code 71/71, lost_calls 4/4. zipcheck (as the handover's session) and php -l are clean.\nNote: #571's zip (e4fb596f) changes SupportQueue and SupportSettle, not SupportRun, so the two don't overlap.",
+   "ticket": 572,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "85a604da0cf43f25326aedf122a886c8f4d837e5608c7ddb4cb770271d4fd38a",
+   "at": "2027-01-01T13:57:48Z"
   }
  ]
 }
