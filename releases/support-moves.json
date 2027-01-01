@@ -33439,6 +33439,19 @@
    "verdict": "go",
    "sha": "d8d358a75e356611ca5ae581dc730505d783896a",
    "at": "2027-01-01T06:04:18Z"
+  },
+  {
+   "n": 2532,
+   "event": "new",
+   "key": "sm-main-tests-2",
+   "subject": "Two tests failing on main: test_support_verify_ticket, and test_session_hooks run on its own",
+   "request": "Found by the sm-workflow-env-inject builder (move 2528). (1) tools/support-step5-tests/test_support_verify_ticket.py expects Go but gets Unread. Find out whether the test or the code is stale since tonight's support releases (#939, #942, #943, #945, #946). (2) tools/rules-tests/test_session_hooks.py gave 2 errors (NameError switched_root) in the builder's run. The full file passes 43/43 at 06:05 UTC, so check whether it depends on test order or collection, e.g. running one class alone. The hook itself (align.py) doesn't use switched_root. Never weaken a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Two tests failing on main: test_support_verify_ticket, and test_session_hooks run on its own"
   }
  ]
 }
