@@ -51216,6 +51216,22 @@
    "run": "53161774641",
    "evidence": "Actions run 53161774641 started (call st-3047-270101155319)",
    "session": "st-3047-270101155319"
+  },
+  {
+   "n": 3832,
+   "task": 3036,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread. Task #2753 failed twice with CANNOT: the job packet does not include tools/release-gate-tests/test_markdelivery_migration.php, the only file it edits. The same cause stopped #819 and #2197 earlier. Correcting the line number (14 to 12) did not fix it, so a third run would fail the same way. The fix is in the job's file list, which is machinery, not the task.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2753 failed twice with CANNOT because the release job is not given tools/release-gate-tests/test_markdelivery_migration.php, the only file it changes. The same cause failed #819 and #2197. Running it again will fail again. The machinery fix (include the named file in the job packet) belongs to the session manager; machinery ticket TRV-20270101-00181 is open."
+    }
+   ],
+   "session": "st-3036-270101155306"
   }
  ]
 }
