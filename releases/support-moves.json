@@ -41674,6 +41674,22 @@
     }
    ],
    "session": "st-2616-270101092418"
+  },
+  {
+   "n": 3136,
+   "task": 2619,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change; release_job.py and ReleaseJob work as designed per task #1724 and ruling #2603). Scope: re-run task #1703 on TRV-20261219-00005 with these files named in its packet (all checked present on the live mirror): app/lib/SupportIntake.php (runApproved, the change), app/lib/SupportQueue.php (ensure(): support_tickets/control_gauge_tasks columns), app/lib/GaugeTasks.php, app/scripts/support_tick.php (at site/app/scripts/support_tick.php; the earlier CANNOT asked for it as scripts/support_tick.php), releases/support-intake-map.json. Tests: the release adds its own CLI test under tools/support-step5-tests/ (php <test> $SITE_APP: 10 open Work tickets in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing), run with the existing support-step5 tests; it must fail on old code. Done-when on the ticket stands as set (task #2603): the re-run names the needed files and its release is built and sent, or its change is scoped to SupportIntake.php plus the map. Next task #2613's re-run carries this list. Not run: planning only.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 2619,
+     "evidence": "Plan recorded: files and tests named above."
+    }
+   ],
+   "session": "st-2619-270101092509"
   }
  ]
 }
