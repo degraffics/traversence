@@ -62587,6 +62587,22 @@
    "run": "53194365352",
    "evidence": "Actions run 53194365352 started (call st-3534-270101202150)",
    "session": "st-3534-270101202150"
+  },
+  {
+   "n": 4646,
+   "task": 3524,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Cause (task #1661, #2400): the batch release job cannot see the named sources; TeamRunner.php and TaskCall.php exceed the batch size limit. Task #2540 failed twice and task #3314, which repeated it as a build task, failed the same way. So re-sending through the batch lane cannot work. This is a machinery fault, not a code fault in the crawler. tools/batch/release_job.py's SYSTEM prompt only tells the job to answer CANNOT when sources are missing, and it did.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: no more batch release-job attempts for task #1636 (crawler assigns only Open hubs) on TRV-20261218-00010. Three attempts (#2540 twice, #3314) ended in CANNOT because its sources exceed the size limit, so another re-send gets the same answer. The size-limit and packet fix belongs to machinery ticket TRV-20270101-00123. Until it is fixed, task #1636 is built by a session that reads the crawler hub-assignment class, TeamRunner and TaskCall in full, as a machinery-bypass build that R0 allows (0184 section 8). Its Done-when already allows this (or a session built it). Nothing here goes to Jason (Tier III).",
+     "cite": "thread 08:54, 15:22 and 18:27 UTC; CLAUDE.md R0 (machinery fixes by sessions); this ticket Done-when"
+    }
+   ],
+   "session": "st-3524-270101201750"
   }
  ]
 }
