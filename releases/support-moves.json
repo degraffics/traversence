@@ -29299,6 +29299,16 @@
    "evidence": "Read the request, thread and both batch answers (research/ai-results/site-build-rel-st1722-270101012854 and -270101014510, cost.json + answer .md). Cause: the Batch lane worked (stop_reason end_turn, 290 and 268 output tokens, nothing blank); the model answered 'CANNOT: ...' both times. release_job.py's SYSTEM prompt tells it to answer that way when the sources are not enough. The job for task #1722 ('the crawler assigns only Open hubs') was given only app/admin/manifests.php, no crawler hub-assignment source. Both answers also say the ticket's Done-when is already on main (PR #3034) and that TRV-20261226-00089 was closed as a duplicate of sm-work-2334, with the plans deciding to withdraw task #1614. The release-job handler does not treat a CANNOT as a handled answer, so it raised this alert after the retry. No fault in release_job.py, ReleaseJob or the Batch lane itself. Fix: do not re-run task #1722; the source ticket TRV-20261226-00089 should be confirmed closed or its task withdrawn. Separately, the lane should record a CANNOT as a task no-go with its reason rather than a failed job (suggested, not built; R5).",
    "actions": [],
    "session": "st-1733-270101032710"
+  },
+  {
+   "n": 2210,
+   "task": 1734,
+   "ticket": 429,
+   "event": "started",
+   "call": "st-1734-270101032811",
+   "run": "53082262853",
+   "evidence": "Actions run 53082262853 started (call st-1734-270101032811)",
+   "session": "st-1734-270101032811"
   }
  ]
 }
