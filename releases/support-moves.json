@@ -63099,6 +63099,28 @@
    "at": "2027-01-01T20:34:17Z",
    "work": 2061,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 4679,
+   "task": 3541,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and SupportRun::sendBuildJob (site/app/lib/SupportRun.php, about lines 1519-1545). Cause: the build packet takes live files only from paths written as app/, website/ or trvgo/ plus a path, in the done tasks' evidence or the handoffs they cite. Task #2618 names bare files (SupportIntake.php, SupportQueue.php, GaugeTasks.php) and repo paths (releases/, scripts/, tools/). None of those match, so the packet held only app/admin/manifests.php and the job rightly answered CANNOT twice. A re-run repeats it, so no re-run. The machinery is at fault, not the task or release_job.py. Decided at Tier III.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run task #2618 or #1703 unchanged. The fix is an expedited machinery fix (the one work that may bypass the site, 0184 s8): SupportRun::sendBuildJob's path finder must resolve bare file names in a task or its evidence (SupportIntake.php to app/lib/SupportIntake.php, found by basename under app/lib, app/data, app/admin and website) and accept releases/, scripts/ and tools/ paths. A job must never be sent with a packet holding none of the files its task names; it stops with a question before sending. Then #1703 re-runs once. Machinery ticket TRV-20270101-00133 carries it.",
+     "cite": "site/app/lib/SupportRun.php sendBuildJob; tools/batch/release_job.py CANNOT rule; decisions/0184 s8; task #2618 No-go lines"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix (expedited, ticket TRV-20270101-00133): in SupportRun::sendBuildJob resolve bare file names and releases/, scripts/ and tools/ paths named by the task or its evidence into the packet's live files, and hold the send with a question when a named file is not found. Add a test, then re-run task #2618 once.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3541-270101203008"
   }
  ]
 }
