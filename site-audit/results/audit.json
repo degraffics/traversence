@@ -2,15 +2,15 @@
  "version": 1,
  "check": "AUDIT",
  "name": "The audit's own load: what each run asks of the site",
- "generated_at": "2027-01-01T00:17:50Z",
+ "generated_at": "2027-01-01T11:20:48Z",
  "site": "https://traversence.com",
- "run_url": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+ "run_url": "https://github.com/degraffics/traversence/actions/runs/53121361320",
  "target": "a light run asks at most about 20 requests, one at a time with a 1 s gap; the probe pages' response times stay within 20% of their 7-day median, or the next run backs off",
  "target_source": "Jason, 2026-11-22 (the schedule below); the 20% is ours, approved with the schedule",
  "source": "handoffs/control-board-plan/step3/sections/check-register.md",
  "runs": {
   "sample": {
-   "id": "audit-2027-01-01T00:17:50Z",
+   "id": "audit-2027-01-01T11:20:48Z",
    "check": "AUDIT",
    "mode": "sample",
    "requests": 0,
@@ -28,26 +28,6 @@
   "since": "2027-01-01T00:17:50Z"
  },
  "history": [
-  {
-   "at": "2026-12-25T05:45:12.797Z",
-   "page": "/",
-   "ms": 98.0
-  },
-  {
-   "at": "2026-12-25T05:45:12.797Z",
-   "page": "/directory/",
-   "ms": 36.5
-  },
-  {
-   "at": "2026-12-25T05:45:12.797Z",
-   "page": "/discovery/",
-   "ms": 39.5
-  },
-  {
-   "at": "2026-12-25T05:45:12.797Z",
-   "page": "/login.php",
-   "ms": 44.5
-  },
   {
    "at": "2026-12-25T13:32:18.327Z",
    "page": "/",
@@ -618,7 +598,7 @@
  "results": [
   {
    "check": "AUDIT",
-   "item": "LOAD+PHOTOS-SHOWN+BRAND full run (2026-12-31 10:56 UTC)",
+   "item": "LOAD+PHOTOS-SHOWN+BRAND full run (2027-01-01 10:48 UTC)",
    "who": null,
    "target": "a light run asks at most about 20 requests, one at a time with a 1 s gap; the probe pages' response times stay within 20% of their 7-day median, or the next run backs off",
    "result": "pass",
@@ -627,7 +607,7 @@
     "page_views": 439,
     "calls": 0,
     "subrequests": 13299,
-    "seconds": 1915.5,
+    "seconds": 1922.3,
     "gap_ms": 1000,
     "min_gap_ms": 1000,
     "one_at_a_time": true,
@@ -638,8 +618,8 @@
      "BRAND"
     ]
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": null,
    "kind": "run",
    "why": "439 requests one at a time, 1000 ms apart at the least"
@@ -664,15 +644,15 @@
      "LOAD"
     ]
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": null,
    "kind": "run",
    "why": "8 requests, one at a time, 1402 ms apart at the least"
   },
   {
    "check": "AUDIT",
-   "item": "TOOLS full run (2026-12-31 10:33 UTC)",
+   "item": "TOOLS full run (2027-01-01 10:26 UTC)",
    "who": null,
    "target": "a light run asks at most about 20 requests, one at a time with a 1 s gap; the probe pages' response times stay within 20% of their 7-day median, or the next run backs off",
    "result": "pass",
@@ -681,18 +661,18 @@
     "page_views": 69,
     "calls": 1098,
     "subrequests": 1143,
-    "seconds": 1363.5,
+    "seconds": 1333.5,
     "gap_ms": 1000,
-    "min_gap_ms": 998,
+    "min_gap_ms": 999,
     "one_at_a_time": true,
     "skipped": null,
     "shared_by": null
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/52942365317",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": null,
    "kind": "run",
-   "why": "1167 requests one at a time, 998 ms apart at the least"
+   "why": "1167 requests one at a time, 999 ms apart at the least"
   },
   {
    "check": "AUDIT",
@@ -706,8 +686,8 @@
     "ratio": 1.05,
     "samples": 23
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": null,
    "kind": "response time"
   },
@@ -719,12 +699,12 @@
    "result": "fail",
    "measured": {
     "ms": 83.5,
-    "median_7d_ms": 60.5,
-    "ratio": 1.38,
+    "median_7d_ms": 61.5,
+    "ratio": 1.36,
     "samples": 23
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": "f-bceb24eb49",
    "kind": "response time"
   },
@@ -736,12 +716,12 @@
    "result": "fail",
    "measured": {
     "ms": 84.0,
-    "median_7d_ms": 63.5,
-    "ratio": 1.32,
+    "median_7d_ms": 64.0,
+    "ratio": 1.31,
     "samples": 23
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": "f-f17d958636",
    "kind": "response time"
   },
@@ -757,8 +737,8 @@
     "ratio": 1.4,
     "samples": 23
    },
-   "at": "2027-01-01T00:17:50Z",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/53060918718",
+   "at": "2027-01-01T11:20:48Z",
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320",
    "finding": "f-157e295410",
    "kind": "response time"
   }
