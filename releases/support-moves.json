@@ -46376,6 +46376,19 @@
    "evidence": "Correction: I merged PR #3153 at 11:21 on R&Q's build Go and the CTO's approval of the approach (3455), before the CTO's tier4 on the head (Go 3464, after the merge). Lesson: a guard-rail PR waits for every gate recorded on its head, not an approval of the approach.",
    "key": "sm-queue-switch-fold",
    "at": "2027-01-01T11:39:29Z"
+  },
+  {
+   "n": 3474,
+   "event": "new",
+   "key": "sm-diagnosing-late-priority",
+   "subject": "Stopped Diagnosing imports don't get the clock's lateness raise",
+   "request": "The CTO's ruling (move 3465; Jason's #399 move 1398 keeps queue order, at most 6 at once, so no reserved share): make the clock's existing lateness raise reach stopped Diagnosing imports, their clock starting at the stop (1961), so they move up in queue order by themselves. Measure Diagnosing per hour and Diagnosing's share of the 6 places, before and after; Undo is reverting the release. If Diagnosing still doesn't fall after sm-dup-answer-live (3453) and sm-stopped-question-runner (3454), a reserved share goes to Jason as a Decision Brief.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Stopped Diagnosing imports don't get the clock's lateness raise"
   }
  ]
 }
