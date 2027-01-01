@@ -29515,6 +29515,39 @@
    "run": "53082723888",
    "evidence": "Actions run 53082723888 started (call st-1796-270101033224)",
    "session": "st-1796-270101033224"
+  },
+  {
+   "n": 2227,
+   "task": 1860,
+   "ticket": 363,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ticket 363 (alert from Re-place run 1 merge of town #228 into Tucson #231; guides town:228 and town:225 both kept on purpose), thread (24 lines), results of tasks 1452-1454, and decisions/0164 (R2/R4: code never overwrites a person's words; curators not controllers). Open question: task #1452 stopped on its duplicate check (No-go, possible duplicates TRV-20261230-00029..33). Those five are the same town-merge pattern for other towns' guide pairs, each a different pair of guides, so they are siblings, not duplicates; the ADR check was Go (already set: 0164). Nothing waits on the merge and Undo of run 1 restores both towns. Decided in Tier III; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tucson keeps both guides (town:228, town:225) until an Editor compares them by hand and keeps what is worth keeping; code never merges or edits a person's words. Tickets 00029-00033 are sibling merges of other towns, not duplicates of this one; each is handled on its own ticket.",
+     "cite": "decisions/0164 R2, R4"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1452,
+     "reason": "ADR check is Go (already set: 0164); the duplicate flag matched sibling town-merge tickets for different guide pairs, which are not duplicates of this one."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An Editor has compared the Tucson guides town:228 and town:225 at /admin/explore/place_guides and kept what is worth keeping by hand, and the ticket records which was kept.",
+     "cite": "decisions/0164 R4"
+    },
+    {
+     "type": "task_add",
+     "task": "Compare the two Tucson guides (town:228 and town:225) and keep what is worth keeping by hand; record the result on the ticket",
+     "action": "edit",
+     "agent": "Editor"
+    }
+   ],
+   "session": "st-1860-270101033145"
   }
  ]
 }
