@@ -55854,6 +55854,23 @@
    "evidence": "Task #1800 on TRV-20261225-00133 (ticket 185) was already re-recorded by the timed-out earlier run of this task (st-3053-270101160257): releases/support-moves.json move 3867, outcome done, ONE typed action (move cause_found), so it meets SupportRun::DECIDE_SHAPE (move 2525 had sent 2). It is on main (commit 5990eed22). I did not record it a second time. Not verified from here: the Applied line on TRV-20261225-00133's thread, which this packet does not carry and the site writes. The merge/close of this ticket is task #3054's (its 'Closed' move was refused as an unknown event), so it is still open.",
    "actions": [],
    "session": "st-3053-270101173603"
+  },
+  {
+   "n": 4175,
+   "task": 3254,
+   "ticket": 511,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code or data on this ticket. Support move 2724 was refused by the site's own rule (a Diagnostic decide task answers with one move: closed_duplicate, closed_set, cause_found, escalate, or no action); the refusal is correct behaviour, so no file or function changes and no new test. The only remedy is to re-record task #2340's result on TRV-20261228-00004 with one allowed move action (support_move.py result 2340 --ticket <that ticket> ...). Same cause as TRV-20261225-00137, the oldest ticket; the diagnostic run 3 duplicate check found no open duplicate in dashboard/support, so this is not merged. Checked: thread (43 lines), tasks 2342, 2343, 2816, 3253 results; no rulings from Jason; no named files.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2340 on TRV-20261228-00004 has its result re-recorded with one allowed move action (or none), and the refusal does not repeat.",
+     "cite": "task #2342 result; decisions/0184 support queue rule for decide tasks"
+    }
+   ],
+   "session": "st-3254-270101173650"
   }
  ]
 }
