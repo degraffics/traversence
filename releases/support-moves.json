@@ -64751,6 +64751,29 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4780,
+   "task": 3592,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read packet (thread 132 lines, tasks 999/2283/2938/3520). Files the build needs total 432,520 bytes (SupportQueue.php 279,101; Scheduler 73,221; Mailboxes 53,191; MailImap 27,007), so the Batch whole-file lane cannot carry them; four runs ended CANNOT for that one reason. The CEO ruling of task 3510 (no more Batch re-runs; a Builder session reads the files directly as a machinery fix, 0184 s8, R0) was not carried out: task #3520 was sent to the Batch release job again and failed the same way. Re-running it again cannot succeed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (Tier IV, nothing changes on the site yet): task #3520 is not to run through the Batch release job again; it cannot carry these files. The support@ reader job (Scheduler support_mail: JOBS, AUTO, NOT_ON_STAGING, via MailImap/Mailboxes, SupportQueue::inbound once per message, with a test, verified through live-read) is built by a Builder session reading the files directly, as an expedited machinery fix. The size limit stays on TRV-20270101-00096 and TRV-20270101-00172.",
+     "cite": "decisions/0184 s8; CLAUDE.md R0; task #3510 ruling; tasks #2283, #2938, #3520 results"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3520,
+     "reason": "Routed to the Batch release job, which cannot carry 432 KB of source; a Builder session takes it instead"
+    }
+   ],
+   "session": "st-3592-270101210954",
+   "to": "Session manager",
+   "question": "Start one Builder session on TRV-20261218-00007 as a machinery fix (0184 s8) to build the support_mail reader job from the files directly, since the site's build task always routes to the Batch lane?"
   }
  ]
 }
