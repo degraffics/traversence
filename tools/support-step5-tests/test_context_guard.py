@@ -122,4 +122,12 @@ cli = subprocess.run([sys.executable, os.path.join(HERE, '..', 'page-audit', 'su
 ok('the command line refuses it with the hand-off line', cli.returncode != 0 and 'hand off: write handoffs/sm-x-' in cli.stderr)
 
 print('%d failed' % fails)
-sys.exit(1 if fails else 0)
+
+
+def test_all_checks_pass():
+    """pytest's view of the checks above, run as the module loads (sm-main-tests-2: no sys.exit at collection)."""
+    assert fails == 0, '%d failed' % fails
+
+
+if __name__ == '__main__':
+    sys.exit(1 if fails else 0)

@@ -435,9 +435,6 @@ class Settings(unittest.TestCase):
         self.assertTrue(s['hooks']['Stop'][0]['hooks'][0]['command'].endswith('align.py stop'))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 def switched_root(on):
     """A root whose releases/rules.json has session_hooks.release_send_only set (#2383)."""
@@ -488,3 +485,7 @@ class ReleaseSendOnly(unittest.TestCase):
     def test_queue_py_and_checkout_py_still_pass(self):
         for cmd in ('python3 tools/page-audit/queue.py record 2383 decision --gate build --verdict go --note x', 'python3 tools/page-audit/checkout.py list'):
             self.assertEqual(self.p(cmd, self.ON)[0], 0, cmd)
+
+
+if __name__ == '__main__':
+    unittest.main()

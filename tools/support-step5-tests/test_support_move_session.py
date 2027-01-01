@@ -84,4 +84,12 @@ ok('queue.py new says the site opens or links its support ticket (SupportIntake:
 doc = open(os.path.join(HERE, '..', 'page-audit', 'support_move.py'), encoding='utf-8').read()
 ok('support_move.py documents the session door (new and record)', 'support_move.py new --subject' in doc and 'support_move.py record (--ticket <id> | --key <key>)' in doc)
 print('\n%d failed' % fails if fails else '\nall pass')
-sys.exit(1 if fails else 0)
+
+
+def test_all_checks_pass():
+    """pytest's view of the checks above, run as the module loads (sm-main-tests-2: no sys.exit at collection)."""
+    assert fails == 0, '%d failed' % fails
+
+
+if __name__ == '__main__':
+    sys.exit(1 if fails else 0)
