@@ -68090,6 +68090,22 @@
    "evidence": "Not done. The merge must run on the live site (SupportQueue::merge at site/app/lib/SupportQueue.php:1080 against the live ticket database). This job has only the test MariaDB (lv_main, user tv) and no live admin session or credential, so running it here would change only a test database and would not merge the live tickets. I checked tools/page-audit (support_move.py, queue.py, support_live.py): no typed action or tool merges other tickets, and the packet names no tool for it. The action is live-site and the rulings authorizing it (#3693, #3705) are agent rulings marked 'Not Jason's own answer', so R7 (live-site actions only on Jason's call) still applies. Nothing was merged and nothing closed; both Tucson guides stay, unedited.",
    "actions": [],
    "session": "st-3708-270101233140"
+  },
+  {
+   "n": 5018,
+   "task": 3710,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: task #3546 timed out at 90 min twice (calls st-3546-270101202940 and st-3546-270101220503), each after a confirmed start. A third identical run would likely time out again, so it needs a higher tier to split or re-scope it.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3546 (release_job.py empty-files fix, its test, and SupportRun routing) timed out twice at 90 minutes. Re-running it unchanged would repeat that; it needs re-scoping or splitting."
+    }
+   ],
+   "session": "st-3710-270101233608"
   }
  ]
 }
