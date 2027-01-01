@@ -6,32 +6,36 @@
     "zip": "sm-queue-stalled-1111.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 14:11:33",
     "staged_at": "2027-01-01 14:11:34",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 14:11:38",
+    "live_at": "2027-01-01 14:11:38",
     "files": {
         "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md": {
             "sha": "0c0087fbcb7c92a71dde3f1cbea5ca202ecc5ffab592745ce72473b164559165",
             "size": 1731,
-            "live_was": "3998486a5d17ecc6dd875fda9c163d59ef8acb64c8914c8430c3716caacab4d9"
+            "live_was": "3998486a5d17ecc6dd875fda9c163d59ef8acb64c8914c8430c3716caacab4d9",
+            "existed": true,
+            "old_sha": "3998486a5d17ecc6dd875fda9c163d59ef8acb64c8914c8430c3716caacab4d9"
         },
         "app/lib/SupportRun.php": {
             "sha": "6d0b9743fbc64227b374267ced9819563471c252da0179cc573b00f3cdb53a47",
             "size": 333405,
-            "live_was": "222a49656b2e0d1564ecef08c1907f60f7af37a7c30c24223e7325fc0cfcaee3"
+            "live_was": "222a49656b2e0d1564ecef08c1907f60f7af37a7c30c24223e7325fc0cfcaee3",
+            "existed": true,
+            "old_sha": "222a49656b2e0d1564ecef08c1907f60f7af37a7c30c24223e7325fc0cfcaee3"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T14:11:37+00:00",
+        "where": "live",
+        "at": "2027-01-01T14:11:43+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,27 +45,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +75,21 @@
             "at": "2027-01-01T14:11:37+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T14:11:38+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T14:11:38+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T14:11:43+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
