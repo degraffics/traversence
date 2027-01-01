@@ -38317,6 +38317,18 @@
    "verdict": "go",
    "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
    "at": "2027-01-01T08:13:17Z"
+  },
+  {
+   "n": 2894,
+   "event": "record",
+   "kind": "decision",
+   "note": "All four gates are Go on 43d5d76d (planning 2879, design 2880, CTO 2888, build 2893). On the CTO's advisory (Running only, not BUSY_SQL with FOR UPDATE): a ticket with a queued, sent task could be merged, but release #946 (sm-start-closed-418) makes every send and start re-read the ticket under lock and stand down if it's closed or merged. So the race ends in a clean stand-down, not a run on a merged ticket. Follow-up ticket sm-system-key-2: use BUSY_SQL and FOR UPDATE in the fold, rename foldSystemOnce or gate it behind a marker, and stop a merge that's always refused from adding a backup line and a noGo every clock run (R&Q's 2893).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "All four gates are Go on 43d5d76d (planning 2879, design 2880, CTO 2888, build 2893). On the CTO's advisory (Running only, not BUSY_SQL with FOR UPDATE): a ticket with a queued, sent task could be merged, but release #946 (sm-start-closed-418) makes every send and start re-read the ticket under lock and stand down if it's closed or merged. So the race ends in a clean stand-down, not a run on a merged ticket. Follow-up ticket sm-system-key-2: use BUSY_SQL and FOR UPDATE in the fold, rename foldSystemOnce or gate it behind a marker, and stop a merge that's always refused from adding a backup line and a noGo every clock run (R&Q's 2893).",
+   "ticket": 516,
+   "at": "2027-01-01T08:13:44Z"
   }
  ]
 }
