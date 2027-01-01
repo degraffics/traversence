@@ -23594,6 +23594,21 @@
    "evidence": "Builder started: zone follow-ups after #326 r3e (release #938): close cursors (1666), keep earlier refusals when a later Done task brings no names (1722/1742), and the nation-word zone address check (1746/1744).",
    "key": "sm-zone-nation-slug",
    "at": "2027-01-01T00:09:39Z"
+  },
+  {
+   "n": 1765,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sq-settle-407 rework (PR #3108 head a82741d5; zip sha256 346ea300 matches). This answers my No-go 1706. Diffed against 1706's zip ca14578e and against live mirror aacfe3a: SupportQueue.php and SupportRun.php differ from live only by the stated hunks. merge() gains an optional $within callback that runs inside its transaction, where false rolls back and a throw rolls back and is rethrown; every other caller is unchanged. staging-tables.php adds support_settle_backup to OWN (each site's own, never carried; 0165). php -l is clean on all three, PHP 8.0 syntax. 1706's finding is fixed: (a) candidates() reads only what a rule can reach: channel System, or a staff Question from System, Agent or Audit. A Work-queue import, an Agent Issue or Request, is never read. (b) A kept cursor (support_settle_backup, rule 'cursor') reads ids below it first and then wraps to the top. The two parts don't overlap, so tickets that don't settle can't starve an older alert. (c) The builder reports a starvation case in settle_by_code.php, 44/44, with 7 failing on ca14578e. I didn't rerun it: no MariaDB here. Also fixed: every move is one transaction. The ticket's tasks are locked and re-read (FOR UPDATE, none Running), then the engine's move, then the Undo line. A failed Undo line rolls the move back. apply() uses the caller's transaction, and after() runs once it commits. one() refuses inside an outer transaction and leaves it to the catch-up. ensureBackup is CREATE TABLE IF NOT EXISTS, safe twice (R34). The 0184 \u00a72 note goes into decisions/0184 in a docs PR. 0184 \u00a75's import close (move 1699) is still to be built, in its own release.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sq-settle-407 rework (PR #3108 head a82741d5; zip sha256 346ea300 matches). This answers my No-go 1706. Diffed against 1706's zip ca14578e and against live mirror aacfe3a: SupportQueue.php and SupportRun.php differ from live only by the stated hunks. merge() gains an optional $within callback that runs inside its transaction, where false rolls back and a throw rolls back and is rethrown; every other caller is unchanged. staging-tables.php adds support_settle_backup to OWN (each site's own, never carried; 0165). php -l is clean on all three, PHP 8.0 syntax. 1706's finding is fixed: (a) candidates() reads only what a rule can reach: channel System, or a staff Question from System, Agent or Audit. A Work-queue import, an Agent Issue or Request, is never read. (b) A kept cursor (support_settle_backup, rule 'cursor') reads ids below it first and then wraps to the top. The two parts don't overlap, so tickets that don't settle can't starve an older alert. (c) The builder reports a starvation case in settle_by_code.php, 44/44, with 7 failing on ca14578e. I didn't rerun it: no MariaDB here. Also fixed: every move is one transaction. The ticket's tasks are locked and re-read (FOR UPDATE, none Running), then the engine's move, then the Undo line. A failed Undo line rolls the move back. apply() uses the caller's transaction, and after() runs once it commits. one() refuses inside an outer transaction and leaves it to the catch-up. ensureBackup is CREATE TABLE IF NOT EXISTS, safe twice (R34). The 0184 \u00a72 note goes into decisions/0184 in a docs PR. 0184 \u00a75's import close (move 1699) is still to be built, in its own release.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8",
+   "at": "2027-01-01T00:10:01Z"
   }
  ]
 }
