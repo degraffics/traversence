@@ -189,7 +189,8 @@ $ok('r4 (1): a hand-off asked again while the decide task is open makes none: on
 SupportRun::$capSeam = 0; [$h0, $th0] = $diagStop('Decide one: places full'); $d0 = $decides($h0); SupportRun::$capSeam = 1000;
 $ok('r4 (1): with every place taken the decide task waits in line (RUN_CAP), Queued and unsent, and starts in the queue\'s order', count($d0) === 1 && $d0[0]['status'] === 'Queued' && (string) $d0[0]['call_id'] === '' && strpos((string) $d0[0]['next_step'], SupportRun::PLACE) === 0, $d0);
 // condition 2: typed answers only
-$no = []; foreach ([[['type' => 'task_add', 'task' => 'Something else']], [['type' => 'move', 'event' => 'closed_set', 'reason' => 'set']], [['type' => 'move', 'event' => 'cause_found', 'reason' => 'a'], ['type' => 'move', 'event' => 'escalate', 'reason' => 'b']], [['type' => 'move', 'event' => 'pend', 'reason' => 'c']]] as $bad) { try { $result((int) $dh[0]['id'], $bad); $no[] = 'applied'; } catch (RuntimeException $x) { $no[] = 'refused'; } }
+// #407 r5: what a refused answer then does (the stop rule at once, its place freed) is §12's; here, which answers are refused
+$no = []; foreach ([[['type' => 'task_add', 'task' => 'Something else']], [['type' => 'move', 'event' => 'closed_set', 'reason' => 'set']], [['type' => 'move', 'event' => 'cause_found', 'reason' => 'a'], ['type' => 'move', 'event' => 'escalate', 'reason' => 'b']], [['type' => 'move', 'event' => 'pend', 'reason' => 'c']]] as $bad) $no[] = SupportRun::decideAnswerRefusal(SupportRun::decideCite($bad)) !== '' ? 'refused' : 'applied';
 $ok('r4 (2): a decide task\'s result is refused unless it is one typed answer (a task_add, a closed_set with no cite, two moves, a pend)', $no === ['refused', 'refused', 'refused', 'refused'] && $task((int) $dh[0]['id'])['status'] !== 'Done' && $S::ticket($pdo, $h)['status'] === 'Diagnosing', [$no, $task((int) $dh[0]['id'])]);
 $calls = []; $w = $result((int) $dh[0]['id'], [], 'Nothing is set for this; run the check again');
 $ok('r4 (2): no action: the decide task is Done and the Diagnostic runs again once with that answer', $task((int) $dh[0]['id'])['status'] === 'Done' && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $h AND body LIKE 'The Diagnostic runs once more: the Project Manager%s decision answered so%'")->fetchColumn() === 1, [$w, $task($th)]);
@@ -279,6 +280,46 @@ $tl = (string) $pdo->query("SELECT body FROM support_thread WHERE ticket_id = $s
 $ok('r4, move 2078: the catch-up\'s line names no release and no record number', $tl !== '' && strpos($tl, 'sq-decide') === false && !preg_match('/#\d/', $tl), $tl);
 $src = (string) file_get_contents($app . '/lib/SupportQueue.php'); $tk = substr($src, strpos($src, 'public static function tick('), 4000);
 $ok('r4 (5): the clock\'s tick runs the one-time sweep before SupportRun::sweep', strpos($tk, 'SupportSettle::decideBacklog($pdo)') !== false && strpos($tk, 'SupportSettle::decideBacklog($pdo)') < strpos($tk, 'SupportRun::sweep($pdo)'));
+// 12. #407 r5 sq-refused-407e (the CTO's diagnosis, support move 2779 (1); no rule change): a refused decide answer was thrown out before its
+// stop rule, so the task stayed Running on its call and held a run place for 90 minutes (inFlight 7 of 6 with 3 real runs). Now it is the stop
+// rule at once: its place frees, the refusal is on the thread, its one retry is briefed with the exact shape, and a second refusal escalates.
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => '', 'line' => ''];
+$calls = []; [$q1, $tq1] = $diagStop('Refused one: two answers at once'); $dq = $decides($q1)[0]; $dqid = (int) $dq['id'];
+$call0 = (string) $task($dqid)['call_id']; $pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$dqid]);   // its start confirmed (onStarted)
+$fl0 = SupportRun::inFlight($pdo); $calls = [];
+$thrown = ''; try { $w1 = $result($dqid, [['type' => 'move', 'event' => 'cause_found', 'reason' => 'the cache'], ['type' => 'reply', 'text' => 'We found it.']]); } catch (Throwable $x) { $thrown = $x->getMessage(); $w1 = ''; }
+$t1 = $task($dqid); $sent1 = array_values(array_filter($calls, fn ($p) => (int) $p['task'] === $dqid));
+$ok('r5: a refused decide answer (two actions) is no throw: it is the stop rule at once, its refused run ended and its one retry sent as a new call', $thrown === '' && (int) $t1['tries'] === 1 && $t1['status'] === 'Queued' && (string) $t1['call_id'] !== '' && count($sent1) === 1 && $S::ticket($pdo, $q1)['status'] === 'Diagnosing', [$thrown, $w1, $t1]);
+$ok('r5: the busy count stays right: the refused run no longer holds a place (the retry takes one place, never two)', SupportRun::inFlight($pdo) === $fl0, [$fl0, SupportRun::inFlight($pdo)]);
+$ok('r5: nothing in its answer was applied (no reply, no move), and the refusal is on the thread in plain words with the raw answer behind it', $S::ticket($pdo, $q1)['status'] === 'Diagnosing' && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $q1 AND body LIKE 'The Project Manager%s decision was refused, so nothing changed: it gave 2 answers, and it gives one. It is asked once more%'")->fetchColumn() === 1
+    && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $q1 AND body LIKE '%decision was refused%' AND body NOT LIKE '%cause_found%' AND evidence LIKE '%one action at most%'")->fetchColumn() === 1 && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $q1 AND body LIKE 'Applied%reply%'")->fetchColumn() === 0);
+$b1 = (string) ($sent1[0]['brief'] ?? '');
+$ok('r5: its retry\'s brief says why it was refused and gives the exact shape, one action only', strpos($b1, 'Your last answer was refused (one action at most (it sent 2))') !== false && strpos($b1, SupportRun::DECIDE_SHAPE) !== false && strpos($b1, 'ONE action only') !== false && strpos($b1, '"cite":"TRV-') !== false, $b1);
+$ok('r5: a first brief gives the shape too, with no refusal named', strpos(SupportRun::decideCodes($dq), SupportRun::DECIDE_SHAPE) !== false && strpos(SupportRun::decideCodes($dq), 'refused') === false && SupportRun::decideCodes($task($tq1)) === '');
+// the cap: the second refusal is no further hand-off; its place frees and the next in line starts in it
+$pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$dqid]);
+SupportRun::$capSeam = SupportRun::inFlight($pdo); [$q2, $tq2] = $diagStop('Refused two: waits for a place'); $dw2 = $decides($q2)[0];
+$ok('r5: with every place taken, the next decide task waits in line (PLACE)', $dw2['status'] === 'Queued' && (string) $dw2['call_id'] === '' && strpos((string) $dw2['next_step'], SupportRun::PLACE) === 0, $dw2);
+$calls = []; $fl1 = SupportRun::inFlight($pdo); $n1 = count($decides($q1));
+$thrown = ''; try { $result($dqid, [['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'the same as the other one']]); } catch (Throwable $x) { $thrown = $x->getMessage(); }
+$t2 = $task($dqid); $k2 = $S::ticket($pdo, $q1);
+$ok('r5 (cap): a second refusal is not asked again: the decide task is No-go with its call ended, no second decide task, the ticket Escalated (condition 3)', $thrown === '' && $t2['status'] === 'No-go' && (string) $t2['call_id'] === '' && count($decides($q1)) === $n1 && $k2['status'] === 'Escalated' && !array_filter($calls, fn ($p) => (int) $p['task'] === $dqid), [$thrown, $t2, $k2['status']]);
+$ok('r5 (cap): its thread says no further hand-off, and the Escalated watchdog asks its open question once', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $q1 AND body LIKE '%it closed the ticket without naming the ticket it duplicates. It was asked once more already, so there is no further hand-off: the ticket is escalated.'")->fetchColumn() === 1 && $S::questionOpen($pdo, $k2)
+    && SupportRun::watchdog($pdo) >= 0 && SupportRun::watchdog($pdo) >= 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $q1 AND task LIKE 'Answer the escalation%'")->fetchColumn() === 1);
+$dw2n = $task((int) $dw2['id']);
+$ok('r5 (places): the freed place starts the next in line at once, and the count never passes the cap', (string) $dw2n['call_id'] !== '' && array_filter($calls, fn ($p) => (int) $p['task'] === (int) $dw2['id']) && SupportRun::inFlight($pdo) <= SupportRun::$capSeam && SupportRun::inFlight($pdo) === $fl1, [$dw2n, SupportRun::inFlight($pdo), $fl1]);
+SupportRun::$capSeam = 1000;
+// move 2779 (1): a reason that names its ticket or decision is its cite; a task's number is not
+$dc = SupportRun::decideCite([['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'same request as TRV-20270101-00012, opened first']]);
+$dd = SupportRun::decideCite([['type' => 'move', 'event' => 'closed_set', 'reason' => 'already set by decisions/0164 §2']]);
+$dt = SupportRun::decideCite([['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'task #1873 said so']]);
+$ok('r5: a closed_duplicate or closed_set whose reason names its ticket or decision has it as its cite; a task number is not read as one', ($dc[0]['cite'] ?? '') === 'TRV-20270101-00012' && ($dd[0]['cite'] ?? '') === 'decisions/0164 §2' && !isset($dt[0]['cite']) && SupportRun::decideAnswerRefusal($dt) !== '', [$dc, $dd, $dt]);
+$dw2r = $task((int) $dw2['id']); $pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([(int) $dw2['id']]);
+$out5 = $move(['task' => (int) $dw2['id'], 'ticket' => $q2, 'event' => 'result', 'outcome' => 'done', 'evidence' => 'The same as the first', 'actions' => [['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'the same as ' . $S::ticket($pdo, $q1)['ticket_no']]], 'session' => 'st-pm5']);
+$ok('r5: so an answer naming its duplicate only in its reason is applied, through fromGit: the ticket Closed, the decide task Done, the Diagnostic withdrawn', $S::ticket($pdo, $q2)['status'] === 'Closed' && $task((int) $dw2['id'])['status'] === 'Done' && $task($tq2)['status'] === 'Withdrawn', [$out5, $S::ticket($pdo, $q2)['status'], $task((int) $dw2['id'])]);
+[$q3, $tq3] = $diagStop('Refused three: through the move file'); $d3 = $decides($q3)[0]; $pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([(int) $d3['id']]);
+$out6 = $move(['task' => (int) $d3['id'], 'ticket' => $q3, 'event' => 'result', 'outcome' => 'done', 'evidence' => 'It is a duplicate', 'actions' => [['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'a duplicate']], 'session' => 'st-pm6']);
+$ok('r5: through fromGit a refused answer is applied as the stop rule (never a refused move that leaves it Running), its retry on a new call', $task((int) $d3['id'])['status'] === 'Queued' && (int) $task((int) $d3['id'])['tries'] === 1 && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $q3 AND body LIKE 'Alert: %'")->fetchColumn() === 0, [$out6, $task((int) $d3['id'])]);
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 
 $ok('#407 (CTO move 2170): ...and its Run does it: the stopped Diagnostic runs again (the button\'s action, SupportRun::rerun)', ($rr = SupportRun::rerun($pdo, (int) $sd1[0], $s1)) !== '' && strpos($rr, 'Run: ') === 0, [$rr ?? null, $task($sd1[0])]);
