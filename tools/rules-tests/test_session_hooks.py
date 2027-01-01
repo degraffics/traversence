@@ -327,6 +327,28 @@ class HeredocsPipesAndDirectRuns(unittest.TestCase):
                     'F=$(cd $S/x && find .', 'R=$(curl -X POST https://traversence.com/api/queue-pull.php)'):
             self.assertEqual(pre(cmd)[0], 2, cmd)
 
+    def test_a_compound_keyword_in_front_does_not_hide_the_command(self):
+        # sm-hook-compound-gap (move 2640): the eight forms main let through, each refused, and their relatives
+        for cmd in ('{ git push origin main; }', 'if true; then git push origin main; fi', 'for x in a; do git push origin main; done', '! git push origin main',
+                    'f(){ git push origin main; }; f', 'true && { git push origin main; }', 'case x in a) git push origin main;; esac',
+                    'if true; then curl -X POST https://traversence.com/api/queue-pull.php; fi',
+                    'f() { git push origin main; }; f', 'function f { git push origin main; }; f', 'function f() { git push origin main; }; f',
+                    'case x in a) echo;; b|c) git push origin main;; esac', 'case $x in\n  *) git push origin main ;;\nesac', 'while git push origin main; do :; done',
+                    'until git push origin main; do :; done', 'if ! git push origin main; then :; fi', 'if true; then :; elif true; then git push origin main; fi',
+                    'if true; then :; else git push origin main; fi', 'time { git push origin main; }', '{ timeout 5 git push origin main; }',
+                    'if true; then sudo git push origin main; fi', 'coproc git push origin main', 'cat <(git push origin main)',
+                    'while read x; do :; done < <(git push origin main)', 'if true; then\n  git push origin main\nfi', '{git push origin main;}',
+                    'if true; then bash -c "git push origin main"; fi'):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+        code, msg = pre('{git push origin main;}')
+        self.assertIn('(sm-hook-compound-gap): `{git push origin main` starts a compound command the hook can\'t read', msg)
+        d = tempfile.mkdtemp(); f = self.script('#!/bin/bash\nif true; then\n  git push origin main\nfi\n', 'c.sh', d)
+        self.assertEqual(pre('bash %s' % f)[0], 2)   # inside a script too
+        for cmd in ('for f in a b; do echo $f; done', 'if [ -f x ]; then echo y; else echo z; fi', '{ echo a; echo b; } > out.txt', 'case $x in *) echo hi;; esac',
+                    'f() { ls; }; f', 'git push -u origin claude/x && { echo ok; }', 'diff <(ls) <(ls)', 'echo "<(git push origin main)"', '! grep -q x y',
+                    'if git push -u origin claude/x; then echo ok; fi'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+
     def test_a_script_s_leading_shebang_is_not_a_command(self):
         # sm-hook-subst-false: `bash <script>` reads the script's lines; its '#!/usr/bin/env bash' names the shell and is skipped
         for sb in ('#!/usr/bin/env bash', '#!/bin/bash', '#!/usr/bin/env -S bash -e', '#! /bin/sh'):
