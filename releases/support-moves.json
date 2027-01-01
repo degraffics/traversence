@@ -65515,6 +65515,28 @@
    "key": "sm-queue-six-tickets",
    "context_k": 85,
    "at": "2027-01-01T21:32:22Z"
+  },
+  {
+   "n": 4831,
+   "task": 3601,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and rulings. Done-when parts 1-2 already live: build_job_cannot.php (13 checks, 0 failed, per #3333/#3550). Remaining piece (#1765 repeat-gate in app/lib/TaskCall.php) failed twice on the Batch lane: #3562 CANNOT because TaskCall.php is 310232 bytes, over the job's whole-file cap (tests are small: 7927 and 2702 bytes). A re-run sends the same packet, so it fails again. Decided Tier IV: expedited machinery fix by a session (0184 \u00a78).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision: the CANNOT hand-off is live and tested, so no more build-lane work on SupportRun.php or ReleaseJob.php under this ticket. The #1765 repeat-gate fix in app/lib/TaskCall.php (310 KB, over the Batch job whole-file cap) can never be built by the Batch lane, and no re-run of it is to be made. It is done as an expedited machinery fix by a session with the live files, the one work that may bypass the site (0184 \u00a78, CLAUDE.md R0): fix the gate, run tools/batch-tests/chain_repeat_test.py and tools/pm-run-tests/verify-repeat-gate-2160-test.py and build_job_cannot.php, send it through send.py, record it on this ticket. Nothing here needs Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0; tools/support-step5-tests/build_job_cannot.php; task #3562 result (TaskCall.php 310232 bytes)"
+    },
+    {
+     "type": "task_add",
+     "task": "Expedited machinery fix (session, not the Batch lane): fix the repeat gate from task #1765 (ticket TRV-20261231-00040) in app/lib/TaskCall.php; run tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py and tools/support-step5-tests/build_job_cannot.php; release through send.py and record it on this ticket. Files: app/lib/TaskCall.php, tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3601-270101212838"
   }
  ]
 }
