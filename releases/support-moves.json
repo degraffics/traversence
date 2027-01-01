@@ -23736,6 +23736,26 @@
    "run": "53060734872",
    "evidence": "Actions run 53060734872 started (call st-1657-270101001508)",
    "session": "st-1657-270101001508"
+  },
+  {
+   "n": 1776,
+   "task": 1657,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet thread. The open question (2026-12-30 23:28, a mis-named start on #326 blocking the session manager's gate records) is a different fault from this ticket's Done-when (a no-ticket PR is merged on its Go or told once). This ticket's work is built in PR #3084 (head e3fed4e3dbf4) with test_no_ticket_is_told_once_per_head_and_names_what_to_add, and Release & QA recorded Go on that head (2026-12-31 15:21). Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The support_move.py start-session refusal and void-by-correction is a separate machinery fix and gets its own ticket; it is not part of this ticket. This ticket continues to its remaining Diagnose tasks (1145, 1146) and then Verifying on PR #3084, which has a recorded Release & QA Go. #326 is unblocked meanwhile by a fresh PM session recording its planning gates, as the question itself proposes.",
+     "cite": "thread: Asked 2026-12-30 23:28; Release & QA Result 2026-12-31 15:21; Done-when of this ticket"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I, Project Manager): the #326 start-session problem is a separate machinery fix and will be ticketed on its own. This ticket goes on with PR #3084 (Release & QA Go on head e3fed4e3dbf4)."
+    }
+   ],
+   "session": "st-1657-270101001508"
   }
  ]
 }
