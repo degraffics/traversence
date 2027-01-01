@@ -51429,6 +51429,21 @@
    "key": "sm-agent-job-split",
    "context_k": 185,
    "at": "2027-01-01T15:58:57Z"
+  },
+  {
+   "n": 3847,
+   "task": 2146,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket, the job's CANNOT text, tools/batch/release_job.py and the test. Two causes. (1) The release job for #2122 was given neither tools/release-gate-tests/test_markdelivery_migration.php nor app/lib/ReleaseWatch.php, so per release_job.py's SYSTEM rule it answered CANNOT (whole-file output impossible); the retry had the same inputs. (2) The underlying test defect is real: running 'php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP' gives FAIL 'no migration still marked' and a warning: eval'd ReleaseWatch.php line 379 does require_once __DIR__.'/DocsRepo.php', and __DIR__ is the tests folder (DocsRepo.php is absent there), because the test strips only the Database.php/Releases.php requires. Fix: in the test, also str_replace the DocsRepo require_once out of $src (the inline DocsRepo stub already exists), so it is self-contained. Next for the fix: rerun #2122 with both files named in the job's files list.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: job #2122 got neither the test file nor app/lib/ReleaseWatch.php, so it answered CANNOT (by release_job.py design). Test defect: eval of ReleaseWatch.php line 379 requires __DIR__/DocsRepo.php, missing in tools/release-gate-tests; the test should strip that require_once like it does Database/Releases (inline DocsRepo stub exists). Re-run #2122 with both files attached."
+    }
+   ],
+   "session": "st-2146-270101155727"
   }
  ]
 }
