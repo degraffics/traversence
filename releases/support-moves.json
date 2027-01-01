@@ -68196,6 +68196,28 @@
    "run": "53218319610",
    "evidence": "Actions run 53218319610 started (call st-3727-270101234601)",
    "session": "st-3727-270101234601"
+  },
+  {
+   "n": 5027,
+   "task": 3717,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: task #3707 (Fix the cause, Release B of the CTO ruling, moves 4747/4750/4758) stopped because the size-capped Batch build job cannot be given or write SupportRun.php and SupportQueue.php; an identical re-run gets the same No-go. Jason's direction (move 4735) already sets this: machinery fixes bypass the queue hold limit but follow the process; 0184 \u00a78 names expedited machinery fixes as the one work that may bypass site functions. So no new Founder ruling is needed; this is routing, within R0/R20.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Release B (ticket-held place) is built by an expedited machinery builder session, not the size-capped Batch build job, under 0184 \u00a78, with the design in handoffs/sm-queue-six-tickets-B.md (PR 3185) and the CTO rulings 4747/4750/4758, after Release A (PR 3184; CTO Tier 4 blocker: Undo of merge must stick, see handoff handoffs/644-release-a-handoff.md) is live. Gates planning, design, build and Tier 4 stay; the Release & QA gap on nextInLine (startable paid task predicate; no pre-grant to code-settled or AI_HELD tickets) is fixed in the build. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R20; Jason move 4735"
+    },
+    {
+     "type": "task_add",
+     "task": "Build Release B (ticket-held place) from handoffs/sm-queue-six-tickets-B.md in a machinery builder session with SupportRun.php and SupportQueue.php given whole, after Release A is live; fix the nextInLine predicate gap; one release, gated.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3717-270101234214"
   }
  ]
 }
