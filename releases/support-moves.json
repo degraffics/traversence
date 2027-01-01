@@ -25422,6 +25422,23 @@
    "run": "53069479692",
    "evidence": "Actions run 53069479692 started (call st-693-270101013016)",
    "session": "st-693-270101013016"
+  },
+  {
+   "n": 1899,
+   "task": 693,
+   "ticket": 160,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread: raised by the site's own code (release-job-2266), so channel System and category Alert (0184 \u00a71); area config/releases (the releases component). The cause in the request is a generated release job that named its test tools/release-gate-tests/markdelivery-migration.php, not tools/<area>-tests/test_<name>.php; that path is not in the repo, and tools/batch/release_job.py's SYSTEM prompt already states the test-path rule. Fields confirmed: priority 3 (a single unsent non-live batch job, no live harm), tier 1 (routine, reversible). Task #691 flagged possible duplicates (00106, 00129, 00131, 00133, 00135); a merge is for Related tickets.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The job for ticket #2266 is requested again with its test at tools/<area>-tests/test_<name>.php and send.py accepts it, or the ticket is merged into its duplicate.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt; ticket request"
+    }
+   ],
+   "session": "st-693-270101013016"
   }
  ]
 }
