@@ -66575,6 +66575,16 @@
    "evidence": "Cause: the old R24 no_dialogs check in rules_check.py was a regex over raw text, so it matched confirm(/alert(/prompt( inside string literals and prose (AiClient find_settle 'couldn't confirm (waiting\u2026', Thresholds 'Tier 4 to confirm (#628)'). Fix already in main: rules_check.py:163-170 calls rules_dialogs.find (JS/HTML/PHP lexer; PR #3065 merged as c0b7c722, f43b8e2 adds the one-line <script> case). Verified: python3 tools/rules-tests/test_rules_dialogs.py -> Ran 15 tests, OK (AiClient and Thresholds strings pass, real dialog calls refused). Done-when appears met; nothing left to build, so Verifying/close is next.",
    "actions": [],
    "session": "st-1471-270101220304"
+  },
+  {
+   "n": 4905,
+   "task": 3659,
+   "ticket": 644,
+   "event": "started",
+   "call": "st-3659-270101220711",
+   "run": "53206898361",
+   "evidence": "Actions run 53206898361 started (call st-3659-270101220711)",
+   "session": "st-3659-270101220711"
   }
  ]
 }
