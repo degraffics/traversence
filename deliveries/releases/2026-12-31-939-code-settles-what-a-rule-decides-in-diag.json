@@ -1,0 +1,54 @@
+{
+    "id": 939,
+    "title": "Code settles what a rule decides in Diagnosing: duplicate machine alerts merged, cleared stuck-task alerts closed, already-set machine and session questions clo",
+    "why": "Support #407 (move 1655, the CTO's builder; start move 1664). At 23:10 UTC Diagnosing held 339 of the open tickets (Issue 242, Request 70, Alert 27), and its tasks took the six run places. 0184 §2 lets a ticket leave Diagnosing as a duplicate or already set, closed with its reason; R0 says code does what code can. New app/lib/SupportSettle.php: (1) a System ticket whose subject and request match another open System ticket's word for word (same area, category and visibility; dates and times aside) is merged into the oldest, through SupportQueue::merge, with an Undo line on the kept ticket that runs unmerge; (2) 'A support task is stuck' (system:stuck-task-N) is closed once task N is no longer No-go, is gone, or its ticket is closed or merged, by the new code-only event closed_cleared, its reason naming the record read; (3) a System, Agent or Audit Question whose Diagnostic ADR check by code answered 'set' with sources is closed_set, citing them. Every close has an Undo on its line: settle_undone, a new code-only event, Closed back to Diagnosing. A ticket with a Running task, a restricted ticket paired with a staff one, a ticket others are merged into, and Founder, staff and member questions are never settled. The event comes first (R38): SupportRun's Diagnostic task settles its ticket before diagnose and again on a No-go, marks the task Done with what was settled, and sends nothing. SupportQueue::tick's catch-up sweeps 60 of the tickets a rule can reach (channel System, or a staff Question from System, Agent or Audit; never a Work-queue import) before SupportRun::sweep, past a kept cursor that wraps (support_settle_backup, made by code, safe twice), so tickets that stay never starve an older alert, so no run goes out for a settled one, and reports 'settled'. SupportQueue: TRANSITIONS, EVENT_WORDS, REASON_REQUIRED, CODE_ONLY (a person's or agent's move of either event is refused), closed_reason. SupportRun::undo takes settle_merge and settle_close. FAQ: 0170-support-settled-by-code. The decision note is 0184 §2's note of 2026-12-31 on this PR. No spend (R36): only $0 code paths, and no run starts. Rework after the gates' No-gos (support moves 1706, 1717; builder session_01CXLi5k2mmMREVb19shekwF, start move 1738), in the shape release 2's rule 4 was built in: every move is one transaction in which the ticket's tasks are locked and re-read (SELECT ... FOR UPDATE: none Running) and its Undo line is written; a task that started since the read stops the move, and a failed line rolls the move back (SupportQueue::merge takes a callback run inside its transaction; a close runs apply inside the settle's own transaction, then after()). Every file in the zip is claimed with checkout.py (SupportQueue.php::TRANSITIONS, EVENT_WORDS, REASON_REQUIRED, tick, apply, merge --change; CODE_ONLY --add; SupportRun.php::startTask, undo --change; settled --add; SupportSettle.php and the FAQ --add). staging-tables.php: support_settle_backup is each site's own (OWN), never carried (R14). Rework r2 (Release & QA's No-go, move 1770): a task sent to its session and not yet started (Queued with a call id, SupportRun::SENT) is busy too, in the sweep's read, one()'s check and the in-transaction re-check (SupportSettle::BUSY_SQL); the event path's Diagnostic task is marked Done inside the move's transaction (one()'s $inside callback); SupportQueue.php and staging-tables.php carry whole-file change claims for their top-level changes.",
+    "proposals": "",
+    "zip": "sq-settle-407.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0170-support-settled-by-code.md": {
+            "sha": "5b4c9946331ddb460010afcfa6371d67fe9952434d84b919640bab414b597edb",
+            "size": 1866,
+            "live_was": null
+        },
+        "app/lib/SupportSettle.php": {
+            "sha": "d3859a93065a4e31324fab8f153d41380350cde6a75e0461c7bfd3ef69a3d37c",
+            "size": 21018,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "48c000c3db0d10e097a80647034da355ea71bd1e6e325f8433d1c75d46d28197",
+            "size": 278231,
+            "live_was": "4775d3f068f6ed08ac2e21f96c42ccbe254da1c807cfb1b7a78304cb9740adf7"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "68ea928beca7884bc4ac430d3610f187fa350bc16eb87ab603c70126475497a1",
+            "size": 272737,
+            "live_was": "b7a3ead46da04c0c51a2ddb59cda29681180c29acacc5d2739c12917519ff82a"
+        },
+        "app/lib/staging-tables.php": {
+            "sha": "717c315eeb37487ce4508a0397cfbfbd8bebc9ec9a72a23edbfb39530d95b3ef",
+            "size": 38979,
+            "live_was": "b07e8a49f29301c25b85e4e9a8d74f6d01eafdabf9b12f483bc689e130427076"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T00:34:08+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-settle-407.zip: 5 files."
+        }
+    ]
+}
