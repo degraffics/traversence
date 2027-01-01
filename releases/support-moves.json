@@ -41178,6 +41178,22 @@
    "evidence": "Sent and merged by code (release-send): PR #3140 nations-guard-510.zip (sha256 84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3): nations-guard-510.zip is in main (62082cf89, PR #3140), run https://github.com/degraffics/traversence/actions/runs/53117107408.",
    "ticket": 510,
    "at": "2027-01-01T09:15:43Z"
+  },
+  {
+   "n": 3099,
+   "task": 2599,
+   "ticket": 425,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix. Read tools/batch/release_job.py: SYSTEM prompt's last line tells the job to answer 'CANNOT: <why>' when the sources are not enough; task #1720 read both answers (one-line CANNOT, end_turn) and found the packet described the release-send wait-message fix (release_send.py, manifests.php), not the crawler Open-hubs task, so the refusal was correct and release_job.py is not at fault. Files changed: none. Tests: none needed (no code change). Fix = a data fix on the OTHER ticket: re-scope task #1695 on TRV-20261226-00092 with the crawler hub-assignment source files as --files and its own plan, then re-run it from that ticket; the retry must not resend the old packet. Duplicate list (#1719) is unverified similarity and is left to that ticket's owner.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: nothing to change in release_job.py or ReleaseJob; re-scope task #1695 on TRV-20261226-00092 with the crawler hub-assignment files and re-run it there.",
+     "cite": "task #1720 result; tools/batch/release_job.py SYSTEM (CANNOT rule)"
+    }
+   ],
+   "session": "st-2599-270101091211"
   }
  ]
 }
