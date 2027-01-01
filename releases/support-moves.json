@@ -54127,6 +54127,19 @@
     }
    ],
    "session": "st-2752-270101165345"
+  },
+  {
+   "n": 4045,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder: live-read sign-in lockout (incident 16:41). Plan: a 'Sign in (one run at a time)' step: each run waits its turn behind earlier live-read runs' sign-in steps (GitHub API, run id order; no job concurrency, so nothing pending is cancelled: CTO 3533 kept), signs in once and keeps the browser state on the runner for the read step; check-kit's staffIn stops on the site's 'Too many tries' answer and names its wait; the sign-in waits it out with bounded back-off, else CHECK FAIL sign-in throttled. Test: test_live_read_concurrency.py.",
+   "role": "Builder",
+   "session": "session_01CXLi5iDyAPPVDJpMGSsnPd",
+   "links": [],
+   "evidence": "Builder: live-read sign-in lockout (incident 16:41). Plan: a 'Sign in (one run at a time)' step: each run waits its turn behind earlier live-read runs' sign-in steps (GitHub API, run id order; no job concurrency, so nothing pending is cancelled: CTO 3533 kept), signs in once and keeps the browser state on the runner for the read step; check-kit's staffIn stops on the site's 'Too many tries' answer and names its wait; the sign-in waits it out with bounded back-off, else CHECK FAIL sign-in throttled. Test: test_live_read_concurrency.py.",
+   "key": "sm-liveread-concurrency",
+   "context_k": 60,
+   "at": "2027-01-01T16:57:59Z"
   }
  ]
 }
