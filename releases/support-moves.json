@@ -45398,6 +45398,39 @@
    "key": "sm-records-off-main",
    "context_k": 115,
    "at": "2027-01-01T10:50:12Z"
+  },
+  {
+   "n": 3406,
+   "task": 2744,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran the fix in a scratch copy: the str_replace strip list is on line 12 of tools/release-gate-tests/test_markdelivery_migration.php (line 14 is eval($src)), not line 14 as the ticket and task #819 say. That mismatch is why the build job answered CANNOT twice. With the DocsRepo.php require_once added on line 12, php test_markdelivery_migration.php \"$SITE_APP\" prints ok for all 5 checks (mirrored + migration marked live, all three live:true, mismatch stays pending, migrations only not marked, no migration still marked) and exits 0. Unchanged file fails 2 (FAIL mirrored + migration marked live, FAIL all three live:true). No site file changes.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/release-gate-tests/test_markdelivery_migration.php has \"require_once __DIR__ . '/DocsRepo.php';\" in the str_replace strip list on line 12 (the list is on line 12; line 14 is eval; no other line changed, no site file changed), and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints ok for all 5 checks and exits 0 (it prints 2 FAIL today).",
+     "cite": "scratch run of the test, this task"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the build failed because the task said line 14 but the strip list is on line 12. Re-run the build with the line corrected; no site file changes.",
+     "cite": "test run, task #2744"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2197,
+     "reason": "it named line 14; the strip list is on line 12, so the job answered CANNOT; replaced by a corrected task"
+    },
+    {
+     "type": "task_add",
+     "task": "Build: in tools/release-gate-tests/test_markdelivery_migration.php add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list on line 12 (the line that strips the Database.php and Releases.php requires; line 14 is eval). Return the whole file with only that change; then php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print ok on all 5 checks.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2744-270101104635"
   }
  ]
 }
