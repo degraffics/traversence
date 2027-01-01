@@ -36662,6 +36662,21 @@
     }
    ],
    "session": "st-2356-270101073342"
+  },
+  {
+   "n": 2768,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-489 r2b (PR #3135 head 8c26a52; zip sha256 398aba4c matches). This replaces 2745 on 1fe10aa4. Diff against 1fe10aa4: Nations.php and SearchIndex.php only, plus release.json; php -l is clean. (1) The walk retries: failed ids are kept in search_index_state (nations_walk1_failed_ids) and tried first on each run. 'done' is set only when the page came back short, nothing failed and none are left. At WALK_MAX_FAILED (50) it stops before the page, so the cursor never passes a listing that was neither held nor kept. One ticket a run under the stable id 'nations-walk' replaces one per listing (FAILURE-IS-A-TICKET, no flood). (2) An undone hold is never held again: guardEntity returns early for an undone raw point, ON DUPLICATE no longer clears undone_at, and SearchIndex shows an undone point as stored. That answers 2745's note: a person's Undo now stands. Advisory, not blocking, for the Guard: because search now honours an Undo, undoSource(Nations::WALK) used as a rollback puts the walk's raw points back on every page and in search (R33). Run it only on the Guard's recorded call, and the Undo button should say so. Still open from 2689: (3) cache the rings in Nations::at, and the TrustScore\u2192CrawlerIngest write path once #455 frees CrawlerIngest.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-489 r2b (PR #3135 head 8c26a52; zip sha256 398aba4c matches). This replaces 2745 on 1fe10aa4. Diff against 1fe10aa4: Nations.php and SearchIndex.php only, plus release.json; php -l is clean. (1) The walk retries: failed ids are kept in search_index_state (nations_walk1_failed_ids) and tried first on each run. 'done' is set only when the page came back short, nothing failed and none are left. At WALK_MAX_FAILED (50) it stops before the page, so the cursor never passes a listing that was neither held nor kept. One ticket a run under the stable id 'nations-walk' replaces one per listing (FAILURE-IS-A-TICKET, no flood). (2) An undone hold is never held again: guardEntity returns early for an undone raw point, ON DUPLICATE no longer clears undone_at, and SearchIndex shows an undone point as stored. That answers 2745's note: a person's Undo now stands. Advisory, not blocking, for the Guard: because search now honours an Undo, undoSource(Nations::WALK) used as a rollback puts the walk's raw points back on every page and in search (R33). Run it only on the Guard's recorded call, and the Undo button should say so. Still open from 2689: (3) cache the rings in Nations::at, and the TrustScore\u2192CrawlerIngest write path once #455 frees CrawlerIngest.",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "398aba4c8e7d53c446b651f22d7ddda511f8fa430f65279a47d2b9f1fc8f75e2",
+   "at": "2027-01-01T07:37:01Z"
   }
  ]
 }
