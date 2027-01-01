@@ -56844,6 +56844,29 @@
    "run": "53178125827",
    "evidence": "Actions run 53178125827 started (call st-3287-270101180806)",
    "session": "st-3287-270101180806"
+  },
+  {
+   "n": 4252,
+   "task": 3285,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan for re-scoping task #2455 (TRV-20261230-00054); read packet, support_move.py, release_job.py, 0184. Checked: add_record is support_move.py:409 and cmd_land is release_send.py:1293 (both Python machinery, not site files); SupportIntake.php is not in this repo (only copies under handoffs/), it lives on the live mirror; no tools/workflow-tests/test_release_r* exists yet. PLAN: (1) Withdraw the release-job run of #2455 on the Python files; do not re-run ReleaseJob there (it builds PHP site files only; CLAUDE.md R0, 0184 s8). (2) Task A, machinery fix by a session (expedited, exempt from the site lane): tools/page-audit/support_move.py add_record refuses a session's hand-written release record (kind release without release_send's marker), and tools/page-audit/release_send.py cmd_land writes the release record exactly once (skip if a record for that key/sha exists). Test: new tools/workflow-tests/test_release_record_once.py, run python3 tools/workflow-tests/test_release_record_once.py, cite PASS/FAIL; also rerun tools/support-step5-tests/test_context_guard.py so add_record's other refusals still pass. (3) Task B, separate site release for app/lib/SupportIntake.php (take the newest live copy from traverse-3way-sync sync-app/, then send.py), test with php tools/<x>-tests/<t>.php \"$SITE_APP\". Done-when is already set on the ticket and matches.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Machinery fix: support_move.py add_record refuses a hand-written release record; release_send.py cmd_land writes it once; test tools/workflow-tests/test_release_record_once.py plus test_context_guard.py",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "Site release: SupportIntake.php part of #2455 (from the newest live copy of sync-app/lib/SupportIntake.php), with its PHP test",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3285-270101180437"
   }
  ]
 }
