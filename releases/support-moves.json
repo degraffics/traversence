@@ -35440,6 +35440,23 @@
     }
    ],
    "session": "st-2321-270101065958"
+  },
+  {
+   "n": 2677,
+   "task": 2322,
+   "ticket": 299,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix). Cause (task 1163/1880): moves 498 (PM closing a duplicate), 927 (session manager: PR merged), 1401/2025/2083 (CTO: hand-offs, PR merged) are non-Builder 'end' records typed by sessions; SiteShare::isBuild exempts only Builder-role end records, so afterMoves (site/app/lib/SiteShare.php:227) flags each, and SiteShare::stepKind gives key site-share-support-record-end. Three kinds of 'end' are site facts: (a) a ticket closes/merges/pends (SupportSettle::close, SupportQueue::merge, SupportQueue::apply); (b) a release goes Live and claims return (ReleaseWatch::onLive/supportOnLive, site/app/lib/ReleaseWatch.php:214/236); (c) a PR merges into main (already seen by the site's git sync). Changes: 1) SupportQueue::apply / SupportSettle::close: on the ticket's close, merge or pend events, write the ticket's 'end' thread record by code (agent 'the system', role of the owning task, cite the closing event and its ADR/duplicate link) via QueueDispatch::record($pdo,$id,QueueDispatch::BY,'end',...). 2) ReleaseWatch::supportOnLive: after the byte-check, record 'end' by code naming release, sync sha and claims returned. 3) QueueDispatch hand-off: when the guard rail (R6, >200k context) or stall sweeps end a session, the existing 'end' by QueueDispatch::BY already covers it; add the session's hand-off file pointer from build-requests.json so a session needs only commit its handoffs/ file, not a record. 4) support_move.py: a 'record end' by a non-Builder role is answered 'the site records this itself' (refused with the cause) after 1-3 are live, so the by-hand path stops at the source (R8: send.py refusals fixed at the cause). 5) SiteShare unchanged (measure stays honest). Tests: extend tools/support-step5-tests/test_site_share.php (a code-written 'end' is not flagged; a non-Builder session 'end' still is) and add tools/support-step5-tests/test_end_by_code.php (ticket Resolved/Closed/merged/Pending each yields exactly one code 'end' line; twice-safe; Undo of the close leaves no stale end; release Live writes one end naming the sync sha). Run: php tools/support-step5-tests/test_site_share.php \"$SITE_APP\". Done-when for the ticket: each of the five moves' cases (duplicate close, PR merged, hand-off, release live) ends with a code-written end record and no new site-share-support-record-end flag. Not run here: no tests executed in this planning step; live code read only from site/app/lib in the repo.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The site writes the ticket end record by code on close, merge, pend and release Live (SupportQueue::apply, SupportSettle::close, ReleaseWatch::supportOnLive); tools/support-step5-tests/test_end_by_code.php and test_site_share.php PASS; no new site-share-support-record-end flag for those cases.",
+     "cite": "decisions/0184 \u00a78 (move 22459); task #1880 cause found"
+    }
+   ],
+   "session": "st-2322-270101070034"
   }
  ]
 }
