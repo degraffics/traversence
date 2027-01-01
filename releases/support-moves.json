@@ -33200,6 +33200,23 @@
    "evidence": "Not done. This session cannot open the live admin at https://traversence.com/admin/explore/place_guides, and R7 allows live-site actions only on Jason's call. The packet and its one named file (decisions/0164) hold no text of place_guides town:228 or town:227, so there is nothing to compare by hand. R3/0164 bars code or a session from merging or editing a person's words. I did not close or merge siblings TRV-20261230-00029 to 00033: the thread has not shown them to be the same pair (the Project Manager's decision of 2027-01-01 05:50 said so). Needed: an editor with admin access compares the two guides, or the packet carries both guides' text.",
    "actions": [],
    "session": "st-2114-270101055654"
+  },
+  {
+   "n": 2514,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-main-tests, PR #3127 head aa6cd5fc (two test files, no zip, no product code). Nothing was weakened or skipped. test_gate_tooling.py: the map fixture is written into a scratch docs tree (a temp dir with every top-level entry but handoffs/ and .git linked to this checkout, send.DOCS pointed at it and restored by addCleanup). It's no longer in this checkout's handoffs/. The assertions are the same, word for word: the No-go naming 'gone', the placement map passing, 'isn't a file', MAP_RULE. The temp dir is removed even when an assertion fails. 23 passed, the same count as main. The one skipTest ('no live mirror here', line 173) was already on main. test_runs_to_support.py: on main, 5 of 15 fail, each with 'refused: a builder passes its context \u2026 (R6, support move 1158)'. The fixture's add_record and add_run_record calls now pass context=40, as a real builder must; the tool's refusal isn't loosened, and no assertion changed. 15 of 15 pass. Neither file has a new skip or xfail, and no assertion line was removed except the two re-indented out of the old try block, kept as they were.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3127"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-main-tests, PR #3127 head aa6cd5fc (two test files, no zip, no product code). Nothing was weakened or skipped. test_gate_tooling.py: the map fixture is written into a scratch docs tree (a temp dir with every top-level entry but handoffs/ and .git linked to this checkout, send.DOCS pointed at it and restored by addCleanup). It's no longer in this checkout's handoffs/. The assertions are the same, word for word: the No-go naming 'gone', the placement map passing, 'isn't a file', MAP_RULE. The temp dir is removed even when an assertion fails. 23 passed, the same count as main. The one skipTest ('no live mirror here', line 173) was already on main. test_runs_to_support.py: on main, 5 of 15 fail, each with 'refused: a builder passes its context \u2026 (R6, support move 1158)'. The fixture's add_record and add_run_record calls now pass context=40, as a real builder must; the tool's refusal isn't loosened, and no assertion changed. 15 of 15 pass. Neither file has a new skip or xfail, and no assertion line was removed except the two re-indented out of the old try block, kept as they were.",
+   "ticket": 392,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "aa6cd5fc6be6557fc03e20997c547db085855aaa",
+   "at": "2027-01-01T05:59:40Z"
   }
  ]
 }
