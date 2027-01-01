@@ -32491,6 +32491,32 @@
    "evidence": "Plan. Scope: no code, setting or migration change. The ticket is a data-review item: the town merge (run 1) kept both Tucson guides on purpose (0164 R2, R4: code never merges or edits a person's words). Files changed: none. Tests: none to run, since nothing in code changes. Tasks #1863 and #1453 show the two guides' words exist only in the live database. The job's test DB (lv_main) has no place_guides table, and the packet carries none. Task #1863 (compare by hand) therefore can't be done by a session. It is an Editor's job at /admin/explore/place_guides on the live site. Done-when is unchanged: an Editor compares town:228 and town:225, keeps what is worth keeping by hand, and the ticket records which was kept. Undo of run 1 (cluster-tools.php?view=places#replace) stays available and is not needed. Next step: #1863 stays open for the Editor on the site, and a session does not retry it.",
    "actions": [],
    "session": "st-2099-270101054051"
+  },
+  {
+   "n": 2458,
+   "task": 1928,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 24-line thread, results of tasks 1458-1460 and decisions/0164 (lines 149-153: code never merges or edits a person's words). The two place_guides rows (town:228, town:227) exist by design after Re-place run 1 folded guide town 227 into 228; nothing is broken and nothing waits on it. Undo of run 1 remains available. The No-go on #1458 is only a possible-duplicate flag against sibling tickets 00029-00033 from the same run. Tier III, decided here, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Both Tucson guides stay as they are: the merge is correct, the two rows are not a fault. Code does not merge or edit them; an editor compares them by hand at /admin/explore/place_guides and keeps what is worth keeping. Sibling tickets TRV-20261230-00029 to 00033 from the same run are merged into one hand review or closed as duplicates of it.",
+     "cite": "decisions/0164 (rule book: code never overwrites a person's words)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An editor has compared the two Tucson place guides (town:228 and town:227) by hand at https://traversence.com/admin/explore/place_guides and kept what is worth keeping, or recorded that both stay; sibling duplicate tickets are merged or closed.",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III, CEO): the merge stands; the two guides are by design, not a fault. An editor compares them by hand (0164: code never merges or edits a person's words). The possible duplicates 00029-00033 are siblings of the same run and should be merged here or closed citing this ruling."
+    }
+   ],
+   "session": "st-1928-270101054052"
   }
  ]
 }
