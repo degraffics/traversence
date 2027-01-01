@@ -54058,6 +54058,22 @@
    "run": "53169314885",
    "evidence": "Actions run 53169314885 started (call st-3172-270101165550)",
    "session": "st-3172-270101165550"
+  },
+  {
+   "n": 4040,
+   "task": 3155,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #3140 failed twice with the same CANNOT. The release job was not given the whole current text of tools/release-gate-tests/test_markdelivery_migration.php, and it must output the full file. So the cause is in the job's packet, not the one-line fix. Task #3140 names no files, and task #2197 needed them listed in the job files. Machinery ticket TRV-20270101-00196 is already open for it. It is not a duplicate: this ticket carries the fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Build job lacks the file text: task #3140 names no job files, so the release job cannot output the whole test file. Fix the packet (list tools/release-gate-tests/test_markdelivery_migration.php in the task files; machinery ticket TRV-20270101-00196), then re-run."
+    }
+   ],
+   "session": "st-3155-270101165210"
   }
  ]
 }
