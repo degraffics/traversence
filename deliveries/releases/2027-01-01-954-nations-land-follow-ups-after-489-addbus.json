@@ -1,0 +1,69 @@
+{
+    "id": 954,
+    "title": "Nations' land follow-ups after #489: AddBusiness's ZIP middle and CrawlerIngest's own writes guarded, rings cached, undoHold's command-line Go, the map card's w",
+    "why": "Support #510 (sm-nations-guard-2), from the CTO's advisories on #489 (moves 2689, 2745, 2823), the Privacy & 0066 Guard's Go 2748/2822, R&Q 2833 and move 2766; R33, decisions/0066. (1) AddBusiness::create: a business added with no map pin starts at its ZIP's middle (CrawlerIngest::fallbackCoordinates), a machine's point; on a nation's land it is now held in the insert's own transaction (Nations::guardEntity, source 'add-business:zip-middle') and shows only at a public place near, or none; a failed hold throws and the listing isn't made. A pin the person set is theirs (Geocoder::setPoint with 'owner' or 'staff', unchanged). (2) Nations::at caches decoded rings by the MD5 of their stored JSON (at most 400 shapes; live has 140), so the walk and search no longer decode a shape's rings for every point; a changed shape has a new hash and is read afresh. No DDL inside a transaction (R&Q 3037 block 1, sm-nations-ddl-tx, a live harm since #489): Nations::holdReady ran CREATE TABLE IF NOT EXISTS inside ingest's and intake's transactions, and MariaDB commits the open transaction on any CREATE, so the raw point was committed before its hold and the caller's commit or rollback threw 'no active transaction'. Now holdReady reads the table with a SELECT, creates it only outside a transaction and throws inside one when it's missing (the caller's write rolls back whole); guardNow and AddBusiness make it before opening theirs. (3) CrawlerIngest::upsertEntity guards the point it writes itself (Nations::guardNow, source 'crawler:upsertEntity'), on both the insert (the find's point, or its ZIP's middle from zip_coordinates: TrustScore's geocode-match path) and the unclaimed re-crawl update, so no caller can skip it; api/ingest.php's and IntakeStager's own guards after it are safe twice. (4) Nations::undoHold from the command line, where nothing checks the role string against a person's access, needs the Privacy & 0066 Guard's recorded Go move on the ticket (as undoSource does; goMove), kept on the row with who ran it. (5) Geocoder::write returns the nation when it held a point; locateOne, for a point held and moved onto one of the nation's public places, answers with 'nation', api/locate.php passes it (only with the shown point), and map-view.js's card says the pin was moved to the nation's public place near it, not 'Pin moved to the street address'. (6) /admin/nations.php?held=1 (Local > Nations, linked from its list): the held points, newest first, with the listing, the nation and what it shows, and Undo for each (Nations::undoHold: a ticket, a reason off-land or nation-opens, the Editor who confirmed it and a public https source) and the walk's rollback (Nations::undoSource('walk1') on a ticket); allowed by Nations::undoAllowed, i.e. Access::can('data.nations') for the person signed in; disallowed or a point changed since: greyed with the reason (R14, R23); confirmations through data-confirm (R24); CSRF-checked. FAQ 0500 says it. Not in this release: the owner exemption is a 'Suggest a change to decisions/0066' for the ADR manager (handoffs/510-nations-guard-2/README.md), not code.",
+    "proposals": "",
+    "zip": "nations-guard-510.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md": {
+            "sha": "c15146964647fd3185a4ff6a4469960421eec5cfe2215262910e7d05b619fa91",
+            "size": 902,
+            "live_was": "078dd7eda0a6c968624cdab8c5473d76df372a15578c2debbb2f020d8929e648"
+        },
+        "app/lib/Geocoder.php": {
+            "sha": "c7aeec81707af0d4d3d0a364bceaf3ccb646b69e9038ce2d8e1ed1c01649eded",
+            "size": 26681,
+            "live_was": "5244f8c7e2de3aeac8c736f241f61c9af33f881872c26d6a82dd7e0df37aead1"
+        },
+        "app/lib/AddBusiness.php": {
+            "sha": "2d7a211160affb588cc054c42ce1324e9bad1c15a8382c797ecae21932651d0a",
+            "size": 27501,
+            "live_was": "e6f47c4623e1f8356e7281dc73b1fc88730edf4eed05782eead2f3f9af489483"
+        },
+        "app/lib/CrawlerIngest.php": {
+            "sha": "8b473b20b57f33cf476dbdd14243e3217fc7820024c44e8ef4bd315ca5778dd7",
+            "size": 41349,
+            "live_was": "29281b436a86ce391eefb4238156d8831938254f86d8455a63e08eebad1e7dad"
+        },
+        "app/lib/Nations.php": {
+            "sha": "2b506092d5216c072c2999a50b2e506c7c118130efa15670d39a6b93d62ce295",
+            "size": 40923,
+            "live_was": "26b99746b8768806502b978aaa30781cbdf7290201523c290082e628e1dfba66"
+        },
+        "website/admin/nations.php": {
+            "sha": "07316e3ff5fe8fdb5c0b058704f52e17c66a15d68c08acd75a329ef214770adb",
+            "size": 20023,
+            "live_was": "5eae6dc655d5cb389a26f1a37f936e7559be35631e826dddf50c9cf8d9de36e5"
+        },
+        "website/api/locate.php": {
+            "sha": "fa8feba920b275c3d82dfd4c84c3eea9b1b9b2ba4736616956b968f471d240dc",
+            "size": 1490,
+            "live_was": "07a95326173079bace3018c1764950a63a1ecebfbf87e3219919fe5704974a8c"
+        },
+        "website/js/map-view.js": {
+            "sha": "4c0f8b4225260dfe2bed5d56304402b906049b2efe1a2c42638c44897ed67436",
+            "size": 73379,
+            "live_was": "d236e8715f6b04e75998f14ceea2d873d9244015e041fde7f6178f0d6c4e10a2"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T09:15:30+00:00",
+            "by": 0,
+            "msg": "Uploaded nations-guard-510.zip: 8 files."
+        }
+    ]
+}
