@@ -1,0 +1,39 @@
+{
+    "id": 962,
+    "title": "Code's answer to a pure duplicate reads live's open ADR mark (support #565, sm-dup-answer-live)",
+    "why": "Support #565 (move 3453), from the CTO's diagnosis (move 3451): since release #953 (sq-dup-407f) 'Answered by code' is 0 on live. Live read (numbers and patterns only): 1420 of live's 3329 Diagnostic ADR lines read 'ADR check (Go: open, for the ADR manager at Planning)' with evidence answer 'ask' (SupportQueue::diagnose's mark for an answer code can't settle, which goes on as open since 2026-12-19), but SupportSettle::pureDup took only 'ADR check (Go)' with answer 'open', so condition 1 failed on every such ticket. pureDup now takes both marks, each only with its own answer ('Go' with open, the Planning mark with ask); 'already set' and 'couldn't check' are still not pure. All six conditions of move 2787 are unchanged (family, no person, the one merge with its Undo, Undo final, counted). The FAQ entry names the second mark.",
+    "proposals": "",
+    "zip": "sm-dup-answer-live.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportSettle.php": {
+            "sha": "48d6f9fa8f3b25eac1f42fc32f84afe8c5d573a52d7cc4c80403bbe88423f581",
+            "size": 79636,
+            "live_was": "fd62396434c2a27d426ee2ff0d02f705972c3f9975695fa2e21e3ab6d4951324"
+        },
+        "app/ui/faq/180-work-queue/0185-support-duplicate-answered-by-code.md": {
+            "sha": "84deacfee9a5ec0eba95c0389f445fcdc1b7454d3b9a9af3cf1cdcbbe1475895",
+            "size": 2178,
+            "live_was": "f09587ddcbd19c517ba4770c4d15b62d894ca42b454dc606528df0bedd031b53"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T12:33:16+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-dup-answer-live.zip: 2 files."
+        }
+    ]
+}
