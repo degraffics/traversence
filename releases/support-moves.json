@@ -26620,6 +26620,23 @@
    "evidence": "R&Q's advisory 1996 adds two more to this ticket: command prefixes such as timeout, env, nice, nohup, xargs and sudo hide the command ('timeout 30 git push origin main' passes), and a script fed to bash by '<' isn't read. Unwrap the prefixes before checking.",
    "key": "sm-hook-heredoc-gap",
    "at": "2027-01-01T02:32:43Z"
+  },
+  {
+   "n": 1998,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-places-407c (zip 8e6bc092 verified = PR #3119 head 806e41a2), on live mirror b5afb4c (Sync 01:30). One file: app/lib/DocsRepo.php, +22 lines and nothing removed. now(): when the contents answer for a file is encoding 'none' (over 1 MB) and names a sha, nowBig() reads it by that sha. Otherwise it falls back, as before, to the fresh raw read. nowBig() keeps the bytes in app/storage/docs/<md5(path)>.<sha>.blob (never synced), re-checks a kept copy's git blob hash on every use, and deletes one that doesn't match. It asks the existing blob() (git/blobs, the bytes checked against the sha, needing the key) only when main's sha has moved, and removes the file's older kept copies. Same return to every now() caller (ReleaseWatch, GaugeTasks, BeforeAfter, BatchRun, TaskCall): the bytes, or null on 404. R38: one metadata read per ping while the file is unchanged, and one blob read when it changed. tools/docsrepo-tests/now_big.php: 13 passed, 0 failed with the zip; on live 4 passed, 9 failed. Lint clean, nothing past PHP 8.0. Zip check as the handover's session (session_01CXLi5iCfmg85a7m3YrxdvY), with main's claims: clean. No page, so no map needed. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3119"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-places-407c (zip 8e6bc092 verified = PR #3119 head 806e41a2), on live mirror b5afb4c (Sync 01:30). One file: app/lib/DocsRepo.php, +22 lines and nothing removed. now(): when the contents answer for a file is encoding 'none' (over 1 MB) and names a sha, nowBig() reads it by that sha. Otherwise it falls back, as before, to the fresh raw read. nowBig() keeps the bytes in app/storage/docs/<md5(path)>.<sha>.blob (never synced), re-checks a kept copy's git blob hash on every use, and deletes one that doesn't match. It asks the existing blob() (git/blobs, the bytes checked against the sha, needing the key) only when main's sha has moved, and removes the file's older kept copies. Same return to every now() caller (ReleaseWatch, GaugeTasks, BeforeAfter, BatchRun, TaskCall): the bytes, or null on 404. R38: one metadata read per ping while the file is unchanged, and one blob read when it changed. tools/docsrepo-tests/now_big.php: 13 passed, 0 failed with the zip; on live 4 passed, 9 failed. Lint clean, nothing past PHP 8.0. Zip check as the handover's session (session_01CXLi5iCfmg85a7m3YrxdvY), with main's claims: clean. No page, so no map needed. Not run: send.py --check (refused by the session hook).",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8e6bc0920baba5fc7cf784c9a9a4c91cbd160d4f5aaff9a735fcb020c11372ab",
+   "at": "2027-01-01T02:33:38Z"
   }
  ]
 }
