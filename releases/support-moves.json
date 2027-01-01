@@ -27842,6 +27842,16 @@
    "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1614-261231223443 and ...225007, stop_reason end_turn, 239 and 182 tokens, blank=[]) are one-line 'CANNOT:' replies, which release_job.py's SYSTEM prompt tells the model to give when it lacks enough to build the release. Each says the work already landed in main as PR #3034 and the ticket was closed as a duplicate of sm-work-2334, so nothing is left to release. Each also says the title ('the crawler assigns only Open hubs') doesn't match the body, and the only source it was given was app/admin/manifests.php. The batch lane treats a CANNOT as 'no release', so it was re-sent once and failed the same way. The failure is not in the Batch lane or a blank answer. The packet for #1614 was built for a ticket whose work was already done or merged, and it carried the wrong files. Next: check whether TRV-20261226-00089 is closed or merged as a duplicate. If it is, close this ticket with that citation. If it isn't, re-run #1614 with the crawler hub-assignment source in its files. Not checked: the live state of TRV-20261226-00089, which the packet doesn't include. I ran no site tests, since the task names none.",
    "actions": [],
    "session": "st-1622-270101025447"
+  },
+  {
+   "n": 2095,
+   "task": 1759,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-1759-270101025516",
+   "run": "53078809605",
+   "evidence": "Actions run 53078809605 started (call st-1759-270101025516)",
+   "session": "st-1759-270101025516"
   }
  ]
 }
