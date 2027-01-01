@@ -35697,6 +35697,22 @@
    "verdict": "go",
    "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
    "at": "2027-01-01T07:08:38Z"
+  },
+  {
+   "n": 2697,
+   "task": 1884,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1286's two lines: the ADR check is Go/open (0184 is only a possible source, nothing it sets covers this failure) and the duplicate check only lists possible matches (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) without showing they share this cause, so I don't close as a duplicate or already set. Task #1287 already found the cause: the batch jobs for #1242 (rel-st1242-261229231502 and -261228171637) ended end_turn with a one-line CANNOT, because the job was sent with no source files and a plan about a different change. release_job.py and the Batch lane are not at fault, and a re-send can't fix it. Cause found; the fix is to re-run #1242 on TRV-20261225-00120 once its plan names the real crawler Open-hubs files and they are passed in --files.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1287: the #1242 build job was sent without source files and with a plan/title mismatch, so the model answered CANNOT (no release). release_job.py and the Batch lane work. Re-run #1242 on TRV-20261225-00120 after its plan names the real files and they are passed in --files."
+    }
+   ],
+   "session": "st-1884-270101070622"
   }
  ]
 }
