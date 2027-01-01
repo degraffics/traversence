@@ -35467,6 +35467,16 @@
    "run": "53104100815",
    "evidence": "Actions run 53104100815 started (call st-2323-270101070107)",
    "session": "st-2323-270101070107"
+  },
+  {
+   "n": 2679,
+   "task": 2323,
+   "ticket": 296,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix; no data fix or setting), confirming task #2316. Checked $SITE_APP/lib/SiteShare.php: afterMoves (line ~239) skips only isBuild records (Builder role + start/result/release/end, BUILD_KINDS line 48); stepWords (line 315/323) names every other 'record' move 'recording the ticket's <kind> by hand', which raised this alert. R0 (#1136) makes a role session's start/decision/question/end records on its ticket the mandated route, so they are not a step the site should take. Files and functions: (1) app/lib/SiteShare.php: add SiteShare::isRoleRecord(role, kind, gate): true when role is non-empty, gate is empty and kind is decision or question (start/end for any non-empty role); call it beside isBuild in afterMoves for both the support path (event=record) and the queue path (m.record); gate-verdict records (r.gate set) and empty-role records stay flagged. (2) Matching SQL helpers buildLineSql/buildMoveSql: extend so the site-share counts agree with the exemption. (3) tools/support-step5-tests/test_site_share.php (keeps 7a isBuild at line 142): add 7b (Release & QA decision record and Project Manager question record not flagged), 7c (gate verdict record still flagged), 7d (empty-role decision still flagged); run php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" and cite PASS lines. Gap that stays real (gate verdicts recorded by hand) is a separate ticket, not hidden. Nothing changed on the site by this step.",
+   "actions": [],
+   "session": "st-2323-270101070107"
   }
  ]
 }
