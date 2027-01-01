@@ -25257,6 +25257,32 @@
    "evidence": "CTO tier4 gate done: sq-settle-407b r2 Go, move 1884, on zip 02ad5104 (PR #3115). Nothing of my own changed. Needed: release-send once the ticket's other gates are Go.",
    "ticket": 407,
    "at": "2027-01-01T01:18:45Z"
+  },
+  {
+   "n": 1887,
+   "task": 1714,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. This ticket's Done-when is met on main: PR #3034 (e22048944) plus later fixes. release_send.py reads gates from the support ticket's thread through support_gates.py and checks release.json's ticket. queue.py support_only() refuses gate and session records with a pointer to support_move.py. Re-ran python3 tools/workflow-tests/test_support_only_gates.py just now: Ran 14 tests, OK, including a release gated only on support. Task #1614 ('the crawler assigns only Open hubs') does not belong to this ticket: it is about the crawler, so there was nothing to build and its build job twice ended with no release. Decision (Tier I, mine to make): withdraw #1614 and do not run it again. The ticket was already closed as a duplicate of sm-work-2334 (move 495), and nothing is left to build here. The pm-run/pm-task/run-failures gap stays a follow-up under Work #2334's rolling migration (decisions/0184 s1).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1614,
+     "reason": "Not this ticket's work: the crawler/Open hubs task does not match the Done-when, which is already met on main by PR #3034; the build job produced no release twice."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: the Done-when is met on main (PR #3034 and later fixes; test_support_only_gates 14/14). Task #1614 is withdrawn as unrelated. The remaining pm-run/pm-task/run-failures gap is a follow-up under Work #2334 (0184 s1), not this ticket.",
+     "cite": "decisions/0184 s1; support move 495; tools/workflow-tests/test_support_only_gates.py"
+    },
+    {
+     "type": "move",
+     "event": "Verifying",
+     "reason": "All four Done-when clauses are met on main; the test passes."
+    }
+   ],
+   "session": "st-1714-270101011625"
   }
  ]
 }
