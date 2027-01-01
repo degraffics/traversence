@@ -27308,6 +27308,16 @@
    "evidence": "Read: the ticket's thread, releases/support-moves.json moves 937, 942 and 1393, and handoffs/2534-release/files/SiteShare.php (stepKind/stepWords). Cause: SiteShare flags each session move made with 'support_move.py record <ticket> release' on a ticket that isn't machinery work (0184 \u00a78, move 22459) and keys it as site-share-support-record-release. Moves 937 and 942 (TRV-20261230-00012, area local/listings, PR #3060 r2d) and 1393 (TRV-20261231-00029, area config/workflows, PR #3099 sq-drain-399) are a builder session writing a handover release note (PR number, zip sha256, cause, gates waited for) by hand. Both tickets carry a machinery-fix role note, but their areas aren't alert areas and a session chose them, so they don't count as machinery work and the flag fires. The step the site didn't take: no code records a handover PR's release (zip, sha256, head, gates) on its ticket's thread when the PR is opened or the zip lands in releases/handover/. Fix direction: the site (release watch or handover intake) writes that release line itself; or machinery-fix tickets are classed as machinery work. Not done in this step (diagnose only). Duplicates listed by task 1467 (00093, 00094, 00097, 00010, 00018) are the same step flagged earlier and should be merged via Related tickets.",
    "actions": [],
    "session": "st-1468-270101024648"
+  },
+  {
+   "n": 2054,
+   "task": 1469,
+   "ticket": 368,
+   "event": "started",
+   "call": "st-1469-270101024717",
+   "run": "53077992204",
+   "evidence": "Actions run 53077992204 started (call st-1469-270101024717)",
+   "session": "st-1469-270101024717"
   }
  ]
 }
