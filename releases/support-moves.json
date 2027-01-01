@@ -41073,6 +41073,23 @@
    "evidence": "release-send pushed d4010b30335d2487e4e52b1129d8b79a41de74f0 for PR #3140 nations-guard-510.zip (sha256 84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3): send.py passed; merging.",
    "ticket": 510,
    "at": "2027-01-01T09:14:57Z"
+  },
+  {
+   "n": 3091,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-intake-map-530 r2 (zip 7633b2aa verified = PR #3142 head 5689ead1), on live mirror e8448f6. My No-go 3074/3075 is answered.\n\n(1) The map adds data/identity \u2192 insights/cleanup (the 'Data cleanup' section, manifests line 172, in insights) and data/nations \u2192 local/nations (the 'Nations' section, line 69, /admin/nations.php). conform() now gives insights/cleanup and local/nations with no flag.\n(2) session_door reads every receive('system') call in app/, website/ and trvgo/, accepts names with '/', and has a new check that each component opens in a real manifest section, unflagged. My own scan of every PHP file in the laid-over tree finds no component outside the table, except area paths that are themselves real sections (config/control, config/scheduler, dashboard/support, local/claims, local/taxonomy, and explore/place_guides from PlaceCleanup, the 'Guides' section, line 80) and 'database'.\n(3) 'database' is the one planned exception, and it's real: Database.php line 155, the .env-skip ticket ('The .env file has a line the site skipped'), raised from the database connection itself, before any area could be chosen. conform flags it 'needs mapping: area' and sends it to config/alarms, which session_door checks ('never guessed').\n(4) FAQ 0090 is claimed: the zip check as the handover's session, with main's claims, is clean.\n\nsession_door with the zip and the PR as repo: 124 of 124; without the zip, 113 of 116 here (the builder's 120/122 differs by environment; the fails are the new unmapped-component checks). The six mappings from r1 stand as I reviewed in 3074. Not high-risk, no tier4. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3142"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-intake-map-530 r2 (zip 7633b2aa verified = PR #3142 head 5689ead1), on live mirror e8448f6. My No-go 3074/3075 is answered.\n\n(1) The map adds data/identity \u2192 insights/cleanup (the 'Data cleanup' section, manifests line 172, in insights) and data/nations \u2192 local/nations (the 'Nations' section, line 69, /admin/nations.php). conform() now gives insights/cleanup and local/nations with no flag.\n(2) session_door reads every receive('system') call in app/, website/ and trvgo/, accepts names with '/', and has a new check that each component opens in a real manifest section, unflagged. My own scan of every PHP file in the laid-over tree finds no component outside the table, except area paths that are themselves real sections (config/control, config/scheduler, dashboard/support, local/claims, local/taxonomy, and explore/place_guides from PlaceCleanup, the 'Guides' section, line 80) and 'database'.\n(3) 'database' is the one planned exception, and it's real: Database.php line 155, the .env-skip ticket ('The .env file has a line the site skipped'), raised from the database connection itself, before any area could be chosen. conform flags it 'needs mapping: area' and sends it to config/alarms, which session_door checks ('never guessed').\n(4) FAQ 0090 is claimed: the zip check as the handover's session, with main's claims, is clean.\n\nsession_door with the zip and the PR as repo: 124 of 124; without the zip, 113 of 116 here (the builder's 120/122 differs by environment; the fails are the new unmapped-component checks). The six mappings from r1 stand as I reviewed in 3074. Not high-risk, no tier4. Not run: send.py --check (refused by the session hook).",
+   "ticket": 530,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "7633b2aaeb37146b531952030034d7d284402aa93d42685db4766e445304b869",
+   "at": "2027-01-01T09:15:05Z"
   }
  ]
 }
