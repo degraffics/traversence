@@ -36103,6 +36103,27 @@
    "run": "53105877272",
    "evidence": "Actions run 53105877272 started (call st-2336-270101071754)",
    "session": "st-2336-270101071754"
+  },
+  {
+   "n": 2727,
+   "task": 2336,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no file changes): reconciled #1249's stated cause with its scope. Cause 'crawler assigns only Open hubs' came from a mis-mapped diagnosis (#745); #1249's real scope was support release 7 (SupportQueue.php, support-ticket-console.php, support-reply-drafts.mjs). Both batch answers were designed CANNOT: exits (release_job.py unchanged; covered by tools/releases-tests/test_release_job_cannot.php). Checked releases/support-moves.json move n=1056 (task 1281, ticket 177): release 7's Done-when (support-reply-drafts-test) already got Go 2026-12-26 01:09 (run 51875200859, release #869 live and byte-checked) and #1249 was withdrawn there with a ruling: no re-run. So a re-run with a corrected packet would rebuild live work and the crawler hub-assignment files are not this scope; no packet is built and nothing is resent. Lesson for the system: a build job's packet must supply every file its scope names, and a stated cause that does not match the scope stops the job before it is batched.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1249 on TRV-20261225-00125 is confirmed withdrawn (its work, release 7, already live with Go 2026-12-26 run 51875200859), the cause of the two failed build jobs is recorded (packet lacked the files its scope named; stated cause mismatched scope), and release_job.py is unchanged.",
+     "cite": "releases/support-moves.json n=1056 (task 1281); tasks #1297, #2334, #2337 results; decisions/0184"
+    },
+    {
+     "type": "reply",
+     "body": "Re-run of #1249 not needed: it was withdrawn on TRV-20261225-00125 (ticket 177, move 1056) because release 7 is already live with Go (2026-12-26 01:09, run 51875200859). The crawler Open-hubs cause was a mis-mapped diagnosis. The two build failures were designed CANNOT: exits from an incomplete packet; release_job.py is correct and unchanged."
+    }
+   ],
+   "session": "st-2336-270101071754"
   }
  ]
 }
