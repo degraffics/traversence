@@ -37,6 +37,7 @@ and the portal's routers and endpoints, the sitemap) are live like any other.*
 | `/our-approach.php` | Our approach to linking, in plain words | 0050, 0051, 0052 | Live |
 | `/join.php?i=` | An invite link: remembers it and sends the person to sign up | 0047 | Live |
 | `/claim.php?listing=` | Claim a listing: email code (Managed by owner), text code to the Verify number (✓ Verified), other ways, other locations, plan. `&dispute=1` questions a listing's owner; `?new=1` adds a business (to Review); `&mode=contribute` suggests details | 0070, 0062 | Live |
+| `/claim/` (`claim/index.php`) | The clean address for claiming a business: `/claim` and `/claim/` send a 301 to `/claim.php` with the query kept (`?listing=`, `?new=1` …), as `/experiences/` and `/journeys/` do; a redirect, not a second claim page (support #330, clean-claim-url) | 0070 | Live (release #928, `deliveries/releases/2026-12-31-928-clean-claim-url.json`) |
 | `/vendor.php?v=` | A vendor's own page: all their work orders, each opening its full work order (`/wo.php?w=`); private links, 30 days, then Request a new link (emailed) | 0101, 0150 | Live |
 | `/wo.php?w=` | One work order for its vendor: items, specs, ship-to, files, their status buttons; 30 days, then Request a new link | 0101, 0150 | Live |
 | `/shop/` | The Traversence Shop: what we sell, shown for who's looking (a member, the business you're acting as, a guest); plans and packs pay on the Plans page, GO Codes in the cart | 0154 | Built (channel-shop-earned zip) |
