@@ -37211,6 +37211,22 @@
    "run": "53109208547",
    "evidence": "Actions run 53109208547 started (call st-2378-270101075015)",
    "session": "st-2378-270101075015"
+  },
+  {
+   "n": 2810,
+   "task": 2378,
+   "ticket": 368,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: the ADR check is Go (already set: decisions/0184 \u00a78, move 22459); the duplicate check only says 'possible duplicate' of 00093/00094/00097/00010/00018, which is unverified and the same flag firing on other tickets, so I don't close it as a duplicate. Task #1468 already read the cause: SiteShare flags each 'support_move.py record <ticket> release' session move (moves 937, 942, 1393) made on a non-machinery ticket. The step the site didn't take is recording a handover PR's release (zip, sha256, head, gates) on its ticket. Cause found; the fix is code (release watch or handover intake writes that line, or machinery-fix tickets count as machinery work). Related tickets can be merged later.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1468 read the cause: no code records a handover PR release on its ticket, so sessions do it by hand and SiteShare flags it (0184 \u00a78, move 22459). Fix: the site writes the release line itself, or machinery-fix tickets are classed as machinery work."
+    }
+   ],
+   "session": "st-2378-270101075015"
   }
  ]
 }
