@@ -37558,6 +37558,16 @@
    "evidence": "Code fix (no data fix, no setting). Read: thread (89 lines), 0184 \u00a78, site/app/lib/SiteShare.php (afterMoves, stepKind, stepWords, isBuild), SupportRun.php (result move ~2940-2975). Cause: the alert 'site-share-support-record-question' is raised by SiteShare::afterMoves whenever a session's support move is event=record kind=question (stepWords: \"recording the ticket's question by hand\"). The site already writes the question itself when a task result has outcome=question (SupportRun result path: evidence line + applyActions 'question'), so a session's extra hand-record of the same question is a duplicate step the site took, yet still counts against the site's share. Plan: (1) lib/SiteShare.php afterMoves: after the isBuild skip, skip a support 'record' move of kind 'question' when the same session id has a result move with outcome=question on that ticket (the site recorded it); a question record with no such result still flags, since that is a real hand step. (2) lib/SupportRun.php result path: no change to behaviour; its question thread line already carries the asked owner and question. (3) ui/faq/180-work-queue/0140-support-ticket-site-share.md: one sentence that a question a session asks through a task result is the site's own record, not counted (R16). (4) Tests in tools/support-step5-tests/test_site_share.php: PASS when record/question + same-session result(question) is not flagged; PASS when a lone record/question still opens site-share-support-record-question; PASS existing cases unchanged; run php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" and site_share_display.php. Possible duplicates TRV-20261226-00093/-00094/-00097, TRV-20261230-00010/-00021 stay for the Operations and Reconciliation Manager to merge from Related tickets (ruling on thread, task #2432). Nothing was run yet: this is the plan; the build follows on its own ticket.",
    "actions": [],
    "session": "st-2442-270101075424"
+  },
+  {
+   "n": 2836,
+   "task": 1873,
+   "ticket": 205,
+   "event": "started",
+   "call": "st-1873-270101075503",
+   "run": "53109683397",
+   "evidence": "Actions run 53109683397 started (call st-1873-270101075503)",
+   "session": "st-1873-270101075503"
   }
  ]
 }
