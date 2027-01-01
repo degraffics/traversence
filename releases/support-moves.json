@@ -29826,6 +29826,16 @@
    "run": "53083346067",
    "evidence": "Actions run 53083346067 started (call st-1866-270101033823)",
    "session": "st-1866-270101033823"
+  },
+  {
+   "n": 2248,
+   "task": 1866,
+   "ticket": 362,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not done. The task needs the words of the two live guides (place_guides town:228 kept, town:224 folded) so they can be compared and the better text kept. Those words exist only in the live database, behind /admin/explore/place_guides. Read packet: it holds the ticket thread and ADR 0164, not the guide text. This job has no live access. Its test MariaDB (lv_main) is not live data, so it can't stand in for the guides. R7 allows live data only through the test accounts and live-read.yml. Nothing was compared, edited or merged. ADR 0164 still holds: code never merges or edits a person's words. Next step: a live-read.yml run for the admin/explore/place_guides pages of both guides, read with live_read_words.py, or a by-hand review on the site. Then this task can be re-run with the texts.",
+   "actions": [],
+   "session": "st-1866-270101033823"
   }
  ]
 }
