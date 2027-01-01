@@ -23813,6 +23813,21 @@
    "verdict": "notpage",
    "sha": "0843c50a197f9a7a71adbe0ffaa5a443f1233f6ad428a89afac4757611788bb8",
    "at": "2027-01-01T00:19:57Z"
+  },
+  {
+   "n": 1781,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sq-settle-407 at zip 0843c50a (PR #3108 head 7a708756; sha256 matches). This replaces my Go 1765 on 346ea300. Diff against 346ea300: SupportSettle.php and SupportRun.php, plus release.json; SupportQueue.php is byte-identical. (1) Busy is now BUSY_SQL: Running, or Queued with a call_id (sent but not yet started), the same test SupportRun's in-flight count uses. It is used alike in running(), in stillFree() under FOR UPDATE, and in candidates()' NOT EXISTS, which closes Release & QA's 1770 finding. (2) one() takes an $inside callback that runs in the move's transaction after the Undo line, in both the merge's $within and close(). SupportRun::settled marks its Diagnostic task Done there, so the move, the Undo line and the task's Done commit or roll back together. A throw rolls all three back. The UPDATE keeps its status IN ('Queued','No-go') guard. php -l is clean. Tests per the builder's move 1778; I didn't rerun them (no MariaDB here). The 0184 \u00a72 note (PR #3110) already describes this; no change is needed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sq-settle-407 at zip 0843c50a (PR #3108 head 7a708756; sha256 matches). This replaces my Go 1765 on 346ea300. Diff against 346ea300: SupportSettle.php and SupportRun.php, plus release.json; SupportQueue.php is byte-identical. (1) Busy is now BUSY_SQL: Running, or Queued with a call_id (sent but not yet started), the same test SupportRun's in-flight count uses. It is used alike in running(), in stillFree() under FOR UPDATE, and in candidates()' NOT EXISTS, which closes Release & QA's 1770 finding. (2) one() takes an $inside callback that runs in the move's transaction after the Undo line, in both the merge's $within and close(). SupportRun::settled marks its Diagnostic task Done there, so the move, the Undo line and the task's Done commit or roll back together. A throw rolls all three back. The UPDATE keeps its status IN ('Queued','No-go') guard. php -l is clean. Tests per the builder's move 1778; I didn't rerun them (no MariaDB here). The 0184 \u00a72 note (PR #3110) already describes this; no change is needed.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "0843c50a197f9a7a71adbe0ffaa5a443f1233f6ad428a89afac4757611788bb8",
+   "at": "2027-01-01T00:20:38Z"
   }
  ]
 }
