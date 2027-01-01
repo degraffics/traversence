@@ -3,7 +3,9 @@
 // machine alert merges into the oldest; a stuck-task alert whose task is no longer stuck closes with the record read; a machine's or a session's question
 // that the Diagnostic's ADR check by code found already set closes citing its sources. Each has its reason on the thread and an Undo on its line; a
 // person can't make code's own moves; a ticket with a Running task, a restricted one, a Founder's question and a different number are left alone; the
-// event path (the Diagnostic task) settles before anything is sent; the clock's tick counts what it settled.
+// event path (the Diagnostic task) settles before anything is sent; the clock's tick counts what it settled. The rework (support moves 1706, 1717):
+// the sweep reads only tickets a rule can reach and moves past what it read (no starving an older alert behind LIMIT that stay); a task that starts
+// between the read and the move stops it; a failed Undo line rolls its move back (no move stands without its Undo).
 // Real SupportQueue/SupportRun on MariaDB. Run it on a copy of the site, never the live folder.
 //   MYSQL_TEST_DSN=… php settle_by_code.php <site root copy>/app
 declare(strict_types=1);
@@ -14,7 +16,7 @@ $dsn = getenv('MYSQL_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set MY
 putenv('TV_TEST=1');
 require_once $app . '/lib/SupportIntake.php'; require_once $app . '/lib/SupportRun.php';
 $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links', 'support_moves_applied', 'support_settle_backup'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
 SupportQueue::reset();
 $fails = 0; $n = 0;
 $ok = function (string $name, bool $c, $got = null) use (&$fails, &$n) { $n++; echo ($c ? 'PASS ' : 'FAIL ') . $name . (!$c && $got !== null ? ' — ' . mb_substr(json_encode($got, JSON_UNESCAPED_UNICODE), 0, 500) : '') . "\n"; if (!$c) $fails++; };
@@ -131,7 +133,60 @@ try {
     $f2 = $mk('System', 'Alert', 'support-packet: no file', 'support-packet: no file', 'system:support-packet-20261231');
     $out = $S::tick($pdo);
     $ok('the tick settles the rest and counts it', (int) $tk($f2)['merged_into'] === $f1 && (int) ($out['settled'] ?? -1) >= 1, $out['settled'] ?? null);
+
+    // 6. a task that starts between the read and the move (move 1717): the move's transaction re-reads the tasks and stops
+    $ok('the settle has its test seam between the read and the move', property_exists('SupportSettle', 'beforeMove'));
+    if (property_exists('SupportSettle', 'beforeMove')) {
+    $m1 = $mk('System', 'Alert', 'The mail queue stalled', 'The mail queue stalled Detail: 2026-12-30', 'system:mail-stall-1');
+    $m2 = $mk('System', 'Alert', 'The mail queue stalled', 'The mail queue stalled Detail: 2026-12-31', 'system:mail-stall-2');
+    $mt = $add($m2, 'Read what raised the alert');
+    SupportSettle::$beforeMove = function (PDO $p, int $id) use ($mt, $m2) { if ($id === $m2) $p->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$mt]); };
+    $w = SupportSettle::one($pdo, $m2);
+    $ok('a task that starts mid-settle stops the merge', $w === '' && $tk($m2)['merged_into'] === null && $undoLine($m1, 'settle_merge') === null, [$w, $tk($m2)['merged_into']]);
+    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND body LIKE 'Merged into %'"); $q->execute([$m2]);
+    $ok('...and leaves no line of it', (int) $q->fetchColumn() === 0);
+    $sh = $mk('Agent', 'Request', 'Another ticket with a stuck task', 'work'); $sk = $add($sh, 'Some step', 'Done');
+    $g1 = $mk('System', 'Alert', 'A support task is stuck', 'A support task is stuck Detail: Task #' . $sk . ' stopped', 'system:stuck-task-' . $sk);
+    $gt = $add($g1, 'Read what raised the alert');
+    SupportSettle::$beforeMove = function (PDO $p, int $id) use ($gt, $g1) { if ($id === $g1) $p->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$gt]); };
+    $w = SupportSettle::one($pdo, $g1);
+    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND kind = 'status' AND to_status = 'Closed'"); $q->execute([$g1]);
+    $ok('a task that starts mid-settle stops the close', $w === '' && $tk($g1)['status'] === 'Diagnosing' && (int) $q->fetchColumn() === 0 && $undoLine($g1, 'settle_close') === null, [$w, $tk($g1)['status']]);
+    SupportSettle::$beforeMove = null;
+    $pdo->prepare("UPDATE support_tasks SET status = 'Queued' WHERE id IN (?, ?)")->execute([$mt, $gt]);
+    $ok('...once it is no longer Running, the same move goes through', SupportSettle::one($pdo, $m2) !== '' && (int) $tk($m2)['merged_into'] === $m1 && SupportSettle::one($pdo, $g1) !== '' && $tk($g1)['status'] === 'Closed');
+    }
+
+    // 7. a failed Undo line (move 1717): the move rolls back with it, so no merge or close stands without its Undo
+    $pdo->exec("CREATE TRIGGER settle_line_fails BEFORE INSERT ON support_thread FOR EACH ROW BEGIN IF NEW.body LIKE 'Settled by code:%' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'test: the line insert failed'; END IF; END");
+    $h1 = $mk('System', 'Alert', 'The backup check failed', 'The backup check failed Detail: 2026-12-30', 'system:backup-1');
+    $h2 = $mk('System', 'Alert', 'The backup check failed', 'The backup check failed Detail: 2026-12-31', 'system:backup-2');
+    $w = SupportSettle::one($pdo, $h2);
+    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id IN (?, ?) AND body LIKE '%merged into%'"); $q->execute([$h1, $h2]); $hm = (int) $q->fetchColumn();
+    $ok('a failed Undo line rolls the merge back', $w === '' && $tk($h2)['merged_into'] === null && $hm === 0, [$w, $tk($h2)['merged_into'], $hm]);
+    $sh2 = $mk('Agent', 'Request', 'A third ticket with a stuck task', 'work'); $sk2 = $add($sh2, 'Some step', 'Done');
+    $j1 = $mk('System', 'Alert', 'A support task is stuck', 'A support task is stuck Detail: Task #' . $sk2 . ' stopped', 'system:stuck-task-' . $sk2);
+    $w = SupportSettle::one($pdo, $j1);
+    $q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND kind = 'status' AND to_status = 'Closed'"); $q->execute([$j1]);
+    $ok('a failed Undo line rolls the close back', $w === '' && $tk($j1)['status'] === 'Diagnosing' && (string) $tk($j1)['closed_reason'] === '' && (int) $q->fetchColumn() === 0, [$w, $tk($j1)['status']]);
+    $pdo->exec('DROP TRIGGER settle_line_fails');
+    $ok('...and the next run settles both, each with its Undo', SupportSettle::one($pdo, $h2) !== '' && $undoLine($h1, 'settle_merge') !== null && SupportSettle::one($pdo, $j1) !== '' && $undoLine($j1, 'settle_close') !== null);
+
+    // 8. starvation (move 1706): more than LIMIT tickets that stay, all newer than a duplicate alert; Work-queue imports are never read
+    $o1 = $mk('System', 'Alert', 'The search index is stale', 'The search index is stale Detail: 2026-12-30', 'system:index-1');
+    $o2 = $mk('System', 'Alert', 'The search index is stale', 'The search index is stale Detail: 2026-12-31', 'system:index-2');
+    $imports = []; for ($i = 0; $i < 80; $i++) $imports[] = $mk('Agent', $i % 2 ? 'Issue' : 'Request', 'An imported Work ticket ' . $i, 'Imported work ' . $i, 'work:' . $i);
+    $stay = []; for ($i = 0; $i < SupportSettle::LIMIT + 5; $i++) $stay[] = $mk('System', 'Alert', 'A one-off alert number ' . $i . 'x', 'Nothing else says this ' . $i . 'x', 'system:one-off-' . $i);
+    try { $pdo->exec('DELETE FROM support_settle_backup'); } catch (Throwable $x) { echo '';  }   // the cursor from the top (no table before the rework)
+    $sw1 = SupportSettle::sweep($pdo); $read1 = $sw1[2] ?? [];
+    $ok('the sweep reads LIMIT at a time, the newest first', count($read1) === SupportSettle::LIMIT && $read1[0] === max($stay), [count($read1), $read1[0] ?? null]);
+    $ok('...and never a Work-queue import (no rule reaches them)', !array_intersect($read1, $imports));
+    $ok('...the older duplicate is past the first read', $tk($o2)['merged_into'] === null);
+    $swept = 1; while ($tk($o2)['merged_into'] === null && $swept < 4) { SupportSettle::sweep($pdo); $swept++; }
+    $ok('...the cursor moves past what stayed, and the older duplicate is merged on the next run', (int) $tk($o2)['merged_into'] === $o1 && $swept === 2, [$swept, $tk($o2)['merged_into']]);
+    $read3 = SupportSettle::sweep($pdo)[2] ?? [];
+    $ok('...and it wraps to the top again', in_array(max($stay), $read3, true), [count($read3)]);
 } catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
-finally { if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
+finally { if (class_exists('SupportSettle', false) && property_exists('SupportSettle', 'beforeMove')) SupportSettle::$beforeMove = null; try { $pdo->exec('DROP TRIGGER IF EXISTS settle_line_fails'); } catch (Throwable $x) { echo ''; } if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
 echo ($fails ? "$fails of $n failed" : "all $n passed") . "\n";
 exit($fails ? 1 : 0);
