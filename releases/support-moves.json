@@ -53817,6 +53817,20 @@
    "evidence": "Cause read. Job rel-st2246-270101064208 answered the prescribed CANNOT because SupportRun::sendBuildJob (site/app/lib/SupportRun.php:1485) stops giving files past a 150000-byte total and writes '(<path> is not given: the job is at its size limit)'. site/app/lib/SupportQueue.php is 279101 bytes live (273857 when #2247 read it), so it is never given whole, whatever the task names. Files come only from paths in Done tasks' evidence, not the task's text. Not at fault: tools/batch/release_job.py (its CANNOT line is by design), ReleaseJob (CANNOT is a hand-off, app/lib/ReleaseJob.php:70), the Batch lane. Matches the plan already recorded on TRV-20261226-00062 (task #2247): fix sendBuildJob to give an outline or a slice (path#Class::method) for a file over budget, then re-run task #1034. Tier 1, config/releases, Alert category confirmed. Duplicates flagged earlier (TRV-20261225-00139 etc.) are the same cause: merge them under the sendBuildJob fix.",
    "actions": [],
    "session": "st-2259-270101164720"
+  },
+  {
+   "n": 4022,
+   "event": "record",
+   "kind": "result",
+   "note": "Workflow run failed (#2061 r2e): Live read site-share  run 53168594961 (attempt 1) ended failure: \"Live read site-share \". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53168594961",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Workflow run failed (#2061 r2e): Live read site-share  run 53168594961 (attempt 1) ended failure: \"Live read site-share \". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53168594961",
+   "key": "sm-work-2061",
+   "at": "2027-01-01T16:52:10Z",
+   "work": 2061,
+   "as": "system \u00b7 failed runs (#2061)"
   }
  ]
 }
