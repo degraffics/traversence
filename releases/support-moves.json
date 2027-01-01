@@ -67007,6 +67007,28 @@
    "run": "53210079024",
    "evidence": "Actions run 53210079024 started (call st-3671-270101223353)",
    "session": "st-3671-270101223353"
+  },
+  {
+   "n": 4938,
+   "task": 3672,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet/thread: #2584, #3383, #3518, #3665 all ended CANNOT because TaskCall.php is 310232 bytes (checked in site/app/lib), over the Batch release job's whole-file cap; re-sending gives the same result. pm-task.yml and r6h_2067_db.php exist. Authority: Tier IV; CLAUDE.md R0 (0184 \u00a78) allows a session with live files for an expedited machinery fix.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: the Batch release job cannot build this (TaskCall.php is over its file cap); do not re-send #2584 or #3665 as they stand. A session with the live files makes it as two targeted-edit releases, each with release.json ticket 11: release 1 app/lib/TaskCall.php (judge kind); release 2 .github/workflows/pm-task.yml (evidence step), plus r6h_2067_db.php if its asserts change. Run php tools/deciding-pm-tests/r6h_2067_db.php after each: 0 of N failed, including done-judge-counts-as-no-failure. This is a machinery fix, the one work allowed to bypass site functions; no approval from Jason needed.",
+     "cite": "CLAUDE.md R0 (decisions/0184 \u00a78); task #3665 No-go"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session with the live files: make release 1 (app/lib/TaskCall.php judge kind) as a targeted edit, release.json ticket 11, run tools/deciding-pm-tests/r6h_2067_db.php = 0 of N failed; then release 2 (.github/workflows/pm-task.yml evidence step), same test, same ticket. Not the Batch release job.",
+     "action": "build",
+     "agent": "Session Manager"
+    }
+   ],
+   "session": "st-3672-270101223017"
   }
  ]
 }
