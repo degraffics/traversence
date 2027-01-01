@@ -68417,6 +68417,27 @@
    "evidence": "release_job.py: job() raises ValueError on empty/None files; --files now nargs='+' required. Added tools/batch/test_release_job_files.py: new code 6 ok lines, exit 0; old code FAIL on 4 checks, exit 1 (fails on old code). test_batch_blank/maxtokens/records/spend/ticket all pass (6 of 6, 6 of 6, OK, OK).",
    "actions": [],
    "session": "st-3739-270101235149"
+  },
+  {
+   "n": 5042,
+   "task": 3732,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read the thread and rulings. The open question (which files #1242 changes) was answered by ruling #2815: none; #1242 is the Issue playbook's leftover example step (claude-docs/support-queue-playbooks.md:67; design/mockups/2487/audit.md B13). The CANNOT answers were correct and release_job.py and the Batch lane are not at fault (tasks #1287, #1884). Two earlier tries to withdraw #1242 from this ticket were refused because the task belongs to TRV-20261225-00120, so the withdrawal can only be made there. It is not a fault of this ticket, so it is closed by ruling and the withdrawal stays with TRV-20261225-00120's own queue. No crawler files are invented (R3). Tier I; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3732 (Project Manager): this alert is answered and there is no fault in the build lane. Task #1242 on TRV-20261225-00120 is a stray playbook-example step. Its withdrawal (or a re-plan from that ticket own request) is done on TRV-20261225-00120, since this ticket cannot act on another ticket tasks. Closing this ticket by ruling; do not re-run #1242 as is.",
+     "cite": "rulings #2815, #3401; claude-docs/support-queue-playbooks.md:67; design/mockups/2487/audit.md B13"
+    },
+    {
+     "type": "move",
+     "event": "closed_by_ruling",
+     "reason": "Cause found and answered (rulings #2815, #3401): #1242 is a stray playbook-example step and the CANNOT answers were correct; its withdrawal is on TRV-20261225-00120, which this ticket cannot act on."
+    }
+   ],
+   "session": "st-3732-270101235048"
   }
  ]
 }
