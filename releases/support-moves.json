@@ -42745,6 +42745,21 @@
    "evidence": "Read the packet. Cause (task #1774, ruling on #2428): both batch answers for rel-st1484 were one-line CANNOTs because the job packet described another release (release 6 'Create ticket for staff'), not task #1484 (crawler assigns only Open hubs); the resend repeated that packet. tools/batch/release_job.py is not at fault: its SYSTEM prompt correctly allows CANNOT when the inputs do not fit. Plan: no site code changes. What changes: task #2662 (already queued and running as rel-st2662-270101094818) re-runs #1484 with a packet built from that ticket's own request plus the crawler hub-assignment files; the rel-st1484 packet is not reused. Files changed: none by this ticket; the release it returns names its own files and test. Tests: the release's own test (php tools/<area>-tests/test_<name>.php $SITE_APP) must fail on old code and pass on new, run by the release step. Done-when (already set, unchanged): task #1484 is re-run and returns a release or a recorded CANNOT, with the cause of the two failed answers fixed or named here. The cause is named on this thread (ruling on #2428); completion is then the #2662 outcome recorded on this ticket. Not run: no test named for this planning step.",
    "actions": [],
    "session": "st-2663-270101094755"
+  },
+  {
+   "n": 3213,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3146 head da946d37da4f0eaa44241bd59089511091deb4fa: eval words, trap actions and alias values checked as commands (a $ word there refused for push/API/network/shell commands); builtin unwraps; case-arm patterns after case-in and ;; ;& ;;& skipped only when plain; VAR= after a keyword taken off. 4 new tests fail on main, pass here; rules-tests 145 OK, workflow-tests OK. Differential over 492 test strings: 8 to allowed (the named false refusals only), 25 to refused, existing 436 unchanged. For Release & QA review; session manager merges after Go.",
+   "role": "Builder",
+   "session": "session_01CXLi5jyfVQACF3LbwcqN4v",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3146"
+   ],
+   "evidence": "PR #3146 head da946d37da4f0eaa44241bd59089511091deb4fa: eval words, trap actions and alias values checked as commands (a $ word there refused for push/API/network/shell commands); builtin unwraps; case-arm patterns after case-in and ;; ;& ;;& skipped only when plain; VAR= after a keyword taken off. 4 new tests fail on main, pass here; rules-tests 145 OK, workflow-tests OK. Differential over 492 test strings: 8 to allowed (the named false refusals only), 25 to refused, existing 436 unchanged. For Release & QA review; session manager merges after Go.",
+   "key": "sm-hook-eval-ceiling",
+   "context_k": 80,
+   "at": "2027-01-01T09:52:08Z"
   }
  ]
 }
