@@ -23768,6 +23768,21 @@
    "session": "st-1616-270101001506",
    "to": "Session manager",
    "question": "Release the stale check-out on app/lib/PlaceCoverage.php (count, detail; release place-coverage-oos.zip) held by st-1616-261231224252, the timed-out earlier call of this same task #1616, so the package can be sent?"
+  },
+  {
+   "n": 1778,
+   "event": "record",
+   "kind": "result",
+   "note": "Rework r2 of sq-settle-407 after Release & QA's No-go 1770, on PR #3108 (head 7a708756), zip sha256 0843c50a197f9a7a71adbe0ffaa5a443f1233f6ad428a89afac4757611788bb8 on aacfe3a. (1) A task sent to its session and not yet started (Queued with a call_id) is busy in the sweep's read, one() and the in-transaction FOR UPDATE re-check (SupportSettle::BUSY_SQL); the Diagnostic event path's task Done is written inside the move's transaction (advisory). (2) Whole-file change claims on app/lib/SupportQueue.php and app/lib/staging-tables.php under this session; zipcheck.py --session session_01CXLi5k2mmMREVb19shekwF checked clean. settle_by_code 48/48 (4 new sent-not-started checks fail on 346ea300); support-step5 before/after differ only in settle_by_code and the flaky build_job_retry pair. release_send preflight passed. No gates recorded by the builder.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5k2mmMREVb19shekwF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Rework r2 of sq-settle-407 after Release & QA's No-go 1770, on PR #3108 (head 7a708756), zip sha256 0843c50a197f9a7a71adbe0ffaa5a443f1233f6ad428a89afac4757611788bb8 on aacfe3a. (1) A task sent to its session and not yet started (Queued with a call_id) is busy in the sweep's read, one() and the in-transaction FOR UPDATE re-check (SupportSettle::BUSY_SQL); the Diagnostic event path's task Done is written inside the move's transaction (advisory). (2) Whole-file change claims on app/lib/SupportQueue.php and app/lib/staging-tables.php under this session; zipcheck.py --session session_01CXLi5k2mmMREVb19shekwF checked clean. settle_by_code 48/48 (4 new sent-not-started checks fail on 346ea300); support-step5 before/after differ only in settle_by_code and the flaky build_job_retry pair. release_send preflight passed. No gates recorded by the builder.",
+   "ticket": 407,
+   "context_k": 165,
+   "at": "2027-01-01T00:19:20Z"
   }
  ]
 }
