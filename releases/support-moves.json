@@ -35960,6 +35960,34 @@
    "run": "53105293998",
    "evidence": "Actions run 53105293998 started (call st-2335-270101071228)",
    "session": "st-2335-270101071228"
+  },
+  {
+   "n": 2717,
+   "task": 2333,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: Diagnostic No-go twice (ADR open; duplicate check similarity-only, no proof any of 5 is task #1211); #1883 escalated. Tier II decision: not closed as duplicate (unproven), not re-run (same result twice). It is a machinery fault in the Batch/release lane (tools/batch/release_job.py, ReleaseJob) for task #1211 of TRV-20261225-00126; the fix is a task, not a Jason question.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1211 runs again and its Batch job ends with a release (non-blank answer handled by ReleaseJob), or the cause of the empty result is named on this ticket and fixed in the Batch lane.",
+     "cite": "decisions/0184 (support queue: ticket is the request, Done-when)"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier II decided by the Project Manager: keep open, not a duplicate without proof; a machinery fix on the Batch lane, no Jason approval needed. Read the batch result for job of task #1211, find why it ended with no release twice, fix the cause, re-run from the parent ticket TRV-20261225-00126.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site), R20; decisions/0184"
+    },
+    {
+     "type": "task_add",
+     "task": "Read the batch result of task #1211 build job (tools/batch/release_job.py, ReleaseJob): say why it ended with no release twice (no answer, blank, or unhandled) and fix that cause; then re-run task #1211 from TRV-20261225-00126.",
+     "action": "diagnose",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2333-270101071122"
   }
  ]
 }
