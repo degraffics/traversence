@@ -51780,6 +51780,16 @@
    "run": "53163141698",
    "evidence": "Actions run 53163141698 started (call st-2720-270101160450)",
    "session": "st-2720-270101160450"
+  },
+  {
+   "n": 3873,
+   "task": 2177,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the build job's packet carried no files. SupportRun::sendBuildJob (site/app/lib/SupportRun.php:1470-1480) collects live files only by regex #\\b(?:app|website|trvgo)/...\\.(php|js|css|json|html)# over the done tasks' evidence and the handoff plans they name. Task #2137's plans named scripts/support_tick.php, QueueTruth, SupportQueue and the migration without the app/ prefix or a .php name, so $paths was empty and the prompt said 'The live files the plans name: (none named)'. The job then answered CANNOT (ReleaseJob::cannot, ReleaseJob.php:13) and the one code retry got the same packet, so it failed twice. The files exist on the live mirror (site/app/scripts/support_tick.php, site/app/lib/QueueTruth.php, SupportQueue.php, ReleaseJob.php), so release_job.py's prompt is not at fault, the file gathering is. Fix: re-plan task #2137 so its plan names full paths (app/scripts/support_tick.php, app/lib/QueueTruth.php, app/lib/SupportQueue.php, the migration under app/migrations/) and re-run it. Separately, make sendBuildJob resolve bare class names or scripts/ and lib/ paths to app/ files. That is a fix to the Tier 1 build lane, left for the ticket's resolving task. Read only; no site files changed.",
+   "actions": [],
+   "session": "st-2177-270101160513"
   }
  ]
 }
