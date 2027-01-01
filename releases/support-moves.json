@@ -44957,6 +44957,21 @@
     }
    ],
    "session": "st-2046-270101103411"
+  },
+  {
+   "n": 3373,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on sm-system-key-2 r2, zip 0f6ec78d (sha verified), PR #3149 head a031b8ff. My 3346 is fixed. The back-off is now only for merge's own refusals: an exact RuntimeException thrown before the $within callback ran. A PDOException, or anything thrown from the callback or after it, writes no back-off line and is retried on the next run with its No-go. My own probe (a trigger raising SQLSTATE 40001 once during the merge's UPDATE, then removed) now merges on run 2. system_ticket_key passes 31/31 with the zip over mirror 0ada585 on MariaDB. zipcheck (as the handover's session) and php -l are clean. Everything in 3346's pass list still holds: BUSY_SQL inside FOR UPDATE, the rename, one line and one No-go for a rule refusal, a retry once the state changes.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on sm-system-key-2 r2, zip 0f6ec78d (sha verified), PR #3149 head a031b8ff. My 3346 is fixed. The back-off is now only for merge's own refusals: an exact RuntimeException thrown before the $within callback ran. A PDOException, or anything thrown from the callback or after it, writes no back-off line and is retried on the next run with its No-go. My own probe (a trigger raising SQLSTATE 40001 once during the merge's UPDATE, then removed) now merges on run 2. system_ticket_key passes 31/31 with the zip over mirror 0ada585 on MariaDB. zipcheck (as the handover's session) and php -l are clean. Everything in 3346's pass list still holds: BUSY_SQL inside FOR UPDATE, the rename, one line and one No-go for a rule refusal, a retry once the state changes.",
+   "ticket": 524,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "0f6ec78d4281c473db36aeb3789f01b94aaecc8eb4ce2a7a66dfd20265772ad3",
+   "at": "2027-01-01T10:37:40Z"
   }
  ]
 }
