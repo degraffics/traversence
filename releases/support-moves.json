@@ -39863,6 +39863,29 @@
    "evidence": "release-send pushed 4b8f00b64d281beeaa3f7027a08a9033c117984b for PR #3138 sm-system-key.zip (sha256 b48c0bc2b051a6ea2a2826ca6bd3cd5b9884edc63c05151f51cd83f6f8d71f1d): send.py passed; merging.",
    "ticket": 516,
    "at": "2027-01-01T08:45:15Z"
+  },
+  {
+   "n": 3002,
+   "task": 2538,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code, data or setting change. Checked tools/batch/release_job.py: SYSTEM's last rule ('CANNOT: <why and what it needs>') is working as designed; --files defaults to [] so task #1636's job went out with no sources (input ~3.4k tokens) and the model correctly answered CANNOT twice (task #1661 result). The retry resends the same packet, so it cannot succeed. Fix = re-run task #1636 on TRV-20261218-00010 with its named sources attached via --files (the crawler's hub-assignment class, TeamRunner::auditReader, TaskCall::auditRouteLine) plus the intended change for the 'Open' hub filter. No files changed here; no new tooling (R5), so no tests to add: the proof is that re-run producing a release.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1636 on TRV-20261218-00010 has been re-run with its named source files attached and produced a release (or a session built it), and that ticket moves on.",
+     "cite": "task #1661 result; tools/batch/release_job.py SYSTEM rule"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1636 on TRV-20261218-00010 with the named source files attached (crawler hub-assignment class, TeamRunner, TaskCall) and the intended change for the Open hub filter",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2538-270101084251"
   }
  ]
 }
