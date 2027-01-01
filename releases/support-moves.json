@@ -57079,6 +57079,16 @@
    "evidence": "Cause found. SupportRun::sendBuildJob (app/lib/SupportRun.php ~l.1484-1486) packs the live files named in the plans' evidence into the Batch prompt with a 150000-byte total cap; a file that would push past it is replaced by '(<path> is not given: the job is at its size limit; say CANNOT if you need it.)'. app/lib/SupportQueue.php is 279101 bytes on the live mirror (site/app/lib/SupportQueue.php), so it alone exceeds the cap and can never be given, however many times the job is re-sent. The job (rel-st2510-270101084707) therefore answered CANNOT (ReleaseJob::cannot, ReleaseJob.php l.70-81), and the retry gave the identical packet and failed again. tools/batch/release_job.py is not at fault (it only passes files through). Fix needed in SupportRun::sendBuildJob: a file larger than the cap must be carried as a relevant excerpt (the functions the plans name, e.g. the schema/ensure and status/merged_into code) rather than dropped whole, or the build task must be split so each job names only files that fit; and a CANNOT caused by the size cap should not be retried unchanged. Sources read: app/lib/SupportRun.php, app/lib/ReleaseJob.php, tools/batch/release_job.py, wc -c on the mirror.",
    "actions": [],
    "session": "st-2562-270101181053"
+  },
+  {
+   "n": 4269,
+   "task": 3296,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-3296-270101181540",
+   "run": "53179060673",
+   "evidence": "Actions run 53179060673 started (call st-3296-270101181540)",
+   "session": "st-3296-270101181540"
   }
  ]
 }
