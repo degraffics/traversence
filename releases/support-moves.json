@@ -35237,6 +35237,19 @@
    "verdict": "go",
    "sha": "68bd8fcb5777a472fddadb2dd5d65a5370b428a5",
    "at": "2027-01-01T06:56:00Z"
+  },
+  {
+   "n": 2661,
+   "event": "new",
+   "key": "sm-hook-eval-ceiling",
+   "subject": "Hook: eval, trap and alias strings still pass, and the shell hook has a ceiling",
+   "request": "From Release & QA (move 2660). eval \"\u2026\", trap \"\u2026\" and alias strings still get through tools/session-hooks/align.py, and no shell-text hook can read python -c 'os.system(\u2026)' and the like. (1) Check eval, trap and alias strings as commands, or refuse them in held sessions. (2) For the CTO at Tier 4: the real backstop is the 'protect main' ruleset (no bypass) plus GitHub-side rules. Check those cover the pushes and writes that matter (main, releases/, the workflows) so the hook is defence in depth and not the only line.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Hook: eval, trap and alias strings still pass, and the shell hook has a ceiling"
   }
  ]
 }
