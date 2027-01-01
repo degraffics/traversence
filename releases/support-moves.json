@@ -61739,6 +61739,28 @@
    "evidence": "GaugeTasks::supportClosed now requires SupportQueue.php before SupportRun.php; SupportRun::onWork and wakeFollowers load it under class_exists. php tools/support-tests/test_gauge_closed_loads_queue.php: 4 ok (static order; a process with only SupportRun loaded raises no Class SupportQueue not found); test_support_run_loads_queue.php ok; php -l clean. send.py --check clean and sent: releases/inbox/gauge-closed-loads-queue-47.zip, committed locally as 87bd5c3a8, but git push was refused (403, github-actions[bot] denied on degraffics/traversence), so the release is NOT yet in main and not live or byte-checked. Needs a session with push rights to push that commit.",
    "actions": [],
    "session": "st-3496-270101195051"
+  },
+  {
+   "n": 4590,
+   "task": 3499,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: build task #3246 failed twice with CANNOT because the fix edits app/lib/SupportRun.php, which is 345253 bytes, more than the 150000-byte cap sendBuildJob enforces (SupportRun.php:1546), so the job can never be given the file that would lift the cap. A rerun fails the same way. Escalated already; machinery ticket TRV-20270101-00209 is open. Authority: CLAUDE.md R0 (only machinery fixes may bypass the site; sessions make expedited machinery fixes) and decisions/0184 (Tier II decided by the PM).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (Tier II, not sent to Jason): the build job cannot build this fix, because SupportRun.php (345 KB) is over the 150000-byte cap and cannot be carried whole. Do not rerun #3246. The cap fix is a machinery fix, made by a machinery session on TRV-20270101-00209: add SupportRun::filePart so a file over the cap is carried in part with a marker, add tools/support-step5-tests/build_job_part.php, keep release-job-system.txt and release_job.py SYSTEM equal, run no_dead_ends.php and test_batch_records.py, release through send.py. Then re-run task #2283 from this ticket. The Done-when stands.",
+     "cite": "CLAUDE.md R0 (machinery fixes bypass the site); decisions/0184-the-support-queue.md; app/lib/SupportRun.php:1546"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix on TRV-20270101-00209: make SupportRun::sendBuildJob carry a file over the 150000-byte cap in part (header, constants, named functions) with a marker; add build_job_part.php; keep release-job-system.txt and release_job.py SYSTEM equal; run no_dead_ends.php and test_batch_records.py; release; then re-run task #2283",
+     "action": "build",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3499-270101195711"
   }
  ]
 }
