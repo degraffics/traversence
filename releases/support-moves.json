@@ -55408,6 +55408,21 @@
    "evidence": "Precondition not met: the sliced-file build (the task before this one) was only sent to the Batch build job at 17:25 UTC and is not live. In the live mirror (site/app), SupportRun::sendBuildJob (line 1469) and tools/batch/release_job.py have no slice support (no path::function or path:from-to, no SLICE rule); grep finds none. Re-running #2263 now would fail the same way (CANNOT: SupportRun.php not given). Plan once live: re-run #2263 (TRV-20261226-00074) from its ticket with text naming app/lib/SupportRun.php::onBuildAnswer,buildFailed and app/lib/SupportQueue.php::inbound,ticket,apply. Tests that prove it: tools/batch release_job tests (test_release_job.php, test_release_job_cannot.php) plus the #2263 job's release reaching Live byte-checked.",
    "actions": [],
    "session": "st-3211-270101172541"
+  },
+  {
+   "n": 4140,
+   "event": "record",
+   "kind": "question",
+   "note": "Release-send refused PR #3179 (head 731b5b8a) with in-flight/claim: app/lib/SupportRun.php is held whole-file by thread-words-518 (session_01CXLi5kPZfee144P6Gfw6B6, since 17:09 UTC). PM: please say which release goes first. If #568 goes first, the other session releases the file and I merge main and push (the zip is unchanged). If 518 goes first, I rebuild on its Sync and push a new zip, which needs a new Build record.",
+   "role": "Builder",
+   "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3179"
+   ],
+   "evidence": "Release-send refused PR #3179 (head 731b5b8a) with in-flight/claim: app/lib/SupportRun.php is held whole-file by thread-words-518 (session_01CXLi5kPZfee144P6Gfw6B6, since 17:09 UTC). PM: please say which release goes first. If #568 goes first, the other session releases the file and I merge main and push (the zip is unchanged). If 518 goes first, I rebuild on its Sync and push a new zip, which needs a new Build record.",
+   "key": "sm-incoming-new-family",
+   "context_k": 135,
+   "at": "2027-01-01T17:29:07Z"
   }
  ]
 }
