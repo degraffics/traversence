@@ -32598,6 +32598,22 @@
    "run": "53096175221",
    "evidence": "Actions run 53096175221 started (call st-2072-270101054412)",
    "session": "st-2072-270101054412"
+  },
+  {
+   "n": 2465,
+   "task": 1931,
+   "ticket": 158,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked tools/batch/release_job.py: SYSTEM prompt already requires 'FILE tools/<area>-tests/test_<name>.php' (line 17), so the template is right; job rel-st581 was a one-off model misnaming. Superseded by rel-st725 (fe408ad07): tools/release-gate-tests/test_markdelivery_migration.php exists in the tree (verified with ls). The test named in the request (markdelivery-migration.php) is absent by design. No files change, so no new test. Remaining: close as resolved; Done-when is met by the delivered release.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "resolved",
+     "reason": "Nothing needed: refused job superseded by delivered release rel-st725-261225143832 (fe408ad07) with test_markdelivery_migration.php; release_job.py template already correct."
+    }
+   ],
+   "session": "st-1931-270101054339"
   }
  ]
 }
