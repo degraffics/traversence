@@ -52119,6 +52119,16 @@
    "evidence": "Plan (checked app/lib/SupportRun.php sendBuildJob ~L1469-1500, live mirror at site/app/lib): cause confirmed. sendBuildJob collects file paths only by regex '(app|website|trvgo)/...\\.(php|js|css|json|html)' over DONE tasks' evidence, never over the build task's own text ($t['task'], $t['next_step']), and the regex misses scripts/ and tools/ paths and any app/migrations example, so #2136's job got only SupportIntake.php. CHANGES (task #3067, already running at Batch, one release): (1) app/lib/SupportRun.php sendBuildJob: also scan $t['task'] and $t['next_step'] (append to the $ev scan, paths array); widen the path regex to (app|website|trvgo|scripts|tools)/ with extensions php|js|css|json|html|py|mjs|sql; add the newest file in app/migrations (sorted by name, one file, under the 150000-byte cap) to $files as '--- live <path> (migration conventions) ---'. Keep the size-limit and unique-path logic. (2) Test tools/support-step5-tests/build_job_packet.php (php tools/support-step5-tests/build_job_packet.php \"$SITE_APP\"): builds the prompt for a build task naming app/lib/SupportQueue.php, app/lib/QueueTruth.php, scripts/support_tick.php and asserts each appears as '--- live <path> ---' plus one app/migrations file; existing tools/support-step5-tests/build-job-retry-test.php and build_job_finish.php must still PASS. After Live: re-run task #2136 from TRV-20261219-00005. Done-when stands as set; merge ruling is not applied: task #2157 found the listed tickets are a different cause (no FILE block on ReleaseWatch tasks). Tier I, no Jason; R3: extends in place, nothing dropped.",
    "actions": [],
    "session": "st-3068-270101161239"
+  },
+  {
+   "n": 3898,
+   "task": 2196,
+   "ticket": 478,
+   "event": "started",
+   "call": "st-2196-270101161511",
+   "run": "53164414067",
+   "evidence": "Actions run 53164414067 started (call st-2196-270101161511)",
+   "session": "st-2196-270101161511"
   }
  ]
 }
