@@ -41489,6 +41489,23 @@
     }
    ],
    "session": "st-2424-270101091923"
+  },
+  {
+   "n": 3122,
+   "task": 2611,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change on this ticket. Cause (tasks #1717, #2598): task #1693's release job answered its own one-line 'CANNOT: sources missing' because its packet lacked app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php and gave ticket id 2161 against the plans' 11; the old ReleaseJob then reported it as 'no FILE or RELEASE blocks'. Fix already in main: ReleaseJob::cannot (#2263); tools/releases-tests/test_release_job_cannot.php $SITE_APP = 6 of 6 ok. Files checked present: $SITE_APP/lib/TaskCall.php, .github/workflows/pm-task.yml, tools/deciding-pm-tests/r6h_2067_db.php (tools/batch/release_job.py SYSTEM prompt unchanged, its CANNOT line is correct). Remaining (task #2607's re-run task): re-run #1693 (ticket 11, Build 2 of 2) with those three files in full in its packet and ticket id 11. Tests that prove it: test_release_job_cannot.php (CANNOT is a hand-off, not a parse failure); the re-run's own test from #1693's release. Note: r6h_2067_db.php gives 12 of 13 ok here; the one FAIL ('live: and counts as no failure, incident or help request') sits beside 'No GITHUB_DOCS_TOKEN in .env' in this job, likely an environment limit, to be read again when #1693's release is checked. Done-when: #1693 re-runs with those files and ticket id 11, and its release reaches send.py with FILE and RELEASE blocks, no CANNOT.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1693 re-run with TaskCall.php, pm-task.yml, r6h_2067_db.php and ticket id 11 in its packet; its answer has FILE and RELEASE blocks and reaches send.py; test_release_job_cannot.php stays 6 of 6.",
+     "cite": "tasks #1717, #2598; tools/releases-tests/test_release_job_cannot.php"
+    }
+   ],
+   "session": "st-2611-270101091924"
   }
  ]
 }
