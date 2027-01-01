@@ -6,32 +6,36 @@
     "zip": "zip-centre-point.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 05:30:46",
     "staged_at": "2027-01-01 05:30:50",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 05:31:01",
+    "live_at": "2027-01-01 05:31:01",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
             "sha": "ca052b3c0305c48b55b492dbbf54f14dc812f3ec2e3983af99bcb43d837897e3",
             "size": 3025,
-            "live_was": "3b3146b97e74344d27fae00aeeed49e81c082ff1962cc16e3c0a213636b9bb62"
+            "live_was": "3b3146b97e74344d27fae00aeeed49e81c082ff1962cc16e3c0a213636b9bb62",
+            "existed": true,
+            "old_sha": "3b3146b97e74344d27fae00aeeed49e81c082ff1962cc16e3c0a213636b9bb62"
         },
         "app/lib/ListingIdentity.php": {
             "sha": "2451165ec59b4c265c9daa2c6e3e1f54b536aa8e69345a3fab6ced1ba8e43ad2",
             "size": 98615,
-            "live_was": "7360deba541fda0d41028aa117216091b541fe83a80bb7947d96d9b904f529a3"
+            "live_was": "7360deba541fda0d41028aa117216091b541fe83a80bb7947d96d9b904f529a3",
+            "existed": true,
+            "old_sha": "7360deba541fda0d41028aa117216091b541fe83a80bb7947d96d9b904f529a3"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T05:30:59+00:00",
+        "where": "live",
+        "at": "2027-01-01T05:31:04+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,27 +45,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +75,21 @@
             "at": "2027-01-01T05:30:59+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T05:31:01+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T05:31:01+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T05:31:04+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
