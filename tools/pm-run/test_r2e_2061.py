@@ -126,6 +126,14 @@ def test_failed_runs_recorded_on_their_ticket_or_lane():
                     names.append(ln.split(':', 1)[1].strip()); break
     missing = [n for n in names if '      - ' + n + '\n' not in wf]
     assert not missing, 'every workflow is watched for failures: missing ' + ', '.join(missing)
+    # sm-run-failures-list (move 2558): the list is derived from the folder, so it can't drift; an exclusion carries its reason
+    assert F.sync(check=True) == 0, 'run-failures.yml differs from .github/workflows: run tools/pm-run/run_failure.py sync'
+    assert all(str(w).strip() for w in F.EXCLUDE.values()), 'every exclusion gives its reason'
+    try:
+        F.watched(exclude={'claude.yml': ''}); assert False, 'an exclusion with no reason is refused'
+    except ValueError:
+        pass
+    assert 'Claude Code' not in F.watched(exclude={'claude.yml': 'its reason'}) and 'Failed runs recorded' not in F.watched()
 
 
 def test_send_refuses_a_more_the_site_would_drop_2067():

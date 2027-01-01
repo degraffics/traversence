@@ -7,6 +7,7 @@ on:
   workflow_run:
     workflows:
       - Release check (before and after)
+      - Claims on Live
       - Claude Code
       - Gauge requests
       - Outside heartbeat
@@ -16,10 +17,16 @@ on:
       - PM task call
       - Queue ping
       - Release ping
+      - Release send kick (a handover PR's push starts release-send on main)
+      - Release send (a handed-over release, sent and merged by code)
+      - Rules registry
       - Search probe
       - Site audit
       - Site checks (browser)
+      - Site test setup
       - Stray folders (read)
+      - Support live read
+      - Support task call
     types: [completed]
 permissions: {}
 concurrency:
