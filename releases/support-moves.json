@@ -43781,6 +43781,21 @@
    "verdict": "nogo",
    "sha": "697f6b84fd57d81926593f8e25fc717d7665c9d6",
    "at": "2027-01-01T10:08:37Z"
+  },
+  {
+   "n": 3288,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-page-548 (PR #3148; zip sha256 1f9e0a6b matches). Diffed against live mirror 0ada585: Nations.php (+pageAllowed, PAGE_SECTION) and admin/nations.php (the view gate), plus the FAQ. php -l is clean. R14 and 0109: opening the page is now decided the way the admin's router decides its manifest section. local/nations is in app/admin/manifests.php (Local \u2192 Nations, with /admin/nations.php) and tools.php. With a staff login it is Modules::canSection('local','nations'): the department opens Local, or the tool's own local/nations.view rule; Executives and the Founder open everything. With no staff login it is Modules::canTool only, so a member gets no module by default, and the builder noted that gap in canSection. AdminModules.php requires Access.php, and class Modules, canSection and canTool exist on live. The refusal says why in plain words and names the way forward (staff sign-in, or Staff logins), with 401/403/503 kept (R26). Saving a nation still uses Journeys::staffCan('publish'), and the Undo still needs data.nations. Both are unchanged and in scope for sm-staffcan-pages. This unblocks #510's Verify (3182) for the test Executive and the Founder.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-page-548 (PR #3148; zip sha256 1f9e0a6b matches). Diffed against live mirror 0ada585: Nations.php (+pageAllowed, PAGE_SECTION) and admin/nations.php (the view gate), plus the FAQ. php -l is clean. R14 and 0109: opening the page is now decided the way the admin's router decides its manifest section. local/nations is in app/admin/manifests.php (Local \u2192 Nations, with /admin/nations.php) and tools.php. With a staff login it is Modules::canSection('local','nations'): the department opens Local, or the tool's own local/nations.view rule; Executives and the Founder open everything. With no staff login it is Modules::canTool only, so a member gets no module by default, and the builder noted that gap in canSection. AdminModules.php requires Access.php, and class Modules, canSection and canTool exist on live. The refusal says why in plain words and names the way forward (staff sign-in, or Staff logins), with 401/403/503 kept (R26). Saving a nation still uses Journeys::staffCan('publish'), and the Undo still needs data.nations. Both are unchanged and in scope for sm-staffcan-pages. This unblocks #510's Verify (3182) for the test Executive and the Founder.",
+   "ticket": 548,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1f9e0a6bb27cc51fcba603a45c5f41726b5fc1746918bc32aebfa7e07512aa55",
+   "at": "2027-01-01T10:09:02Z"
   }
  ]
 }
