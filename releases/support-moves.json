@@ -50115,6 +50115,27 @@
    "run": "53157696262",
    "evidence": "Actions run 53157696262 started (call st-2865-270101151852)",
    "session": "st-2865-270101151852"
+  },
+  {
+   "n": 3749,
+   "task": 2842,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Open question: task #1381 (ADR and duplicate check) stopped on run 2 with the same No-go as run 1 (ADR: already set 0184; duplicate: five similar tickets TRV-20261226-00093/94/97, TRV-20261230-00010/18). Re-running gives the same answer. The ADR half is Go (0184 \u00a78, move 22459 already sets that the site takes this step). The duplicate half is satisfied: the fix task (#2376 done) has added the build task 'Build the site-written ticket start' on this ticket, so the work goes on here; the later alert moves keep landing on this ticket. Decided at Tier I, nothing sent to Jason.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1381,
+     "reason": "ADR check is Go (already set: 0184 \u00a78); the duplicate flag repeats on every run and is answered: this ticket carries the build that stops the alert, so it is kept and not merged; re-running changes nothing."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #1381 answered: ADR already set (0184 \u00a78, move 22459); the possible-duplicate flag does not close this ticket, because the build task (site-written ticket start) is on it and the work goes on here.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78"
+    }
+   ],
+   "session": "st-2842-270101151753"
   }
  ]
 }
