@@ -41568,6 +41568,23 @@
    "run": "53118679935",
    "evidence": "Actions run 53118679935 started (call st-2615-270101092140)",
    "session": "st-2615-270101092140"
+  },
+  {
+   "n": 3128,
+   "task": 2615,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan from task #2604/#1730/#2422: Batch lane answered CANNOT (PHP-only prompt in tools/batch/release_job.py, no Python/workflow files supplied). Scope: build in a session (task after #2604): add tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml, a conflict-marked-file test (tools/page-audit/test_json_gate.py), and the support-task.yml brief line. Packet confirms json_gate.py and queue-json-gate.yml do not exist yet (not_found). Proof = test PASS/FAIL lines and merge into main. Separate follow-up (not this ticket's Done-when): Batch lane should treat CANNOT as a question.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Done when: (1) tools/page-audit/json_gate.py exists and exits non-zero on a conflict-marked or invalid queue JSON file, zero on clean ones; (2) .github/workflows/queue-json-gate.yml runs it on pushes/PRs touching queue JSON; (3) its conflict-marked-file test (tools/page-audit test, e.g. test_json_gate.py) passes, showing PASS for a clean file and FAIL for a marker-laden one; (4) .github/workflows/support-task.yml's brief carries the line that queue moves go only through support_move.py; (5) built in a session as a tooling/CI build (not the PHP-only Batch lane), and the merged result is in main.",
+     "cite": "task #2604 plan (task #180) and decisions/0184 \u00a75 (Go/No-go with evidence)"
+    }
+   ],
+   "session": "st-2615-270101092140"
   }
  ]
 }
