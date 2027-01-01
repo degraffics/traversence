@@ -54839,6 +54839,21 @@
    "evidence": "PR #3178 head 4c9408c9: Release & QA Go 4089, CTO tier4 Go 4090. Merge waits on the same auto-mode refusal as #3176 (move 4092): for Jason to merge https://github.com/degraffics/traversence/pull/3178. Live reads stay paused until it lands. CTO follow-up: 40-min job timeout < worst case ~48 min.",
    "key": "sm-liveread-concurrency",
    "at": "2027-01-01T17:14:08Z"
+  },
+  {
+   "n": 4098,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Independent review of PR #3167 head 8597e2f2 against main (rebased; main's later commits touch none of its files). handoff_land.py: bundle refs limited to claude/* and pm-task-* before any fetch, quarantined under refs/agent/, hooks off; push() re-checks every destination, never main, never forced; tools-only branches refused for app/website, .github/workflows/ and now .github/actions/ (3879, tested); release zip handed over on claude/handover-<stem> with team_ticket in the call's tickets and ticket == the support ticket where start is recorded; tests paths exclude '..'. Agent jobs contents: read, github_token the read-only one; land jobs GITHUB_TOKEN only; report keeps the records-writer. triage.py plan-out bounded (until <= 8h, fields cut). Tests run here: test_agent_job_split 21, test_land 40, test_main_writer 13, test_runs_to_support 15, site_setup 1, test_plan_slot 10, test_two_pools 5, test_verifier_read 8, test_every_upload_sealed 13: all pass. test_r2e_2061: 2 failed/8 passed, the same two on main (test_jason_first_and_queue_retry_kept, test_failed_runs_recorded_on_their_ticket_or_lane): pre-existing. Follow-up, not this PR's (already on main): the agent job's later local actions (sealed-upload, now agent-handoff) run from the agent-editable checkout with LIVE_READ_KEY as input; suggest running them from a pinned ref or moving sealing to the land job.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iG3Rq2fSVznSoj7tg",
+   "links": [],
+   "evidence": "Gate build: Go. Independent review of PR #3167 head 8597e2f2 against main (rebased; main's later commits touch none of its files). handoff_land.py: bundle refs limited to claude/* and pm-task-* before any fetch, quarantined under refs/agent/, hooks off; push() re-checks every destination, never main, never forced; tools-only branches refused for app/website, .github/workflows/ and now .github/actions/ (3879, tested); release zip handed over on claude/handover-<stem> with team_ticket in the call's tickets and ticket == the support ticket where start is recorded; tests paths exclude '..'. Agent jobs contents: read, github_token the read-only one; land jobs GITHUB_TOKEN only; report keeps the records-writer. triage.py plan-out bounded (until <= 8h, fields cut). Tests run here: test_agent_job_split 21, test_land 40, test_main_writer 13, test_runs_to_support 15, site_setup 1, test_plan_slot 10, test_two_pools 5, test_verifier_read 8, test_every_upload_sealed 13: all pass. test_r2e_2061: 2 failed/8 passed, the same two on main (test_jason_first_and_queue_retry_kept, test_failed_runs_recorded_on_their_ticket_or_lane): pre-existing. Follow-up, not this PR's (already on main): the agent job's later local actions (sealed-upload, now agent-handoff) run from the agent-editable checkout with LIVE_READ_KEY as input; suggest running them from a pinned ref or moving sealing to the land job.",
+   "key": "sm-agent-job-split",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8597e2f24e189d230c6431988879baba577f06c4",
+   "at": "2027-01-01T17:14:46Z"
   }
  ]
 }
