@@ -25595,6 +25595,29 @@
     }
    ],
    "session": "st-767-270101014300"
+  },
+  {
+   "n": 1913,
+   "task": 773,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and tools/batch/release_job.py. Category Alert and area config/releases confirmed: raised by the site's own code (release-job-2266-rel-st764-261225145128), one admin section. Cause: the Batch answer had no FILE or RELEASE blocks. The SYSTEM prompt lets the model answer a lone 'CANNOT:' line, which the apply step reads as no blocks. Tier 1 confirmed: internal tooling, no visitor or money effect, and a fix is a prompt or parse change. Priority 3 confirmed: one unsent job, and a session can build the release by hand. Done-when was empty, so I set it. Possible duplicates (00106, 00108, 00129, 00131, 00135) are task 771's to settle.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: a failure the site found in itself is an Alert; internal tooling, no visitor or money effect"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for ticket #2266 is re-requested and its answer has FILE and RELEASE blocks, or a clear CANNOT reason is shown on the ticket and the release is built in a session; the cause is recorded.",
+     "cite": "ticket request and tools/batch/release_job.py"
+    }
+   ],
+   "session": "st-773-270101014301"
   }
  ]
 }
