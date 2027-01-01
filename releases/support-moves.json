@@ -64406,6 +64406,21 @@
    "evidence": "Founder's stated direction (R20), ~21:05 UTC, relayed by session_01CXLi5i9BvotZMgLbweXvpN: 'i would rather not be asked to merge or approve.' Cause (likely): the allow rules in .claude/settings.json (support_move.py *, gh api -X PUT .../pulls/*/merge *) didn't match the forms sessions ran (cd/timeout prefixes, | tail suffixes, a  sha), and gate sessions created without traversence as a source don't load its settings. Session manager: runs allowed commands in their plain form; creates gate sessions with traversence as a source; a gated machinery fix widens the allow rules to the forms used. #3167 and #3178 were merged by Jason 21:04 UTC.",
    "key": "sm-queue-six-tickets",
    "at": "2027-01-01T21:06:06Z"
+  },
+  {
+   "n": 4760,
+   "event": "record",
+   "kind": "end",
+   "note": "PR #3178 merged; 4c9408c9 is in main (merge-base checked). Effect to verify on the next parallel live reads: one sign-in at a time, no throttle.",
+   "role": "Builder",
+   "session": "session_01CXLi5iDyAPPVDJpMGSsnPd",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3178"
+   ],
+   "evidence": "PR #3178 merged; 4c9408c9 is in main (merge-base checked). Effect to verify on the next parallel live reads: one sign-in at a time, no throttle.",
+   "key": "sm-liveread-concurrency",
+   "context_k": 110,
+   "at": "2027-01-01T21:06:55Z"
   }
  ]
 }
