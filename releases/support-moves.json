@@ -38605,6 +38605,23 @@
    "verdict": "notpage",
    "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
    "at": "2027-01-01T08:18:49Z"
+  },
+  {
+   "n": 2914,
+   "task": 2495,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Scope: no code change. Checked: TRV-20261226-00089 task #1614 'Fix the cause: the crawler assigns only Open hubs' is the worked example of playbook step issue.r0 (releases/support-queue-playbooks.json:590, claude-docs/support-queue-playbooks.md:51), not a real fault. Queue commit be128ec25 and design/mockups/2487/audit.md B13 (move 22220) record this stray task as an example turned into a task. The batch job rel-st1614 failed twice because its packet lacked crawler sources; tools/batch/release_job.py already answers CANNOT when sources are not enough, so it works as designed. Plan: no files change and no tests needed. Withdraw task #1614 on 00089 with a data_reason, and close this alert. The playbook fix is already ticketed as move 22220.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1614 on TRV-20261226-00089 is withdrawn as a playbook example made into a task (no re-run), the playbook-step fix is tracked under move 22220, and this alert is closed with that citation. No files change.",
+     "cite": "design/mockups/2487/audit.md B13; releases/support-queue-playbooks.json issue.r0"
+    }
+   ],
+   "session": "st-2495-270101081645"
   }
  ]
 }
