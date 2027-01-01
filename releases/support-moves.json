@@ -26564,6 +26564,23 @@
    "evidence": "Read the ticket thread, 0184 \u00a78 (move 22459 measure; 2026-12-26 19:05 note) and SiteShare (BUILD_KINDS start/result/release/end; only a Builder role's records are exempt). Cause: the site-share rule raised this System Alert because sessions recorded a ticket's 'end' by hand with a non-Builder role: move 498 (session_01CXLi5i9BvotZMgLbweXvpN on TRV-20261226-00089), move 927 (TRV-20261230-00053), move 1401 (TRV-20261231-00029). Per 0184 \u00a78 that counts against the site's share and the step the site should take itself is the end-of-ticket record (Done-when checks, reply, Resolved; 0184 ntoe item 7 Finish). No code fault found in the alert; it's a genuine finding, not a false positive. Note the duplicate check (task 1162) lists TRV-20261226-00093/94, TRV-20261230-00010/18/21 as likely duplicates: merge those from Related tickets. Not read: live code (only the mirror in traverse-3way-sync and the test test_site_share.php were checked).",
    "actions": [],
    "session": "st-1163-270101022850"
+  },
+  {
+   "n": 1994,
+   "task": 1182,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Category Alert and area dashboard/support follow from the intake rule (decisions/0184 \u00a71: a failure the site finds in itself is an Alert; the raising component, support-queue, is one admin section). Tier 1 and priority 3 fit: a refused support move (task #1175 queued on a newer call) is a machinery fault with no live harm to visitors, and the fix is a retry or re-record. Fields confirmed as stored. Open point: the duplicate check (#1180) flagged TRV-20261225-00137 and TRV-20261226-00100; that is #1180's to settle, not this step's.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 intake mapping; Alert from the site's own code, no visitor harm"
+    }
+   ],
+   "session": "st-1182-270101022853"
   }
  ]
 }
