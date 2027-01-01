@@ -55009,6 +55009,31 @@
    "verdict": "go",
    "sha": "4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89",
    "at": "2027-01-01T17:19:13Z"
+  },
+  {
+   "n": 4111,
+   "task": 2777,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2291 (ADR and duplicate check) stopped twice. Its ADR check only says 'open, for the ADR manager: 0184 (the support queue) may set this'; the cause was found by #2292: sendBuildJob gives only whole files under a 150000-byte cap, so SupportRun.php (337 KB) and SupportQueue.php (279 KB) can never be given; the fix is already ticketed as task #3201. The duplicate list (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) is a hint for the session manager, not a blocker. Nothing changed in code; no tests run.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2291,
+     "reason": "Its diagnosis is done by #2292 (cause: the build job packet cannot slice files over 150000 bytes); the fix is task #3201; re-running the check would give the same open ADR line."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the ticket goes on through task #3201 (sliced live files in SupportRun::sendBuildJob and tools/batch/release_job.py), then task #2263 is re-run from its ticket. The ADR point is already set by decisions/0184 (the support queue; a failed build job is a machinery ticket), so nothing new is asked.",
+     "cite": "decisions/0184-the-support-queue.md; task #2292 result"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered by the Project Manager (Tier I): task #2291 withdrawn (cause already found in #2292); work continues with #3201, then re-run #2263."
+    }
+   ],
+   "session": "st-2777-270101171457"
   }
  ]
 }
