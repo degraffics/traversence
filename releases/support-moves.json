@@ -27029,6 +27029,1620 @@
    "evidence": "Built: PR #3121 head 8aa931bc (align.py and its tests; no zip). These prefixes are now unwrapped: timeout, env -i/-u/-S, nice, nohup, sudo with options, stdbuf, command, exec, time, xargs and find -exec. Under xargs and find -exec, git push, gh, curl/ssh and shells are refused, because their arguments are added when they run. A -c string is checked under any prefix or flag (bash -ec, A=1 bash -c). A here-string and a quoted <<E no longer hide the lines after them. A heredoc-written script run in the same command is still refused. rules-tests: 138 OK. workflow-tests merge_reviewed_pr and support_only_gates: 34 passed. 25-command parity with the old hook matched. Of 46 probes, 31 went from allowed to refused and none from refused to allowed. Awaiting Release & QA review.",
    "key": "sm-hook-prefix-gap",
    "at": "2027-01-01T02:42:42Z"
+  },
+  {
+   "n": 2029,
+   "task": 1304,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found, not a fault in tools/batch/release_job.py. Its SYSTEM prompt tells the model to answer one line 'CANNOT: <why>' when the sources can't build the release whole and safe. Both failed jobs (research/ai-results/site-build-rel-st1247-261228172106 and -261229231508, each one answer, 0 blank, stop_reason end_turn, about $0.042) returned exactly that. The first said the release needs app/lib/SupportIntake.php, app/lib/SupportQueue.php, app/config/support-intake-map.json, upload-targets.php and support-ticket-console.php, and none were in the packet. The second said release 6 (the staff 'Create ticket' form, 0184 \u00a71 note #2487 item 4) got only support-console.php and api/support.php, and also needs release 1's access code and the SupportIntake::receive contract. So the batch ended with no release because the job was under-supplied: its file list omitted the files the change edits, and the job was already at its size limit (40.7k input tokens). Re-sending the same packet can't work. Next: re-run task #1247 on TRV-20261225-00124 with SupportIntake.php, SupportQueue.php (create and visibility signatures), support-intake-map.json, upload-targets.php and support-ticket-console.php in its files, or split it into one file per job. The ticket's earlier duplicate check lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates, and Project Manager task #1305 confirms category and area.",
+   "actions": [],
+   "session": "st-1304-270101023922"
+  },
+  {
+   "n": 2030,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-hook-prefix-gap, PR #3121 head 8aa931bc (tools/session-hooks/align.py and its tests). commands() now checks, for each segment, the words as before and then every command its prefixes run: inner() and layers() unwrap timeout, env (with -S split), nice, nohup, sudo (and its -u and VAR=), stdbuf, command, exec, time, ionice, chrt, taskset, flock, setsid, watch and unbuffer, up to 8 deep. Under xargs or find -exec, git push, gh, curl and the other network tools, source and a shell are refused, because their arguments are added when they run. A prefixed 'bash -c' string is checked. heredoc_at() skips '<<<' and a '<<' inside quotes. The role-tools check is kept off the prefixes words() used to drop. tools/rules-tests: Ran 138, OK. Against origin/main (which has #3120): my 25-command parity run is all SAME. My 1996 and 2011 probes: 'timeout 30 git push origin main', 'timeout 30 curl -X POST https://traversence.com/api/\u2026', 'timeout 300 bash bad.sh', 'xargs \u2026 bash bad.sh', and \"cat <<<'x'\" with a push on the next line, are all refused now, where they were allowed. The other 2011 probes are unchanged. 25 more: 'env -S \"git push origin main\"', 'sudo -u root git push origin main', 'nohup timeout 5 nice git push origin main', 'timeout -s KILL 5 curl -X POST \u2026', 'stdbuf -oL git push origin HEAD:main', 'find . -exec bash {} \\;', 'xargs -I{} curl \u2026', 'timeout 5 bash -c \"git push origin main\"', and \"grep '<<EOF' f\" with a push on the next line, are refused now. Still allowed, the forms this session uses: 'timeout 300 php', 'timeout 600 python3 -m unittest', 'find \u2026 -exec php -l {} \\;', 'xargs -n1 php -l', 'git ls-files | xargs grep', 'timeout 30 git push -u origin claude/x', 'timeout 60 git fetch', 'find . -exec git add {} +', env, nice and sudo before the gated tools, 'time', 'command -v', 'exec 3>&1', and a quoted heredoc written to a file. Nothing went from refused to allowed. Advisories 1996 and 2011 are closed by this PR.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3121"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-hook-prefix-gap, PR #3121 head 8aa931bc (tools/session-hooks/align.py and its tests). commands() now checks, for each segment, the words as before and then every command its prefixes run: inner() and layers() unwrap timeout, env (with -S split), nice, nohup, sudo (and its -u and VAR=), stdbuf, command, exec, time, ionice, chrt, taskset, flock, setsid, watch and unbuffer, up to 8 deep. Under xargs or find -exec, git push, gh, curl and the other network tools, source and a shell are refused, because their arguments are added when they run. A prefixed 'bash -c' string is checked. heredoc_at() skips '<<<' and a '<<' inside quotes. The role-tools check is kept off the prefixes words() used to drop. tools/rules-tests: Ran 138, OK. Against origin/main (which has #3120): my 25-command parity run is all SAME. My 1996 and 2011 probes: 'timeout 30 git push origin main', 'timeout 30 curl -X POST https://traversence.com/api/\u2026', 'timeout 300 bash bad.sh', 'xargs \u2026 bash bad.sh', and \"cat <<<'x'\" with a push on the next line, are all refused now, where they were allowed. The other 2011 probes are unchanged. 25 more: 'env -S \"git push origin main\"', 'sudo -u root git push origin main', 'nohup timeout 5 nice git push origin main', 'timeout -s KILL 5 curl -X POST \u2026', 'stdbuf -oL git push origin HEAD:main', 'find . -exec bash {} \\;', 'xargs -I{} curl \u2026', 'timeout 5 bash -c \"git push origin main\"', and \"grep '<<EOF' f\" with a push on the next line, are refused now. Still allowed, the forms this session uses: 'timeout 300 php', 'timeout 600 python3 -m unittest', 'find \u2026 -exec php -l {} \\;', 'xargs -n1 php -l', 'git ls-files | xargs grep', 'timeout 30 git push -u origin claude/x', 'timeout 60 git fetch', 'find . -exec git add {} +', env, nice and sudo before the gated tools, 'time', 'command -v', 'exec 3>&1', and a quoted heredoc written to a file. Nothing went from refused to allowed. Advisories 1996 and 2011 are closed by this PR.",
+   "key": "sm-hook-prefix-gap",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8aa931bcc8dc8f250ffc2a976734def95bad851d",
+   "at": "2027-01-01T02:43:49Z"
+  },
+  {
+   "n": 2031,
+   "task": 1329,
+   "ticket": 324,
+   "event": "started",
+   "call": "st-1329-270101024220",
+   "run": "53077465738",
+   "evidence": "Actions run 53077465738 started (call st-1329-270101024220)",
+   "session": "st-1329-270101024220"
+  },
+  {
+   "n": 2032,
+   "task": 1330,
+   "ticket": 324,
+   "event": "started",
+   "call": "st-1330-270101024221",
+   "run": "53077467240",
+   "evidence": "Actions run 53077467240 started (call st-1330-270101024221)",
+   "session": "st-1330-270101024221"
+  },
+  {
+   "n": 2033,
+   "task": 1329,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet + ticket thread (47 lines) + decisions/0184 \u00a78. Cause: System alert from SiteShare (code), source site-share-support-record-action. It logs each support move by a session on a ticket that is not machinery work (0184 \u00a78, move 22459). The thread holds 31 such moves (support moves 581 to 1930) by 19 different sessions, on tickets TRV-20261230-00012 (17), -00008 (8), -00009 (3), -00023, -00025 and TRV-20261231-00032 (1 each); each is a session recording a ticket action by hand. Rulings: none. Fields confirmed as imported: channel System, category Alert, area dashboard/support. Priority 3 and tier 1 are provisional (needs mapping) and stay with task 1330 (Project Manager). No field changed here. Note: the 0184 \u00a78 note of 2026-12-26 already exempts a builder's own build records from the count, so the remaining moves are the stage, planning, gate and manager records the site should take itself.",
+   "actions": [],
+   "session": "st-1329-270101024220"
+  },
+  {
+   "n": 2034,
+   "event": "record",
+   "kind": "result",
+   "note": "sq-places-407c is live and byte-checked (see the Delivery line). The workflow side, PR #3117, is in main. Gates: planning 1984, design 1988, build 1998 and 1999. Watching the run rate and whether Diagnosing moves.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "sq-places-407c is live and byte-checked (see the Delivery line). The workflow side, PR #3117, is in main. Gates: planning 1984, design 1988, build 1998 and 1999. Watching the run rate and whether Diagnosing moves.",
+   "ticket": 407,
+   "at": "2027-01-01T02:45:31Z"
+  },
+  {
+   "n": 2035,
+   "task": 1353,
+   "ticket": 332,
+   "event": "started",
+   "call": "st-1353-270101024245",
+   "run": "53077505839",
+   "evidence": "Actions run 53077505839 started (call st-1353-270101024245)",
+   "session": "st-1353-270101024245"
+  },
+  {
+   "n": 2036,
+   "task": 1354,
+   "ticket": 332,
+   "event": "started",
+   "call": "st-1354-270101024246",
+   "run": "53077507700",
+   "evidence": "Actions run 53077507700 started (call st-1354-270101024246)",
+   "session": "st-1354-270101024246"
+  },
+  {
+   "n": 2037,
+   "task": 1330,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the ticket thread and decisions/0184 \u00a71. Category Alert: raised by the site's own code (channel System), and 0184's Alert playbook covers a system-raised notice with no affected ticket. Area dashboard/support: the Support queue section of the Dashboard module (manifests.php 'support' workspace; 0184 placed the queue under Dashboard on 2026-12-18). Priority 3 (Due) and tier 1 (stored provisionally) stand: a repeating notice that sessions recorded a step by hand, with no live harm or money. Tier is not raised by time (0184 \u00a74). No field changed. Note: task 1328's earlier No-go came from its diagnostic run, not from this mapping.",
+   "actions": [],
+   "session": "st-1330-270101024221"
+  },
+  {
+   "n": 2038,
+   "task": 1362,
+   "ticket": 335,
+   "event": "started",
+   "call": "st-1362-270101024310",
+   "run": "53077548711",
+   "evidence": "Actions run 53077548711 started (call st-1362-270101024310)",
+   "session": "st-1362-270101024310"
+  },
+  {
+   "n": 2039,
+   "task": 1354,
+   "ticket": 332,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read 0184 \u00a71 (categories, area from app/admin/manifests.php, badge = priority + tier) and the thread. Category Alert confirmed: channel System, raised by the site's own code (a failure the site found in itself is an Alert, 0184 \u00a71). Area dashboard/support confirmed: 'support' is a Dashboard section in manifests.php (handoffs/support-step5-r5a/build/app/admin/manifests.php:24). Priority 3 (Due) and tier 1 confirmed: no live harm, a process-compliance alert about sessions doing recording by hand; tier is the lowest tier holding authority, and time alone never changes a tier (0184). Note: task 1352's duplicate check listed possible duplicates TRV-20261226-00093/94/97, TRV-20261230-00010/21, still to be merged or closed by the Project Manager.",
+   "actions": [],
+   "session": "st-1354-270101024246"
+  },
+  {
+   "n": 2040,
+   "task": 1353,
+   "ticket": 332,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: alert raised by site share (code), id site-share-support-record-question (support-queue). Cause: the thread logs repeated session moves (688, 759, 774, 886, 928, 983, 1010, 1011, 1215, 1216, 1219, 1449, 1939, 1944) each recording a ticket's question by hand via support_move.py, which 0184 \u00a78 / move 22459 says is not machinery work; the site should record the question itself. Source text not found in repo (git grep for the alert id and phrase: no hits), so the detector lives on the live mirror, not here. Only named file read: decisions/0184 (already set per ADR check). Duplicate check flagged TRV-20261226-00093/00094/00097, TRV-20261230-00010/00021 as possible duplicates (task #1352, for the Project Manager).",
+   "actions": [],
+   "session": "st-1353-270101024245"
+  },
+  {
+   "n": 2041,
+   "task": 1362,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read. Source: SiteShare::stepWords (handoffs/2534-release/files/SiteShare.php:256) turns every session support move with event=record, kind=files into 'recording the ticket's files by hand', one machinery ticket per step kind (stepKind, move 22538), under decisions/0184 \u00a78 (move 22459). releases/support-moves.json has 10 such moves (kind=files); the thread lists nine: 746, 866, 925, 964, 974, 976, 981, 1046, 1061, 1229. Checked 746, 866, 925, 1061 and 1229: all are hand-over records of built work (PR/zip sha256/mockups: C3 design gate on PR #3050, r2c build, PR #3059, r3c3 zip on PR #3073, r1 zip). Six are by Builder roles and one by the Session manager; I read the roles of only those seven. Cause: the 0184 \u00a78 note of 2026-12-26 exempts a builder's own build records (start, results, release, end), but the builder hand-over with its files is recorded as kind 'files', which isn't exempt, so it counts as a session step the site didn't take. Not a one-off: the alert is one ticket per step kind and keeps collecting moves. Discrepancy: the ticket text says move 746 was on TRV-20261230-00008, while the move record says ticket 322. Next (for the owner): either (a) SiteShare counts a builder's kind=files hand-over as a build record (changes the ruled measure: Jason's/PM's call), or (b) the site records a release's files itself from the zip/PR (send.py/ReleaseWatch) so no session records them (machinery fix). Not decided here. Also: the packet's ticket thread shows task #1361 stopped on a possible-duplicate No-go (TRV-20261226-00093/94/97, TRV-20261230-00010/18); that merge is the Project Manager's. I ran no tests; this was reading only.",
+   "actions": [],
+   "session": "st-1362-270101024310"
+  },
+  {
+   "n": 2042,
+   "task": 1363,
+   "ticket": 335,
+   "event": "started",
+   "call": "st-1363-270101024526",
+   "run": "53077792011",
+   "evidence": "Actions run 53077792011 started (call st-1363-270101024526)",
+   "session": "st-1363-270101024526"
+  },
+  {
+   "n": 2043,
+   "task": 1305,
+   "ticket": 316,
+   "event": "started",
+   "call": "st-1305-270101023925",
+   "run": "53077156846",
+   "evidence": "Actions run 53077156846 started (call st-1305-270101023925)",
+   "session": "st-1305-270101023925"
+  },
+  {
+   "n": 2044,
+   "task": 1363,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, task #1362's result and decisions/0184 \u00a71. Category Alert is confirmed: the site's own code raised it from a stable finding id (channel System), and 0184 \u00a71 makes a failure the site finds in itself an Alert. Area dashboard/support is confirmed: the raising component (support-queue / SiteShare) is one admin section. Priority 3 (Due) is confirmed. The alert is a process finding with no live harm, and it matches 0184 \u00a71's Due definition. Tier 1 is confirmed as it stands. The cause in #1362 is that a builder's hand-over recorded as kind 'files' is not exempt under the 0184 \u00a78 note. Fixing it means either changing the ruled measure (option a, a Project Manager or Jason call) or having the site record a release's files itself (option b, a machinery fix). Tier rises on escalation if option (a) is chosen. Not decided here. Unresolved: the duplicate check on #1361 still lists TRV-20261226-00093, -00094, -00097 and TRV-20261230-00010 and -00018 as possible duplicates. Those are for the ADR and duplicate task to settle. The move 746 ticket discrepancy (TRV-20261230-00008 in the text versus ticket 322 in the record) is noted.",
+   "actions": [],
+   "session": "st-1363-270101024526"
+  },
+  {
+   "n": 2045,
+   "task": 1383,
+   "ticket": 341,
+   "event": "started",
+   "call": "st-1383-270101024615",
+   "run": "53077881033",
+   "evidence": "Actions run 53077881033 started (call st-1383-270101024615)",
+   "session": "st-1383-270101024615"
+  },
+  {
+   "n": 2046,
+   "task": 1305,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, decisions/0184 \u00a71 and task #1304's result. Category Alert confirmed: raised by the site's own code (build-job-st1247) about its own failure, which 0184 \u00a71's Alert playbook covers (the note of 2026-12-18). Channel System, area config/releases confirmed: the component is the releases/Batch lane (tools/batch/release_job.py, ReleaseJob). Priority 3 (Due) confirmed: no live harm, and the cause is known (the job's file list was under-supplied). Tier 1 confirmed: the fix is to re-run task #1247 with more files, which needs no higher authority. Not done here: the duplicate list from task #1303 (00139, 00146, 00148, 20261226-00003, -00017) is not checked or merged.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (badge: priority plus tier; Diagnosing confirms) and task #1304: cause found, no higher authority needed"
+    }
+   ],
+   "session": "st-1305-270101023925"
+  },
+  {
+   "n": 2047,
+   "task": 1382,
+   "ticket": 341,
+   "event": "started",
+   "call": "st-1382-270101024552",
+   "run": "53077839574",
+   "evidence": "Actions run 53077839574 started (call st-1382-270101024552)",
+   "session": "st-1382-270101024552"
+  },
+  {
+   "n": 2048,
+   "task": 1468,
+   "ticket": 368,
+   "event": "started",
+   "call": "st-1468-270101024648",
+   "run": "53077939511",
+   "evidence": "Actions run 53077939511 started (call st-1468-270101024648)",
+   "session": "st-1468-270101024648"
+  },
+  {
+   "n": 2049,
+   "task": 1383,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket thread and decisions/0184 \u00a71 (a failure the site finds in itself is an Alert; undecided fields are 'needs mapping'). Category Alert: confirmed, raised by site code (a stable finding id) about a session doing a step the site should do. Area dashboard/support: confirmed, the support queue's own component raised it. Priority 3 (Due): confirmed, no live harm or outage, a process gap with repeated recurrences (10 moves), not Critical or Urgent. Tier 1: confirmed, routine machinery ticket, no money, policy or high-risk area. Note: the duplicate check (task 1381) still shows No-go against TRV-20261226-00093/94/97, TRV-20261230-00010/18; that is its own task and is not decided here.",
+   "actions": [],
+   "session": "st-1383-270101024615"
+  },
+  {
+   "n": 2050,
+   "event": "record",
+   "kind": "result",
+   "note": "Builder result, #407 release 4 sq-decide-407d: handover PR https://github.com/degraffics/traversence/pull/3122, zip sha256 5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c, built on Sync 2027-01-01 02:44 UTC. Plan carried out under move 1961's six conditions: (1) handOff \u2192 decideStep makes one PM decide task per stopped Diagnostic through addTask (RUN_CAP, queue order, AI cap); reclaim leaves it to that task. (2) typed answers only (decideAnswerRefusal: closed_duplicate/closed_set with cite, cause_found, escalate, or none = rerun once); afterDecided reruns or withdraws the Diagnostic. (3) a stopped decide task or a second No-go escalates (escalateStop), no second hand-off. (4) block calls ran() for a Diagnostic stop. (5) SupportSettle::decideBacklog: marker sq-decide-407d-backlog, backed up, one per ticket in queue order, stillFree/FOR UPDATE, Undo settle_decide, made only; the tick runs it before SupportRun::sweep. (6) no_dead_ends.php \u00a711, 64/64; run_cap 22/22 (fixture sets aside decide tasks); zipcheck clean, map_check Go, preflight passed. Staff-facing words changed (decide task text, the Diagnostic's question line, the sweep's Undo line, FAQ 0180): renders needed.",
+   "role": "CTO",
+   "session": "session_01CXLi5iEVeuFeGmqRkL2dSp",
+   "links": [],
+   "evidence": "Builder result, #407 release 4 sq-decide-407d: handover PR https://github.com/degraffics/traversence/pull/3122, zip sha256 5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c, built on Sync 2027-01-01 02:44 UTC. Plan carried out under move 1961's six conditions: (1) handOff \u2192 decideStep makes one PM decide task per stopped Diagnostic through addTask (RUN_CAP, queue order, AI cap); reclaim leaves it to that task. (2) typed answers only (decideAnswerRefusal: closed_duplicate/closed_set with cite, cause_found, escalate, or none = rerun once); afterDecided reruns or withdraws the Diagnostic. (3) a stopped decide task or a second No-go escalates (escalateStop), no second hand-off. (4) block calls ran() for a Diagnostic stop. (5) SupportSettle::decideBacklog: marker sq-decide-407d-backlog, backed up, one per ticket in queue order, stillFree/FOR UPDATE, Undo settle_decide, made only; the tick runs it before SupportRun::sweep. (6) no_dead_ends.php \u00a711, 64/64; run_cap 22/22 (fixture sets aside decide tasks); zipcheck clean, map_check Go, preflight passed. Staff-facing words changed (decide task text, the Diagnostic's question line, the sweep's Undo line, FAQ 0180): renders needed.",
+   "ticket": 407,
+   "context_k": 120,
+   "at": "2027-01-01T02:48:43Z"
+  },
+  {
+   "n": 2051,
+   "task": 1382,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 30-line thread, 2 earlier results) and decisions/0184 \u00a78. Cause: the site's own check (system record site-share-support-record-start, component support-queue, channel System, category Alert, area dashboard/support) raises this alert each time a session records a ticket's start by hand (0184 \u00a78, move 22459: only machinery fixes may bypass site functions). The thread shows 10 such session moves (817, 818, 924, 935, 980, 1369, 1379, 1763, 1764, 1956, 1963, 1976, 1982, 2015) on other tickets, so it is one recurring finding, not a one-off. Task #1381 found possible duplicates (TRV-20261226-00093, -00094, -00097, TRV-20261230-00010, -00018) and stopped with a question to the Project Manager, so it is unresolved. No ruling exists, so I did not treat any text as approval. Provisional fields (priority 3, tier 1) were mapped by rule from the import and remain for task #1383 to confirm. Nothing here needs more than this: the fix is in code, so that the site records a ticket's start itself. It is not something a session does by hand.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis (task #1382): this alert comes from the site checking itself. It fires whenever a session records a ticket start by hand, which 0184 \u00a78 (move 22459) allows only for machinery fixes. 14 such moves are listed in the thread, so it is a recurring finding. The duplicate check (#1381) found possible duplicates and is waiting on the Project Manager. Task #1383 confirms category, area, priority 3 and tier 1. The fix belongs in the site code, which should record the start itself."
+    }
+   ],
+   "session": "st-1382-270101024552"
+  },
+  {
+   "n": 2052,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on sq-decide-407d (fix A from 1960, under the CTO's six conditions 1961 and the 0184 \u00a75 note, PR #3116): one PM decide task per stopped Diagnostic, typed answers, the clock on the block path, a one-time sweep with Undo. Design waits for renders of the changed staff words.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on sq-decide-407d (fix A from 1960, under the CTO's six conditions 1961 and the 0184 \u00a75 note, PR #3116): one PM decide task per stopped Diagnostic, typed answers, the clock on the block path, a one-time sweep with Undo. Design waits for renders of the changed staff words.",
+   "ticket": 407,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c",
+   "at": "2027-01-01T02:49:05Z"
+  },
+  {
+   "n": 2053,
+   "task": 1468,
+   "ticket": 368,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: the ticket's thread, releases/support-moves.json moves 937, 942 and 1393, and handoffs/2534-release/files/SiteShare.php (stepKind/stepWords). Cause: SiteShare flags each session move made with 'support_move.py record <ticket> release' on a ticket that isn't machinery work (0184 \u00a78, move 22459) and keys it as site-share-support-record-release. Moves 937 and 942 (TRV-20261230-00012, area local/listings, PR #3060 r2d) and 1393 (TRV-20261231-00029, area config/workflows, PR #3099 sq-drain-399) are a builder session writing a handover release note (PR number, zip sha256, cause, gates waited for) by hand. Both tickets carry a machinery-fix role note, but their areas aren't alert areas and a session chose them, so they don't count as machinery work and the flag fires. The step the site didn't take: no code records a handover PR's release (zip, sha256, head, gates) on its ticket's thread when the PR is opened or the zip lands in releases/handover/. Fix direction: the site (release watch or handover intake) writes that release line itself; or machinery-fix tickets are classed as machinery work. Not done in this step (diagnose only). Duplicates listed by task 1467 (00093, 00094, 00097, 00010, 00018) are the same step flagged earlier and should be merged via Related tickets.",
+   "actions": [],
+   "session": "st-1468-270101024648"
+  },
+  {
+   "n": 2054,
+   "task": 1469,
+   "ticket": 368,
+   "event": "started",
+   "call": "st-1469-270101024717",
+   "run": "53077992204",
+   "evidence": "Actions run 53077992204 started (call st-1469-270101024717)",
+   "session": "st-1469-270101024717"
+  },
+  {
+   "n": 2055,
+   "task": 1469,
+   "ticket": 368,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and decisions/0184 \u00a71 (categories; Alert = system-raised notice, line 79) . Confirmed: category Alert (raised by site code, channel System); area dashboard/support (support-queue component, one admin section); priority 3 (Due) and tier 1 (intake's stored values, within the tier 1-4 code-set range, no Tier V; nothing here needs a higher tier or Critical evidence). No field changed. Note: task #1467 flagged possible duplicates (TRV-20261226-00093/94/97, 20261230-00010/18); that is its own open question, not this step.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 1469,
+     "evidence": "Category Alert, area dashboard/support, priority 3 (Due), tier 1 confirmed against decisions/0184 \u00a71."
+    }
+   ],
+   "session": "st-1469-270101024717"
+  },
+  {
+   "n": 2056,
+   "task": 1478,
+   "ticket": 371,
+   "event": "started",
+   "call": "st-1478-270101024814",
+   "run": "53078091858",
+   "evidence": "Actions run 53078091858 started (call st-1478-270101024814)",
+   "session": "st-1478-270101024814"
+  },
+  {
+   "n": 2057,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go on sq-decide-407d (PR #3122 head b066dc0; zip sha256 5c2432a0 matches). I diffed it against live mirror 936dd0c: SupportRun (+134), SupportSettle (+62), SupportQueue (+1, the tick's decideBacklog) and the FAQ. Against move 1961: (1) holds: handOff \u2192 decideStep makes one decide task per stopped Diagnostic (decideFor; a withdrawn one doesn't count), started by addTask in line for a place, or made inside a transaction and started by the sweep. reclaim skips a Diagnostic that has one. (2) holds: decideAnswerRefusal allows at most one move in DECIDE_MOVES, with a cite for duplicate or set; no action means the Diagnostic runs once more with its retry spent. afterDecided withdraws the Diagnostic when the ticket moved, and a refused answer goes to onCannot. (3) holds: a decide task's own stop, or a second Diagnostic No-go after a Done decide, goes to escalateStop (\u00a72's escalate, no new task). (4) holds: block() calls ran() for a Diagnostic. (6): tests per the builder; not rerun here (no MariaDB). (5), blocking: decideBacklog writes its once-only marker after one pass, and decideCandidates (and decideOne's stillFree) skip any ticket with a busy task at that moment. Such a ticket's stopped Diagnostic never gets its decide task: the marker stops the sweep, handOff won't fire again for an old No-go, and the watchdog still skips a No-go that asked its question. So 'each ticket already stopped' isn't met, and that is the dead end this ticket exists to remove (R26; 0184 \u00a75's 2026-12-23 note). decideStep's catch comment says 'the watchdog asks again in WAIT_HOURS, and makes it then', but no such watchdog path is in the zip. Next: rework in Build, owner the builder (move 2050), within Build's time allowed. Either write the marker only when no candidate was skipped, or make decideCandidates a standing catch-up in the tick (once per Diagnostic, guarded by decideFor, with a cursor like 1706's) and keep the marker only for the backup. Also make decideStep's alarm path true: the watchdog makes the missing decide task, or reword the comment. Add a test: a stopped Diagnostic on a ticket with a busy task at the sweep gets its decide task once the task is free. Then re-hand over with the new sha. Hand-off for the session manager: builder session_01CXLi5jqa5UsF1RGKVtPs2f is at 190k context, past 150k, so no further round from that session: it writes handoffs/407-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: No-go on sq-decide-407d (PR #3122 head b066dc0; zip sha256 5c2432a0 matches). I diffed it against live mirror 936dd0c: SupportRun (+134), SupportSettle (+62), SupportQueue (+1, the tick's decideBacklog) and the FAQ. Against move 1961: (1) holds: handOff \u2192 decideStep makes one decide task per stopped Diagnostic (decideFor; a withdrawn one doesn't count), started by addTask in line for a place, or made inside a transaction and started by the sweep. reclaim skips a Diagnostic that has one. (2) holds: decideAnswerRefusal allows at most one move in DECIDE_MOVES, with a cite for duplicate or set; no action means the Diagnostic runs once more with its retry spent. afterDecided withdraws the Diagnostic when the ticket moved, and a refused answer goes to onCannot. (3) holds: a decide task's own stop, or a second Diagnostic No-go after a Done decide, goes to escalateStop (\u00a72's escalate, no new task). (4) holds: block() calls ran() for a Diagnostic. (6): tests per the builder; not rerun here (no MariaDB). (5), blocking: decideBacklog writes its once-only marker after one pass, and decideCandidates (and decideOne's stillFree) skip any ticket with a busy task at that moment. Such a ticket's stopped Diagnostic never gets its decide task: the marker stops the sweep, handOff won't fire again for an old No-go, and the watchdog still skips a No-go that asked its question. So 'each ticket already stopped' isn't met, and that is the dead end this ticket exists to remove (R26; 0184 \u00a75's 2026-12-23 note). decideStep's catch comment says 'the watchdog asks again in WAIT_HOURS, and makes it then', but no such watchdog path is in the zip. Next: rework in Build, owner the builder (move 2050), within Build's time allowed. Either write the marker only when no candidate was skipped, or make decideCandidates a standing catch-up in the tick (once per Diagnostic, guarded by decideFor, with a cursor like 1706's) and keep the marker only for the backup. Also make decideStep's alarm path ",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c",
+   "handoff_for": [
+    "session_01CXLi5jqa5UsF1RGKVtPs2f"
+   ],
+   "at": "2027-01-01T02:50:10Z"
+  },
+  {
+   "n": 2058,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO tier4 gate done: sq-decide-407d No-go, move 2057, on zip 5c2432a0 (PR #3122). Nothing of my own changed. Needed: the builder's rework and a new sha.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO tier4 gate done: sq-decide-407d No-go, move 2057, on zip 5c2432a0 (PR #3122). Nothing of my own changed. Needed: the builder's rework and a new sha.",
+   "ticket": 407,
+   "at": "2027-01-01T02:50:21Z"
+  },
+  {
+   "n": 2059,
+   "task": 1478,
+   "ticket": 371,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), results of #1477/#1479 and decisions/0184 \u00a78. Raised by the site share's own code (id site-share-support-record-answer, component support-queue) when it saw support move 1023 (session_01CXLi5iEMUAg1qzsd57AT7z on TRV-20261230-00012) record a ticket's answer by hand, which is not machinery work (0184 \u00a78, move 22459). Cause: the site had no step that records that answer itself, so a session did it; the alert is a true Alert about a process gap, not a live harm. Channel System, category Alert, area dashboard/support fit as imported. Priority 3 and tier 1 were stored provisionally (needs mapping) and are left for #1479 to confirm. #1477's duplicate check found TRV-20261226-00093/94/97 and TRV-20261230-00010/18 as possible duplicates: merge from Related tickets, a decision for the Project Manager. Read-only step; nothing changed.",
+   "actions": [],
+   "session": "st-1478-270101024814"
+  },
+  {
+   "n": 2060,
+   "task": 1482,
+   "ticket": 372,
+   "event": "started",
+   "call": "st-1482-270101024847",
+   "run": "53078150727",
+   "evidence": "Actions run 53078150727 started (call st-1482-270101024847)",
+   "session": "st-1482-270101024847"
+  },
+  {
+   "n": 2061,
+   "task": 1479,
+   "ticket": 371,
+   "event": "started",
+   "call": "st-1479-270101024845",
+   "run": "53078146623",
+   "evidence": "Actions run 53078146623 started (call st-1479-270101024845)",
+   "session": "st-1479-270101024845"
+  },
+  {
+   "n": 2062,
+   "task": 1482,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from research/ai-results/site-build-rel-st1293-261230015240 and -261231020004 (cost.json + answer .md): both batch runs returned a valid answer (stop_reason end_turn, blank: []), not a blank one. Each answer is one line 'CANNOT: ...' (tools/batch/release_job.py SYSTEM allows it when the job lacks enough to build whole). The job was given no files: it never got tools/release-tests/release-send-refusal-test.py or release_send.py, and the task is a Python docs-repo test, not a PHP app/website release, which release_job.py's prompt assumes (FILE app/lib..., php test). So no release could come; the re-send repeated the same packet and failed the same way. Not a bug in the Batch lane. Fix: do not batch this task; build it in a session with the named files (the task is a fixture change in that test), or add the files to the job. Duplicate check listed TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possibles (same failure class); left to task #1483/PM to merge.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: both build-job batches (rel-st1293-261230015240, rel-st1293-261231020004) answered CANNOT because the job carried no files and the task is a Python docs-repo test fix, which release_job.py (PHP app/website releases only) cannot build. Not a Batch-lane fault; re-sending unchanged repeats it. Next: run task #1293 in a session with tools/release-tests/release-send-refusal-test.py and release_send.py, not as a batch job."
+    }
+   ],
+   "session": "st-1482-270101024847"
+  },
+  {
+   "n": 2063,
+   "task": 1483,
+   "ticket": 372,
+   "event": "started",
+   "call": "st-1483-270101024905",
+   "run": "53078183256",
+   "evidence": "Actions run 53078183256 started (call st-1483-270101024905)",
+   "session": "st-1483-270101024905"
+  },
+  {
+   "n": 2064,
+   "task": 1479,
+   "ticket": 371,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read request, thread, #1477/#1478 results, decisions/0184 \u00a71. Channel System, category Alert (failure the site found in itself), area dashboard/support confirmed as mapped. Priority 3 (Due) and tier 1 confirmed: a process gap, no live harm or money, Tier 1 handles it. Possible duplicates (TRV-20261226-00093/94/97, 20261230-00010/18) remain for merge from Related tickets.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: tier confirmed in Diagnosing; no live harm, no money, process gap"
+    }
+   ],
+   "session": "st-1479-270101024845"
+  },
+  {
+   "n": 2065,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-decide-407d (zip 5c2432a0 verified = PR #3122 head b066dc07), on live mirror 936dd0c (Sync 02:44), where 407b r2 (SupportSettle.php byte-equal to 02ad5104) and 407c (DocsRepo) are live. Diff read in full. SupportRun: handOff's question for a Diagnostic No-go is followed by decideStep: one decide task per stopped Diagnostic (decideFor excludes only Withdrawn), through addTask or, inside a transaction, made only. A decide task's own stop, or a second No-go after its Done, escalates by \u00a72's table with no second hand-off. applyResult refuses anything but one typed move (closed_duplicate or closed_set with a cite, cause_found, escalate) or none. afterDecided withdraws the Diagnostic when the ticket moved, else runs it once more with its retries spent. block() calls ran() for a Diagnostic stop, so an import's clock starts. SupportQueue::tick runs decideBacklog before SupportRun::sweep. SupportSettle::decideBacklog: the candidates are Diagnosing, unmerged, a Diagnostic No-go whose question was asked, no decide task, nothing busy (BUSY_SQL), one per ticket in the queue's order. Every ticket is backed up first (run sq-decide-407d-backlog). Then there is one transaction per ticket: stillFree's FOR UPDATE re-read, a re-check, the task made, and the Undo line settle_decide, which withdraws the task while it is Queued unsent or No-go. The marker is written last. A second run makes nothing, and after a stop the next run makes only the missing ones. 407c's busy and place counting is unchanged: a made-only decide task is Queued with no call_id (not busy), and it takes a place only when SupportRun::sweep starts it under RUN_CAP, in queue order. MariaDB 10.11, fresh database each, both arguments: no_dead_ends 64 checks, 0 failed (live: it throws at line 174, no r4); run_cap 22/22; settle_work 54, settle_by_code 48, queue_turn 62, sweep_starve 10, task_contract 31, the same on live. run_cap's fixture change is justified: origin/main's run_cap on the zip fails 2 of 22, because the seven fixture tickets' Diagnostics now each get a decide task that takes the freed place first, in queue order, which is the release's intended behavior. Setting those aside keeps the test on its own seven. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5iEVeuFeGmqRkL2dSp): clean. map_check Go. Note for the PM, not blocking: the backlog makes one decide task, a Project Manager session run, per stopped Diagnostic. They start six at a time under RUN_CAP and the AI cap, so a large backlog holds those places until it drains. Design waits on the renders (move 2052). A changed zip needs a new build gate. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3122"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-decide-407d (zip 5c2432a0 verified = PR #3122 head b066dc07), on live mirror 936dd0c (Sync 02:44), where 407b r2 (SupportSettle.php byte-equal to 02ad5104) and 407c (DocsRepo) are live. Diff read in full. SupportRun: handOff's question for a Diagnostic No-go is followed by decideStep: one decide task per stopped Diagnostic (decideFor excludes only Withdrawn), through addTask or, inside a transaction, made only. A decide task's own stop, or a second No-go after its Done, escalates by \u00a72's table with no second hand-off. applyResult refuses anything but one typed move (closed_duplicate or closed_set with a cite, cause_found, escalate) or none. afterDecided withdraws the Diagnostic when the ticket moved, else runs it once more with its retries spent. block() calls ran() for a Diagnostic stop, so an import's clock starts. SupportQueue::tick runs decideBacklog before SupportRun::sweep. SupportSettle::decideBacklog: the candidates are Diagnosing, unmerged, a Diagnostic No-go whose question was asked, no decide task, nothing busy (BUSY_SQL), one per ticket in the queue's order. Every ticket is backed up first (run sq-decide-407d-backlog). Then there is one transaction per ticket: stillFree's FOR UPDATE re-read, a re-check, the task made, and the Undo line settle_decide, which withdraws the task while it is Queued unsent or No-go. The marker is written last. A second run makes nothing, and after a stop the next run makes only the missing ones. 407c's busy and place counting is unchanged: a made-only decide task is Queued with no call_id (not busy), and it takes a place only when SupportRun::sweep starts it under RUN_CAP, in queue order. MariaDB 10.11, fresh database each, both arguments: no_dead_ends 64 checks, 0 failed (live: it throws at line 174, no r4); run_cap 22/22; settle_work 54, settle_by_code 48, queue_turn 62, sweep_starve 10, task_contract 31, the same on live. run_cap's fixture change is justified: origin/main's run_cap on th",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c",
+   "at": "2027-01-01T02:51:33Z"
+  },
+  {
+   "n": 2066,
+   "task": 1486,
+   "ticket": 373,
+   "event": "started",
+   "call": "st-1486-270101024944",
+   "run": "53078246377",
+   "evidence": "Actions run 53078246377 started (call st-1486-270101024944)",
+   "session": "st-1486-270101024944"
+  },
+  {
+   "n": 2067,
+   "task": 1487,
+   "ticket": 373,
+   "event": "started",
+   "call": "st-1487-270101024945",
+   "run": "53078248859",
+   "evidence": "Actions run 53078248859 started (call st-1487-270101024945)",
+   "session": "st-1487-270101024945"
+  },
+  {
+   "n": 2068,
+   "task": 1483,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet and decisions/0184 \u00a71: category Alert (a failure the site found in itself; Intake mapped it by rule), area config/releases (component releases raised it; one admin section), channel System. Priority 3 (Due) and tier 1 kept: an automated build-job failure of a non-live batch, no live harm or money named, and 0184 says tier follows the real condition, time alone never changes it; tier 1-4 is set by code at intake. Fields confirmed, nothing changed. Note for #1481: duplicate check flagged possible duplicates TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017; that is the ADR/duplicate task's to settle, not this step's.",
+   "actions": [],
+   "session": "st-1483-270101024905"
+  },
+  {
+   "n": 2069,
+   "task": 1487,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 16-line thread, results of #1485/#1486) and decisions/0184 \u00a71 and intake notes. Category Alert: a failure the site raised in itself (0184 \u00a71; intake mapped by rule). Area config/releases: the release-job/Batch lane named in the request (tools/batch/release_job.py, ReleaseJob). Priority 3 (Due) confirmed: a build job failed twice and blocks ticket TRV-20261225-00119 task #1302, but no live harm or outage is shown, so not Critical/Urgent. Tier 1 confirmed: 0184 sets tier 1-4 by code at intake, time never changes a tier, and nothing here needs a higher tier's authority yet. Note: the duplicate check listed TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates; that is for task #1485 to settle, not this mapping.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier set by code at intake; time never changes a tier)"
+    }
+   ],
+   "session": "st-1487-270101024945"
+  },
+  {
+   "n": 2070,
+   "task": 1486,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both failed batches (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504, msgbatch_01LM3AU..., msgbatch_01G5Wq...): each ended stop_reason end_turn with a single 'CANNOT:' line, which release_job.py's SYSTEM prompt tells the model to give when the sources are not enough; so the batch was not blank or erroring, its answer had no release to apply. Cause in both: the packet for task #1302 (TRV-20261225-00119) is mismatched. The task line says 'the crawler assigns only Open hubs' but the ticket's plan is release 1 of 7, who can see a ticket (already live, release #866, 61 checks passing). The files given were only support-console.php and website/api/support.php; the model asked for SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source. Resending unchanged (it did, once) gives the same CANNOT. Not a defect in tools/batch/release_job.py; the fix belongs on TRV-20261225-00119 task #1302: correct its task text to the real remaining change, or drop it if release 1 is done, and give it the whole files it names. Tier 1 / priority 3 stay as stored; the duplicate check already lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017 as likely the same failure, to merge by the Project Manager.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the build job for task #1302 got a mismatched packet (task text is about crawler Open hubs; the ticket plan is the already-live visibility release #866; the needed files were not supplied), so the model answered CANNOT both times. The release_job.py is working as designed. Fix on TRV-20261225-00119: correct task #1302 and its files, or withdraw it; then merge the duplicate tickets here."
+    }
+   ],
+   "session": "st-1486-270101024944"
+  },
+  {
+   "n": 2071,
+   "task": 1755,
+   "ticket": 347,
+   "event": "started",
+   "call": "st-1755-270101025040",
+   "run": "53078347105",
+   "evidence": "Actions run 53078347105 started (call st-1755-270101025040)",
+   "session": "st-1755-270101025040"
+  },
+  {
+   "n": 2072,
+   "event": "record",
+   "kind": "files",
+   "note": "Design-gate renders for sq-decide-407d on PR #3122 (head d27f905), zip unchanged (sha256 5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c): handoffs/407-decide/{decide-task,decide-question,decide-sweep-undo,faq-0180}-{1280,390}.png, from the real code by tools/support-step5-tests/decide_shots.php + decide_shots.mjs (14/14: words whole, no sideways scroll). FAQ 0180 sits with 0170/0175 in app/ui/faq/180-work-queue, which has no topic.md, so the public FAQ does not list it (staff entry); rendered in faq.php's own styles.",
+   "role": "CTO",
+   "session": "session_01CXLi5iEVeuFeGmqRkL2dSp",
+   "links": [],
+   "evidence": "Design-gate renders for sq-decide-407d on PR #3122 (head d27f905), zip unchanged (sha256 5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c): handoffs/407-decide/{decide-task,decide-question,decide-sweep-undo,faq-0180}-{1280,390}.png, from the real code by tools/support-step5-tests/decide_shots.php + decide_shots.mjs (14/14: words whole, no sideways scroll). FAQ 0180 sits with 0170/0175 in app/ui/faq/180-work-queue, which has no topic.md, so the public FAQ does not list it (staff entry); rendered in faq.php's own styles.",
+   "ticket": 407,
+   "context_k": 140,
+   "at": "2027-01-01T02:52:38Z"
+  },
+  {
+   "n": 2073,
+   "task": 1755,
+   "ticket": 347,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 24-line thread, results of tasks 1404/1405/1406, decisions/0164. 1405 confirmed the alert comes from PlaceCleanup (id guide-dup-place_guides-town:228-town:89), a distinct pair key from siblings 00029-00032/00034, so the PM duplicate No-go (matched by area/subject only) is a false positive. 0164 sets that code never merges or edits a person's words; the merge is done and nothing waits.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of 00029-00032/00034: each has its own guide pair key, so the duplicate No-go on task 1404 is overruled and the ticket stays open. The merge stands. Code does not merge or edit the two guides (town:228 kept, town:89 folded). A content editor compares them and keeps what is worth keeping, or Undoes Re-place run 1. Tier III, decided here, nothing goes to Jason.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person words)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An editor has compared the place_guides rows town:228 and town:89 for Tucson and kept what is worth keeping by hand, or Re-place run 1 is Undone; the guide-dup alert is then closed.",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1404,
+     "reason": "Duplicate No-go overruled by CEO: distinct pair key per ticket; ADR check already set: 0164."
+    }
+   ],
+   "session": "st-1755-270101025040"
+  },
+  {
+   "n": 2074,
+   "event": "record",
+   "kind": "result",
+   "note": "02:50 UTC: 437 493 in the last hour (02:00: 354 of 373); the run was deleted.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "02:50 UTC: 437 493 in the last hour (02:00: 354 of 373); the run was deleted.",
+   "key": "sm-site-share",
+   "at": "2027-01-01T02:53:07Z"
+  },
+  {
+   "n": 2075,
+   "event": "record",
+   "kind": "result",
+   "note": "02:50 UTC: Incoming and Diagnosing are 23 336. #943 (places freed) is live, and #407 r4 (the PM decide task) is in its gates.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "02:50 UTC: Incoming and Diagnosing are 23 336. #943 (places freed) is live, and #407 r4 (the PM decide task) is in its gates.",
+   "ticket": 407,
+   "at": "2027-01-01T02:53:11Z"
+  },
+  {
+   "n": 2076,
+   "task": 1489,
+   "ticket": 374,
+   "event": "started",
+   "call": "st-1489-270101025137",
+   "run": "53078442945",
+   "evidence": "Actions run 53078442945 started (call st-1489-270101025137)",
+   "session": "st-1489-270101025137"
+  },
+  {
+   "n": 2077,
+   "task": 1756,
+   "ticket": 348,
+   "event": "started",
+   "call": "st-1756-270101025136",
+   "run": "53078440840",
+   "evidence": "Actions run 53078440840 started (call st-1756-270101025136)",
+   "session": "st-1756-270101025136"
+  },
+  {
+   "n": 2078,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: changes. Design: changes needed on sq-decide-407d (the 390 renders). (1) The decide task shows code names in brackets (closed_duplicate, closed_set, cause_found, escalate). Show plain choices instead, e.g. 'Close as a duplicate (with its link) \u00b7 Close, already set (with its source) \u00b7 Cause found \u00b7 Escalate', and keep the codes out of the words. (2) The sweep line names 'sq-decide-407d-backlog'. Say 'the one-time catch-up for stopped checks' instead. (3) The question line is a run-on and ends '\u2026withdraw it?.'. Lead with the question in one short sentence ('Task stopped: run it again, change it, or withdraw it?'), drop the stray period, and fold the run details behind the line's \u25be. (4) 'task #1' and '#4' are record numbers: name the task by its kind ('the Diagnostic', 'the Project Manager's decision'), as in admin-words-1503. The FAQ entry is fine.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: changes. Design: changes needed on sq-decide-407d (the 390 renders). (1) The decide task shows code names in brackets (closed_duplicate, closed_set, cause_found, escalate). Show plain choices instead, e.g. 'Close as a duplicate (with its link) \u00b7 Close, already set (with its source) \u00b7 Cause found \u00b7 Escalate', and keep the codes out of the words. (2) The sweep line names 'sq-decide-407d-backlog'. Say 'the one-time catch-up for stopped checks' instead. (3) The question line is a run-on and ends '\u2026withdraw it?.'. Lead with the question in one short sentence ('Task stopped: run it again, change it, or withdraw it?'), drop the stray period, and fold the run details behind the line's \u25be. (4) 'task #1' and '#4' are record numbers: name the task by its kind ('the Diagnostic', 'the Project Manager's decision'), as in admin-words-1503. The FAQ entry is fine.",
+   "ticket": 407,
+   "gate": "design",
+   "verdict": "changes",
+   "sha": "5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c",
+   "at": "2027-01-01T02:54:06Z"
+  },
+  {
+   "n": 2079,
+   "task": 1489,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: both batch answers (research/ai-results/site-build-rel-st1299-261230015545 and -261231033005, cost.json: stop_reason end_turn, 223-335 tokens out, not blank) are one-line 'CANNOT:' answers (allowed by tools/batch/release_job.py SYSTEM prompt), so no FILE/RELEASE blocks existed and the job ended with no release; the retry got the same inputs and failed the same way. Why CANNOT: task #1299's title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part (issue.r0) and does not match ticket TRV-20261225-00123 (support-queue release 5, Founder-answer flow, already live as release #867 per the answers); the packet was not given app/lib/SupportQueue.php, SupportRun.php or support-ticket-console.php, nor any crawler file. Same pattern as earlier replaced tasks #81-#84 in releases/support-moves.json. Fix is at the task, not release_job.py or the Batch lane: do not rerun #1299 as written; check whether ticket 123 is already closed by #867, else replace with a build task carrying the right title and the needed files. Suggest the duplicate check's related tickets (00139, 00146, 00148, 20261226-00003, -00017) be merged here.",
+   "actions": [],
+   "session": "st-1489-270101025137"
+  },
+  {
+   "n": 2080,
+   "task": 1756,
+   "ticket": 348,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 24-line thread, results of #1407-#1409, and decisions/0164 (R2 curators not controllers; code never merges or edits a person's words). Cause: re-place run 1 folded town #127 into Phoenix #201, leaving guides town:198 and town:113 side by side (one town, many guides). Nothing is broken; Undo of run 1 restores both towns. The #1407 duplicate flag (-00029 to -00033) reads as sibling alerts from the same merge run, not a reason to hold this ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO. Both Phoenix guides (town:198 and town:113) stay as they are. Code does not merge or edit either. An Editor compares them by hand in /admin/explore/place_guides and keeps what is worth keeping; nothing waits on it and the site is not harmed meanwhile. Sibling alerts TRV-20261230-00029 to -00033 from the same merge run are handled the same way. Nothing goes to Jason.",
+     "cite": "decisions/0164 R2 (curators not controllers; code never overwrites a person's words)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An Editor has compared the Phoenix guides town:198 and town:113 in /admin/explore/place_guides and kept what is worth keeping by hand, or the re-place run 1 was undone.",
+     "cite": "decisions/0164 R2"
+    },
+    {
+     "type": "reply",
+     "body": "Ruling: keep both guides untouched by code. An Editor compares them and keeps what is worth keeping; the merge stands and nothing waits on this."
+    }
+   ],
+   "session": "st-1756-270101025136"
+  },
+  {
+   "n": 2081,
+   "task": 1490,
+   "ticket": 374,
+   "event": "started",
+   "call": "st-1490-270101025213",
+   "run": "53078500468",
+   "evidence": "Actions run 53078500468 started (call st-1490-270101025213)",
+   "session": "st-1490-270101025213"
+  },
+  {
+   "n": 2082,
+   "task": 1498,
+   "ticket": 377,
+   "event": "started",
+   "call": "st-1498-270101025214",
+   "run": "53078504264",
+   "evidence": "Actions run 53078504264 started (call st-1498-270101025214)",
+   "session": "st-1498-270101025214"
+  },
+  {
+   "n": 2083,
+   "event": "record",
+   "kind": "end",
+   "note": "Builder hand-off at the context limit: sq-decide-407d's rework ((A) Tier IV No-go move 2057 on condition 5; (B) the design moves after 2065) goes to a fresh builder. State and pointers: handoffs/407-sq-decide-407d.md's Hand-off section on PR #3122 (branch claude/sq-decide-407d-handover). Zip 5c2432a0\u2026f350a not sent.",
+   "role": "CTO",
+   "session": "session_01CXLi5iEVeuFeGmqRkL2dSp",
+   "links": [],
+   "evidence": "Builder hand-off at the context limit: sq-decide-407d's rework ((A) Tier IV No-go move 2057 on condition 5; (B) the design moves after 2065) goes to a fresh builder. State and pointers: handoffs/407-sq-decide-407d.md's Hand-off section on PR #3122 (branch claude/sq-decide-407d-handover). Zip 5c2432a0\u2026f350a not sent.",
+   "ticket": 407,
+   "context_k": 150,
+   "at": "2027-01-01T02:54:35Z"
+  },
+  {
+   "n": 2084,
+   "task": 1499,
+   "ticket": 377,
+   "event": "started",
+   "call": "st-1499-270101025242",
+   "run": "53078547916",
+   "evidence": "Actions run 53078547916 started (call st-1499-270101025242)",
+   "session": "st-1499-270101025242"
+  },
+  {
+   "n": 2085,
+   "task": 1490,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and 0184 (\u00a71 fields; line 66: tier 1-4 set by code; line 30 badge priority+tier). Category Alert and area config/releases were mapped by rule from a system-raised failure of the build job (tools/batch/release_job.py / Batch lane): correct. Tier 1 stays: internal machinery failure, no money, no visitor harm, no Tier 5 matter. Priority 3 (Due) stays: failed twice, but task #1299 is a crawler fix that waits; nothing is live-broken. Not Critical/Urgent (Critical is the PM's, on evidence; none found). Duplicate check flagged 5 possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017): left to task #1488's owner to merge; task #1489 is still reading the alert's cause.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier 1-4 set by code; machinery failure, no money or visitor harm)"
+    }
+   ],
+   "session": "st-1490-270101025213"
+  },
+  {
+   "n": 2086,
+   "task": 1498,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1306-261230055111 and -261231055503, cost.json: stop_reason end_turn, one short answer each, no blank) are the one-line 'CANNOT: ...' that tools/batch/release_job.py's SYSTEM prompt allows. Both say the same: task #1306 ('the crawler assigns only Open hubs') was given no crawler source, and the plans record it as a mis-located cause, withdrawn, with the ticket's real request (support-paused.json allow list) already live and verified Go. So the 'no release' failure is the job correctly declining a task that should not be built. It is not a fault in the packet, release_job.py or the Batch lane. Gap: the lane counts a CANNOT as 'no answer', re-sends it (it fails the same way) and raises an alert, when a CANNOT is a stated result. Duplicate check lists 5 earlier tickets (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), likely the same pattern.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the build job for task #1306 answered CANNOT twice (no crawler source given; the cause was judged mis-located and the task withdrawn). Nothing to fix in release_job.py. Suggest: treat a CANNOT answer as a result, not a failed batch: no re-send, no alert, and the task returns as a question to its owner. Close this as a duplicate of the earlier CANNOT alerts, or merge it, after the Project Manager confirms."
+    }
+   ],
+   "session": "st-1498-270101025214"
+  },
+  {
+   "n": 2087,
+   "task": 1499,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read request, thread, 0184 \u00a71 (Alert = system-raised notice; this was raised by the site's own code from build job st1306) and the priority definitions in decisions/0183 (Critical live harm/Founder test; Urgent blocks a Launch item; Due/Routine otherwise). Category Alert and area config/releases confirmed (release/batch lane failure). Priority 3 (Due) confirmed: a failed build job stalls one ticket's task (TRV-20261225-00126 #1306), no live harm shown, no checklist item named. Tier 1 confirmed: 0184 \u00a73 intake sets tier 1-4 by code; nothing needs a higher authority; time never changes tier. Note: #1497 duplicate check flagged possible duplicates TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017, still open for the ADR manager.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a73 (tier set by code at intake, 1-4); confirmed by the Project Manager, no higher authority needed"
+    }
+   ],
+   "session": "st-1499-270101025242"
+  },
+  {
+   "n": 2088,
+   "task": 1585,
+   "ticket": 404,
+   "event": "started",
+   "call": "st-1585-270101025313",
+   "run": "53078599549",
+   "evidence": "Actions run 53078599549 started (call st-1585-270101025313)",
+   "session": "st-1585-270101025313"
+  },
+  {
+   "n": 2089,
+   "task": 1585,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st1391-261230194443 and -261231195012 (cost.json + answer .md). Both batches (msgbatch_01X2FEuJWsyZcnGR1kRDYyqc, msgbatch_01KSSVLJ4vpA6oBn8UgeKSoe) returned one answer each, stop_reason end_turn, blank=[], ~$0.05 each. Each answer is a one-line 'CANNOT:' (release_job.py's allowed reply when sources are not enough), so no release came out. Cause is not the Batch lane or release_job.py: task #1391 (crawler assigns only Open hubs) was sent with sources from a different ticket (support-console.php, api/support.php, no crawler/hub code), and the plans said release 4 (#872, 38 checks passing) is already live. Fix: re-scope #1391 on TRV-20261225-00122 with the crawler file(s) named, or close it as already live; do not re-send the same job. Also the duplicate check flagged TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as likely duplicates of this alert.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: both build jobs answered CANNOT (valid output, not a lane fault): wrong sources for task #1391 (no crawler/hub code given) and plans say release 4 already live (#872). Next: re-scope #1391 on TRV-20261225-00122 with the crawler files named, or close it; then merge this ticket with its duplicates."
+    }
+   ],
+   "session": "st-1585-270101025313"
+  },
+  {
+   "n": 2090,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder start (CTO role), rework of #407 release 4 sq-decide-407d on PR #3122: (A) move 2057's condition 5 (the backlog's marker only once none was skipped / a standing catch-up, the watchdog path made real, a test that a busy ticket skipped first later gets its decide task); (B) move 2078's design changes (plain choices, no release name in the sweep line, a short question with details behind \u25be, tasks named by kind). Claims the same functions under this session.",
+   "role": "CTO",
+   "session": "session_01CXLi5kMjnMT1PfdhBgNDEt",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3122"
+   ],
+   "evidence": "Builder start (CTO role), rework of #407 release 4 sq-decide-407d on PR #3122: (A) move 2057's condition 5 (the backlog's marker only once none was skipped / a standing catch-up, the watchdog path made real, a test that a busy ticket skipped first later gets its decide task); (B) move 2078's design changes (plain choices, no release name in the sweep line, a short question with details behind \u25be, tasks named by kind). Claims the same functions under this session.",
+   "ticket": 407,
+   "context_k": 45,
+   "at": "2027-01-01T02:56:27Z"
+  },
+  {
+   "n": 2091,
+   "task": 1586,
+   "ticket": 404,
+   "event": "started",
+   "call": "st-1586-270101025446",
+   "run": "53078755034",
+   "evidence": "Actions run 53078755034 started (call st-1586-270101025446)",
+   "session": "st-1586-270101025446"
+  },
+  {
+   "n": 2092,
+   "task": 1622,
+   "ticket": 408,
+   "event": "started",
+   "call": "st-1622-270101025447",
+   "run": "53078757416",
+   "evidence": "Actions run 53078757416 started (call st-1622-270101025447)",
+   "session": "st-1622-270101025447"
+  },
+  {
+   "n": 2093,
+   "task": 1586,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the thread and app/admin/manifests.php: channel System (raised by the site's own code), category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (module 'config', section 'releases' exists in manifests.php line ~212). Priority 3 (Due) and tier 1 kept: no live harm, a failed batch build job, and task #1585's result shows the cause is a mis-scoped task #1391 (wrong sources, work already live as release 4 #872), not the Batch lane or release_job.py. Nothing raised or lowered. Note: duplicate check lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as likely duplicates; merge for the Resolving owner.",
+   "actions": [],
+   "session": "st-1586-270101025446"
+  },
+  {
+   "n": 2094,
+   "task": 1622,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1614-261231223443 and ...225007, stop_reason end_turn, 239 and 182 tokens, blank=[]) are one-line 'CANNOT:' replies, which release_job.py's SYSTEM prompt tells the model to give when it lacks enough to build the release. Each says the work already landed in main as PR #3034 and the ticket was closed as a duplicate of sm-work-2334, so nothing is left to release. Each also says the title ('the crawler assigns only Open hubs') doesn't match the body, and the only source it was given was app/admin/manifests.php. The batch lane treats a CANNOT as 'no release', so it was re-sent once and failed the same way. The failure is not in the Batch lane or a blank answer. The packet for #1614 was built for a ticket whose work was already done or merged, and it carried the wrong files. Next: check whether TRV-20261226-00089 is closed or merged as a duplicate. If it is, close this ticket with that citation. If it isn't, re-run #1614 with the crawler hub-assignment source in its files. Not checked: the live state of TRV-20261226-00089, which the packet doesn't include. I ran no site tests, since the task names none.",
+   "actions": [],
+   "session": "st-1622-270101025447"
+  },
+  {
+   "n": 2095,
+   "task": 1759,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-1759-270101025516",
+   "run": "53078809605",
+   "evidence": "Actions run 53078809605 started (call st-1759-270101025516)",
+   "session": "st-1759-270101025516"
+  },
+  {
+   "n": 2096,
+   "task": 1758,
+   "ticket": 4,
+   "event": "started",
+   "call": "st-1758-270101025517",
+   "run": "53078815491",
+   "evidence": "Actions run 53078815491 started (call st-1758-270101025517)",
+   "session": "st-1758-270101025517"
+  },
+  {
+   "n": 2097,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send d27f905ae903 fa394efcb0: PR #3122 (sq-decide-407d.zip) not merged: design: no approve or notpage on the ticket (DesignGate; support_move.py record decision --ticket 407 --gate design --verdict notpage --role \u2026 --note \u2026). Next: record the missing gate, then push to the branch.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send d27f905ae903 fa394efcb0: PR #3122 (sq-decide-407d.zip) not merged: design: no approve or notpage on the ticket (DesignGate; support_move.py record decision --ticket 407 --gate design --verdict notpage --role \u2026 --note \u2026). Next: record the missing gate, then push to the branch.",
+   "ticket": 407,
+   "at": "2027-01-01T02:57:54Z"
+  },
+  {
+   "n": 2098,
+   "task": 1759,
+   "ticket": 14,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the thread has the same question answered on tasks 426, 1605 and 1688. The latest clock line (123 of 120 minutes in Resolving) is a late flag only. Nothing is asked and no task is blocked. Tier IV is within the CEO's authority (0184 section 2, R20).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason. The Resolving overrun (123 of 120 minutes) is a late flag, not an escalation. Ticket 14 stays Tier IV. Build work goes on in Resolving: time_exceeded must not change tier, re-tier TRV-20261218-00002..00008 by their real condition, test, and verify at 1280 and 390. Every tier change names who set it and why. The overrun alone needs no further CEO task: the builder task carries the work.",
+     "cite": "CEO rulings tasks 426/1605/1688; Jason 2026-12-19 direction (Work #2328, n20627); decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-1759-270101025516"
+  },
+  {
+   "n": 2099,
+   "task": 1758,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: the only open item is this re-queued escalation. Rulings on tasks 422 and 1687 already decide it: the Done-when is met, and the server-side signed-in smoke check is out of scope (needs its own Tier 4 ticket and map; R5). No question is open, so nothing is decided anew.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No open question (repeat of the rulings on tasks 422 and 1687). Nothing changes: the ticket is ready for verification, and the clock should not re-queue an escalation without a real open question.",
+     "cite": "decisions/0184 \u00a72; rulings on tasks 422 and 1687; R5"
+    },
+    {
+     "type": "task_done",
+     "task_id": 1758,
+     "evidence": "Ruling recorded; no open question."
+    }
+   ],
+   "session": "st-1758-270101025517"
+  },
+  {
+   "n": 2100,
+   "task": 1623,
+   "ticket": 408,
+   "event": "started",
+   "call": "st-1623-270101025610",
+   "run": "53078898979",
+   "evidence": "Actions run 53078898979 started (call st-1623-270101025610)",
+   "session": "st-1623-270101025610"
+  },
+  {
+   "n": 2101,
+   "task": 1623,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the request and task #1622's result. Category Alert (a failure the site found in itself, 0184 \u00a71), channel System, area config/releases (the Batch/release-job lane). Tier 1 and priority 3 stay: no live harm; the batch answers were one-line CANNOT replies because #1614's work already landed (PR #3034) and TRV-20261226-00089 was closed as a duplicate, so nothing is blocked. Not checked: the live state of TRV-20261226-00089, which the packet lacks. Follow-up for Resolving: verify that ticket is closed or merged, then close this one with that citation.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: a machinery Alert with no live harm; Intake stored it provisionally and Diagnosing confirms it"
+    }
+   ],
+   "session": "st-1623-270101025610"
+  },
+  {
+   "n": 2102,
+   "task": 1639,
+   "ticket": 410,
+   "event": "started",
+   "call": "st-1639-270101025726",
+   "run": "53079029451",
+   "evidence": "Actions run 53079029451 started (call st-1639-270101025726)",
+   "session": "st-1639-270101025726"
+  },
+  {
+   "n": 2103,
+   "task": 1640,
+   "ticket": 410,
+   "event": "started",
+   "call": "st-1640-270101025727",
+   "run": "53079031109",
+   "evidence": "Actions run 53079031109 started (call st-1640-270101025727)",
+   "session": "st-1640-270101025727"
+  },
+  {
+   "n": 2104,
+   "task": 1640,
+   "ticket": 410,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, decisions/0184 \u00a71 and 0183 priority definitions. Category Alert confirmed (system-raised failure, 0184 \u00a71). Area config/releases confirmed: raised by the release build job (tools/batch/release_job.py / ReleaseJob). Tier 1 kept (routine machinery fault, no money or live-site harm). Priority: stored provisionally as 3 (Due), no due date exists; the fault blocks task #1637 on TRV-20261218-00012, which under 0183 fits Urgent (blocks other tickets), so Urgent is suggested. set_field cannot set priority, so code or the Project Manager must raise it. Note: duplicate check flagged TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates; that is task #1638's open question, not settled here.",
+   "actions": [],
+   "session": "st-1640-270101025727"
+  },
+  {
+   "n": 2105,
+   "task": 1639,
+   "ticket": 410,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: both failed jobs (rel-st1637-261231233521, rel-st1637-261231233717; research/ai-results/site-build-*/rel-*.md) were not malformed answers. Each is a one-line 'CANNOT: ...' (the format release_job.py SYSTEM allows): the change for task #1637 (crawler assigns only Open hubs, per ticket 12's plan) sits in app/lib/TaskCall.php (start(), liveGap, skippedByGate, onAsked), which the job was not given (only Corrections.php), and no failing output of tools/pm-run-tests/verify-repeat-gate-2160-test.py or tools/deciding-pm-tests/r6h_2067_db.php was supplied. ReleaseJob::parse (app/lib/ReleaseJob.php:15) doesn't recognise CANNOT and throws 'the answer has no FILE or RELEASE blocks'; send() then reports it as a failure and the stop rule re-sends the same inputs, so the retry fails identically. Two defects: (1) ReleaseJob::send should treat a CANNOT first line as a hand-off (needs named, no re-send, ticket asks for the missing files); (2) SupportRun::toBuildJob's file list for #1637 omitted the file its plan names. Not diagnosed further: I did not run the two named tests. Next: task for the builder to fix (1) in ReleaseJob with a test, and re-run #1637 with TaskCall.php and the two tests' output in its files.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix ReleaseJob::send: a CANNOT answer is a hand-off naming what is needed, not a parse failure re-sent unchanged; add a test; then re-run #1637 with app/lib/TaskCall.php and the two repeat-gate tests in its files",
+     "action": "build",
+     "agent": "Release & QA Manager"
+    }
+   ],
+   "session": "st-1639-270101025726"
+  },
+  {
+   "n": 2106,
+   "task": 1642,
+   "ticket": 411,
+   "event": "started",
+   "call": "st-1642-270101025804",
+   "run": "53079096353",
+   "evidence": "Actions run 53079096353 started (call st-1642-270101025804)",
+   "session": "st-1642-270101025804"
+  },
+  {
+   "n": 2107,
+   "task": 1643,
+   "ticket": 411,
+   "event": "started",
+   "call": "st-1643-270101025835",
+   "run": "53079148296",
+   "evidence": "Actions run 53079148296 started (call st-1643-270101025835)",
+   "session": "st-1643-270101025835"
+  },
+  {
+   "n": 2108,
+   "task": 1642,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert, the two failed jobs' answers (research/ai-results/site-build-rel-st1630-261231232926 and -261231233117: cost.json, .md), tools/batch/release_job.py and handoffs/support-step3-ticket1-plan.md. Cause: the job is not broken in the Batch lane. Both runs (msgbatch_01E6FtWAxf6GiPRSMm5BFHLo, msgbatch_01FU2KHoANLyREWxBzPaGngF) ended normally (stop_reason end_turn, none blank, about 51.5k tokens in, $0.053 each). Each answered 'CANNOT', because the packet did not carry app/lib/Releases.php, the Permissions seed migration or app/scripts/releases_tick.php. The job was told to answer CANNOT when it needs a file it wasn't given, and a CANNOT has no RELEASE block, so ReleaseJob logged 'no release, not handled' and the retry gave the same result. Task #1630 was too large for one job: it asked for pages(), the checks_ok retry tick, the slots, the permission row and send.py together, with the central file missing. Fix (no code change in release_job.py): re-run #1630 from TRV-20261218-00001 split as the plan allows (handoffs/support-step3-ticket1-plan.md 'Order and size': 'If it doesn't fit, split: pages() first'). Release 1 carries Releases.php (pages() without the / and /faq.php fallback) plus its test. Release 2 carries the checks_ok retry tick and releases_tick.php. Release 3 carries ReleaseEnv/AuditClock slots and the Permissions seed migration with its table shape, each with every source file it needs named in --files. The ticket also has a possible-duplicate flag (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) that the Project Manager's tasks #1641 and #1643 are handling. Note that app/lib/Releases.php is not in this working folder (the packet's copy was truncated at the file size limit), so the split has to be checked against the live mirror.",
+   "actions": [],
+   "session": "st-1642-270101025804"
+  },
+  {
+   "n": 2109,
+   "task": 1643,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet + decisions/0184 \u00a71 and 0183 \u00a71 (priority definitions). Category Alert: a failure the site found in itself (System channel, component releases) is an Alert (0184 \u00a71). Area config/releases: the raising component, build job rel-st1630-261231233117 / Releases. Tier 1 confirmed: 0184 item 4 has code set tier 1-4 at intake and only escalation raises it; time alone never changes a tier. Priority 3 (Due) confirmed for now: no live harm or Founder test (not Critical), and no evidence yet in the thread that it blocks a Launch Checklist item (Urgent); task #1642 (Read what raised the alert) is still running and can raise it on evidence. Unchanged: category, area, priority, tier.",
+   "actions": [],
+   "session": "st-1643-270101025835"
+  },
+  {
+   "n": 2110,
+   "task": 1646,
+   "ticket": 412,
+   "event": "started",
+   "call": "st-1646-270101030001",
+   "run": "53079282304",
+   "evidence": "Actions run 53079282304 started (call st-1646-270101030001)",
+   "session": "st-1646-270101030001"
+  },
+  {
+   "n": 2111,
+   "task": 1760,
+   "ticket": 3,
+   "event": "started",
+   "call": "st-1760-270101030034",
+   "run": "53079349110",
+   "evidence": "Actions run 53079349110 started (call st-1760-270101030034)",
+   "session": "st-1760-270101030034"
+  },
+  {
+   "n": 2112,
+   "task": 1646,
+   "ticket": 412,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: category Alert (0184 \u00a71: a failure the site found in itself; channel System, stable id build-job-st1631). Area config/releases: a live admin section (tools/control-board-tests/routes.php and backoff-gate.php cite /admin/config/releases, the Releases page where build jobs run); the request names release_job.py / ReleaseJob, which belong to it. Priority 3 (Due) and tier 1 kept: a failed build job for one ticket (#1631) harms no live page or money, and the fix is a machinery fix inside the Releases area, so no higher tier holds authority. Not confirmed here: the cause. Task #1645 reads it; task #1644's duplicate check (possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) is still open for the Project Manager.",
+   "actions": [],
+   "session": "st-1646-270101030001"
+  },
+  {
+   "n": 2113,
+   "task": 1760,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read the packet thread. Same open question as #1684: Verify sv-3-261231201805 (#1598) was No-go only on engine.php and a person's run not reading the live site. Re-ran here: ticket.php 27 checks 0 failed; ticket_layout.php 18 checks 0 failed; engine.php dies at line 39 because $SITE_APP has no migrations/ folder, so support_tickets does not exist (test-mirror gap, not page code). handoffs/support-step5-r1-engine-output.txt records engine.php 59 checks 0 failed with the migration laid out. Live reads of both pages at 1280 and 390 were Go (runs 50387372983, 50393010032). Tier I: Done-when unchanged, no Founder ruling needed, nothing built, no money.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, repeat of #1684: keep the Done-when unchanged. The engine.php gap is the test mirror missing app/migrations (machinery, session manager #2377), not a page defect; engine.php counts only where migrations are laid out. The next Verify by code reads it again. No Founder ruling needed.",
+     "cite": "decisions/0184; #1684 ruling; handoffs/support-step5-r1-engine-output.txt"
+    }
+   ],
+   "session": "st-1760-270101030034"
+  },
+  {
+   "n": 2114,
+   "task": 1762,
+   "ticket": 349,
+   "event": "started",
+   "call": "st-1762-270101030135",
+   "run": "53079465465",
+   "evidence": "Actions run 53079465465 started (call st-1762-270101030135)",
+   "session": "st-1762-270101030135"
+  },
+  {
+   "n": 2115,
+   "task": 1761,
+   "ticket": 15,
+   "event": "started",
+   "call": "st-1761-270101030059",
+   "run": "53079398681",
+   "evidence": "Actions run 53079398681 started (call st-1761-270101030059)",
+   "session": "st-1761-270101030059"
+  },
+  {
+   "n": 2116,
+   "task": 1762,
+   "ticket": 349,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task 1410's duplicate check flagged TRV-20261230-00029..33 as possible duplicates; their content is not in the packet, but this ticket's finding id names one specific pair (place_guides town:93 and town:146), so it is not the same record as any sibling alert. ADR 0164 R4 (never overwrite a person's words) keeps the comparison by hand; merge is done, nothing waits, Undo of run 1 exists.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task 1410 stops: the duplicate check only suggests possible siblings from the same merge run; each alert names its own guide pair, so this ticket stays open for pair town:93/town:146. The guide comparison is done by hand by an editor; code never merges or edits the words.",
+     "cite": "decisions/0164 R4"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1410,
+     "reason": "Diagnostic duplicate check is advisory; this alert is for its own guide pair and the ADR check is already set (0164). Work goes on with the by-hand comparison."
+    }
+   ],
+   "session": "st-1762-270101030135"
+  },
+  {
+   "n": 2117,
+   "task": 1761,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread (98 lines). No question is open. The only trigger is the clock notice 'Time allowed passed: 123 minutes in Resolving, 120 allowed' (2027-01-01 02:55 UTC). Nothing is blocked. The same notice was decided at 2026-12-31 22:34 and 2027-01-01 00:51. Jason's direction of 2026-12-19 12:40 UTC (Work #2330) stands and the build goes on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: no question is open. The Resolving overrun (123 of 120 minutes, 2027-01-01 02:55 UTC) is a clock notice, not a blocker. The build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174. R17 phone check at 390 and R7 apply. Tier I, decided here.",
+     "cite": "CLAUDE.md R20; decisions/0184 \u00a72; Work #2330; task #174"
+    }
+   ],
+   "session": "st-1761-270101030059"
+  },
+  {
+   "n": 2118,
+   "task": 1645,
+   "ticket": 412,
+   "event": "started",
+   "call": "st-1645-270101025902",
+   "run": "53079183604",
+   "evidence": "Actions run 53079183604 started (call st-1645-270101025902)",
+   "session": "st-1645-270101025902"
+  },
+  {
+   "n": 2119,
+   "task": 1763,
+   "ticket": 350,
+   "event": "started",
+   "call": "st-1763-270101030315",
+   "run": "53079638476",
+   "evidence": "Actions run 53079638476 started (call st-1763-270101030315)",
+   "session": "st-1763-270101030315"
+  },
+  {
+   "n": 2120,
+   "task": 1764,
+   "ticket": 351,
+   "event": "started",
+   "call": "st-1764-270101030317",
+   "run": "53079640943",
+   "evidence": "Actions run 53079640943 started (call st-1764-270101030317)",
+   "session": "st-1764-270101030317"
+  },
+  {
+   "n": 2121,
+   "task": 1645,
+   "ticket": 412,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found, read from research/ai-results/site-build-rel-st1631-261231232921 and -261231234511 (both answers), site/app/lib/ReleaseJob.php:14-16 and SupportRun.php sendBuildJob (~1020-1050). Both Batch answers for task #1631 were not broken output. Each was the one-line answer the job is told to give when it lacks a file: 'CANNOT: ... needs app/lib/Releases.php, the releases tick script, the Permissions seed migration and tools/support-step3-tests/gate.php, which were not given'. ReleaseJob::parse() only knows FILE/RELEASE blocks, so it reports a CANNOT as 'the answer has no FILE or RELEASE blocks'. The stop rule then re-sent the same prompt with the same files, which gave the same CANNOT. tools/batch/release_job.py is not at fault: its SYSTEM prompt already allows CANNOT. Two defects: (1) ReleaseJob::send/parse has no CANNOT branch, so a legitimate CANNOT is treated as a malformed answer; (2) sendBuildJob only attaches files whose app/|website|trvgo paths appear in earlier tasks' evidence, so Releases.php etc. were never attached, and a retry can't help. Fix (machinery, config/releases): in ReleaseJob::send, detect /^\\**CANNOT\\**:/ first and hand the task off with the model's reason, with no re-send; in sendBuildJob attach the files a prior CANNOT named, or split the ticket so Releases::pages() goes first with Releases.php supplied. Not run: no test was named for this step; nothing on the live site was touched.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosed: the build job for #1631 failed twice because the model correctly answered CANNOT (Releases.php, the releases tick, the Permissions seed migration and gate.php were not given). ReleaseJob::parse() does not recognise CANNOT and reports it as no FILE or RELEASE blocks, and the retry re-sent the same prompt. Fix: make ReleaseJob::send treat CANNOT as a hand-off with its reason and no re-send, and have sendBuildJob attach the files a CANNOT names. TRV-20261218-00001 should also be split so Releases::pages() goes first with app/lib/Releases.php supplied."
+    }
+   ],
+   "session": "st-1645-270101025902"
+  },
+  {
+   "n": 2122,
+   "task": 1763,
+   "ticket": 350,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: question was task #1413 stopped on a duplicate-check No-go. Task #1414's result (PlaceCleanup.php ~l.942-950) shows hits TRV-20261230-00029..33 are sibling findings from the same Re-place run for other guide pairs, not this pair (town:93/town:164). ADR check was Go: 0164 (code never merges/edits a person's words; both guides kept). Nothing broken, nothing waits on code. Tier III, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate: TRV-20261230-00029..33 are sibling guide-dup findings from the same Re-place run 1 for other town pairs; relate, do not close. Both guides stay as they are; a human compares them at /admin/explore/place_guides, or Undo of run 1 at /admin/cluster-tools.php?view=places#replace.",
+     "cite": "decisions/0164; task #1414 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1413,
+     "reason": "Its No-go was a false duplicate match on sibling findings for other pairs (task #1414); the ADR check was Go (0164). Nothing left to run."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person has compared the two Albuquerque guides (town:93 and town:164) at /admin/explore/place_guides and kept what is worth keeping by hand, or Undone run 1 at /admin/cluster-tools.php?view=places#replace.",
+     "cite": "decisions/0164; task #1414 result"
+    }
+   ],
+   "session": "st-1763-270101030315"
+  },
+  {
+   "n": 2123,
+   "task": 1764,
+   "ticket": 351,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #1416 stopped on a fuzzy duplicate hit (00029-00033). Task #1417 read the source (PlaceCleanup.php:942-950): the alert id names this exact pair (place_guides town:93 kept, town:165 folded), so the hits are other pairs from the same run. Code correctly left town:165's words untouched per decisions/0164 (never edit a person's words). The merge is done, nothing waits, and Undo of run 1 restores both towns. Tier III: decided here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1416,
+     "reason": "Its duplicate hit was a fuzzy title match on other pairs; #1417 showed this id is its own pair. ADR check already says: set by 0164."
+    },
+    {
+     "type": "ruling",
+     "text": "Keep both guides as they are. Code never merges or edits a person's words; comparing town:93 and town:165 and keeping what is worth keeping is a by-hand editorial review, not a build. Not a duplicate of 00029-00033 (other pairs).",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III, CEO): the duplicate-check hit is a false match, so task #1416 is withdrawn. No code change: both guides stay as the merge left them (0164). The by-hand comparison is an editorial review on the guides page https://traversence.com/admin/explore/place_guides ; nothing waits on it."
+    }
+   ],
+   "session": "st-1764-270101030317"
+  },
+  {
+   "n": 2124,
+   "task": 1654,
+   "ticket": 414,
+   "event": "started",
+   "call": "st-1654-270101030456",
+   "run": "53079808102",
+   "evidence": "Actions run 53079808102 started (call st-1654-270101030456)",
+   "session": "st-1654-270101030456"
+  },
+  {
+   "n": 2125,
+   "task": 1654,
+   "ticket": 414,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Read research/ai-results/site-build-rel-st1476-261230232808 and -261231234504 (cost.json + answers). Both batch runs ended normally (stop_reason end_turn, no blanks, ~$0.004 each) but each answer is a one-line 'CANNOT:' under the release_job.py SYSTEM prompt (tools/batch/release_job.py), so no release exists. Both say no live source files were carried; the task 1476 title ('Fix the cause: the crawler assigns only Open hubs') does not match the ticket's matter (support-queue list by status, #2487), and the build task was withdrawn at the last plan step as unrelated. So the fault is in task 1476's packet (wrong or missing files and a mismatched or withdrawn task), not release_job.py or the Batch lane. Nothing in the job code needs fixing. The job was re-sent by code with the same inputs, so it failed the same way. The duplicate check on this ticket lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as likely duplicates; those are likely the same failure. Next: do not re-run 1476 as it stands; the owner of TRV-20261225-00120 should confirm whether the task is still wanted, and if so re-plan it with the real source files named (the crawler hub-assignment class and the data in research/ai-results/site-stask-st-730-261228171003/). Merge this ticket with the duplicates.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: task #1476 build jobs rel-st1476-261230232808 and rel-st1476-261231234504 each returned CANNOT (no live sources carried; task title about crawler Open hubs mismatches the ticket matter and was withdrawn). The job code is working as designed. Do not re-run as is; re-plan TRV-20261225-00120 with real files, and merge this ticket with the listed duplicates."
+    }
+   ],
+   "session": "st-1654-270101030456"
+  },
+  {
+   "n": 2126,
+   "task": 1768,
+   "ticket": 352,
+   "event": "started",
+   "call": "st-1768-270101030606",
+   "run": "53079936315",
+   "evidence": "Actions run 53079936315 started (call st-1768-270101030606)",
+   "session": "st-1768-270101030606"
+  },
+  {
+   "n": 2127,
+   "task": 1768,
+   "ticket": 352,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ticket raised by design by PlaceCleanup (Re-place run 1 folded town 179 into Albuquerque 111; guides town:93 and town:168 both kept). Task 1419 No-go only listed sibling tickets 00029-00033 as possible duplicates; task 1420 read the cause and found they are different guide pairs (pair id differs per ticket). ADR 0164: code never merges or edits words written by a person, so a person compares the guides. Nothing waits; Undo of run 1 restores both towns. Tier III, decided here, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of TRV-20261230-00029..33: each is a different guide pair from the same Re-place run 1. Keep this ticket as its own pair. The guides are compared by a person at /admin/explore/place_guides (town:93 vs town:168); code never merges or edits words. No Founder ruling is needed.",
+     "cite": "decisions/0164; task 1420 result"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person has compared guides town:93 and town:168 at /admin/explore/place_guides and kept what is worth keeping (or judged them distinct), recorded on this ticket.",
+     "cite": "decisions/0164 (code never merges or edits written words)"
+    }
+   ],
+   "session": "st-1768-270101030606"
+  },
+  {
+   "n": 2128,
+   "task": 1769,
+   "ticket": 353,
+   "event": "started",
+   "call": "st-1769-270101030625",
+   "run": "53079967845",
+   "evidence": "Actions run 53079967845 started (call st-1769-270101030625)",
+   "session": "st-1769-270101030625"
+  },
+  {
+   "n": 2129,
+   "task": 1767,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-1767-270101030605",
+   "run": "53079933634",
+   "evidence": "Actions run 53079933634 started (call st-1767-270101030605)",
+   "session": "st-1767-270101030605"
+  },
+  {
+   "n": 2130,
+   "task": 1769,
+   "ticket": 353,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 24-line thread, results of tasks 1422-1424, and decisions/0164 (R4: never overwrite a person's words; code never merges guides). The open question is task #1422 stopped on a duplicate-check no-go naming TRV-20261230-00029..33. Those are other guide pairs from the same merge run, or this one's own siblings. The alert is expected output of Re-place run 1, not a fault; the merge is done and nothing waits.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): both place_guides rows (town:93, town:170) stay exactly as they are; code never merges or edits them (0164). A person compares them by hand in the Guides admin page when convenient. Not a fault, not blocking. The duplicate-check no-go on tickets 00029-00033 is treated as related (same merge run), not as a reason to stop: this ticket goes on alone, and any merge of related tickets is the Project Manager's housekeeping.",
+     "cite": "decisions/0164 R4 (never overwrite a person's words); CEO Tier III authority"
+    },
+    {
+     "type": "reply",
+     "body": "CEO answer to task #1422's stopped question: run it again, treating the named tickets as related siblings of the same merge, not blockers. The guides stay as they are; a person compares them by hand."
+    }
+   ],
+   "session": "st-1769-270101030625"
+  },
+  {
+   "n": 2131,
+   "task": 1770,
+   "ticket": 354,
+   "event": "started",
+   "call": "st-1770-270101030717",
+   "run": "53080059083",
+   "evidence": "Actions run 53080059083 started (call st-1770-270101030717)",
+   "session": "st-1770-270101030717"
+  },
+  {
+   "n": 2132,
+   "task": 1767,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Earlier rulings (tasks 179, 421, 1607, 1696) found the progress wheel already live (tv_support_wheel in app/admin/support-console.php; support #2527 r3, #2536 r2b). Re-ran tools/support-step5-tests/one_line.php: 100 checks, 0 failed. Nothing to build; the Done-when is checked at 1280 and 390 in Verifying. No move sent: Escalated refuses all_tasks_done and verify applies only to Work-queue tickets.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): answered within Tier I, never sent to Jason. The progress wheel is live and tested; no build is needed. Verifying checks the Done-when at 1280 and 390. Repeat escalation tasks add nothing: the code moves the status, not a session.",
+     "cite": "tools/support-step5-tests/one_line.php PASS (100 checks, 0 failed); decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-1767-270101030605"
+  },
+  {
+   "n": 2133,
+   "task": 1770,
+   "ticket": 354,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 24-line thread, 3 earlier results, ADR 0164 (R4: code never merges or edits a person's words). The merge of town #182 into #111 is done and nothing waits on it; the two place_guides rows (town:93 kept, town:172 folded, words unchanged) are by design 'one town, many guides'. The duplicate check's 00029-00033 are other merged towns' guide pairs, separate records, not duplicates of this one.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Keep the merge (no Undo of run 1). Both guides stay as they are; code does not merge or edit them. An Editor compares town:93 and town:172 at /admin/explore/place_guides and keeps what is worth keeping by hand. Tickets 00029-00033 are separate guide pairs and are not duplicates of this one.",
+     "cite": "decisions/0164 R4 (never overwrite a person's words); Tier III decided by the CEO"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An Editor has compared the Albuquerque guides (town:93 and town:172) at /admin/explore/place_guides and kept what is worth keeping by hand, or recorded that both stay.",
+     "cite": "decisions/0164 R4"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III): the merge stands, no Undo. Both guides stay untouched until an Editor compares them by hand at https://traversence.com/admin/explore/place_guides; code never merges a person's words (0164 R4). Tickets 00029-00033 are other towns' guide pairs, not duplicates of this one."
+    }
+   ],
+   "session": "st-1770-270101030717"
+  },
+  {
+   "n": 2134,
+   "task": 1655,
+   "ticket": 414,
+   "event": "started",
+   "call": "st-1655-270101030844",
+   "run": "53080211356",
+   "evidence": "Actions run 53080211356 started (call st-1655-270101030844)",
+   "session": "st-1655-270101030844"
+  },
+  {
+   "n": 2135,
+   "task": 1655,
+   "ticket": 414,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the thread and task #1654's result: category Alert (a failure the site found in itself, 0184 \u00a71); area config/releases (the batch release-job lane that raised it); channel System. Tier 1 and priority 3 stand: the cause is a mismatched or under-specified task packet for #1476 (no live source files, a withdrawn task), not job code, so no site change is needed and the impact is contained to one ticket's build job. Nothing defaulted. Follow-up from #1654: merge with the listed duplicates and don't re-run #1476 as it stands.",
+   "actions": [],
+   "session": "st-1655-270101030844"
+  },
+  {
+   "n": 2136,
+   "task": 1662,
+   "ticket": 415,
+   "event": "started",
+   "call": "st-1662-270101030940",
+   "run": "53080305722",
+   "evidence": "Actions run 53080305722 started (call st-1662-270101030940)",
+   "session": "st-1662-270101030940"
+  },
+  {
+   "n": 2137,
+   "task": 1662,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Channel System, category Alert, area config/releases match: a build job (rel-st1636-261231235012) failed twice, raised by the site's own code (0184 \u00a71: a failure the site finds in itself is an Alert). Area config/releases is the one admin section that owns release jobs. Tier 1 and priority 3 were stored provisionally; I confirm both. No customer-visible harm, a machinery fault in the batch lane that needs a fix and a re-run from its ticket. Note: the duplicate check flagged possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017); that is for task #1660, not decided here.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Category Alert and area config/releases confirmed. Tier 1 and priority 3 confirmed from the provisional mapping (machinery fault, no visitor harm). Open: task #1660 (duplicate check) still needs an owner answer."
+    }
+   ],
+   "session": "st-1662-270101030940"
+  },
+  {
+   "n": 2138,
+   "task": 1664,
+   "ticket": 416,
+   "event": "started",
+   "call": "st-1664-270101030959",
+   "run": "53080341829",
+   "evidence": "Actions run 53080341829 started (call st-1664-270101030959)",
+   "session": "st-1664-270101030959"
+  },
+  {
+   "n": 2139,
+   "task": 1665,
+   "ticket": 416,
+   "event": "started",
+   "call": "st-1665-270101031005",
+   "run": "53080351753",
+   "evidence": "Actions run 53080351753 started (call st-1665-270101031005)",
+   "session": "st-1665-270101031005"
+  },
+  {
+   "n": 2140,
+   "task": 1661,
+   "ticket": 415,
+   "event": "started",
+   "call": "st-1661-270101030918",
+   "run": "53080271049",
+   "evidence": "Actions run 53080271049 started (call st-1661-270101030918)",
+   "session": "st-1661-270101030918"
+  },
+  {
+   "n": 2141,
+   "task": 1665,
+   "ticket": 416,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: System-raised failure (build job rel-st1634-261231235008 batch ended with no release twice, task #1634 on TRV-20261218-00009). Category Alert and area config/releases confirmed per 0184 \u00a71 (a failure the site found in itself is an Alert; component releases is one admin section). Tier 1 kept: a build-lane failure with no live harm or money; fix is in release_job.py/Batch lane. Priority 3 kept: blocks one ticket's build, not the live site. Duplicate check lists possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) and task #1663 is stopped awaiting a rerun; that is for #1663, not this mapping.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Mapping confirmed at Diagnose step 4: category Alert, area config/releases, tier 1, priority 3 (provisional values kept).",
+     "cite": "decisions/0184 \u00a71; Intake mapping rule"
+    }
+   ],
+   "session": "st-1665-270101031005"
+  },
+  {
+   "n": 2142,
+   "task": 1664,
+   "ticket": 416,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both failed batches: research/ai-results/site-build-rel-st1634-261231233518 (msgbatch_01CPFYC9LJ56GwXPQqXKaHK4) and ...235008 (msgbatch_01WXRQG4ftc6fpNTqBy8vxDe). Both ended stop_reason end_turn, not blank, not an API error, about $0.06 each. Each answer is a single 'CANNOT:' line, the release_job.py SYSTEM prompt's designed answer when the files given are not enough. Cause: the job was given the wrong files, and the answers do not match task #1634's title ('crawler assigns only Open hubs'). Both answers describe a pm-run triage 'route: batch' change needing .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/DecidingPm.php and app/lib/TaskCall.php. Only UsageMeter, BatchFeeder and BatchRun were supplied, so the job's prompt and files don't fit the task. The answer also names a dependency: TaskCall is ticket 11's file, so that release must be live first. The retry re-sent the same packet and failed the same way. tools/batch/release_job.py needs no fix, since CANNOT is its valid output. The fault is in how the job for #1634 was packed and how the CANNOT answer is treated as a failure. Next: re-run task #1634 from TRV-20261218-00009 with a prompt and files for the crawler Open-hubs fix, or split it as the answer suggests. Treat a CANNOT answer as a needs-files question, not a twice-failed job. Also ticket's duplicate check names TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as related; merging is the Project Manager's call. Priority 3/tier 1 left for task #1665.",
+   "actions": [],
+   "session": "st-1664-270101030959"
+  },
+  {
+   "n": 2143,
+   "task": 1661,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a fault in release_job.py or the Batch lane. Both job attempts (rel-st1636-261231233519, msgbatch_014SpT8hVfEE54qsAa5kZiMi; rel-st1636-261231235012, msgbatch_01WtxjvmWNrjY3FJarGcw5Yj) ended normally (stop_reason end_turn, blank: []) with the one-line answer the prompt allows: 'CANNOT: no live source file is given.' They name the missing sources: the crawler's hub-assignment class, TeamRunner::auditReader and TaskCall::auditRouteLine, plus what the 'Open' filter should become. The job was sent without --files (input ~3.4k tokens), so the release_job.py SYSTEM rule 'CANNOT: <why and what it needs>' fired, and the site counted it as no release. The retry resent the same packet, so it failed again. Source: research/ai-results/site-build-rel-st1636-261231233519/ and ...235012/ (answer .md and cost.json), tools/batch/release_job.py. Fix: re-run task #1636 on TRV-20261218-00010 with the named source files attached (crawler hub-assignment file, TeamRunner, TaskCall) and the intended change for the Open filter. Or have a session build it, since the job can't see the files. Ticket fields confirmed: Alert, config/releases, tier 1, priority 3 (task #1662). Possible duplicates (00139, 00146, 00148, 20261226-00003, -00017) belong to task #1660.",
+   "actions": [],
+   "session": "st-1661-270101030918"
+  },
+  {
+   "n": 2144,
+   "task": 1667,
+   "ticket": 417,
+   "event": "started",
+   "call": "st-1667-270101031118",
+   "run": "53080489658",
+   "evidence": "Actions run 53080489658 started (call st-1667-270101031118)",
+   "session": "st-1667-270101031118"
+  },
+  {
+   "n": 2145,
+   "task": 1667,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found, not a code fault in the Batch lane: both batch answers for task #1633 (rel-st1633-261231234718, rel-st1633-270101000031; research/ai-results/site-build-*/) ended end_turn with a one-line 'CANNOT:' reply, which tools/batch/release_job.py's system prompt (line 29) tells the model to give when it lacks input. The packet held only UsageMeter, BatchFeeder and BatchRun. The plan handoffs/2067-r6i-plan-ticket9.md also puts the change in .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/DecidingPm.php and app/lib/TaskCall.php, plus the r6h test harness tools/deciding-pm-tests/r6h_2067_db.php. The plan says TaskCall.php is ticket 11's, so it can only be touched after ticket 11's release is live. The retry resent the same file list, so it failed the same way. Fix: re-run #1633 with those files in the packet, and build it after ticket 11. Cost was about $0.06 per batch.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the build jobs for #1633 were sent without the files the plan names (pm-run.yml, triage.py, DecidingPm.php, TaskCall.php, and the r6h test harness), so the model answered CANNOT twice. It was not a Batch lane fault. Next: re-run #1633 with the full file list, after ticket 11 releases TaskCall.php."
+    }
+   ],
+   "session": "st-1667-270101031118"
+  },
+  {
+   "n": 2146,
+   "event": "verify_ticket",
+   "ticket": 3,
+   "task": 0,
+   "call": "sv-3-270101030806",
+   "run": "https://github.com/degraffics/traversence/actions/runs/53080143056",
+   "items": [
+    {
+     "n": 1,
+     "item": "/admin/backoffice/support and /admin/backoffice/support/<id> open for the Founder at 1280 and 390 with no sideways scroll, live and byte-checked; the tests ticket.php and ticket_layout.php pass on the live mirror; and engine.php passes, which moves one ticket through every status by code",
+     "verdict": "Unread",
+     "evidence": "and /admin/backoffice/support/<id> open for the Founder at 1280 and 390 with no sideways scroll, live and byte-checked: not read (no selector, quoted words or test in it for the code to read); the tests ticket.php and ticket_layout.php pass on the live mirror: not read (no selector, quoted words or test in it for the code to read); and engine.php passes, which moves one ticket through every status by code: not read (no selector, quoted words or test in it for the code to read) \u00b7 run: https://github.com/degraffics/traversence/actions/runs/53080297144"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 53080143056)",
+   "by": "the site (ReleaseWatch)"
+  },
+  {
+   "n": 2147,
+   "task": 1668,
+   "ticket": 417,
+   "event": "started",
+   "call": "st-1668-270101031201",
+   "run": "53080565786",
+   "evidence": "Actions run 53080565786 started (call st-1668-270101031201)",
+   "session": "st-1668-270101031201"
+  },
+  {
+   "n": 2148,
+   "task": 1683,
+   "ticket": 419,
+   "event": "started",
+   "call": "st-1683-270101031247",
+   "run": "53080644401",
+   "evidence": "Actions run 53080644401 started (call st-1683-270101031247)",
+   "session": "st-1683-270101031247"
+  },
+  {
+   "n": 2149,
+   "task": 1668,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Category Alert: the site's own code raised it (System channel, stable finding id build-job-st1633), so it is an Alert under 0184 \u00a71. Area config/releases: the raising component (build job/release batch) is one admin section. Task #1667's result names the cause: the job's packet lacked DecidingPm.php and TaskCall.php, not a Batch lane code fault. Priority 3 is kept: a failed build job on a non-live ticket harms no visitor, and the fix is a re-run with a full packet, built after ticket 11. Tier 1 is kept: no money, data or decision change, and the fix is a packet change and re-run. Not decided here: the duplicate check on #1666 is its own task.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "Intake mapping (thread 00:15:09), confirmed at Diagnose step 4 against task #1667 result: packet fault, no money or data risk (decisions/0184 \u00a71)"
+    }
+   ],
+   "session": "st-1668-270101031201"
+  },
+  {
+   "n": 2150,
+   "task": 1682,
+   "ticket": 419,
+   "event": "started",
+   "call": "st-1682-270101031245",
+   "run": "53080640875",
+   "evidence": "Actions run 53080640875 started (call st-1682-270101031245)",
+   "session": "st-1682-270101031245"
+  },
+  {
+   "n": 2151,
+   "task": 1705,
+   "ticket": 421,
+   "event": "started",
+   "call": "st-1705-270101031308",
+   "run": "53080682988",
+   "evidence": "Actions run 53080682988 started (call st-1705-270101031308)",
+   "session": "st-1705-270101031308"
+  },
+  {
+   "n": 2152,
+   "task": 1683,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, decisions/0184 \u00a71 and tools/batch/release_job.py. Category Alert: a failure the site found in its own build job is an Alert (0184 \u00a71; Intake mapped it by rule). Area config/releases: the release/batch lane raised it, one admin section. Priority 3 (Due) and tier 1 (Tier I, a build-lane failure with no money, member or live-data harm) are the provisional values and stand; they need no change. Nothing was defaulted. Note for other tasks: the duplicate check (#1681) lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates; the cause is for #1682 to read.",
+   "actions": [],
+   "session": "st-1683-270101031247"
+  },
+  {
+   "n": 2153,
+   "task": 1682,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket and both answers in research/ai-results/site-build-rel-st1652-270101000504 and ...002005 (cost.json + .md). Cause: both batches ended end_turn with a one-line 'CANNOT:' (not blank, no error). Job 1 (00:05): needs whole app/lib/GaugeTasks.php plus SupportRun::onWork/SupportQueue::ensure signatures, none given. Job 2 (00:20): 'no source files were given' (input only ~1.5k tokens, cache_creation 678 = the system prompt alone). tools/batch/release_job.py requires the whole file as output (SYSTEM: 'WHOLE file after the change') and says CANNOT when sources are missing; the job was built with an empty files list (--files default []), so it can never succeed and the resend repeats it. Not a Batch/ReleaseJob bug in release_job.py itself. Fix: re-run task #1652 with --files app/lib/GaugeTasks.php app/lib/SupportRun.php app/lib/SupportQueue.php, or have the site's job builder refuse/route a CANNOT with an empty files list to a session build instead of resending unchanged. Also the duplicate check lists earlier similar tickets (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), same class.",
+   "actions": [],
+   "session": "st-1682-270101031245"
+  },
+  {
+   "n": 2154,
+   "task": 1705,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st1694-270101004144 and -270101004620 (cost.json + answer .md). Both batches ended normally (stop_reason end_turn, blank: [], ~60k in, ~250-300 out, ~$0.06 each). Cause: each answer is a one-line 'CANNOT:' (release_job.py's SYSTEM allows it when the packet lacks inputs), not a release. Both say the same: task #1694 (TRV-20261218-00011) needs app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, none of which were in the job's files; and it is too big for one answer: split into (1) evidence step + workflow + test, (2) the 'judge' kind. Both also note the prompt gave ticket id 2161 where release.json needs 11. The automatic resend used the identical packet, so it failed identically: a packet defect (missing files, unsplit scope, wrong ticket id), not a Batch/API fault. Next: re-run #1694 with those three files attached, split in two releases, ticket id 11; optionally make the resend treat CANNOT as a needs-input question rather than a blind retry. Also noted: duplicate check on this ticket lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates (task #1704, Project Manager).",
+   "actions": [],
+   "session": "st-1705-270101031308"
+  },
+  {
+   "n": 2155,
+   "task": 1706,
+   "ticket": 421,
+   "event": "started",
+   "call": "st-1706-270101031407",
+   "run": "53080786825",
+   "evidence": "Actions run 53080786825 started (call st-1706-270101031407)",
+   "session": "st-1706-270101031407"
+  },
+  {
+   "n": 2156,
+   "task": 1706,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Category Alert and area config/releases were mapped by rule at intake (site-raised failure = Alert, 0184 \u00a71; component releases = one admin section). Request is a failed build job (task #1694 batch ended with no release, retried once): an Alert in config/releases fits. Tier 1 / priority 3 (Due) kept: a failed batch job blocks one ticket's release, no live harm, money or member data; within Tier 1 authority. Note: duplicate check flagged possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), which task #1704 owns.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: tier confirmed in Diagnosing; failed batch job affects one release, no live harm"
+    }
+   ],
+   "session": "st-1706-270101031407"
   }
  ]
 }

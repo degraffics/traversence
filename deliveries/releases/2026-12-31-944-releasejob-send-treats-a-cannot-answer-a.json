@@ -1,0 +1,88 @@
+{
+    "id": 944,
+    "title": "ReleaseJob::send treats a CANNOT answer as a hand-off",
+    "why": "A Batch answer that is a one-line 'CANNOT: ...' was parsed as a malformed answer (no FILE or RELEASE blocks) and re-sent unchanged, failing identically (task #1637 on TRV-20261218-00012). send() now recognises CANNOT, opens a ticket event naming what is needed, tells the support task it was handed off with that text, and does not report a parse failure.",
+    "proposals": "",
+    "zip": "rel-2263-st1765-270101030424-2701010306.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2027-01-01 03:06:19",
+    "staged_at": "2027-01-01 03:06:21",
+    "vetted_at": "2027-01-01 03:06:24",
+    "live_at": "2027-01-01 03:06:24",
+    "files": {
+        "app/lib/ReleaseJob.php": {
+            "sha": "f5c6c3aead1f714c416f459778ec0d13bcb7157ee1980576be5bbc27c4964214",
+            "size": 9779,
+            "live_was": "a21d4688f7f2907e939b68e98275f6825d1191f18405ab115a4c54d06b8894f1",
+            "existed": true,
+            "old_sha": "a21d4688f7f2907e939b68e98275f6825d1191f18405ab115a4c54d06b8894f1"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2027-01-01T03:06:28+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "1 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2027-01-01T03:06:18+00:00",
+            "by": 0,
+            "msg": "Uploaded rel-2263-st1765-270101030424-2701010306.zip: 1 files."
+        },
+        {
+            "at": "2027-01-01T03:06:19+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/rel-2263-st1765-270101030424-2701010306.zip (git 4d358fb4d3)."
+        },
+        {
+            "at": "2027-01-01T03:06:19+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-01T03:06:23+00:00",
+            "by": 0,
+            "msg": "Put on staging (1 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T03:06:24+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T03:06:24+00:00",
+            "by": 0,
+            "msg": "Published: 1 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T03:06:27+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}
