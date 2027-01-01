@@ -64959,6 +64959,32 @@
    "key": "sm-queue-six-tickets",
    "context_k": 40,
    "at": "2027-01-01T21:18:10Z"
+  },
+  {
+   "n": 4793,
+   "task": 3594,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix is in main: PR #3084 (head e3fed4e3dbf4), Release & QA Go on thread 2026-12-31 15:21; tools/workflow-tests/test_merge_reviewed_pr.py passes (rc=0), incl. test_no_ticket_is_told_once_per_head_and_names_what_to_add. Done-when met. Task #3530 (Fix the cause) is obsolete: the fix is gate code in tools/page-audit, outside the PHP site release job.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close on the fix already in main (PR #3084, Release & QA Go). No rebuild; task #3530 is obsolete. The start-session refusal (thread 2026-12-30 23:28) is a separate machinery fix and gets its own ticket.",
+     "cite": "thread: Release & QA Result 2026-12-31 15:21; test_merge_reviewed_pr.py passes"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3530,
+     "reason": "Obsolete: fix already in main (PR #3084), gate code outside the PHP site release."
+    },
+    {
+     "type": "move",
+     "event": "resolve",
+     "reason": "Done-when met by PR #3084 in main, tested."
+    }
+   ],
+   "session": "st-3594-270101211317"
   }
  ]
 }
