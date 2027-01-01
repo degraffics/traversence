@@ -1,0 +1,122 @@
+{
+ "ticket": 644,
+ "release": "sm-queue-six-a2-644",
+ "checked_against": "degraffics/traverse-3way-sync main dbd5f2d (Sync: 2027-01-01 21:22 UTC), its SupportRun.php sha 074f5d18… unchanged since 18:48",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:alertMove"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:line"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ControlAlarms.php:raise"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/faq/180-work-queue/0188-support-move-not-applied-own-ticket.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "control_alarms"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_alarms",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No new table or column. alertMove stops calling SupportIntake::receive('system', support-move-<md5>), so it writes no support_tickets row; it reads control_alarms (open 'support:move:%' alarms naming the ticket) before raising the same live alarm. foldAlertTickets writes support_tickets.merged_into/merged_at only through SupportQueue::merge (undone by SupportQueue::unmerge). A2: the fold reads support_thread for a 'Merge undone:' line and never folds that ticket again (CTO 4812); it reads 200 at a time by id.",
+ "reuse": [
+  "app/lib/SupportRun.php:alertMove",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:outWords",
+  "app/lib/ControlAlarms.php:raise",
+  "app/lib/ControlAlarms.php:ensure",
+  "app/lib/SupportQueue.php:merge",
+  "app/lib/SupportQueue.php:unmerge"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:foldAlertTickets",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "foldAlert",
+     "support-move-",
+     "system:support-move",
+     "A support move was not applied"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:3356"
+    ],
+    "none": "no sweep of the support-move family existed; SupportSettle's duplicate merge works by family of subject, not by the source ticket a detail names"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support list after a refused support move",
+   "expected": "no new 'A support move was not applied' ticket in Incoming; the open ones show 'Merged into TRV-…'; the move's own ticket thread shows 'Alert: support move N (task #…) was not applied: … Question to Project Manager: …'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket's thread",
+   "expected": "the same Alert line, whole, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
