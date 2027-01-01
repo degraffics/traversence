@@ -37377,6 +37377,21 @@
    "ticket": 407,
    "context_k": 120,
    "at": "2027-01-01T07:54:20Z"
+  },
+  {
+   "n": 2822,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on nations-guard-489 r2c, answering No-go 2769 and its addition on undoSource (zip sha 36dff46a\u2026 matches PR #3135 head 21f763b7; diffed against r2b 398aba4c: only Nations.php, SearchIndex.php, the migration and release.json changed). (1) undoHold refuses without: a role in UNDO_ROLES (Privacy & 0066 Guard, or an Editor with data.nations; Access::can('data.nations') when a page calls it), a ticket, why in off-land|nation-opens, confirmed_by (the Editor) and an https public source. The row keeps all of them. Only such a row is exempt: undone() requires ticket, confirmed_by, a valid why and undone_by <> 'rollback', in guardEntity and in SearchIndex::nationsPoint alike. (2) undoSource (the rollback) refuses without a ticket and an allowed role, and from the command line also without the Guard's Go move, which is kept on each row. Rows are marked 'rollback' and are never exempt: search still pins or hides them, and the next machine write holds each again (ON DUPLICATE clears undone_at only where confirmed_by is null, keeping the rollback's ticket). It never overwrites a point changed since, and it deletes nothing. Known and allowed by 2769 (2): after a rollback, pages that read entities.latitude directly show the stored point until the next machine write, because the rollback is the release's emergency Undo on the Guard's Go. The migration's new columns are in CREATE TABLE IF NOT EXISTS and in holdReady's copy; no table exists on live (r1\u2013r2b were never sent), so it's safe twice. 42S22 is read as 'nothing confirmed'. Everything in Go 2748 stands, as does the walk's retry and stop logic. Follow-ups, not blocking: AddBusiness's ZIP-middle fallback; the owner exemption as 'Suggest a change to 0066' through the ADR manager.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5gZDV9sqgPrkbYcMmF",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go on nations-guard-489 r2c, answering No-go 2769 and its addition on undoSource (zip sha 36dff46a\u2026 matches PR #3135 head 21f763b7; diffed against r2b 398aba4c: only Nations.php, SearchIndex.php, the migration and release.json changed). (1) undoHold refuses without: a role in UNDO_ROLES (Privacy & 0066 Guard, or an Editor with data.nations; Access::can('data.nations') when a page calls it), a ticket, why in off-land|nation-opens, confirmed_by (the Editor) and an https public source. The row keeps all of them. Only such a row is exempt: undone() requires ticket, confirmed_by, a valid why and undone_by <> 'rollback', in guardEntity and in SearchIndex::nationsPoint alike. (2) undoSource (the rollback) refuses without a ticket and an allowed role, and from the command line also without the Guard's Go move, which is kept on each row. Rows are marked 'rollback' and are never exempt: search still pins or hides them, and the next machine write holds each again (ON DUPLICATE clears undone_at only where confirmed_by is null, keeping the rollback's ticket). It never overwrites a point changed since, and it deletes nothing. Known and allowed by 2769 (2): after a rollback, pages that read entities.latitude directly show the stored point until the next machine write, because the rollback is the release's emergency Undo on the Guard's Go. The migration's new columns are in CREATE TABLE IF NOT EXISTS and in holdReady's copy; no table exists on live (r1\u2013r2b were never sent), so it's safe twice. 42S22 is read as 'nothing confirmed'. Everything in Go 2748 stands, as does the walk's retry and stop logic. Follow-ups, not blocking: AddBusiness's ZIP-middle fallback; the owner exemption as 'Suggest a change to 0066' through the ADR manager.",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6",
+   "at": "2027-01-01T07:54:30Z"
   }
  ]
 }
