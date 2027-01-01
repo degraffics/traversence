@@ -26393,6 +26393,19 @@
    "evidence": "PR #3118 (head f935c4dbba5b): align.py pre() reads scripts run by bash/sh/source/. and checks every line (release, role tools, push + preflight, gh, site), one nested level; unreadable/unresolvable/deeper refused. tools/rules-tests 126 passed. Needs Release & QA review before merge. Open gap for a new ticket: heredoc/pipe into a shell and ./x.sh direct runs.",
    "key": "sm-hook-script-gap",
    "at": "2027-01-01T02:29:33Z"
+  },
+  {
+   "n": 1979,
+   "event": "new",
+   "key": "sm-hook-heredoc-gap",
+   "subject": "The session-alignment hook doesn't check heredocs, pipes into a shell, or ./script runs",
+   "request": "Left open by sm-hook-script-gap (PR #3118, move 1978). align.py now reads scripts run as bash/sh/source <file>, but a here-doc into a shell (bash <<E \u2026 E), a pipe into one (\u2026 | bash, curl \u2026 | sh) and running ./x.sh directly still go unchecked. Check those the same way, or refuse them in a held session. Add tests.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: The session-alignment hook doesn't check heredocs, pipes into a shell, or ./script runs"
   }
  ]
 }
