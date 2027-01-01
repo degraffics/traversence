@@ -31945,6 +31945,33 @@
    "run": "53093795329",
    "evidence": "Actions run 53093795329 started (call st-2084-270101052043)",
    "session": "st-2084-270101052043"
+  },
+  {
+   "n": 2413,
+   "task": 2084,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #1691 (stale fixture fix) stopped after the batch build job failed twice with no FILE/RELEASE blocks (machinery ticket TRV-20270101-00010). Checked: test_runs_to_support.py still errors 5/15 on main with 'a builder passes its context: --context <k>' (support move 1158), raised from support_move.add_record via Readers.rec (line 117) and the inline add_record at line 136. Tier I stays (0184 \u00a71: time alone doesn't change tier). The change is test-only, 2 call sites; the batch job is the wrong tool, so a builder session does it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1691 is not run again through the batch build job (failed twice). Withdrawn; replaced by a builder-session task. Tier I stays; nothing goes to Jason.",
+     "cite": "decisions/0184 section 1; support move 1158"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1691,
+     "reason": "The batch build job failed twice with no release; a builder session does this two-line test fix by PR instead (machinery ticket TRV-20270101-00010 covers the job)."
+    },
+    {
+     "type": "task_add",
+     "task": "Builder session: in tools/workflow-tests/test_runs_to_support.py pass context=30 to support_move.add_record in Readers.rec (line 117) and in the inline call at line 136 (Builder records need --context, move 1158); run python3 tools/workflow-tests/test_runs_to_support.py to 15/15; open a PR and report the head sha for Release & QA review.",
+     "action": "build",
+     "agent": "builder"
+    }
+   ],
+   "session": "st-2084-270101052043"
   }
  ]
 }
