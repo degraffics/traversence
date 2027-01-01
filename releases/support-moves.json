@@ -45431,6 +45431,21 @@
     }
    ],
    "session": "st-2744-270101104635"
+  },
+  {
+   "n": 3407,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3151 head 035d9603 (sm-records-off-main switch-on). The diff is one line: releases/rules.json session_hooks.records_fold false to true. The proof checks out against GitHub and main:\n- Fold runs 53126943272, 53127115542 (safe twice) and 53127738274 are workflow_dispatch on main, all success.\n- Commits 9c9badfc and c9a58460 are on origin/main. Each is by records-fold, carries its Records-Request trailer, and writes only support-moves.json plus records-folded.json.\n- The marker holds 2 entries, with no duplicate ids and no refusals.\n- The dispatch path from #3150 (cd48c9d3) is on main.\n- queue-ping 53127885546 succeeded.\n- release-send 53127883760 shows 'cancelled', but it was a pending run displaced by newer push-triggered runs in the release-send group (53127916638 ran), as GitHub's one-pending rule does. So the wake did its job.\nAdvisories for the owner:\n(a) Every session record now waits for the fold, about 30\u2013120 s. Past 120 s the tool prints `queued <id>`, so a session must not report a move number it hasn't seen printed.\n(b) If a session's dispatch fails, the fallback is the cron, which this repository runs hours apart. Watch for requests older than a few minutes on `records` (a check for the session manager).\n(c) queue.py switch still pushes straight to main (3312), so it needs a path before the main-by-PR ruleset.\nThe way back is the same line set to false.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3151 head 035d9603 (sm-records-off-main switch-on). The diff is one line: releases/rules.json session_hooks.records_fold false to true. The proof checks out against GitHub and main:\n- Fold runs 53126943272, 53127115542 (safe twice) and 53127738274 are workflow_dispatch on main, all success.\n- Commits 9c9badfc and c9a58460 are on origin/main. Each is by records-fold, carries its Records-Request trailer, and writes only support-moves.json plus records-folded.json.\n- The marker holds 2 entries, with no duplicate ids and no refusals.\n- The dispatch path from #3150 (cd48c9d3) is on main.\n- queue-ping 53127885546 succeeded.\n- release-send 53127883760 shows 'cancelled', but it was a pending run displaced by newer push-triggered runs in the release-send group (53127916638 ran), as GitHub's one-pending rule does. So the wake did its job.\nAdvisories for the owner:\n(a) Every session record now waits for the fold, about 30\u2013120 s. Past 120 s the tool prints `queued <id>`, so a session must not report a move number it hasn't seen printed.\n(b) If a session's dispatch fails, the fallback is the cron, which this repository runs hours apart. Watch for requests older than a few minutes on `records` (a check for the session manager).\n(c) queue.py switch still pushes straight to main (3312), so it needs a path before the main-by-PR ruleset.\nThe way back is the same line set to false.",
+   "key": "sm-records-off-main",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "035d9603ec1398133e096827b9ae772288ae9624",
+   "at": "2027-01-01T10:50:54Z"
   }
  ]
 }
