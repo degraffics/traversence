@@ -51267,6 +51267,34 @@
    "run": "53161848965",
    "evidence": "Actions run 53161848965 started (call st-3041-270101155357)",
    "session": "st-3041-270101155357"
+  },
+  {
+   "n": 3836,
+   "task": 2128,
+   "ticket": 461,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the result of task 2127 (alarms.json:252). Category Alert and area dashboard/support confirmed (a failure the site found in itself, 0184 s1). Tier 1 stands: machinery fault, no money or people affected. Priority stays 2 (Urgent); the clock raised it from 3 on the Incoming limit. Cause: move 2525 (task 1800) sent 2 actions where a decide task allows 1. Fix: re-record 1800 on TRV-20261225-00133 with one action. Duplicates from 2126 to be merged or closed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task 1800 on TRV-20261225-00133 is re-recorded with one typed action and applied, and this ticket is merged into or closed against its duplicates.",
+     "cite": "task 2127 result; SupportRun::DECIDE_SHAPE"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "task 2127 result: tier 1 stands"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2128,
+     "evidence": "Category Alert, area dashboard/support, tier 1 and priority 2 confirmed from the result of task 2127."
+    }
+   ],
+   "session": "st-2128-270101155417"
   }
  ]
 }
