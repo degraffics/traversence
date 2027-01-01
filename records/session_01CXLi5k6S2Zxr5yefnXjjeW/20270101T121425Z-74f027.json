@@ -1,0 +1,24 @@
+{
+ "id": "20270101T121425Z-74f027",
+ "session": "session_01CXLi5k6S2Zxr5yefnXjjeW",
+ "at": "2027-01-01T12:14:25Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "start",
+  "--key",
+  "sm-diagnosing-late-priority",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5k6S2Zxr5yefnXjjeW",
+  "--context",
+  "45",
+  "--note",
+  "Builder starts sm-diagnosing-late-priority (move 3474, CTO 3465): make the clock's lateness raise reach stopped Diagnosing imports. Cause found in live code: SupportQueue::tick skips capacity_wait=1; SupportRun::block calls ran() only since #407 r4, and SupportSettle::decideOne (the backlog sweep) never does, so imports stopped before r4 keep capacity_wait=1 and the clock never reaches them."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5k6S2Zxr5yefnXjjeW"
+ },
+ "msg": "Support move: start record (session_01CXLi5k6S2Zxr5yefnXjjeW)"
+}
