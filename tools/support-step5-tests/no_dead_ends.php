@@ -392,5 +392,35 @@ $ok('r6 (5): the Undo stays undone: neither the sweep, the tick nor the decide t
 $ok('r6 (5): the Undo line says so, and the ticket that came back names its next step', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $o1 AND body LIKE '%code never merges these two again%'")->fetchColumn() >= 2 && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d8 AND body LIKE 'Back on its own after the merge by code was undone. The Project Manager\\'s decision task decides it in its turn.%'")->fetchColumn() === 1);
 $ok('r6: the one other decide task on the pair\'s tickets is untouched (the first merge stands)', (int) $S::ticket($pdo, $d1)['merged_into'] === $o1);
 
+// sm-dup-answer-live (support move 3453, #565): the shapes read on live (live-read runs 53131839171, 53134776701, 53135167384, 53133350313): 1420 of
+// 3329 ADR lines are "ADR check (Go: open, for the ADR manager at Planning)" with evidence answer "ask" (an answer code can't settle goes on as
+// open), which pureDup read as not open, so code answered none; System keys are the rekeyed family (#516: release-job-cannot-<ticket>, no
+// call) beside an older per-call one; the duplicate check names other tickets' build-job ends by their words.
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'ask', 'line' => 'for the ADR manager: Tier 4, it touches the releases', 'by' => 'code', 'src' => ['decisions/0184 §5'], 'why' => 'Tier 4, it touches the releases'];
+$lvS = 'A Batch release job needs more to build (ticket #2334)'; $ASK = 'Go: open, for the ADR manager at Planning';   // live's words (SupportSettle::ADR_OPEN_ASK)
+$lo = $sys('release-job-cannot-2334', 'System', $lvS); $pdo->exec("UPDATE support_tickets SET status = 'Evaluating' WHERE id = $lo");   // the kept one, rekeyed by #516
+$calls = []; $ld = $sys('release-job-cannot-2334-rel-st120-270101101500', 'System', $lvS); $lg = $diagOn($ld); $ldk = $decides($ld);
+$lAdr = (string) $pdo->query("SELECT body FROM support_thread WHERE ticket_id = $ld AND body LIKE 'Diagnostic run %: ADR check%' ORDER BY id DESC LIMIT 1")->fetchColumn();
+$ok('live shape: the Diagnostic writes live\'s ADR mark for an answer code can\'t settle (Go: open, for the ADR manager at Planning; answer ask)', strpos($lAdr, ': ADR check (' . $ASK . '): ') !== false && (!defined('SupportSettle::ADR_OPEN_ASK') || SupportSettle::ADR_OPEN_ASK === $ASK), $lAdr);
+$ok('live shape (1, 2, 4): that ADR half is open, so a pure duplicate of the same family (rekeyed release-job-cannot-2334 and a per-call one) is merged by code, its decide task Done, its Diagnostic withdrawn, no session sent',
+    (int) $S::ticket($pdo, $ld)['merged_into'] === $lo && count($ldk) === 1 && $task((int) $ldk[0]['id'])['status'] === 'Done' && $task($lg)['status'] === 'Withdrawn' && !array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === (int) $ldk[0]['id']) && SupportSettle::dupMerged($pdo) === 3,
+    [$S::ticket($pdo, $ld)['merged_into'], $ldk, $task($lg), SupportSettle::dupMerged($pdo)]);
+$ok('live shape (2): the rekeyed family key and its per-call form are one family', SupportSettle::family('system:release-job-cannot-2334') === SupportSettle::family('system:release-job-cannot-2334-rel-st120-270101101500') && SupportSettle::family('system:release-job-2334') === ['system', 'release-job-2334'] && SupportSettle::family('system:build-job-end-725') === ['system', 'build-job-end-725']);
+// live's most named pair: other tickets' build-job ends, named by words, are other findings (condition 2 holds them)
+$bS = fn (int $n) => 'A build job\'s end could not be told to its task (#' . $n . ')';
+$bo = $sys('build-job-end-725', 'System', $bS(725)); $pdo->exec("UPDATE support_tickets SET status = 'Evaluating' WHERE id = $bo");
+$calls = []; $bd = $sys('build-job-end-2056', 'System', $bS(2056)); $bg = $diagOn($bd);
+$bDup = (string) $pdo->query("SELECT body FROM support_thread WHERE ticket_id = $bd AND body LIKE 'Diagnostic run %: duplicate check (No-go: %' ORDER BY id DESC LIMIT 1")->fetchColumn();
+$ok('live shape (2): build-job-end-2056, named beside build-job-end-725 by its words, stays for its decide task (another family)', strpos($bDup, $S::ticket($pdo, $bo)['ticket_no']) !== false && $S::ticket($pdo, $bd)['merged_into'] === null && count($decides($bd)) === 1 && $whyNot($bd) === 'no open, older ticket of its intake family was named', [$bDup, $whyNot($bd)]);
+// condition 1 stays strict: each ADR mark only with its own answer, and "already set" under the ask mark is never open
+$pl = function (string $adrBody, string $ans) use ($S, $pdo) {
+    $id = $S::open($pdo, ['channel' => 'System', 'category' => 'Alert', 'area' => SupportQueue::areas()[0], 'subject' => 'pureDup shape ' . mt_rand(), 'request' => 'x', 'sent_by' => 'releases', 'priority' => 3, 'tier' => 1], 'Intake (system)');
+    $S::line($pdo, $id, 'action', 'the system', 'Diagnostic run 7: ADR check (' . $adrBody . '): nothing set', '', '', '', null, '', (string) json_encode(['answer' => $ans]));
+    $S::line($pdo, $id, 'action', 'the system', 'Diagnostic run 7: duplicate check (No-go: possible duplicate of TRV-20270101-00028): merge it', '', '', '', null, '', (string) json_encode(['found' => [['ticket' => 'TRV-20270101-00028', 'status' => 'Evaluating']]]));
+    return SupportSettle::pureDup($pdo, $id); };
+$ok('live shape (1): pureDup reads both open marks with their own answer only (Go/open, Planning mark/ask); a crossed pair, set or couldn\'t check is not a pure duplicate',
+    $pl('Go', 'open') === ['TRV-20270101-00028'] && $pl($ASK, 'ask') === ['TRV-20270101-00028'] && $pl('Go', 'ask') === null && $pl($ASK, 'open') === null && $pl('Go', 'set') === null && $pl('couldn\'t check', '') === null);
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+
 if ($keptNde !== null) file_put_contents($pfNde, $keptNde);
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);
