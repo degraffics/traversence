@@ -52921,6 +52921,28 @@
     }
    ],
    "session": "st-3093-270101162642"
+  },
+  {
+   "n": 3956,
+   "task": 3092,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results. #3005 failed twice because its stored text was cut mid-schema (ends at 'take') and #2805, the build that creates support_intake_batch, has been Running at Batch since 13:10 UTC and is not Done. The plan stands (decisions/0184 s1; 11:14 and 15:25 rulings: own table, SupportQueue/QueueTruth unedited). Fix: a short test task that cannot truncate, gated on #2805 Done. Tier III, nothing to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the plan stands. Table support_intake_batch(ticket_id INT NOT NULL PRIMARY KEY, batch INT NOT NULL, taken_at DATETIME NOT NULL) is created by the #2805 migration; SupportQueue.php and QueueTruth.php stay unedited. The test task is replaced by a short one, and starts only when #2805 is Done. If #2805 stays Running past the 90-minute Batch rule, the Project Manager re-submits it. Tier III, nothing to Jason. Not Jason ruling.",
+     "cite": "decisions/0184 s1; rulings of 2027-01-01 11:14 and 15:25"
+    },
+    {
+     "type": "task_add",
+     "task": "Add tools/support-step5-tests/rolling.php: 10 taken at Incoming; none more while any open; next 10 once all Closed; second run adds nothing. Only after #2805 is Done. Table support_intake_batch as created by its migration; test DB only.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3092-270101162807"
   }
  ]
 }
