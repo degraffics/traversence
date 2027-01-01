@@ -61008,6 +61008,16 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4538,
+   "task": 2717,
+   "ticket": 557,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found (read: the ticket thread, handoffs/plan-2334-rolling-batch.md, the live app/lib/SupportIntake.php in the packet, tools/support-tests/). Job B (task #2701, tools/support-tests/rolling_batch.php) answered CANNOT because its test must call SupportIntake::runRolling, which job A adds; the live SupportIntake.php does not have runRolling (no match in the packet's copy or in this repo; only the plan mentions it) and tools/support-tests/rolling_batch.php does not exist. So job B was built before job A was live, and it was not given SupportIntake.php or the runRolling signature (the plan's Job A line gives the signature, but the job needs the file or a stated contract). The fault is job ordering and input packing, not release_job.py: a plain re-send repeats it (same as earlier #1989/#1990, #2136/#2137, #2687). Fix: run job A (runRolling) to Live first, then re-request job B with SupportIntake.php named by full path (app/lib/SupportIntake.php) in a Done task's evidence, or state runRolling(PDO $pdo, int $limit = 10): int in B's task text and plan. The duplicate check's matches (TRV-20261225-00139/-00146/-00148, TRV-20261226-00017/-00051) carry the same cause; this ticket can merge into them. Tier 1 stays. (packet's release_job.py was only 71 chars, so it was not read for more.)",
+   "actions": [],
+   "session": "st-2717-270101193923"
   }
  ]
 }
