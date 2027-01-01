@@ -54952,6 +54952,21 @@
    "run": "53172084345",
    "evidence": "Actions run 53172084345 started (call st-3207-270101171821)",
    "session": "st-3207-270101171821"
+  },
+  {
+   "n": 4107,
+   "task": 3201,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (nothing built yet; checked site/app/lib/SupportRun.php sendBuildJob ~l.1465-1500 and tools/batch/release_job.py). Cause: sendBuildJob collects paths only from Done tasks' evidence and handoffs, with regex requiring an app|website|trvgo/ prefix, and adds whole files until a 150000-byte total; a file bigger than the cap (SupportRun.php 337 KB, SupportQueue.php 279 KB) is skipped ('not given'), and the task's own text (#2263 says 'SupportRun.php', 'SupportQueue.php inbound(), ticket(), apply()') is never scanned. release_job.py job() takes only whole --files. CHANGES: (1) SupportRun.php: new private static sliceFile(string $txt, string $task, string $p): string. It reads named slices from the task text/evidence ('p.php fn(), fn2()' or 'p.php lines A-B'); a function slice is the function's docblock + body found by token/brace match from 'function name(' with a 40-line margin; a line range is a numbered excerpt; it returns the whole file if <= 60000 bytes, else only slices (plus a header of the file's function index: names and line numbers), else no body with the index. Each file gets a per-file cap of 60000 and the total 150000 stays. The skipped message then names the slices to ask for instead of only CANNOT. (2) sendBuildJob: also scan $t['task'] and $t['next_step'] for paths, resolve bare basenames (SupportRun.php, SupportQueue.php) to the unique app/lib/ or website/ file by a glob, and pass each with its slice names taken from the task text; emit '--- live p (slice: fn(), lines a-b of N) ---'. (3) tools/batch/release_job.py: add --files entries of the form path[:fn1,fn2|:A-B] and a slice helper with the same rules (python), so the manual lane matches; job() keeps the whole-file form when small. (4) Re-run: after Live of the fix, re-send task #2263 (TRV-20261226-00074) from its ticket with the sliced files (the existing retry path: reset the task to Queued by support_move, not a new ticket). TESTS: new tools/support-tests/test_build_job_slices.php (a fixture file >150000 bytes with two functions: assert the packet has only the named functions and lines, stays under the cap, a basename in the task text is resolved, a file <60000 is whole, an unknown function names the miss), new tools/batch/test_release_job_slices.py (same cases for the python helper, and the output still parses as job JSON), plus the existing tools/release-tests/test_release_job.php, tools/releases-tests/test_release_job_cannot.php, tools/support-tests/test_support_batch_lane.php must stay PASS. Build by a release (R10; ticket 501's Work ticket), FAQ not affected (no visitor change); R5: blocks the support queue's own build lane (a live harm: 2 failed jobs).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan for task #3201 recorded: slice large live files by function/line range in SupportRun::sendBuildJob and release_job.py, scan the task text for named files, add the two slice tests, then re-run #2263 after the release is Live."
+    }
+   ],
+   "session": "st-3201-270101171516"
   }
  ]
 }
