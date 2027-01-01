@@ -30539,6 +30539,21 @@
    "evidence": "Read support-packet.json and decisions/0164 R2 (code never merges or edits a person's words). The words of place_guides town:198 and town:113 exist only in the live site's place_guides table. The packet names no file holding them. The test DB (lv_main) is not reachable as tv/tv here (TLS error), and it is not live data anyway. Live reads need a live-read.yml run or Jason's call (R7), and merging by hand is an Editor action in /admin/explore/place_guides on the live site. So no comparison was made and nothing was changed. To resolve: an Editor with live admin access compares the two guides, or re-place run 1 is undone.",
    "actions": [],
    "session": "st-2026-270101040602"
+  },
+  {
+   "n": 2307,
+   "event": "record",
+   "kind": "result",
+   "note": "Handed over sm-start-closed-418 on PR #3123 (zip sha256 6b6d9692a75468a8705e759b0e25acdfcbb6d8dd19ab59536f2087e4b3232c77, built on Sync 2027-01-01 03:29 UTC, 1e787df). (1) #418: SupportRun::claimCall/goneWhy take a send's call (session, Batch, build job) in one transaction with the ticket's task rows locked (SupportSettle::stillFree's lock) and the ticket's status read again; onStarted the same; packetFor refuses a closed or merged ticket; a stand-down is kept on the task (Queued, no call, 'Queued: stood down: ...') and the thread. (2) CTO move 2170: after an Undo of a decide task or a settle line, the thread line names Run (the stopped Diagnostic or the ticket's stopped task) or Escalate, drawn as buttons that do it. Tests on MariaDB 10.11: settle_by_code 66/66, no_dead_ends 78/78, run_cap 22/22, settle_work 54/54, queue_turn 62, sweep_starve 10, task_contract 31; new checks fail on live. Renders 14/14: handoffs/418-start-closed/{undo-decide,undo-escalate,stood-down}-{1280,390}.png. Zip check clean as this session; map_check Go; preflight passed (waits on planning, design, build gates).",
+   "role": "CTO",
+   "session": "session_01CXLi5iHU1Bmf1H7bevmmLE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3123"
+   ],
+   "evidence": "Handed over sm-start-closed-418 on PR #3123 (zip sha256 6b6d9692a75468a8705e759b0e25acdfcbb6d8dd19ab59536f2087e4b3232c77, built on Sync 2027-01-01 03:29 UTC, 1e787df). (1) #418: SupportRun::claimCall/goneWhy take a send's call (session, Batch, build job) in one transaction with the ticket's task rows locked (SupportSettle::stillFree's lock) and the ticket's status read again; onStarted the same; packetFor refuses a closed or merged ticket; a stand-down is kept on the task (Queued, no call, 'Queued: stood down: ...') and the thread. (2) CTO move 2170: after an Undo of a decide task or a settle line, the thread line names Run (the stopped Diagnostic or the ticket's stopped task) or Escalate, drawn as buttons that do it. Tests on MariaDB 10.11: settle_by_code 66/66, no_dead_ends 78/78, run_cap 22/22, settle_work 54/54, queue_turn 62, sweep_starve 10, task_contract 31; new checks fail on live. Renders 14/14: handoffs/418-start-closed/{undo-decide,undo-escalate,stood-down}-{1280,390}.png. Zip check clean as this session; map_check Go; preflight passed (waits on planning, design, build gates).",
+   "key": "sm-start-closed-ticket",
+   "context_k": 135,
+   "at": "2027-01-01T04:10:18Z"
   }
  ]
 }
