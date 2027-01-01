@@ -43722,6 +43722,19 @@
    "verdict": "approve",
    "sha": "1f9e0a6bb27cc51fcba603a45c5f41726b5fc1746918bc32aebfa7e07512aa55",
    "at": "2027-01-01T10:08:12Z"
+  },
+  {
+   "n": 3284,
+   "event": "new",
+   "key": "sm-staffcan-pages",
+   "subject": "Other admin pages still gate on Journeys::staffCan, not Access::can",
+   "request": "Found by #548 (move 3277): admin/landmarks.php:24, admin/suggestion.php:39 and 152, admin/journeys.php:21, and nations.php's Save (publish) still use Journeys::staffCan, the older Roles::can path, so Executives and the Founder may be refused as on the Nations page. Move each to Access::can() for its manifest section (R14, 0109), greyed with the reason, with tests for the test Executive and Founder. Landmarks is nations'-land code (the Guard's gate).",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Other admin pages still gate on Journeys::staffCan, not Access::can"
   }
  ]
 }
