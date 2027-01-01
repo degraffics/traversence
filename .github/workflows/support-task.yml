@@ -100,3 +100,24 @@ jobs:
       - name: The packet leaves with the run (CIO, #2379)
         if: always()
         run: rm -f support-packet.json packet.b64
+      # #407 r3 (sq-places-407c; support move 1960): a run's place frees only when the site applies its result, on a queue ping. This job
+      # commits its moves (started, result, cannot) with GITHUB_TOKEN, whose pushes start no workflow, so queue-ping.yml never ran for them
+      # and the */10 look was the only way (it fired once in ~13 h): 2 or 3 of the 6 places in use. The run asks the site itself, once its
+      # moves are on main (R38: the event, not a cadence). Polite (queue-pull.php looks at most once in 20 s): a 429 is waited past the
+      # window once (a look after our push takes our move); any other failure is retried once after 10 s, then a warning, never a loop.
+      - name: Ask the site to apply this run's moves now (frees its place)
+        if: always()
+        timeout-minutes: 3
+        run: |
+          url=https://traversence.com/api/queue-pull.php
+          cookie='humans_21909=1'   # the host's bot check (research/bluehost-bot-check-2026-11-15.md)
+          for try in 1 2; do
+            code=$(curl -sS -o pull.txt -w '%{http_code}' -X POST --max-time 60 -A 'Mozilla/5.0 (compatible; TraversenceQueuePing/1.0)' -H 'Content-Type: application/json' -H 'Accept: application/json, */*' --data '{}' -b "$cookie" "$url" || echo 000)
+            echo "try $try: $code, $(grep -o '"Support move [0-9]' pull.txt | wc -l) support move(s) applied"   # counts only: this repository is public
+            case "$code" in 200|404) rm -f pull.txt; exit 0;; esac
+            [ "$try" = 2 ] && break
+            if [ "$code" = 409 ]; then n=$(grep -o 'humans_[0-9]*=[0-9]*' pull.txt | head -1); [ -n "$n" ] && cookie="$n"; fi
+            if [ "$code" = 429 ]; then sleep 25; else sleep 10; fi   # one retry, backed off; 429: past the site's 20 s window
+          done
+          rm -f pull.txt
+          echo "::warning::The site didn't apply the moves now (HTTP $code); the next queue ping takes them."
