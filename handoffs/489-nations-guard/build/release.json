@@ -16,5 +16,22 @@
     "nations-guard-489-db": "tools/identity-tests/nations-guard-489-db.php 28/28 on MariaDB 10.11 with the mirror's sync-app and this zip's app/ laid over: held not deleted, moved onto a public place, none shown when none near, safe twice, a re-crawl's new point held in its place, off the land/owner/person/no point/no boundaries unchanged, the ingest's upsert+guard in one transaction (with and without its own point), a failed hold rolls back; search shows no raw point (never snapped onto its own row), the stored point kept, owner and off-land as stored, the walk done once with its counts; a ZIP's middle beside an own point holds, a held listing holds, two own points off the land still clear. On the live code it stops at the first guard (Nations::guardEntity missing).",
     "nations-guard-489-paths": "tools/identity-tests/nations-guard-489-paths.py 10/10: api/ingest.php, IntakeStager approveNew and merge call the guard inside their transactions; SearchIndex's points only through Nations::pin; publicPlace's two holds. Fails on the live code.",
     "variants-db": "tools/identity-tests/variants-db.php: the one test that asserted Guard 2612's hole (a ZIP's middle beside an own point cleared) now asserts held, and fails on live; every other result as live's (the same 6 bench-only failures on live and on the build: SupportIntake's tables aren't in the bench)."
-  }
+  },
+  "scope": [
+    "app/lib/Nations.php",
+    "app/lib/SearchIndex.php",
+    "app/lib/ListingIdentity.php",
+    "app/lib/crawler/IntakeStager.php",
+    "app/lib/staging-tables.php",
+    "website/api/ingest.php",
+    "app/migrations/2027-01-01_nation_held_points.sql",
+    "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md"
+  ],
+  "tests": [
+    "tools/identity-tests/nations-guard-489-db.php",
+    "tools/identity-tests/nations-guard-489-paths.py",
+    "tools/identity-tests/variants-db.php"
+  ],
+  "evidence": "nations-guard-489-db.php: 28/28 pass on MariaDB 10.11 (mirror d22095e's sync-app with this zip's app/ over it), and it stops at the first guard on the live code; nations-guard-489-paths.py: 10/10 on the zip, errors on the live code; variants-db.php: the changed Guard-2612 test passes on the build and fails on live, the other results the same on both (6 bench-only failures: SupportIntake's tables aren't in the bench); php -l clean on every PHP file.",
+  "map": "handoffs/489-map.json"
 }

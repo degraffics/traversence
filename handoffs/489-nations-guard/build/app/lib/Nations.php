@@ -187,7 +187,7 @@ final class Nations
     {
         static $made = false;
         if ($made) return;
-        $pdo->exec('CREATE TABLE IF NOT EXISTS ' . self::HOLD_TABLE . ' (entity_id INT UNSIGNED NOT NULL PRIMARY KEY, lat DECIMAL(10,7) NOT NULL, lon DECIMAL(10,7) NOT NULL,
+        $pdo->exec('CREATE TABLE IF NOT EXISTS nation_held_points (entity_id INT UNSIGNED NOT NULL PRIMARY KEY, lat DECIMAL(10,7) NOT NULL, lon DECIMAL(10,7) NOT NULL,
             nation VARCHAR(160) NOT NULL, shown_lat DECIMAL(10,7) NULL, shown_lon DECIMAL(10,7) NULL, source VARCHAR(40) NOT NULL, held_at DATETIME NOT NULL, updated_at DATETIME NOT NULL)');
         $made = true;
     }
