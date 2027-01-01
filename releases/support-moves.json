@@ -57375,6 +57375,33 @@
    "run": "53180123567",
    "evidence": "Actions run 53180123567 started (call st-3310-270101182408)",
    "session": "st-3310-270101182408"
+  },
+  {
+   "n": 4291,
+   "task": 3304,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread read: task #2540 (re-run of #1636) failed twice via the release job: TeamRunner.php and TaskCall.php withheld at the batch size limit, so it answers CANNOT; plans decided no code change. A third run repeats the failure. Machinery ticket TRV-20270101-00123 already covers the packet/size-limit fix. Decision within Tier II: stop re-sending through the batch job; the Done-when allows a session to build it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-send task #1636 through the batch release job: its named sources exceed the size limit and it repeats CANNOT. The job-packet fix belongs to machinery ticket TRV-20270101-00123; this ticket's build (crawler assigns only Open hubs) is built by a session reading the sources directly (the Done-when's \"or a session built it\").",
+     "cite": "thread 08:54 and 15:22 UTC; Done-when; CLAUDE.md R0 (machinery fixes by sessions)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2540,
+     "reason": "Failed twice on withheld source files; a third batch run repeats it. Replaced by a session build."
+    },
+    {
+     "type": "task_add",
+     "task": "Build task #1636 (crawler assigns only Open hubs) in a session: read the hub-assignment class, TeamRunner and TaskCall in full from the live mirror, make the change, and send the release",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3304-270101182111"
   }
  ]
 }
