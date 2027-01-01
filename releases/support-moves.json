@@ -36473,6 +36473,16 @@
    "evidence": "Confirms task 1786's cause, re-read from source. (1) The job's task text 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part at releases/support-queue-playbooks.json:590 (ref line 609, 'Crawler change and its named tests'). It does not match ticket #2525 (handoffs/2525-plan.md, 2525-build.md: SupportQueue visibility, access, masking). (2) The named files (app/lib/SupportQueue.php etc.) exist on the live mirror. The job was not given them, so it answered CANNOT. (3) handoffs/2525-build.md line 3 says 'Not live, not handed over': release 1a is mid-build, with its files in handoffs/2525-release/build/ and release.json evidence to refresh. The job's claim that release 1 is live (#866) is not supported. Fix: do not rerun the job as is. The owner of #2525's build replaces it with a task that names the real files and plan, and the generic issue.r0 playbook text is corrected. No tests run (none named). Open: priority and tier are still provisional (priority 3, tier 1); task #1788 (Project Manager) confirms them.",
    "actions": [],
    "session": "st-1787-270101072923"
+  },
+  {
+   "n": 2754,
+   "task": 1788,
+   "ticket": 435,
+   "event": "started",
+   "call": "st-1788-270101073003",
+   "run": "53107132623",
+   "evidence": "Actions run 53107132623 started (call st-1788-270101073003)",
+   "session": "st-1788-270101073003"
   }
  ]
 }
