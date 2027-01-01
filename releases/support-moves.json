@@ -33539,6 +33539,23 @@
     }
    ],
    "session": "st-2124-270101060337"
+  },
+  {
+   "n": 2538,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-workflow-env-inject, PR #3128 head dcc3becb: 5 workflows, 24+/8-, and no other file. Each changed step now takes its value through env: and reads it quoted: claims-on-live (event.before, sha), release-send send and land (needs.pick.outputs.pr in both git fetches), rules-registry (base_ref), support-live-read (inputs.zips through printf '%s', event.before and sha, and steps.which.outputs.zips read into an array), support-task (steps.plan.outcome). My own scan of every run: script in every workflow and composite action on this head: no github.event.*, head_ref, base_ref, inputs.*, or steps or needs output is pasted into a shell script any more. The ones left inline are set by GitHub itself (github.repository, run_id, server_url, event_name, job.status, needs.*.result) or by main's own code. pm-run's matrix.b, g and p come from triage.py and lock.py, zero-padded numbers. No composite action's run: holds an expression. client_payload (brief, max_turns) still reaches the with: inputs of the Claude action in pm-task and support-task. Those aren't shell scripts, and repository_dispatch needs a write token, so they're out of this ticket's scope. Release-send still picks, sends and lands: the same two fetch commands with $PR from env; release_send_test 48 passed. test_workflow_env_2067 3 passed; claims-on-live tests 3 and 7 passed; order_over_claims 7; zipcheck-function-claims 8; support_task_ping 9/0. Every workflow YAML parses. Advisory: test_workflow_env_2067 passed on main too, so it didn't catch these six. Make it fail on any ${{ }} in a run: whose expression isn't on an allowlist (github.repository, run_id, server_url, event_name, job.status, needs.*.result, matrix.*).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3128"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-workflow-env-inject, PR #3128 head dcc3becb: 5 workflows, 24+/8-, and no other file. Each changed step now takes its value through env: and reads it quoted: claims-on-live (event.before, sha), release-send send and land (needs.pick.outputs.pr in both git fetches), rules-registry (base_ref), support-live-read (inputs.zips through printf '%s', event.before and sha, and steps.which.outputs.zips read into an array), support-task (steps.plan.outcome). My own scan of every run: script in every workflow and composite action on this head: no github.event.*, head_ref, base_ref, inputs.*, or steps or needs output is pasted into a shell script any more. The ones left inline are set by GitHub itself (github.repository, run_id, server_url, event_name, job.status, needs.*.result) or by main's own code. pm-run's matrix.b, g and p come from triage.py and lock.py, zero-padded numbers. No composite action's run: holds an expression. client_payload (brief, max_turns) still reaches the with: inputs of the Claude action in pm-task and support-task. Those aren't shell scripts, and repository_dispatch needs a write token, so they're out of this ticket's scope. Release-send still picks, sends and lands: the same two fetch commands with $PR from env; release_send_test 48 passed. test_workflow_env_2067 3 passed; claims-on-live tests 3 and 7 passed; order_over_claims 7; zipcheck-function-claims 8; support_task_ping 9/0. Every workflow YAML parses. Advisory: test_workflow_env_2067 passed on main too, so it didn't catch these six. Make it fail on any ${{ }} in a run: whose expression isn't on an allowlist (github.repository, run_id, server_url, event_name, job.status, needs.*.result, matrix.*).",
+   "key": "sm-workflow-env-inject",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "dcc3becb7063ef9566e1ac4ba6d39a8bd7426039",
+   "at": "2027-01-01T06:06:18Z"
   }
  ]
 }
