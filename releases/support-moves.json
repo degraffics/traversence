@@ -51613,6 +51613,21 @@
    "run": "53162621654",
    "evidence": "Actions run 53162621654 started (call st-2157-270101160034)",
    "session": "st-2157-270101160034"
+  },
+  {
+   "n": 3859,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on sm-batch-no-place, zip 9d5733c8 (sha verified), PR #3168. It carries out the CTO's ruling in 3548.\ninFlight: a rel-st build job counts only while it is Queued on its call. That is the claim-to-send window: claimCall sets the call under the ticket's lock, inside inPlace's lock; the AI hold comes before the claim and sets no call. Once submitBuildJob returns '' (a batch id), sendBuildJob moves it to Running, which holds no place. st- session calls are unchanged.\nThe unconfirmed cases:\n- A failed send: sendBuildJob clears the call (Queued, call '') and runs buildFailed, so the place is freed at once.\n- A lost send: the new lostSends, run from lostBuilds, settles a claim older than BUILD_PLACE_MIN by the ledger. If ai_batches shows sent or done, the task goes to Running (confirmed, no place). Otherwise it goes to buildFailed (one re-send, then its question). An unreadable ledger judges nothing. freed() follows.\nTests on the zip over mirror 605f28f with MariaDB. build_place passes 23/23 (live fails 16), covering:\n- the refused send holds a place while sending and none after;\n- a 30-minute claim still holds one; past 90 with no batch it is ended, with its reason;\n- a lost send that Batch took becomes Running with no place;\n- a 20-hour build's late answer still marks the task Done;\n- five sessions plus one unconfirmed build are six; the seventh waits; once the build is confirmed the seventh starts and the cap is not passed.\ntask_states 33/33, run_cap 22/22, sweep_starve 10/10, no_dead_ends 152/152, settle_by_code 71/71, lost_calls 4/4, close_then_done 11/11. zipcheck (as the handover's session) and php -l are clean.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on sm-batch-no-place, zip 9d5733c8 (sha verified), PR #3168. It carries out the CTO's ruling in 3548.\ninFlight: a rel-st build job counts only while it is Queued on its call. That is the claim-to-send window: claimCall sets the call under the ticket's lock, inside inPlace's lock; the AI hold comes before the claim and sets no call. Once submitBuildJob returns '' (a batch id), sendBuildJob moves it to Running, which holds no place. st- session calls are unchanged.\nThe unconfirmed cases:\n- A failed send: sendBuildJob clears the call (Queued, call '') and runs buildFailed, so the place is freed at once.\n- A lost send: the new lostSends, run from lostBuilds, settles a claim older than BUILD_PLACE_MIN by the ledger. If ai_batches shows sent or done, the task goes to Running (confirmed, no place). Otherwise it goes to buildFailed (one re-send, then its question). An unreadable ledger judges nothing. freed() follows.\nTests on the zip over mirror 605f28f with MariaDB. build_place passes 23/23 (live fails 16), covering:\n- the refused send holds a place while sending and none after;\n- a 30-minute claim still holds one; past 90 with no batch it is ended, with its reason;\n- a lost send that Batch took becomes Running with no place;\n- a 20-hour build's late answer still marks the task Done;\n- five sessions plus one unconfirmed build are six; the seventh waits; once the build is confirmed the seventh starts and the cap is not passed.\ntask_states 33/33, run_cap 22/22, sweep_starve 10/10, no_dead_ends 152/152, settle_by_code 71/71, lost_calls 4/4, close_then_done 11/11. zipcheck (as the handover's session) and php -l are clean.",
+   "ticket": 574,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea",
+   "at": "2027-01-01T16:03:17Z"
   }
  ]
 }
