@@ -25558,6 +25558,16 @@
    "run": "53070927568",
    "evidence": "Actions run 53070927568 started (call st-767-270101014300)",
    "session": "st-767-270101014300"
+  },
+  {
+   "n": 1910,
+   "task": 772,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st764-261225145128/{cost.json,rel-st764-261225145128.md} and tools/batch/release_job.py. Cause: batch msgbatch_01GsVLAiBb5nFjMxL7k79i2C (job rel-st764-261225145128, ticket #2266, stop_reason end_turn, 393 output tokens, $0.0255) answered only the one-line CANNOT that the job's SYSTEM prompt permits: live ReleaseWatch.php already has the fix (markDelivery skips app/migrations/, needs matched>=1), and the test it was asked to edit (tools/release-gate-tests/test_markdelivery_migration.php) was not in --files. The send step found no FILE or RELEASE blocks and raised this alert. So it is a job input gap, not a parser or site fault; release_job.py behaved as designed. Same cause as the sibling tickets #00106/#00108/#00129/#00131/#00135 (same file, earlier diagnoses on st754 jobs); not separately verified for each. Next: merge into one of them (the PM's duplicate check), and either re-request with that test file as a source or repair the test in a session. Check ReleaseWatch first: the code fix may already be live.",
+   "actions": [],
+   "session": "st-772-270101014301"
   }
  ]
 }
