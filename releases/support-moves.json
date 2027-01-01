@@ -41954,6 +41954,35 @@
    "run": "53119872852",
    "evidence": "Actions run 53119872852 started (call st-2633-270101093301)",
    "session": "st-2633-270101093301"
+  },
+  {
+   "n": 3156,
+   "task": 2633,
+   "ticket": 430,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, tools/batch/release_job.py and decisions/0184. Cause (tasks #1736 and #2426): task #1480 (TRV-20261225-00125, crawler assigns only Open hubs) was sent with release 7's support-queue packet. The model correctly answered release_job.py's designed one-line CANNOT escape, twice. Batch handling counted that as no release and retried the identical packet. PLAN. (1) Data fix, the actual fix: re-run #1480 from TRV-20261225-00125 with a packet of the crawler hub-assignment files (the hub-assignment code and its test), not release 7's. release_job.py is unchanged: CANNOT is its designed answer when the packet is short. (2) Code fix, small and in place: where the Batch lane (ReleaseJob / BatchRun apply step) handles a blank or CANNOT answer, record the CANNOT text as the ticket event's reason and do not retry an identical packet. Its test feeds a stub CANNOT answer and checks one ticket event carries the text and no second send happens; it must fail on the old code. Exact files and functions are read at the build from the live mirror; they are not in this packet. (3) Nothing else. No ADR conflict: 0184 section 1 has a failure the site finds in itself raise an Alert. R5: (2) is not a new meter or feature; it stops a repeat failure of the build lane, and can wait behind (1). Tier stays 1.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1480 is re-run from TRV-20261225-00125 with the crawler hub-assignment files as its packet and gives a release (not CANNOT). A CANNOT answer from a build job is recorded on its ticket as the reason and is not retried unchanged, shown by a test that fails on the old code.",
+     "cite": "tasks #1736 and #2426 (cause); decisions/0184 section 1"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1480 on TRV-20261225-00125 with the crawler hub-assignment files as its packet (not release 7's support-queue files)",
+     "action": "data fix",
+     "agent": "Operations & Reconciliation Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix: the Batch lane records a CANNOT answer's text as the ticket reason and does not retry an identical packet; add a test that fails on the old code",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-2633-270101093301"
   }
  ]
 }
