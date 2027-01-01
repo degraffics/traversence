@@ -24133,6 +24133,16 @@
    "evidence": "Plan (action plan), scope and Done-when. I read the packet and handoffs/2415-qb-probe.md only. The Done-when already on the ticket stands: the hung step of qbprobe:run:43868 is identified from the job-qb_probe_tick last run, the probe is asked again on a new asking record and ends done or failed (not running), and the stale qbprobe:run:43868 entry is left as stuck. What changes: no file or function changes, no data fix, no migration (task 1670's ruling: nothing needed in code or data). QbProbe::stuck (app/lib/QbProbe.php) already marks a run left 'running' past STUCK_AFTER=600 as stuck and raises this alert once. Scope in: (1) the IT manager reads the job's last run at https://traversence.com/admin/config/scheduler#job-qb_probe_tick (live reads only via live-read.yml) and records which step hung; (2) the IT manager files a new question or decision record whose body starts with QbProbe::ASK ('behaviour-check: quickbooks', optionally 'for #2372'), which QueueDispatch::record hands to QbProbe::onRecord. Keys QB_SANDBOX_CLIENT_ID and QB_SANDBOX_CLIENT_SECRET must be in live's .env and the sandbox company connected (https://traversence.com/admin/config/register#svc-quickbooks); (3) confirm the new qbprobe:run:<record> ends done or failed, not running, and leave qbprobe:run:43868 as stuck. Scope out: no real money (R29, sandbox only), no edit of the stale entry, no code change. If the hang recurs in the same step, open a separate code-fix ticket for that step. Tests: none new. If a code fix is later found, the proof is php tools/order-tests/qb-probe.php \"$SITE_APP\" (hand-off: 87 passed, 0 failed at round 2, 93 at Release 3; not re-run here because no code changes). Tier I stands; nothing goes to Jason.",
    "actions": [],
    "session": "st-1676-270101002510"
+  },
+  {
+   "n": 1806,
+   "task": 1160,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located. The work is already on main: run_record.py (0c0677c8d, bfa432fae) writes pm-run, pm-task and run-failures run records as support moves; the workflows and readers (triage taken/plan-take, land.py, batch.py hint) use releases/support-moves.json. queue-moves.json last entry is 2026-12-26T20:36:47Z (400 moves), before the fix's review on 12-31, so nothing new lands there from these three. What fails: tools/workflow-tests/test_runs_to-support.py run now = 15 tests, 5 errors. All 5 are the same SystemExit from support_move.add_record (support_move.py:399): 'a builder passes its context: --context <k>' (support move 1158, added after the test passed 15/15 on 12-31). The tests' rec()/run_record calls use a Builder role with start/release and no context (test_runs_to_support.py lines 119-123, 128, 136, 147, 170), so the fixture is stale, not the workflows. Fix for the Resolving task: pass context=<small k> in those test helpers (Builder start/release records), or use a PM role where the role is not under test; then re-run to 15/15. Done-when otherwise met; the test is the open part.",
+   "actions": [],
+   "session": "st-1160-270101002513"
   }
  ]
 }
