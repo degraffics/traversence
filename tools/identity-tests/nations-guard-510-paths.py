@@ -85,6 +85,9 @@ t('(6) … staff see plain words: what held each point (the stored value in a ti
   "'geocoder:census' => 'the Census address lookup'" in ad and "'crawler:upsertEntity' => 'the guide crawler'" in ad and "'add-business:zip-middle' => 'Add a business, from the ZIP\\'s centre'" in ad
   and '<span title="\' . tv_e($src)' in ad and "$heldBy((string) $r['source'])" in ad and 'Only an Editor in Content, or someone above an Editor, can do it.' in ad and 'data.nations permission' not in ad)
 t('(6) … reached from the Nations list', 'href="/admin/nations.php?held=1"' in ad)
+t('(6) #548: the held list opens to whoever opens the page (Nations::pageAllowed, the Local → Nations section through Access); Undo still its own data.nations',
+  '[$viewOk, $viewNo] = $uid ? Nations::pageAllowed() : [false, \'\'];' in ad and "Journeys::staffCan($pdo, $uid, 'content')" not in ad
+  and ad.find('if (!$viewOk || !$ready) {') < ad.find('$held = !empty($_GET[\'held\']);') < ad.find("Nations::undoAllowed('editor')"))
 faq = read('app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md')
 t('FAQ 0500: the anchor heading kept; it says the ZIP middle follows the rule and how an Editor puts a pin back', faq.startswith('### How do tribal lands appear?') and "ZIP area's middle" in faq and 'an Editor can put the pin back' in faq)
 

@@ -7,6 +7,9 @@ the release's code paths, read from its files.
     list on the page with who can be picked in plain words (R25), and undoHold records the account, refusing a typed name from a page;
 (3) the rollback from a page takes an incident ticket only (Nations::rollbackTicket: support_tickets.category Issue or Alert), checked
     in undoSource before anything is put back, with a plain reason and the way forward (R23, R26); the page says so.
+(4) #548 (sm-nations-page-access; R14, decisions/0109): the page opens on its manifest section (Local → Nations) through Access
+    (Nations::pageAllowed: Modules::canSection with a staff login, the tool's own rule with none), no longer Journeys::staffCan('content');
+    the Undo keeps data.nations, Save its own permission; a refusal says why and the way forward (R26).
   python3 nations-guard-537-paths.py <root with app/ and website/>   exit 0 when every check passes."""
 import os, re, sys
 
@@ -62,8 +65,18 @@ t('(3) undoSource: from a page, checked before anything is put back', 0 <= us.fi
 t('(3) the page says the rollback is for incident tickets only', '<b>For an incident only:</b>' in ad and 'category Issue or Alert' in ad and 'Incident ticket <input' in ad)
 t('(3) … the refusal reaches the person as the notice under the title (the flash), the same as every Undo refusal', "$_SESSION['nt_flash'] = [false, $e->getMessage()];" in ad)
 t('no browser dialogs on the page', not re.search(r'\b(alert|confirm|prompt)\(', ad))
+pa = fn(na, 'public static function pageAllowed', 'public static function undoAllowed')
+t('(4) Nations::PAGE_SECTION is the manifest\'s Local → Nations, and the manifest has it for this page',
+  "public const PAGE_SECTION = ['local', 'nations'];" in na and "'nations' => $W('Nations', 'compass', [['table', 'local/nations']], ['/admin/nations.php'])" in read('app/admin/manifests.php'))
+t('(4) pageAllowed: canSection with a staff login, the tool\'s own rule (canTool → Access::can) with none',
+  'if (Access::staff() !== null) return Modules::canSection($mod, $sec);' in pa and "return Modules::canTool($mod . '/' . $sec);" in pa)
+t('(4) the page gates viewing on pageAllowed, not Journeys::staffCan(\'content\')', '[$viewOk, $viewNo] = $uid ? Nations::pageAllowed() : [false, \'\'];' in ad
+  and "staffCan($pdo, $uid, 'content')" not in ad and 'if (!$viewOk || !$ready) {' in ad)
+t('(4) … the refusal says why and the way forward: a staff login, or Staff logins (R26)', 'tv_e(rtrim($viewNo, \'.\'))' in ad and '/admin/login.php?next=/admin/nations.php' in ad and '/admin/people.php?sec=logins' in ad)
+t('(4) the Undo keeps data.nations (undoAllowed), Save its own permission (publish)', "[$undoOk, $undoNo] = Nations::undoAllowed('editor');" in ad
+  and "$can = ['publish' => $uid && Journeys::staffCan($pdo, $uid, 'publish')];" in ad and "if (!$can['publish'])" in ad)
 faq = read('app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md')
-t('FAQ 0500: the anchor heading kept; it says the confirming staff account is recorded', faq.startswith('### How do tribal lands appear?') and 'the staff account that confirmed it is recorded' in faq)
+t('FAQ 0500: the anchor heading kept; it says the confirming staff account is recorded', faq.startswith('### How do tribal lands appear?') and 'the staff account that confirmed it is recorded' in faq and 'opens for staff who work in Get Local (Operations or Content) and for Executives' in faq)
 
 print(f'\n{ok} passed, {fail} failed')
 sys.exit(1 if fail else 0)
