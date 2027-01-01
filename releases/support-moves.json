@@ -46639,6 +46639,19 @@
    "verdict": "go",
    "sha": "c70d8b9d27120c30bed84a3d63daf04602902548",
    "at": "2027-01-01T12:10:58Z"
+  },
+  {
+   "n": 3493,
+   "event": "new",
+   "key": "sm-agent-job-split",
+   "subject": "Agent jobs write main directly; split them before 'main by PR'",
+   "request": "From #562 (moves 3485, 3489): the six agent jobs (pm-run triage/review/deliver/plan, pm-task task, support-task task) keep GITHUB_TOKEN and write main through triage.py, run_record.py, pm-task/land.py and support_move.py's done form, which is off records.SCHEMA. A prompt-injected agent must never hold a token that can pass the ruleset. Split each into a contents:read agent job and a pusher job that takes only the agent's schema-checked record output (or fold them, adding the done form to the schema). A precondition of the ruleset step in handoffs/main-by-pr-founder-steps.md. Tests.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Agent jobs write main directly; split them before 'main by PR'"
   }
  ]
 }
