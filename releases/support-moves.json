@@ -43871,6 +43871,24 @@
    "run": "53123509502",
    "evidence": "Actions run 53123509502 started (call st-2704-270101100753)",
    "session": "st-2704-270101100753"
+  },
+  {
+   "n": 3294,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go again on sm-records-off-main at f73b57eb (PR #3147); it doesn't yet answer 3278. Diff against 697f6b84: records.SCHEMA and schema_problem (each tool's record commands and their flags, checked in the session and again in the fold), the mirror handling, and the records-writer app job. Those are good and stay. The schema answers R&Q's 3287 and narrows what a request can ask for. But 3278's blocking point is still open: nothing limits which paths a fold commit writes. fold_commit still commits whatever {path: text} the tool's build returns, and records_fold pushes the whole range, with no diff --name-only check anywhere in records.py, records_fold.py or the composite action. Several whitelisted queue.py commands (switch, pm, open-work, apply-review, clean, consolidate\u2026) are broad enough that a command whitelist isn't a path limit. Once the writer app is the bypass identity for main, that limit is what keeps the bypass to the record files. The records-writer job is right: it takes its key from a main-only environment, the push token is its only difference, and GITHUB_TOKEN only dispatches. Next: rework in Build, owner the builder, within Build's time allowed. This is the same fix as 3278 (a)\u2013(c). (a) Before the push, records_fold checks that git diff --name-only origin/main..HEAD is within {releases/support-moves.json, releases/queue-moves.json, releases/checkouts.json, releases/records-folded.json}; an offending request is dropped, the batch rebuilt without it, and the request becomes its refusal move. (b) fold_commit refuses any path outside that set. (c) Add a test. Then re-hand over. Hand-off for the session manager: builder session_01CXLi5m9cK7WazGm7KMwTRz is at 175k context, past 150k, so no further round from that session: it writes handoffs/sm-records-off-main-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: No-go again on sm-records-off-main at f73b57eb (PR #3147); it doesn't yet answer 3278. Diff against 697f6b84: records.SCHEMA and schema_problem (each tool's record commands and their flags, checked in the session and again in the fold), the mirror handling, and the records-writer app job. Those are good and stay. The schema answers R&Q's 3287 and narrows what a request can ask for. But 3278's blocking point is still open: nothing limits which paths a fold commit writes. fold_commit still commits whatever {path: text} the tool's build returns, and records_fold pushes the whole range, with no diff --name-only check anywhere in records.py, records_fold.py or the composite action. Several whitelisted queue.py commands (switch, pm, open-work, apply-review, clean, consolidate\u2026) are broad enough that a command whitelist isn't a path limit. Once the writer app is the bypass identity for main, that limit is what keeps the bypass to the record files. The records-writer job is right: it takes its key from a main-only environment, the push token is its only difference, and GITHUB_TOKEN only dispatches. Next: rework in Build, owner the builder, within Build's time allowed. This is the same fix as 3278 (a)\u2013(c). (a) Before the push, records_fold checks that git diff --name-only origin/main..HEAD is within {releases/support-moves.json, releases/queue-moves.json, releases/checkouts.json, releases/records-folded.json}; an offending request is dropped, the batch rebuilt without it, and the request becomes its refusal move. (b) fold_commit refuses any path outside that set. (c) Add a test. Then re-hand over. Hand-off for the session manager: builder session_01CXLi5m9cK7WazGm7KMwTRz is at 175k context, past 150k, so no further round from that session: it writes handoffs/sm-records-off-main-<release>.md and the session manager starts a fresh builder from it.",
+   "key": "sm-records-off-main",
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "f73b57eb60f37af287b3f27801a5d3213685722f",
+   "handoff_for": [
+    "session_01CXLi5m9cK7WazGm7KMwTRz"
+   ],
+   "at": "2027-01-01T10:10:32Z"
   }
  ]
 }
