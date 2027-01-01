@@ -44336,6 +44336,27 @@
    "run": "53124389517",
    "evidence": "Actions run 53124389517 started (call st-2471-270101101606)",
    "session": "st-2471-270101101606"
+  },
+  {
+   "n": 3329,
+   "task": 2471,
+   "ticket": 446,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, results of tasks 2016-2018 and handoffs/2529-build.md. Task 2017 found the Batch job for task 2014 answered CANNOT because 'the crawler assigns only Open hubs' is a playbook example, not a build task; #2529 (Jason's answer) is already live (Sync 2026-12-25 22:44 UTC). Nothing to supply or build, so the Tier I decision: withdraw task 2014, do not re-request the job.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2014,
+     "reason": "Playbook example wrongly made a build task; nothing to build (#2529 live per handoffs/2529-build.md). Do not re-request the Batch job."
+    },
+    {
+     "type": "ruling",
+     "text": "Task 2014 is withdrawn and no Batch job is re-requested; the alert is not a missing-file problem.",
+     "cite": "task 2017 result; handoffs/2529-build.md; site-audit/results/build-requests.json:16979"
+    }
+   ],
+   "session": "st-2471-270101101606"
   }
  ]
 }
