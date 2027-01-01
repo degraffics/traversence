@@ -36850,6 +36850,22 @@
    "run": "53108096826",
    "evidence": "Actions run 53108096826 started (call st-1890-270101073914)",
    "session": "st-1890-270101073914"
+  },
+  {
+   "n": 2783,
+   "task": 1887,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #1328's No-go is only the duplicate check listing five possible duplicates (TRV-20261226-00093/94/97, TRV-20261230-00018/21); support-numbers.json shows them as tickets but carries no subjects, so I could not confirm any is the same alert and did not close as a duplicate. ADR check Go: already set in decisions/0184 \u00a78 (move 22459). Cause already found by task #1329: SiteShare code raises this alert for each session move that isn't machinery work (31 moves by 19 sessions, mostly stage/planning/gate records the site should take itself). Fields confirmed by #1330. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1329 traced the alert to sessions recording ticket actions by hand that the site should take itself (0184 \u00a78, move 22459); duplicate candidates on #1328 could not be verified as same-subject."
+    }
+   ],
+   "session": "st-1887-270101073806"
   }
  ]
 }
