@@ -66075,6 +66075,27 @@
    "evidence": "Records fold: request 20270101T214755Z-ef44d0 from unknown (tools/page-audit/support_move.py, at 2027-01-01T21:47:55Z) was refused when folded into main, so it did not land: support_move.py new is not one this job may record (its --allow list). Run the command again if it still applies.",
    "key": "machinery-release-record-once-2455",
    "at": "2027-01-01T21:47:55Z"
+  },
+  {
+   "n": 4871,
+   "task": 3591,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Release job refused the Python machinery three times (#2455, #3288, #3508: PHP site files only, tools/batch/release_job.py); a rerun fails the same. Rulings #2998/#3500 already set a session builds it (CLAUDE.md R0, 0184 \u00a78 notes 2026-12-25). The loop came from the re-scope task being typed build/Builder, so the site sent it to the job again. Opened session-door ticket key machinery-release-record-once-2455 (category machinery, Tier III) for the session fix. No new Builder task added, so nothing goes back to the job.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: the release-record machinery fix (support_move.py add_record, release_send.py cmd_land, test_release_record_once.py) is built only by a session as an expedited machinery fix, on the session-door ticket key machinery-release-record-once-2455. It is never a Builder task and never sent to the release job: three refusals (#2455, #3288, #3508) show it fails every time. Any SupportIntake.php change is ticketed separately as a site release after the machinery part lands. Not Jason: within Tier III.",
+     "cite": "CLAUDE.md R0; decisions/0184 \u00a78 notes 2026-12-25; tools/batch/release_job.py"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3508,
+     "reason": "Python machinery: the release job cannot build it; moved to a session-door ticket"
+    }
+   ],
+   "session": "st-3591-270101214443"
   }
  ]
 }
