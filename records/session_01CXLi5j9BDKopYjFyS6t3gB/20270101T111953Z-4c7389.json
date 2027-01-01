@@ -1,0 +1,26 @@
+{
+ "id": "20270101T111953Z-4c7389",
+ "session": "session_01CXLi5j9BDKopYjFyS6t3gB",
+ "at": "2027-01-01T11:19:53Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "result",
+  "--key",
+  "sm-queue-switch-fold",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5j9BDKopYjFyS6t3gB",
+  "--context",
+  "75",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3153",
+  "--note",
+  "Built: PR #3153 head 431b99acdbb72e2b981e9dda00d697e7504100a2. queue.py switch (front-off|front-on, the only live acts) now lands through checkout.land() like every record, so the fold carries it: it's on records.SCHEMA with records.WORDS pinning 1126 and the act and --as the only flag. proving-set.json is no longer written (the retired open/undo path is removed), land(direct=) is gone, and records.LANDS is unchanged. test_records_fold passes 17/17, and test_schema plus test_switch_goes_through_the_fold fail before. Records/queue/claims/gates/release-send tests give the same results before and after (5 older queue tests already fail on main). Waiting on the CTO's tier4 and R&Q's build review; the SM merges after both."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5j9BDKopYjFyS6t3gB"
+ },
+ "msg": "Support move: result record (session_01CXLi5j9BDKopYjFyS6t3gB)"
+}
