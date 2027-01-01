@@ -52056,6 +52056,39 @@
    "evidence": "Cause read. Task #2161's release job answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php (the file to edit) was not among the sources it was given; the job's SYSTEM prompt (tools/batch/release_job.py) tells it to answer CANNOT when sources are short, so the retry failed the same way (same inputs). The underlying defect is real: running php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP now prints 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' from ReleaseWatch::markDelivery (eval'd code, line 14 strip list only removes Database.php and Releases.php requires) and FAIL 'no migration still marked'. Fix is one line: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list at line 14. Cause is in the job's packet (file missing from its sources), not in release_job.py's prompt. Next: re-run #2161 with test_markdelivery_migration.php passed as --files; duplicates to merge: TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017 (from the duplicate check).",
    "actions": [],
    "session": "st-2190-270101161200"
+  },
+  {
+   "n": 3894,
+   "task": 2734,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. The open question is task #2176's stop (ADR check 'open' for the ADR manager; duplicate check flags 5 earlier tickets, which are other build-job failures for other tasks, not task #2137; not merged). Its purpose is served: #2177 found the cause (SupportRun::sendBuildJob gathered no files because task #2137's plans named bare paths, so the job answered CANNOT twice) and #2178 confirmed category Alert, area config/releases, Tier 1. 0184 sets the support queue and one-kind-of-task rule; nothing new is being decided. Tier I: decided here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2176,
+     "reason": "Superseded: #2177 found the cause and #2178 confirmed category, area and tier; re-running the ADR/duplicate check adds nothing. The five listed tickets are other build-job failures, different tasks."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2137 is re-planned with full app/ paths (app/scripts/support_tick.php, app/lib/QueueTruth.php, app/lib/SupportQueue.php, the migration under app/migrations/) and its build job returns a release; and SupportRun::sendBuildJob resolves bare class names and scripts/ or lib/ paths to app/ files, with a test.",
+     "cite": "task #2177 result; decisions/0184"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-plan task #2137 of TRV-20261219-00005 so its plan names full app/ paths, then re-run its build job; fix SupportRun::sendBuildJob (app/lib/SupportRun.php ~1470-1480) to resolve bare class names and scripts/ or lib/ paths to app/ files, with a test.",
+     "action": "build",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: task #2176 withdrawn as superseded; cause is sendBuildJob file gathering, not release_job.py; resolving task added.",
+     "cite": "task #2177 result; decisions/0184"
+    }
+   ],
+   "session": "st-2734-270101161158"
   }
  ]
 }
