@@ -53729,6 +53729,34 @@
     }
    ],
    "session": "st-2747-270101164502"
+  },
+  {
+   "n": 4016,
+   "task": 3142,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and rulings: #2805, #2806, #3005, #3125 and #2511/#2510 all failed with CANNOT for one cause: each plan put the batch marker in SupportQueue::ensure or a migration whose schema the builder cannot see (SupportQueue.php is 3106 lines, over the job's size). The existing schema does not need one: support_tickets already holds legacy_task_id, status and ticket_no (checked in app/lib/SupportQueue.php:89-103, SupportIntake.php:182,219), and receive() keeps a second run from adding anything by legacy id. Decision below is within Tier IV and moves no money.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rolling batch needs NO migration, NO marker table and NO edit to SupportQueue.php or QueueTruth.php. It is one new self-contained file app/lib/SupportRolling.php, a static SupportRolling::run(PDO $pdo, string $who): array, called by one added line in SupportIntake::runApproved (after the fixed-ids loop, only when map first_batch.rolling.on is true; shipped off, size 10). The batch it took is recognised from data that already exists: its own small table support_rolling, created inside SupportRolling::run by CREATE TABLE IF NOT EXISTS support_rolling (ticket_id INT UNSIGNED NOT NULL PRIMARY KEY, batch INT NOT NULL, taken_at DATETIME NOT NULL) (safe twice, R34 compliant: no DELIMITER, no ALTER). Rule: let B = max(batch); if any support_tickets row whose id is in support_rolling for batch B has status <> Closed, take nothing; otherwise take the next 10 Work tickets (control_gauge_tasks kind fix, open, ascending id) that have no support_tickets.legacy_task_id yet, through SupportIntake::fromWorkQueue then receive(source, payload, pdo, who), and insert each created ticket id into support_rolling with batch B+1 (1 when empty). A second run adds nothing: the batch is open, and receive is keyed by legacy id. The builder needs only SupportIntake.php, SupportRolling.php (new), app/scripts/support_tick.php (no change needed: it already calls runApproved) and app/data/support-intake-map.json with releases/support-intake-map.json byte-equal (add first_batch.rolling {on:false,size:10}). Status values are read by SQL, so SupportQueue.php is not needed. Tier I on the ticket. Not Jason ruling. Supersedes the support_intake, support_intake_batch and support_tickets.intake_batch designs of #2121, #2805, #3005 and #3125. (cite: decisions/0184 \u00a71, \u00a77; CLAUDE.md R6 (a big ticket is split into releases that each fit), R11, R34; Prior Ruling Check #418)",
+     "cite": "decisions/0184 \u00a71; CLAUDE.md R6, R34; task #418"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch as the CEO ruled (ruling of task #3142): NEW file app/lib/SupportRolling.php (static run(PDO $pdo, string $who): array returning made/skipped/open counts; creates table support_rolling (ticket_id INT UNSIGNED NOT NULL PRIMARY KEY, batch INT NOT NULL, taken_at DATETIME NOT NULL) with CREATE TABLE IF NOT EXISTS; reads Closed by support_tickets.status = Closed; takes the next 10 Work tickets (control_gauge_tasks, kind fix, open, no support_tickets.legacy_task_id yet, ascending id) only when the latest batch has no non-Closed ticket; uses SupportIntake::fromWorkQueue and SupportIntake::receive). Edit app/lib/SupportIntake.php only to add in runApproved one call to SupportRolling::run when first_batch.rolling.on is true (require_once). Add first_batch.rolling {on:false,size:10} to app/data/support-intake-map.json and releases/support-intake-map.json byte-equal. No migration. Do not touch SupportQueue.php or QueueTruth.php.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "After the build task: add tools/support-step5-tests/rolling.php (run as php tools/support-step5-tests/rolling.php \"$SITE_APP\" on the test DB, real SupportQueue::ensure, no stubs; seed 25 control_gauge_tasks kind fix rows, turn rolling on in a temp map copy) covering each Done-when line: 10 taken in at Incoming; none more while any is open; next 10 once all 10 are Closed; a second run adds nothing. Files: app/lib/SupportRolling.php, app/lib/SupportIntake.php.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3142-270101164613"
   }
  ]
 }
