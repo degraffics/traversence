@@ -66142,6 +66142,33 @@
     }
    ],
    "session": "st-3640-270101214616"
+  },
+  {
+   "n": 4874,
+   "task": 3639,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Root cause: task #1703 (and #2137, #2510, #3551, #3622) got CANNOT from release_job.py because the files they need are not in the job packet; the path-finder fix lives in app/lib/SupportRun.php (sendBuildJob), which is 345,253 bytes in the live mirror (traverse-3way-sync/sync-app/lib/SupportRun.php), over the batch job's size limit, so the batch lane can never build its own fix and an unchanged re-run repeats the same No-go. This is machinery, not a Founder matter: decisions/0184 s8 and CLAUDE.md R0 allow an expedited machinery fix by a session, the one work that may bypass site functions. Nothing here needs Jason (R20: only Tier 5 rulings go to him; this is decided within the CEO's authority and cites 0184 s8). No site-facing change, no spend.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run #1703, #2137, #2510, #3551 or #3622 unchanged: the same packet gets the same CANNOT. SupportRun.php (345 KB) exceeds a batch packet, so the path-finder fix is built by hand as an expedited machinery fix (0184 s8) by a session: in app/lib/SupportRun.php sendBuildJob, resolve bare file names and releases/, scripts/, tools/ paths named by the task or its evidence into the packet live files, send only the named functions region when a file exceeds the packet size, and hold the send with a question when a named file is not found; add a test under tools/; send via send.py; then re-run #1703 once. Decided by the CEO within authority; not Jason approval.",
+     "cite": "decisions/0184 s8; CLAUDE.md R0 (only machinery bypasses the site); tasks #3551, #3557, #3622, #3626 results"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3622,
+     "reason": "Its batch job cannot be given SupportRun.php at the size limit; replaced by the hand machinery fix."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by hand (session, expedited, 0184 s8): in app/lib/SupportRun.php sendBuildJob, resolve bare file names and releases/, scripts/, tools/ paths into the packet live files; when a file exceeds the packet size send the relevant function region, not nothing; hold the send with a question when a named file is not found. Add a test under tools/, send via send.py, then re-run task #1703 once.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3639-270101214700"
   }
  ]
 }
