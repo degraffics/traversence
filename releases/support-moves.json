@@ -58038,6 +58038,33 @@
    "run": "53182366397",
    "evidence": "Actions run 53182366397 started (call st-3329-270101184222)",
    "session": "st-3329-270101184222"
+  },
+  {
+   "n": 4339,
+   "task": 3325,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #2614 (Python/CI build: tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml, its test, support-task.yml brief line) got CANNOT twice from the PHP-only Batch lane; cause found earlier on the thread (2027-01-01 09:15). Both target files are absent in main (packet not_found: json_gate.py, queue-json-gate.yml), so nothing was built. Decision, within Tier II: the Batch lane is the wrong lane for this task; it goes to a session build and the Batch lane is not re-run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #180 plan (json_gate.py, queue-json-gate.yml, conflict-marked-file test, support-task.yml brief line) is a tooling/CI build: built in a session, never the PHP-only Batch lane. A CANNOT from the Batch lane is a question, not a retry.",
+     "cite": "thread 2027-01-01 09:15 cause found; 2614 CANNOT x2; Done-when item 5"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2614,
+     "reason": "The PHP-only Batch lane answered CANNOT twice; the build is re-added for a session."
+    },
+    {
+     "type": "task_add",
+     "task": "Build in a session as a tooling/CI build (not the Batch lane), per the task #180 plan: tools/page-audit/json_gate.py (non-zero on a conflict-marked or invalid queue JSON file, zero on clean), .github/workflows/queue-json-gate.yml (runs it on pushes/PRs touching queue JSON), tools/page-audit/test_json_gate.py (PASS clean, FAIL marker-laden), and the support-task.yml brief line that queue moves go only through support_move.py; merged to main",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3325-270101183842"
   }
  ]
 }
