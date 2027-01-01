@@ -38622,6 +38622,21 @@
     }
    ],
    "session": "st-2495-270101081645"
+  },
+  {
+   "n": 2915,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key r2 (PR #3138 head 016a04c; zip sha256 8989493b matches). This replaces 2888 on 43d5d76d. Diff against 43d5d76d: SupportIntake.php and support_tick.php, plus release.json; php -l is clean. My 2888 advisories are done. (a) Busy is SupportSettle::BUSY_SQL before the merge. Inside the merge's own transaction, the $within callback of SupportQueue::merge (live on mirror since sq-settle-407) locks the member's tasks FOR UPDATE and re-reads them; a task sent or started meanwhile rolls the merge back, and it is skipped and reported. The backup line and the keeper's re-key are written in that same transaction, so a merge that doesn't happen writes nothing, and a missing backup line throws and rolls back. (b) Renamed foldSystemDuplicates, a sweep that is safe twice. A family of one only has its key brought up to date, with its own line. An Undo stays final. The test seam runs only under CLI with TV_TEST.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key r2 (PR #3138 head 016a04c; zip sha256 8989493b matches). This replaces 2888 on 43d5d76d. Diff against 43d5d76d: SupportIntake.php and support_tick.php, plus release.json; php -l is clean. My 2888 advisories are done. (a) Busy is SupportSettle::BUSY_SQL before the merge. Inside the merge's own transaction, the $within callback of SupportQueue::merge (live on mirror since sq-settle-407) locks the member's tasks FOR UPDATE and re-reads them; a task sent or started meanwhile rolls the merge back, and it is skipped and reported. The backup line and the keeper's re-key are written in that same transaction, so a merge that doesn't happen writes nothing, and a missing backup line throws and rolls back. (b) Renamed foldSystemDuplicates, a sweep that is safe twice. A family of one only has its key brought up to date, with its own line. An Undo stays final. The test seam runs only under CLI with TV_TEST.",
+   "ticket": 516,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
+   "at": "2027-01-01T08:19:29Z"
   }
  ]
 }
