@@ -8,11 +8,11 @@ only in GitHub's list.
 
     run_failure.py where <workflow name> <display title> [<head branch>]   # prints ticket=<id> and lane=<why>
     run_failure.py note <workflow name> <display title> <conclusion> <run id> <url> <attempt>   # prints the record's words
-    run_failure.py due <workflow name> <conclusion> [<moves.json>]   # prints due=new|repeat|held, last=<n>, since=<its time>
+    run_failure.py due <workflow name> <conclusion> [<ticket> [<moves.json>]]   # prints due=new|repeat|held, last=<n>, since=<its time>
     run_failure.py sync [--check]   # rewrites run-failures.yml's `workflows:` list from .github/workflows (--check: exit 1 on drift)
 Pure: no network; the workflow does the move (queue.py).
 
-No flood, no loop (Release & QA's No-go on PR #3131): one record per workflow and failure kind per COOLDOWN. A repeat inside it adds no
+No flood, no loop (Release & QA's No-go on PR #3131): one record per workflow, failure kind and ticket per COOLDOWN. A repeat inside it adds no
 record (its run stays in GitHub's list); the next record after it says how many such runs failed since the last one and names the latest.
 A pull request's run is never recorded here: it shows on the PR's own checks. Queue ping's failure dispatches no queue ping (it would
 re-trigger itself), and a held repeat dispatches nothing.
@@ -93,14 +93,21 @@ def _t(s):
         return None
 
 
-def due(moves, name, conclusion, now=None, cooldown_h=COOLDOWN_H):
+def _on(m, ticket):
+    """The record is on this ticket: its Work ticket (run_record's work), or the #2061 fallback's "(its ticket #<t> refused the record)"."""
+    return str(m.get('work', '')) == str(ticket) or ('(its ticket #%s refused the record)' % ticket) in str(m.get('note', ''))
+
+
+def due(moves, name, conclusion, now=None, cooldown_h=COOLDOWN_H, ticket=0):
     """(state, last n, last at): 'new' (no record of this workflow and failure kind yet), 'repeat' (its last record is older than the
-    cooldown: record again, with the count since it), 'held' (one is inside the cooldown: no record)."""
+    cooldown: record again, with the count since it), 'held' (one is inside the cooldown: no record). With ticket (where()'s: the one
+    its run names, else its lane's), the cooldown is that ticket's own: #500's failure never holds #501's (Release & QA, move 2608)."""
     now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     head, tail = MARK + name + ' run ', ' ended ' + conclusion + ':'
     last = None
     for m in moves or []:
-        if isinstance(m, dict) and m.get('event') == 'record' and str(m.get('note', '')).startswith(head) and tail in str(m.get('note', '')):
+        if isinstance(m, dict) and m.get('event') == 'record' and str(m.get('note', '')).startswith(head) and tail in str(m.get('note', '')) \
+                and (not ticket or _on(m, ticket)):
             if last is None or str(m.get('at', '')) >= str(last.get('at', '')):
                 last = m
     if last is None:
@@ -140,9 +147,10 @@ def main(argv):
     if len(argv) >= 6 and argv[0] == 'note':
         print(note(*argv[1:9])); return 0
     if len(argv) >= 3 and argv[0] == 'due':
-        f = argv[3] if len(argv) > 3 else os.path.join(ROOT, 'releases', 'support-moves.json')
+        t = int(argv[3]) if len(argv) > 3 and argv[3].isdigit() else 0
+        f = argv[4] if len(argv) > 4 else os.path.join(ROOT, 'releases', 'support-moves.json')
         ms = json.load(open(f, encoding='utf-8')).get('moves', []) if os.path.exists(f) else []
-        st, n, at = due(ms, argv[1], argv[2])
+        st, n, at = due(ms, argv[1], argv[2], ticket=t)
         print('due=' + st); print('last=%s' % n); print('since=' + str(at)); print('ping=%s' % ('yes' if pings(argv[1]) else 'no')); return 0
     if argv and argv[0] == 'sync':
         return sync(check='--check' in argv[1:])

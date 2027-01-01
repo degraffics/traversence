@@ -59,18 +59,21 @@ jobs:
       - name: Record it on its ticket or for its lane
         run: |
           git config --global user.name "Failed runs"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          t=$(python3 tools/pm-run/run_failure.py where "$NAME" "$TITLE" "$BRANCH" | sed -n 's/^ticket=//p')
+          w=$(python3 tools/pm-run/run_failure.py where "$NAME" "$TITLE" "$BRANCH")
+          t=$(echo "$w" | sed -n 's/^ticket=//p')
+          # the count on a repeat is this ticket's own runs when the run names its ticket, else the workflow's
+          named=''; echo "$w" | grep -q '^lane=the ticket its run names' && named="$t"
           # once per run attempt: a re-delivered event adds nothing
           grep -q "run $RUN (attempt $ATTEMPT) ended" releases/support-moves.json releases/queue-moves.json && exit 0
-          # one record per workflow and failure kind per cooldown (run_failure.py COOLDOWN_H); a held repeat adds nothing and pings nothing
-          d=$(python3 tools/pm-run/run_failure.py due "$NAME" "$CONCLUSION")
+          # one record per workflow, failure kind and ticket per cooldown (run_failure.py COOLDOWN_H); a held repeat adds nothing and pings nothing
+          d=$(python3 tools/pm-run/run_failure.py due "$NAME" "$CONCLUSION" "$t")
           st=$(echo "$d" | sed -n 's/^due=//p'); last=$(echo "$d" | sed -n 's/^last=//p'); since=$(echo "$d" | sed -n 's/^since=//p')
           ping=$(echo "$d" | sed -n 's/^ping=//p')
           if [ "$st" = held ]; then echo "held: move $last recorded $NAME ending $CONCLUSION at $since"; exit 0; fi
           count=0
           if [ "$st" = repeat ]; then
             count=$(gh api "repos/${{ github.repository }}/actions/workflows/$WF_ID/runs?status=$CONCLUSION&created=>=$since&per_page=100" \
-              --jq '[.workflow_runs[] | select(.event != "pull_request")] | length' || echo 0)
+              --jq "[.workflow_runs[] | select(.event != \"pull_request\") | select(\"$named\" == \"\" or ((.display_title + \" \" + .head_branch) | test(\"#$named\\\\b|pm-task-$named-\")))] | length" || echo 0)
           fi
           note=$(python3 tools/pm-run/run_failure.py note "$NAME" "$TITLE" "$CONCLUSION" "$RUN" "$URL" "$ATTEMPT" "$last" "$count")
           python3 tools/page-audit/run_record.py record "$t" result --as "$QUEUE_AS" --note "$note" \
