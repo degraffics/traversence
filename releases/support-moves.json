@@ -64665,6 +64665,16 @@
     }
    ],
    "session": "st-3587-270101210627"
+  },
+  {
+   "n": 4775,
+   "task": 3582,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read site/app/lib/SupportRun.php (live mirror). Cause 1 (held to finish / freed place taken at once): the only cap is SupportRun::RUN_CAP=6 (line ~722), counted per TASK by inFlight() (line ~750) and enforced in inPlace() (line ~763). There is no ticket-level hold. A ticket's next task is created only after the previous one ends, so the freed place goes via freed()->startReady() (line ~817, ordered k.priority,k.tier DESC,k.due_at,k.id) to whichever Queued task is first in line, often another ticket's first task. The finishing ticket's follow-on task queues behind it, so 6 tickets are not each carried start to finish and Diagnosing stays full (337 of 404 per SupportSettle.php header). Cause 2 (failed move opens a ticket): SupportRun::ticketEvent() (line ~1314) and alarm() (line ~1321) call SupportIntake::receive('system', id 'stuck-task-N'), and onCannot()/block() (line ~1346) stop a task the same way, so every failed or cannot support move opens a System ticket 'A support task is stuck' that joins Diagnosing and takes a place itself. SupportSettle rule 2 only closes these after the fact. Fix direction for the next step: (a) hold six TICKET places: a ticket with an open task in progress keeps its place, and startReady prefers a running ticket's next task over a new ticket's first task, counting tickets not tasks; (b) on a failed support move, record it on the same ticket's thread (no new ticket; keep the Control alarm), and make freed() also run on that stop. Source: site/app/lib/SupportRun.php, SupportSettle.php, decisions/0184 note 2027-01-01. No tests run (diagnosis only).",
+   "actions": [],
+   "session": "st-3582-270101210415"
   }
  ]
 }
