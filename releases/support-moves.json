@@ -60635,6 +60635,31 @@
    "evidence": "Read the request, thread, and tools/batch/release_job.py and decisions/0184. Category Alert is right: the site's own code raised it (a build job failed twice), which 0184 \u00a71 maps to Alert. Area config/releases is right: the failing component is the release build job (ReleaseJob, tools/batch/release_job.py). Tier 1 is confirmed: an internal tooling failure with no visitor harm, decided inside the lanes. Priority stays 2 (Urgent): the clock raised it when Incoming passed its 240 minutes, and one stuck release job doesn't warrant more. Two findings are left for other tasks and nothing was changed: the duplicate check (task #2671) lists possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00017 and -00051, and the cause is in task #2672. The job's CANNOT message says the packet for #2662 lacked the crawler hub-assignment files, so the fix belongs in the packet, not release_job.py.",
    "actions": [],
    "session": "st-2673-270101193439"
+  },
+  {
+   "n": 4515,
+   "task": 3164,
+   "ticket": 550,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: the alert is release job rel-st2662-270101095009 answering CANNOT because TRV-20270101-00022's task #2662 gave it no crawler hub-assignment files (release_job.py SYSTEM prompt correctly refuses when sources are missing). So release_job.py/ReleaseJob behave as designed; the defect is the packet of #2662, not the tool. Task #2671 stopped only because its ADR check returned 'open, for the ADR manager' (0184 names the queue, not this case) and a duplicate hint; tasks #2672 and #2673 are already queued to read the alert and confirm category/area. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The failed build job is not a release_job.py fault: it refused (CANNOT) because task #2662 of TRV-20270101-00022 supplied none of the crawler hub-assignment files. Fix is to re-run that task with a packet that lists those files, from its own ticket; release_job.py needs no change. Duplicate hint (TRV-20261225-00139 and others) is to be confirmed by task #2673 and merged if it holds.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt (CANNOT rule); decisions/0184 tier I"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2671,
+     "reason": "Stopped on an open ADR hint, not a failure; superseded by this ruling and by tasks #2672/#2673."
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I): the job refused correctly because its packet had no source files. Re-run task #2662 on TRV-20270101-00022 with the crawler hub-assignment files named; no tool change. Task #2673 confirms the duplicate hint."
+    }
+   ],
+   "session": "st-3164-270101193441"
   }
  ]
 }
