@@ -32373,6 +32373,21 @@
    "run": "53095531122",
    "evidence": "Actions run 53095531122 started (call st-2098-270101053743)",
    "session": "st-2098-270101053743"
+  },
+  {
+   "n": 2449,
+   "task": 1936,
+   "ticket": 363,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Per decisions/0164 (R2, R4: code never merges or edits a person's words) and the CEO's ruling, the merge is already done and both guides (town:228, town:225) are kept as they were. The only remaining work is the Editor's by-hand comparison at /admin/explore/place_guides (task #1863), followed by recording which guide was kept on the ticket. Two session runs (st-1863-270101053306, st-1863-270101053614) could not do it, because the guides' words exist only in the live database and neither the packet nor the test DB (lv_main has no place_guides table) carries them. A session cannot do this task, and a code or data change would break 0164. Files changed: none. Tests: none apply. Next step: a human Editor does #1863 in the admin and records the kept guide. Until then the ticket waits on that Editor (Tier III, no Jason). Undo of run 1 remains available if the merge itself is judged wrong.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed in code, data or settings. Task #1863 stays open for a human Editor to compare town:228 and town:225 at /admin/explore/place_guides and record which guide was kept. Session runs cannot read the guides (live database only), so it should not be re-run as a session job."
+    }
+   ],
+   "session": "st-1936-270101053818"
   }
  ]
 }
