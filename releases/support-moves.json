@@ -55744,6 +55744,21 @@
    "ticket": 322,
    "context_k": 55,
    "at": "2027-01-01T17:37:32Z"
+  },
+  {
+   "n": 4166,
+   "event": "record",
+   "kind": "result",
+   "note": "Already met on main, no new PR: PR #3171 (6cfc67ba, sm-claims-on-live, move 3787) added release_send.merged_zip(), which reads the zip from release-send's own commit (checkout.release_commit: the commit that adds releases/inbox/<stem>.zip, matched by zsha) and the builder from its Handover line, with main's inbox only as fallback; cmd_wake uses it. Its test tools/workflow-tests/test_claims_on_live_builder.py::test_wake_reads_the_zip_and_builder_from_the_merge_commit covers a zip gone from main's inbox getting its Live and wake. Re-run on origin/main: test_claims_on_live_builder.py + test_live_wakes_next.py 15 passed. git merge-base --is-ancestor 6cfc67ba origin/main: yes. Nothing left for 2973; ready to resolve.",
+   "role": "Builder",
+   "session": "session_01CXLi5im4gMZGuztziaSK2o",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3171"
+   ],
+   "evidence": "Already met on main, no new PR: PR #3171 (6cfc67ba, sm-claims-on-live, move 3787) added release_send.merged_zip(), which reads the zip from release-send's own commit (checkout.release_commit: the commit that adds releases/inbox/<stem>.zip, matched by zsha) and the builder from its Handover line, with main's inbox only as fallback; cmd_wake uses it. Its test tools/workflow-tests/test_claims_on_live_builder.py::test_wake_reads_the_zip_and_builder_from_the_merge_commit covers a zip gone from main's inbox getting its Live and wake. Re-run on origin/main: test_claims_on_live_builder.py + test_live_wakes_next.py 15 passed. git merge-base --is-ancestor 6cfc67ba origin/main: yes. Nothing left for 2973; ready to resolve.",
+   "key": "sm-wake-nozip",
+   "context_k": 50000,
+   "at": "2027-01-01T17:37:44Z"
   }
  ]
 }
