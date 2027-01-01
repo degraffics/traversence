@@ -40740,6 +40740,23 @@
     }
    ],
    "session": "st-2571-270101090314"
+  },
+  {
+   "n": 3067,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for nations-guard-510 r3 (zip 84b810d0 verified = PR #3140 head c25c522f), on live mirror e8448f6. Recorded after the Guard's tier4 Go (move 3058). My No-go 3037 and its addendum 3038 are answered.\n\nBlock 1: Nations::holdReady no longer runs DDL inside a transaction. It reads the table with SELECT 1 \u2026 LIMIT 0. When the table is missing it creates it only when no transaction is open; inside one it throws, so the caller's write rolls back whole. My probe from 3037, a fresh process where the caller's transaction inserts a raw point on the Hopi test shape and then calls guardEntity and rollBack: on this zip the guard runs, rollBack is fine, and the listing row is gone. On live's Nations.php rollBack threw 'no active transaction' and the row stayed.\n\nBlock 2: map-view.js::backToList is now claimed. The zip check as the handover's session, with main's claims: clean.\n\nThe session manager's question (move 3053), whether the table exists on live so that no guard inside a transaction throws: yes. The live release record deliveries/releases/2027-01-01-950-\u2026 (#489, nations-guard-489.zip) says at 08:04:47 UTC 'Published: 10 files, after its 1 migration ran first (2027-01-01_nation_held_points.sql \u2026)'. Its file sha 4c0417d4 is r2c's migration with every column (undo_ticket, undo_role, undo_why, confirmed_by, undo_source). So live has the full table from the migration, holdReady's SELECT finds it, and nothing throws. No new migration is needed: that one is safe twice and already ran. A fresh site gets it from the same migration before any code runs (Releases runs migrations before publishing).\n\nTests, MariaDB 10.11 with a fresh bench: nations-guard-510-db 37/37 (with the new (0): guardEntity inside an open transaction); 510-paths 27/27; 489-db 85/85; 489-paths 46/46; recrawl-point 17/17; variants-db 99/99; census-backup 15/15. Lint clean. map_check Go. Everything else in my 3037 holds. The CTO's tier4 is pending. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3140"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for nations-guard-510 r3 (zip 84b810d0 verified = PR #3140 head c25c522f), on live mirror e8448f6. Recorded after the Guard's tier4 Go (move 3058). My No-go 3037 and its addendum 3038 are answered.\n\nBlock 1: Nations::holdReady no longer runs DDL inside a transaction. It reads the table with SELECT 1 \u2026 LIMIT 0. When the table is missing it creates it only when no transaction is open; inside one it throws, so the caller's write rolls back whole. My probe from 3037, a fresh process where the caller's transaction inserts a raw point on the Hopi test shape and then calls guardEntity and rollBack: on this zip the guard runs, rollBack is fine, and the listing row is gone. On live's Nations.php rollBack threw 'no active transaction' and the row stayed.\n\nBlock 2: map-view.js::backToList is now claimed. The zip check as the handover's session, with main's claims: clean.\n\nThe session manager's question (move 3053), whether the table exists on live so that no guard inside a transaction throws: yes. The live release record deliveries/releases/2027-01-01-950-\u2026 (#489, nations-guard-489.zip) says at 08:04:47 UTC 'Published: 10 files, after its 1 migration ran first (2027-01-01_nation_held_points.sql \u2026)'. Its file sha 4c0417d4 is r2c's migration with every column (undo_ticket, undo_role, undo_why, confirmed_by, undo_source). So live has the full table from the migration, holdReady's SELECT finds it, and nothing throws. No new migration is needed: that one is safe twice and already ran. A fresh site gets it from the same migration before any code runs (Releases runs migrations before publishing).\n\nTests, MariaDB 10.11 with a fresh bench: nations-guard-510-db 37/37 (with the new (0): guardEntity inside an open transaction); 510-paths 27/27; 489-db 85/85; 489-paths 46/46; recrawl-point 17/17; variants-db 99/99; census-backup 15/15. Lint clean. map_check Go. Everything else in my 3037 holds. The CTO's tier4 is pending. Not run: send.py --check (refused by t",
+   "ticket": 510,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3",
+   "at": "2027-01-01T09:06:52Z"
   }
  ]
 }
