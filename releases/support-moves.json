@@ -56692,6 +56692,23 @@
    "verdict": "changes",
    "sha": "ebc9b9752cc462d7d6e8e4b65bae39bce61c991e1db017ef7df1412956cc1c7d",
    "at": "2027-01-01T18:02:57Z"
+  },
+  {
+   "n": 4240,
+   "task": 3281,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in the release job. Read the packet: tools/batch/release_job.py's SYSTEM prompt limits the job to site files (app/, website/) plus one tools/*-tests/ test, so it correctly answered CANNOT for #2455, which names tools/page-audit/support_move.py (add_record) and release_send.py (cmd_land). Rulings on tasks #2998 and #3268 already set the cause. No data fix, setting or code change to ReleaseJob. The fix is on #2455 (TRV-20261230-00054): a session builds it as an expedited machinery fix (CLAUDE.md R0, 0184 \u00a78), the tools/page-audit/*.py files with test_release_r* under tools/workflow-tests/, and SupportIntake.php follows as its own site release after that. Nothing here is built by this ticket. The five possible duplicates were not confirmed as the same failure, so none is merged. No test was run because this plan changes no code.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2455 (TRV-20261230-00054) is re-scoped: its Python machinery part is built by a session as an expedited machinery fix and its SupportIntake.php part is a separate site release, and no release job is re-run on the Python files.",
+     "cite": "CLAUDE.md R0; decisions/0184 \u00a78; tools/batch/release_job.py SYSTEM prompt"
+    }
+   ],
+   "session": "st-3281-270101175904"
   }
  ]
 }
