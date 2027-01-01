@@ -39008,6 +39008,21 @@
    "verdict": "go",
    "sha": "e544001a8d4914a4881b65967434d27de5b84b2e2a8297dfe96c2bcd9d337cc4",
    "at": "2027-01-01T08:24:31Z"
+  },
+  {
+   "n": 2942,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sq-dup-407f (#407 r6, PR #3139 head 6b14477; zip sha256 8d7a6ea6 matches). Diffed against live mirror def7595: SupportSettle (+213), SupportRun (+4), SupportQueue (+1, the tick's dupSweep), app/data/support-intake-map.json (+families), plus the FAQ. php -l is clean and the map parses. Against move 2787: (1) pureDup reads the latest Diagnostic run's two lines; only an ADR half of Go/open with the duplicate half the sole No-go qualifies. (2) family() comes only from the intake map's own sources.system.families, whole-id patterns (release-job-<t>, release-job-cannot-<t>, build-job-end-rel-st<task>), any other id being its own family. familyTarget takes only tickets the duplicate check itself named: older, open, unmerged, same channel, visibility, source and family. A stray '#N' in the words names nothing (R&Q 2838). (3) NO_MEMBER channels only; personAfter runs from the intake line; not busy by BUSY_SQL; nothing merged into it. (4) It goes through SupportQueue::merge with $within: stillFree locks, both tasks are re-read, the decide task is Done with the typed answer, the Diagnostic withdrawn, and the Undo line sits on the kept ticket, all in one transaction. (5) The Undo puts the decide task back Queued and the Diagnostic back to its question, marking pairUndone (final for the ticket within its family, the builder's finding) before the unmerge, and then starts the decide task in its turn (R26). (6) dup_merged is on the tick and the total is in support_settle_backup. The event comes first (startTask answers before a place is taken, R38), and the catch-up reads past its cursor. Tests per the builder (no_dead_ends 108/108, settle_by_code 71/71); not rerun here (no MariaDB). Note: after #516 (sm-system-key) goes live, new release-job tickets are keyed by their ticket and fold by repeat(), so this rule mainly serves the backlog and the build-job family. The two are consistent.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sq-dup-407f (#407 r6, PR #3139 head 6b14477; zip sha256 8d7a6ea6 matches). Diffed against live mirror def7595: SupportSettle (+213), SupportRun (+4), SupportQueue (+1, the tick's dupSweep), app/data/support-intake-map.json (+families), plus the FAQ. php -l is clean and the map parses. Against move 2787: (1) pureDup reads the latest Diagnostic run's two lines; only an ADR half of Go/open with the duplicate half the sole No-go qualifies. (2) family() comes only from the intake map's own sources.system.families, whole-id patterns (release-job-<t>, release-job-cannot-<t>, build-job-end-rel-st<task>), any other id being its own family. familyTarget takes only tickets the duplicate check itself named: older, open, unmerged, same channel, visibility, source and family. A stray '#N' in the words names nothing (R&Q 2838). (3) NO_MEMBER channels only; personAfter runs from the intake line; not busy by BUSY_SQL; nothing merged into it. (4) It goes through SupportQueue::merge with $within: stillFree locks, both tasks are re-read, the decide task is Done with the typed answer, the Diagnostic withdrawn, and the Undo line sits on the kept ticket, all in one transaction. (5) The Undo puts the decide task back Queued and the Diagnostic back to its question, marking pairUndone (final for the ticket within its family, the builder's finding) before the unmerge, and then starts the decide task in its turn (R26). (6) dup_merged is on the tick and the total is in support_settle_backup. The event comes first (startTask answers before a place is taken, R38), and the catch-up reads past its cursor. Tests per the builder (no_dead_ends 108/108, settle_by_code 71/71); not rerun here (no MariaDB). Note: after #516 (sm-system-key) goes live, new release-job tickets are keyed by their ticket and fold by repeat(), so this rule mainly serves the backlog and the build-job family. The two are consistent.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "8d7a6ea68cc44a9c78b61535223ef39552d8eff1ce45de0fdf56fa8837a8a8bd",
+   "at": "2027-01-01T08:25:38Z"
   }
  ]
 }
