@@ -1,0 +1,28 @@
+{
+ "id": "20270101T163541Z-4da36d",
+ "session": "session_01CXLi5kwypLjm3196EdhuUK",
+ "at": "2027-01-01T16:35:41Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-refusal-test-hang",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "de736361614f29f25a5c8a9cc6361679c8186e09",
+  "--role",
+  "Release & QA",
+  "--note",
+  "Independent check of PR #3173 at de73636: diff vs main removes no test, assert or clause (only the rules.json read and the subprocess calls change). records_fold off in the test world matches production: records.mode() returns 'main' under GITHUB_ACTIONS, so release-send's own records never fold; the fold path stays covered by test_records_fold (17/17 OK). Timeouts only add failure on hang (step -> AssertionError; part kill -> ran<len -> all clauses FAIL). Ran: refusal_reasons_test 61/61, 3 clauses PASS, 33 s; test_refusal_reaches_builder 8/8 OK; test_records_fold 17/17 OK; release-send-refusal-test 17/17 OK.",
+  "--session",
+  "session_01CXLi5kwypLjm3196EdhuUK"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5kwypLjm3196EdhuUK"
+ },
+ "msg": "Support move: decision record (session_01CXLi5kwypLjm3196EdhuUK)"
+}
