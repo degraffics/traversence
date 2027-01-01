@@ -45811,6 +45811,27 @@
    "run": "53129271293",
    "evidence": "Actions run 53129271293 started (call st-2583-270101110241)",
    "session": "st-2583-270101110241"
+  },
+  {
+   "n": 3435,
+   "task": 2583,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2063 (ADR and duplicate check) stopped twice with 'the site can't tell which of these sets it: 0184'. The ADR check's only hit is decisions/0184 (the support queue), which sets how tickets work and not this build failure, so nothing is left for the ADR manager. The duplicate check lists five tickets, but this ticket is about task #2056's build job, which has a cause found in #2064: GaugeTasks.php is 171KB, over the job's whole-file limit, so re-sending can never succeed. #2065 confirmed Tier 1 and the area. The fix is already ticketed as task #2748 and is running. Re-running #2063 would give the same no-go, so it is withdrawn. No test run: this is a decision step.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2063,
+     "reason": "Its no-go repeated on a second run. The only ADR hit is decisions/0184 (the support queue), which does not set this build failure. The cause is diagnosed in #2064 and the fix is task #2748, so a third run adds nothing."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: #2063 is withdrawn. Work goes on through task #2748 (SupportRun loads SupportQueue.php itself, plus a test). The possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are not merged here. Each may be merged from Related tickets after a check of whether it names the same cause (the whole-file limit on GaugeTasks.php). If #2748 fails at the Batch lane for the same size reason, it goes to a session with the live files.",
+     "cite": "decisions/0184-the-support-queue.md; tasks #2064, #2065"
+    }
+   ],
+   "session": "st-2583-270101110241"
   }
  ]
 }
