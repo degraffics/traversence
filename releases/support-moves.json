@@ -50928,6 +50928,22 @@
    "run": "53160747259",
    "evidence": "Actions run 53160747259 started (call st-3031-270101154443)",
    "session": "st-3031-270101154443"
+  },
+  {
+   "n": 3810,
+   "task": 3025,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #2748 failed twice at the Batch whole-file job (rel-st2748-270101110306, rel-st2748-270101153942), both times CANNOT: no live SupportRun.php supplied. A third run fails the same way. Ruling of 15:43 already says it goes to a session with the live files. Choice: Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2748 failed twice at the Batch whole-file lane (no live SupportRun.php/GaugeTasks.php supplied); a rerun cannot succeed. Escalate so it goes to a session with the live files, as ruled on task #2804."
+    }
+   ],
+   "session": "st-3025-270101154343"
   }
  ]
 }
