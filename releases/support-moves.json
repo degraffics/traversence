@@ -50162,6 +50162,28 @@
    "run": "53157843532",
    "evidence": "Actions run 53157843532 started (call st-2995-270101152007)",
    "session": "st-2995-270101152007"
+  },
+  {
+   "n": 3752,
+   "task": 2995,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket, thread and decisions/0184 \u00a78, then the live code. Findings: the flags come from SiteShare::afterMoves (app/lib/SiteShare.php:226): a 'record' move of kind 'start' made by a name matching Rescues::bySession (session_\u2026) on a non-machinery ticket is flagged. The site already confirms a run's start in SupportRun::onStarted (app/lib/SupportRun.php:481) but writes no ticket start record, so sessions write it by hand via support_move.py record --kind start. PLAN (matches task 'Build the site-written ticket start', release call rel-st2994-270101152142, already running): (1) app/lib/SupportRun.php onStarted: after the task goes Running, write the ticket's start record (SupportIntake::record kind 'start', by the task's role, call id as session, once per call, skipped when one already exists). (2) app/lib/SiteShare.php afterMoves: a start record whose session is a call id (st-\u2026/rel-\u2026) is the site's own and is never flagged; add an isCallId helper beside isSession. (3) tools/page-audit/support_move.py: the record --kind start path becomes a no-op (prints 'the site already wrote it') when the ticket thread already holds that call's start (the record helper near line 474). TESTS in tools/support-tests: test_support_start_record.php (onStarted writes exactly one start line; a repeated start writes none), test_site_share_call_start.php (a call-id start isn't flagged; a session_\u2026 start on a non-machinery ticket still is), and a python test for the support_move.py no-op; run each as php tools/support-tests/<t>.php \"$SITE_APP\" / python3 tools/support-tests/<t>.py, plus the existing test_support_run_loads_queue.php for no regression. Nothing dropped (R3); no new tooling beyond this step (R5: it removes a live recurring flag, 0184 \u00a78).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A run confirmed by SupportRun::onStarted writes the ticket start record itself (once per call); SiteShare::afterMoves does not flag a call-id start; support_move.py start is a no-op when the site already wrote it; tests in tools/support-tests pass (start written once, call-id start unflagged, session_ start still flagged, no-op).",
+     "cite": "decisions/0184-the-support-queue.md \u00a78 (move 22459)"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2995,
+     "evidence": "Plan recorded with files, functions and tests."
+    }
+   ],
+   "session": "st-2995-270101152007"
   }
  ]
 }
