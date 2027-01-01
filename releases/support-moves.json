@@ -32163,6 +32163,22 @@
    "evidence": "Not compared, and the ticket stays open. The packet holds no text of either guide (town:228, town:222). It has only the ticket thread and ADR 0164. The test MariaDB (lv_main) has no place_guides rows to read. The live admin page is not reachable from this job, and R7 allows live-site actions only on Jason's call. Without both guides' words I can't judge what is worth keeping. Code never merges or edits a person's words (0164 R2). Needed: the two guides' text (town:228, town:222) in the packet, or a session with read access to /admin/explore/place_guides.",
    "actions": [],
    "session": "st-2082-270101052748"
+  },
+  {
+   "n": 2431,
+   "task": 1955,
+   "ticket": 361,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Diagnostic run 2 of #1446: the ADR check is Go (already set: 0164). The duplicate check is a No-go only because sibling tickets TRV-20261230-00029..33 came from the same code path (PlaceCleanup.php, Re-place run 1). Task #1447 read the cause at source. Town #226 was merged into Tucson #231, and the guide town:223 was folded under its old key beside the kept town:228. The CEO ruling says the siblings are different guides, so this is not a duplicate. Closing as a duplicate or as already set would drop the open by-hand compare (task #1930), so I chose cause found. I did not compare any guide text.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: Re-place run 1 merged town #226 into Tucson #231 and folded guide town:223 beside the kept town:228 (PlaceCleanup.php, task #1447). The duplicate-check No-go comes from sibling tickets 00029..33 on the same code path, but they are different guides (CEO ruling, task #1858). Not closed: the by-hand compare (task #1930) remains, and code never merges or edits the words (decisions/0164 R2)."
+    }
+   ],
+   "session": "st-1955-270101052827"
   }
  ]
 }
