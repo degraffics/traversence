@@ -66005,6 +66005,22 @@
     }
    ],
    "session": "st-3590-270101214255"
+  },
+  {
+   "n": 4865,
+   "task": 3586,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: #3580 (the machinery fix, session task) was sent to the site's release job, which got only ReleaseJob.php and returned CANNOT; release_job.py and SupportRun.php are not in its packet (the bug itself). Same packet gives the same No-go, so a rerun cannot succeed. Rulings #3456/#3573 set it as a session-built fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3580 is a machinery fix that the release job cannot build (its packet omits release_job.py and SupportRun.php); a rerun returns the same CANNOT. It needs a session handed those files directly (rulings #3456, #3573; CLAUDE.md R0)."
+    }
+   ],
+   "session": "st-3586-270101214229"
   }
  ]
 }
