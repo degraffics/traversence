@@ -59640,6 +59640,16 @@
    "run": "53187192512",
    "evidence": "Actions run 53187192512 started (call st-3399-270101192206)",
    "session": "st-3399-270101192206"
+  },
+  {
+   "n": 4448,
+   "task": 3383,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not re-run as worded. php tools/deciding-pm-tests/r6h_2067_db.php $SITE_APP prints '1 of 13 failed': 'FAIL live: and counts as no failure, incident or help request'. That case depends on the judge-kind change in app/lib/TaskCall.php, which live lacks (the packet's TaskCall.php is the live copy). The task's order (release 1 = pm-task.yml + r6h_2067_db.php, release 2 = TaskCall.php) can't meet 'test passes in each': release 1 has the test without the fix, so it fails, and the release check would refuse it as #2584 was. Fix: swap the order. Release 1 = TaskCall.php + r6h_2067_db.php (test passes 13 of 13), release 2 = pm-task.yml, each with release.json ticket 11. The swap needs the Done-when changed and a new task for a builder; I made no release.",
+   "actions": [],
+   "session": "st-3383-270101191800"
   }
  ]
 }
