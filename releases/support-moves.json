@@ -57178,6 +57178,23 @@
    "run": "53179296899",
    "evidence": "Actions run 53179296899 started (call st-3292-270101181728)",
    "session": "st-3292-270101181728"
+  },
+  {
+   "n": 4277,
+   "task": 3294,
+   "ticket": 535,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked tools/batch/release_job.py: its SYSTEM prompt answers CANNOT when the sources given are not enough; task #2540 on TRV-20270101-00003 got CANNOT because its plans decided no code change and TeamRunner.php/TaskCall.php were withheld at the size limit. The job worked as written, so no file or test changes here; a third re-run would send the same packet and fail the same way. The one step left is on TRV-20270101-00003: close or withdraw task #2540 as no-code-change. Rulings by #3035 and results #2557/#2558/#3293 agree. Tier 1, priority Urgent stay.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "TRV-20270101-00003 task #2540 is closed or withdrawn as no-code-change, and no further build re-run is queued for it; release_job.py needs no change.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt (CANNOT rule); ruling by task #3035"
+    }
+   ],
+   "session": "st-3294-270101181434"
   }
  ]
 }
