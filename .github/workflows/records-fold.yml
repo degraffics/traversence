@@ -11,12 +11,16 @@ name: Records fold (the sessions' records, from the records branch into main)
 # then (job fold). The switch-over is that setting, not a rewrite. Both jobs run .github/actions/records-fold.
 # After a landing it dispatches release-send.yml (a gate move wakes it) and queue-ping.yml (the site applies the moves), because a
 # GITHUB_TOKEN push starts no workflow (support-task.yml learned it in #407 r3). Their own schedules stay as the fallback.
-# One fold at a time, never cancelled, safe twice (releases/records-folded.json); the schedule recovers a missed push. Stop it:
+# One fold at a time, never cancelled, safe twice (releases/records-folded.json); the schedule recovers a missed dispatch, late: this
+# repository's crons run hours apart (release-send's every-15-minutes ran at 19:05, 00:23 and 09:54 UTC, 2026-12-31 to 2027-01-01). Stop it:
 # gh workflow disable records-fold.yml; releases/rules.json session_hooks.records_fold false sends the sessions back to main directly.
 # Tests: tools/workflow-tests/test_records_fold.py.
+# Started by the session's tool: after it pushes a request, records.dispatch() dispatches this workflow on ref main. There is no
+# `push: branches: [records]` trigger, because it could never fire. A push runs the workflow file in the pushed commit's own tree,
+# and `records` holds only records/<session>/<id>.json (the proving request, support moves 3374 and 3386). Putting this file on
+# `records` would make it fire, but it would run the branch's code with a write token, which the CTO's condition (1) in move 3229
+# rules out. So only main's copy runs, through workflow_dispatch.
 on:
-  push:
-    branches: [records]
   workflow_dispatch:
   schedule:
     - cron: '4,19,34,49 * * * *'

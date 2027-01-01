@@ -270,5 +270,57 @@ class Fold(unittest.TestCase):
         self.assertFalse(align.pending_since(self.s, S1, time.time() + 600))
 
 
+    def test_request_dispatches_the_fold_on_main(self):
+        """The proving request (moves 3374, 3386): a push to records starts nothing, so the tool dispatches records-fold.yml on main."""
+        calls = []
+
+        class R:
+            def __init__(self, rc, err=''):
+                self.returncode, self.stdout, self.stderr = rc, '', err
+
+        self.assertTrue(records.dispatch(self.s, repo='o/r', run=lambda cmd, **kw: calls.append(cmd) or R(0)))
+        self.assertEqual(calls, [['gh', 'api', '-X', 'POST', 'repos/o/r/actions/workflows/records-fold.yml/dispatches', '-f', 'ref=main']])
+        self.assertFalse(records.dispatch(self.s, repo='o/r', run=lambda cmd, **kw: R(1, 'HTTP 403')))   # a warning, never an exit
+
+        def boom(cmd, **kw):
+            raise OSError('no gh')
+        self.assertFalse(records.dispatch(self.s, repo='o/r', run=boom))
+        self.assertFalse(records.dispatch(self.s, run=lambda cmd, **kw: calls.append(cmd) or R(0)))   # origin here is not GitHub
+        self.assertEqual(len(calls), 1)
+        for url, want in (('https://github.com/degraffics/traversence', 'degraffics/traversence'),
+                          ('git@github.com:degraffics/traversence.git', 'degraffics/traversence'),
+                          ('http://local_proxy@127.0.0.1:1234/git/degraffics/traversence', 'degraffics/traversence'),
+                          (self.bare, '')):
+            sh('git', '-C', self.s, 'remote', 'set-url', 'origin', url)
+            self.assertEqual(records.github_repo(self.s), want, url)
+        sh('git', '-C', self.s, 'remote', 'set-url', 'origin', self.bare)
+        # request(): one dispatch, right after the request is pushed, and only then
+        order, saved = [], (records.push_request, records.dispatch, records.wait, dict(records._state))
+        try:
+            records._state.update({'id': None, 'k': 0})
+            records.push_request = lambda req, docs: order.append('push')
+            records.dispatch = lambda docs: order.append('dispatch')
+            records.wait = lambda rid, k, docs: (order.append('wait') or (True, {'n': 7}))
+            sh('git', '-C', self.s, 'fetch', '-q', 'origin', 'main')
+            build = lambda base: ({'n': 7}, {'releases/support-moves.json': '{"moves": [7]}\n'})
+            argv0 = os.path.join(self.s, 'tools', 'page-audit', 'support_move.py')
+            old_argv, sys.argv = sys.argv, [argv0, 'record', 'action', '--key', KEY, '--note', 'x']
+            try:
+                self.assertEqual(records.request(build, 'msg', self.s), {'n': 7})
+                self.assertEqual(records.request(build, 'msg', self.s), {'n': 7})   # a second move of the same command
+            finally:
+                sys.argv = old_argv
+            self.assertEqual(order, ['push', 'dispatch', 'wait', 'wait'])
+        finally:
+            records.push_request, records.dispatch, records.wait = saved[:3]
+            records._state.clear(); records._state.update(saved[3])
+
+    def test_workflow_has_no_push_trigger(self):
+        """A push to records could never start the fold (the workflow isn't in the branch's tree), so main's copy is dispatched."""
+        wf = open(os.path.join(DOCS, '.github', 'workflows', 'records-fold.yml')).read()
+        on = wf.split('\non:\n', 1)[1].split('\npermissions:', 1)[0]
+        self.assertIn('workflow_dispatch:', on)
+        self.assertNotIn('push:', on)
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

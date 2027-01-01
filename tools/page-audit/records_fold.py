@@ -253,7 +253,7 @@ def fold(docs, push=True):
         if 'rejected' not in err and 'non-fast-forward' not in err and 'fetch first' not in err:
             raise SystemExit('Couldn\'t push the fold to main: ' + err)
         print('main moved: folding again on the new main (try %d)' % (attempt + 2))
-    raise SystemExit('Main kept moving: the fold didn\'t land after 5 tries; the next push to records, or the schedule, runs it again.')
+    raise SystemExit('Main kept moving: the fold didn\'t land after 5 tries; the next dispatch (the next request), or the schedule, runs it again.')
 
 
 def main(argv=None):

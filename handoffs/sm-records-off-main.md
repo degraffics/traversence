@@ -149,9 +149,24 @@ by `releases/rules.json` (`session_hooks.records_fold`), so false sends the sess
   session-hook tests pass unchanged. Five older queue tests fail the same way on main without this change
   (`test_queue_new_goal`, `test_queue_plan`, `test_queue_corrections`, `test_queue_brief`, `test_verifier_closed_2067`).
 
+## 5. The proving request (2027-01-01, support moves 3374, 3386)
+
+- The session's push to `records` was accepted through the git proxy, so `records.BRANCH` keeps its name.
+- `on: push: branches: [records]` never fired. A push runs the workflow file in the pushed commit's own tree, and
+  `records` holds only request files. Dispatched by hand on main, run 53126943272 folded the request as one commit,
+  9c9badfc. It took n 3381, main's next. It touched only support-moves.json and records-folded.json, and it dispatched
+  release-send and queue-ping. A second run, 53127115542, landed 0.
+- The fix: after it pushes a request, the tool dispatches `records-fold.yml` on ref main (`records.dispatch()`, through
+  `gh api`; a failure is a warning and the wait goes on). The push trigger is gone, with the reason in the workflow's comment.
+- This repository's crons barely run: release-send's every-15-minute schedule ran at 19:05, 00:23 and 09:54 UTC. The
+  schedule is a late fallback, never the path.
+
 ## What the system learned
 
 - A ruleset's bypass list matches the pusher, and the git history's author names hide it. Read the pusher with GitHub's
   activity API (`/repos/{o}/{r}/activity`). Here the sessions push as the owner's own account, not as the Claude app.
 - A push made with `GITHUB_TOKEN` starts no workflow. Anything that moves writes into Actions has to dispatch its
   followers itself (support-task.yml already learned this in #407 r3).
+- A workflow's push trigger on a branch fires only if that branch's own tree holds the workflow file. A data-only branch
+  needs its workflow dispatched on main. Putting the file on the branch would run the branch's code instead.
+- GitHub runs this repository's scheduled workflows hours apart, whatever their cron says. Nothing that waits may count on a schedule.
