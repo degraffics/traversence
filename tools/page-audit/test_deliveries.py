@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for deliveries.py verify: app/migrations/ files are live only per the release record, never from the mirror.
+"""Tests for deliveries.py verify: app/migrations/ files are live only per the release record, never from the mirror;
+and the README keeps the rows of records a sparse checkout doesn't have (#1366).
 
     python3 tools/page-audit/test_deliveries.py
 """
@@ -245,6 +246,65 @@ class VerifyWithdrawn(VerifyMigrations):
         self.mirror_file(PHP, b'b')
         self.verify()
         self.assertEqual(self.load('fx')['status'], 'replaced')
+
+class SparseReadme(unittest.TestCase):
+    """#1366 (sm-deliveries-readme): in a sparse checkout the README keeps the rows of records not checked out."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.dir = os.path.join(self.tmp, 'deliveries')
+        os.makedirs(self.dir)
+        self._saved = (deliveries.DIR, deliveries.DOCS, deliveries._git)
+        deliveries.DIR, deliveries.DOCS = self.dir, self.tmp
+        self.tracked = ['old-a', 'old-b', 'mine']
+        self.committed = ''
+        def git(*args):
+            if args[0] == 'ls-tree':
+                return ''.join('deliveries/%s.json\n' % n for n in self.tracked) + 'deliveries/README.md\n'
+            if args[0] == 'show':
+                return self.committed
+            return ''
+        deliveries._git = git
+
+    def tearDown(self):
+        deliveries.DIR, deliveries.DOCS, deliveries._git = self._saved
+        shutil.rmtree(self.tmp)
+
+    def rec(self, name, status, recorded):
+        d = {'zip': name + '.zip', 'built_on': 'abc', 'recorded': recorded, 'note': name + ' note', 'status': status,
+             'live_in': '', 'files': {'app/x.php': {'sha256': 'h', 'live': status == 'live'}}}
+        json.dump(d, open(os.path.join(self.dir, name + '.json'), 'w'))
+
+    def readme(self, rows):
+        text = '# Deliveries\n\n| Zip |\n|---|\n' + ''.join('| `%s.zip` | x | live |  |  | %s |\n' % (r, r) for r in rows)
+        return text
+
+    def lines(self):
+        return [l for l in open(os.path.join(self.dir, 'README.md')).read().splitlines() if l.startswith('| `')]
+
+    def test_sparse_keeps_rows_and_replaces_own_in_place(self):
+        open(os.path.join(self.dir, 'README.md'), 'w').write(self.readme(['old-a', 'mine', 'old-b']))
+        self.rec('mine', 'pending', '2024-01-02 00:00 UTC')
+        self.rec('new', 'pending', '2024-01-03 00:00 UTC')
+        deliveries.write_readme()
+        L = self.lines()
+        self.assertEqual([l.split('`')[1] for l in L], ['new.zip', 'old-a.zip', 'mine.zip', 'old-b.zip'])
+        self.assertIn('| pending |', L[2])
+        self.assertIn('old-a |', L[1])
+
+    def test_readme_not_checked_out_read_from_git(self):
+        self.committed = self.readme(['old-a', 'old-b'])
+        self.tracked = ['old-a', 'old-b']
+        self.rec('new', 'pending', '2024-01-03 00:00 UTC')
+        deliveries.write_readme()
+        self.assertEqual([l.split('`')[1] for l in self.lines()], ['new.zip', 'old-a.zip', 'old-b.zip'])
+
+    def test_full_checkout_regenerates(self):
+        self.tracked = ['mine']
+        open(os.path.join(self.dir, 'README.md'), 'w').write(self.readme(['gone', 'mine']))
+        self.rec('mine', 'live', '2024-01-02 00:00 UTC')
+        deliveries.write_readme()
+        self.assertEqual([l.split('`')[1] for l in self.lines()], ['mine.zip'])
+
 
 if __name__ == '__main__':
     unittest.main()
