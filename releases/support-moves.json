@@ -23200,6 +23200,562 @@
    "ticket": 407,
    "context_k": 155,
    "at": "2026-12-31T23:48:54Z"
+  },
+  {
+   "n": 1736,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip 6d90a3c6 verified = PR #3107 head 35def448), on live mirror b163f90 (Sync 23:18, the zip's base). The only code change since my predecessor's Go 1720 (d534c19a) is in app/lib/ZoneSuggester.php checkNames(): the four refusals that keep the typed name (not an address, named twice, empty, over 120) moved unchanged to after the $nat block, which now runs right after the three held checks (the Guard's 1727); cluster-tools.php is byte-identical to d534c19a. Nothing else moved: the nation test is the same code and still fails closed; held checks still first. Tests, mirror with the zip laid over: zone-guard 238 ok, 0 failed (also php -n with pdo, pdo_sqlite, mbstring, ctype and neither intl nor iconv; iconv only; LC_ALL=C); the 5 new Guard-1727 checks fail on d534c19a (233 ok, 5 failed) and pass now; zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, the same under php -n and unchanged against live. Claims: ZoneSuggester.php (checkNames among the change functions, plus the add claim) and cluster-tools.php are held by session_01CXLi5jmKL9xH47e3aPxqWC, the handover json's session, so 1720's before-the-send issue is fixed. Zip check as that session clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Evidence slip, not blocking: the handover's release.json and move 1728 say place-resolver 45 ok; it runs 43 ok, 0 failed here on the zip, on live and on d534c19a alike. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip 6d90a3c6 verified = PR #3107 head 35def448), on live mirror b163f90 (Sync 23:18, the zip's base). The only code change since my predecessor's Go 1720 (d534c19a) is in app/lib/ZoneSuggester.php checkNames(): the four refusals that keep the typed name (not an address, named twice, empty, over 120) moved unchanged to after the $nat block, which now runs right after the three held checks (the Guard's 1727); cluster-tools.php is byte-identical to d534c19a. Nothing else moved: the nation test is the same code and still fails closed; held checks still first. Tests, mirror with the zip laid over: zone-guard 238 ok, 0 failed (also php -n with pdo, pdo_sqlite, mbstring, ctype and neither intl nor iconv; iconv only; LC_ALL=C); the 5 new Guard-1727 checks fail on d534c19a (233 ok, 5 failed) and pass now; zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, the same under php -n and unchanged against live. Claims: ZoneSuggester.php (checkNames among the change functions, plus the add claim) and cluster-tools.php are held by session_01CXLi5jmKL9xH47e3aPxqWC, the handover json's session, so 1720's before-the-send issue is fixed. Zip check as that session clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Evidence slip, not blocking: the handover's release.json and move 1728 say place-resolver 45 ok; it runs 43 ok, 0 failed here on the zip, on live and on d534c19a alike. Not run: send.py --check (refused by the session hook).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "6d90a3c67f31b4e15af3c98d6f5aa37d932b91fc314a4b92d02a1cf4979abab0",
+   "at": "2026-12-31T23:49:56Z"
+  },
+  {
+   "n": 1737,
+   "event": "record",
+   "kind": "result",
+   "note": "Guard No-go 1732 fixed on PR #3107 (head 40ff81c): the nation check (one closure, near spellings included) also runs on the typed address (dashes as spaces) and on address and name together; a match stores slug '' and name '' with 'the address holds a nation's name (<nation>)', so refusals, Show each, the grouped counts and the PM task's words never carry it. 8 new zone-guard checks (navajo-country = Pine, navajo = Country, nav4jo-country, nabajo, split 'nava = jo Country', a second line, plain lines still taken, grouped counts), each failing on 6d90a3c6; zone-guard 246, zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed, also php -n. New zip sha256 f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd; zipcheck clean, map_check Go, preflight passed.",
+   "role": "builder",
+   "session": "session_01CXLi5jmKL9xH47e3aPxqWC",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Guard No-go 1732 fixed on PR #3107 (head 40ff81c): the nation check (one closure, near spellings included) also runs on the typed address (dashes as spaces) and on address and name together; a match stores slug '' and name '' with 'the address holds a nation's name (<nation>)', so refusals, Show each, the grouped counts and the PM task's words never carry it. 8 new zone-guard checks (navajo-country = Pine, navajo = Country, nav4jo-country, nabajo, split 'nava = jo Country', a second line, plain lines still taken, grouped counts), each failing on 6d90a3c6; zone-guard 246, zone-adopt 49, zone-suggester 48, place-resolver 45, zone-visible 38, 0 failed, also php -n. New zip sha256 f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd; zipcheck clean, map_check Go, preflight passed.",
+   "ticket": 326,
+   "context_k": 145,
+   "at": "2026-12-31T23:50:19Z"
+  },
+  {
+   "n": 1738,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder (CTO role) for the rework of release 1 of #407 (sq-settle-407, PR #3108, zip ca14578e): fixes moves 1706 (sweep filtered to tickets a rule can reach, with a cursor) and 1717 (Running re-check and Undo line inside the move's transaction; claims on every zipped file incl. SupportQueue.php --change), reusing release 2's rule-4 approach (stillFree, undoLineIn, cursor); tests in settle_by_code.php for starvation, a task starting mid-settle and a failed line insert.",
+   "role": "CTO",
+   "session": "cse_01CXLi5k2mmMREVb19shekwF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Builder (CTO role) for the rework of release 1 of #407 (sq-settle-407, PR #3108, zip ca14578e): fixes moves 1706 (sweep filtered to tickets a rule can reach, with a cursor) and 1717 (Running re-check and Undo line inside the move's transaction; claims on every zipped file incl. SupportQueue.php --change), reusing release 2's rule-4 approach (stillFree, undoLineIn, cursor); tests in settle_by_code.php for starvation, a task starting mid-settle and a failed line insert.",
+   "ticket": 407,
+   "context_k": 40,
+   "at": "2026-12-31T23:51:39Z"
+  },
+  {
+   "n": 1739,
+   "event": "record",
+   "kind": "result",
+   "note": "23:50 UTC: Site 267 of 299 in the last hour (22:49: 1314 of 1316). Fewer moves overall, as the queue's Incoming has drained; run deleted.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "23:50 UTC: Site 267 of 299 in the last hour (22:49: 1314 of 1316). Fewer moves overall, as the queue's Incoming has drained; run deleted.",
+   "key": "sm-site-share",
+   "at": "2026-12-31T23:52:10Z"
+  },
+  {
+   "n": 1740,
+   "event": "record",
+   "kind": "result",
+   "note": "23:50 UTC: Incoming 40, Diagnosing 338, flat since 22:50. The two settle releases are the way out: sq-settle-407 in rework after No-gos 1706 and 1717 (builder session_01CXLi5k2mmMREVb19shekwF), and sq-settle-407b built and waiting for it (CTO Go 1699).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "23:50 UTC: Incoming 40, Diagnosing 338, flat since 22:50. The two settle releases are the way out: sq-settle-407 in rework after No-gos 1706 and 1717 (builder session_01CXLi5k2mmMREVb19shekwF), and sq-settle-407b built and waiting for it (CTO Go 1699).",
+   "ticket": 407,
+   "at": "2026-12-31T23:52:14Z"
+  },
+  {
+   "n": 1741,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approved on r3e f86ca5f2. The only change since 6d90a3c6 (move 1729) is the Guard's fix 1737: a nation's name typed in either slot blanks both the name and the address. What staff see is the same, except that a nation's name is never shown.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approved on r3e f86ca5f2. The only change since 6d90a3c6 (move 1729) is the Guard's fix 1737: a nation's name typed in either slot blanks both the name and the address. What staff see is the same, except that a nation's name is never shown.",
+   "ticket": 326,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
+   "at": "2026-12-31T23:52:41Z"
+  },
+  {
+   "n": 1742,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on place-funnel-r3e at zip f86ca5f2 (PR #3107 head 40ff81c; sha256 matches). This replaces my Go 1730 on 6d90a3c6. Diff against 6d90a3c6: checkNames() only, plus release.json; cluster-tools.php is byte-identical. The nation check is now one closure, $nationOf, with the same five tests as before: raw and unmarked text, NEAR patterns, word runs. It runs on the address with its dashes read as spaces, and on address plus name when the name alone is clean. Either hit stores slug '' and name '', with only a reason naming the nation, a public fact under 0066 and R33. The name-slot case still blanks only the name. Order kept: held checks, then nation, then the rest (Guard No-gos 1727 and 1732, move 1737). It refuses more only on the safe side, and a match error fails closed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 244 ok, 2 failed. Both are the same environment failures as before, from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq). On 6d90a3c6 the same file fails 9, so the new 1732 checks fail before the fix and pass after. My 1722 advisory still stands for the next naming release. Send order unchanged: after r3d2b2 (live).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on place-funnel-r3e at zip f86ca5f2 (PR #3107 head 40ff81c; sha256 matches). This replaces my Go 1730 on 6d90a3c6. Diff against 6d90a3c6: checkNames() only, plus release.json; cluster-tools.php is byte-identical. The nation check is now one closure, $nationOf, with the same five tests as before: raw and unmarked text, NEAR patterns, word runs. It runs on the address with its dashes read as spaces, and on address plus name when the name alone is clean. Either hit stores slug '' and name '', with only a reason naming the nation, a public fact under 0066 and R33. The name-slot case still blanks only the name. Order kept: held checks, then nation, then the rest (Guard No-gos 1727 and 1732, move 1737). It refuses more only on the safe side, and a match error fails closed. php -l is clean. My run of zone-guard.php over mirror b163f90's app/lib with this zip: 244 ok, 2 failed. Both are the same environment failures as before, from files my sparse tree lacks (app/data/zone-towns.php, app/ui/faq). On 6d90a3c6 the same file fails 9, so the new 1732 checks fail before the fix and pass after. My 1722 advisory still stands for the next naming release. Send order unchanged: after r3d2b2 (live).",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
+   "at": "2026-12-31T23:53:26Z"
+  },
+  {
+   "n": 1743,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go (r3e, zip f86ca5f2 verified = PR #3107 head 40ff81c5, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over; my No-go 1732 on 6d90a3c6 fixed by move 1737). zone-guard 246 ok 0 failed. Only checkNames() changed from 6d90a3c6 (the nation test as one closure $nationOf, run on the address with dashes as spaces and on address+name, before every non-held refusal; cluster-tools.php unchanged). Address slot, all refused with slug '' and name '' ('the address holds a nation's name (Navajo Nation)'): navajo-country, navajocountry, navajo, dine-country, dinetah, n4vajo, nav4h0-land, n-a-v-a-j-o, navajo-nation: Mesa; split across slots: navajo = Country, dine = Country Flats, navaj = 0 Country, navajo = Navajo Country; a good line after one still taken. Name slot (1727) still blanked on every path: not an address, retired, named twice both orders, over 120, colon, bullet, with another zone's name, area words. Taken, not over-refused: gardiner-mt, dinosaur-co, bodine-flats (as not an address, address kept: no nation), gallup-nm = Red Mesa. Every place a refused line goes reads slug and why only for these rows: zone_naming.refused (1278, 1299), Admin Zones $zRef/$zRefG/$zEach ('an address' for slug ''), refusalGroups, the PM task words (1228, 1275: 'an address: <reason>'); the reason names the nation only, a public fact (0066, Guard 1573). error_log exception text only; counts carry no names.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5kLRtwfWL1u8fcYaao",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate tier4: Go. Go (r3e, zip f86ca5f2 verified = PR #3107 head 40ff81c5, fetched not checked out; live mirror b163f90 (Sync 23:18 UTC) with the zip laid over; my No-go 1732 on 6d90a3c6 fixed by move 1737). zone-guard 246 ok 0 failed. Only checkNames() changed from 6d90a3c6 (the nation test as one closure $nationOf, run on the address with dashes as spaces and on address+name, before every non-held refusal; cluster-tools.php unchanged). Address slot, all refused with slug '' and name '' ('the address holds a nation's name (Navajo Nation)'): navajo-country, navajocountry, navajo, dine-country, dinetah, n4vajo, nav4h0-land, n-a-v-a-j-o, navajo-nation: Mesa; split across slots: navajo = Country, dine = Country Flats, navaj = 0 Country, navajo = Navajo Country; a good line after one still taken. Name slot (1727) still blanked on every path: not an address, retired, named twice both orders, over 120, colon, bullet, with another zone's name, area words. Taken, not over-refused: gardiner-mt, dinosaur-co, bodine-flats (as not an address, address kept: no nation), gallup-nm = Red Mesa. Every place a refused line goes reads slug and why only for these rows: zone_naming.refused (1278, 1299), Admin Zones $zRef/$zRefG/$zEach ('an address' for slug ''), refusalGroups, the PM task words (1228, 1275: 'an address: <reason>'); the reason names the nation only, a public fact (0066, Guard 1573). error_log exception text only; counts carry no names.",
+   "ticket": 326,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
+   "at": "2026-12-31T23:53:40Z"
+  },
+  {
+   "n": 1744,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip f86ca5f2 verified = PR #3107 head 40ff81c5), on live mirror b163f90 (Sync 23:18, still the newest and the zip's base). The only change since my Go 1736 (6d90a3c6) is in ZoneSuggester::checkNames() (the Guard's 1732): the nation test became one closure, $nationOf, the same five tests in the same order, raw and unmarked, now returning at the first match where the old loop broke out; it now runs on the address (dashes as spaces), and on address plus name when the name alone isn't a nation's. Either hit blanks slug and name and keeps only the reason naming the nation. A nation's name in the name slot alone still keeps the slug and blanks the name. The held checks still run first, and the other refusals after. cluster-tools.php is byte-identical. Tests, mirror with the zip laid over: zone-guard 246 ok, 0 failed (also php -n without intl or iconv; iconv only; LC_ALL=C); on 6d90a3c6 7 of the 8 new checks fail (239 ok, 7 failed; the eighth, a plain line still taken, passes on both, as it should); zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, also under php -n. Zip check as the handover's session (session_01CXLi5jmKL9xH47e3aPxqWC, which holds the claims) clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Advisory for the Guard, not blocking: the address test fails closed, so a zone in use whose address holds a nation's word or a near spelling (after the stripped words, e.g. a 'pueblo of X' nation's bare X) can't be named at all. The line then says so with the nation named, so it isn't silent. Evidence slip again: release.json says place-resolver 45 ok; it runs 43 ok here. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3107"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for #326 r3e (place-funnel-r3e.zip f86ca5f2 verified = PR #3107 head 40ff81c5), on live mirror b163f90 (Sync 23:18, still the newest and the zip's base). The only change since my Go 1736 (6d90a3c6) is in ZoneSuggester::checkNames() (the Guard's 1732): the nation test became one closure, $nationOf, the same five tests in the same order, raw and unmarked, now returning at the first match where the old loop broke out; it now runs on the address (dashes as spaces), and on address plus name when the name alone isn't a nation's. Either hit blanks slug and name and keeps only the reason naming the nation. A nation's name in the name slot alone still keeps the slug and blanks the name. The held checks still run first, and the other refusals after. cluster-tools.php is byte-identical. Tests, mirror with the zip laid over: zone-guard 246 ok, 0 failed (also php -n without intl or iconv; iconv only; LC_ALL=C); on 6d90a3c6 7 of the 8 new checks fail (239 ok, 7 failed; the eighth, a plain line still taken, passes on both, as it should); zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each, also under php -n. Zip check as the handover's session (session_01CXLi5jmKL9xH47e3aPxqWC, which holds the claims) clean: 2 files, nothing dropped. map_check Go. Lint clean, nothing past PHP 8.0; no migrations. Advisory for the Guard, not blocking: the address test fails closed, so a zone in use whose address holds a nation's word or a near spelling (after the stripped words, e.g. a 'pueblo of X' nation's bare X) can't be named at all. The line then says so with the nation named, so it isn't silent. Evidence slip again: release.json says place-resolver 45 ok; it runs 43 ok here. Not run: send.py --check (refused by the session hook).",
+   "ticket": 326,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd",
+   "at": "2026-12-31T23:54:05Z"
+  },
+  {
+   "n": 1745,
+   "task": 501,
+   "ticket": 99,
+   "event": "started",
+   "call": "st-501-261231235149",
+   "run": "53058098002",
+   "evidence": "Actions run 53058098002 started (call st-501-261231235149)",
+   "session": "st-501-261231235149"
+  },
+  {
+   "n": 1746,
+   "event": "new",
+   "key": "sm-zone-nation-slug",
+   "subject": "A zone whose address holds a nation's word can't be named",
+   "request": "From Release & QA's advisory on #326 r3e (move 1744): r3e blanks any line whose typed address matches a nation's name (Guard 1732). So a zone already in use whose own address contains a nation's word can never be given a name. It fails closed and says why, which is the safe side. Find whether any live zone address does this. If one does, decide with the Privacy & 0066 Guard how it gets named, e.g. by a new address through the 301 forwarding.",
+   "category": "change",
+   "area": "app/lib",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: A zone whose address holds a nation's word can't be named"
+  },
+  {
+   "n": 1747,
+   "task": 501,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found in live code (site/app/lib): GaugeTasks::supportClosed() (line ~1796-1801) require_once's only SupportRun.php, then calls SupportRun::onWork('closed') -> SupportRun::wakeFollowers() (line 1219), whose first statement is SupportQueue::ensure($pdo). SupportRun.php has no top-level require of SupportQueue.php (only fromGit() at line 2740 and one guarded load at 460 do; the fix there for the same error was move 20598). So when a Work ticket closes in a process that has not loaded SupportQueue (a clock/cron or other non-admin path: undo line 554, clear line 594, close line 1788), wakeFollowers throws 'Class SupportQueue not found'; supportClosed catches it, logs 'support closed #N' and opens this alert (#2454 was the Work ticket). The watchdog (SupportRun::watchdog, line 839, calls wakeFollowers) wakes the followers on the next clock run only where SupportQueue is loaded (scripts/support_tick.php requires it), so no task waits for good. Fix: in supportClosed add 'require_once __DIR__ . \"/SupportQueue.php\"' beside the SupportRun require (or guard with class_exists in wakeFollowers/onWork). Read-only diagnosis; no site test run. Tier 1 and priority confirmed as stored.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix: GaugeTasks::supportClosed loads SupportQueue.php before SupportRun::onWork (Class SupportQueue not found); add a test that closes a Work ticket with only GaugeTasks loaded",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-501-261231235149"
+  },
+  {
+   "n": 1748,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 28c5210507e2b5543e4359c9639d801470a504c3 for PR #3107 place-funnel-r3e.zip (sha256 f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 28c5210507e2b5543e4359c9639d801470a504c3 for PR #3107 place-funnel-r3e.zip (sha256 f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd): send.py passed; merging.",
+   "ticket": 326,
+   "at": "2026-12-31T23:59:50Z"
+  },
+  {
+   "n": 1749,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3107 place-funnel-r3e.zip (sha256 f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd): place-funnel-r3e.zip is in main (28c521050, PR #3107), run https://github.com/degraffics/traversence/actions/runs/53058301152.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3107 place-funnel-r3e.zip (sha256 f86ca5f2a742e93aeaf6d5a72f2618f6812ca5a60b8f89f5ebe789bf3752e4dd): place-funnel-r3e.zip is in main (28c521050, PR #3107), run https://github.com/degraffics/traversence/actions/runs/53058301152.",
+   "ticket": 326,
+   "at": "2027-01-01T00:00:27Z"
+  },
+  {
+   "n": 1750,
+   "task": 502,
+   "ticket": 99,
+   "event": "started",
+   "call": "st-502-270101000013",
+   "run": "53058987664",
+   "evidence": "Actions run 53058987664 started (call st-502-270101000013)",
+   "session": "st-502-270101000013"
+  },
+  {
+   "n": 1751,
+   "task": 502,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the thread and decisions/0184 \u00a71 (category list; a system-raised failure is an Alert). Category Alert (raised by the site's own code, support-closed-wake); area dashboard/support (task #501 traced it to GaugeTasks::supportClosed / SupportRun::wakeFollowers in the support queue); tier 1 (task #501 confirmed Tier 1; a missed wake with the watchdog as fallback harms nothing lasting); priority: stored 3, now 2 (the clock raised it to Urgent after 240 minutes, windowPriority per 0184 \u2014 measured at the intake-set priority), left as the clock set it. Fix task #1652 already exists. Nothing defaulted silently.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 502,
+     "evidence": "Category Alert, area dashboard/support, tier 1 confirmed; priority left as clock-raised (0184 \u00a71, #501 result)"
+    }
+   ],
+   "session": "st-502-270101000013"
+  },
+  {
+   "n": 1752,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder (CTO role), session session_01CXLi5k2mmMREVb19shekwF (the same session as move 1738, named in its session_ form so the handover's builder check reads it): the rework of release 1 of #407 (sq-settle-407, PR #3108) after moves 1706 and 1717.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5k2mmMREVb19shekwF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Builder (CTO role), session session_01CXLi5k2mmMREVb19shekwF (the same session as move 1738, named in its session_ form so the handover's builder check reads it): the rework of release 1 of #407 (sq-settle-407, PR #3108) after moves 1706 and 1717.",
+   "ticket": 407,
+   "context_k": 120,
+   "at": "2027-01-01T00:03:08Z"
+  },
+  {
+   "n": 1753,
+   "task": 1647,
+   "ticket": 99,
+   "event": "started",
+   "call": "st-1647-270101000026",
+   "run": "53059017172",
+   "evidence": "Actions run 53059017172 started (call st-1647-270101000026)",
+   "session": "st-1647-270101000026"
+  },
+  {
+   "n": 1754,
+   "task": 1647,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question is pending and nothing is blocked. Task #501 found the cause in live code: GaugeTasks::supportClosed loads only SupportRun.php, and SupportRun::wakeFollowers calls SupportQueue::ensure, so a non-admin process throws 'Class SupportQueue not found'. The watchdog (scripts/support_tick.php loads SupportQueue) wakes the followers on its next run, so no task waits for good. Fix task #1652 is already queued. It is a Tier I machinery fix within the PM's authority; nothing goes to Jason. Decision: keep Tier I and priority as stored, and let #1652 run in the queue's order (add the require_once, and a test that closes a Work ticket with only GaugeTasks loaded). I ran no site test; this was read-only.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the alert stands as diagnosed in task #501. Fix task #1652 (load SupportQueue.php in GaugeTasks::supportClosed, with a test) goes ahead in the queue order. The watchdog covers the wait until then. Nothing is sent to Jason.",
+     "cite": "decisions/0184 (support queue); task #501 result; R20 tiers"
+    }
+   ],
+   "session": "st-1647-270101000026"
+  },
+  {
+   "n": 1755,
+   "event": "record",
+   "kind": "result",
+   "note": "Rework of sq-settle-407 handed over on PR #3108 (head a82741d5), new zip sha256 346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8, built on Sync 2027-01-01 00:02 UTC (aacfe3a). Fixes: move 1706 (SupportSettle::candidates reads only tickets a rule can reach, never a Work-queue import, newest first past a kept cursor that wraps, in support_settle_backup; named in staging-tables OWN); move 1717 (each move one transaction: tasks locked and re-read FOR UPDATE, none Running, and the Undo line written inside it, a failed line rolls the move back; merge through SupportQueue::merge's new within-callback; every zipped file claimed under this session, the handover json names it). Tests: settle_by_code 44/44 (new: task Running mid-settle stops merge and close; failed Undo line rolls both back; LIMIT+5 newer stayers ahead of an older duplicate, merged on the next run, read wraps); it fails 7 of 40 on release 1's zip. support-step5 all 84 before/after: only settle_by_code and the known-flaky build_job_retry pair differ; queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. release_send preflight passed (waits for the gates on the new sha). Gates not recorded by the builder.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5k2mmMREVb19shekwF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Rework of sq-settle-407 handed over on PR #3108 (head a82741d5), new zip sha256 346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8, built on Sync 2027-01-01 00:02 UTC (aacfe3a). Fixes: move 1706 (SupportSettle::candidates reads only tickets a rule can reach, never a Work-queue import, newest first past a kept cursor that wraps, in support_settle_backup; named in staging-tables OWN); move 1717 (each move one transaction: tasks locked and re-read FOR UPDATE, none Running, and the Undo line written inside it, a failed line rolls the move back; merge through SupportQueue::merge's new within-callback; every zipped file claimed under this session, the handover json names it). Tests: settle_by_code 44/44 (new: task Running mid-settle stops merge and close; failed Undo line rolls both back; LIMIT+5 newer stayers ahead of an older duplicate, merged on the next run, read wraps); it fails 7 of 40 on release 1's zip. support-step5 all 84 before/after: only settle_by_code and the known-flaky build_job_retry pair differ; queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. release_send preflight passed (waits for the gates on the new sha). Gates not recorded by the builder.",
+   "ticket": 407,
+   "context_k": 140,
+   "at": "2027-01-01T00:06:09Z"
+  },
+  {
+   "n": 1756,
+   "event": "record",
+   "kind": "result",
+   "note": "r3e live: release #938, byte-checked. Checked: the admin Zones page (/admin/cluster-tools.php), read signed in at 1280 and 390, shows Zones with no error. Gates on f86ca5f2: design 1741, CTO 1742, Guard 1743, build 1744. Follow-ups: sm-zone-open-cursors 1666, sm-zone-nation-slug 1746, and the CTO's 1722 advisory (keep earlier refusals).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "r3e live: release #938, byte-checked. Checked: the admin Zones page (/admin/cluster-tools.php), read signed in at 1280 and 390, shows Zones with no error. Gates on f86ca5f2: design 1741, CTO 1742, Guard 1743, build 1744. Follow-ups: sm-zone-open-cursors 1666, sm-zone-nation-slug 1746, and the CTO's 1722 advisory (keep earlier refusals).",
+   "ticket": 326,
+   "at": "2027-01-01T00:08:15Z"
+  },
+  {
+   "n": 1757,
+   "task": 810,
+   "ticket": 197,
+   "event": "started",
+   "call": "st-810-270101000623",
+   "run": "53059711249",
+   "evidence": "Actions run 53059711249 started (call st-810-270101000623)",
+   "session": "st-810-270101000623"
+  },
+  {
+   "n": 1758,
+   "task": 811,
+   "ticket": 197,
+   "event": "started",
+   "call": "st-811-270101000625",
+   "run": "53059711682",
+   "evidence": "Actions run 53059711682 started (call st-811-270101000625)",
+   "session": "st-811-270101000625"
+  },
+  {
+   "n": 1759,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on the reworked sq-settle-407 (346ea300). The plan is as in 1702, plus the fixes for 1706 (the sweep is filtered to tickets a rule can reach, with a wrapping cursor) and 1717 (a FOR UPDATE re-check, and the Undo line inside the move's transaction, with every file claimed). The condition stands: the 0184 \u00a72 note goes in by a docs PR before the Live record.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on the reworked sq-settle-407 (346ea300). The plan is as in 1702, plus the fixes for 1706 (the sweep is filtered to tickets a rule can reach, with a wrapping cursor) and 1717 (a FOR UPDATE re-check, and the Undo line inside the move's transaction, with every file claimed). The condition stands: the 0184 \u00a72 note goes in by a docs PR before the Live record.",
+   "ticket": 407,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8",
+   "at": "2027-01-01T00:08:44Z"
+  },
+  {
+   "n": 1760,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: notpage. As in 1703: no page changes, only a FAQ entry and the thread's existing line with Undo.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: notpage. As in 1703: no page changes, only a FAQ entry and the thread's existing line with Undo.",
+   "ticket": 407,
+   "gate": "design",
+   "verdict": "notpage",
+   "sha": "346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8",
+   "at": "2027-01-01T00:08:48Z"
+  },
+  {
+   "n": 1761,
+   "task": 810,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: request (alert raised by QbProbe::stuck, site/app/lib/QbProbe.php:315-327, id qb-probe-stuck-43868, read each tick by app/scripts/qb_probe_tick.php), the #2415 hand-off (handoffs/2415-qb-probe.md) and QbProbe::run/execute (lines 145-195). Cause by code: the run key qbprobe:run:43868 is written 'running' first (claim, S2) and is changed only by the UPDATE at the end of execute() (line 191). If the job process is killed or hangs in a sandbox call before that line, the entry stays 'running'. After STUCK_AFTER=600s (twice the Routine kill timer) stuck() marks it 'stuck' and raises this alert once. That is the designed alert, not a site defect. Not read: the live entry's steps/items and the job's last run (on live; only live-read.yml may read it, and this job has no live access), so which step hung is not known. The run is once-per-record (claim refuses a second run on 43868); a retry needs a new question/decision record starting with the ask words (QbProbe::ASK). grep for 43868 in the repo finds no other record. No tests run; no code changed. Next for the IT manager: read https://traversence.com/admin/config/scheduler#job-qb_probe_tick last run and the entry's items to find the hung step, then ask again with a new asking record. Priority/tier confirmation is task 811 (Project Manager).",
+   "actions": [],
+   "session": "st-810-270101000623"
+  },
+  {
+   "n": 1762,
+   "task": 811,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the request, the intake mapping and the 16-line thread. Category Alert is right: the site's own code raised it (qb-probe-stuck-43868), and 0184 \u00a71 makes a failure the site finds in itself an Alert. Area config/control is right: the request points to /admin/config/scheduler#job-qb_probe_tick, and the system record's component is config/control. Tier I is right: a sandbox probe for one record moves no real money (R29) and touches no high-risk area, and the IT manager's own next step is to read the job's last run and ask again. The priority was stored provisionally as 3 and is now Urgent only because the time allowed passed (status line, 2026-12-31 23:55). I couldn't set the priority: no typed action changes it, so the Urgent comes from the clock, not from the impact. Nothing here needs Jason.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (intake mapping: a failure the site finds in itself is an Alert); R29 (sandbox probe, no real money); R20 (Tier 1 decided here)"
+    }
+   ],
+   "session": "st-811-270101000625"
+  },
+  {
+   "n": 1763,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder started: zone follow-ups after #326 r3e (release #938): close cursors (1666), keep earlier refusals when a later Done task brings no names (1722/1742), and the nation-word zone address check (1746/1744).",
+   "role": "CTO",
+   "session": "session_01CXLi5mEcSWgTceNep6HNcn",
+   "links": [],
+   "evidence": "Builder started: zone follow-ups after #326 r3e (release #938): close cursors (1666), keep earlier refusals when a later Done task brings no names (1722/1742), and the nation-word zone address check (1746/1744).",
+   "key": "sm-zone-open-cursors",
+   "at": "2027-01-01T00:09:35Z"
+  },
+  {
+   "n": 1764,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder started: zone follow-ups after #326 r3e (release #938): close cursors (1666), keep earlier refusals when a later Done task brings no names (1722/1742), and the nation-word zone address check (1746/1744).",
+   "role": "CTO",
+   "session": "session_01CXLi5mEcSWgTceNep6HNcn",
+   "links": [],
+   "evidence": "Builder started: zone follow-ups after #326 r3e (release #938): close cursors (1666), keep earlier refusals when a later Done task brings no names (1722/1742), and the nation-word zone address check (1746/1744).",
+   "key": "sm-zone-nation-slug",
+   "at": "2027-01-01T00:09:39Z"
+  },
+  {
+   "n": 1765,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sq-settle-407 rework (PR #3108 head a82741d5; zip sha256 346ea300 matches). This answers my No-go 1706. Diffed against 1706's zip ca14578e and against live mirror aacfe3a: SupportQueue.php and SupportRun.php differ from live only by the stated hunks. merge() gains an optional $within callback that runs inside its transaction, where false rolls back and a throw rolls back and is rethrown; every other caller is unchanged. staging-tables.php adds support_settle_backup to OWN (each site's own, never carried; 0165). php -l is clean on all three, PHP 8.0 syntax. 1706's finding is fixed: (a) candidates() reads only what a rule can reach: channel System, or a staff Question from System, Agent or Audit. A Work-queue import, an Agent Issue or Request, is never read. (b) A kept cursor (support_settle_backup, rule 'cursor') reads ids below it first and then wraps to the top. The two parts don't overlap, so tickets that don't settle can't starve an older alert. (c) The builder reports a starvation case in settle_by_code.php, 44/44, with 7 failing on ca14578e. I didn't rerun it: no MariaDB here. Also fixed: every move is one transaction. The ticket's tasks are locked and re-read (FOR UPDATE, none Running), then the engine's move, then the Undo line. A failed Undo line rolls the move back. apply() uses the caller's transaction, and after() runs once it commits. one() refuses inside an outer transaction and leaves it to the catch-up. ensureBackup is CREATE TABLE IF NOT EXISTS, safe twice (R34). The 0184 \u00a72 note goes into decisions/0184 in a docs PR. 0184 \u00a75's import close (move 1699) is still to be built, in its own release.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sq-settle-407 rework (PR #3108 head a82741d5; zip sha256 346ea300 matches). This answers my No-go 1706. Diffed against 1706's zip ca14578e and against live mirror aacfe3a: SupportQueue.php and SupportRun.php differ from live only by the stated hunks. merge() gains an optional $within callback that runs inside its transaction, where false rolls back and a throw rolls back and is rethrown; every other caller is unchanged. staging-tables.php adds support_settle_backup to OWN (each site's own, never carried; 0165). php -l is clean on all three, PHP 8.0 syntax. 1706's finding is fixed: (a) candidates() reads only what a rule can reach: channel System, or a staff Question from System, Agent or Audit. A Work-queue import, an Agent Issue or Request, is never read. (b) A kept cursor (support_settle_backup, rule 'cursor') reads ids below it first and then wraps to the top. The two parts don't overlap, so tickets that don't settle can't starve an older alert. (c) The builder reports a starvation case in settle_by_code.php, 44/44, with 7 failing on ca14578e. I didn't rerun it: no MariaDB here. Also fixed: every move is one transaction. The ticket's tasks are locked and re-read (FOR UPDATE, none Running), then the engine's move, then the Undo line. A failed Undo line rolls the move back. apply() uses the caller's transaction, and after() runs once it commits. one() refuses inside an outer transaction and leaves it to the catch-up. ensureBackup is CREATE TABLE IF NOT EXISTS, safe twice (R34). The 0184 \u00a72 note goes into decisions/0184 in a docs PR. 0184 \u00a75's import close (move 1699) is still to be built, in its own release.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8",
+   "at": "2027-01-01T00:10:01Z"
+  },
+  {
+   "n": 1766,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO Tier IV work, 2026-12-31/2027-01-01. #407: the \u00a75 ruling on Work-queue imports closing by code (Go with 7 conditions, move 1699) is in decisions/0184 \u00a75 via PR #3109 (merged c262680). sq-settle-407 tier4: No-go 1706 on ca14578e (sweep starvation), then Go 1765 on rework 346ea300. The 0184 \u00a72 note is in main via PR #3110 (merged 8695cbd). #326 r3e tier4 Go moves 1722, 1730, 1742 (final zip f86ca5f2), recorded on #326. Needed next: the builder plans the \u00a75 import-close release on #407 under move 1699's conditions; sq-settle-407 goes out by release-send once its other gates are Go.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO Tier IV work, 2026-12-31/2027-01-01. #407: the \u00a75 ruling on Work-queue imports closing by code (Go with 7 conditions, move 1699) is in decisions/0184 \u00a75 via PR #3109 (merged c262680). sq-settle-407 tier4: No-go 1706 on ca14578e (sweep starvation), then Go 1765 on rework 346ea300. The 0184 \u00a72 note is in main via PR #3110 (merged 8695cbd). #326 r3e tier4 Go moves 1722, 1730, 1742 (final zip f86ca5f2), recorded on #326. Needed next: the builder plans the \u00a75 import-close release on #407 under move 1699's conditions; sq-settle-407 goes out by release-send once its other gates are Go.",
+   "ticket": 407,
+   "at": "2027-01-01T00:11:17Z"
+  },
+  {
+   "n": 1767,
+   "task": 1656,
+   "ticket": 197,
+   "event": "started",
+   "call": "st-1656-270101001005",
+   "run": "53060141787",
+   "evidence": "Actions run 53060141787 started (call st-1656-270101001005)",
+   "session": "st-1656-270101001005"
+  },
+  {
+   "n": 1768,
+   "task": 1656,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question from Jason; the escalation is the 244-min time-allowed pass. Tasks 809-811 done. Cause (task 810): QbProbe::stuck raised the designed alert for run qbprobe:run:43868 left 'running' >600s; not a site defect. Tier I stands (sandbox probe, no real money, R29). Decision: no Jason input needed; the work goes on with a live read of the job's last run by the IT manager, then re-ask with a new asking record (claim is once per record).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The hung step of QuickBooks sandbox run 43868 is identified from the job-qb_probe_tick last run, and the probe is asked again on a new asking record and ends done or failed (not running); the stale qbprobe:run:43868 entry is left as stuck.",
+     "cite": "handoffs/2415-qb-probe.md; QbProbe::stuck/run (task 810 result)"
+    },
+    {
+     "type": "reply",
+     "body": "Decided at Tier I (not sent to Jason): the alert is the designed stuck-run alert, not a site defect. Next: the IT manager reads https://traversence.com/admin/config/scheduler#job-qb_probe_tick last run to find the hung step, then asks again with a new asking record."
+    }
+   ],
+   "session": "st-1656-270101001005"
+  },
+  {
+   "n": 1769,
+   "task": 1146,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-1146-270101001126",
+   "run": "53060306936",
+   "evidence": "Actions run 53060306936 started (call st-1146-270101001126)",
+   "session": "st-1146-270101001126"
+  },
+  {
+   "n": 1770,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for sq-settle-407 rework (zip 346ea300 verified = PR #3108 head a82741d5), on live mirror aacfe3a (Sync 00:02). What holds, and answers 1706 and 1717's point 2 as asked: candidates() reads only channel System or a staff Question from System, Agent or Audit (never a Work-queue import), newest first past a kept cursor that wraps, and the LIMIT+5 test merges the older duplicate. Each move is one transaction: stillFree() re-reads the tasks FOR UPDATE, the Undo line is written inside it, and a failed line rolls the move back (merge's new $within callback, close() around apply, which defers its commit when called inside a transaction). MariaDB 10.11, fresh database each, with both arguments: settle_by_code 44/44 (live 1 of 1 failed: no SupportSettle.php); queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. Lint clean, nothing past PHP 8.0; map_check Go. BLOCK (1): the busy test reads only 'Running', but a task sent to its session and not yet confirmed is still Queued (call_id set, next_step 'Queued: sent to its session\u2026', SupportRun::SENT), and the run cap already counts it as in flight (SupportRun line 655). running(), stillFree() and candidates() miss it. Probe on the zip: duplicate alert p2 with its task in that state; SupportSettle::one merged it ('merged into TRV-\u2026-00001'); then onStarted accepted the start, and the task is Running on a merged ticket, a session paid for work on a ticket that left the queue. Fix: treat a Queued task with call_id <> '' as busy in all three (or a shared busySql), plus a test: a sent-not-started task stops the sweep, the event path and the in-transaction re-check. BLOCK (2), 1717's point 1 again: the zip check as the handover's session (session_01CXLi5k2mmMREVb19shekwF), with main's claims, refuses 'app/lib/SupportQueue.php: changes (top) \u2026 with no change claim' and 'app/lib/staging-tables.php: changes (top) with no change claim'. The claims name functions and consts, and staging-tables is an add claim on OWN, but the top-level change needs a change claim that covers it, e.g. checkout.py claim app/lib/SupportQueue.php:: --change and app/lib/staging-tables.php:: --change, under that session. Advisory: in SupportRun::settled() the task's Done update runs after one()'s commit, outside the move's transaction; if it fails, the ticket is settled and its Diagnostic task stays Queued on a closed ticket. Consider writing it inside the same transaction. Not run: send.py --check (refused by the session hook); api, b2_verify, done_when_whole (this container's DB setup).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Gate build: No-go. Build gate No-go for sq-settle-407 rework (zip 346ea300 verified = PR #3108 head a82741d5), on live mirror aacfe3a (Sync 00:02). What holds, and answers 1706 and 1717's point 2 as asked: candidates() reads only channel System or a staff Question from System, Agent or Audit (never a Work-queue import), newest first past a kept cursor that wraps, and the LIMIT+5 test merges the older duplicate. Each move is one transaction: stillFree() re-reads the tasks FOR UPDATE, the Undo line is written inside it, and a failed line rolls the move back (merge's new $within callback, close() around apply, which defers its commit when called inside a transaction). MariaDB 10.11, fresh database each, with both arguments: settle_by_code 44/44 (live 1 of 1 failed: no SupportSettle.php); queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. Lint clean, nothing past PHP 8.0; map_check Go. BLOCK (1): the busy test reads only 'Running', but a task sent to its session and not yet confirmed is still Queued (call_id set, next_step 'Queued: sent to its session\u2026', SupportRun::SENT), and the run cap already counts it as in flight (SupportRun line 655). running(), stillFree() and candidates() miss it. Probe on the zip: duplicate alert p2 with its task in that state; SupportSettle::one merged it ('merged into TRV-\u2026-00001'); then onStarted accepted the start, and the task is Running on a merged ticket, a session paid for work on a ticket that left the queue. Fix: treat a Queued task with call_id <> '' as busy in all three (or a shared busySql), plus a test: a sent-not-started task stops the sweep, the event path and the in-transaction re-check. BLOCK (2), 1717's point 1 again: the zip check as the handover's session (session_01CXLi5k2mmMREVb19shekwF), with main's claims, refuses 'app/lib/SupportQueue.php: changes (top) \u2026 with no change claim' and 'app/lib/staging-tables.php: changes (top) with no change claim'. The claims name functions a",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8",
+   "at": "2027-01-01T00:13:29Z"
+  },
+  {
+   "n": 1771,
+   "task": 1146,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Category Issue (machinery bug in release-send's merge_reviewed.py: a PR naming no ticket is skipped silently) and area config/control (release/gate machinery, an admin module named in app/admin/manifests.php) confirmed from the request and thread; fix already built in PR #3084 and reviewed Go by Release & QA. Tier 1 confirmed: internal tooling, no visitor, money, legal or high-risk-area effect, so decided within Tier I (no Founder ruling needed); the clock's note also says the tier stays I. ADR check found nothing set.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "ticket thread: ADR check open, no Tier 5 matter; 0184 \u00a71 Diagnosing confirms the tier"
+    }
+   ],
+   "session": "st-1146-270101001126"
+  },
+  {
+   "n": 1772,
+   "task": 1145,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-1145-270101001125",
+   "run": "53060303418",
+   "evidence": "Actions run 53060303418 started (call st-1145-270101001125)",
+   "session": "st-1145-270101001125"
+  },
+  {
+   "n": 1773,
+   "task": 1145,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: tools/page-audit/merge_reviewed.py ticket_of() read a ticket only from the branch's trailing -<id>, a 'Ticket: #<id>' line, a 'Support ticket: <key>' line or one #<id>; run() then skipped a PR that named none with only a print, so PRs #3021 and #3024 waited silently. Not a data fault. The fix is already in main: PR #3084 (head e3fed4e3d, MERGED 2026-12-31 17:59Z, an ancestor of HEAD) added no_ticket_note() and a session_tell.tell call keyed 'reviewed noticket <head12>', which tells the PR once per head what to add. Release & QA recorded a Go on that head. Re-ran python3 tools/workflow-tests/test_merge_reviewed_pr.py: OK (PR #9 skipped: names no ticket, told once). Not merged on a Go because gate code stays for a person (R19), so Done-when's 'one comment saying what to add' branch is met, with the test. Tier 1 confirmed.",
+   "actions": [],
+   "session": "st-1145-270101001125"
+  },
+  {
+   "n": 1774,
+   "task": 1616,
+   "ticket": 340,
+   "event": "started",
+   "call": "st-1616-270101001506",
+   "run": "53060731674",
+   "evidence": "Actions run 53060731674 started (call st-1616-270101001506)",
+   "session": "st-1616-270101001506"
+  },
+  {
+   "n": 1775,
+   "task": 1657,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-1657-270101001508",
+   "run": "53060734872",
+   "evidence": "Actions run 53060734872 started (call st-1657-270101001508)",
+   "session": "st-1657-270101001508"
+  },
+  {
+   "n": 1776,
+   "task": 1657,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet thread. The open question (2026-12-30 23:28, a mis-named start on #326 blocking the session manager's gate records) is a different fault from this ticket's Done-when (a no-ticket PR is merged on its Go or told once). This ticket's work is built in PR #3084 (head e3fed4e3dbf4) with test_no_ticket_is_told_once_per_head_and_names_what_to_add, and Release & QA recorded Go on that head (2026-12-31 15:21). Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The support_move.py start-session refusal and void-by-correction is a separate machinery fix and gets its own ticket; it is not part of this ticket. This ticket continues to its remaining Diagnose tasks (1145, 1146) and then Verifying on PR #3084, which has a recorded Release & QA Go. #326 is unblocked meanwhile by a fresh PM session recording its planning gates, as the question itself proposes.",
+     "cite": "thread: Asked 2026-12-30 23:28; Release & QA Result 2026-12-31 15:21; Done-when of this ticket"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I, Project Manager): the #326 start-session problem is a separate machinery fix and will be ticketed on its own. This ticket goes on with PR #3084 (Release & QA Go on head e3fed4e3dbf4)."
+    }
+   ],
+   "session": "st-1657-270101001508"
   }
  ]
 }

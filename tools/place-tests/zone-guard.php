@@ -168,7 +168,34 @@ $t('refused: a statistical-area name (CBSA, metro area)', $has('statistical area
 $t('refused: a tourism region\'s name (a theme row\'s name)', count(array_filter($c['refused'], fn ($r) => $r['name'] === 'Albuquerque Metropolitan Core' && str_contains($r['why'], 'tourism region'))) === 1, $c['refused']);
 $t('refused: a slug not among the zones in use', $has('not an address of the zones in use'));
 $t('refused: a zone named twice, empty, over 120 characters, another zone\'s name', $has('named twice') && $has('the name is empty') && $has('longer than 120') && $has('another zone has that name (gallup-nm)'), $why);
+$nr = array_values(array_filter($c['refused'], fn ($r) => str_contains($r['why'], 'is a nation\'s name')));
+$t('r3e (the Guard\'s 1573): a nation refusal keeps its slug and the reason only: the typed name blanked, nowhere in the refusal', count($nr) === 1 && $nr[0]['slug'] === 'albuquerque-nm' && $nr[0]['name'] === ''
+    && stripos(json_encode($c['refused'], JSON_UNESCAPED_UNICODE), 'navajo country') === false, $nr);
 $t('…eight refusals, each with its slug, name and reason', count($c['refused']) === 8 && count(array_filter($c['refused'], fn ($r) => $r['slug'] !== '' && $r['why'] !== '')) === 8, $c['refused']);
+// r3e (the Guard's No-go 1727): the nation check runs before every refusal but the held ones: a nation's name in a line that also fails an
+// earlier check (not an address, named twice, over 120 characters, empty after it) is still refused as a nation's name, the typed name blanked
+foreach (['not an address' => "old-x = Navajo Country", 'named twice' => "gallup-nm = Red Mesa\ngallup-nm = Navajo Country", 'over 120 characters' => "gallup-nm = Navajo Country " . str_repeat('x', 120),
+          'named twice and not plain-cased' => "show-low-az = Pine\nshow-low-az = NAVAJO COUNTRY", 'an address not in use, squeezed' => "retired-zone = NavajoCountry"] as $case => $ev) {
+    $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+    $nr = array_values(array_filter($c['refused'], fn ($r) => str_contains($r['why'], 'is a nation\'s name (Navajo Nation)')));
+    $t("r3e (Guard 1727): a nation's name in a line that is also $case: refused as a nation's name, the typed name blanked, nowhere stored",
+        count($nr) === 1 && $nr[0]['name'] === '' && !array_filter($c['refused'], fn ($r) => stripos((string) $r['name'], 'navajo') !== false) && stripos(json_encode($c, JSON_UNESCAPED_UNICODE), 'navajo country') === false
+        && ($case !== 'named twice' || $c['names'] === ['gallup-nm' => 'Red Mesa']), $c);
+}
+
+// r3e (the Guard's No-go 1732): a nation's name typed in the address slot, alone or split across both slots, near spellings too: the address
+// blanked as well, only the reason (naming the nation, a public fact) kept; never stored, shown or written in a task's words
+foreach (['navajo-country = Pine', 'navajo = Country', 'nav4jo-country = Pine', 'nabajo = Pine Flats', 'nava = jo Country', "show-low-az = Pine\nnavajo-land = Mesa"] as $ev) {
+    $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+    $nr = array_values(array_filter($c['refused'], fn ($r) => str_contains($r['why'], 'the address holds a nation\'s name (Navajo Nation)')));
+    $t("r3e (Guard 1732): \"" . str_replace("\n", ' / ', $ev) . "\": refused with the address and the name blanked, the reason naming the nation", count($nr) === 1 && $nr[0]['slug'] === '' && $nr[0]['name'] === ''
+        && !preg_match('/nav[a4@]?[jb]o|nabajo|jo country/i', json_encode(array_map(fn ($r) => [$r['slug'], $r['name']], $c['refused']))) && !isset($c['names']['navajo-country']), $c);
+}
+$c = ZoneSuggester::checkNames($db, "show-low-az = White Mountains\ngallup-nm = Red Mesa", $live(), $s1);
+$t('…plain addresses and names still taken (no false nation match across the slots)', $c['names'] === ['show-low-az' => 'White Mountains', 'gallup-nm' => 'Red Mesa'] && $c['refused'] === [], $c);
+$c = ZoneSuggester::checkNames($db, "navajo-country = Pine\nold-x = Somewhere", $live(), $s1);
+$g = ZoneSuggester::refusalGroups($c['refused']);
+$t('…the grouped counts and Show each: the nation\'s address counted as "an address", never shown', $g[0]['slug'] === '' && !preg_match('/navajo-country/i', json_encode($g)) && $g[1]['slug'] === 'old-x', $g);
 
 // ---- a held name (the Guard's No-go, move 1368): refused with only its slug and the reason, never stored or shown
 $db->exec('CREATE TABLE landmarks (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)');
@@ -182,6 +209,31 @@ $was = $db->query("SELECT refused FROM zone_naming WHERE snapshot_id = $s1")->fe
 $db->prepare('UPDATE zone_naming SET refused = ? WHERE snapshot_id = ?')->execute([json_encode($c['refused'], JSON_UNESCAPED_UNICODE), $s1]);
 $html = $shot('3b. A held name refused: only its address and the reason', true);
 $t('…Admin Zones shows "gallup-nm: is a name the site holds back", never the held name', str_contains($html, '<b>gallup-nm</b>: is a name the site holds back') && stripos($html, 'kiva') === false && !str_contains($html, 'RENDER ERROR'), mb_substr($html, 0, 300));
+// ---- r3e (the Guard's 1573): leet and near spellings, on the held side only (1→i/l, 0→o, 3→e, 4→a, 5→s, 7→t, @→a; w↔v, b↔v, x↔h; l↔i, j→jh), fail closed
+$nearHeld = ['K1va Spring', 'Kiwa Spring', 'Klva Spring', 'Kiba Spring', 'K1v4 5pr1ng', 'Kiv@ Spring', 'KIVA SPR1NG', 'Kiva Spr!ng Mesa' => null, 'Klwa-5pring', 'kiva 5pring'];
+$bad = [];
+foreach ($nearHeld as $k0 => $v) {
+    if ($v === null) continue;
+    foreach (['the name' => "gallup-nm = $v", 'the address' => "$v = Pine Country"] as $slot => $ev) {
+        $c = ZoneSuggester::checkNames($db, $ev, $live(), $s1);
+        if (!(count($c['refused']) === 1 && ($c['refused'][0]['held'] ?? false) === true && $c['refused'][0]['name'] === '' && $c['names'] === [] && stripos(json_encode($c, JSON_UNESCAPED_UNICODE), strtolower(substr($v, 0, 4))) === false)) $bad[] = [$slot, $v, $c];
+    }
+}
+$t('r3e: held "Kiva Spring" written with leet or near letters (K1va, Kiwa, Klva, Kiba, K1v4 5pr1ng, Kiv@, KIVA SPR1NG, Klwa-5pring) refused as held in both slots, nothing typed kept', $bad === [], $bad);
+$bad = [];
+foreach (['Nabajo Country', 'Navaxo Country', 'Navajho Country', 'N4vajo Country', 'Nav@jo Country', 'D1ne Country', 'Dlne Mesa', 'NabajoCountry', 'Dinetah Country'] as $v) {
+    $c = ZoneSuggester::checkNames($db, "albuquerque-nm = $v", $live(), $s1);
+    if (!($c['names'] === [] && count($c['refused']) === 1 && str_contains($c['refused'][0]['why'], "is a nation's name (Navajo Nation)") && $c['refused'][0]['name'] === '')) $bad[] = [$v, $c];
+}
+$t('r3e: a nation\'s name or alias with leet or near letters (Nabajo, Navaxo, Navajho, N4vajo, Nav@jo, D1ne, Dlne, NabajoCountry; Dinetah, CTO 1551 (3)) refused as a nation\'s name, the name blanked', $bad === [], $bad);
+$bad = [];
+foreach (['K&#105;va <b Spring>', "A\u{0142}ee Spring", "Din\u{00E9}Country", "Din\u{00E9}tah Country"] as $v) {
+    $c = ZoneSuggester::checkNames($db, "gallup-nm = $v", $live(), $s1);
+    if (!($c['names'] === [] && count($c['refused']) === 1 && $c['refused'][0]['why'] === ZoneSuggester::UNPLAIN_WHY && $c['refused'][0]['name'] === '')) $bad[] = [$v, $c];
+}
+$t('r3e: the CTO\'s 1551 advisories stay closed: an entity with a tag, a stroke letter, "DinéCountry", "Dinétah Country" refused as not plain, nothing kept', $bad === [], $bad);
+$c = ZoneSuggester::checkNames($db, "show-low-az = White Mountains\nalbuquerque-nm = Painted Rock Country\ngallup-nm = Dinosaur Flats", $live(), $s1);
+$t('…and names near neither are still taken (White Mountains, Painted Rock Country, Dinosaur Flats)', $c['names'] === ['show-low-az' => 'White Mountains', 'albuquerque-nm' => 'Painted Rock Country', 'gallup-nm' => 'Dinosaur Flats'] && $c['refused'] === [], $c);
 // the held check runs before every other refusal (the Guard's No-go 1387): a held name refused for an earlier reason is still never stored or shown
 $held4 = [];
 foreach (['an unknown address' => "old-x = Kiva Spring Area", 'a zone named twice' => "show-low-az = White Mountains\nshow-low-az = Kiva Spring Area",
@@ -605,8 +657,52 @@ $html = $shot('6. Stuck: the Project Manager\'s step brought no name either', tr
 $t('…the held variants nowhere in that Admin render', !preg_match($KIV, $html) && !str_contains($html, 'RENDER ERROR'));
 $t('…Admin Zones says so with the stuck ticket\'s link, never "open"', str_contains($html, 'no name could be taken from the Editorial Director\'s 3 tries') && str_contains($html, '/admin/dashboard/support/' . $stk . '"')
     && str_contains($html, 'brought no name the site could take either') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
-$db->prepare("UPDATE support_tasks SET evidence = ? WHERE id = ?")->execute(["From the Editorial Director:\nalbuquerque-nm = Sandia Country\ngallup-nm = Red Rock Country", $pm[0]['id']]);
-ZoneSuggester::onTaskDone($db, $pm[0]['id']);
+// r3e (move 1385, R23): the step done with no name offers a tracked next task: Ask the Project Manager again
+$t('r3e: …and offers "Ask the Project Manager again" (a form, data-confirm), not just text', str_contains($html, 'value="c_zs_names_ask"') && str_contains($html, 'Ask the Project Manager again') && str_contains($html, 'data-confirm="Open a new task for the Project Manager on that ticket?'), mb_substr(strip_tags($html), 0, 600));
+// r3e design (move 1705): the refusals grouped by address with their reasons counted, the full list folded behind Show each; no empty Made with clause
+$grp = ZoneSuggester::refusalGroups($st3['refused']);
+$t('r3e design: refusalGroups(): one group per address, its count and reasons counted, the full count kept', array_sum(array_column($grp, 'n')) === count($st3['refused']) && count($grp) < count($st3['refused'])
+    && count(array_unique(array_column($grp, 'slug'))) === count($grp) && array_sum(array_map(fn ($g) => array_sum($g['why']), $grp)) === count($st3['refused']), $grp);
+$t('…pure: in the order first refused, a blank reason counted in n only, nothing for no refusals', ZoneSuggester::refusalGroups([]) === []
+    && ZoneSuggester::refusalGroups([['slug' => 'b', 'why' => 'x'], ['slug' => '', 'why' => 'y'], ['slug' => 'b', 'why' => 'x'], ['slug' => '', 'why' => 'z'], ['slug' => '', 'why' => 'y'], ['slug' => 'b', 'why' => '']])
+       === [['slug' => 'b', 'n' => 3, 'why' => ['x' => 2]], ['slug' => '', 'n' => 3, 'why' => ['y' => 2, 'z' => 1]]]);
+$plain = trim((string) preg_replace('/\s+/', ' ', strip_tags((string) preg_replace('~<details class="ct-each.*?</details>~s', '', $html))));
+$t('…the stuck line: each reason once with its count, "N addresses" for the held ones, the full list in a details "Show each (N)"', preg_match('~<details class="ct-each[^"]*"><summary>Show each \(' . count($st3['refused']) . '\)</summary><ul>(<li>.*?</li>){' . count($st3['refused']) . '}</ul></details>~s', $html) === 1
+    && preg_match('~no name could be taken from the Editorial Director\'s 3 tries \((.*?)\)\. The Project Manager~', $plain, $sl) === 1 && preg_match('/\(\d+\)/', $sl[1]) === 1
+    && preg_match('/^gallup-nm: .+ \(\d+\); \d+ addresses: .+ \(\d+\)$/', $sl[1]) === 1 && mb_strlen($sl[1]) < 300, $sl[1] ?? $plain);
+$t('…no browser dialog and no held variant in the fold', !preg_match('/\b(alert|confirm|prompt)\(/', $html) && !preg_match($KIV, $html));
+$t('…Made with: no empty clause ("seeds at least ;", "more than 0 minutes") from a version without settings', !str_contains($html, 'seeds at least ;') && !str_contains($html, 'more than 0 minutes') && !str_contains($html, 'at least  ') , mb_substr(strip_tags($html), -400));
+$t('…madeWith(): the real settings in words; an empty or zero value leaves its clause out; nothing at all gives ""', ZoneSuggester::madeWith(['seed_min' => ['dense' => 30, 'middle' => 45, 'rural' => 90], 'county_split' => 90])
+       === 'seeds at least 30 minutes apart (dense), 45 minutes apart (middle), 90 minutes apart (rural); a county stays whole unless its towns are more than 90 minutes apart.'
+    && ZoneSuggester::madeWith(['seed_min' => [], 'county_split' => 90]) === 'a county stays whole unless its towns are more than 90 minutes apart.'
+    && ZoneSuggester::madeWith(['seed_min' => ['dense' => 30, 'middle' => 0, 'rural' => ''], 'county_split' => 0]) === 'seeds at least 30 minutes apart (dense).'
+    && ZoneSuggester::madeWith([]) === '' && ZoneSuggester::madeWith(['seed_min' => 'x', 'county_split' => null]) === '');
+$t('…a version with its settings: the page says them', (function () use ($db, $root): bool { $src = (string) file_get_contents("$root/website/admin/cluster-tools.php"); return str_contains($src, 'ZoneSuggester::madeWith(') && !str_contains($src, 'Made with: seeds at least <?='); })());
+$denied = ''; try { ZoneSuggester::askAgain($db, 9, 'Pat', [false, 'Only the Executive can ask again']); } catch (InvalidArgumentException $x) { $denied = $x->getMessage(); }
+$t('…askAgain() under can(): refused with its reason, nothing opened', $denied === 'Only the Executive can ask again' && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 1, $denied);
+$msg = ZoneSuggester::askAgain($db, 9, 'Pat', [true, '']);
+$pm2 = array_values(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk));
+$n3 = ZoneSuggester::naming($db, $s3);
+$t('…askAgain(): one new Project Manager task on the stuck ticket, the naming row follows it, shown as open (stuck, not done)', count($pm2) === 2 && $pm2[1]['agent'] === 'Project Manager' && str_starts_with($pm2[1]['task'], ZoneSuggester::STUCK_WORDS)
+    && str_contains($pm2[1]['task'], 'asked again by Pat') && mb_strlen($pm2[1]['task']) <= 400 && $n3['task_id'] === $pm2[1]['id'] && $n3['stuck'] === true && $n3['stuck_done'] === false && str_contains($msg, 'task #' . $pm2[1]['id']), [$msg, $pm2, $n3]);
+$html = $shot('6b. Asked the Project Manager again: its task is open', true);
+$t('r3e design: …6b, asked again: the stuck line still grouped, with its Show each, the fold never inside a <p>', str_contains($html, 'asks for the names there') && str_contains($html, '<summary>Show each (' . count($n3['refused']) . ')</summary>')
+    && preg_match('~<p[^>]*>(?:(?!</p>).)*<details class="ct-each~s', $html) !== 1, mb_substr(strip_tags($html), 0, 900));
+$t('…Admin Zones: the step open, no Ask again button while it is', str_contains($html, 'asks for the names there') && !str_contains($html, 'c_zs_names_ask') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
+$again = ''; try { ZoneSuggester::askAgain($db, 9, 'Pat', [true, '']); } catch (InvalidArgumentException $x) { $again = $x->getMessage(); }
+$t('…askAgain() while that task is open: refused, nothing opened', str_starts_with($again, 'Nothing to ask again') && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 2, $again);
+$db->prepare("UPDATE support_tasks SET status = 'Done', evidence = 'Asked; no names yet.' WHERE id = ?")->execute([$pm2[1]['id']]);
+ZoneSuggester::onTaskDone($db, $pm2[1]['id']);
+$n3 = ZoneSuggester::naming($db, $s3);
+$t('…that task done with no name: stuck and done again, no loop (no task opened by itself)', $n3['stuck_done'] === true && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 2, $n3);
+// Release & QA 1384: a person's own further task on the stuck ticket (not opened by the code) is tracked: the names it brings are read
+$db->prepare("INSERT INTO support_tasks (ticket_id, task, status, evidence) VALUES (?, 'Names from the Editorial Director', 'Done', ?)")->execute([$stk, "From the Editorial Director:\nalbuquerque-nm = Sandia Country\ngallup-nm = Red Rock Country"]);
+$own = (int) $db->lastInsertId();
+$db->prepare("INSERT INTO support_tasks (ticket_id, task, status, evidence) VALUES (?, 'Unrelated', 'Done', 'gallup-nm = Elsewhere')")->execute([SupportIntake::$ids['zone-guard-9-v1']]);
+ZoneSuggester::onTaskDone($db, (int) $db->lastInsertId());
+$t('…a done task on another ticket is never taken for the names', ZoneSuggester::naming($db, $s3)['task_id'] === $pm2[1]['id']);
+ZoneSuggester::onTaskDone($db, $own);
+$pm[0]['id'] = $own;
 $n3 = ZoneSuggester::naming($db, $s3);
 $g3n = SupportQueue::$calls[count(SupportQueue::$calls) - 1];
 $t('…the names the Project Manager\'s step brings are picked up: checked, kept, and the Guard task on them opened', $n3['names'] === ['albuquerque-nm' => 'Sandia Country', 'gallup-nm' => 'Red Rock Country'] && $n3['stuck'] === false
@@ -632,6 +728,33 @@ $t('the Guard refused every name: written_at set, backup [], no zone renamed', $
 $html = $shot('7. The Guard held every name back: nothing to undo', true);
 $t('…its written count is the backup\'s rows: 0 (CTO 1404)', $n3['written'] === 0, $n3);
 $t('…Admin Zones: no "Undo the names", says the zones keep their working names', !str_contains($html, 'c_zs_names_undo') && str_contains($html, 'No name was written: the Guard held every one back; the zones keep their working names.') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
+
+// ---- r3e (the CTO's 1411 (2)): the words follow the counts: a named zone retired before the names were written isn't "the Guard held every one back"
+$db->prepare("UPDATE zone_naming SET names = ?, refused = '[]', written_at = NULL, backup = NULL, undone_at = NULL WHERE snapshot_id = ?")->execute([json_encode(['albuquerque-nm' => 'Sandia Country']), $s3]);
+$db->prepare("UPDATE support_tasks SET evidence = 'Checked.' WHERE id = ?")->execute([$g3n['id']]);
+$db->exec("UPDATE geo_hubs SET status = 'retired' WHERE role = 'zone' AND slug = 'albuquerque-nm'");
+$geo3 = $geo();
+ZoneSuggester::onTaskDone($db, $g3n['id']);
+$n3 = ZoneSuggester::naming($db, $s3);
+$html = $shot('7b. The named zone was retired before the names were written', true);
+$t('r3e: the named zone retired since: nothing written, counted as retired (1), none held by the Guard', $n3['written'] === 0 && $n3['retired'] === 1 && $n3['guard_held'] === 0 && $geo() === $geo3, $n3);
+$t('…Admin Zones says so, never "the Guard held every one back", and no Undo', str_contains($html, 'No name was written: the named zone was retired before the names were written; the zones keep their working names.') && !str_contains($html, 'held every one back')
+    && !str_contains($html, 'c_zs_names_undo') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 700));
+$db->prepare("UPDATE zone_naming SET names = ?, refused = '[]', written_at = NULL, backup = NULL, undone_at = NULL WHERE snapshot_id = ?")->execute([json_encode(['albuquerque-nm' => 'Sandia Country', 'gallup-nm' => 'Red Rock Country']), $s3]);
+$db->prepare("UPDATE support_tasks SET evidence = ? WHERE id = ?")->execute(["- refuse gallup-nm: held", $g3n['id']]);
+ZoneSuggester::onTaskDone($db, $g3n['id']);
+$html = $shot('7c. One held back by the Guard, the other zone retired', true);
+$t('…one held by the Guard and the other retired: both told', str_contains($html, 'No name was written: the Guard held one back and the named zone was retired before the names were written;') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 700));
+$db->exec("UPDATE geo_hubs SET status = 'live' WHERE role = 'zone' AND slug = 'albuquerque-nm'");
+$db->prepare("UPDATE zone_naming SET names = ?, refused = '[]', written_at = NULL, backup = NULL, undone_at = NULL WHERE snapshot_id = ?")->execute([json_encode(['albuquerque-nm' => 'Sandia Country', 'gallup-nm' => 'Red Rock Country']), $s3]);
+$db->exec("UPDATE geo_hubs SET status = 'retired' WHERE role = 'zone' AND slug = 'gallup-nm'");
+$db->prepare("UPDATE support_tasks SET evidence = 'Checked.' WHERE id = ?")->execute([$g3n['id']]);
+ZoneSuggester::onTaskDone($db, $g3n['id']);
+$n3 = ZoneSuggester::naming($db, $s3);
+$html = $shot('7d. One written, the other zone retired', true);
+$t('…one written and one retired: Undo for the one, and the retired one told', $n3['written'] === 1 && $n3['retired'] === 1 && str_contains($html, 'c_zs_names_undo') && str_contains($html, 'One named zone was retired before the names were written: its name wasn\'t used.'), mb_substr(strip_tags($html), 0, 700));
+ZoneSuggester::undoNames($db, 9, 'test', [true, '']);
+$db->exec("UPDATE geo_hubs SET status = 'live' WHERE role = 'zone' AND slug = 'gallup-nm'");
 
 // ---- the sweep (CTO move 1372 (a)): a placeholder left at task_id 0 is taken back after PLACEHOLDER_MINUTES, and its task opens again
 $old = gmdate('Y-m-d H:i:s', time() - (ZoneSuggester::PLACEHOLDER_MINUTES + 5) * 60);
