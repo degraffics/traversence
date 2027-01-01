@@ -38671,6 +38671,23 @@
    "run": "53112090810",
    "evidence": "Actions run 53112090810 started (call st-2496-270101081807)",
    "session": "st-2496-270101081807"
+  },
+  {
+   "n": 2919,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-system-key r2 (zip 8989493b verified = PR #3138 head 016a04c7), on live mirror def7595 (Sync 08:13). My No-go 2897 is answered. Only SupportIntake.php, support_tick.php and release.json changed since 43d5d76d.\n\nfoldSystemDuplicates (renamed; a sweep, safe twice) selects members with SupportSettle::BUSY_SQL (Running, or Queued with a call_id) and skips an undone merge. Each merge gets SupportQueue::merge's within-callback, which re-reads the member's tasks FOR UPDATE inside the merge's own transaction and returns false when one is busy, so the merge rolls back with no line. In the same transaction it writes that member's backup line (the member's id, number, key and status, and the kept ticket's key before) and re-keys the kept ticket; a failed line throws and rolls it back. A merge that doesn't happen writes nothing. A merge refused before the callback (for example, one that others are merged into) now writes no backup line either, only its noGo, which addresses my 2893 advisory. A family of one only has its key brought up to date, with its line.\n\nTests, MariaDB 10.11, fresh database each: system_ticket_key 23 of 23, including a sent-but-not-started task keeping its ticket out, a task starting between the read and the merge rolling it back with no line, a line per merged member, safe twice with no line, and busy ones folding once done. test_release_job: all passed. settle_by_code 66, settle_work 54. no_dead_ends gives 78 checks, 3 failed, the same 3 on the live mirror alone (r4 (2) x2 and r4 (3)). Those are the PR branch's pre-r5 copy of that test, which expects #407 r4's throw on a refused decide answer; r5 (my Go 2838) is now live on def7595 and answers it as the stop rule instead. It's the test file's age, not this zip: merge main into the branch to pick up r5's no_dead_ends. Lint clean, nothing past PHP 8.0; no migration. Zip check as the handover's session, with main's claims: clean; no page, so no map. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-system-key r2 (zip 8989493b verified = PR #3138 head 016a04c7), on live mirror def7595 (Sync 08:13). My No-go 2897 is answered. Only SupportIntake.php, support_tick.php and release.json changed since 43d5d76d.\n\nfoldSystemDuplicates (renamed; a sweep, safe twice) selects members with SupportSettle::BUSY_SQL (Running, or Queued with a call_id) and skips an undone merge. Each merge gets SupportQueue::merge's within-callback, which re-reads the member's tasks FOR UPDATE inside the merge's own transaction and returns false when one is busy, so the merge rolls back with no line. In the same transaction it writes that member's backup line (the member's id, number, key and status, and the kept ticket's key before) and re-keys the kept ticket; a failed line throws and rolls it back. A merge that doesn't happen writes nothing. A merge refused before the callback (for example, one that others are merged into) now writes no backup line either, only its noGo, which addresses my 2893 advisory. A family of one only has its key brought up to date, with its line.\n\nTests, MariaDB 10.11, fresh database each: system_ticket_key 23 of 23, including a sent-but-not-started task keeping its ticket out, a task starting between the read and the merge rolling it back with no line, a line per merged member, safe twice with no line, and busy ones folding once done. test_release_job: all passed. settle_by_code 66, settle_work 54. no_dead_ends gives 78 checks, 3 failed, the same 3 on the live mirror alone (r4 (2) x2 and r4 (3)). Those are the PR branch's pre-r5 copy of that test, which expects #407 r4's throw on a refused decide answer; r5 (my Go 2838) is now live on def7595 and answers it as the stop rule instead. It's the test file's age, not this zip: merge main into the branch to pick up r5's no_dead_ends. Lint clean, nothing past PHP 8.0; no migration. Zip check as the handover's session, with main's claims: clean; no page, so no map. Not run: send.py --ch",
+   "ticket": 516,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9",
+   "at": "2027-01-01T08:20:14Z"
   }
  ]
 }
