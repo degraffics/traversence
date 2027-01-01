@@ -47,7 +47,7 @@ try {
     $ok('...and count as under way while their starts are unconfirmed (no burst overshoots)', $R::inFlight($pdo) === 6, $R::inFlight($pdo));
     $t7 = $task($ids[7]);
     $ok('the 7th is held: Queued, no call, not sent', $t7['status'] === 'Queued' && (string) $t7['call_id'] === '' && !in_array($ids[7], $sent, true), $t7);
-    $ok('...its step says so in plain words', strpos((string) $t7['next_step'], $R::PLACE . ': 6 tasks run at once and 6 are running now; it starts by itself') === 0 && strpos((string) $t7['next_step'], 'move 1398') !== false, $t7['next_step']);
+    $ok('...its step says so in plain words', strpos((string) $t7['next_step'], $R::PLACE . ': 6 tickets are worked at once, each start to finish, and all 6 places are held; it is ticket 1 of 1 in line; it starts by itself') === 0 && strpos((string) $t7['next_step'], 'move 4747') !== false, $t7['next_step']);
     $ok('...and it is never "waiting for …", so startReady picks it up again', strpos((string) $t7['next_step'], 'waiting for ') !== 0);
     foreach (array_slice(array_values($ids), 0, 6) as $id) $start($id);
     $ok('confirmed starts are Running and still six', $R::inFlight($pdo) === 6 && $task($ids[1])['status'] === 'Running', $R::inFlight($pdo));
@@ -79,13 +79,17 @@ try {
     $R::onCannot($pdo, $ids[2], 'it needs the live site', 'test');   // a stop: its one retry takes its own place back first (the stop rule)
     $ok('a stopped run that retries takes its place back (still six, nothing else started)', $R::inFlight($pdo) === 6 && count($sent) === 8 && end($sent) === $ids[2], [$sent, $R::inFlight($pdo)]);
     $start($ids[2]);
-    $R::onCannot($pdo, $ids[2], 'it still needs the live site', 'test');   // its second stop: No-go with its question, its place free
+    $R::onCannot($pdo, $ids[2], 'it still needs the live site', 'test');   // its second stop: No-go with its question
+    // sm-queue-six-tickets (#407 move 4747): its question's decide task runs on the ticket's own place (no_dead_ends.php tests it); set aside, the ticket has nothing to run and lets its place go
+    $ok('its second stop keeps its ticket\'s place for the question\'s decide task (nothing else started)', $task($ids[2])['status'] === 'No-go' && $R::placesHeld($pdo) === 6 && !in_array($c1, $sent, true), [$task($ids[2])['status'], $sent]);
+    $aside(); $R::parkIfIdle($pdo, $tk[2], 'test: its decide task set aside');
     $ok('its second stop frees the place: the Critical one starts first, the Routine one stays in line', $task($ids[2])['status'] === 'No-go' && in_array($c1, $sent, true) && !in_array($l1, $sent, true) && $R::inFlight($pdo) === 6, [$task($ids[2])['status'], $sent]);
-    $ok('startReady reads the queue\'s order', strpos($src, "ORDER BY k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT \" . (int) \$limit)->fetchAll(PDO::FETCH_COLUMN);\n        \$n = 0;") !== false);
+    $ok('startReady reads the queue\'s order (the tickets holding a place first, sm-queue-six-tickets)', strpos($src, "ORDER BY k.run_place IS NULL, k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT \" . (int) \$limit)->fetchAll(PDO::FETCH_COLUMN);\n        \$n = 0;") !== false);
     $start($c1);
 
     // 5. R36: while the plan is out, a run the AI budget can't cover is held, not sent and not stopped
     $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW() WHERE id IN (" . $ids[3] . ',' . $ids[4] . ")");   // two places free (done elsewhere)
+    $pdo->exec('UPDATE support_tickets SET run_place = NULL WHERE id IN (' . $tk[3] . ',' . $tk[4] . ')');   // sm-queue-six-tickets: their tickets let their places go where they were done (a release inside that transaction: its walk is this test's freed)
     $was = UsageMeter::planOut($pdo);
     require_once $app . '/lib/SearchIndex.php';
     SearchIndex::setState($pdo, UsageMeter::PLAN_POOL, json_encode(['out' => true, 'until' => time() + 3600, 'why' => 'test: the plan is out']));
@@ -97,7 +101,7 @@ try {
     $pdo->prepare('DELETE FROM search_index_state WHERE k = ?')->execute([BatchRun::HOLD]);
     SearchIndex::setState($pdo, UsageMeter::PLAN_POOL, json_encode(['out' => false]));
     $R::freed($pdo);
-    $ok('the plan back: the next event fills the two free places, in the queue\'s order, and no more', count($sent) === $sentBefore + 2 && $R::inFlight($pdo) === 6, [$sent, $R::inFlight($pdo)]);
+    $ok('the plan back: the next event fills the two free places, in the queue\'s order, and no more', count($sent) === $sentBefore + 2 && $R::placesHeld($pdo) === 6, [$sent, $R::placesHeld($pdo)]);
 
     // 5b. Release & QA (move 1413): while paused with a list, codeReady never picks a test ticket's task again (it starts nothing there)
     $put(['why' => 'test pause', 'since' => '2026-12-23T15:40:00Z', 'allow' => [$tk[1]], 'together' => true]);
@@ -112,7 +116,7 @@ try {
     // 6. a full stop still holds everything, and its event starts nothing
     $put(['why' => 'test full stop', 'since' => '2026-12-23T15:40:00Z']);
     $f = $mk('Under a full stop'); $f1 = $add($f, 'Find the answer under a full stop');
-    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW() WHERE id = " . $ids[5]);
+    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW() WHERE id = " . $ids[5]); $pdo->exec('UPDATE support_tickets SET run_place = NULL WHERE id = ' . $tk[5]);
     $sentBefore = count($sent);
     $R::onTask($pdo, $f1); $R::freed($pdo);
     $ok('a full stop: nothing starts, the task waits with the pause\'s reason', count($sent) === $sentBefore && $task($f1)['status'] === 'Queued' && strpos((string) $task($f1)['next_step'], 'Queued: the support queue is paused: test full stop.') === 0, [$task($f1), $sent]);

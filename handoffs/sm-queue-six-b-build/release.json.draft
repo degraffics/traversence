@@ -1,0 +1,53 @@
+{
+  "title": "Release B: the support queue works 6 tickets at once, each start to finish (the ticket-held place)",
+  "ticket": 644,
+  "why": "Support #644 (key sm-queue-six-tickets), Release B of the CTO ruling (moves 4747, 4750, 4758) on Jason's direction (move 4735: \"6 tickets at a time should allow for those tickets to be processed completely start to finish and as one is completed the next is pickup by the queue\"); expedited machinery fix (0184 §8), every stage kept. The cap counted TASKS (inFlight), so a freed place went to whatever task was first and 341 tickets sat in Diagnosing with none held to finish. Built to the approved design handoffs/sm-queue-six-tickets-B.md revision 2 (PR #3185, head 2e11dca9; Release & QA Go move 4840). (1) support_tickets.run_place DATETIME NULL (add-only, guarded); placesHeld counts tickets holding one (open, not merged, not a system Alert); inFlight stays as a report. (2) inPlace grants the place only at the paid door, after the AI cap (aiHeld), under the cap lock: restricted tickets never get one; an Alert starts without one (4758); a holder runs one paid task at a time; a full house waits in line (PLACE: 'ticket N of M in line'); a free place goes to freed's pick or the first in line, else the walk starts from the head. (3) SupportRun::release lets it go on Resolved, Closed, Escalated, Pending (SupportQueue::after) and merge (after its commit), and parkIfIdle when nothing of the ticket is at work or ready (block's stop, waiting, noRunner, a build confirmed at Batch, and applyActions' end after a run ended with no question); inside a transaction the walk is owed ($freeOwed). The sweep's backstop (idleHolders, 90 minutes) releases a missed one in words naming the session manager, counted in the ControlLog. (5) nextInLine: the line's SQL, code's own Diagnostic and Confirm never in it; freed: holders first (never stopped by a full house, R&Q 4840), then the walk, never writing run_place. (8) once, keyed on site_release_settings 'support_run_place_s8': tickets at work keep places (none killed), other ready paid tasks wait in line. FAQ 180-work-queue/0115 rewritten for tickets.",
+  "proposals": "",
+  "switch": "",
+  "changes": [
+    {
+      "what": "At most 6 tickets are worked at once; each keeps its place until it is Resolved, Closed, Escalated, Pending or merged, and its tasks run one at a time",
+      "where": "Support queue"
+    },
+    {
+      "what": "A ticket's thread says 'Holds one of the 6 places' when it takes one and 'Its place is free (…)' when it lets it go",
+      "where": "The ticket's thread"
+    },
+    {
+      "what": "A waiting task says it is in line for a free place, that 6 tickets are worked at once, and which ticket in line it is",
+      "where": "The ticket's tasks"
+    },
+    {
+      "what": "A freed place goes to the next ticket in the queue's order at once; the site's own checks and system Alerts never wait for one",
+      "where": "Support queue"
+    },
+    {
+      "what": "A place held 90 minutes with nothing running is freed by the 5-minute check, with a line naming the session manager",
+      "where": "The ticket's thread, Control log"
+    }
+  ],
+  "done_when": [
+    {
+      "test": "tools/support-step5-tests/run_place.php",
+      "what": "the ruling's §9 (a)-(j) and the No-go's (k)-(q): 6 tickets' 3-task chains to the end never pass 6 places and every task is sent while its ticket holds its place; a 7th waits in line and takes the freed place on that event (no sweep); Resolved, Pending, Escalated, merge and a close each free at once; a build confirmed at Batch holds none; the backstop; an Alert takes none; two connections grant once; the one-time step and its marker; code's $0 work, AI-held builds and restricted tickets never take one; the walk from the head; a refused send gives it back; a release inside a transaction"
+    }
+  ],
+  "map": "handoffs/644-sm-queue-six-b-map.json",
+  "scope": [
+    "app/lib/SupportRun.php",
+    "app/lib/SupportQueue.php",
+    "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md"
+  ],
+  "tests": [
+    "tools/support-step5-tests/run_place.php",
+    "tools/support-step5-tests/run_cap.php",
+    "tools/support-step5-tests/build_place.php",
+    "tools/support-step5-tests/no_dead_ends.php",
+    "tools/support-step5-tests/settle_by_code.php"
+  ],
+  "evidence": "EVIDENCE",
+  "data_reason": "tickets worked before the ticket-held place (#407 move 4747 §8): once, keyed on the site_release_settings row support_run_place_s8, each open ticket with a task at work gets support_tickets.run_place (the new add-only column) = that task's start, and each other ready paid task of a ticket with no place gets next_step 'Queued: in line for a free place: …' (UPDATE support_tasks). Safe twice (the marker, run_place IS NULL and the next_step guards); nothing deleted; backup and Undo are the release's own (DbCopies): dropping the column's values undoes the places, and the PLACE line is re-written by the next event of each task.",
+  "tier4_roles": [
+    "cto"
+  ]
+}

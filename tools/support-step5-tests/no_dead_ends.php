@@ -47,6 +47,9 @@ $calls = []; $r = $stop($ta);
 $ok('a second stop is not run again: ONE question to the Project Manager, its why kept, no task made but its one decide task', $task($ta)['status'] === 'No-go' && strpos((string) $task($ta)['next_step'], 'No-go: a test stop') === 0 && strpos((string) $task($ta)['next_step'], ' · Question to Project Manager: ') !== false && (int) $pdo->query('SELECT COUNT(*) FROM support_tasks')->fetchColumn() === $n0 + 1 && $byText('Resolve task #' . $ta . ':%') === null && $byText(SupportRun::DECIDE_STOP_PREFIX . $ta . ':%') !== null && !array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === $ta), [$r, $task($ta)]);
 $ok('the question is applied through the one applier, with a thread line', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $a AND body LIKE 'Applied (code, the system): question: task #$ta stops:%'")->fetchColumn() === 1);
 // 3. the owner's answer is its Run: it runs again with its one retry afresh
+// sm-queue-six-tickets (#407 move 4747 §2): a ticket holding its place runs one paid task at a time, so its decide task (tested in §13) is set aside first
+$aside = fn (int $k) => $pdo->exec("UPDATE support_tasks SET status = 'Withdrawn', call_id = '', next_step = 'Withdrawn: set aside by no_dead_ends.php (one paid task at a time per ticket)' WHERE ticket_id = $k AND action = 'decide' AND status IN ('Queued', 'Running')");
+$aside($a);
 $calls = []; SupportRun::rerun($pdo, $ta, $a);
 $ok('the owner\'s Run sends it again (Queued until its start is confirmed), its retry afresh', $task($ta)['status'] === 'Queued' && (int) $task($ta)['tries'] === 0 && count($calls) === 1, [$task($ta), $calls]);
 SupportRun::watchdog($pdo);
@@ -65,7 +68,7 @@ $ok('the watchdog has a No-go that asks nothing ask its one question (no task ma
 // 5b. a chain made before A2: its resolving task's answer still runs the stopped task again
 $pdo->exec("UPDATE support_tasks SET next_step = 'No-go: old · " . SupportRun::WAITING . " (Project Manager)' WHERE id = $tc");
 $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), ?, 'decide', 'Project Manager', 'Done', UTC_TIMESTAMP(), 'Run it again with the scope named')")->execute([$c, 'Resolve task #' . $tc . ': Old task stopped']);
-$calls = []; SupportRun::watchdog($pdo);
+$aside($c); $calls = []; SupportRun::watchdog($pdo);
 $ok('a resolving task made before A2, done: the stopped task runs again with its answer', $task($tc)['status'] === 'Queued' && count($calls) === 1 && strpos((string) ($calls[0]['brief'] ?? ''), 'after task #') !== false, [$task($tc), $calls]);
 // 6. a wait past its limit is a timeout: once more, then one question
 $d = $mk('Waiting'); $td = $S::addTask($pdo, $d, 'Release it', 'release', 'Build & QA Sessions', 'test');
@@ -299,7 +302,7 @@ $ok('r5: its retry\'s brief says why it was refused and gives the exact shape, o
 $ok('r5: a first brief gives the shape too, with no refusal named', strpos(SupportRun::decideCodes($dq), SupportRun::DECIDE_SHAPE) !== false && strpos(SupportRun::decideCodes($dq), 'refused') === false && SupportRun::decideCodes($task($tq1)) === '');
 // the cap: the second refusal is no further hand-off; its place frees and the next in line starts in it
 $pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$dqid]);
-SupportRun::$capSeam = SupportRun::inFlight($pdo); [$q2, $tq2] = $diagStop('Refused two: waits for a place'); $dw2 = $decides($q2)[0];
+SupportRun::$capSeam = SupportRun::placesHeld($pdo); [$q2, $tq2] = $diagStop('Refused two: waits for a place'); $dw2 = $decides($q2)[0];
 $ok('r5: with every place taken, the next decide task waits in line (PLACE)', $dw2['status'] === 'Queued' && (string) $dw2['call_id'] === '' && strpos((string) $dw2['next_step'], SupportRun::PLACE) === 0, $dw2);
 $calls = []; $fl1 = SupportRun::inFlight($pdo); $n1 = count($decides($q1));
 $thrown = ''; try { $result($dqid, [['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'the same as the other one']]); } catch (Throwable $x) { $thrown = $x->getMessage(); }
@@ -308,7 +311,7 @@ $ok('r5 (cap): a second refusal is not asked again: the decide task is No-go wit
 $ok('r5 (cap): its thread says no further hand-off, and the Escalated watchdog asks its open question once', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $q1 AND body LIKE '%it closed the ticket without naming the ticket it duplicates. It was asked once more already, so there is no further hand-off: the ticket is escalated.'")->fetchColumn() === 1 && $S::questionOpen($pdo, $k2)
     && SupportRun::watchdog($pdo) >= 0 && SupportRun::watchdog($pdo) >= 0 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $q1 AND task LIKE 'Answer the escalation%'")->fetchColumn() === 1);
 $dw2n = $task((int) $dw2['id']);
-$ok('r5 (places): the freed place starts the next in line at once, and the count never passes the cap', (string) $dw2n['call_id'] !== '' && array_filter($calls, fn ($p) => (int) $p['task'] === (int) $dw2['id']) && SupportRun::inFlight($pdo) <= SupportRun::$capSeam && SupportRun::inFlight($pdo) === $fl1, [$dw2n, SupportRun::inFlight($pdo), $fl1]);
+$ok('r5 (places): the freed place starts the next in line at once, and the count never passes the cap', (string) $dw2n['call_id'] !== '' && array_filter($calls, fn ($p) => (int) $p['task'] === (int) $dw2['id']) && SupportRun::placesHeld($pdo) <= SupportRun::$capSeam && SupportRun::inFlight($pdo) === $fl1, [$dw2n, SupportRun::inFlight($pdo), $fl1, SupportRun::placesHeld($pdo)]);
 SupportRun::$capSeam = 1000;
 // move 2779 (1): a reason that names its ticket or decision is its cite; a task's number is not
 $dc = SupportRun::decideCite([['type' => 'move', 'event' => 'closed_duplicate', 'reason' => 'same request as TRV-20270101-00012, opened first']]);
@@ -448,7 +451,7 @@ $ok('q5: an escalate answer moves the ticket and withdraws the stopped task by i
     && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $s2 AND body LIKE 'The stopped task is withdrawn: the Project Manager%'")->fetchColumn() === 1, [$w13, $task($ts2), $S::ticket($pdo, $s2)['status']]);
 // code answers it first where it can: the stopped task was run again by its owner before the decide task's turn
 $s3 = $inStatus('Stopped reply', 'Resolving'); $ts3 = $S::addTask($pdo, $s3, 'Draft the answer', 'task', 'Build & QA Sessions', 'test');
-SupportRun::$capSeam = 0; $stop($ts3); $stop($ts3); SupportRun::$capSeam = 1000; $sd3 = $sdec($ts3);
+SupportRun::$capSeam = 0; $pdo->exec("UPDATE support_tickets SET run_place = NULL WHERE id = $s3"); $stop($ts3); $stop($ts3); SupportRun::$capSeam = 1000; $sd3 = $sdec($ts3);   // sm-queue-six-tickets: no place free and none held by it, so its decide task waits in line
 $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn', next_step = 'Withdrawn by its owner' WHERE id = ?")->execute([$ts3]);
 $calls = []; $w13 = SupportRun::onTask($pdo, (int) $sd3[0]['id']);
 $ok('q6: a decide task whose stopped task no longer waits is answered by code at $0: Done, nothing sent', count($sd3) === 1 && $task((int) $sd3[0]['id'])['status'] === 'Done' && strpos((string) $task((int) $sd3[0]['id'])['evidence'], 'Checked by code: the stopped task no longer waits on this question') === 0 && !array_filter($calls, fn ($p) => (int) $p['task'] === (int) $sd3[0]['id']), [$w13, $task((int) $sd3[0]['id'])]);
