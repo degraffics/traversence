@@ -1,0 +1,26 @@
+{
+ "id": "20270101T165404Z-c46458",
+ "session": "session_01CXLi5jou7Tv9p4UymAt3xu",
+ "at": "2027-01-01T16:54:04Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "564",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a",
+  "--role",
+  "Release & QA",
+  "--note",
+  "Build Go, PR #3174 head 06694b9: zip sha256 matches; release.json ticket 564; 2 files, each differs from live Sync 16:12 d92b391 and is that live copy plus only the stated change (no drops, R3); php -l clean, nothing past PHP 8.0 added (R37). Journeys::remove's two callers: admin/journeys.php (now bare; its own publish check kept) and user/journeys/index.php (already 3-arg, unchanged; a non-owner still refused, a missing id now 'That journey is gone.'); Workflow.php loads Access, so canMove inside remove works on the member page. Re-run here on MariaDB 10.11 over the mirror: journeys-remove-564-db 10/10 (live 5/10), journeys-card-564-paths 6/6 (live 0/6), staffcan-pages-555-db 38/38, 555-paths 17/17 (live 16/17; its update swaps the caller-flag pin for canMove inside remove and no staffChecked: stronger, not weaker), 555-post 15/15 on the bench with this build."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jou7Tv9p4UymAt3xu"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jou7Tv9p4UymAt3xu)"
+}
