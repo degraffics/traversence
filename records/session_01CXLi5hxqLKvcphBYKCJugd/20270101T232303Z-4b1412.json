@@ -1,0 +1,28 @@
+{
+ "id": "20270101T232303Z-4b1412",
+ "session": "session_01CXLi5hxqLKvcphBYKCJugd",
+ "at": "2027-01-01T23:23:03Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "03bf005ffe1b595a61ededb84a04000acadec2fd8effbcca91533bb542844aac",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5hxqLKvcphBYKCJugd",
+  "--note",
+  "Build Go. sha256 matches PR #3186 zip; zip == handoffs/sm-queue-six-b-build. Diff vs mirror ee76377 (unchanged since build): SupportRun -24/+248, SupportQueue -0/+47, FAQ 0115 -4/+4; the 24 removed lines are all replaced in place (inFlight->placesHeld, handOff returns kept); zipcheck.py clean, no drops; Release A (#974) foldAlertTickets/alertMove byte-identical. PHP 8.0: php -l clean, no 8.1+ syntax. Migration: run_place added through information_schema guard + addOnly, no DELIMITER/procedure, §8 keyed on support_run_place_s8 marker in one transaction (run_place (j)(q) prove safe twice and a failed step leaves no marker). MariaDB 10.11, tools/test-db.json, live vs build one file at a time: run_place build 49/49 (live 17 FAIL), run_cap 23/23, build_place 23/23, no_dead_ends 152/152, settle_by_code 71/71; all 96 step5 files: build equal to live or better everywhere; build_job_retry/finish/-test fail one check now and then on both sides (3 reruns, same-second call id), pre-existing. The 7 updated tests: each old assertion kept behind method_exists or replaced by a stricter one for the ticket unit (queue_turn still asserts exactly one send; sweep_starve now needs the backstop at HOLD_IDLE_MIN for a missed event, as designed); none weakened. Fixes checked by reverting each: r5h COALESCE (r5h FAIL without it), r5f sibling skip (r5f +1 FAIL), Escalated words (build_job_retry FAIL); answeredBy's own-ruling fix is sound but untested: founder_wait passes without it because the escalation's answer always runs first (follow-up: a case where the Brief's task runs first). Alerts: isAlert starts before any grant and placesHeld/nextInLine exclude them; freed's holders pass ignores placesHeld>=cap (R&Q 4840); release() walks in the same request outside a transaction, owed inside. Nits, not blockers: placeStep's Confirm guard lacks r5h's COALESCE (only its PLACE words, the task still starts); FAQ 0115 drops the Batch up-to-a-day / 90-minute lostBuilds sentence."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hxqLKvcphBYKCJugd"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hxqLKvcphBYKCJugd)"
+}
