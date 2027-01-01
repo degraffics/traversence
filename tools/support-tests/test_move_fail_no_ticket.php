@@ -54,6 +54,22 @@ $ok('(3) the Alert ticket shows its own failure instead', $lines($al, 'Alert: su
 // (4) the same failure seen again on the next ping: no second line, no ticket
 $move(['n' => 7001, 'task' => $ta, 'ticket' => $a, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'x', 'session' => 'st-a']);
 $ok('(4) a move already taken is not applied twice, and opens nothing', $tickets() === $before && $lines($a, 'Alert: support move 7001 %') === 1);
+// (6) the data fix: open Alert tickets the old code opened are merged into the ticket their detail names (a chain of them too); Undo of merge restores
+$src = $mk('Real ticket'); $srcNo = (string) $S::ticket($pdo, $src)['ticket_no'];
+SupportIntake::receive('system', ['id' => 'support-move-aaaaaaaaaaaa', 'what' => 'A support move was not applied', 'detail' => 'support move 11 (task #1) on ' . $srcNo . ': refused: x. Next: the Project Manager reads the ticket', 'component' => 'support-queue'], $pdo);
+$a1 = (int) $pdo->query('SELECT MAX(id) FROM support_tickets')->fetchColumn(); $a1No = (string) $S::ticket($pdo, $a1)['ticket_no'];
+SupportIntake::receive('system', ['id' => 'support-move-bbbbbbbbbbbb', 'what' => 'A support move was not applied', 'detail' => 'support move 12 (task #2) on ' . $a1No . ': refused: y', 'component' => 'support-queue'], $pdo);
+$a2 = (int) $pdo->query('SELECT MAX(id) FROM support_tickets')->fetchColumn();
+$ok('(6) two Alert tickets are open before the fold', $a1 !== $a2 && $S::ticket($pdo, $a1)['merged_into'] === null && $S::ticket($pdo, $a2)['merged_into'] === null, [$a1, $a2]);
+$move(['task' => $ta, 'ticket' => $a, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'w', 'session' => 'st-f']);   // any ping's moves run the fold
+$ok('(6) both are merged into the real ticket, the chained one too (never deleted)', (int) $S::ticket($pdo, $a1)['merged_into'] === $src && (int) $S::ticket($pdo, $a2)['merged_into'] === $src && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE id IN ($a1, $a2)")->fetchColumn() === 2, [$S::ticket($pdo, $a1)['merged_into'], $S::ticket($pdo, $a2)['merged_into'], $src]);
+$ok('(6) the real ticket\'s thread says each was merged in', $lines($src, '% merged into this ticket%') === 2);
+$ok('(6) an Alert ticket naming no open ticket stays as it is', $S::ticket($pdo, $al)['merged_into'] === null);
+$ok('(6) Undo of merge brings one back', $S::unmerge($pdo, $a1, 'test', '', 'checking the Undo') === 'Restored.' && $S::ticket($pdo, $a1)['merged_into'] === null);
+// (7) a failed move with no ticket still takes the no-ticket path (SupportIntake::noGo), and opens no ticket
+$before = $tickets();
+SupportRun::fromGit($pdo, json_encode(['moves' => [['n' => 7900, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'v', 'session' => 'st-g']]]));
+$ok('(7) a failed move with no ticket takes noGo (a control log line) and opens no ticket', $tickets() === $before && (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE proc = 'support intake' AND what LIKE 'No-go: support move 7900 %'")->fetchColumn() === 1);
 // (5) the code: alertMove opens no intake ticket
 $src = (string) file_get_contents($app . '/lib/SupportRun.php');
 $i = strpos($src, 'private static function alertMove'); $body = $i === false ? '' : substr($src, $i, (int) strpos($src, "\n    }\n", $i) - $i);
