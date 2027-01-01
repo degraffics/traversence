@@ -34127,6 +34127,23 @@
    "verdict": "nogo",
    "sha": "a629f22d245aa70d97c8074e76a97863d26471df",
    "at": "2027-01-01T06:23:54Z"
+  },
+  {
+   "n": 2582,
+   "task": 2193,
+   "ticket": 198,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: CODE/DOC fix, no data fix or setting. Root cause (#813/#814/#1804): batch job for #808 was not given the two whole files, so the model answered CANNOT; release_job.py is not at fault. PLAN: (1) a Build & QA session (not a batch re-send) edits whole files: releases/support-queue-playbooks.json (issue.r0 at line 587, part 590, tool ref 609; refs at 630 back_to, 667 after, 708, 809, 847; example at 239) and claude-docs/support-queue-playbooks.md (line 51 r0 row; refs at lines 54 and 67), generalising the crawler-only 'assigns only Open hubs' leftover to 'Fix the cause' without dropping steps or ids (R3: extend/replace in place; keep id issue.r0 so refs stay valid). (2) Tests: python3 tools/page-audit/playbook_check.py (must pass) and python3 tools/playbook-tests/test_playbook_check.py; then send.py zip check and release. (3) Follow-up (live ReleaseJob code, not in this repo): a CANNOT answer should ticket the missing files instead of 'not handled'; to be filed as a separate ticket on the live code. Verified by grep that the leftover text is still present at the lines named. Tier 1 stands.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build #808 by whole-file edit of releases/support-queue-playbooks.json and claude-docs/support-queue-playbooks.md, then run tools/page-audit/playbook_check.py and tools/playbook-tests/test_playbook_check.py",
+     "action": "build",
+     "agent": "Build & QA Sessions"
+    }
+   ],
+   "session": "st-2193-270101062126"
   }
  ]
 }
