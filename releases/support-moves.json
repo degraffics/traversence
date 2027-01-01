@@ -45180,6 +45180,23 @@
    "evidence": "Sent and merged by code (release-send): PR #3149 sm-system-key-2.zip (sha256 0f6ec78d4281c473db36aeb3789f01b94aaecc8eb4ce2a7a66dfd20265772ad3): sm-system-key-2.zip is in main (8ea8c1e82, PR #3149), run https://github.com/degraffics/traversence/actions/runs/53126679304.",
    "ticket": 524,
    "at": "2027-01-01T10:45:34Z"
+  },
+  {
+   "n": 3391,
+   "task": 2064,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (read from packet + live mirror traverse-3way-sync/sync-app/lib): the job rel-st2056-270101045108 answered CANNOT because tools/batch/release_job.py's rule is WHOLE files, but app/lib/GaugeTasks.php is 171,542 bytes (~43k tokens) and the packet carried it cut at 30,036 bytes; supportClosed (line 1796) was not even in view, and a whole-file answer of it exceeds the job's 16000 max_tokens. So a resend can never succeed: a structural limit, not a flaky run. The bug task #2056 names is real: GaugeTasks::supportClosed (l.1796-1802) require_onces only SupportRun.php and calls SupportRun::onWork(...'closed'), whose path calls SupportSettle/wakeFollowers (SupportQueue::ensure, l.1504) while SupportRun.php has no require_once of SupportQueue.php (it does so only conditionally at l.537). With only GaugeTasks loaded: Class SupportQueue not found, swallowed by the catch. Fix: in SupportRun::onWork (or wakeFollowers) add if(!class_exists('SupportQueue')) require_once __DIR__.'/SupportQueue.php'; plus a test that loads only GaugeTasks and closes a Work ticket. Not run: no test executed in this diagnose step.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix SupportRun to load SupportQueue.php itself (one line in onWork/wakeFollowers) and add a test that closes a Work ticket with only GaugeTasks loaded (#2056). Build by a session with the live files, not the Batch whole-file job: GaugeTasks.php is 171KB, over the job limit.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2064-270101104257"
   }
  ]
 }
