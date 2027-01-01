@@ -49279,6 +49279,37 @@
    "evidence": "Sent and merged by code (release-send): PR #3163 sm-close-then-done.zip (sha256 acbdbf71f7cd699255eb6fb733561e033d782593a13d30761075bcb7d0e9a530): sm-close-then-done.zip is in main (5ee17c980, PR #3163), run https://github.com/degraffics/traversence/actions/runs/53154324778.",
    "ticket": 575,
    "at": "2027-01-01T14:58:21Z"
+  },
+  {
+   "n": 3688,
+   "task": 2800,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #1080 failed because SupportQueue.php was not in its --files (cause found, #1877). Follow-up tasks #2263 and #2264 then stopped with CANNOT because app/lib/SupportRun.php (onBuildAnswer line 1508, buildFailed 1570, block 592) was not given. Both are input gaps, not design questions; within Tier I, decided here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2263,
+     "reason": "A re-run of #1080 is an input fix, not a code build; the release job cannot do it. It is re-run from TRV-20261218-00007 once #2264 lands."
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix: resend-once step must not resend an identical CANNOT answer; it opens a ticket event naming the missing file; CLI test that fails on old code. Give --files slices of app/lib/SupportRun.php (onBuildAnswer, buildFailed, block, with signatures) and the BatchRun retry path, plus tools/batch/release_job.py.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "ruling",
+     "text": "Build jobs for this ticket must include app/lib/SupportRun.php (onBuildAnswer ~1508, buildFailed ~1570, block ~592) in --files; CANNOT answers name missing files and are not resent identically.",
+     "cite": "task #2263/#2264 No-go lines on this ticket; tools/batch/release_job.py SYSTEM prompt"
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): #2263 withdrawn (an input re-run, not a build). #2264 is re-made with SupportRun.php and the BatchRun retry path in its files. Then #1080 is re-run with a sliced SupportQueue.php."
+    }
+   ],
+   "session": "st-2800-270101145603"
   }
  ]
 }
