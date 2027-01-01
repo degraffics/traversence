@@ -45040,6 +45040,22 @@
    "evidence": "Read packet. Cause: support move 2327 (task #1950, a Diagnostic's decide task on TRV-20261230-00041) was refused because a decide task answers with ONE typed action at most and it sent 2 (rule exercised in tools/support-step5-tests/no_dead_ends.php:295-297; SupportRun::DECIDE_SHAPE). Machinery fault, Tier 1, category Alert / dashboard/support confirmed. Fix: the Project Manager re-records the result of #1950 with one action. The duplicate check (#2044) listed possible duplicates TRV-20261225-00137, 20261226-00099/00100, 20270101-00026/00027 to merge or close against.",
    "actions": [],
    "session": "st-2045-270101103205"
+  },
+  {
+   "n": 3380,
+   "task": 2512,
+   "ticket": 451,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. The open question is task #2044's stop (ADR and duplicate check: ADR Go, duplicate check No-go twice, listing TRV-20261225-00137, TRV-20261226-00099/00100, TRV-20270101-00026/00027). Rerunning gives the same No-go and the check's own text says merge or close as a duplicate, which is not a step a rerun can do. The ADR check is already recorded as open (nothing set; Tier 1). Decision within Tier I: withdraw #2044; the duplicate merge/close and the re-recording of move 2327 are the ticket's Done-when and go on through the remaining tasks (#2045, Related tickets). One action only, since this refusal class is a multi-action refusal.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2044,
+     "reason": "Rerun would repeat the same duplicate No-go; the ADR check is recorded (open, Tier 1) and the merge/close is carried by the Done-when and the remaining tasks (decisions/0184 \u00a71)."
+    }
+   ],
+   "session": "st-2512-270101103747"
   }
  ]
 }
