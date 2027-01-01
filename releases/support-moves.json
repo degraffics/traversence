@@ -30687,6 +30687,27 @@
    "evidence": "Plan: no data fix, setting or code fix. Checked the packet: task #1420 read the source (PlaceCleanup.php:942-950). It raises this alert by design when Re-place run 1 folds town #179 into Albuquerque #111, leaving guides town:93 and town:168. ADR 0164 says code never merges or edits a person's words, so the only step is a person's by-hand comparison at /admin/explore/place_guides, and the Done-when already says that. The CEO's ruling #1768 says it is not a duplicate of 00029..33 (different guide pairs). No files change, so no tests apply. Nothing waits: the merge is done, and Undo of run 1 restores both towns. The ticket stays open until the person's comparison is recorded on it.",
    "actions": [],
    "session": "st-2031-270101041218"
+  },
+  {
+   "n": 2319,
+   "task": 2030,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran tools/workflow-tests/test_support_only_gates.py (14 tests, see run). Done-when is met on main (PR #3034, support_gates.py; queue.py support_only refuses records with pointer). Task #1722 (crawler Open hubs) is the same unrelated task #1614 was; its build failed twice with no release. Withdrawn, not re-run. Follow-up pm-run/pm-task/run-failures stays under Work #2334 (0184 s1).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1722,
+     "reason": "Not this ticket: the crawler/Open hubs task does not match the Done-when, already met on main by PR #3034; re-added after #1614 was withdrawn, build failed twice with no release. Do not re-add."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: Done-when met on main (PR #3034). Task #1722 withdrawn as unrelated (same as #1614). Ticket is closed as duplicate of sm-work-2334 (move 495); remaining pm-run/pm-task/run-failures gap is a follow-up under Work #2334.",
+     "cite": "decisions/0184 s1; support move 495; tools/workflow-tests/test_support_only_gates.py"
+    }
+   ],
+   "session": "st-2030-270101041142"
   }
  ]
 }
