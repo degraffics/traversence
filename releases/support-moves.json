@@ -60482,6 +60482,16 @@
     }
    ],
    "session": "st-3406-270101193306"
+  },
+  {
+   "n": 4505,
+   "task": 2653,
+   "ticket": 547,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: build job rel-st2644-270101094106 (ticket TRV-20270101-00018, task #2644) was given only website/api/support.php; the fix lives in SupportRun::onBuildAnswer / ReleaseJob, not supplied, so the job answered CANNOT per tools/batch/release_job.py's SYSTEM rule ('not enough to build it whole and safe'). The job's packet was wrong, not the machinery. The old behaviour (CANNOT re-sent once, then a System ticket per task) is already fixed live: SupportRun::onBuildAnswer (BUILD_CANNOT branch, support #568) stops the task with its question and does not re-send. Ran php tools/support-step5-tests/build_job_cannot.php $SITE_APP: 13 checks, 0 failed (PASS: CANNOT not re-sent, tries 0, no machinery ticket, no 'failed twice'); tools/releases-tests/test_release_job_cannot.php all ok. This ticket is a leftover of the pre-fix run: its next step is to re-run #2644's task from ticket 00018 with SupportRun.php and ReleaseJob.php in its file list, and to treat the duplicate check (TRV-20261225-00139 etc.) as the remaining item for the Project Manager.",
+   "actions": [],
+   "session": "st-2653-270101193303"
   }
  ]
 }
