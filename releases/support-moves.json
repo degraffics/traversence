@@ -43024,6 +43024,27 @@
    "evidence": "The CTO's Go 3229 and its four conditions sent to the builder; records-fold.yml to take its push token from one step (the records-writer app's token when it exists, GITHUB_TOKEN until then). Founder brief after C is live: (1) remove Administration from the Claude GitHub App (stands) and cut the site PAT to Contents only; (2) the site's own GitHub App and a 'records writer' app in a main-only Actions environment, default workflow permissions read; then 'main by PR' bypassing only those two apps.",
    "key": "sm-records-off-main",
    "at": "2027-01-01T09:55:38Z"
+  },
+  {
+   "n": 3233,
+   "task": 2661,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #1498's result is the proof: both batch answers (research/ai-results/site-build-rel-st1306-261230055111 and -261231055503, stop_reason end_turn) are the one-line 'CANNOT: ...' that tools/batch/release_job.py's SYSTEM prompt allows when it is not given enough. Task #1306 (crawler assigns only Open hubs) was a mis-located cause, withdrawn, its real request already live. So the job declined correctly; packet, release_job.py and Batch lane are not at fault and nothing needs building. The five duplicate candidates are other tickets of the same pattern but none is proven the same job, so no duplicate close. Lane tweak (count a CANNOT as a stated result, not an alert) is new tooling: under R5 it is logged, not built, as it blocks no Launch gate.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided at Tier II: the failed build job was a correct CANNOT on withdrawn task #1306, not a lane fault. No fix and no build. Suggest a change to the batch lane (a CANNOT counts as a stated result, not an alert): logged only, R5 (no tooling unless it blocks a gate).",
+     "cite": "tools/batch/release_job.py SYSTEM prompt (CANNOT line); CLAUDE.md R5; task #1498 result"
+    },
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found: the job answered CANNOT on withdrawn task #1306 (mis-located cause); correct behaviour, no fix needed (task #1498 result)."
+    }
+   ],
+   "session": "st-2661-270101094549"
   }
  ]
 }
