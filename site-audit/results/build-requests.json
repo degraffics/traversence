@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T06:51:09.011Z",
+ "at": "2027-01-01T07:45:43.620Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -7032,43 +7032,6 @@
    "shown": "confirmation",
    "shown_stage": "Confirmation",
    "status": "Delayed",
-   "late": false
-  },
-  {
-   "id": 1061,
-   "at_utc": "2026-12-11T04:00:07Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Anthropic (Claude) stays down",
-   "what": "Alarm: Anthropic (Claude) stays down",
-   "was": "task",
-   "why": "It stays down: open since Dec 11, 03:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Anthropic (Claude) is out of budget (100%). What to do: Raise the cap, or pause it and let the work wait until the month turns Its alarm: https://traversence.com/admin/config/control#cb-alarm-3869. Opened by the system; it closes by itself when the alarm clears an",
-   "source": "The system: an alarm (ops:cap:anthropic)",
-   "owner": "system · System Architect",
-   "release": "claude-alarm-1061.zip",
-   "ticket": "work",
-   "stage": "confirmation",
-   "tier": null,
-   "build_brief": "Cause: ClaudeCalls::evaluate (alarm svc:claude:calls, proc svc:anthropic) runs only after a call, and summary()'s streak counts consecutive 'fail' rows with no age limit, so once calls stop (held/paused, or all refused) the alarm can never re-read and stays open though nothing is calling. Refused 27 in a row also means Anthropic's key/credit is refused: a person's fix at the register, not code (follow-up, outside this release).\n1) app/lib/ClaudeCalls.php::summary: count the streak only over fail rows inside the last RATE_HOURS (add the window to the recent query), so an old streak ages out.\n2) app/lib/ClaudeCalls.php::judge: keep bands; when streak is 0 and calls are 0 return 'none' so evaluate clears.\n3) app/lib/ClaudeCalls.php::evaluate: treat 'none' like 'good' (clear the open alarm with a reason 'No failing calls in the window'); it already clears on good.\n4) app/lib/Operations.php::alarms: call ClaudeCalls::evaluate($pdo) once per run (5-minute control_tick and Pulse read) so the alarm is re-judged without a call (R38: event plus watch).\nTested by the apply session adding tools/ test claude-calls-tests/test_alarm_ages_out.py (streak older than 24h and no calls = band none and alarm cleared; 5 fresh fails = poor; one ok after fails = good). No FAQ change (internal).",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [
-    "Help request: task call 1061-261211144006 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
-   ],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "Still missing: a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
-   "design_due": [],
-   "offered_utc": "2026-12-17T22:00:13Z",
-   "brief_to": "build",
-   "fence": "backend",
-   "shown": "confirmation",
-   "shown_stage": "Confirmation",
-   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -21432,7 +21395,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 40 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 40 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21533,6 +21496,45 @@
      "role": "adr-manager",
      "name": "ADR manager",
      "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2665 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2666,
+   "at_utc": "2027-01-01T07:45:05Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Guides on demand (job) keeps flapping",
+   "what": "Alarm: Guides on demand (job) keeps flapping",
+   "was": "task",
+   "why": "It stays down: open since Jan 1, 07:45 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand (job) failed (Stopped: ran past its 13 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#c",
+   "source": "The system: an alarm (job:guide_ondemand_tick)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2666 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -21979,8 +21981,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 45,
+   "count": 46,
    "last_day": [
+    {
+     "record": 48031,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 07:34 UTC · A fetched batch answer (Jan 1, 06:57 UTC) not applied: no file…"
+    },
     {
      "record": 47999,
      "ticket": 2263,
@@ -22094,12 +22102,6 @@
      "ticket": 2531,
      "kind": "incident",
      "words": "0182: ticket #2531 · task #2531 · 2027-01-01 01:58 UTC · A fetched batch answer (Dec 31, 01:53 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47777,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 01:45 UTC · A fetched batch answer (Jan 1, 01:33 UTC) not applied: no file…"
     }
    ]
   },
@@ -22132,7 +22134,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4263,
+   "agent": 4280,
    "escalation": 0,
    "substitution": 1719,
    "person": 578,
@@ -22246,7 +22248,7 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 218,
+    "agent": 235,
     "escalation": 0,
     "substitution": 0,
     "person": 12,
@@ -22256,7 +22258,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 360,
+    "agent": 361,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22344,7 +22346,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1427,
+    "agent": 1443,
     "escalation": 0,
     "substitution": 1124,
     "person": 327,
@@ -23312,6 +23314,15 @@
    },
    {
     "day": "2027-01-01",
+    "role": "ADR check",
+    "agent": 1,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
     "role": "Accounting Manager",
     "agent": 0,
     "escalation": 0,
@@ -23322,7 +23333,7 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 140,
+    "agent": 156,
     "escalation": 0,
     "substitution": 0,
     "person": 9,
@@ -23536,11 +23547,11 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 394,
+  "planning": 395,
   "briefs_being_completed": 10,
   "building": 3,
   "implementation": 0,
-  "confirmation": 134,
+  "confirmation": 133,
   "stuck": 49,
   "done": 43
  }
