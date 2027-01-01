@@ -35389,6 +35389,16 @@
    "run": "53103766944",
    "evidence": "Actions run 53103766944 started (call st-2316-270101065800)",
    "session": "st-2316-270101065800"
+  },
+  {
+   "n": 2673,
+   "task": 2316,
+   "ticket": 296,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, no data fix or setting). Cause (task #1154): SiteShare::afterMoves (app/lib/SiteShare.php, source support, event record) flags every session 'support_move.py record decision' move on a non-machinery ticket as 'recording the ticket's decision by hand' (stepWords line ~315). But R0 (Sessions mirror the agents, #1136) requires a role session to write start, decision, question and end records on its ticket, so the record is the mandated route, not a step the site should take. The same reasoning already exempts builders' start/result/release/end via SiteShare::isBuild (BUILD_KINDS) in afterMoves. Changes: (1) SiteShare.php: add a role-session record exemption beside isBuild: a record whose role is non-empty and whose kind is decision or question (and start/end for any role) is not flagged, applied in both the support path (event=record) and the queue path (m.record); gate-verdict records (r.gate set) stay flagged because the site's gate code should record those itself, so the gap that remains real is named in a separate ticket, not hidden. (2) Same change for the matching SQL helpers (buildLineSql/buildMoveSql) so counts of the site's share agree. (3) Tests in tools/support-step5-tests/test_site_share.php: add 7b (a Release & QA decision record and a Project Manager question record are not flagged), 7c (a gate verdict record still is flagged), 7d (an empty-role decision is still flagged); keep 7a isBuild. Ran the existing test: php tools/support-step5-tests/test_site_share.php $SITE_APP gives PASS all 40. (4) Ship as one release via send.py with FAQ entry under app/ui/faq/ and 0184 \u00a78 note; then close this and its ~440 repeats by the next afterMoves run (no replays). Nothing changed on the site by this step.",
+   "actions": [],
+   "session": "st-2316-270101065800"
   }
  ]
 }
