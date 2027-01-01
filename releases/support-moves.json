@@ -48869,6 +48869,33 @@
    "verdict": "go",
    "sha": "acbdbf71f7cd699255eb6fb733561e033d782593a13d30761075bcb7d0e9a530",
    "at": "2027-01-01T14:47:25Z"
+  },
+  {
+   "n": 3657,
+   "task": 2803,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet (81-line thread, rulings, tasks 1001/2249/2262/2283) and the mirror: traverse-3way-sync/sync-app/lib/SupportQueue.php already has inbound() (l.1494), reply() (l.1427), escalate() (l.1312), replyEmail(); Scheduler.php has support_tick and mail_sync; no separate support@ reader job found. Task #2283 re-ran #999 with the missing files and got CANNOT twice more (second: plans say no code change belongs in this repo), so the files cause is cleared and a third identical re-run would fail the same way. Machinery ticket TRV-20270101-00096 already covers the failing build job. Duplicates still unverified, none merged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (Tier II, nothing changes on the site yet): do not re-run task #999 or #2283 again; adding files did not fix it, so the packet is not the only cause. Gaps 1 and 2 of task 65 are largely already in the live mirror (SupportQueue::inbound, reply, escalate; support_tick and mail_sync in Scheduler). Next: check each gap against the mirror and live-read, and build only what is actually missing (the support@ reader job, if absent) as its own small release; the build-job failure itself goes on machinery ticket TRV-20270101-00096.",
+     "cite": "traverse-3way-sync/sync-app/lib/SupportQueue.php l.1312/1427/1494; Scheduler.php support_tick, mail_sync; task #2283 results; decisions/0184 section 1"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2283,
+     "reason": "Failed twice with the missing files supplied; a third run would repeat it. Replaced by a gap check against the mirror."
+    },
+    {
+     "type": "task_add",
+     "task": "Check gaps 1 and 2 of task 65 against the live mirror (inbound, reply, Pending prior-status, escalate tier+1, support@ reader job) and list only what is missing; if something is, build it as one small release, else record Done-when met through live-read",
+     "action": "diagnose",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2803-270101144551"
   }
  ]
 }
