@@ -1,0 +1,69 @@
+{
+    "id": 960,
+    "title": "Landmarks, Journeys and Nations' Save open through Access (their manifest sections and each step's own permission), not the older Roles path",
+    "why": "Support #555 (sm-staffcan-pages, move 3284), after #548: four admin places still gated on Journeys::staffCan (Roles::can, the member roles), so staff logins with no member admin role were refused. A numbers-only live read (runs 53126710064 as the test Executive, 53126711981 as the test Founder) confirmed all four today: Staff only on /admin/landmarks.php and /admin/journeys.php at 1280 and 390, and Saving needs an Editor on /admin/nations.php?id=1 and ?id=2 (the same staffCan publish suggestion.php asks at :39 and :152; runs 53127410711 and 53127412913: suggestion.php itself opens for both, its page gate being IntakeStager, unchanged). R14 and decisions/0109: admin access goes through Access::can(). Now: Modules::pageAllowed(mod, sec) (#548's Nations::pageAllowed made general: canSection with a staff login, the section's tool's rule alone with none) opens landmarks.php on Local > Landmarks (local/places.view) and journeys.php on Journeys & Exploration > Journeys (explore/journeys.view). Each step keeps its own permission, the workflow's move, through Workflow::canMove (the move's permission, its default the published version's 'who', else the built-in's; reads only): Landmarks' Approve and suggestion.php's shown at once are landmark.move.approve; Journeys' Publish, Unpublish, Hide and Restore are journey.move.* (Journeys::setEditorial also takes the move, so the pipeline's Publish works for staff logins; the admin's Delete passes its own check, journey.move.publish, to Journeys::remove for Traversence pieces only). Writing and editing as Traversence open the member's composer, which the member roles still decide: they show greyed with that reason. nations.php's Save is data.nations (Nations::UNDO_RULE) through Access, as the Undo. No new permission name. Every step a person can't take shows greyed with Access's reason (R14); a refusal says who opens the page and the way forward, a staff login or Staff logins (R26). FAQ 3090 says who opens each.",
+    "proposals": "",
+    "zip": "staffcan-pages-555.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/Workflow.php": {
+            "sha": "07399978c2609482ea02d4ceda5599a0b067717254688b36151fb64764839a65",
+            "size": 24757,
+            "live_was": "ab20e8da3701881160b6283edae6f749f0843db23974eec91c8c0635c001a741"
+        },
+        "app/admin/AdminModules.php": {
+            "sha": "84738adabb6126ee7465525062a8fd636caf1ccd25c6e78fbbd2586b5cf6c989",
+            "size": 8128,
+            "live_was": "41887b40c62a6064cc95bd1f0bae98234c226af5cf4be55e84a414b4414ba40b"
+        },
+        "app/ui/faq/030-the-directory-get-local/3090-i-m-on-the-traversence-team-who-opens-landmarks-journeys-and-nations.md": {
+            "sha": "65cb220f77d8f69f49eb5f07a1669d3a5cf6665841a487e2dec9e5ea936ebe22",
+            "size": 1003,
+            "live_was": null
+        },
+        "app/lib/Journeys.php": {
+            "sha": "daa649de47b082e95e963a35c6014eab8f7f76b7bcfef6cc70ada806149163c7",
+            "size": 57422,
+            "live_was": "67978f079188bd9cfe57bd18d77b1cfb5663bcedb01c046d12ae472d598cfb30"
+        },
+        "website/admin/suggestion.php": {
+            "sha": "2c98e55ecdf261c5938e63a54e29bab07716fefb781da1611803eb44c185bfee",
+            "size": 13730,
+            "live_was": "35a6464a8dc90cfdf8cc5b7aed90fe9c8e16cb35a90c38685a0c0d30faa961cd"
+        },
+        "website/admin/landmarks.php": {
+            "sha": "950bfbeb08fe4c93d7daf105d4bdaee41a707b383a5afb7007a50a64a1811387",
+            "size": 19232,
+            "live_was": "c7724debd18e7cb85697c0170454706e9d438934f4b51d877750791d2e954531"
+        },
+        "website/admin/nations.php": {
+            "sha": "1311e606c1e32ddd0d7f8ff47c0b8da30dbc2dd823a722d0b04e16ac01d2b580",
+            "size": 22727,
+            "live_was": "fb628c42c1b645c1b49d20d302cfc35983ccf2b6a4ca3f30d85d1b14eed26c2c"
+        },
+        "website/admin/journeys.php": {
+            "sha": "7925bb02e02aad169e78c814eb599b5020926375c4c381ca72a0f20f37f4a2a9",
+            "size": 19810,
+            "live_was": "fb0ba255b6e7ed896169ca0060c18bab29a04de1614a44cb5755fed118093eab"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T11:30:36+00:00",
+            "by": 0,
+            "msg": "Uploaded staffcan-pages-555.zip: 8 files."
+        }
+    ]
+}
