@@ -61972,6 +61972,34 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4605,
+   "task": 3502,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread: #3383 stopped twice because its words required r6h_2067_db.php to pass in release 1 (pm-task.yml + test only), yet the one failing case ('live: ... counts as no failure, incident or help request', 1 of 13 failed, baseline in task #3384) is fixed by TaskCall.php (judge kind), the file in release 2. The test file itself names TaskCall, not pm-task.yml, as what that case exercises. Fix: reorder so the code that clears the case goes first; no third run of the old wording. Tier II, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: re-scope the re-run of #1694 (TRV-20261218-00011) into two releases, each with release.json ticket 11, in this order: release 1 = app/lib/TaskCall.php (the judge kind: a done judge call counts as no failure, incident or help request), run php tools/deciding-pm-tests/r6h_2067_db.php and it must report 0 of N failed; release 2 = .github/workflows/pm-task.yml (the evidence step) plus r6h_2067_db.php only if its asserts change, test still 0 of N failed. #2584 is not re-sent as it stands.",
+     "cite": "task #3384 baseline (1 of 13 failed, judge case); task #3400 result; decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Two releases, each with release.json ticket 11, are live and byte-checked, in this order: release 1 carries TaskCall.php (the judge kind); release 2 carries pm-task.yml (the evidence step), with r6h_2067_db.php if its asserts change. php tools/deciding-pm-tests/r6h_2067_db.php reports 0 of N failed after release 1 and after release 2, including the test that a done judge call counts as no failure, incident or help request. #2584 is not re-sent as it stands.",
+     "cite": "this ruling; task #3400"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run #1694 (TRV-20261218-00011) as two releases, each with release.json ticket 11: release 1 = TaskCall.php (judge kind), test r6h_2067_db.php must report 0 of N failed; release 2 = pm-task.yml evidence step (+ r6h_2067_db.php only if its asserts change), test still 0 of N failed",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3502-270101200204"
   }
  ]
 }
