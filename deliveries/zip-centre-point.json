@@ -1,18 +1,18 @@
 {
- "zip": "zip-centre-point.zip",
- "built_on": "1b79200 Sync: 2027-01-01 05:25 UTC",
- "recorded": "2027-01-01 05:30 UTC",
- "note": "Door-only in release-send.yml (its named tests ran in the send job): Support #393 sm-zip-centre-point (move 1303): a point that is only its ZIP's middle (Geocoder::APPROX) is no point to the identity check: ListingIdentity::load reads it as none (relate's near, the recheck's candidate, ident_geo) and publicPlace reads every point against Nations::at first (a ZIP's middle on a nation's land still holds: Guard No-go move 2390 fixed), then sets ZIP middles aside so only a point of its own clears, so a ZIP centre never clears containment or makes two listings near; a zip_coordinates read that fails holds with a ticket; CrawlerIngest still stores it for the map; FAQ 2600; built on Sync: 2027-01-01 04:27 UTC Sent through git (releases/inbox).",
- "status": "pending",
- "live_in": "",
- "files": {
-  "app/lib/ListingIdentity.php": {
-   "sha256": "2451165ec59b4c265c9daa2c6e3e1f54b536aa8e69345a3fab6ced1ba8e43ad2",
-   "live": false
-  },
-  "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
-   "sha256": "ca052b3c0305c48b55b492dbbf54f14dc812f3ec2e3983af99bcb43d837897e3",
-   "live": false
-  }
- }
+    "zip": "zip-centre-point.zip",
+    "built_on": "1b79200 Sync: 2027-01-01 05:25 UTC",
+    "recorded": "2027-01-01 05:30 UTC",
+    "note": "Door-only in release-send.yml (its named tests ran in the send job): Support #393 sm-zip-centre-point (move 1303): a point that is only its ZIP's middle (Geocoder::APPROX) is no point to the identity check: ListingIdentity::load reads it as none (relate's near, the recheck's candidate, ident_geo) and publicPlace reads every point against Nations::at first (a ZIP's middle on a nation's land still holds: Guard No-go move 2390 fixed), then sets ZIP middles aside so only a point of its own clears, so a ZIP centre never clears containment or makes two listings near; a zip_coordinates read that fails holds with a ticket; CrawlerIngest still stores it for the map; FAQ 2600; built on Sync: 2027-01-01 04:27 UTC Sent through git (releases/inbox).",
+    "status": "live",
+    "live_in": "Release #948 (byte-checked by the site, sync 3dca22e)",
+    "files": {
+        "app/lib/ListingIdentity.php": {
+            "sha256": "2451165ec59b4c265c9daa2c6e3e1f54b536aa8e69345a3fab6ced1ba8e43ad2",
+            "live": true
+        },
+        "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
+            "sha256": "ca052b3c0305c48b55b492dbbf54f14dc812f3ec2e3983af99bcb43d837897e3",
+            "live": true
+        }
+    }
 }
