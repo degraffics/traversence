@@ -1,0 +1,186 @@
+{
+ "ticket": 418,
+ "release": "sm-start-closed-418",
+ "checked_against": "degraffics/traverse-3way-sync main 1e787df (Sync: 2027-01-01 03:29 UTC), with releases #939, #942, #943 and #945 live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toBatch"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendBuildJob"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onStarted"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:packetFor"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:claimCall"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:goneWhy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undoNext"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:pointNext"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:nextOf"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:undo"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration, no new column or table, nothing deleted. A send (session, Batch, build job) takes its call in one transaction with the ticket's task rows locked FOR UPDATE, the same rows SupportSettle::stillFree locks before a close or merge by code, and the ticket's status and merged_into read again under it; a ticket closed or merged just before leaves the task Queued with no call and a STOOD_DOWN next step, and one thread line (startReady never picks a closed or merged ticket's task; it is sent again only if the ticket is reopened). A run's start (onStarted) does the same and takes the call back; packetFor refuses a closed or merged ticket. After an Undo of a decide task or a settle line, the Undo's own thread line (or, for a merge, a line on the ticket that came back) carries its next step in support_thread.evidence ({\"next_step\": {\"run\": task id or 0, \"escalate\": 1}}), read by the ticket page's Run and Escalate buttons.",
+ "reuse": [
+  "app/lib/SupportSettle.php:stillFree",
+  "app/lib/SupportRun.php:rerun",
+  "app/lib/SupportRun.php:freed",
+  "app/lib/SupportRun.php:said",
+  "app/lib/SupportRun.php:unmark",
+  "app/lib/SupportRun.php:startReady",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:escalateWhy",
+  "app/admin/support-ticket-console.php:tv_support_ticket_page"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:claimCall",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "claimCall",
+     "goneWhy",
+     "stood down",
+     "beforeClaim",
+     "call_id = ? WHERE id"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportRun.php:sendSession wrote the call in autocommit before the send (the gap, Release & QA move 1787)",
+     "app/lib/SupportSettle.php:178 stillFree: the lock reused (the ticket's task rows FOR UPDATE)",
+     "app/lib/Dispatcher.php:400 'stands down' for a class whose lock is held (the words followed)"
+    ],
+    "none": "claimCall, goneWhy and beforeClaim: nothing in decisions/, tools/ or .github/, nothing on the live mirror"
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:undoNext",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "undoNext",
+     "nextOf",
+     "next_step",
+     "Run or Escalate"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/admin/support-ticket-console.php:503 the task row's Run button (data-st=trun, SupportRun::rerun), reused",
+     "app/admin/support-ticket-console.php:682 Escalate (data-st=esc), reused"
+    ],
+    "none": "no thread line pointing to its next step after an Undo on the live mirror"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket whose catch-up decide task a person undid, its thread",
+   "expected": "the Undo's line reads '… Nothing runs the Diagnostic's question now. Next: Run the Diagnostic again, or Escalate the ticket.' with Run and Escalate buttons on it; a task whose ticket was closed just before its send shows 'Queued: stood down: its ticket was closed …' and the thread's 'Stood down: … was not sent …' line",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a ticket whose catch-up decide task a person undid, its thread",
+   "expected": "the Undo's line reads '… Nothing runs the Diagnostic's question now. Next: Run the Diagnostic again, or Escalate the ticket.' with Run and Escalate buttons on it; a task whose ticket was closed just before its send shows 'Queued: stood down: its ticket was closed …' and the thread's 'Stood down: … was not sent …' line",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

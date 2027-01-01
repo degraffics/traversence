@@ -1,0 +1,26 @@
+{
+ "zip": "sm-start-closed-418.zip",
+ "built_on": "1e787df Sync: 2027-01-01 03:29 UTC",
+ "recorded": "2027-01-01 04:25 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): Support #418 sm-start-closed-ticket (move 1789; Release & QA's advisory move 1787) with the CTO's #407 advisory (move 2170): a send (session, Batch, build job) takes its call under the ticket's task-row lock (the one SupportSettle::stillFree takes) with the ticket's status read again, and a run's start does the same, so a ticket closed or merged just before gets nothing sent or started: the task stands down, Queued with no call, its reason on the task and the thread; packetFor refuses such a ticket; after an Undo of a decide task or a settle line the thread line points to Run or Escalate as buttons; FAQ 0040 and 0180; built on Sync: 2027-01-01 03:29 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/admin/support-ticket-console.php": {
+   "sha256": "469fd52b23704b6840e8ae581260564a36a9a08c4270988f0cbfbcdd15a22fd8",
+   "live": false
+  },
+  "app/lib/SupportRun.php": {
+   "sha256": "f0cbbce3c21a8775fda58c85fe29df3fb99fb4fc4186c6afe26d9bc127bff73e",
+   "live": false
+  },
+  "app/ui/faq/180-work-queue/0040-support-task-states.md": {
+   "sha256": "2994c6b34bf0d77f03dfd40a3c45f8798084adc876d385cad639ba44a295bbf5",
+   "live": false
+  },
+  "app/ui/faq/180-work-queue/0180-support-diagnostic-no-go-answered.md": {
+   "sha256": "a1ab42988bdc9881655fa1469ae8a7fcf7edf7577c05a96a9db1b43dad498169",
+   "live": false
+  }
+ }
+}

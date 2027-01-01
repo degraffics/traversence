@@ -248,6 +248,8 @@ $ok('r4 (5): its backup is taken once, when its task is made', (int) $pdo->query
 $ul = (int) $pdo->query("SELECT id FROM support_thread WHERE ticket_id = $s1 AND body LIKE 'The Project Manager%s decision task was made for the stopped Diagnostic%catch-up for stopped checks. Undo withdraws it.' ORDER BY id DESC LIMIT 1")->fetchColumn();
 $u = SupportRun::applyActions($pdo, $s1, [['type' => 'undo', 'line_id' => $ul, 'reason' => 'test: the catch-up\'s Undo']], 'a person', 'page');
 $ok('r4 (5): each has its Undo: the decide task is withdrawn and the Diagnostic waits on its question as before', $ul > 0 && $u[0]['ok'] && $task($by[$s1])['status'] === 'Withdrawn' && $task($sd1[0])['status'] === 'No-go', [$u, $task($by[$s1])]);
+$q = $pdo->prepare('SELECT * FROM support_thread WHERE id = ?'); $q->execute([(int) ($u[0]['line_id'] ?? 0)]); $undoLn = $q->fetch(PDO::FETCH_ASSOC);
+$ok('#407 (CTO move 2170): the Undo\'s line says nothing runs the question now and points to Run on the stopped Diagnostic, or Escalate', $undoLn && SupportRun::nextOf($undoLn) === ['run' => (int) $sd1[0], 'escalate' => 1] && strpos((string) $undoLn['body'], 'Nothing runs the Diagnostic\'s question now. Next: Run the Diagnostic again, or Escalate the ticket.') !== false, $undoLn);
 SupportSettle::decideBacklog($pdo); SupportSettle::decideBacklog($pdo);
 $ok('r4 (5): an Undo holds: the catch-up never makes that Diagnostic\'s decide task again', !$sw($s1), $decides($s1));
 $calls = []; SupportRun::sweep($pdo);
@@ -279,5 +281,6 @@ $src = (string) file_get_contents($app . '/lib/SupportQueue.php'); $tk = substr(
 $ok('r4 (5): the clock\'s tick runs the one-time sweep before SupportRun::sweep', strpos($tk, 'SupportSettle::decideBacklog($pdo)') !== false && strpos($tk, 'SupportSettle::decideBacklog($pdo)') < strpos($tk, 'SupportRun::sweep($pdo)'));
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 
+$ok('#407 (CTO move 2170): ...and its Run does it: the stopped Diagnostic runs again (the button\'s action, SupportRun::rerun)', ($rr = SupportRun::rerun($pdo, (int) $sd1[0], $s1)) !== '' && strpos($rr, 'Run: ') === 0, [$rr ?? null, $task($sd1[0])]);
 if ($keptNde !== null) file_put_contents($pfNde, $keptNde);
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);
