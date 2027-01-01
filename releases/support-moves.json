@@ -55592,6 +55592,21 @@
    "run": "53174058427",
    "evidence": "Actions run 53174058427 started (call st-3247-270101173420)",
    "session": "st-3247-270101173420"
+  },
+  {
+   "n": 4154,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Independent check on live mirror 684e4a2 (MariaDB 10.11 local): diagnosis confirmed - sync-app/data/support-paused.json has off:true (#399 move 1398), SupportRun::pause() returns null, onTask runs and PRIVATE_HOLD (SupportRun.php:352) writes No-go + 'Retry 1 of 1' per restricted ticket (9 new lines = 3 adds + 6 hold). Old related.php on live: 34/35, FAIL 'add the same task'; with the pause restored (off removed, allow []) old passes 35/35, so the pause lift is the cause. PR related.php on live: 35/35; pause restored: 35/35. Mutations on live copy: addTaskAll adds each task twice -> FAIL check 1; duplicate 'Task added' line -> FAIL check 1; PRIVATE_HOLD bypassed (task goes to runner) -> FAIL new check 2. Not weakened: still asserts added=3, skipped=[], support_tasks +3, exactly one 'Task added' per ticket in order [a1,a2,a3], and every other new line is the hold on those tickets with no task sent/Running. PR changes one file only (tools/support-step5-tests/related.php +10 -2), tests-only. Not merged.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5gY9Vte3Pvj2VkDWJ7",
+   "links": [],
+   "evidence": "Gate build: Go. Independent check on live mirror 684e4a2 (MariaDB 10.11 local): diagnosis confirmed - sync-app/data/support-paused.json has off:true (#399 move 1398), SupportRun::pause() returns null, onTask runs and PRIVATE_HOLD (SupportRun.php:352) writes No-go + 'Retry 1 of 1' per restricted ticket (9 new lines = 3 adds + 6 hold). Old related.php on live: 34/35, FAIL 'add the same task'; with the pause restored (off removed, allow []) old passes 35/35, so the pause lift is the cause. PR related.php on live: 35/35; pause restored: 35/35. Mutations on live copy: addTaskAll adds each task twice -> FAIL check 1; duplicate 'Task added' line -> FAIL check 1; PRIVATE_HOLD bypassed (task goes to runner) -> FAIL new check 2. Not weakened: still asserts added=3, skipped=[], support_tasks +3, exactly one 'Task added' per ticket in order [a1,a2,a3], and every other new line is the hold on those tickets with no task sent/Running. PR changes one file only (tools/support-step5-tests/related.php +10 -2), tests-only. Not merged.",
+   "ticket": 475,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "27e8a775fb1feb4eeaa97cb6a6e2d49b87826a49",
+   "at": "2027-01-01T17:34:30Z"
   }
  ]
 }
