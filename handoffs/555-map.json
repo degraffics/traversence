@@ -1,0 +1,223 @@
+{
+  "ticket": 555,
+  "path": [
+    {
+      "kind": "manifest",
+      "name": "local/places"
+    },
+    {
+      "kind": "manifest",
+      "name": "local/nations"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/landmarks.php"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/journeys.php"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/suggestion.php"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/nations.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/AdminModules.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/Workflow.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/Access.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Journeys.php"
+    },
+    {
+      "kind": "table",
+      "name": "staff_accounts"
+    }
+  ],
+  "data": [
+    {
+      "kind": "table",
+      "name": "staff_accounts",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "admin_permissions",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "wf_workflows",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "wf_versions",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "journeys",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "landmarks",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "nations",
+      "access": "write",
+      "where": "live-db"
+    }
+  ],
+  "reuse": [
+    "app/admin/AdminModules.php:canSection",
+    "app/admin/AdminModules.php:canTool",
+    "app/admin/Access.php:can",
+    "app/admin/Access.php:staff",
+    "app/admin/Workflow.php:builtins",
+    "app/admin/Workflow.php:who",
+    "app/lib/Nations.php:pageAllowed",
+    "app/lib/Journeys.php:setEditorial",
+    "app/lib/Journeys.php:remove",
+    "app/lib/Journeys.php:staffCan"
+  ],
+  "new": [
+    {
+      "ref": "app/admin/AdminModules.php:pageAllowed",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "Modules::pageAllowed",
+          "function pageAllowed(string $mod"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/admin/Workflow.php:canMove",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "canMove(",
+          "Workflow::canMove"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Journeys.php:canMove",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "Journeys::canMove"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "page": "/admin/landmarks.php",
+      "account": "executive",
+      "width": 1280,
+      "element": "Natural landmarks",
+      "expected": "opens for the test Executive (no Staff only)",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/landmarks.php",
+      "account": "founder",
+      "width": 1280,
+      "element": "Natural landmarks",
+      "expected": "opens for the test Founder (no Staff only)",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/journeys.php",
+      "account": "executive",
+      "width": 390,
+      "element": "Journeys",
+      "expected": "opens for the test Executive at 390, no sideways scroll",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/journeys.php",
+      "account": "founder",
+      "width": 1280,
+      "element": "Journeys",
+      "expected": "opens for the test Founder (no Staff only)",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/nations.php?id=1",
+      "account": "executive",
+      "width": 1280,
+      "element": "Save",
+      "expected": "Save is a button for the test Executive (no Saving needs an Editor)",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/faq.php#i-m-on-the-traversence-team-who-opens-landmarks-journeys-and-nations-in-the-admin",
+      "account": "none",
+      "width": 390,
+      "element": "Who opens Landmarks, Journeys and Nations in the admin?",
+      "expected": "says who opens each page and that a step you can't take shows greyed, with why",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    }
+  ],
+  "placement": {
+    "module": "local",
+    "aos_workspace": 3,
+    "quote": "Directory & Places (Get Local 360° Workspace)"
+  },
+  "public_page": {
+    "pages_entry": "/faq.php",
+    "menu": "none",
+    "quote": "their tools are the help pages (Help Center, Our approach, Privacy, Terms), in the rail on wider screens"
+  }
+}
