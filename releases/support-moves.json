@@ -33137,6 +33137,19 @@
    "key": "sm-main-tests",
    "context_k": 82,
    "at": "2027-01-01T05:58:10Z"
+  },
+  {
+   "n": 2509,
+   "event": "new",
+   "key": "sm-workflow-env-inject",
+   "subject": "Five workflows paste ${{ }} values straight into run: scripts",
+   "request": "Found by sm-main-tests (#392, moves 2496 and 2507). tools/pm-run/test_workflow_env_2067 fails on main: 5 workflows, release-send.yml among them, put ${{ }} expressions straight into run: scripts instead of passing them through env:. That's a script-injection risk where the value can come from a PR, branch name or input. Move each into env: and reference it as \"$VAR\", then make the test pass. Never weaken the test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Five workflows paste ${{ }} values straight into run: scripts"
   }
  ]
 }
