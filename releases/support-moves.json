@@ -44283,6 +44283,29 @@
    "at": "2027-01-01T10:18:06Z",
    "work": 3147,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 3325,
+   "task": 2018,
+   "ticket": 446,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and task 2017's result. Category Alert (0184 \u00a71: a failure the site found in itself) and area config/releases (the releases component raised it) are confirmed. Tier 1 is confirmed: the fix is a task withdrawal with no code change. Priority stays Urgent (2), set by the clock after 243 min in Incoming; no cause to lower it. Cause from task 2017: task 2014's text is a playbook example that became a build task, and nothing exists to build. Done-when was empty, so I set one.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task 2014 (the playbook example wrongly made a build task) is withdrawn with a reason, and no Batch job is re-requested for it.",
+     "cite": "task 2017 result: research/ai-results/site-build-rel-st2014-270101035419/rel-st2014-270101035419.md; handoffs/2529-build.md"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: confirmed at Diagnose step 4; fix is a task withdrawal, no code change"
+    }
+   ],
+   "session": "st-2018-270101101537"
   }
  ]
 }
