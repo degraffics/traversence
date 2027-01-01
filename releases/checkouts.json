@@ -85,6 +85,30 @@
    "expires": "2027-01-01T14:45:50Z",
    "release": "",
    "callers": {}
+  },
+  {
+   "path": "app/lib/Journeys.php",
+   "functions": [
+    "remove",
+    "setEditorial"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5ioW2p5F2Pf1FUpWKM",
+   "why": "#555 \u00b7 #555: Publishing a Traversence piece asks the Journey workflow's own move through Access too; the admin's Delete passes its own check",
+   "since": "2027-01-01T10:47:46Z",
+   "expires": "2027-01-01T14:47:46Z",
+   "release": "",
+   "callers": {
+    "remove": [
+     "app/lib/upload-targets.php",
+     "website/admin/journeys.php",
+     "website/user/journeys/index.php"
+    ],
+    "setEditorial": [
+     "app/admin/workflows.php",
+     "website/admin/journeys.php"
+    ]
+   }
   }
  ],
  "lapsed": [
