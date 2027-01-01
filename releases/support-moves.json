@@ -60147,6 +60147,16 @@
    "evidence": "PLAN (checked app/lib/SupportRun.php live copy: sendBuildJob at line 1530; path gathering at ~1541-1550 matches only (app|website|trvgo)/\u2026 with a 150000-byte cap per packet; SupportRun.php is 345253 bytes, SupportQueue.php 279101, QueueTruth.php 52841; so those two big files can never be given whole to the Batch job, and a bare scripts/support_tick.php, lib/QueueTruth.php or class name in a plan is never resolved). CHANGES: (1) app/lib/SupportRun.php, new public static SupportRun::resolveBuildPaths(string $text): array, used by sendBuildJob in both places it now calls preg_match_all (task evidence and handoff text): keeps app|website|trvgo paths; maps bare scripts/, lib/, ui/, data/, migrations/, admin/, api/ paths to app/<path> when that file exists under the site root; maps bare class names (CamelCase, e.g. QueueTruth, SupportQueue) to app/lib/<Name>.php when it exists; drops anything that does not exist or hits the readNamed deny list (app/storage, .env, ..). Then array_unique. (2) sendBuildJob: a file over the remaining budget is no longer silently dropped whole; when one file alone exceeds 150000 bytes, the packet says so by name and size and the job is told CANNOT is expected, so the PM re-plans small new files plus a minimal call-site edit done by a session (already task added by #3396). (3) Test tools/support-step5-tests/build_paths.php (model on build_job_cannot.php): asserts resolveBuildPaths maps 'scripts/support_tick.php' and 'lib/QueueTruth.php' and 'QueueTruth' to app/ files; leaves 'app/lib/SupportQueue.php' unchanged; ignores a missing file, '../x' and app/storage/x; dedups; and that sendBuildJob's packet (via the existing Batch stub used in build_job_cannot.php) contains '--- live app/scripts/support_tick.php ---' for a plan naming it bare. Run: php tools/support-step5-tests/build_paths.php \"$SITE_APP\" and the neighbours build_job_cannot.php, build_job_retry.php, build_job_finish.php must still PASS. (4) After it is live, re-plan TRV-20261219-00005 task #2137 (rolling.php test + rolling intake) with full app/ paths as small new files (e.g. app/lib/SupportRolling.php) plus a minimal call-site edit in support_tick.php, and re-run its build job; the edit of SupportRun/SupportQueue themselves is done by a session, not the job (size cap). Not built in this step; this is the plan the next build task follows. tools/support-step5-tests/build_paths.php does not exist yet (not_found in the packet), and rolling.php belongs to #2137.",
    "actions": [],
    "session": "st-3404-270101192748"
+  },
+  {
+   "n": 4482,
+   "task": 3406,
+   "ticket": 473,
+   "event": "started",
+   "call": "st-3406-270101193306",
+   "run": "53188509667",
+   "evidence": "Actions run 53188509667 started (call st-3406-270101193306)",
+   "session": "st-3406-270101193306"
   }
  ]
 }
