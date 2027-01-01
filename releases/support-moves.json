@@ -39184,6 +39184,28 @@
    "run": "53112161652",
    "evidence": "Actions run 53112161652 started (call st-2493-270101081849)",
    "session": "st-2493-270101081849"
+  },
+  {
+   "n": 2954,
+   "task": 2509,
+   "ticket": 412,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (machinery fix, config/releases; no data fix or setting). Read site/app/lib/SupportRun.php (sendBuildJob ~1282-1320, onBuildAnswer 1327, buildFailed 1389) and site/app/lib/ReleaseJob.php. Defect 1 (ReleaseJob has no CANNOT branch) is already fixed per task #2502 (tools/releases-tests/test_release_job_cannot.php, tools/release-tests/test_release_job.php, tools/support-step5-tests/build_job_retry.php pass). Defect 2 is open; both failed #1631 jobs predate the branch. CHANGES, all in app/lib/SupportRun.php: (1) onBuildAnswer: when the answer line starts 'CANNOT:' (regex /^\\**CANNOT\\**:\\s*(.+)$/u, as line 555 does), do not run the unchanged re-send: stop the task with the need as its one question and open the machinery ticket at once through buildFailed (add a flag so block() skips the retry). (2) sendBuildJob: read the need from the task's last CANNOT line (stored on its result or thread) and add every app/, website/, trvgo/ path and tools/<area>-tests/ path it names to $paths, under the existing 150000-byte cap, so the retry the person or PM re-runs carries the named files (Releases.php, releases tick script, Permissions seed migration, tools/support-step3-tests/gate.php). (3) A named file over the cap or absent: the task stops with a question naming it and the ticket is split so the smaller part goes first; nothing is guessed. Untouched: tools/batch/release_job.py (its SYSTEM prompt already allows CANNOT), every unrelated line byte-identical, PHP 8.0. TESTS: extend tools/support-step5-tests/build_job_retry.php with checks that (a) a CANNOT answer makes no second send and stops the task with one question and one machinery ticket, (b) a non-CANNOT failure still re-sends once, (c) a re-run after a CANNOT attaches the named files and respects the cap; re-run tools/releases-tests/test_release_job_cannot.php and tools/release-tests/test_release_job.php unchanged. Done-when: the new checks fail on old code and pass on new; the three suites print PASS; then re-run task #1631 from TRV-20261218-00001. No code changed or run in this step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportRun::onBuildAnswer stops a CANNOT answer at once with its one question and no unchanged re-send; SupportRun::sendBuildJob attaches the files a prior CANNOT names (under the 150000-byte cap); tools/support-step5-tests/build_job_retry.php has checks for both that fail on the old code and pass on the new, and tools/releases-tests/test_release_job_cannot.php and tools/release-tests/test_release_job.php still pass.",
+     "cite": "task #1645 cause, task #2502 plan, site/app/lib/SupportRun.php sendBuildJob/onBuildAnswer"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2509,
+     "evidence": "Plan recorded: files, functions and tests named."
+    }
+   ],
+   "session": "st-2509-270101082711"
   }
  ]
 }
