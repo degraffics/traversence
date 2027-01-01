@@ -63531,6 +63531,22 @@
    "run": "53197462636",
    "evidence": "Actions run 53197462636 started (call st-3568-270101204743)",
    "session": "st-3568-270101204743"
+  },
+  {
+   "n": 4710,
+   "task": 3563,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3548 stopped twice (runs st-3548-...3303 and ...3819): the session has only the packet and repo, no BATCH_API_KEY, no live queue, no ticket-11 build record, so no answer for #1693 was produced. A third run would hit the same missing inputs; escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3548 failed twice for the same reason: the session has no BATCH_API_KEY, live queue or ticket-11 build record, so task #1693 cannot be re-run from a session. Needs the next tier to run it where those exist."
+    }
+   ],
+   "session": "st-3563-270101204438"
   }
  ]
 }
