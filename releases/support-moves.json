@@ -36827,6 +36827,19 @@
    "run": "53107984335",
    "evidence": "Actions run 53107984335 started (call st-1887-270101073806)",
    "session": "st-1887-270101073806"
+  },
+  {
+   "n": 2781,
+   "event": "new",
+   "key": "sm-system-ticket-key",
+   "subject": "System tickets are keyed per Batch call, so each failed job makes its own ticket",
+   "request": "From the CTO's diagnosis 2779. All 64 Incoming tickets are System tickets (ids 448 to 511) keyed per Batch call (release-job-*, build-job-end-*), one ticket per failed job. Key them by the ticket or release they're about, so repeats fold into one ticket with a count and the latest call. Merge today's duplicates with Undo. Tests.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: System tickets are keyed per Batch call, so each failed job makes its own ticket"
   }
  ]
 }
