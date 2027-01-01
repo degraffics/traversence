@@ -50510,6 +50510,16 @@
    "key": "sm-batch-no-place",
    "context_k": 110,
    "at": "2027-01-01T15:31:22Z"
+  },
+  {
+   "n": 3778,
+   "task": 1794,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (read from site/app/lib): task #1765 asked for a fix the job's own model said was already there (CANNOT: ReleaseJob::send() handles CANNOT, ReleaseJob.php:68-83: ticket event 'release-job-cannot-<ticket>' plus toSupport). That is true for the ticket event, but it is not the whole path. For a support build call (rel-st\u2026), send() then calls toSupport(false,'CANNOT: \u2026') -> SupportRun::onBuildAnswer (SupportRun.php:1508) -> buildFailed (1570) -> block(): it treats the hand-off as a failure and re-sends the same packet once by code. The second CANNOT stops the task and opens machinery ticket 'build-job-st1765' (this ticket: 'failed twice'). So a CANNOT is still re-sent unchanged on the support lane, which is exactly what #1765 names. The task was CANNOT both times because its packet carried no TaskCall.php or repeat-gate tests (the job was not given the files it needed), and it could not build a fix to the re-send path it cannot see (SupportRun.php). Fix needed (for Resolving, a session build, not the batch job): in SupportRun::onBuildAnswer, if $line starts with 'CANNOT:' do not call buildFailed; stop the task with its one question naming the need (no re-send, no machinery ticket), and add a test next to tools/support-step5-tests/. Then re-run #1637 with app/lib/TaskCall.php and the two repeat-gate tests in its files. Not run: no test named by the task; read-only diagnosis.",
+   "actions": [],
+   "session": "st-1794-270101152905"
   }
  ]
 }
