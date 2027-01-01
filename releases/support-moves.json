@@ -48982,6 +48982,21 @@
    "run": "53154172183",
    "evidence": "Actions run 53154172183 started (call st-2931-270101144832)",
    "session": "st-2931-270101144832"
+  },
+  {
+   "n": 3665,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on sm-close-then-done, zip acbdbf71 (sha verified), PR #3163.\nHow 2675 is ended: by a one-off migration, app/migrations/2027-01-01_task_2675_done.sql, with release.json's data_reason (its Undo included). It is plain SQL fit for Bluehost: no DELIMITER, no procedures.\n- First, an INSERT\u2026SELECT of one thread line, only while task 2675 is Running on ticket 439, 439 is Closed, and no such line exists.\n- Then an UPDATE\u2026JOIN sets Done, clears call_id and next_step, under the same guard.\n- My probe on MariaDB, with strict mode for the migration, run twice: 2675 is Done with its call cleared, exactly 1 line, and a Running task on an open ticket (2676) is untouched.\nThe code: applyResult now reads whether the ticket was open before the result's own actions ($openBefore). Only a done result with actions that closed or merged its open ticket takes the Done branch, for every task kind. A decide task keeps its branch as before (dk). A ticket closed by something else before the result has openBefore false, so it takes today's task_done path; close_then_done pins this with no own actions, and with own actions that didn't close it.\nTests on the zip over mirror da8152c: close_then_done 14/14 (live 5/11), no_dead_ends 152/152, settle_by_code 71/71, task_states 33/33, build_place 11/11. zipcheck (as the handover's session) and php -l are clean.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on sm-close-then-done, zip acbdbf71 (sha verified), PR #3163.\nHow 2675 is ended: by a one-off migration, app/migrations/2027-01-01_task_2675_done.sql, with release.json's data_reason (its Undo included). It is plain SQL fit for Bluehost: no DELIMITER, no procedures.\n- First, an INSERT\u2026SELECT of one thread line, only while task 2675 is Running on ticket 439, 439 is Closed, and no such line exists.\n- Then an UPDATE\u2026JOIN sets Done, clears call_id and next_step, under the same guard.\n- My probe on MariaDB, with strict mode for the migration, run twice: 2675 is Done with its call cleared, exactly 1 line, and a Running task on an open ticket (2676) is untouched.\nThe code: applyResult now reads whether the ticket was open before the result's own actions ($openBefore). Only a done result with actions that closed or merged its open ticket takes the Done branch, for every task kind. A decide task keeps its branch as before (dk). A ticket closed by something else before the result has openBefore false, so it takes today's task_done path; close_then_done pins this with no own actions, and with own actions that didn't close it.\nTests on the zip over mirror da8152c: close_then_done 14/14 (live 5/11), no_dead_ends 152/152, settle_by_code 71/71, task_states 33/33, build_place 11/11. zipcheck (as the handover's session) and php -l are clean.",
+   "ticket": 575,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "acbdbf71f7cd699255eb6fb733561e033d782593a13d30761075bcb7d0e9a530",
+   "at": "2027-01-01T14:50:56Z"
   }
  ]
 }
