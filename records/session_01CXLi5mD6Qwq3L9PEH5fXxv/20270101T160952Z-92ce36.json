@@ -1,0 +1,28 @@
+{
+ "id": "20270101T160952Z-92ce36",
+ "session": "session_01CXLi5mD6Qwq3L9PEH5fXxv",
+ "at": "2027-01-01T16:09:52Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-agent-job-split",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "69f2dc5d150e48b14ffbb77cd5481d4e9f2fcfda",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5mD6Qwq3L9PEH5fXxv",
+  "--note",
+  "Tier 4 (CTO): Go on PR #3167 head 69f2dc5d (sm-agent-job-split release 2), on R&Q's Go 3849. It merges after #3164 (its head 4e6c3506 is an ancestor here). My 3609 condition holds: pm-task's task and pm-run-deliver's deliver are contents: read with no credential kept; land and deliver-land use GITHUB_TOKEN with no main-writer and no records-writer environment; handoff_land.py reads the bundle's heads before any fetch and refuses the whole bundle for any ref outside claude/* and pm-task-*; push() re-checks REF_OK on every destination and never forces, so main is unreachable; a branch touching releases/inbox/, releases/handover/ or deliveries/ is never pushed, and its zip goes out only as releases/handover/<stem>.zip and .json on a PR for release-send's gates (#2383). The only main writes are the report jobs' fold (ALLOW plus FOLD_BIND; NEVER keeps gates off). The start: recorded by our code in pm-task's gate job and deliver-start before the agent, with session_call<call> from the dispatch, never the agent, so release-send's builder check passes and a handover for another ticket is refused. test_agent_job_split 21/21, test_main_writer, test_runs_to_support and test_support_task_ping pass on the head; it merges clean. Follow-up before step 6, owner the builder, raising R&Q's advisory (b): kind_of lets a tools-only agent branch change .github/actions/*. A workflow run on that branch would execute the agent's composite action; the records-writer key stays safe (its environment is main-only) and GITHUB_TOKEN pushes and PRs start nothing, but narrow it: an agent branch that changes anything under .github/ goes out refused, as a workflow does. Also the 3875 follow-up (the hand-off step after the agent runs from the agent's workspace with LIVE_READ_KEY) applies to these two agent jobs."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mD6Qwq3L9PEH5fXxv"
+ },
+ "msg": "Support move: decision record (session_01CXLi5mD6Qwq3L9PEH5fXxv)"
+}
