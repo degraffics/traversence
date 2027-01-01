@@ -51840,6 +51840,22 @@
    "run": "53163436075",
    "evidence": "Actions run 53163436075 started (call st-3058-270101160711)",
    "session": "st-3058-270101160711"
+  },
+  {
+   "n": 3877,
+   "task": 3058,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Task #3052's job (rel-st3052-270101160143 and ...160306) was given only app/lib/ReleaseWatch.php and app/admin/manifests.php; the test file named in the task words was never sent. tools/batch/release_job.py only passes the --files it is handed (job() line 32), so the fault is in the site's job packet builder, which picks sources by area (config/releases) and ignores paths named in the task. Same cause as task #2122; a plain re-run fails again. Machinery ticket TRV-20270101-00183 is open for it.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "The release job packet builder sends area sources (ReleaseWatch.php, manifests.php) and not the files the task names (tools/release-gate-tests/test_markdelivery_migration.php); release_job.py passes only the files it is given. Fix the packet builder via machinery ticket TRV-20270101-00183, then re-run."
+    }
+   ],
+   "session": "st-3058-270101160711"
   }
  ]
 }
