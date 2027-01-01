@@ -66410,6 +66410,22 @@
    "run": "53205842788",
    "evidence": "Actions run 53205842788 started (call st-3650-270101215823)",
    "session": "st-3650-270101215823"
+  },
+  {
+   "n": 4892,
+   "task": 3648,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3645's No-go on the thread: release job rel-st3645-270101215240 answered CANNOT because the fix needs whole changed files app/lib/SupportRun.php and app/lib/SupportQueue.php, and the job is at its size limit. The system says it is not re-sent, because the same packet gets the same answer, so a plain rerun would fail again. The task needs a split or re-scoped release, which is the Tier 4 executive's call.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3645 (Fix the cause) stopped: the release job cannot fit SupportRun.php and SupportQueue.php within its size limit, and a rerun gets the same answer. Tier 4 needs to split the fix into releases that each fit (R6) or re-scope it."
+    }
+   ],
+   "session": "st-3648-270101215656"
   }
  ]
 }
