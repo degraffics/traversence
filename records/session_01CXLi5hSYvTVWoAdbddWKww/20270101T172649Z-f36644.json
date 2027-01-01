@@ -1,0 +1,26 @@
+{
+ "id": "20270101T172649Z-f36644",
+ "session": "session_01CXLi5hSYvTVWoAdbddWKww",
+ "at": "2027-01-01T17:26:49Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "--key",
+  "sm-market-tests-tv",
+  "result",
+  "--note",
+  "PR #3180 head b30b8ff0b6e53a5a51afd07c768e02c8595ef97b (tests only). write-order.php and write-order-place.php now sign in as tv/tv over DB_HOST/DB_PORT through wo-db.php, with no root, no CREATE USER/GRANT and no SET GLOBAL. If a server logs binlogs without trust, the test exits 2 and says why. Every check is kept. Added a KindCheckout::locked stand-in, which live place() calls. I ran both under test-db-lock.sh plus sandbox.run(require) on the live sync-app. write-order 21/0, and 2 FAIL with @tv_tenant not reset. write-order-place 24/0, and 1 FAIL with the failed-copy message reworded. Main's version is refused at connect. Needs a Release & QA build Go on the head.",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5hSYvTVWoAdbddWKww",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3180",
+  "--context",
+  "80"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hSYvTVWoAdbddWKww"
+ },
+ "msg": "Support move: result record (session_01CXLi5hSYvTVWoAdbddWKww)"
+}
