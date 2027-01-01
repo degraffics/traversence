@@ -46157,6 +46157,21 @@
    "key": "sm-queue-switch-fold",
    "context_k": 75,
    "at": "2027-01-01T11:19:53Z"
+  },
+  {
+   "n": 3457,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3153 head 431b99ac (sm-queue-switch-fold). This closes my 3312/3407 advisory (c): queue.py switch now lands like every other record, through the fold, with no direct push to main. Safe because commit_switch now writes only queue-moves.json. open and undo, the acts that wrote releases/proving-set.json, were already refused in main() since #2035, before commit_switch is ever reached, so switch_files and SET were dead code. commit_switch also refuses any act except front-off and front-on itself. records.LANDS is unchanged. The SCHEMA admits switch with --as only, and WORDS pins its words to exactly `1126|#1126` and `front-off|front-on`. land() lost its direct flag, so no session path bypasses mode(). No other tool or test calls switch_files or commit_switch. test_records_fold passes 17/17.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3153 head 431b99ac (sm-queue-switch-fold). This closes my 3312/3407 advisory (c): queue.py switch now lands like every other record, through the fold, with no direct push to main. Safe because commit_switch now writes only queue-moves.json. open and undo, the acts that wrote releases/proving-set.json, were already refused in main() since #2035, before commit_switch is ever reached, so switch_files and SET were dead code. commit_switch also refuses any act except front-off and front-on itself. records.LANDS is unchanged. The SCHEMA admits switch with --as only, and WORDS pins its words to exactly `1126|#1126` and `front-off|front-on`. land() lost its direct flag, so no session path bypasses mode(). No other tool or test calls switch_files or commit_switch. test_records_fold passes 17/17.",
+   "key": "sm-queue-switch-fold",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "431b99acdbb72e2b981e9dda00d697e7504100a2",
+   "at": "2027-01-01T11:20:39Z"
   }
  ]
 }
