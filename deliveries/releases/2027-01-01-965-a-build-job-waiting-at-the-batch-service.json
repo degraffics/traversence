@@ -1,0 +1,39 @@
+{
+    "id": 965,
+    "title": "A build job waiting at the Batch service holds one of the six places for 90 minutes at most (sm-queue-stalled-1111)",
+    "why": "Support #572 (sm-queue-stalled-1111, the CTO's read, move 3532): support-task.yml ran 45 to 70 times an hour until 10 UTC and last at 11:11:00. Numbers-only live reads (runs kept) show 7 tasks Running: six are build jobs on the site's Batch lane (tasks 2725, 2732, 2709, 2753, 2748 and 2805, calls rel-st..., sent 10:18, 10:22, 10:30, 10:53 and 11:03, and 2805 re-sent at 13:10). Their ai_batches rows (795 to 805) are all still 'sent': the Batch service hadn't ended them after 16 to 21 looks (run 53146166049). SupportRun::inFlight counts a build job as one of RUN_CAP's 6 places for as long as it waits at Batch, which can be up to 24 hours. lostBuilds never judges a batch still in progress, and lostCalls only looks at st- calls, so all six places stayed held and inPlace kept every session task Queued in line. The 7th Running task (2675, st-2675, ticket 439) is on a Closed ticket, so it takes no place. Its done result (move 3247) was refused at 09:58 (run 53146194911). support-task.yml, its end step and the records fold played no part: every run to 11:11 succeeded, and their started/result moves reached main directly (records.mode is 'main' in Actions). The fix: a build job counts as a run for BUILD_PLACE_MIN (= LOST_CALL_MIN, 90) after its call. After that it keeps waiting at Batch without a place: still Running on its call, its answer still applied by BatchRun::finish when the batch ends, and its cost was reserved when it was sent, so the AI budget's hold (aiHeld) is unchanged. The clock's sweep (every 5 minutes) then starts the tasks in line in the queue's order, at most 6 at once (Jason's #399 ruling, move 1398). Code frees the five held places once this is live; no data is edited. Undo: revert this release (inFlight counts every build job again).",
+    "proposals": "",
+    "zip": "sm-queue-stalled-1111.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md": {
+            "sha": "0c0087fbcb7c92a71dde3f1cbea5ca202ecc5ffab592745ce72473b164559165",
+            "size": 1731,
+            "live_was": "3998486a5d17ecc6dd875fda9c163d59ef8acb64c8914c8430c3716caacab4d9"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "6d0b9743fbc64227b374267ced9819563471c252da0179cc573b00f3cdb53a47",
+            "size": 333405,
+            "live_was": "222a49656b2e0d1564ecef08c1907f60f7af37a7c30c24223e7325fc0cfcaee3"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T14:11:31+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-queue-stalled-1111.zip: 2 files."
+        }
+    ]
+}
