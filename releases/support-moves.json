@@ -35260,6 +35260,22 @@
    "run": "53103400227",
    "evidence": "Actions run 53103400227 started (call st-1879-270101065415)",
    "session": "st-1879-270101065415"
+  },
+  {
+   "n": 2663,
+   "task": 1879,
+   "ticket": 296,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, task #1153's two Diagnostic lines, task #1154's result and the sibling tickets' recorded causes in releases/support-moves.json. ADR check is Go (already set: 0184 \u00a78, move 22459) but that only names the rule. The duplicate check's five candidates are sibling alerts, each raised once per kind of hand-made step by SiteShare::afterMoves (e.g. record result, end). This ticket is the 'record decision' kind, so none is the same problem and closing as a duplicate would lose the decision-recording gap. Task #1154 found the cause: sessions still record gate decisions by hand because the site has no code path that does it. Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "SiteShare::afterMoves raises this once per step kind; the kind here is a hand-recorded ticket decision (support_move.py record decision), and the site has no code path that records decisions itself. The duplicate candidates are other step kinds (record result, end), not the same gap (0184 \u00a78, move 22459; task #1154)."
+    }
+   ],
+   "session": "st-1879-270101065415"
   }
  ]
 }
