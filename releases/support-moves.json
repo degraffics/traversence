@@ -57221,6 +57221,37 @@
     }
    ],
    "session": "st-3297-270101181609"
+  },
+  {
+   "n": 4280,
+   "task": 3296,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix is in main: commit e3fed4e3d (PR #3084, Release & QA Go 2026-12-31 15:21) adds merge_reviewed.no_ticket_note, told once per head via session_tell; test test_no_ticket_is_told_once_per_head_and_names_what_to_add in tools/workflow-tests/test_merge_reviewed_pr.py re-run here. Task #1689 (crawler Open hubs) and #2796 (build job) are off-cause/stale: the code is already shipped, a rebuild can only fail. Decision: Tier II, decided here: withdraw the build tasks, move the ticket to Verifying on PR #3084's recorded Go.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The fix for this ticket is already in main (PR #3084, e3fed4e3d, Release & QA Go). Build tasks #1689 and #2796 are obsolete; no rebuild. Verify against the Done-when: a no-ticket PR gets one comment saying what to add, with a test.",
+     "cite": "thread: Release & QA Result 2026-12-31 15:21; git log e3fed4e3d"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1689,
+     "reason": "off-cause and fix already in main via PR #3084"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2796,
+     "reason": "fix already in main via PR #3084; a rebuild cannot produce a release"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met by PR #3084 in main with its test"
+    }
+   ],
+   "session": "st-3296-270101181540"
   }
  ]
 }
