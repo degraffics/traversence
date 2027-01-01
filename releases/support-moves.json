@@ -42659,6 +42659,16 @@
    "key": "sm-hook-eval-ceiling",
    "context_k": 45,
    "at": "2027-01-01T09:47:46Z"
+  },
+  {
+   "n": 3206,
+   "task": 2659,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (steps 2-7): Scope: pm-run, pm-task, run-failures write run records via tools/page-audit/run_record.py to support moves (releases/support-moves.json); Work-queue history kept (R3). Files: tools/page-audit/run_record.py; .github/workflows/pm-run.yml (:224,:511,:529,:623,:769 use run_record.py / --support-moves), run-failures.yml (:67 checks both files), pm-task.yml; tools/pm-run/triage.py, tools/pm-task/land.py, tools/batch/batch.py readers. Integration map: writers -> support-moves.json; readers (taken, plan-take, do-groups, call_zip) read both; Release & QA Go at bfa432f (PR #3085). Tests: python3 tools/workflow-tests/test_runs_to_support.py ran now on main: Ran 15 tests, OK (fixture fixed by 3385e26db). Claims: no file left to change, so nothing to claim; no new build task needed. Remaining step: verify the Done-when and close.",
+   "actions": [],
+   "session": "st-2659-270101094441"
   }
  ]
 }
