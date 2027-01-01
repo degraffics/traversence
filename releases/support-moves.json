@@ -33327,6 +33327,21 @@
    "evidence": "Plan: no code, file or migration changes. Cause is the expected result of re-place run 1 (CEO ruling #1927; decisions/0164: code never merges or edits a person's words). Done-when is set on the ticket (by #2112): an Editor compares guides town:228 and town:226 by hand at /admin/explore/place_guides, keeps what is worth keeping, recorded on task #2100. Scope: data only, done by a person in the admin; no code touches the guide text. Undo of re-place run 1 stays available. Sibling tickets 00029-00033 are separate pairs and are not merged. Tests: none to run, since nothing is built; the proof is task #2100's record naming what was kept. Note: #2100 stopped twice because the automated Editor session has no admin sign-in (HTTP 302); it needs a session or person with an Editor login, not a re-run as is.",
    "actions": [],
    "session": "st-2116-270101055507"
+  },
+  {
+   "n": 2524,
+   "event": "record",
+   "kind": "result",
+   "note": "r2 for No-go 2433, PR #3126 head d8d358a7: (1) cmd_send clears sent/refused/send.txt at start and after send.py's run, so the sent artifact holds only this run's markers; (2) a crash writes send.txt alone (finally), the sent upload is if: always(), land's sent download continue-on-error, so cmd_land records 'the send step left no verdict'. Tests: CmdSendMarkers 5 (planted refused on a pass, planted sent on a refusal, leftovers, crash, workflow shape), CmdLand missing-artifact; release_send_test + refusal_reasons_test 115 passed, liveread-artifact-tests 16 passed. Left as is: a daemon a test leaves running could write after cmd_send; the job's timeout ends it with the runner.",
+   "role": "builder",
+   "session": "session_01CXLi5iZNy786sehU487w1W",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3126"
+   ],
+   "evidence": "r2 for No-go 2433, PR #3126 head d8d358a7: (1) cmd_send clears sent/refused/send.txt at start and after send.py's run, so the sent artifact holds only this run's markers; (2) a crash writes send.txt alone (finally), the sent upload is if: always(), land's sent download continue-on-error, so cmd_land records 'the send step left no verdict'. Tests: CmdSendMarkers 5 (planted refused on a pass, planted sent on a refusal, leftovers, crash, workflow shape), CmdLand missing-artifact; release_send_test + refusal_reasons_test 115 passed, liveread-artifact-tests 16 passed. Left as is: a daemon a test leaves running could write after cmd_send; the job's timeout ends it with the runner.",
+   "key": "sm-sealed-followups",
+   "context_k": 75,
+   "at": "2027-01-01T06:02:37Z"
   }
  ]
 }
