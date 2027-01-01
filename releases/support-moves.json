@@ -54150,6 +54150,23 @@
    "run": "53169611569",
    "evidence": "Actions run 53169611569 started (call st-3175-270101165826)",
    "session": "st-3175-270101165826"
+  },
+  {
+   "n": 4047,
+   "task": 3172,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no change to tools/batch/release_job.py, whose SYSTEM prompt deliberately answers CANNOT when given too little; tests: none to add). Checked: release_job.py; earlier results #2233/#3161; releases/support-moves.json, where sibling alerts for the same ticket (rel-st1614 and rel-st1722, both #2209's family) found the same one-line CANNOT replies, said the work already landed in main as PR #3034, and said ticket TRV-20261226-00089's title ('crawler assigns only Open hubs') does not match its body (releases/support-numbers.json has it Escalated, key sm-support-only-gates, not a crawler ticket); the hub-stage code that #2209 would touch is site/app/lib/HubOpening.php (STAGES planned..open). Scope: (1) before #3171 re-runs, read TRV-20261226-00089's live state and PR #3034: if the crawler-hub fix has landed, withdraw #3171 and close #2209 as done with that citation; (2) only if it has not landed, run #3171 with --files HubOpening.php, the crawler hub-assignment source and the release.json/queue.py/release_send.py files the Done-when names, and build it as a session task if the job answers CANNOT again. Done-when: #2209 is either closed with the PR citation or its job answers FILE/RELEASE blocks, not CANNOT; no second automatic retry of the same packet. Nothing was changed on the site.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2209 is closed as already landed (PR #3034, cited) or its re-run answers FILE/RELEASE blocks, not CANNOT; this ticket then closes.",
+     "cite": "task #3161, #2233, releases/support-moves.json sibling findings"
+    }
+   ],
+   "session": "st-3172-270101165550"
   }
  ]
 }
