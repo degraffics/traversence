@@ -33422,6 +33422,23 @@
    "run": "53097911169",
    "evidence": "Actions run 53097911169 started (call st-2121-270101060148)",
    "session": "st-2121-270101060148"
+  },
+  {
+   "n": 2531,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-sealed-followups r2, PR #3126 head d8d358a7. My No-go (recorded as move 2510; the builder cites it as 2433) is answered. (1) clear_markers() removes ho/sent, ho/refused and ho/send.txt (files, links or folders) when cmd_send starts and again right after run_send, before cmd_send writes its own, so a marker planted by a PR's test during send.py never reaches the artifact. (2) A crash in _send leaves send.txt ('the send step stopped before its verdict') and no verdict marker, in a finally. The 'sent' upload is if: always(), and land's 'sent' download is continue-on-error, so even no artifact ends in cmd_land's 'the send step left no verdict' record. New tests: planted refused on a pass, planted sent on a refusal, pre-run markers, a crash, a missing artifact, the workflow's always and continue-on-error. tools/workflow-tests/release_send_test.py: 54 passed. tools/liveread-artifact-tests: 16 passed. The YAML parses. The builder's open risk, ruled not blocking: a background process left by a PR's test (run_send is a plain subprocess.run, so no process group is killed) can write a marker after cmd_send returns and before the upload. It gives that code nothing it doesn't already have: the same tests run in this job with the private mirror checked out and the network open, so they could send the mirror anywhere directly. Only code that passed its build and tier4 gates is sent. The artifact fix closes the easy, accidental path. Advisory, worth its own ticket, because it's the real exposure: (a) run the PR's tests in their own session (start_new_session=True) and killpg the group when run_send returns, which also closes the background-marker race; (b) run them with no network egress (for example unshare -n, or a firewall step allowing only the test database), so a test can't send the private mirror off the runner.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3126"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-sealed-followups r2, PR #3126 head d8d358a7. My No-go (recorded as move 2510; the builder cites it as 2433) is answered. (1) clear_markers() removes ho/sent, ho/refused and ho/send.txt (files, links or folders) when cmd_send starts and again right after run_send, before cmd_send writes its own, so a marker planted by a PR's test during send.py never reaches the artifact. (2) A crash in _send leaves send.txt ('the send step stopped before its verdict') and no verdict marker, in a finally. The 'sent' upload is if: always(), and land's 'sent' download is continue-on-error, so even no artifact ends in cmd_land's 'the send step left no verdict' record. New tests: planted refused on a pass, planted sent on a refusal, pre-run markers, a crash, a missing artifact, the workflow's always and continue-on-error. tools/workflow-tests/release_send_test.py: 54 passed. tools/liveread-artifact-tests: 16 passed. The YAML parses. The builder's open risk, ruled not blocking: a background process left by a PR's test (run_send is a plain subprocess.run, so no process group is killed) can write a marker after cmd_send returns and before the upload. It gives that code nothing it doesn't already have: the same tests run in this job with the private mirror checked out and the network open, so they could send the mirror anywhere directly. Only code that passed its build and tier4 gates is sent. The artifact fix closes the easy, accidental path. Advisory, worth its own ticket, because it's the real exposure: (a) run the PR's tests in their own session (start_new_session=True) and killpg the group when run_send returns, which also closes the background-marker race; (b) run them with no network egress (for example unshare -n, or a firewall step allowing only the test database), so a test can't send the private mirror off the runner.",
+   "ticket": 391,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "d8d358a75e356611ca5ae581dc730505d783896a",
+   "at": "2027-01-01T06:04:18Z"
   }
  ]
 }
