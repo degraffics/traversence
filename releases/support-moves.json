@@ -43481,6 +43481,34 @@
    "evidence": "Read the alert and release_job.py. Cause: task #1990 (write tools/support-step5-tests/rolling.php) was sent to the Batch release job with files that did not include app/scripts/support_tick.php, where runApproved's rolling batch lives (it exists: site/app/scripts/support_tick.php and traverse-3way-sync/sync-app/scripts/support_tick.php). release_job.py's SYSTEM prompt tells the model to answer 'CANNOT: ...' when sources are insufficient, so it answered CANNOT twice; the resend by code used the same files, so it failed the same way. The file tools/support-step5-tests/rolling.php does not exist yet. Not a job or release_job.py bug: the fault is the task's input list. Fix: re-run task #1990 with --files including app/scripts/support_tick.php (and the SupportIntake it calls), or build it by a session. Ticket fields: category Alert, area config/releases confirmed from intake; priority/tier left for #2011.",
    "actions": [],
    "session": "st-2010-270101100234"
+  },
+  {
+   "n": 3269,
+   "task": 2689,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Code fix (input packing), no data fix or setting. Read SupportRun::toBuildJob: a build job is given only files whose full app/|website|trvgo path appears in a Done task's evidence, or in a handoffs/*.md plan named there (12000 chars each); total cap 150000 bytes. SupportQueue (274 KB) and QueueTruth (53 KB) exceed it alone, and scripts/ is outside the path rule, so #2687 twice got no files. Plan written and pushed: handoffs/plan-2334-rolling-batch.md (trimmed excerpts: support_tickets columns, legacy_task_id as the link with no new column, control_gauge_tasks cleared_at/undone_at open test, QueueTruth::closed is private so repeat the SQL test, support_tick.php role). Files: SupportIntake.php runRolling (job A), tools/support-tests/rolling_batch.php (job B). Tests: rolling_batch.php, 12 open+1 done+1 withdrawn, runs of 10, 2, 0 linked; closed never linked.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2687,
+     "reason": "Its inputs cannot carry the oversize files; replaced by two jobs that read handoffs/plan-2334-rolling-batch.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Build job A from handoffs/plan-2334-rolling-batch.md: SupportIntake::runRolling (10 old Work tickets per tick, idempotent)",
+     "action": "build",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Build job B from handoffs/plan-2334-rolling-batch.md: tools/support-tests/rolling_batch.php",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2689-270101100233"
   }
  ]
 }
