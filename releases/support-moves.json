@@ -24106,6 +24106,23 @@
    "run": "53061933815",
    "evidence": "Actions run 53061933815 started (call st-1161-270101002517)",
    "session": "st-1161-270101002517"
+  },
+  {
+   "n": 1804,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for place-funnel-r3f (zip dfd56bee verified = PR #3111 head c0d0ec3b), on live mirror aacfe3a (Sync 00:02), whose ZoneSuggester.php is byte-equal to r3e's f86ca5f2. Diff read in full. ZoneSuggester: each single-row read goes through one()/cell(), which fetch and then closeCursor(), a one-for-one swap with the same values and modes (mixed is PHP 8.0). PlaceCleanup (3) and PlaceResolver (3) close inline after the read, none mid-loop before its rows are used. namesGiven(): inside 'no name accepted', refused is written only when this task brought refusals, so a prose-only task keeps the earlier ones. A task that gives names still goes its own path (the CTO's 1722). No words changed, no migrations, lint clean. Five suites from the PR, mirror with the zip laid over: zone-guard 252 ok, zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each. Each was run three ways: plain, php -n without intl or iconv, and under Xdebug 3.2.0 in develop mode (ZONE_GUARD_XDEBUG=on, so zone-guard doesn't re-run itself with Xdebug off). On live zone-guard gives 248 ok and 4 failed in all three (the two kept-refusals checks and the two cursor checks); the other four are the same on live. Zip check as the handover's session (session_01CXLi5mEcSWgTceNep6HNcn), with main's claims: clean, 3 files, nothing dropped. No map needed: lib-only, no page (send.py needs_map). Evidence slip, as on r3e: moves 1793 and release.json say place-resolver 45 ok; it gives 43 ok here, on the zip and on live. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3111"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for place-funnel-r3f (zip dfd56bee verified = PR #3111 head c0d0ec3b), on live mirror aacfe3a (Sync 00:02), whose ZoneSuggester.php is byte-equal to r3e's f86ca5f2. Diff read in full. ZoneSuggester: each single-row read goes through one()/cell(), which fetch and then closeCursor(), a one-for-one swap with the same values and modes (mixed is PHP 8.0). PlaceCleanup (3) and PlaceResolver (3) close inline after the read, none mid-loop before its rows are used. namesGiven(): inside 'no name accepted', refused is written only when this task brought refusals, so a prose-only task keeps the earlier ones. A task that gives names still goes its own path (the CTO's 1722). No words changed, no migrations, lint clean. Five suites from the PR, mirror with the zip laid over: zone-guard 252 ok, zone-adopt 49, zone-suggester 48, zone-visible 38, place-resolver 43, 0 failed each. Each was run three ways: plain, php -n without intl or iconv, and under Xdebug 3.2.0 in develop mode (ZONE_GUARD_XDEBUG=on, so zone-guard doesn't re-run itself with Xdebug off). On live zone-guard gives 248 ok and 4 failed in all three (the two kept-refusals checks and the two cursor checks); the other four are the same on live. Zip check as the handover's session (session_01CXLi5mEcSWgTceNep6HNcn), with main's claims: clean, 3 files, nothing dropped. No map needed: lib-only, no page (send.py needs_map). Evidence slip, as on r3e: moves 1793 and release.json say place-resolver 45 ok; it gives 43 ok here, on the zip and on live. Not run: send.py --check (refused by the session hook).",
+   "ticket": 409,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "dfd56beedc387398fda3740f06bf0b20135151a18c27b05bc58b11e9828a1165",
+   "at": "2027-01-01T00:27:41Z"
   }
  ]
 }
