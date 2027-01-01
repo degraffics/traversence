@@ -46249,6 +46249,21 @@
    "evidence": "Follow-up from the CTO's Go 3460 (advisory, not a hold): Journeys::remove trusts a staffChecked flag from its caller; check the permission inside the function too. To build with sm-journeys-card-390 (3433), which touches the same page.",
    "key": "sm-staffcan-pages",
    "at": "2027-01-01T11:24:05Z"
+  },
+  {
+   "n": 3464,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on PR #3153 head 431b99a (sm-queue-switch-fold), read after its merge: it was merged at 11:21 UTC, before this gate. The code matches my 3455. land() has no direct path left. commit_switch refuses anything but front-off and front-on and writes only queue-moves.json, with proving-set.json's dead write removed. records.SCHEMA takes switch with --as only, and WORDS pins it to exactly '1126|#1126' then 'front-off|front-on'. records.LANDS is unchanged. This closes my 3308 advisory. Process note for the session manager: a tooling PR that sits under a Tier 4 gate should wait for the gate before merging.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on PR #3153 head 431b99a (sm-queue-switch-fold), read after its merge: it was merged at 11:21 UTC, before this gate. The code matches my 3455. land() has no direct path left. commit_switch refuses anything but front-off and front-on and writes only queue-moves.json, with proving-set.json's dead write removed. records.SCHEMA takes switch with --as only, and WORDS pins it to exactly '1126|#1126' then 'front-off|front-on'. records.LANDS is unchanged. This closes my 3308 advisory. Process note for the session manager: a tooling PR that sits under a Tier 4 gate should wait for the gate before merging.",
+   "key": "sm-queue-switch-fold",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "431b99acdbb72e2b981e9dda00d697e7504100a2",
+   "at": "2027-01-01T11:24:31Z"
   }
  ]
 }
