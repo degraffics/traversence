@@ -28663,6 +28663,21 @@
    "run": "53081008005",
    "evidence": "Actions run 53081008005 started (call st-1778-270101031607)",
    "session": "st-1778-270101031607"
+  },
+  {
+   "n": 2159,
+   "event": "record",
+   "kind": "result",
+   "note": "Rework of sq-decide-407d handed over on PR #3122 (head 7dff1ee5d), zip sha256 220c052edfd461dc4b2e6852993be5d10fe80bcfd858cd3b3ced1ff5a63cb83a, built on Sync 02:44 (files byte-equal on 03:08, 999d092). (A) move 2057: decideBacklog is a standing catch-up with a cursor (no marker), one decide task per ticket ever so an Undo holds, backed up once before its task; the alarm's re-ask is real (the watchdog's NOT LIKE '%Question to %' matched the alarm's own words, case-blind; an 'Alarm raised' next step is now asked again after WAIT_HOURS and keeps 'the Diagnostic gave No-go'). (B) move 2078: plain choices (codes only in the runner's brief), question line as one short question with the details behind its \u25be (SupportRun::staffWords on the ticket page, so app/admin/support-ticket-console.php joins the scope), no release name, tasks by kind, no '?.'. Tests: no_dead_ends 76/76 (busy-then-free, Undo holds, cursor, alarm re-ask once), run_cap 22, settle_by_code 48, settle_work 54, queue_turn 62, sweep_starve 10, task_contract 31; rest of support-step5 same as live or better. Renders 22/22: handoffs/407-decide/{decide-task,decide-question,decide-question-open,decide-sweep-undo,faq-0180}-{1280,390}.png. Zip check clean, map_check Go, preflight passed (waits on design and build gates). Needed: new build, tier4 and design gates on this sha.",
+   "role": "CTO",
+   "session": "session_01CXLi5kMjnMT1PfdhBgNDEt",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3122"
+   ],
+   "evidence": "Rework of sq-decide-407d handed over on PR #3122 (head 7dff1ee5d), zip sha256 220c052edfd461dc4b2e6852993be5d10fe80bcfd858cd3b3ced1ff5a63cb83a, built on Sync 02:44 (files byte-equal on 03:08, 999d092). (A) move 2057: decideBacklog is a standing catch-up with a cursor (no marker), one decide task per ticket ever so an Undo holds, backed up once before its task; the alarm's re-ask is real (the watchdog's NOT LIKE '%Question to %' matched the alarm's own words, case-blind; an 'Alarm raised' next step is now asked again after WAIT_HOURS and keeps 'the Diagnostic gave No-go'). (B) move 2078: plain choices (codes only in the runner's brief), question line as one short question with the details behind its \u25be (SupportRun::staffWords on the ticket page, so app/admin/support-ticket-console.php joins the scope), no release name, tasks by kind, no '?.'. Tests: no_dead_ends 76/76 (busy-then-free, Undo holds, cursor, alarm re-ask once), run_cap 22, settle_by_code 48, settle_work 54, queue_turn 62, sweep_starve 10, task_contract 31; rest of support-step5 same as live or better. Renders 22/22: handoffs/407-decide/{decide-task,decide-question,decide-question-open,decide-sweep-undo,faq-0180}-{1280,390}.png. Zip check clean, map_check Go, preflight passed (waits on design and build gates). Needed: new build, tier4 and design gates on this sha.",
+   "ticket": 407,
+   "context_k": 120,
+   "at": "2027-01-01T03:17:51Z"
   }
  ]
 }
