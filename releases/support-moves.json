@@ -25908,6 +25908,23 @@
     }
    ],
    "session": "st-822-270101020429"
+  },
+  {
+   "n": 1938,
+   "task": 814,
+   "ticket": 198,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and task #813's result. Category Alert confirmed: the site's own code raised it (System channel, 0184 \u00a71). Area config/releases confirmed: the failure is in the release build job lane (releases/support-queue-playbooks.json is the file #808 edits). Cause from #813: the batch job was never given the two whole files, so the model answered CANNOT; release_job.py is not at fault, and #808 needs a session build. Tier 1 and priority 3 stand: a failed docs-only change, no live harm, no money or high-risk area. Priority 3 is confirmed in the ticket record; no field change applied.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Diagnosing confirms the mapped fields); docs-only change, no high-risk area"
+    }
+   ],
+   "session": "st-814-270101020426"
   }
  ]
 }
