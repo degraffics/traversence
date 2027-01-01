@@ -34639,6 +34639,19 @@
    "key": "sm-ingest-nations-guard",
    "context_k": 40,
    "at": "2027-01-01T06:37:55Z"
+  },
+  {
+   "n": 2617,
+   "event": "new",
+   "key": "sm-market-tests-tv",
+   "subject": "Market tests need root or SET GLOBAL, so they can't run in the sealed test DB",
+   "request": "From Release & QA's ruling on PR #3130 (move 2614). tools/market-tests/write-order*.php sign in as root or use SET GLOBAL, which the sealed release test DB (test-db-lock.sh) rightly refuses. Move them to the tv user's own schema, and drop or replace the SET GLOBAL with a session setting or a fixture, so they can be named tests for a release again. Never weaken what they check.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Market tests need root or SET GLOBAL, so they can't run in the sealed test DB"
   }
  ]
 }
