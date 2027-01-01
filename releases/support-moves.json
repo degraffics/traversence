@@ -26344,6 +26344,16 @@
    "evidence": "Cause read from research/ai-results/site-build-rel-st1080-261226133439 and -135002 (cost.json and answer .md): both batch answers ended end_turn with a one-line 'CANNOT: app/lib/SupportQueue.php is not given' (out 184 and 236 tokens, no blank answers). That is release_job.py's designed answer (SYSTEM: 'When what you are given is not enough ... answer only CANNOT'), not a Batch or ReleaseJob fault; the job for task #1080 was built without its --files including SupportQueue.php (inbound(), ticket(), apply(), thread writer, prior-status field, held list). The resend repeated the same input, so it failed identically. SupportQueue.php is 273475 bytes (~70k tokens), so passing it whole will not fit; fix is to re-run #1080 with a sliced source file (inbound(), ticket(), apply(), the Pending/Requester-reply return, support_thread schema) in --files, and to say a held-list table may be created if needed. The resend-once-by-code step should not resend an identical CANNOT answer. Tickets 00007 (task #1080) is the one to re-run; this ticket's duplicates (00139, 00146, 00148, 00003, 00017) are likely the same cause.",
    "actions": [],
    "session": "st-1082-270101022254"
+  },
+  {
+   "n": 1975,
+   "task": 1152,
+   "ticket": 295,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet, 0184 \u00a71 and 0183's priority definitions. Category Alert: raised by the site's own code (channel System, stable finding id). Area dashboard/support: the support queue's manifest entry in app/admin/manifests.php (moved to Dashboard by the 2026-12-18 ruling). Tier 1 kept: the alert is the site reporting that sessions recorded results by hand (0184 \u00a78, move 22459), so no Tier 2-5 authority is needed to diagnose it. Priority Due (3) kept: no live harm and no Launch Checklist item blocked, and no date has been set. Nothing was defaulted without saying so. Task 1150 is stopped with a No-go and task 1151 is still queued; neither changes these fields.",
+   "actions": [],
+   "session": "st-1152-270101022258"
   }
  ]
 }
