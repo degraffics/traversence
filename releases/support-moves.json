@@ -65164,6 +65164,16 @@
    "verdict": "go",
    "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
    "at": "2027-01-01T21:22:06Z"
+  },
+  {
+   "n": 4807,
+   "task": 3583,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read live mirror site/app/lib/SupportRun.php, confirming task 3582. (1) Places count TASKS, not tickets: RUN_CAP=6 (l.722), inFlight() (l.744) counts runs, inPlace() (l.763) enforces; no ticket-level hold. A ticket's next task exists only after the prior one ends, so freed() (l.817) -> startReady() (l.708, queue order) hands the place to any Queued task, often another ticket's first; the finishing ticket re-queues behind it, so tickets are not carried start to finish and Diagnosing stays full. (2) Failed moves open tickets by three paths: alertMove() (l.3347-3356) opens a system 'support-move-<md5>' ticket per failed move key (one ticket per key, each taking a place and running moves that can fail: a self-feeding loop; Release A of the CTO ruling, moves 4747/4750, targets this); ticketEvent() (l.1314-1316) opens 'stuck-task-N'; onCannot()/block() (l.1346/l.592) stop a task the same way. Fix direction: count and hold 6 TICKET places (startReady prefers a running ticket's next task; freed() also on stops); record failures on the source ticket's thread with the alarm, no new ticket (alertMove, ticketEvent). No test run: read-only diagnosis.",
+   "actions": [],
+   "session": "st-3583-270101211838"
   }
  ]
 }
