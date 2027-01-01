@@ -37701,6 +37701,23 @@
    "run": "53109952418",
    "evidence": "Actions run 53109952418 started (call st-2443-270101075750)",
    "session": "st-2443-270101075750"
+  },
+  {
+   "n": 2847,
+   "task": 2454,
+   "ticket": 332,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, decisions/0184 \u00a78 and SiteShare.php (afterMoves/stepKind/stepWords, handoffs/2534-release/files/SiteShare.php, live copy $SITE_APP/lib/SiteShare.php). Ran php tools/support-step5-tests/test_site_share.php: PASS all 40 (one logged notice: 'Unknown column source' in the broken-table case 6a, which passes by design). Finding: the detector is correct: each alert is a session running 'support_move.py record <ticket> question' (moves 688, 759, 774, 886, 928, 983, 1010, 1011, 1215, 1216, 1219, 1449, 1939, 1944), keyed site-share-support-record-question. The site's own path for a task's question is 'support_move.py result <task> --outcome question --to --question', applied by SupportIntake; RECORD_KINDS (SupportIntake.php:445) still accepts 'question' from a session. PLAN. Scope: stop the by-hand question record being needed, not the alert. (1) tools/page-audit/support_move.py add_record (line ~379): when kind=question, session is not a machinery-fix session and the ticket is not machinery, refuse with a pointer to 'result <task> --outcome question --to <owner> --question ...' (the site then records the question itself); keep other kinds unchanged. (2) app/lib/SupportIntake.php record() (line ~454): same refusal for a session-made question, so the site-side path matches; the result-outcome question path stays open. (3) app/lib/SiteShare.php: no change to stepKind/stepWords; the alert must still fire for any question that slips through, keyed site-share-support-record-question. (4) Possible duplicates TRV-20261226-00093/94/97, TRV-20261230-00010/21 stay for the Operations & Reconciliation Manager to merge from Related tickets; not merged here. TESTS: new tools/support-step5-tests/test_record_question_redirect.py (a session's record question on a non-machinery ticket is refused with the pointer; result --outcome question is applied and raises no site-share flag; machinery ticket unchanged; other kinds unchanged); re-run php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" (PASS all 40) and the support_move tests under tools/workflow-tests. Each change is a build on the ticket's own stages (R3a), with R3 check: extend in place, nothing dropped.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A session on a non-machinery ticket can no longer record a ticket question by hand: support_move.py record question and SupportIntake::record refuse it with a pointer to result --outcome question, which the site applies; the result path raises no site-share flag; test_record_question_redirect.py and test_site_share.php pass; no new site-share-support-record-question alert from question records after the release goes live.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78; move 22459"
+    }
+   ],
+   "session": "st-2454-270101075721"
   }
  ]
 }
