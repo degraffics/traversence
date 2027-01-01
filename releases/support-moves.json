@@ -36567,6 +36567,16 @@
    "run": "53107419478",
    "evidence": "Actions run 53107419478 started (call st-2355-270101073236)",
    "session": "st-2355-270101073236"
+  },
+  {
+   "n": 2761,
+   "task": 2355,
+   "ticket": 435,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix set: a code fix (job inputs), no data fix, no setting. Checked: releases/support-queue-playbooks.json issue.r0 (line ~590) is the generic 'crawler assigns only Open hubs' build part; it matches nothing in #2525 (handoffs/2525-plan.md, 2525-build.md: SupportQueue visibility, access, masking). Same mismatch was replaced, not rerun, on tickets 9 and 11 (releases/support-moves.json). Plan: (1) Replace the failed batch task for #2525 with one build task scoped from handoffs/2525-plan.md whose files are app/lib/SupportQueue.php, app/lib/UniversalSearch.php, app/admin/support-ticket-console.php (newest live copy from $SITE_APP), and which states release 1a is mid-build and not live (handoffs/2525-build.md line 3), not 'release 1 live #866'. (2) Fix releases/support-queue-playbooks.json issue.r0: emit the crawler text only when the ticket's area is the crawler (workers/crawler/); otherwise take the part from the ticket's plan; proved by the tests in tools/playbook-tests/ (add a case: a non-crawler ticket never gets issue.r0's crawler text) and, for #2525, the named SupportQueue tests in its plan. No harm to visitors or data; tier 1 stands. Tests not run: this step names none.",
+   "actions": [],
+   "session": "st-2355-270101073236"
   }
  ]
 }
