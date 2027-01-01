@@ -59851,6 +59851,23 @@
    "run": "53187765213",
    "evidence": "Actions run 53187765213 started (call st-3402-270101192652)",
    "session": "st-3402-270101192652"
+  },
+  {
+   "n": 4464,
+   "task": 3396,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, by a machinery session, not the build job). Checked site/app/lib/SupportRun.php sendBuildJob ~1536-1547: the path regex only matches app|website|trvgo/ prefixes, so bare names (scripts/support_tick.php, lib/QueueTruth.php, class names SupportQueue) are never gathered; files resolve under dirname(__DIR__,2). Also a 150000-byte total cap: SupportRun.php is 345253 bytes, SupportQueue.php 279101, QueueTruth.php 52841, so none of the big ones can ever be given whole, and re-planning #2137 with app/ paths alone would still hit 'not given: size limit' (same CANNOT). #568 (release 971, buildCannot) only made CANNOT stop cleanly; it did not fix gathering. Changes: (1) SupportRun::sendBuildJob: add a normaliser mapping bare scripts/X, lib/X, ui/X, migrations/X and bare class names (ClassName -> app/lib/ClassName.php when that file exists) to app/ paths before the is_file check; (2) files over the cap are not whole-file jobs: task plans touching them must be done as an expedited machinery fix by a session (R0 0184 s8), so sendBuildJob should say so in its CANNOT line and not re-send. Test: new tools/support-step5-tests/build_paths.php (bare, scripts/, lib/, class-name and app/ forms all resolve to the same app/ file; unknown name skipped; oversize file reported not given) plus existing build_job_cannot.php, build_place.php. Task #2137 of TRV-20261219-00005 should be re-planned after that: split into small new files (e.g. a new app/lib/SupportRolling.php and tools/support-step5-tests/rolling.php) with only a small call-site edit done by a session in the large files.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Machinery fix: in SupportRun::sendBuildJob resolve bare scripts/, lib/ paths and bare class names to app/ files; add tools/support-step5-tests/build_paths.php; then re-plan TRV-20261219-00005 task #2137 as small new files plus a minimal call-site edit, done by a session since SupportRun/SupportQueue exceed the 150000-byte job cap",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3396-270101192338"
   }
  ]
 }
