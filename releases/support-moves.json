@@ -23553,6 +23553,23 @@
    "evidence": "Read: request (alert raised by QbProbe::stuck, site/app/lib/QbProbe.php:315-327, id qb-probe-stuck-43868, read each tick by app/scripts/qb_probe_tick.php), the #2415 hand-off (handoffs/2415-qb-probe.md) and QbProbe::run/execute (lines 145-195). Cause by code: the run key qbprobe:run:43868 is written 'running' first (claim, S2) and is changed only by the UPDATE at the end of execute() (line 191). If the job process is killed or hangs in a sandbox call before that line, the entry stays 'running'. After STUCK_AFTER=600s (twice the Routine kill timer) stuck() marks it 'stuck' and raises this alert once. That is the designed alert, not a site defect. Not read: the live entry's steps/items and the job's last run (on live; only live-read.yml may read it, and this job has no live access), so which step hung is not known. The run is once-per-record (claim refuses a second run on 43868); a retry needs a new question/decision record starting with the ask words (QbProbe::ASK). grep for 43868 in the repo finds no other record. No tests run; no code changed. Next for the IT manager: read https://traversence.com/admin/config/scheduler#job-qb_probe_tick last run and the entry's items to find the hung step, then ask again with a new asking record. Priority/tier confirmation is task 811 (Project Manager).",
    "actions": [],
    "session": "st-810-270101000623"
+  },
+  {
+   "n": 1762,
+   "task": 811,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the request, the intake mapping and the 16-line thread. Category Alert is right: the site's own code raised it (qb-probe-stuck-43868), and 0184 \u00a71 makes a failure the site finds in itself an Alert. Area config/control is right: the request points to /admin/config/scheduler#job-qb_probe_tick, and the system record's component is config/control. Tier I is right: a sandbox probe for one record moves no real money (R29) and touches no high-risk area, and the IT manager's own next step is to read the job's last run and ask again. The priority was stored provisionally as 3 and is now Urgent only because the time allowed passed (status line, 2026-12-31 23:55). I couldn't set the priority: no typed action changes it, so the Urgent comes from the clock, not from the impact. Nothing here needs Jason.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (intake mapping: a failure the site finds in itself is an Alert); R29 (sandbox probe, no real money); R20 (Tier 1 decided here)"
+    }
+   ],
+   "session": "st-811-270101000625"
   }
  ]
 }
