@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T17:31:43.221Z",
+ "at": "2027-01-01T18:21:56.504Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -2043,7 +2043,7 @@
    "tier": null,
    "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
    "done_when": "Each priced item (the QR plan, monthly and yearly, and the Maps add-on) completes a sandbox purchase on the live site as a test account, with no real money moved (R29), and the order shows in the records. Which items sell on Jan 1 is Brief D's (F.3), not this ticket's.",
-   "session": "",
+   "session": "PM task call (90-270101180708)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
@@ -2424,7 +2424,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"tools/page-audit/mail-dns.sh shows DKIM CNAMEs verified on via.traversence.com and send.t…\": it names no page, quoted words, test or live-read read the verifier can read; \"one DMARC record at p=quarantine on each domain (site-audit/mail-dns.md)\": it names no page, quoted words, test or live-read read the verifier can read. Wri",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -3466,7 +3466,7 @@
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.",
-   "session": "",
+   "session": "PM task call (200-270101180703)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 200-261213025310 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -5443,7 +5443,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: the ADR manager's check (Planning), design approval from the Project Manager (8) · Tier 4 review: it touches a high-risk territory, so an executive reviews it first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -5454,7 +5454,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -6296,7 +6296,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"live: W9's alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -7126,7 +7126,7 @@
    "tier": 2,
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "done_when": "Each of decisions/0183's Building (#1126) items is live, each by a chain-test case that fails on the old code and passes on the build (§8): [pre-stage] e2e_chain_test.php steps 'flow r1'-'flow r5' pass on the build; [live] r1 Delayed on capacity (#572), r2 backlog and switch (#574), r3 API balance, floor, earmarks, FlowGuard (#577); [live] r4: cost per Done by kind and model, prompt caching with cache_read_input_tokens recorded, Operations' spend, balance, daily trends and spinning to the lanes, priority/stage/condition with each priority x stage's expected time and each condition's entry, exit and expected time, breaches tripping to the COO's lane; [live] r5: PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check, the stale-base refusal, code-only steps continuing when plan usage is out. Replaces the Done when of 2026-12-11 (a running cap and grouped requests), which Jason's ruling of move 10332 replaced.",
-   "session": "",
+   "session": "PM task call (1126-270101174602)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
@@ -7172,7 +7172,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"On the live site: no 'asked' question stays open past its stall time without an answer by…\": it names no page, quoted words, test or live-read read the verifier can read; \"a task call with no outcome is retried once and recorded as machinery\": it names no page, quoted words, test or live-read read the verifier can read; \"a too",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -7489,7 +7489,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "",
+   "session": "PM task call (1204-270101173512)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
@@ -7502,7 +7502,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -8133,7 +8133,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the Place an order check passes on live and stays passing\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -9040,7 +9040,7 @@
    "priority": 2,
    "expedited_utc": "2026-12-17T14:46:42Z",
    "expedited_why": "Jason, 2026-12-17 ~15:00 UTC: 'we shouldn't have any role switched off if we want a fully functional system'",
-   "hold": "Still missing: the ADR manager's check (Planning), design approval from the Project Manager (8) · Tier 5: a Founder ruling first (decisions/0180 §3)",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -9503,7 +9503,7 @@
    "priority": 4,
    "expedited_utc": "2026-12-18T01:22:00Z",
    "expedited_why": "Jason, 2026-12-18 ~00:57 UTC in the CEO session: '0 done is driving me crazy!'; with his 2026-12-17 ~12:20 direction on #2035 that no ticket sits unattended. Expedited by the CEO within its authority (senior CEO, 01:21 UTC): the verify bottleneck keeps hi",
-   "hold": "Still missing: the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -9972,7 +9972,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), a mockup at 1280 and 390 from the UI/UX designer (27) (design before build), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10618,7 +10618,7 @@
    "priority": 4,
    "expedited_utc": "2026-12-18T15:06:32Z",
    "expedited_why": "Jason's direction of 2026-12-18 (Go. take us up to the design phase), decisions/0184, claude-docs/support-queue-design.md",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"the release is live and byte-checked\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -10657,7 +10657,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 w…\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key ",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -10766,7 +10766,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"a delivery with a mirrored file that does not match stays pending\": it names no page, quoted words, test or live-read read the verifier can read; \"a delivery of migrations only is not marked\": it names no page, quoted words, test or live-read read the verifier can read; \"the Release test with no migration still marks as before",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -10871,7 +10871,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged i…\": it names no page, quoted words, test or live-read read the verifier can read; \"a validator test refuses a playbook step with no tool, no output check or no time allowed\": it names no page, quoted words, test or live-read read the verif",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -10910,7 +10910,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A test email reply to a ticket's address appears on its thread on live and returns a Pend…\": it names no page, quoted words, test or live-read read the verifier can read; \"a forced bounce marks the reply Not delivered and escalates\": it names no page, quoted words, test or live-read read the verifier can read; \"each read on li",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -10943,7 +10943,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"rules_check.py refuses a map for an admin section with no AOS §8 citation (test) and one …\": it names no page, quoted words, test or live-read read the verifier can read; \"send.py runs it\": it names no page, quoted words, test or live-read read the verifier can read; \"a decision file change without rules.json entries is refuse",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -10982,7 +10982,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A test ticket escalated to Tier V on live sends Jason one push and one email naming the t…\": its page needs an input nobody has yet (/admin/dashboard/support/<…>); \"escalations to Tier II-IV send him nothing (tests)\": it names no page, quoted words, test or live-read read the verifier can read; \"read via live-read support\": it",
+   "hold": "",
    "design_due": [
     {
      "role": "ux-prototyper",
@@ -11579,7 +11579,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"No ticket's tier changes because time passed (a test)\": it names no page, quoted words, test or live-read read the verifier can read; \"a late ticket is shown late and handled within its tier\": it names no page, quoted words, test or live-read read the verifier can read; \"every tier change on a thread names who set it and why\":",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -11610,7 +11610,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On /admin/dashboard/support at 1280 and 390: tapping a ticket's title opens /admin/dashboard/support/<id>; every ticket shows a short title (new tickets get one at intake, the 13 open ones have one); the fold shows status, tier, due, owner and one next-step line of at most ~20 words, the full request and thread behind More; no sideways scroll at 390",
-   "session": "",
+   "session": "PM task call (2330-270101173502)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11618,7 +11618,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"every ticket shows a short title (new tickets get one at intake, the 13 open ones have on…\": it names no page, quoted words, test or live-read read the verifier can read; \"the fold shows status, tier, due, owner and one next-step line of at most ~20 words, the …\": it names no page, quoted words, test or live-read read the veri",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -11629,7 +11629,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11682,7 +11682,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On /admin/dashboard/support and the ticket page at 1280 and 390: a ticket with a Working task shows the spinner beside its status; one with none shows no spinner; it updates without a reload when a task starts or ends",
-   "session": "",
+   "session": "PM task call (2333-270101173507)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -11690,7 +11690,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read this clause of its Done when: \"one with none shows no spinner\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"), a committed test (\"<name>-test passes\"), a scheduled job by its key (e.g. \"sales_tick runs\"), a live-read read (the Report, expe",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -11699,9 +11699,9 @@
     }
    ],
    "offered_utc": "",
-   "shown": "stuck",
+   "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stale",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11729,7 +11729,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"With the map's rolling batch on, the clock takes 10 open Work tickets in at Incoming\": it names no page, quoted words, test or live-read read the verifier can read; \"takes none more while any of them is open\": it names no page, quoted words, test or live-read read the verifier can read; \"takes the next 10 once all are Closed\":",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -11762,7 +11762,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A No-go on any support task starts its owner's task within a minute (a test)\": it names no page, quoted words, test or live-read read the verifier can read; \"TRV-20261219-00001's ADR check is ruled and the ticket moves on\": it names no page, quoted words, test or live-read read the verifier can read; \"no task stays Blocked wit",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -12926,7 +12926,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -13064,7 +13064,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"A handover PR whose only extra files are design/<its id>/ passes release_send.py next\": it names no page, quoted words, test or live-read read the verifier can read; \"a test covers it\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<s",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -13103,12 +13103,12 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: What should happen instead of what you see now? · Its words suggest Deleting or reshaping major data: a person checks the flag first (decisions/0180 §4)",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Waiting on approval",
+   "status": "Queued",
    "late": false
   },
   {
@@ -13136,7 +13136,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: What should happen instead of what you see now?",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -14045,7 +14045,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing in its conversation: What should happen instead of what you see now? The ADR manager's check (asked on ticket #2423): The site can't tell which of these sets it: 0062 (Identities: one record per thing, every fact with its sources, verification by consent), decisions/0062-identities-sources-and-verification.md; \"I'm on the Traversence team. Does the release check test a ticket's \"Done",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "brief_to": "build",
@@ -16544,7 +16544,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -16643,7 +16643,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -16676,7 +16676,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -16709,7 +16709,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -16742,7 +16742,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -16853,7 +16853,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\"), the ADR manager's check (Planning), design approval from the Project Manager (8)",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -16892,7 +16892,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -16991,7 +16991,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -17024,7 +17024,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -17252,7 +17252,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -18088,7 +18088,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -18121,7 +18121,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -18154,7 +18154,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -18253,7 +18253,7 @@
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a decision attached (or \"No decision applies\")",
+   "hold": "",
    "design_due": [],
    "offered_utc": "",
    "shown": "planning",
@@ -21498,6 +21498,72 @@
    "shown_stage": "Planning",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2673,
+   "at_utc": "2027-01-01T17:35:46Z",
+   "gauge": "area:records",
+   "build": "",
+   "item": "Fix the scheduled job queue_drain_tick: The Work queue's drain keeps running past its time limit",
+   "what": "Fix the scheduled job queue_drain_tick: The Work queue's drain keeps running past its time limit",
+   "was": "task",
+   "why": "The scheduler set it aside after 2 in a row (ticket #608's dispatcher). Last: ran past its 45 s limit, stopped by the dispatcher",
+   "source": "the scheduler (#608)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: a goal, Done when",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2674,
+   "at_utc": "2027-01-01T17:41:13Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 17:38 UTC: a change on #2263: a result record) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 316 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -21937,8 +22003,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 105,
+   "count": 108,
    "last_day": [
+    {
+     "record": 48883,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:17 UTC · A fetched batch answer (Jan 1, 18:11 UTC) not applied: no file…"
+    },
+    {
+     "record": 48874,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:09 UTC · A fetched batch answer (Jan 1, 17:41 UTC) not applied: no file…"
+    },
+    {
+     "record": 48826,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 17:38 UTC · A fetched batch answer (Jan 1, 17:32 UTC) not applied: no file…"
+    },
     {
      "record": 48786,
      "ticket": 47,
@@ -22040,24 +22124,6 @@
      "ticket": 2334,
      "kind": "incident",
      "words": "0182: ticket #2334 · task #2334 · 2027-01-01 17:03 UTC · A fetched batch answer (Jan 1, 16:56 UTC) not applied: no file…"
-    },
-    {
-     "record": 48564,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 16:56 UTC · A fetched batch answer (Jan 1, 16:50 UTC) not applied: no file…"
-    },
-    {
-     "record": 48556,
-     "ticket": 2334,
-     "kind": "incident",
-     "words": "0182: ticket #2334 · task #2334 · 2027-01-01 16:51 UTC · A fetched batch answer (Jan 1, 16:36 UTC) not applied: no file…"
-    },
-    {
-     "record": 48535,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 16:39 UTC · A fetched batch answer (Jan 1, 16:33 UTC) not applied: no file…"
     }
    ]
   },
@@ -22090,13 +22156,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4777,
+   "agent": 4862,
    "escalation": 0,
    "substitution": 1719,
-   "person": 599,
+   "person": 600,
    "governance": 0
   },
-  "agent_share": 0.735,
+  "agent_share": 0.739,
   "days": [
    {
     "day": "2026-12-19",
@@ -22204,10 +22270,10 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 732,
+    "agent": 817,
     "escalation": 0,
     "substitution": 0,
-    "person": 33,
+    "person": 34,
     "governance": 0
    }
   ],
@@ -22302,10 +22368,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1815,
+    "agent": 1861,
     "escalation": 0,
     "substitution": 1124,
-    "person": 345,
+    "person": 346,
     "governance": 0
    },
    {
@@ -22334,7 +22400,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1491,
+    "agent": 1516,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22342,7 +22408,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 404,
+    "agent": 418,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23298,10 +23364,10 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 528,
+    "agent": 574,
     "escalation": 0,
     "substitution": 0,
-    "person": 27,
+    "person": 28,
     "governance": 0
    },
    {
@@ -23325,7 +23391,7 @@
    {
     "day": "2027-01-01",
     "role": "result vs time (#2067)",
-    "agent": 121,
+    "agent": 146,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23334,7 +23400,7 @@
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 59,
+    "agent": 73,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23521,12 +23587,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 389,
+  "planning": 392,
   "briefs_being_completed": 10,
   "building": 7,
   "implementation": 0,
   "confirmation": 136,
-  "stuck": 48,
+  "stuck": 47,
   "done": 46
  }
 }
