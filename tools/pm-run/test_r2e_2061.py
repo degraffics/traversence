@@ -136,6 +136,31 @@ def test_failed_runs_recorded_on_their_ticket_or_lane():
     assert 'Claude Code' not in F.watched(exclude={'claude.yml': 'its reason'}) and 'Failed runs recorded' not in F.watched()
 
 
+
+def test_failed_runs_no_flood_no_loop_3131():
+    """Release & QA's No-go on PR #3131: Site test setup failed 10 of 11 runs (7 on PRs), each a new #2061 record; queue-ping re-triggered itself."""
+    import datetime as dt
+    now = dt.datetime(2027, 1, 1, 12, 0, 0)
+    rec = lambda n, name, c, at: {'n': n, 'event': 'record', 'kind': 'result', 'at': at,
+                                  'note': F.note(name, name, c, str(n), 'https://x/%d' % n)}
+    ms = [rec(1, 'Site test setup', 'failure', '2027-01-01T10:00:00Z'), rec(2, 'Site audit', 'failure', '2027-01-01T01:00:00Z')]
+    assert F.due(ms, 'Site test setup', 'failure', now) == ('held', 1, '2027-01-01T10:00:00Z'), 'a repeat inside the cooldown adds no record'
+    assert F.due(ms, 'Site test setup', 'timed_out', now)[0] == 'new', 'another failure kind is its own record'
+    assert F.due(ms, 'Site audit', 'failure', now)[:2] == ('repeat', 2), 'past the cooldown: one record again'
+    assert F.due(ms, 'Site', 'failure', now)[0] == 'new', 'a name is matched whole, never by its prefix'
+    assert F.due(ms, 'Release send', 'failure', now)[0] == 'new'
+    n = F.note('Site audit', 'Site audit', 'failure', '9', 'https://x/9', '1', 2, 14)
+    assert '14 run(s) of it ended failure since move 2' in n and 'https://x/9' in n, 'the repeat carries its count and its latest run'
+    assert F.due(ms + [{'n': 3, 'event': 'record', 'at': '2027-01-01T11:00:00Z', 'note': n}], 'Site audit', 'failure', now)[0] == 'held'
+    # the loop: queue-ping is watched, so its own failure never dispatches queue-ping
+    assert not F.pings('Queue ping') and F.pings('Site test setup')
+    wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', 'run-failures.yml')).read()
+    assert "github.event.workflow_run.event != 'pull_request'" in wf, "a PR's run is left to the PR's own checks"
+    assert 'run_failure.py due' in wf and '[ "$st" = held ]' in wf and 'if [ "$ping" = yes ]' in wf, 'the workflow obeys due and ping'
+    held = wf.index('[ "$st" = held ]')
+    assert held < wf.index('run_record.py record') and held < wf.index('queue-ping.yml/dispatches'), 'held: no record, no ping'
+
+
 def test_send_refuses_a_more_the_site_would_drop_2067():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'page-audit'))
     import send

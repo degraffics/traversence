@@ -34,7 +34,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   record:
-    if: contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion)
+    # a pull request's run shows on the PR's own checks, never here (Release & QA's No-go on PR #3131: Site test setup's PR runs flooded #2061)
+    if: contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.event != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -50,6 +51,7 @@ jobs:
       RUN: ${{ github.event.workflow_run.id }}
       ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
       URL: ${{ github.event.workflow_run.html_url }}
+      WF_ID: ${{ github.event.workflow_run.workflow_id }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -58,9 +60,20 @@ jobs:
         run: |
           git config --global user.name "Failed runs"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           t=$(python3 tools/pm-run/run_failure.py where "$NAME" "$TITLE" "$BRANCH" | sed -n 's/^ticket=//p')
-          note=$(python3 tools/pm-run/run_failure.py note "$NAME" "$TITLE" "$CONCLUSION" "$RUN" "$URL" "$ATTEMPT")
           # once per run attempt: a re-delivered event adds nothing
           grep -q "run $RUN (attempt $ATTEMPT) ended" releases/support-moves.json releases/queue-moves.json && exit 0
+          # one record per workflow and failure kind per cooldown (run_failure.py COOLDOWN_H); a held repeat adds nothing and pings nothing
+          d=$(python3 tools/pm-run/run_failure.py due "$NAME" "$CONCLUSION")
+          st=$(echo "$d" | sed -n 's/^due=//p'); last=$(echo "$d" | sed -n 's/^last=//p'); since=$(echo "$d" | sed -n 's/^since=//p')
+          ping=$(echo "$d" | sed -n 's/^ping=//p')
+          if [ "$st" = held ]; then echo "held: move $last recorded $NAME ending $CONCLUSION at $since"; exit 0; fi
+          count=0
+          if [ "$st" = repeat ]; then
+            count=$(gh api "repos/${{ github.repository }}/actions/workflows/$WF_ID/runs?status=$CONCLUSION&created=>=$since&per_page=100" \
+              --jq '[.workflow_runs[] | select(.event != "pull_request")] | length' || echo 0)
+          fi
+          note=$(python3 tools/pm-run/run_failure.py note "$NAME" "$TITLE" "$CONCLUSION" "$RUN" "$URL" "$ATTEMPT" "$last" "$count")
           python3 tools/page-audit/run_record.py record "$t" result --as "$QUEUE_AS" --note "$note" \
             || python3 tools/page-audit/run_record.py record 2061 result --as "$QUEUE_AS" --note "$note (its ticket #$t refused the record)"
-          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+          # Queue ping's own failure pings nothing: queue-ping is watched, so a ping would re-trigger the loop
+          if [ "$ping" = yes ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true; fi
