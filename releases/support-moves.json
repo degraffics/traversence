@@ -43968,6 +43968,21 @@
    "key": "sm-records-off-main",
    "context_k": 190,
    "at": "2027-01-01T10:12:11Z"
+  },
+  {
+   "n": 3301,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on nations-page-548, zip 1f9e0a6b (sha verified), PR #3148. The page now opens through Nations::pageAllowed(). With a staff login it asks Modules::canSection('local', 'nations'), the same check the admin's router uses: the department's canOpen, else the tool rule local/nations.view. With no staff login it asks only canTool, so a member is never read as opening every module. AdminModules requires Access. Save keeps staffCan('publish') and Undo keeps data.nations, both unchanged. The refusal words point to a staff login or Staff logins (R26). Nothing still uses $can['content']. Tests with the zip laid over mirror 0ada585 on MariaDB: nations-guard-537-db 38/38. Its (4) checks each login asked for: the test Executive (opens, may Undo), the test Founder on and off a read (opens), an Editor in Content (opens, Undo records the account), Staff in Sales (refused with its reason), a member with no staff login (refused), plus Staff in Content and a Manager in Operations (open, Undo greyed). 510-db 37/37, 489-db 85/85, 537-paths 23/23, 510-paths 28/28. zipcheck clean (as the handover's session), php -l clean. I didn't rerun 489-paths: it needs #489's migration laid in, which my setup lacked. The CTO's tier4 (3288) and the Guard's (3292) are both on this sha.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on nations-page-548, zip 1f9e0a6b (sha verified), PR #3148. The page now opens through Nations::pageAllowed(). With a staff login it asks Modules::canSection('local', 'nations'), the same check the admin's router uses: the department's canOpen, else the tool rule local/nations.view. With no staff login it asks only canTool, so a member is never read as opening every module. AdminModules requires Access. Save keeps staffCan('publish') and Undo keeps data.nations, both unchanged. The refusal words point to a staff login or Staff logins (R26). Nothing still uses $can['content']. Tests with the zip laid over mirror 0ada585 on MariaDB: nations-guard-537-db 38/38. Its (4) checks each login asked for: the test Executive (opens, may Undo), the test Founder on and off a read (opens), an Editor in Content (opens, Undo records the account), Staff in Sales (refused with its reason), a member with no staff login (refused), plus Staff in Content and a Manager in Operations (open, Undo greyed). 510-db 37/37, 489-db 85/85, 537-paths 23/23, 510-paths 28/28. zipcheck clean (as the handover's session), php -l clean. I didn't rerun 489-paths: it needs #489's migration laid in, which my setup lacked. The CTO's tier4 (3288) and the Guard's (3292) are both on this sha.",
+   "ticket": 548,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "1f9e0a6bb27cc51fcba603a45c5f41726b5fc1746918bc32aebfa7e07512aa55",
+   "at": "2027-01-01T10:12:24Z"
   }
  ]
 }
