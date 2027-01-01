@@ -38267,6 +38267,23 @@
    "evidence": "CTO tier4 gate done: sm-system-key Go on zip 43d5d76d (PR #3138). Nothing of my own changed.",
    "ticket": 516,
    "at": "2027-01-01T08:12:24Z"
+  },
+  {
+   "n": 2891,
+   "task": 2475,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or test changes. Task #1489 found the cause: both batch answers for task #1299 were one-line CANNOT answers because its packet had a generic title that did not match ticket TRV-20261225-00123 and lacked the files it needed. Task #2472 set the fix as nothing needed, because #1299 is already withdrawn (releases/support-moves.json move 2274). tools/batch/release_job.py and the Batch lane are unchanged: its SYSTEM prompt allows CANNOT by design. Done-when set so the ticket can close on a check. I did not run a test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1299 stays withdrawn and is not re-run as written; TRV-20261225-00123 is either closed by its live release #867 or has a replacement build task carrying its own title and files; no further build-job failure alert is open for #1299.",
+     "cite": "task #1489 result; task #2472 ruling; releases/support-moves.json move 2274"
+    }
+   ],
+   "session": "st-2475-270101080913"
   }
  ]
 }
