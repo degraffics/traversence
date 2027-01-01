@@ -6,37 +6,43 @@
     "zip": "place-funnel-r3f.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 00:42:11",
     "staged_at": "2027-01-01 00:42:13",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 00:42:16",
+    "live_at": "2027-01-01 00:42:16",
     "files": {
         "app/lib/ZoneSuggester.php": {
             "sha": "fc948ba27ad2210845ff6e8aba40ecfaf67ce975ef906dc6fe54eeb3f7bb2c3d",
             "size": 154560,
-            "live_was": "f5156880ba454d1a665449dc1fb878c26ab4cc4385edd9cc28ea4ecf97c65934"
+            "live_was": "f5156880ba454d1a665449dc1fb878c26ab4cc4385edd9cc28ea4ecf97c65934",
+            "existed": true,
+            "old_sha": "f5156880ba454d1a665449dc1fb878c26ab4cc4385edd9cc28ea4ecf97c65934"
         },
         "app/lib/PlaceCleanup.php": {
             "sha": "aeac95b9e12788b043ad4a2a6d74db85877c65f2fd0219c905aba4e210cd7a85",
             "size": 93005,
-            "live_was": "fb2fa9bb0ac31444b242c47b44c01936d18d390922823d912a804b09b04a8eab"
+            "live_was": "fb2fa9bb0ac31444b242c47b44c01936d18d390922823d912a804b09b04a8eab",
+            "existed": true,
+            "old_sha": "fb2fa9bb0ac31444b242c47b44c01936d18d390922823d912a804b09b04a8eab"
         },
         "app/lib/PlaceResolver.php": {
             "sha": "ad75e88c8d927f47567421e9bde9ea094fe2fc87d645afc5d51fdac916fd68f1",
             "size": 28064,
-            "live_was": "547ff92e0fb3f349e66516f65a81c4094cea793d5b90d443cf47332c1695ddf8"
+            "live_was": "547ff92e0fb3f349e66516f65a81c4094cea793d5b90d443cf47332c1695ddf8",
+            "existed": true,
+            "old_sha": "547ff92e0fb3f349e66516f65a81c4094cea793d5b90d443cf47332c1695ddf8"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T00:42:14+00:00",
+        "where": "live",
+        "at": "2027-01-01T00:42:19+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -46,27 +52,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "3 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -91,6 +82,21 @@
             "at": "2027-01-01T00:42:14+00:00",
             "by": 0,
             "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T00:42:16+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T00:42:16+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T00:42:19+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
