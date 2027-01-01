@@ -53380,6 +53380,21 @@
     }
    ],
    "session": "st-3112-270101163834"
+  },
+  {
+   "n": 3989,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go on e1a305f9: No-go of move 3940 met. release_commit() now reads only commits adding releases/inbox/<stem>.zip (--no-renames --diff-filter=A, path-limited) whose whole first line is release-send's anchored subject (and, with zsha, its handover sha256); releases merge with merge commits so put_outputs' commit is the one found. Spoof, quote and quoted-subject-adding-zip tests pass (8/8; claims_on_live and claims-return tests 10/10). Residual, not blocking: author is not checked (forgeable anyway); a forged adder can reach main only inside a release PR, which merge_reviewed never merges and release_send only resends through send.py's full door and every gate, and that door takes the zip's claims so any other session's held claim on those files clashes and stops the send; builder_claims also needs a Live byte-checked record with the claim's path and since <= sent. Suggest (follow-up, not required): prefer the adder whose commit is release-send's put_outputs commit reached by a merge's second parent.",
+   "role": "CTO",
+   "session": "session_01CXLi5izGRV1qUDihNLbsjb",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go on e1a305f9: No-go of move 3940 met. release_commit() now reads only commits adding releases/inbox/<stem>.zip (--no-renames --diff-filter=A, path-limited) whose whole first line is release-send's anchored subject (and, with zsha, its handover sha256); releases merge with merge commits so put_outputs' commit is the one found. Spoof, quote and quoted-subject-adding-zip tests pass (8/8; claims_on_live and claims-return tests 10/10). Residual, not blocking: author is not checked (forgeable anyway); a forged adder can reach main only inside a release PR, which merge_reviewed never merges and release_send only resends through send.py's full door and every gate, and that door takes the zip's claims so any other session's held claim on those files clashes and stops the send; builder_claims also needs a Live byte-checked record with the claim's path and since <= sent. Suggest (follow-up, not required): prefer the adder whose commit is release-send's put_outputs commit reached by a merge's second parent.",
+   "key": "sm-claims-on-live",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "e1a305f96d222dfa5d70bc0d181c220de2577756",
+   "at": "2027-01-01T16:43:54Z"
   }
  ]
 }
