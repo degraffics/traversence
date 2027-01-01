@@ -34873,6 +34873,19 @@
    "key": "sm-hook-subst-false",
    "context_k": 55,
    "at": "2027-01-01T06:44:18Z"
+  },
+  {
+   "n": 2635,
+   "event": "record",
+   "kind": "decision",
+   "note": "Plan: (a) Nations::guardEntity holds a crawler-written point on a nation's land in nation_held_points (raw kept, never deleted) and writes Nations::pin's point (a public place within 0.5 mi, or none); called in api/ingest.php's transaction and IntakeStager approve/merge; an owner's or a person's point (claimed, geocode staff/owner/visitor) is left. (b) SearchIndex::indexListings pins every machine point on a nation's land the same way, and a one-time walk re-indexes existing listings, counting moved/hidden in search_index_state (live's numbers). (c) ListingIdentity::publicPlace holds a pair when any party's point is only its ZIP's middle or has a held nations point. No data migration: entities keep their points; search hides. CrawlerIngest.php untouched (#455 holds it).",
+   "role": "CTO",
+   "session": "session_01CXLi5hWMcbEnEB5Vqq2XrG",
+   "links": [],
+   "evidence": "Plan: (a) Nations::guardEntity holds a crawler-written point on a nation's land in nation_held_points (raw kept, never deleted) and writes Nations::pin's point (a public place within 0.5 mi, or none); called in api/ingest.php's transaction and IntakeStager approve/merge; an owner's or a person's point (claimed, geocode staff/owner/visitor) is left. (b) SearchIndex::indexListings pins every machine point on a nation's land the same way, and a one-time walk re-indexes existing listings, counting moved/hidden in search_index_state (live's numbers). (c) ListingIdentity::publicPlace holds a pair when any party's point is only its ZIP's middle or has a held nations point. No data migration: entities keep their points; search hides. CrawlerIngest.php untouched (#455 holds it).",
+   "key": "sm-ingest-nations-guard",
+   "context_k": 85,
+   "at": "2027-01-01T06:44:36Z"
   }
  ]
 }
