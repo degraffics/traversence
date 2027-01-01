@@ -61392,6 +61392,22 @@
    "run": "53190731644",
    "evidence": "Actions run 53190731644 started (call st-2916-270101195146)",
    "session": "st-2916-270101195146"
+  },
+  {
+   "n": 4565,
+   "task": 3491,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #3489's No-go: the release job needs app/lib/SupportRun.php, which is at the job's size limit and was not given. The ruling from task #3455 already says not to rerun the whole-file job for SupportRun.php. A rerun would get the same packet and the same answer, so I chose escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3489 cannot be built by the release job: SupportRun.php is over the job size limit, so the same packet gets the same No-go. It needs a different route, not a rerun."
+    }
+   ],
+   "session": "st-3491-270101194733"
   }
  ]
 }
