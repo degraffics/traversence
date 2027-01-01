@@ -68286,6 +68286,45 @@
    "run": "53218618289",
    "evidence": "Actions run 53218618289 started (call st-3416-270101234842)",
    "session": "st-3416-270101234842"
+  },
+  {
+   "n": 5033,
+   "task": 3727,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3546 (one session task bundling release_job.py fix, its test, and SupportRun routing) timed out twice at 90 min; a rerun repeats it. tools/batch/release_job.py is small (job() at line 32, --files at line 40 with default []), so the fix is small; the bundle with SupportRun.php (large) is what overruns. Decided: split into three small machinery tasks by a session (0184 \u00a78, R0), in order. Tier IV, decided here, nothing to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3546 is split, not re-run. Three machinery tasks by a session (action tasks, never the site release job), in order: (A) tools/batch/release_job.py only: --files requires at least one file (parser error), job() raises ValueError on empty files; add tools/batch/test_release_job_files.py (fails on old code); run it and tools/batch/test_batch_*.py. Touch no other file. (B) app/lib/SupportRun.php only: toBuildJob/sendBuildJob hand a build task whose files are empty or outside app/website/trvgo to a session; open only the functions named, do not read the whole file. (C) re-run #1652 with GaugeTasks.php, SupportRun.php and SupportQueue.php, as the Done-when says. Each finishes and records on this ticket before the next starts.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site; 0184 \u00a78); R6 (big ticket split into pieces that each fit); tasks #3546 and #3710 lines"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3546,
+     "reason": "Timed out twice at 90 minutes; replaced by three smaller tasks A, B and C per the ruling."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix A by a session: in tools/batch/release_job.py only, make --files require at least one file and job() raise on empty files; add tools/batch/test_release_job_files.py (must fail on old code); run it and tools/batch/test_batch_*.py. Record on this ticket.",
+     "action": "action",
+     "agent": "Senior Developer"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix B by a session (after A is done): in app/lib/SupportRun.php only, make toBuildJob/sendBuildJob hand a build task whose files are empty or outside app/website/trvgo to a session; read only those functions. Record on this ticket.",
+     "action": "action",
+     "agent": "Senior Developer"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1652 (GaugeTasks::supportClosed loads SupportQueue.php before SupportRun::onWork) with GaugeTasks.php, SupportRun.php and SupportQueue.php, with a test closing a Work ticket with only GaugeTasks loaded; it must produce a release (after A and B are done).",
+     "action": "build",
+     "agent": "Senior Developer"
+    }
+   ],
+   "session": "st-3727-270101234601"
   }
  ]
 }
