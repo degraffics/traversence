@@ -60625,6 +60625,16 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4514,
+   "task": 2673,
+   "ticket": 550,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, and tools/batch/release_job.py and decisions/0184. Category Alert is right: the site's own code raised it (a build job failed twice), which 0184 \u00a71 maps to Alert. Area config/releases is right: the failing component is the release build job (ReleaseJob, tools/batch/release_job.py). Tier 1 is confirmed: an internal tooling failure with no visitor harm, decided inside the lanes. Priority stays 2 (Urgent): the clock raised it when Incoming passed its 240 minutes, and one stuck release job doesn't warrant more. Two findings are left for other tasks and nothing was changed: the duplicate check (task #2671) lists possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00017 and -00051, and the cause is in task #2672. The job's CANNOT message says the packet for #2662 lacked the crawler hub-assignment files, so the fix belongs in the packet, not release_job.py.",
+   "actions": [],
+   "session": "st-2673-270101193439"
   }
  ]
 }
