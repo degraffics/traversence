@@ -29012,6 +29012,16 @@
    "run": "53081593043",
    "evidence": "Actions run 53081593043 started (call st-1713-270101032141)",
    "session": "st-1713-270101032141"
+  },
+  {
+   "n": 2183,
+   "task": 1712,
+   "ticket": 423,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1689-270101004127 and -270101010008, stop_reason end_turn, 168 and 212 output tokens, none blank) are the one-line CANNOT that tools/batch/release_job.py's SYSTEM prompt tells the job to give when it can't build the change whole and safe. So release_job.py and the Batch lane worked as designed. The job's packet was wrong. Its only file was app/admin/manifests.php, and its plan title ('the crawler assigns only Open hubs') doesn't match task #1689's real cause. Both answers say the real fix (no_ticket_note plus a once-per-head session_tell comment in tools/page-audit/merge_reviewed.py, PR #3084) is already in main with its test passing, and that this file is not a site file a release can carry. No code fault to fix in release_job.py. Next: #1689's ticket (TRV-20261226-00091) should be checked against PR #3084 and closed as already fixed with no release, or given a plan that names a real site file. It shouldn't be re-sent unchanged. Priority and tier stay for task #1713. The #1711 duplicate check lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates.",
+   "actions": [],
+   "session": "st-1712-270101032107"
   }
  ]
 }
