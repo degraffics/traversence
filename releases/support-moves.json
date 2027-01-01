@@ -54519,6 +54519,33 @@
     }
    ],
    "session": "st-3184-270101170452"
+  },
+  {
+   "n": 4075,
+   "task": 3189,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: 354-line thread, 43 earlier results. No Founder question is open. The Escalated line comes from #3162 and #3163 failing twice because the release job was not given app/lib/SupportQueue.php (real support_tickets schema, status and Closed handling), app/lib/SupportIntake.php and app/scripts/support_tick.php as inputs. It is a machinery input gap, already ticketed as TRV-20270101-00197 and -00198. It carries out decisions/0184 \u00a71 and Jason's 2026-12-19 direction, which are already set, so nothing goes to Jason. #3162 is withdrawn and #3163 depends on it, so I withdrew #3163 and added one combined build task that names every input file.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Founder question is open; nothing to Jason. The Tier V escalation is the build job lacking its input files (app/lib/SupportQueue.php, SupportIntake.php, app/scripts/support_tick.php, decisions/0184), a machinery gap ticketed as TRV-20270101-00197 and -00198. The rolling batch stands as ruled in #3142 (10 Work tickets at a time, the next 10 only when all are Closed, no session needed). Work goes on with one combined build task that names its input files.",
+     "cite": "decisions/0184 \u00a71; Jason 2026-12-19 direction; decisions/0180 \u00a73; tasks #418, #1595, #3142"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3163,
+     "reason": "It depends on #3162 (withdrawn) and the builder lacked SupportQueue.php; replaced by one combined build task that names its inputs."
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch and its test in one release. Read first: app/lib/SupportQueue.php (real support_tickets schema, ensure(), status and Closed transition), app/lib/SupportIntake.php (runApproved), app/scripts/support_tick.php, app/data/support-intake-map.json, releases/support-intake-map.json, decisions/0184 \u00a71. Build as ruled in #3142: NEW app/lib/SupportRolling.php (static run(PDO $pdo, string $who): made/skipped/open counts; CREATE TABLE IF NOT EXISTS support_rolling(ticket_id, batch, taken_at); takes the next 10 open Work tickets at Incoming only when every ticket taken before is Closed; a second run adds nothing); call it from the support_tick clock when map first_batch.rolling is on (shipped off). Add tools/support-step5-tests/rolling.php (php tools/support-step5-tests/rolling.php \"$SITE_APP\", test DB, real SupportQueue::ensure, no stubs, 25 control_gauge_tasks kind fix rows, rolling on in a temp map copy) covering each Done-when line. Keep both map copies byte-equal; PHP 8.0.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3189-270101170520"
   }
  ]
 }
