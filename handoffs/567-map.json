@@ -1,0 +1,130 @@
+{
+ "ticket": 567,
+ "release": "sm-diagnosing-late-priority",
+ "checked_against": "degraffics/traverse-3way-sync main 7d2ce0b (Sync 2027-01-01 12:50 UTC, with #565 and #566 live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:stoppedClocks"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startReady"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:lastActivity",
+  "app/lib/SupportQueue.php:windowPriority",
+  "app/lib/SupportRun.php:startReady",
+  "app/lib/SupportRun.php:inPlace"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportQueue.php:stoppedClocks",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "capacity_wait",
+     "ran(",
+     "clock starts",
+     "time allowed starts",
+     "stoppedClocks"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:341 (the 2027-01-01 note, condition 4: an import's clock starts when its Diagnostic stops, ran() on the block path; carried out here for the stops before it)",
+     "app/lib/SupportRun.php:ran (clears capacity_wait on a run and, since #407 r4, on a Diagnostic's block; private, not reached by a stop made before r4)",
+     "app/lib/SupportQueue.php:1531 (tick skips capacity_wait = 1)",
+     "app/lib/SupportIntake.php:228 (an import starts with capacity_wait = 1)",
+     "app/lib/SupportSettle.php:decideOne (the decide backlog makes a stopped Diagnostic's decide task without ran())"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the count of support tickets with capacity_wait = 1 (numbers only, expect pattern on the data API's total)",
+   "expected": "3 before Live (run 53137233891: tickets 22, 436 and 437, each Incoming with a stopped Diagnostic); 0 of those three within 5 minutes of Live, and each raised one priority level by the clock once its time allowed passes from its stop",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "Diagnosing's count each hour, and the share of the 6 places held by Diagnosing tickets' tasks (numbers only)",
+   "expected": "before: Diagnosing 319 (run 53137024964) and 320 (53139500073), 0 of 6 places (runs 53138446617, 53138762330, 53138909687); after: Diagnosing falls as each reaches its time allowed and the clock raises it (most entered Diagnosing 2026-12-31 19:00-23:00 UTC, Routine 1440 minutes)",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "one of tickets 22, 436 or 437: its thread",
+   "expected": "the clock's line 'Its Diagnostic stopped, so it waits on a question, not on capacity: its time allowed counts from the stop, and it moves up the queue's order by itself once that passes.', then, once its time allowed passes from the stop, the clock's 'Time allowed passed' line with its priority one level up and the tier unchanged; no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/late_priority.php",
+   "expected": "28 of 28 with this zip (11 fail on live), and session_door.php 124 of 124",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/late_priority.php"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
