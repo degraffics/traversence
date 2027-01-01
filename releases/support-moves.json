@@ -56783,6 +56783,22 @@
    "run": "53177899982",
    "evidence": "Actions run 53177899982 started (call st-3019-270101180620)",
    "session": "st-3019-270101180620"
+  },
+  {
+   "n": 4247,
+   "task": 3276,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. release_job.py only writes a job line (job(), lines 32-35); submitting needs tools/batch/batch.py with BATCH_API_KEY, which only the site's Batch lane holds (R0). Tasks #2235 and #2761 (two runs each) stopped for that reason, so a session cannot do it and a third run fails the same way. Cause stays as settled in #889/#1874: #874's packet omitted the test file, and the model answered CANNOT under release_job.py's rule. Nothing was run here: the Done-when test needs the returned release, which does not exist yet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II decision: no session submits this. The fix is the site re-running task #874 on TRV-20261218-00006 from that ticket (the site holds BATCH_API_KEY), with --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php. Its release must return the test file whole with only line 12 changed (a third strip-list entry), and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print only ok lines. Nothing goes to Jason; a session does not hand-edit the test or route around the missing key (R0).",
+     "cite": "tasks #889, #1874, #2235, #2761, #2882; R0; tools/batch/release_job.py"
+    }
+   ],
+   "session": "st-3276-270101175530"
   }
  ]
 }
