@@ -37157,6 +37157,26 @@
     }
    ],
    "session": "st-2437-270101074734"
+  },
+  {
+   "n": 2806,
+   "task": 2432,
+   "ticket": 332,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread (64 lines) and decisions/0184 \u00a78. Cause found: the site-share check 'site-share-support-record-question' fires each time a session records a ticket's question by hand (moves 688, 759, 774, 886, 928, 983, 1010, 1011, 1215, 1216, 1219, 1449, 1939, 1944 across several tickets). Two Diagnostic runs gave No-go on possible duplicates (TRV-20261226-00093/94/97, TRV-20261230-00010/21); the packet holds only their numbers and statuses (releases/support-numbers.json), not their content, so I could not confirm they are the same finding and did not merge or close on a guess. ADR check: already set, 0184 (\u00a78 and move 22459).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided at Tier II: this alert is a real, separate finding, not closed as a duplicate. A session recording a ticket question by hand is a step the site should take itself (0184 \u00a78, move 22459). The site must record a ticket question from the question action with no session hand-recording it; until then, sessions that find this need a machinery-fix ticket, not a hand record. The possible duplicates stay open: the Operations and Reconciliation Manager may merge them from Related tickets once their content is read.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78; move 22459"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier II: the cause is the site not recording a ticket question itself, so sessions do it by hand. The ticket stays open as the machinery-fix record. The listed possible duplicates were not merged, because their content could not be read from this packet."
+    }
+   ],
+   "session": "st-2432-270101074733"
   }
  ]
 }
