@@ -38714,6 +38714,22 @@
    "run": "53112157666",
    "evidence": "Actions run 53112157666 started (call st-2494-270101081847)",
    "session": "st-2494-270101081847"
+  },
+  {
+   "n": 2922,
+   "task": 2494,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked the crawler Open-hubs fix: there is no real fix to merge or re-run. 'Fix the cause: the crawler assigns only Open hubs' is the worked example of playbook step issue.r0 (releases/support-queue-playbooks.json, commit 768267591), which got turned into task #1614 on TRV-20261226-00089. Queue commit be128ec25 (move 22220) records this and the playbook-step fix. The rel-st1614 batch failed twice because release_job.py answers CANNOT when its sources are not enough, which is by design. Re-running #1614 with crawler sources would build a non-fault, so I did not. The live state of 00089 is not in the packet. Not verified. Closing on the Done-when: withdraw #1614 as a playbook example, no re-run, fix tracked under move 22220. No files change.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1614 on TRV-20261226-00089 is a playbook example (step issue.r0) made into a task; it is withdrawn with no re-run, and the playbook-step fix is tracked under move 22220.",
+     "cite": "design/mockups/2487/audit.md B13; releases/support-queue-playbooks.json issue.r0; commit be128ec25"
+    }
+   ],
+   "session": "st-2494-270101081847"
   }
  ]
 }
