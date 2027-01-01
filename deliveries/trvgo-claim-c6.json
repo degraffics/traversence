@@ -1,0 +1,26 @@
+{
+ "zip": "trvgo-claim-c6.zip",
+ "built_on": "b7c1b7f Sync: 2027-01-01 18:48 UTC",
+ "recorded": "2027-01-01 21:20 UTC",
+ "note": "Door-only in release-send.yml (its named tests ran in the send job): C6 (#322, moves 881 and 950): OwnCodes::unexpire re-reads the code's row and payload under its row lock (FOR UPDATE) inside its transaction, like takeBack, and refuses an expiry that is no longer the one pressed; ListingExtractor's JSON-LD exclusion adds ContactPoint, PostalAddress, GeoCoordinates; SiteFetcher::publicIp refuses Teredo 2001::/32 and local-use NAT64 64:ff9b:1::/48 (fec0::/10 already refused, now tested); one deadline across robots.txt and every hop (deadline_seconds, ClaimSite::READER 10 s). Tests unexpire-lock 10 ok (live 6 fail), c6-followups 21 ok (live 9 fail), end-dates 55, c5-site 131, c4-card 78, c3-onboarding 76, c3b-zip 37. built on Sync: 2027-01-01 17:45 UTC Sent through git (releases/inbox).",
+ "status": "pending",
+ "live_in": "",
+ "files": {
+  "app/lib/ClaimSite.php": {
+   "sha256": "323dd8c949b43c2904165c4150f7e86d4033f273181be49eb2230c7580eac6d7",
+   "live": false
+  },
+  "app/lib/OwnCodes.php": {
+   "sha256": "45ce0ad2ac929e38e14011137ee1780d0d6105f9f80e9f1234b653a837dc908c",
+   "live": false
+  },
+  "app/lib/crawler/ListingExtractor.php": {
+   "sha256": "46d00d9c163796cfdb7bc17557c8073498c0152ca89adaa12d24b66f3924e8d5",
+   "live": false
+  },
+  "app/lib/crawler/SiteFetcher.php": {
+   "sha256": "8b963f55bd2faeb563ff732143fde4fbc442f10934ecf82609776c21e66827eb",
+   "live": false
+  }
+ }
+}
