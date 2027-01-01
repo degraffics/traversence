@@ -58769,6 +58769,31 @@
     }
    ],
    "session": "st-2593-270101185909"
+  },
+  {
+   "n": 4390,
+   "task": 3057,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2591 stopped only because the ADR check returned Go:open (0184 is the governing decision, nothing new to set) and the duplicate check listed 5 possible duplicates without a verdict. Task #2592 (done) found the cause: the job packet for #2584 lacked TaskCall.php, pm-task.yml, r6h_2067_db.php, the task was too big for one release, and release.json ticket was 2263 not 11. No code change to release_job.py needed. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: task #2591 is answered, not re-run: 0184 governs (support queue) and sets nothing new; the duplicate list is informational and this ticket stays open as the alert for #2584. Fix is to re-run #1694 (TRV-20261218-00011) as two releases, each with TaskCall.php, pm-task.yml and r6h_2067_db.php attached and release.json ticket 11; do not re-send #2584 as it stands.",
+     "cite": "decisions/0184-the-support-queue.md; task #2592 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2591,
+     "reason": "Answered by the PM: ADR check is Go:open (0184 governs, nothing new); duplicates are not confirmed and the fix is on ticket 11."
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered (Tier I): the cause is the job packet, not release_job.py (task #2592). Re-run #1694 from TRV-20261218-00011 as two releases with the three files attached and release.json ticket 11. Task #2591 withdrawn."
+    }
+   ],
+   "session": "st-3057-270101185952"
   }
  ]
 }
