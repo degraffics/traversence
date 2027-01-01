@@ -61669,6 +61669,23 @@
    "evidence": "Confirmed from the packet and decisions/0184 \u00a71 and 0183 (priority definitions). Category Alert: a failure the site found in itself (build job st2795, raised by code, channel System). Area config/releases: the component that raised it (the release job, tools/batch/release_job.py / ReleaseJob) is one admin section; manifests.php isn't in this repo (lives on the live mirror), so the area is taken from the intake's rule mapping and not checked against it. Tier 1: a machinery failure with no money, data or live harm, so it's decided in its lane, never Jason's. Priority Urgent (2): the clock raised it when the time allowed passed (thread 18:40); it blocks the re-run of ticket TRV-20261226-00089's build job. Nothing was defaulted. Not a duplicate (Diagnostic run 1). Cause itself is for the Read-what-raised-the-alert tasks.",
    "actions": [],
    "session": "st-2918-270101195544"
+  },
+  {
+   "n": 4585,
+   "task": 2987,
+   "ticket": 587,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st2806 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:12 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #2806 on TRV-20261219-00005 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st2806 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #2806 on TRV-20261219-00005 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
   }
  ]
 }
