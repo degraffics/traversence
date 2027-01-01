@@ -44582,6 +44582,21 @@
     }
    ],
    "session": "st-2731-270101102225"
+  },
+  {
+   "n": 3346,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. No-go on sm-system-key-2, zip 2390ad28 (sha verified), PR #3149. What passes: system_ticket_key 29/29 with the zip over mirror 0ada585 on MariaDB (25/29 on live). (1) BUSY_SQL inside FOR UPDATE, with every task row locked. (2) foldSystemDuplicates, with no foldSystemOnce. (3) An always-refused merge writes one line and one No-go, three more runs try nothing, and an unmerge retries it and folds it. refusalState covers everything SupportQueue::merge decides on: both tickets' status and merged_into, and the tickets merged into the member. A ticket merged into the kept ticket is not in the state, and it needn't be, because merge never reads it; the kept ticket itself being merged elsewhere is covered. What fails: the back-off catches every Throwable, so a transient failure backs the pair off exactly like a rule refusal. Probe: a trigger raised SQLSTATE 40001 ('Deadlock found\u2026') once during the merge's UPDATE, then the cause was removed. The second run reported 'refused before, nothing changed since', and the member stays unmerged until some unrelated change to either ticket, possibly never. Its line also tells a person to 'do what the reason says' for a deadlock. This is new in this release: on live, the next clock run retries. Fix: back off only on merge's own refusals (the RuntimeExceptions its checks throw), and keep retrying PDOException and other errors with the No-go, as today. Add a test with a one-off fault, shown folded on the next run.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: No-go. No-go on sm-system-key-2, zip 2390ad28 (sha verified), PR #3149. What passes: system_ticket_key 29/29 with the zip over mirror 0ada585 on MariaDB (25/29 on live). (1) BUSY_SQL inside FOR UPDATE, with every task row locked. (2) foldSystemDuplicates, with no foldSystemOnce. (3) An always-refused merge writes one line and one No-go, three more runs try nothing, and an unmerge retries it and folds it. refusalState covers everything SupportQueue::merge decides on: both tickets' status and merged_into, and the tickets merged into the member. A ticket merged into the kept ticket is not in the state, and it needn't be, because merge never reads it; the kept ticket itself being merged elsewhere is covered. What fails: the back-off catches every Throwable, so a transient failure backs the pair off exactly like a rule refusal. Probe: a trigger raised SQLSTATE 40001 ('Deadlock found\u2026') once during the merge's UPDATE, then the cause was removed. The second run reported 'refused before, nothing changed since', and the member stays unmerged until some unrelated change to either ticket, possibly never. Its line also tells a person to 'do what the reason says' for a deadlock. This is new in this release: on live, the next clock run retries. Fix: back off only on merge's own refusals (the RuntimeExceptions its checks throw), and keep retrying PDOException and other errors with the No-go, as today. Add a test with a one-off fault, shown folded on the next run.",
+   "ticket": 524,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "2390ad28c0570cefc2b4b3f4e1d8b64e2d10fbd77fdce51e23a6752444b9e013",
+   "at": "2027-01-01T10:25:15Z"
   }
  ]
 }
