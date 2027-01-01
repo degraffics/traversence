@@ -1,0 +1,39 @@
+{
+    "id": 949,
+    "title": "A re-crawl with no map point keeps a listing's own point; only a better source replaces it",
+    "why": "Support #455 (sm-recrawl-zip-overwrite, move 2385), found by the #393 builder (move 2380): on CrawlerIngest::upsertEntity's update path, an unclaimed listing found again with no point had its ZIP's middle (fallbackCoordinates, Geocoder::APPROX) written over the point already stored, so a listing the crawler had placed from its own website went back into the ZIP's approx circle and to the Census's work list.",
+    "proposals": "",
+    "zip": "recrawl-zip-overwrite.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2270-why-is-a-pin-marked-approximate.md": {
+            "sha": "74a43ad77973e0dccb61d0c106c02cd22d8253cf33742832e75579513fe915a9",
+            "size": 853,
+            "live_was": "412717ef53fd8c83fe9f800d71a80f71c100f7aaae5df8b085a57d5c872796fb"
+        },
+        "app/lib/CrawlerIngest.php": {
+            "sha": "29281b436a86ce391eefb4238156d8831938254f86d8455a63e08eebad1e7dad",
+            "size": 40517,
+            "live_was": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T06:47:25+00:00",
+            "by": 0,
+            "msg": "Uploaded recrawl-zip-overwrite.zip: 2 files."
+        }
+    ]
+}
