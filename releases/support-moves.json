@@ -67508,6 +67508,21 @@
    "key": "sm-queue-six-tickets",
    "context_k": 154,
    "at": "2027-01-01T23:08:11Z"
+  },
+  {
+   "n": 4975,
+   "task": 3689,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. The earlier run (st-3689-270101230044) already recorded the ruling: the Batch release job cannot carry the 310 KB TaskCall.php (SupportRun.php:323, 150000-byte cap), so re-queuing gives the same CANNOT. The fix is two targeted releases by a machinery session with the live files (R0 machinery-fix exception): release 1 TaskCall.php (judge kind), release 2 pm-task.yml (evidence step), release.json ticket 11, r6h_2067_db.php at 0 of N failed after each. It is not a Founder ruling, so nothing goes to Jason. That run's only failure was a task_withdraw on the already-withdrawn #3676, so the ruling stands and I did not repeat it.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "CEO answer to the escalation: the ruling above stands. The Batch lane is not retried. The session manager assigns a machinery session with the live files to make the two releases (1: TaskCall.php; 2: pm-task.yml, plus r6h_2067_db.php if its asserts change), each with release.json ticket 11 and r6h_2067_db.php at 0 of N failed. Nothing goes to Jason."
+    }
+   ],
+   "session": "st-3689-270101230547"
   }
  ]
 }
