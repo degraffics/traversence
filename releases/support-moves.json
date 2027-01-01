@@ -49740,6 +49740,22 @@
    "run": "53156747898",
    "evidence": "Actions run 53156747898 started (call st-2964-270101151052)",
    "session": "st-2964-270101151052"
+  },
+  {
+   "n": 3721,
+   "task": 2971,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #2938 failed twice (rel-st2938-270101145242 and ...150307) with CANNOT: the job packet lacks SupportQueue.php inbound(), MailImap.php and Mailboxes.php. Same input, same result. Task #2283 on #999 also failed twice with the files named, so a third identical re-run would fail. Machinery ticket TRV-20270101-00172 is open for the build job. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2938 failed twice with CANNOT (packet lacks SupportQueue::inbound, MailImap, Mailboxes); the same re-run would fail again, as #2283 did on #999. The build-job fault is on machinery ticket TRV-20270101-00172."
+    }
+   ],
+   "session": "st-2971-270101150520"
   }
  ]
 }
