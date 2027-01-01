@@ -1,0 +1,60 @@
+{
+ "ticket": 339,
+ "title": "Staff text names no record: Data cleanup's intro and every admin line that showed 'decisions/0…' say the rule in plain words (listing-dupes design nits, PM move 1503)",
+ "why": "Support #339, the PM's design Go on listing-dupes-r3d (move 1503) left two nits for a follow-up: (1) a stray 'x' under 'What a pass does, by rule:' in Data cleanup's help box (check whether live shows it too), and (2) the intro's '(decisions/0164)' is a record number in staff text. (1) Live doesn't show it: the 'x' was the r3d render harness's stand-in for DataCleanup::ACTIONS; live renders the real list (handoffs/339-1503/cleanup-before-1280.png, from the live mirror's own file and DataCleanup.php), so no code change. (2) Fixed in place, and the same way everywhere staff see one in the admin (app/admin/, website/admin/): 93 places in 36 files, each record number taken out of its sentence and the rule kept in plain words (e.g. 'today's rules (decisions/0164)' -> 'today's rules'; 'In decisions/0180' -> 'Its role number'; title 'decisions/0157 §5: how much…' -> 'How much…'; Multiplier kit's per-part '(decisions/<n>)' dropped). PHP, JS and CSS comments that cite records for the people who keep the code are unchanged, and so are the decisions editor's own file names (the subject of that page). Words only: no behaviour, data, table or setting changes. No FAQ entry: nothing a visitor sees changes (R16).",
+ "changes": [
+  {
+   "what": "Staff pages in the admin say each rule in plain words, with no record numbers",
+   "where": "https://traversence.com/admin/insights/cleanup"
+  }
+ ],
+ "scope": [
+  "app/admin/automation-console.php",
+  "app/admin/bookkeeper-console.php",
+  "app/admin/cleanup-console.php",
+  "app/admin/comms-console.php",
+  "app/admin/control-console.php",
+  "app/admin/crawler-console.php",
+  "app/admin/identity-console.php",
+  "app/admin/index-console.php",
+  "app/admin/legal-editor.php",
+  "app/admin/manifests.php",
+  "app/admin/operations-console.php",
+  "app/admin/paid-ledger-console.php",
+  "app/admin/public-lock-console.php",
+  "app/admin/sections.php",
+  "app/admin/team-console.php",
+  "app/admin/tools.php",
+  "website/admin/api.php",
+  "website/admin/auto-imports.php",
+  "website/admin/claims.php",
+  "website/admin/client-order.php",
+  "website/admin/cluster-tools.php",
+  "website/admin/content-template.php",
+  "website/admin/identities.php",
+  "website/admin/journeys.php",
+  "website/admin/landmarks.php",
+  "website/admin/nations.php",
+  "website/admin/nexus.php",
+  "website/admin/order.php",
+  "website/admin/promotions.php",
+  "website/admin/sales.php",
+  "website/admin/search-learning.php",
+  "website/admin/search-misses.php",
+  "website/admin/settings.php",
+  "website/admin/sitemap.php",
+  "website/admin/sources.php",
+  "website/admin/stories.php"
+ ],
+ "map": "handoffs/339-1503-map.json",
+ "tests": [
+  "tools/admin-words-tests/no_record_numbers.php"
+ ],
+ "evidence": [
+  "php tools/admin-words-tests/no_record_numbers.php --self: 7 checks, 0 failed (a string, an HTML title, a JS string and a record number echoed into the page are caught; PHP, JS, CSS and HTML comments, a URL's '//' and the decisions editor's file names are not).",
+  "php tools/admin-words-tests/no_record_numbers.php <live mirror fafb766 with this zip over it>: 119 files read, 0 record numbers in staff text. The live mirror alone: 95 (fails, as it should).",
+  "php -l clean on all 36 files; no 8.1+ syntax (R37): only string contents changed, and one HTML span removed in website/admin/promotions.php.",
+  "Renders at 1280 and 390 (handoffs/339-1503/): Data cleanup from live's file and from this zip (cleanup-before-*, cleanup-after-*: the help box lists the 15 rule actions on both, no 'x'; the intro names no record), and a sheet of all 93 changed places, live vs now (sheet-*). No sideways scroll at 390."
+ ],
+ "switch": ""
+}
