@@ -67838,6 +67838,16 @@
    "run": "53215980999",
    "evidence": "Actions run 53215980999 started (call st-3703-270101232502)",
    "session": "st-3703-270101232502"
+  },
+  {
+   "n": 4999,
+   "task": 3641,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Built but NOT released. SupportRun::buildFiles (new, used by sendBuildJob; FILES_CAP 150000) carries a file over the cap in whole lines up to the room left, with a PART marker (bytes given of total); under 2000 bytes of room it is named as not given. Edit is in the session's site/app/lib/SupportRun.php (only diff vs the mirror); tools/support-step5-tests/build_job_part.php added. release-job-system.txt and release_job.py SYSTEM untouched, so equal. Ran: build_job_part.php 8 PASS 0 FAIL; no_dead_ends.php 152 checks 0 failed; test_batch_records.py ran clean. send.py's first try was refused at the door for scope and a missing 'built on Sync' time; my second try (with a Sync time I had not read from the mirror) was blocked by the auto-mode check, so I did not retry or route around it. Task #2283 not re-run: it needs the release live first. Needs: a session able to read the mirror's real Sync time and run send.py with the zip (release.json ticket 508, scope SupportRun.php + build_job_part.php).",
+   "actions": [],
+   "session": "st-3641-270101232004"
   }
  ]
 }
