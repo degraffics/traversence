@@ -68008,6 +68008,22 @@
    "run": "53217107732",
    "evidence": "Actions run 53217107732 started (call st-2853-270101233504)",
    "session": "st-2853-270101233504"
+  },
+  {
+   "n": 5011,
+   "task": 3706,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3641 already ran twice: the first call timed out after 90 minutes with no result. The retry (st-3641-270101232004) built SupportRun::buildFiles but did not release it, and its No-go text is cut off on the thread, so the reason is unknown. Running it a third time without knowing why could repeat the same outcome, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3641 timed out once, then built the fix but did not release it, for a reason the thread does not show. A plain rerun would repeat that, so the next tier decides how to finish the release."
+    }
+   ],
+   "session": "st-3706-270101233052"
   }
  ]
 }
