@@ -31272,6 +31272,22 @@
    "run": "53091528353",
    "evidence": "Actions run 53091528353 started (call st-1954-270101045852)",
    "session": "st-1954-270101045852"
+  },
+  {
+   "n": 2365,
+   "task": 1954,
+   "ticket": 359,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request says re-place run 1 merged town #202 into Phoenix #201 and kept two place_guides (town:198, town:199); by 0164 code never merges or edits a person's words. Diagnostic run 1 and 2 ADR check = Go (already set: 0164); duplicate check flagged 00029..00033, which the CEO (task #1856, not Jason's own) read as sibling alerts from the same merge, each for a different guide pair; the request names only town:198/town:199, so it is not a duplicate. Cause: the town merge. Remaining work is the by-hand comparison of the two guides.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause is re-place run 1 merging town #202 into Phoenix #201, keeping place_guides town:198 and town:199 side by side by design (0164: code never merges a person words). Not a duplicate of 00029..00033 (sibling alerts, different guide pairs). Fix is a by-hand comparison; Undo of run 1 exists."
+    }
+   ],
+   "session": "st-1954-270101045852"
   }
  ]
 }
