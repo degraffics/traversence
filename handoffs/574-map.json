@@ -1,0 +1,131 @@
+{
+ "ticket": 574,
+ "release": "sm-batch-no-place",
+ "checked_against": "degraffics/traverse-3way-sync main 605f28f (Sync 2027-01-01 15:00 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inFlight"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendBuildJob"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:lostBuilds"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "ai_batches",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:inFlight",
+  "app/lib/SupportRun.php:inPlace",
+  "app/lib/SupportRun.php:sendBuildJob",
+  "app/lib/SupportRun.php:claimCall",
+  "app/lib/SupportRun.php:lostBuilds",
+  "app/lib/SupportRun.php:buildBatch",
+  "app/lib/SupportRun.php:buildFailed",
+  "app/lib/SupportRun.php:onBuildAnswer",
+  "app/lib/BatchRun.php:finish"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:lostSends",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "lostSends",
+     "rel-st",
+     "inFlight",
+     "BUILD_PLACE_MIN",
+     "LOST_CALL_MIN",
+     "'sending'",
+     "claimCall"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "releases/support-moves.json:47388 (move 3548, the CTO's ruling: a Batch build holds a place only while it's being submitted and confirmed, capped at LOST_CALL_MIN)",
+     "decisions/0184-the-support-queue.md:369 (the 2027-01-01 note: a later ticket may cut the hold to the call's confirmation only)",
+     "app/lib/SupportRun.php:sendBuildJob (claimCall sets the rel-st call while Queued; Running only after BatchRun::submitBuildJob returns '', i.e. a 200 with a batch id)",
+     "app/lib/BatchRun.php:send (returns '' only on 200 with j['id']; 'sending' rows older than 5 minutes are marked failed by BatchRun's own orphan check)",
+     "app/lib/SupportRun.php:lostCalls (reads only st- calls: a rel-st call left Queued had no sweep)",
+     "app/lib/SupportRun.php:lostBuilds (reads only Running rel-st calls)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "support_tasks Running and their calls (numbers only, expect patterns on the data API)",
+   "expected": "before (runs 53158439633, 53158640553, 53158836878, 15:25-15:28 UTC): confirmed build jobs at Batch held 2, 2 and 1 places under the 90-minute rule (2994, 2969); after Live, at several moments over one clock tick: 0 places held by confirmed build jobs (every Running rel-st call), the places in use are session calls and unconfirmed sends only, 6 or fewer",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the Support list and one ticket (the live read's support pages)",
+   "expected": "the FAQ's 'How many support tasks run at once' entry says a build job holds a place only while it is being sent; no sideways scroll at 390",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/build_place.php",
+   "expected": "23 of 23 with this zip (16 fail on live), run_cap.php 22 of 22, sweep_starve.php 10 of 10, session_door.php 124 of 124",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/build_place.php"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
