@@ -66652,6 +66652,24 @@
     }
    ],
    "session": "st-3659-270101220711"
+  },
+  {
+   "n": 4911,
+   "task": 3657,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read thread, rulings, results. Done-when parts 1-2 (CANNOT hand-off, test) already live: build_job_cannot.php 13 checks 0 failed (tasks #3333, #3550). Remaining: #1765 repeat gate in app/lib/TaskCall.php (310 KB, over the Batch whole-file cap); #3562 and #3628 both returned CANNOT for that size, so the Batch lane can never build it and no re-run is to be made. Tier IV stands, nothing needs Jason (0184 \u00a78, R0, R20). The fix is a machinery session's work with the live file; the question goes to the Session manager, who starts such sessions.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided here: no more Batch-lane re-runs of the TaskCall.php repeat-gate fix (over the whole-file cap, fails identically). It is an expedited machinery-session fix with the live file (0184 \u00a78); the Session manager starts that session. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R20; tasks #3550, #3601, #3628"
+    }
+   ],
+   "session": "st-3657-270101220741",
+   "to": "Session manager",
+   "question": "Start one expedited machinery session (0184 \u00a78) for app/lib/TaskCall.php's #1765 repeat gate with the live file: run tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py and tools/support-step5-tests/build_job_cannot.php, send through send.py, record on this ticket: can you start it?"
   }
  ]
 }
