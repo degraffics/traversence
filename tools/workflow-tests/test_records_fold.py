@@ -180,6 +180,8 @@ class Fold(unittest.TestCase):
         self.assertIn('not one of', sp('tools/page-audit/send.py', []))
         self.assertIn('command', sp('tools/page-audit/support_move.py', ['find', '--key', 'k']))          # read-only: not folded
         self.assertIn('command', sp('tools/page-audit/checkout.py', ['release-live', '--push', 'a', 'b']))  # Actions' own
+        self.assertIn('command', sp('tools/page-audit/queue.py', ['batch', '/etc/passwd']))   # reads a runner file (R&Q, move 3287)
+        self.assertIn('command', sp('tools/page-audit/queue.py', ['switch', 'open']))         # writes proving-set.json, off LANDS
         self.assertIn('--local', sp('tools/page-audit/support_move.py', ['record', 'decision', '--local']))
         self.assertIn('--exec', sp('tools/page-audit/queue.py', ['record', '1', '--exec', 'x']))
         self.assertIn('no value', sp('tools/page-audit/support_move.py', ['record', 'decision', '--note']))
@@ -209,6 +211,52 @@ class Fold(unittest.TestCase):
                              ['claim', 'a', '--mirror', self.tmp, '--mirror=' + self.tmp])
         finally:
             os.environ.pop('FOLD_MIRROR', None)
+
+    def test_path_limit_refuses_and_the_batch_goes_on(self):
+        # main's code misbehaving: a record whose note says TOUCH-OTHER also writes README.md (the CTO's No-go, move 3278)
+        ck = os.path.join(self.s, 'tools', 'page-audit', 'checkout.py')
+        with open(ck) as f:
+            src = f.read()
+        old = "        return res, {REL: json.dumps(d, indent=1) + '\\n'}\n"
+        self.assertIn(old, src)
+        src = src.replace(old, "        extra = {'README.md': 'x\\n'} if 'TOUCH-OTHER' in json.dumps(d) else {}\n"
+                               "        return res, dict({REL: json.dumps(d, indent=1) + '\\n'}, **extra)\n")
+        with open(ck, 'w') as f:
+            f.write(src)
+        sh('git', '-C', self.s, 'commit', '-qam', 'misbehave'); sh('git', '-C', self.s, 'push', '-q', 'origin', 'main')
+        sh('git', '-C', self.f, 'pull', '-q', 'origin', 'main')
+        for note in ('before', 'TOUCH-OTHER', 'after'):
+            self.assertIn('queued', self.record(S1, note).stdout)
+            time.sleep(1.1)
+        self.assertEqual(self.fold(), 3)
+        m = self.main_moves()
+        self.assertEqual([x['note'] for x in m[:1] + m[2:]], ['before', 'after'])
+        self.assertEqual(m[1]['role'], 'Records fold')   # the refusal, on its ticket
+        self.assertIn('the fold lands only', m[1]['note'])
+        self.assertEqual(m[1]['key'], KEY)
+        self.assertNotIn('TOUCH-OTHER', json.dumps([x for x in m if x['role'] != 'Records fold']))
+        self.assertNotEqual(sh('git', '-C', self.f, 'show', 'origin/main:README.md', check=False).returncode, 0)   # nothing else landed
+        names = sh('git', '-C', self.f, 'log', '--format=', '--name-only', 'origin/main~3..origin/main').stdout.split()
+        self.assertTrue(set(names) <= set(records.LANDS), names)
+        self.assertTrue(records.marker(self.f)['folded'][1].get('refused'))
+
+    def test_off_paths_catches_any_other_commit(self):
+        import records_fold
+        sh('git', '-C', self.f, 'update-ref', records_fold.HEAD, 'origin/main')
+        base = sh('git', '-C', self.f, 'rev-parse', 'origin/main').stdout.strip()
+        tree = records.tree_with(base, {'tools/page-audit/x.py': 'x', 'releases/queue-moves.json': '{}'}, self.f)
+        c = sh('git', '-C', self.f, 'commit-tree', tree, '-p', base, '-m', 'x').stdout.strip()
+        sh('git', '-C', self.f, 'update-ref', records_fold.HEAD, c)
+        self.assertEqual(records_fold.off_paths(self.f, base), ['tools/page-audit/x.py'])
+
+    def test_record_at_only_in_a_fold(self):
+        os.environ['TV_RECORD_AT'] = '2020-01-01T00:00:00Z'
+        try:
+            self.assertNotEqual(records.now().year, 2020)   # R&Q move 3287: a session can't set its own moment
+            os.environ['TV_FOLD_HEAD'] = 'refs/fold/head'
+            self.assertEqual(records.now().year, 2020)
+        finally:
+            os.environ.pop('TV_RECORD_AT', None); os.environ.pop('TV_FOLD_HEAD', None)
 
     def test_stop_hook_counts_a_pending_request(self):
         r = self.record(S1, 'pending')

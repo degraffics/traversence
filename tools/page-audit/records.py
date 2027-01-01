@@ -24,6 +24,8 @@ import datetime, json, os, re, secrets, subprocess, sys, tempfile, time
 BRANCH = 'records'
 TRACK = 'refs/remotes/origin/' + BRANCH
 MARKER = 'releases/records-folded.json'
+# The CTO's path limit (Tier 4 No-go, move 3278): a fold lands these files and no other.
+LANDS = ('releases/support-moves.json', 'releases/queue-moves.json', 'releases/checkouts.json', MARKER)
 TOOLS = ('tools/page-audit/support_move.py', 'tools/page-audit/queue.py', 'tools/page-audit/checkout.py')
 ENV_KEEP = ('CLAUDE_CODE_REMOTE_SESSION_ID', 'CHECKOUT_SESSION', 'QUEUE_AS', 'QUEUE_TICKET')
 WAIT = 120
@@ -40,7 +42,8 @@ _Q_VALUE = {'--replaces', '--type', '--words', '--ref', '--gauge', '--goal', '--
             '--match', '--adds', '--live-only', '--context', '--cost', '--as'}
 _Q_CMDS = ('new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief',
            'hold', 'unhold', 'plan', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review',
-           'undo-review', 'clean', 'correct', 'switch', 'pm', 'open-work')
+           'undo-review', 'clean', 'correct', 'pm', 'open-work')
+# not `switch` (it writes releases/proving-set.json, off LANDS) nor `batch` (it reads a file on the runner: R&Q, move 3287)
 SCHEMA = {
     'tools/page-audit/support_move.py': {
         'record': (_SM_RECORD, set(), 1),
@@ -52,6 +55,8 @@ SCHEMA = {
         'cannot': ({'--ticket', '--why', '--session'}, {'--push'}, 1),
     },
     'tools/page-audit/queue.py': {c: (_Q_VALUE, {'--take'}, 3) for c in _Q_CMDS},
+    # checkout.py claim --mirror: the session's path is never read; the fold reads its own read-only checkout of the live mirror
+    # (records_fold.argv_here), the copy the session's mirror stands for, so the path an argument names is never the runner's
     'tools/page-audit/checkout.py': {
         'claim': ({'--why', '--page', '--mirror', '--release', '--ticket', '--session'}, {'--add', '--change'}, 200),
         'release': ({'--release', '--session'}, set(), 200),
@@ -108,7 +113,7 @@ def schema_problem(tool, argv):
 
 def now():
     """The moment a record is made: the session's (TV_RECORD_AT, in a fold), else now."""
-    at = os.environ.get('TV_RECORD_AT', '')
+    at = os.environ.get('TV_RECORD_AT', '') if os.environ.get('TV_FOLD_HEAD') else ''   # R&Q move 3287: only inside a fold
     if re.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$', at):
         return datetime.datetime.strptime(at, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
     return datetime.datetime.now(datetime.timezone.utc)
@@ -170,6 +175,9 @@ def fold_commit(build, msg, docs):
     k = _state['k']
     res, files = build(head)
     commit = None
+    off = sorted(p for p in (files or {}) if p not in LANDS or p == MARKER)
+    if off and not refused(res):
+        raise SystemExit('refused: the fold lands only %s; this would write %s' % (', '.join(LANDS[:3]), ', '.join(off)))
     if files and not refused(res):
         tree = tree_with(head, files, docs)
         _, ctree, _ = git(docs, 'rev-parse', head + '^{tree}')

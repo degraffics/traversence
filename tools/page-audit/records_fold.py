@@ -185,6 +185,16 @@ def auth():
     return ['-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic ' + b]
 
 
+def off_paths(docs, since):
+    """The paths the commits since `since` on HEAD write that a fold may not land (records.LANDS)."""
+    _, revs, _ = git(docs, 'rev-list', since + '..' + HEAD)
+    off = set()
+    for rev in revs.split():
+        _, names, _ = git(docs, 'diff-tree', '--no-commit-id', '--name-only', '-r', rev)
+        off |= set(n for n in names.splitlines() if n and n not in records.LANDS)
+    return sorted(off)
+
+
 def on_main(docs, rid):
     _, out, _ = git(docs, 'log', '-1', '--format=%H', '--fixed-strings', '--grep', 'Records-Request: %s#' % rid, 'origin/main')
     return bool(out)
@@ -209,10 +219,19 @@ def fold(docs, push=True):
                 continue
             why = problem(req)
             results, commits = [], []
+            _, pre, _ = git(docs, 'rev-parse', HEAD)
             if not why:
                 results, commits, why = run_one(docs, req)
+                off = off_paths(docs, pre)
+                if off:   # the CTO's path limit (move 3278): nothing of this request lands; the batch goes on
+                    git(docs, 'update-ref', HEAD, pre)
+                    results, commits, why = [], [], 'it would write %s; a fold lands only %s' % (', '.join(off[:5]), ', '.join(records.LANDS))
             if why and not commits:
+                _, pre2, _ = git(docs, 'rev-parse', HEAD)
                 commits = record_refusal(docs, req, why)
+                if off_paths(docs, pre2):
+                    git(docs, 'update-ref', HEAD, pre2)
+                    commits = []
             e = {'id': rid, 'session': req.get('session', ''), 'at': req.get('at', ''), 'tool': req.get('tool', ''), 'results': results}
             if why:
                 e['refused'] = why
@@ -227,6 +246,9 @@ def fold(docs, push=True):
         _, base, _ = git(docs, 'rev-parse', 'origin/main')
         if head == base:
             return 0
+        bad = off_paths(docs, base)
+        if bad:   # never reached (each request is checked above); kept so no push can carry another path
+            raise SystemExit('refused: the fold would land %s; nothing pushed' % ', '.join(bad[:5]))
         if not push:
             return n
         rc, _, err = git(docs, *(auth() + ['push', '-q', 'origin', HEAD + ':refs/heads/main']))

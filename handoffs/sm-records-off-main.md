@@ -133,12 +133,19 @@ by `releases/rules.json` (`session_hooks.records_fold`), so false sends the sess
   once the repository variable `RECORDS_WRITER_APP_ID` is set. Until then, job `fold` uses `GITHUB_TOKEN`. Both run
   `.github/actions/records-fold` with the token as their only difference, so the switch-over is a settings change. The
   CTO's revised order for the bypass list (no GitHub Actions on it) is in move 3229.
+- The No-gos on 697f6b84 (the CTO's, move 3278; Release & QA's, move 3287) are fixed. A fold lands only
+  `records.LANDS`: the three record files and the marker. `fold_commit` refuses any other path, and `records_fold.py`
+  checks each request's commits (`off_paths`) and once more before the push. A request that would write another path is
+  rolled back and recorded as its refusal move, and the rest of the batch lands. Subcommands and flags are whitelisted per
+  tool. `queue.py batch` (it reads a runner file) and `switch` (it writes `proving-set.json`) are off the list. A claim's
+  `--mirror` never reads the path the request names: it reads the fold's own checkout of the live mirror.
+  `TV_RECORD_AT` is honoured only inside a fold.
 - Only the three tools record through the fold (`records.TOOLS`). With the switch on, another tool that calls
   `commit_to_main` from a session (`deliveries.py`, `support_verify.py`) is refused by name. Today those run in Actions,
   which is unchanged.
 - Not proven here: whether the session git proxy lets a session push a branch named `records`. The proving request
   answers it. If the proxy refuses, the branch needs a name the proxy allows, a one-line change (`records.BRANCH`).
-- Tests: `tools/workflow-tests/test_records_fold.py` (10). The existing checkout, claims, support-move, gate, release-send and
+- Tests: `tools/workflow-tests/test_records_fold.py` (13). The existing checkout, claims, support-move, gate, release-send and
   session-hook tests pass unchanged. Five older queue tests fail the same way on main without this change
   (`test_queue_new_goal`, `test_queue_plan`, `test_queue_corrections`, `test_queue_brief`, `test_verifier_closed_2067`).
 
