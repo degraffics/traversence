@@ -51047,6 +51047,23 @@
    "key": "sm-agent-job-split",
    "context_k": 150,
    "at": "2027-01-01T15:48:50Z"
+  },
+  {
+   "n": 3819,
+   "task": 2094,
+   "ticket": 459,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed: channel System, category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases. Priority 2 (Urgent, already raised by the clock) and tier 1 stand. Cause: the build job (task #2085) asked for context=30 call-site edits in tools/workflow-tests/test_runs_to_support.py, but its packet named tools/support_move.py (real path: tools/page-audit/support_move.py) so the builder answered CANNOT twice. Already in main: lines 119 and 136 pass context=40 to support_move.add_record (signature at tools/page-audit/support_move.py:385 has context), and python3 tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. So #2085's work is already done; remaining issue is the packet naming a wrong path (release_job.py/packet file lists).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71: a site-raised Alert; confirmed at Diagnose step 4"
+    }
+   ],
+   "session": "st-2094-270101154701"
   }
  ]
 }
