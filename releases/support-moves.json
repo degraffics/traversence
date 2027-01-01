@@ -34419,6 +34419,23 @@
    "key": "sm-run-failures-list",
    "context_k": 90,
    "at": "2027-01-01T06:33:31Z"
+  },
+  {
+   "n": 2602,
+   "task": 2202,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (nothing needed in code or data): the cause is the job packet, not release_job.py. Checked tools/batch/release_job.py: job() passes --files through as the model's only sources and its SYSTEM prompt (line 29) makes the model answer 'CANNOT: ...' when a named file is absent; that is correct behaviour. Checked tools/release-gate-tests/test_markdelivery_migration.php: it exists, line 12 is the str_replace strip list with two entries, so the #874 change (add a third entry) is well-defined. Task #889 read both batch answers: each a single CANNOT line naming that file; the packet for #874 carried only app/lib/ReleaseWatch.php. Fix: re-run task #874 on TRV-20261218-00006 with --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php. Files changed: none. Proof test: the re-run's release must include that test file whole, and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print only ok lines. Follow-up (separate ticket if wanted, not built under R5): record a CANNOT answer as a needs-files question rather than a generic no-release retry.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #874 on TRV-20261218-00006 with tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php in the job files",
+     "action": "run",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2202-270101063107"
   }
  ]
 }
