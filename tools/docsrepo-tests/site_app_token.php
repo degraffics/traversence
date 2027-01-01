@@ -146,6 +146,31 @@ if (function_exists('openssl_pkey_new')) {
     @unlink($f);
 } else ok(false, 'openssl is needed for the real-key case');
 
+// 13. sm-token-cache-0600 (move 3496): the kept token is created 0600 from the start, never written wide and chmod'ed after: with a
+// umask of 0 (a plain write would make it 0666), the temporary file is 0600 before it is renamed into place, the old file stays whole
+// until the rename, nothing temporary is left behind, and the umask is put back.
+DocsRepo::$signer = function (string $in) { return 'fake-signature'; };
+$reset(); $env(['GITHUB_DOCS_TOKEN' => 'pat-not-real', 'GITHUB_SITE_APP_ID' => '12345', 'GITHUB_SITE_APP_KEY_FILE' => '/nowhere/key.pem']); $calls = [];
+$seen = [];
+DocsRepo::$onKeep = function (string $tmp) use (&$seen, $cache) {
+    clearstatcache();
+    $seen[] = ['mode' => fileperms($tmp) & 0777, 'dir' => realpath(dirname($tmp)) === realpath(dirname($cache)), 'old' => is_file($cache) ? (string) @file_get_contents($cache) : null];
+};
+$oldMask = umask(0);
+$save();
+ok(umask() === 0, 'the cache write puts the umask back');
+umask($oldMask);
+clearstatcache();
+ok(count($seen) === 1 && $seen[0]['mode'] === 0600 && $seen[0]['dir'] && $seen[0]['old'] === null, 'umask 0: the new file is 0600 before it is in place, beside the cache (one rename)');
+ok((fileperms($cache) & 0777) === 0600 && (json_decode((string) file_get_contents($cache), true)['token'] ?? '') === 'ghs_app_' . $minted, 'umask 0: the kept token is 0600, whole');
+$before = (string) file_get_contents($cache);
+$now += 3600; $newRequest(); $seen = []; $save();
+clearstatcache();
+ok(count($seen) === 1 && $seen[0]['mode'] === 0600 && $seen[0]['old'] === $before, 'a new token over the old one: the old file stays whole until the rename, the new one 0600');
+ok((fileperms($cache) & 0777) === 0600 && (string) file_get_contents($cache) !== $before, 'the new token replaced the old, 0600');
+ok(glob(dirname($cache) . '/site-app-token.json.*.tmp') === [], 'no temporary file left behind');
+DocsRepo::$onKeep = null;
+
 $reset(); $env([]);
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
