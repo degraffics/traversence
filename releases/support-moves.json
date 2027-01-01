@@ -61808,6 +61808,38 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4595,
+   "task": 3500,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. #3288 and #3289 both stopped with the release job's CANNOT: the Batch lane writes PHP site files and php tests only, and #2455's core is Python machinery (support_move.py add_record, release_send.py cmd_land, a Python test, which is also missing from the tree). Same packet gives the same answer, so no re-run. CLAUDE.md R0 and 0184 \u00a78 allow a session only for a machinery fix, and that is expedited. Tier II, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tasks #3288 and #3289 are not re-run through the release job. The Python machinery (support_move.py add_record refuses a hand-written release record; release_send.py cmd_land writes it once; Python test test_release_record_once.py) is built by a session as an expedited machinery fix. Any SupportIntake.php change is a separate site release, made only after the machinery part lands, with a php test.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184 \u00a78 notes of 2026-12-25 and 2026-12-26; tools/batch/release_job.py"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3288,
+     "reason": "The release job builds PHP site files only; this Python machinery goes to a session as a machinery fix (ruling on #3500)."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3289,
+     "reason": "Not stand-alone: it depends on the machinery fix; it is re-made as a separate site release once the machinery part is in main."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (expedited, R0/0184 \u00a78): tools/page-audit/support_move.py add_record refuses a hand-written release record; tools/page-audit/release_send.py cmd_land writes it once; add tools/workflow-tests/test_release_record_once.py and run it with test_context_guard.py. Then, only if #2455 still needs it, ticket the SupportIntake.php part as its own site release.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3500-270101195823"
   }
  ]
 }
