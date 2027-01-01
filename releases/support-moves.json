@@ -42085,6 +42085,22 @@
    "evidence": "Item 1 (no release job re-run for #1722): Go. Task #1733's cause (st-2424) shows the job answered CANNOT for lack of sources, not a lane fault; nothing re-run. Item 2 (TRV-20261226-00089 confirmed closed): No-go. releases/support-numbers.json lists TRV-20261226-00089 (id 291) as status Resolving, key sm-support-only-gates, with no merged_into: not Closed, and not closed as a duplicate of sm-work-2334 as the CANNOT answers claimed. Item 3 (close this alert as nothing needed): No-go until item 2 holds. Next: the owner of TRV-20261226-00089 closes it or records why it stays open. Then this alert closes as nothing needed.",
    "actions": [],
    "session": "st-2638-270101093434"
+  },
+  {
+   "n": 3165,
+   "task": 2645,
+   "ticket": 430,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN. Cause (tasks #1736, #2426): task #1480's packet carried release 7 plans, so release_job answered its designed 'CANNOT:' line. ReleaseJob::send (app/lib/ReleaseJob.php, cannot()) already hands CANNOT to SupportRun::onBuildAnswer($pdo,$call,false,'CANNOT: <need>'), but onBuildAnswer (app/lib/SupportRun.php:1328) sends every not-sent line to buildFailed -> block(), whose RETRIES rule re-sends the identical packet once; the second CANNOT then opens the machinery ticket. Changes: (1) SupportRun::onBuildAnswer: when $line starts 'CANNOT: ', do not call buildFailed's retry; record the need as a thread line and stop the task at once through handOff with its one question naming the need (one machinery ticket via buildKey, as now); keep the retry for real failures (lostBuilds, refused zips). Keep freed(). (2) SupportRun::lostBuilds: unchanged. (3) No change to tools/batch/release_job.py (CANNOT is its designed answer). Data step (task 'Re-run #1480'): re-run from TRV-20261225-00125 with the crawler hub-assignment files (the crawler's hub-assignment code and its test), not release 7's. Tests: new tools/support-tests/test_build_cannot_no_retry.php (fake PDO/sqlite; onBuildAnswer with a CANNOT line leaves tries at 0, queues no new call, writes the reason line on the thread; a non-CANNOT failure still retries once) which fails on old code; existing tools/releases-tests/test_release_job_cannot.php and tools/support-tests/test_support_batch_lane.php must still pass. Done-when as set on the ticket stands.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 2645,
+     "evidence": "Plan recorded: SupportRun::onBuildAnswer stops at once on CANNOT (no identical retry), new test tools/support-tests/test_build_cannot_no_retry.php; #1480 re-run with crawler hub files."
+    }
+   ],
+   "session": "st-2645-270101093546"
   }
  ]
 }
