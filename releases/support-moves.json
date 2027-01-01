@@ -37012,6 +37012,16 @@
     }
    ],
    "session": "st-1934-270101074227"
+  },
+  {
+   "n": 2795,
+   "task": 1933,
+   "ticket": 438,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (ticket 438, 18-line thread, 2 earlier results, no rulings). Cause: support move 2233 (task #1797, a Diagnostic decide task on TRV-20261225-00108) was refused because that task takes exactly one typed action, closed_duplicate, with a cite naming the ticket it duplicates or the decision that sets it. The move did not carry it, so nothing was applied. This is a refusal in the support-queue path, not a site fault. The ticket's own duplicate check flags TRV-20261225-00137, TRV-20261226-00099 and TRV-20261226-00100 (all in Resolving in releases/support-numbers.json) as possible duplicates of the same alert class. The ADR check found nothing set for this alert. Not verified: the content of move 2233 or the state of #1797, which I did not open. Fix: the Project Manager reads TRV-20261225-00108 and records task #1797 again with one closed_duplicate action that cites its ticket. This ticket should then be merged into, or closed as a duplicate of, the oldest of the three related tickets.",
+   "actions": [],
+   "session": "st-1933-270101074226"
   }
  ]
 }
