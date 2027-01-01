@@ -23466,6 +23466,21 @@
     }
    ],
    "session": "st-1647-270101000026"
+  },
+  {
+   "n": 1755,
+   "event": "record",
+   "kind": "result",
+   "note": "Rework of sq-settle-407 handed over on PR #3108 (head a82741d5), new zip sha256 346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8, built on Sync 2027-01-01 00:02 UTC (aacfe3a). Fixes: move 1706 (SupportSettle::candidates reads only tickets a rule can reach, never a Work-queue import, newest first past a kept cursor that wraps, in support_settle_backup; named in staging-tables OWN); move 1717 (each move one transaction: tasks locked and re-read FOR UPDATE, none Running, and the Undo line written inside it, a failed line rolls the move back; merge through SupportQueue::merge's new within-callback; every zipped file claimed under this session, the handover json names it). Tests: settle_by_code 44/44 (new: task Running mid-settle stops merge and close; failed Undo line rolls both back; LIMIT+5 newer stayers ahead of an older duplicate, merged on the next run, read wraps); it fails 7 of 40 on release 1's zip. support-step5 all 84 before/after: only settle_by_code and the known-flaky build_job_retry pair differ; queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. release_send preflight passed (waits for the gates on the new sha). Gates not recorded by the builder.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5k2mmMREVb19shekwF",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Rework of sq-settle-407 handed over on PR #3108 (head a82741d5), new zip sha256 346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8, built on Sync 2027-01-01 00:02 UTC (aacfe3a). Fixes: move 1706 (SupportSettle::candidates reads only tickets a rule can reach, never a Work-queue import, newest first past a kept cursor that wraps, in support_settle_backup; named in staging-tables OWN); move 1717 (each move one transaction: tasks locked and re-read FOR UPDATE, none Running, and the Undo line written inside it, a failed line rolls the move back; merge through SupportQueue::merge's new within-callback; every zipped file claimed under this session, the handover json names it). Tests: settle_by_code 44/44 (new: task Running mid-settle stops merge and close; failed Undo line rolls both back; LIMIT+5 newer stayers ahead of an older duplicate, merged on the next run, read wraps); it fails 7 of 40 on release 1's zip. support-step5 all 84 before/after: only settle_by_code and the known-flaky build_job_retry pair differ; queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. release_send preflight passed (waits for the gates on the new sha). Gates not recorded by the builder.",
+   "ticket": 407,
+   "context_k": 140,
+   "at": "2027-01-01T00:06:09Z"
   }
  ]
 }
