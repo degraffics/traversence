@@ -1,0 +1,28 @@
+{
+ "id": "20270101T160758Z-73d613",
+ "session": "session_01CXLi5mD6Qwq3L9PEH5fXxv",
+ "at": "2027-01-01T16:07:58Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-agent-job-split",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "4e6c350679fc4c69d4f8d04779ef9c6b4aaa756e",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5mD6Qwq3L9PEH5fXxv",
+  "--note",
+  "Tier 4 (CTO): Go on PR #3164 head 4e6c3506 (sm-agent-job-split release 1), on R&Q's Go 3709. It carries out my 3609 and keeps 3229 (C), 3485 and 3494. Read on the head: support-task's task and pm-run's triage, review and plan hold contents: read, persist-credentials false, claude-code-action on the job's read-only github_token, no main-writer and no records-writer environment. Their records leave as 'out' requests in a sealed hand-off; the pusher jobs (our code only) fold them with records_fold.py --from-dir: SCHEMA, the job's ALLOW, FOLD_BIND from the dispatch (never the hand-off), main's code rerun with a clean env and no token, LANDS and the tree diff, one commit per move, refusals recorded, safe twice through the Records-Request trailer. No gate lands from an agent job: NEVER refuses --gate, --verdict, --sha and --self, and no ALLOW names a gate form; triage and review land nothing (none:none). It doesn't stall releases alone: pm-task.yml and pm-run's deliver are untouched here, and 'out' applies only where TV_RECORDS_OUT is set. test_agent_job_split 9/9, test_main_writer, test_runs_to_support and test_support_task_ping pass on the head; it merges clean on main. Follow-up before step 6, owner the builder (not blocking; the pattern is already on main in triage): the hand-off step after the agent runs ./.github/actions/agent-handoff and sealed-upload from the workspace the agent worked in, with LIVE_READ_KEY in that step's env. An agent with Write/Edit (triage, review, plan) could rewrite those files and read the key, which opens every sealed live-read artifact. The main-write boundary holds (the hand-off is data the pusher checks), so it's confidentiality only. Fix: after the agent, restore .github/ from the job's commit before any step that holds a secret (or seal with a public key, so the agent job never holds the opening key). R&Q's first-run items stand: claude-code-action on a read-only token, the matrix over a reusable workflow, refusal_reasons_test."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mD6Qwq3L9PEH5fXxv"
+ },
+ "msg": "Support move: decision record (session_01CXLi5mD6Qwq3L9PEH5fXxv)"
+}
