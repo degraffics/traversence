@@ -60660,6 +60660,16 @@
     }
    ],
    "session": "st-3164-270101193441"
+  },
+  {
+   "n": 4516,
+   "task": 2677,
+   "ticket": 551,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read: release job rel-st2664-270101095150 (TRV-20261226-00096, task #2664) returned 'CANNOT: no site files or source are given' (tools/batch/release_job.py's SYSTEM prompt says answer only CANNOT when the packet is not enough). The job was sent with no --files, so the model had nothing to build from and it also saw the plans say the work is already on main. Retried once by code, same answer: a packet defect, not a site fault. Checked: commit 3385e26db is on main (sm-main-tests, fixed the test fixture); python3 tools/workflow-tests/test_runs_to_support.py runs 15 tests, OK. No hub-assignment code change is pending in this repo. Next: re-run #2664 from its ticket with its source files named (or close #2664 with 3385e26db as its evidence); the ticket's duplicate check also lists TRV-20261225-00139/00146/00148, TRV-20261226-00017/00051 as possible duplicates.",
+   "actions": [],
+   "session": "st-2677-270101193516"
   }
  ]
 }
