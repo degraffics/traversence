@@ -50891,6 +50891,23 @@
    "run": "53160560413",
    "evidence": "Actions run 53160560413 started (call st-3030-270101154306)",
    "session": "st-3030-270101154306"
+  },
+  {
+   "n": 3807,
+   "task": 3030,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (checked live SupportRun.php lines 1682-1712, GaugeTasks.php 1796-1803, tools/support-tests/test_support_run_loads_queue.php). Cause: GaugeTasks::supportClosed requires only SupportRun.php; SupportRun::onWork('closed') and wakeFollowers call SupportQueue::ensure/ticket with no require_once of SupportQueue.php, so Class SupportQueue not found when only GaugeTasks is loaded. The Batch whole-file job failed twice because GaugeTasks.php (171KB) and SupportRun.php are over its limit, so build with a session holding the live files and send with send.py. Changes: (1) app/lib/SupportRun.php: add require_once __DIR__ . '/SupportQueue.php'; as first line of onWork() and of wakeFollowers() (same pattern as fromGit, move 20598). No change to GaugeTasks.php. (2) New tools/support-tests/test_support_closed_loads_queue.php: static check that both function bodies contain the require before their first SupportQueue:: use, plus a runtime check that loads only GaugeTasks.php on the test DB, closes a Work ticket with a linked support ticket through supportClosed, and asserts no 'Class SupportQueue not found'. Model on test_support_run_loads_queue.php. Run: php tools/support-tests/test_support_closed_loads_queue.php \"$SITE_APP\" and the existing test_support_run_loads_queue.php must still PASS. (3) FAQ: none, no visitor-facing change. Done-when: both tests PASS, the release is live and byte-checked, and supportClosed wakes a follower with only GaugeTasks loaded.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportRun::onWork (closed) and wakeFollowers load SupportQueue.php themselves; test_support_closed_loads_queue.php and test_support_run_loads_queue.php PASS; the release is live and byte-checked; closing a Work ticket with only GaugeTasks loaded wakes its followers with no Class SupportQueue not found.",
+     "cite": "task #3030 plan; tasks #2064, #2804"
+    }
+   ],
+   "session": "st-3030-270101154306"
   }
  ]
 }
