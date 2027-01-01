@@ -48700,6 +48700,29 @@
     }
    ],
    "session": "st-2921-270101144213"
+  },
+  {
+   "n": 3646,
+   "task": 2922,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked live GaugeTasks.php: supportClosed (line ~1796-1801) requires only SupportRun.php, then calls SupportRun::onWork, which reaches SupportQueue (wakeFollowers line 1684 calls SupportQueue::ensure with no load). SupportRun.php loads SupportQueue only in fromGit (line 3273) and one other place (line 542), so a caller with only GaugeTasks loaded gets 'Class SupportQueue not found'. PLAN. Files: (1) app/lib/GaugeTasks.php, function supportClosed: after the SupportRun.php require_once add require_once __DIR__ . '/SupportQueue.php' (guarded by is_file alongside the existing is_file check). (2) app/lib/SupportRun.php, function onWork (line ~1706) and wakeFollowers (line 1682): add 'if (!class_exists(\"SupportQueue\")) require_once __DIR__ . \"/SupportQueue.php\";' at the top, so no caller can hit this again (same pattern as fromGit, move 20598). Tests: (a) new tools/support-tests/test_gauge_closed_loads_queue.php <root>/app, in the style of test_support_run_loads_queue.php: asserts supportClosed requires SupportQueue.php before calling SupportRun::onWork, and onWork/wakeFollowers load it themselves; (b) a run test: a fresh PHP process that requires only GaugeTasks.php against the test DB lv_main, closes a Work ticket with a followed support ticket, and asserts no 'Class SupportQueue not found' and no support-closed-wake ticket is raised. Release note: whole-file releases of app/lib/GaugeTasks.php and app/lib/SupportRun.php (the build job failed before only because the files were not supplied; supply both in full) plus the test file.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "GaugeTasks::supportClosed and SupportRun::onWork/wakeFollowers load SupportQueue.php themselves; test_gauge_closed_loads_queue.php passes (static check, and a process with only GaugeTasks loaded closing a Work ticket raises no Class SupportQueue not found and no support-closed-wake ticket); release live and byte-checked.",
+     "cite": "task #501 result; decisions/0184; move 20598 pattern"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix: add require_once of SupportQueue.php in GaugeTasks::supportClosed (app/lib/GaugeTasks.php) and a class_exists-guarded load at the top of SupportRun::onWork and wakeFollowers (app/lib/SupportRun.php); add tools/support-tests/test_gauge_closed_loads_queue.php (static order check plus a run with only GaugeTasks loaded). Supply in full: app/lib/GaugeTasks.php, app/lib/SupportRun.php, app/lib/SupportQueue.php, tools/support-tests/test_support_run_loads_queue.php as the test pattern.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2922-270101144258"
   }
  ]
 }
