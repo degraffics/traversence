@@ -49499,6 +49499,27 @@
    "run": "53155111169",
    "evidence": "Actions run 53155111169 started (call st-2858-270101145658)",
    "session": "st-2858-270101145658"
+  },
+  {
+   "n": 3703,
+   "task": 2958,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked on main: PR #3085 (0c0677c8d, bfa432fae) moved the pm-run, pm-task and run-failures run records to support moves, and 3385e26db fixed the test fixture. python3 tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. The Done-when is met and the work is in main. Tasks #2664, #2798 and #2930 failed because the release job builds site files, and this is repo tooling already in main. A rerun would fail the same way.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The work is done and in main (PR #3085, 3385e26db; test_runs_to_support 15/15). No further build task is needed: the site release job cannot build repo tooling. Tier stays III and nothing goes to Jason. Move the ticket to Verifying, then Resolved.",
+     "cite": "decisions/0184 section 1; R2 (work is in main)"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met on main: the three workflows record through run_record.py to support moves, and test_runs_to_support passes 15/15."
+    }
+   ],
+   "session": "st-2958-270101150144"
   }
  ]
 }
