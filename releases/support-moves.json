@@ -25628,6 +25628,16 @@
    "run": "53071154314",
    "evidence": "Actions run 53071154314 started (call st-778-270101014507)",
    "session": "st-778-270101014507"
+  },
+  {
+   "n": 1915,
+   "task": 778,
+   "ticket": 187,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st764-261225145406/rel-st764-261225145406.md and cost.json (batch msgbatch_016knby3xbUZvUgxxmvTM8cM, stop_reason end_turn, 233 output tokens, $0.0247). Cause: job rel-st764-261225145406 answered with the one-line CANNOT the release_job.py system prompt allows, not FILE/RELEASE blocks, so the send step reported 'no FILE or RELEASE blocks'. The CANNOT says ReleaseWatch.php as given already has the fix (markDelivery skips app/migrations/ and requires matched>=1), and the real change is a one-line fix to tools/release-gate-tests/test_markdelivery_migration.php (add require_once DocsRepo.php to its strip list, line 14), a file the job was not given. So it is a job-input gap (wrong or missing file list), not a site failure. Fix: re-request with that test file in --files, or build the one-line test repair in a session. The duplicate check (#777) already flagged TRV-20261225-00106/108/129/131/133 as possible duplicates: merge this ticket there. Category Alert, area config/releases confirmed; tier 1, priority 3 stand.",
+   "actions": [],
+   "session": "st-778-270101014507"
   }
  ]
 }
