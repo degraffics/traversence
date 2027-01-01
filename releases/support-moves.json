@@ -33684,6 +33684,22 @@
    "run": "53098595826",
    "evidence": "Actions run 53098595826 started (call st-2152-270101060828)",
    "session": "st-2152-270101060828"
+  },
+  {
+   "n": 2550,
+   "task": 1803,
+   "ticket": 191,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked the two results for task #725. The first batch answer (rel-st725-261225143832) was a full ReleaseWatch.php. The re-send (rel-st725-261225190502) answered 'CANNOT': the live ReleaseWatch::markDelivery already skips app/migrations with continue and requires $matched>=1, so there is nothing left to change. The site counted that CANNOT as 'no release handled'. What remains is in tools/release-gate-tests/test_markdelivery_migration.php: it does not strip require_once DocsRepo.php, so the stub DocsRepo is bypassed. The five possible duplicates (-00146, -00148, -00003, -00017, -00051) are the related CANNOT family, but #813 showed they have a different cause (files not given to the job), so this one is not a duplicate of them.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #725 failed because the fix was already in live ReleaseWatch (the job answered CANNOT: no change to make). Only the test test_markdelivery_migration.php still needs fixing (strip the DocsRepo require_once). Not a duplicate of TRV-20261225-00146 and the others, whose cause is missing input files."
+    }
+   ],
+   "session": "st-1803-270101060906"
   }
  ]
 }
