@@ -44646,6 +44646,29 @@
    "run": "53125346570",
    "evidence": "Actions run 53125346570 started (call st-2560-270101102503)",
    "session": "st-2560-270101102503"
+  },
+  {
+   "n": 3351,
+   "task": 2560,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, handoffs/2067-r6i-plan-ticket9.md, release_job.py and the live mirror. Cause (task #1667/#2404): build job rel-st1633-270101000031 got a packet without DecidingPm.php and TaskCall.php, so release_job.py's SYSTEM rule answers CANNOT (blank/unhandled), twice. Checked live mirror: UsageMeter::BATCH_KINDS is still ['scope','approve'] (no judge kind), so ticket 11's release is not live and TaskCall.php stays its claim. Plan: no new code for this ticket; re-run #1633 as ticket 9 with a full packet. Files: .github/workflows/pm-run.yml (lane step), tools/pm-run/triage.py (answer check, route line), app/lib/UsageMeter.php::BATCH_KINDS, app/lib/BatchFeeder.php::KINDS/why, app/lib/BatchRun.php (only if needed), app/lib/DecidingPm.php::plans/resume, app/lib/TaskCall.php::viaBatch/parseBatchAnswer (read-only reference until ticket 11 is live; claim after), app/ui/faq/ new entry. Tests: new tools/deciding-pm-tests/r6i_ticket9_db.php (triage batch to site lane, failed-verdict fallback, held-lane fallback, ticket named on job), existing tools/pm-run triage tests still pass.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1633 is re-run with a packet that includes app/lib/DecidingPm.php and app/lib/TaskCall.php (plus the files in handoffs/2067-r6i-plan-ticket9.md), built after ticket 11 is live; its build job returns a release (not CANNOT or blank); tools/deciding-pm-tests/r6i_ticket9_db.php and the tools/pm-run triage tests pass; the release is live and byte-checked; no second build-job failure is raised for TRV-20261218-00009.",
+     "cite": "handoffs/2067-r6i-plan-ticket9.md; tools/batch/release_job.py; task #2404 cause found"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1633 with a full packet (DecidingPm.php, TaskCall.php, pm-run.yml, triage.py, UsageMeter.php, BatchFeeder.php) once ticket 11 is live",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2560-270101102503"
   }
  ]
 }
