@@ -72,13 +72,19 @@
    "path": "app/lib/Nations.php",
    "functions": [
     "at",
-    "undoHold"
+    "goMove",
+    "guardNow",
+    "heldList",
+    "ringsCached",
+    "stillShown",
+    "undoHold",
+    "undoSource"
    ],
    "kind": "change",
    "session": "session_01CXLi5gqXGWcx1DvnNPv5ja",
-   "why": "#510 \u00b7 sm-nations-guard-2 (#510): nations guard follow-ups after #489",
+   "why": "#510 \u00b7 sm-nations-guard-2 (#510): guardNow makes the hold table before its transaction",
    "since": "2027-01-01T08:12:34Z",
-   "expires": "2027-01-01T12:12:34Z",
+   "expires": "2027-01-01T12:19:17Z",
    "release": "nations-guard-510",
    "callers": {
     "at": [
@@ -93,6 +99,12 @@
      "app/lib/ZoneSuggester.php",
      "app/lib/crawler/SecondTier.php",
      "app/lib/crawler/SourceIndex.php"
+    ],
+    "undoSource": [
+     "app/lib/SearchIndex.php"
+    ],
+    "guardNow": [
+     "app/lib/ListingLocation.php"
     ]
    }
   },
