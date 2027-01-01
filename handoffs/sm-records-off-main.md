@@ -1,8 +1,8 @@
 # sm-records-off-main: the sessions' records off direct pushes to main (design note, Part 1)
 
 Support ticket `sm-records-off-main` (move 2666; the CTO's step (3) in move 2664; routed in 2667). Builder, session
-`session_01CXLi5m9cK7WazGm7KMwTRz`, 2027-01-01. **Design only: no code and no GitHub setting changed. Building waits for
-the ticket owner's go** (it touches every gate's reader).
+`session_01CXLi5m9cK7WazGm7KMwTRz`, 2027-01-01. The design came first. The owner said go for C on 2027-01-01, and the build
+is in §4. No GitHub setting is changed.
 
 ## 1. Every writer to main today
 
@@ -106,6 +106,29 @@ pass unchanged.
 its own identity (the Founder's app, then a site release to `DocsRepo`). (3) Only then the Founder adds "main by PR"
 with its bypass list set to the Actions app and the site's app. Undo for (1): `commit_to_main`'s records path would be switched
 by `releases/rules.json` (`session_hooks.records_fold`), so false sends the sessions back to main directly.
+
+## 4. What was built (the owner's go for C)
+
+- `tools/page-audit/records.py`: the three ways (`mode()`: fold, main, records), the request, the wait (real, at most 120 s,
+  then `queued <id>`, exit 0) and `now()` (TV_RECORD_AT, so a folded move keeps the session's moment).
+- `tools/page-audit/checkout.py` `land()`: `commit_to_main` and `queue.py`'s `commit_switch` go through it. The direct path
+  is today's code. `support_move.py` and `queue.add` stamp `at` with `records.now()`.
+- `tools/page-audit/records_fold.py` and `.github/workflows/records-fold.yml`: each request is rerun with main's code, a clean
+  environment and no token. The push's token is given to the push alone. One commit per move carries a `Records-Request`
+  trailer, and the marker rides in the request's last commit. It is safe twice. A refusal becomes a decision move (role
+  "Records fold") on the ticket the request names, else on this ticket. After a landing it dispatches release-send.yml and
+  queue-ping.yml.
+- `releases/rules.json` `session_hooks.records_fold: false`. **Off in this PR.** Turning it on is a one-line PR of its own,
+  after one request is proven with `TV_RECORDS_FOLD=1`.
+- `tools/session-hooks/align.py` `stop`: a request of this session's on `records` counts as a record made.
+- Only the three tools record through the fold (`records.TOOLS`). With the switch on, another tool that calls
+  `commit_to_main` from a session (`deliveries.py`, `support_verify.py`) is refused by name. Today those run in Actions,
+  which is unchanged.
+- Not proven here: whether the session git proxy lets a session push a branch named `records`. The proving request
+  answers it. If the proxy refuses, the branch needs a name the proxy allows, a one-line change (`records.BRANCH`).
+- Tests: `tools/workflow-tests/test_records_fold.py` (7). The existing checkout, claims, support-move, gate, release-send and
+  session-hook tests pass unchanged. Five older queue tests fail the same way on main without this change
+  (`test_queue_new_goal`, `test_queue_plan`, `test_queue_corrections`, `test_queue_brief`, `test_verifier_closed_2067`).
 
 ## What the system learned
 

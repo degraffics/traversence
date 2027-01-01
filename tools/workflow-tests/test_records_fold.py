@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""tools/workflow-tests/test_records_fold.py — support key sm-records-off-main (move 2666; handoffs/sm-records-off-main.md, option C).
+
+The sessions' records (support_move.py, queue.py, checkout.py) go as request files on the `records` branch, and records_fold.py
+(records-fold.yml, as github-actions) lands each on main: in order, n taken on main, one commit per move with its trailer, the
+session's moment kept, the marker alongside, safe twice, a fold-time refusal recorded on its ticket. With the switch off, and in
+Actions, a record still goes straight to main. Run against a bare repository standing in for GitHub.
+  python3 tools/workflow-tests/test_records_fold.py   (exit 0: no check failed)
+"""
+import json, os, shutil, subprocess, sys, tempfile, time, unittest
+
+DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
+sys.path.insert(0, os.path.join(DOCS, 'tools', 'session-hooks'))
+import records  # noqa: E402
+
+S1, S2 = 'session_01RECORDSaaaaaaaaaaaaaaa', 'session_01RECORDSbbbbbbbbbbbbbbb'
+KEY = 'sm-records-test'
+
+
+def sh(*a, cwd=None, env=None, check=True):
+    r = subprocess.run(list(a), cwd=cwd, env=env, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise AssertionError('%s: %s %s' % (' '.join(a[:4]), r.stdout, r.stderr))
+    return r
+
+
+def put(path, obj):
+    with open(path, 'w') as f:
+        json.dump(obj, f)
+
+
+def clean_env(**kw):
+    e = {k: v for k, v in os.environ.items() if k not in ('GITHUB_ACTIONS', 'CLAUDE_CODE_REMOTE_SESSION_ID', 'CHECKOUT_SESSION', 'QUEUE_AS',
+                                                           'TV_RECORDS_FOLD', 'TV_FOLD_HEAD', 'TV_RECORD_AT', 'CHECKOUT_LOCAL', 'FOLD_PUSH_TOKEN')}
+    e.update({k: v for k, v in kw.items() if v is not None})
+    return e
+
+
+class Fold(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix='records-fold-test-')
+        self.bare = os.path.join(self.tmp, 'remote.git')
+        sh('git', 'init', '-q', '--bare', '-b', 'main', self.bare)
+        seed = os.path.join(self.tmp, 'seed')
+        os.makedirs(os.path.join(seed, 'releases'))
+        shutil.copytree(os.path.join(DOCS, 'tools', 'page-audit'), os.path.join(seed, 'tools', 'page-audit'),
+                        ignore=shutil.ignore_patterns('__pycache__', '*.zip'))
+        put(os.path.join(seed, 'releases', 'support-moves.json'), {'moves': []})
+        put(os.path.join(seed, 'releases', 'rules.json'), {'session_hooks': {'records_fold': False}})
+        for a in (['init', '-q', '-b', 'main'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'seed'],
+                  ['push', '-q', self.bare, 'main']):
+            sh('git', *a, cwd=seed)
+        self.s = self.clone('session')
+        self.f = self.clone('fold')
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def clone(self, name):
+        d = os.path.join(self.tmp, name)
+        sh('git', 'clone', '-q', self.bare, d)
+        sh('git', '-C', d, 'config', 'user.name', name)
+        sh('git', '-C', d, 'config', 'user.email', name + '@t')
+        return d
+
+    def record(self, session, note, wait='0', fold_on='1', kind='decision', extra=(), popen=False, actions=None):
+        args = [sys.executable, os.path.join(self.s, 'tools', 'page-audit', 'support_move.py'), 'record', kind, '--key', KEY,
+                '--role', 'Builder' if kind == 'start' else 'CTO', '--note', note] + list(extra)
+        if kind == 'start':
+            args += ['--context', '10']
+        env = clean_env(CLAUDE_CODE_REMOTE_SESSION_ID=session, TV_RECORDS_FOLD=fold_on, TV_RECORDS_WAIT=wait, GITHUB_ACTIONS=actions)
+        if popen:
+            return subprocess.Popen(args, cwd=self.s, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        return subprocess.run(args, cwd=self.s, env=env, capture_output=True, text=True)
+
+    def fold(self):
+        r = sh(sys.executable, os.path.join(self.f, 'tools', 'page-audit', 'records_fold.py'), '--docs', self.f, cwd=self.f, env=clean_env())
+        return int(r.stdout.strip().split()[-1])
+
+    def main_moves(self):
+        sh('git', '-C', self.f, 'fetch', '-q', 'origin', 'main')
+        return json.loads(sh('git', '-C', self.f, 'show', 'origin/main:releases/support-moves.json').stdout)['moves']
+
+    def main_log(self):
+        return sh('git', '-C', self.f, 'log', '--format=%s|%b', 'origin/main').stdout
+
+    def test_mode(self):
+        self.assertEqual(records.mode(self.s, {'TV_FOLD_HEAD': 'refs/fold/head', 'GITHUB_ACTIONS': 'true'}), 'fold')
+        self.assertEqual(records.mode(self.s, {'GITHUB_ACTIONS': 'true', 'TV_RECORDS_FOLD': '1'}), 'main')   # Actions: always main
+        self.assertEqual(records.mode(self.s, {}), 'main')                                                     # the switch is off
+        self.assertEqual(records.mode(self.s, {'TV_RECORDS_FOLD': '1'}), 'records')
+        put(os.path.join(self.s, 'releases', 'rules.json'), {'session_hooks': {'records_fold': True}})
+        sh('git', '-C', self.s, 'commit', '-qam', 'on'); sh('git', '-C', self.s, 'push', '-q', 'origin', 'main')
+        sh('git', '-C', self.s, 'fetch', '-q', 'origin', 'main')
+        self.assertEqual(records.mode(self.s, {}), 'records')                                                  # read on origin/main
+        self.assertEqual(records.mode(self.s, {'TV_RECORDS_FOLD': '0'}), 'main')
+
+    def test_switch_off_and_actions_push_to_main(self):
+        r = self.record(S1, 'straight to main', fold_on=None)
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('move 1', r.stdout)
+        r = self.record(S1, 'from Actions', fold_on='1', actions='true')
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('move 2', r.stdout)
+        self.assertEqual([m['note'] for m in self.main_moves()], ['straight to main', 'from Actions'])
+        self.assertNotIn('records', sh('git', 'ls-remote', '--heads', self.bare).stdout)   # no request was made
+
+    def test_request_waits_for_the_fold(self):
+        p = self.record(S1, 'the proving request', wait='60', popen=True)
+        time.sleep(1.0)
+        for _ in range(40):   # the request reaches the records branch, then the fold lands it
+            if 'records' in sh('git', 'ls-remote', '--heads', self.bare).stdout:
+                break
+            time.sleep(0.5)
+        self.assertEqual(self.fold(), 1)
+        out, err = p.communicate(timeout=90)
+        self.assertEqual(p.returncode, 0, err)
+        self.assertIn('move 1', out)   # the real n, read back from the marker
+        m = self.main_moves()
+        self.assertEqual([(x['n'], x['note'], x['session']) for x in m], [(1, 'the proving request', S1)])
+        self.assertEqual(self.main_moves()[0]['role'], 'CTO')
+
+    def test_order_n_moment_trailer_marker_and_twice(self):
+        r1 = self.record(S1, 'first'); time.sleep(1.1)
+        r2 = self.record(S2, 'second')
+        for r in (r1, r2):
+            self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('queued ', r.stdout)
+        # main moved meanwhile (Actions or the site): the fold still takes n on main's copy
+        self.assertIn('move 1', self.record(S1, 'an Actions move', actions='true').stdout)
+        tip = sh('git', '-C', self.f, 'ls-remote', 'origin', 'refs/heads/records').stdout.split()[0]
+        self.assertEqual(self.fold(), 2)
+        m = self.main_moves()
+        self.assertEqual([(x['n'], x['note']) for x in m], [(1, 'an Actions move'), (2, 'first'), (3, 'second')])
+        mk = records.marker(self.f)
+        self.assertEqual(mk['last'], tip)
+        self.assertEqual([e['session'] for e in mk['folded']], [S1, S2])
+        self.assertEqual([e['results'] for e in mk['folded']], [[2], [3]])
+        for e, x in zip(mk['folded'], m[1:]):
+            self.assertEqual(x['at'], e['at'])   # the session's moment, not the fold's
+        log = sh('git', '-C', self.f, 'log', '--format=%H %s', 'origin/main', '-3').stdout.splitlines()
+        self.assertTrue(all('Support move: decision record' in l for l in log[:2]), log)   # one commit per move, the message kept
+        body = sh('git', '-C', self.f, 'log', '-1', '--format=%B', 'origin/main').stdout
+        self.assertIn('Records-Request: %s#1' % mk['folded'][1]['id'], body)
+        files = sh('git', '-C', self.f, 'show', '--name-only', '--format=', 'origin/main').stdout.split()
+        self.assertEqual(sorted(files), ['releases/records-folded.json', 'releases/support-moves.json'])   # the marker rides along
+        head = sh('git', '-C', self.f, 'rev-parse', 'origin/main').stdout.strip()
+        self.assertEqual(self.fold(), 0)   # safe twice
+        sh('git', '-C', self.f, 'fetch', '-q', 'origin', 'main')
+        self.assertEqual(sh('git', '-C', self.f, 'rev-parse', 'origin/main').stdout.strip(), head)
+
+    def test_dry_run_refuses_at_once(self):
+        r = self.record(S1, '')   # no note: support_move refuses in the dry run, before any request
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('refused', r.stderr)
+        self.assertNotIn('records', sh('git', 'ls-remote', '--heads', self.bare).stdout)
+
+    def push_raw(self, req):
+        records.push_request(req, self.s)   # a request as any writer could push it, valid or not
+
+    def test_refused_at_fold_is_recorded_on_its_ticket(self):
+        base = {'session': S1, 'at': '2027-01-01T10:00:00Z', 'env': {'CLAUDE_CODE_REMOTE_SESSION_ID': S1}, 'msg': 'x'}
+        self.push_raw(dict(base, id='20270101T100000Z-aaaaaa', tool='tools/page-audit/support_move.py',
+                           argv=['record', 'decision', '--key', KEY, '--role', 'CTO', '--note', '']))
+        self.push_raw(dict(base, id='20270101T100001Z-bbbbbb', tool='tools/page-audit/send.py', argv=['x']))
+        self.assertEqual(self.fold(), 2)
+        mk = records.marker(self.f)
+        self.assertEqual([bool(e.get('refused')) for e in mk['folded']], [True, True])
+        self.assertIn('is not one of', mk['folded'][1]['refused'])
+        m = self.main_moves()
+        self.assertEqual([x['role'] for x in m], ['Records fold', 'Records fold'])
+        self.assertTrue(all(x.get('key') == KEY for x in m[:1]))
+        self.assertEqual(m[1]['key'], 'sm-records-off-main')   # no ticket named: the fold's own ticket
+        self.assertIn('20270101T100000Z-aaaaaa', m[0]['note'])
+
+    def test_stop_hook_counts_a_pending_request(self):
+        r = self.record(S1, 'pending')
+        self.assertIn('queued', r.stdout)
+        got = records.pending_for(self.s, S1)
+        self.assertEqual(len(got), 1)
+        self.assertLess(abs(got[0] - time.time()), 120)
+        self.assertEqual(records.pending_for(self.s, S2), [])
+        import align
+        self.assertTrue(align.pending_since(self.s, S1, time.time() - 60))
+        self.assertFalse(align.pending_since(self.s, S1, time.time() + 600))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

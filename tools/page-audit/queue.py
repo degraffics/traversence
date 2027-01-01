@@ -561,7 +561,7 @@ def expedite_cite(v):
 def add(d, m):
     d.setdefault('moves', [])
     m = dict(m, n=max([int(x.get('n', 0)) for x in d['moves']] + [int(d.get('last_n', 0))]) + 1,
-             at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+             at=checkout.now().strftime('%Y-%m-%dT%H:%M:%SZ'))   # the session's moment, also inside the records fold
     d['moves'].append(m)
     trim(d)
     return m
@@ -601,15 +601,15 @@ def switch_files(d, act, me, now):
 
 def commit_switch(act, me):
     """One commit to main: releases/proving-set.json (open, undo) and the move on queue-moves.json, so pm-task.yml's gate and the site
-    change together. Retries when someone else's push wins, as checkout.commit_to_main."""
+    change together. Landed as every record is (checkout.land: straight to main, retried, or through the records fold)."""
     git, docs = checkout.git, checkout.DOCS
-    for n in range(5):
-        git('fetch', '-q', 'origin', 'main', docs=docs)
-        rc, out, _ = git('show', 'origin/main:' + SET, docs=docs)
+
+    def build(ref):
+        rc, out, _ = git('show', ref + ':' + SET, docs=docs)
         cur = json.loads(out) if rc == 0 and out else {'tickets': []}
-        now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+        now = checkout.now().strftime('%Y-%m-%d %H:%M UTC')
         new = switch_files(cur, act, me, now)
-        rc, out, _ = git('show', 'origin/main:' + REL, docs=docs)
+        rc, out, _ = git('show', ref + ':' + REL, docs=docs)
         d = json.loads(out) if rc == 0 and out else {'moves': []}
         m = {'session': me, 'id': 1126, 'flow_switch': act}
         if act == 'open':
@@ -618,27 +618,8 @@ def commit_switch(act, me):
         files = {REL: json.dumps(d, indent=1, ensure_ascii=False) + '\n'}
         if new != '':
             files[SET] = json.dumps(new, indent=1) + '\n'
-        idx = tempfile.mktemp(prefix='switch-index-')
-        env = dict(os.environ, GIT_INDEX_FILE=idx)
-        try:
-            git('read-tree', 'origin/main', docs=docs, env=env)
-            for path, body in files.items():
-                _, blob, _ = git('hash-object', '-w', '--stdin', docs=docs, inp=body)
-                git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (blob, path), docs=docs, env=env)
-            _, tree, _ = git('write-tree', docs=docs, env=env)
-        finally:
-            if os.path.exists(idx):
-                os.remove(idx)
-        _, base, _ = git('rev-parse', 'origin/main', docs=docs)
-        _, c, err = git('commit-tree', tree, '-p', base, '-m', 'Queue: %s switch 1126 %s' % (me, act), docs=docs)
-        if not c:
-            raise SystemExit('Couldn\'t write the switch commit: ' + err)
-        rc, _, err = git('push', '-q', 'origin', c + ':refs/heads/main', docs=docs)
-        if rc == 0:
-            git('fetch', '-q', 'origin', 'main', docs=docs)
-            return res
-        time.sleep(1 + n * 2)
-    raise SystemExit('Main kept moving: the switch didn\'t land after 5 tries. Run it again.')
+        return res, files
+    return checkout.land(build, 'Queue: %s switch 1126 %s' % (me, act), docs)
 
 
 def commit(apply, msg, local):

@@ -1,0 +1,55 @@
+name: Records fold (the sessions' records, from the records branch into main)
+# sm-records-off-main (support move 2666; design handoffs/sm-records-off-main.md, option C; the owner's go, 2027-01-01). With
+# releases/rules.json session_hooks.records_fold on, a session's support_move.py, queue.py and checkout.py write one request file
+# to the `records` branch instead of pushing to main (tools/page-audit/records.py). This workflow reruns each request with main's
+# code and lands it on main as github-actions, one commit per move, n taken on main, the marker releases/records-folded.json
+# alongside (tools/page-audit/records_fold.py). So a "main by PR" ruleset can leave the sessions off its bypass list.
+# Only main's code runs here; a request is data (one of three tools, its arguments as a list, a clean environment, no token).
+# The push's credential is given to the push alone (FOLD_PUSH_TOKEN), never to the reruns.
+# A push made with GITHUB_TOKEN starts no workflow, so after a landing this dispatches release-send.yml (a gate move wakes it) and
+# queue-ping.yml (the site applies the moves), as support-task.yml learned in #407 r3. Their own schedules stay as the fallback.
+# One fold at a time, never cancelled; the schedule recovers a missed push. Stop it: gh workflow disable records-fold.yml, and the
+# switch off (records_fold false) sends the sessions back to main directly. Tests: tools/workflow-tests/test_records_fold.py.
+on:
+  push:
+    branches: [records]
+  workflow_dispatch:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: records-fold
+  cancel-in-progress: false
+
+jobs:
+  fold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # the fold's push to main (the push step's credential only)
+      actions: write    # the dispatches of release-send.yml and queue-ping.yml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0              # on_main() reads main's history for a request's trailer; release_send's gates read it too
+          persist-credentials: false  # the reruns hold no credential
+      - name: Fold the requests into main (main's code; each request is data)
+        id: fold
+        env:
+          FOLD_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "records-fold"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local core.hooksPath /dev/null
+          python3 tools/page-audit/records_fold.py --out "$GITHUB_OUTPUT"
+      - name: Wake release-send and the site (a GITHUB_TOKEN push starts no workflow)
+        if: steps.fold.outputs.landed != '' && steps.fold.outputs.landed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in release-send.yml queue-ping.yml; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$wf/dispatches" -f ref=main || echo "::warning::$wf wasn't dispatched; its schedule takes it"
+          done
