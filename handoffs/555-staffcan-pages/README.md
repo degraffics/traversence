@@ -1,8 +1,8 @@
 # #555 sm-staffcan-pages: build record
 
 Ticket: support #555 (key sm-staffcan-pages), move 3284, after #548 (release #957). Builder: session_01CXLi5ioW2p5F2Pf1FUpWKM (start
-move 3366, decision 3404). Built on the mirror's Sync: 2027-01-01 10:23 UTC (3d59b5d). Zip: `releases/handover/staffcan-pages-555.zip`
-(sha256 `7ab9976e47b739c46bf3a2685689f032d96f960a9e2a173a7cc8a09364c13688`). `build/` holds the zip's files; `renders/` the pages at
+move 3366, decision 3404). Built on the mirror's Sync: 2027-01-01 10:47 UTC (e11a586; 10:23 3d59b5d first, none of the zip's files changed between). Zip: `releases/handover/staffcan-pages-555.zip`
+(sha256 `bea1ffc054f2d5acd0a34788e702dfdff31b0b916af304c5628cfe47800041ee`). `build/` holds the zip's files; `renders/` the pages at
 1280 and 390.
 
 ## Live today (numbers-only reads, kept one day, not deleted)
