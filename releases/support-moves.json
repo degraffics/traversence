@@ -29172,6 +29172,16 @@
    "evidence": "Sent and merged by code (release-send): PR #3122 sq-decide-407d.zip (sha256 220c052edfd461dc4b2e6852993be5d10fe80bcfd858cd3b3ced1ff5a63cb83a): sq-decide-407d.zip is in main (ea6a8a6c7, PR #3122), run https://github.com/degraffics/traversence/actions/runs/53081397696.",
    "ticket": 407,
    "at": "2027-01-01T03:27:27Z"
+  },
+  {
+   "n": 2198,
+   "task": 1730,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st1715-270101011916 and -270101013504 (cost.json + answer .md), tools/batch/release_job.py and decisions/0184. Cause: both batch runs ended normally (stop_reason end_turn, blank=[], ~$0.005 each) with the one-line answer 'CANNOT: ...'. The job was given none of the files the build touches (tools/page-audit/json_gate.py, .github/workflows/support-task.yml, support_move.py, checkout.py), and release_job.py's SYSTEM prompt only covers PHP site files plus PHP CLI tests, not Python tools or GitHub workflows. So it is not a blank answer or a lost batch. The builder declined, and the lane counted CANNOT as 'no release'. Fix: re-run task #1715 as a tooling/CI build with support-task.yml, support_move.py and checkout.py supplied as files, or build it in a session. Separately, the Batch lane should treat a CANNOT answer as a needs-input question and not retry it blind. Duplicate check already lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates; that is for task #1729 and the PM.",
+   "actions": [],
+   "session": "st-1730-270101032513"
   }
  ]
 }
