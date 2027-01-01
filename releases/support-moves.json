@@ -35198,6 +35198,28 @@
    "evidence": "recrawl-zip-overwrite is live and byte-checked (see the Delivery line). Gates on 78f5912a: planning 2607, design 2609, Guard 2612, build 2625. Follow-up: sm-ingest-nations-guard 2613.",
    "ticket": 455,
    "at": "2027-01-01T06:54:01Z"
+  },
+  {
+   "n": 2659,
+   "task": 2284,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no new code by me; the fix is a re-run, already sent). Cause (tasks #1001, #2249, #2262): task #999's batch job answered CANNOT twice because its packet lacked files gaps 1 and 2 need; tools/batch/release_job.py's SYSTEM prompt ends with the 'CANNOT: <why>' line, so the job is right to refuse and resending the same packet fails again. Changes: none to tools/batch/release_job.py or ReleaseJob. Data change: re-run task #999 (ticket TRV-20261218-00007) with --files app/lib/SupportQueue.php app/lib/Scheduler.php app/lib/MailImap.php app/lib/Mailboxes.php and support-ticket-console.php added; this is task from #2276, and the site's release job (call rel-st2283-270101065309) started at Batch 06:53 UTC. If it answers CANNOT again, read the named missing input and split gap 1 and gap 2 into separate releases that each fit. Tests that prove it: the batch answer is a release (FILE blocks + release.json + test), not CANNOT; the generated test under tools/<area>-tests/ runs as php <test> $SITE_APP and prints ok for each check; existing tests tools/batch/test_batch_blank.py, test_batch_records.py and test_batch_ticket.py stay PASS (not re-run; no code changed). The 5 possible duplicates (TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017) are unverified; none merged. Done-when set below.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #999 (TRV-20261218-00007) re-run with the missing source files in --files, or split into per-gap releases; the batch returns a release (files, release.json, test), not CANNOT; its test passes; the release is live and verified through live-read.",
+     "cite": "task #2249 ruling; task #2276 re-run task; tools/batch/release_job.py"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2284,
+     "evidence": "Scope, files and tests named in the result; Done-when set."
+    }
+   ],
+   "session": "st-2284-270101065132"
   }
  ]
 }
