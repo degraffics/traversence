@@ -1,0 +1,28 @@
+{
+ "id": "20270101T171057Z-19cd24",
+ "session": "session_01CXLi5iFSTWa4rvRyfoa6oY",
+ "at": "2027-01-01T17:10:57Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "522",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "8467abefaea329b1a07c2f71d4eee1dcadbf1826",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5iFSTWa4rvRyfoa6oY",
+  "--note",
+  "Build gate PR #3176 head 8467abefaea329b1a07c2f71d4eee1dcadbf1826: diff is only tools/page-audit/release_send.py (sess_of -> sg.sess_id, ident uses sess_of then pm-run, builder_problem normalises builder) + 2 new tests in tools/workflow-tests/gates_test.py; nothing else changed. Matches #522 (accept cse_ and session_ forms; test added). tools/workflow-tests: head 381 passed/4 skipped vs base a6676be 379 passed/4 skipped (+2 new, none dropped; gates_test+release_send_test+test_merge_reviewed_pr 97 passed). tools/page-audit test_*.py per file: all pass except test_verifier_closed_2067.py (3 failures, identical on base; pre-existing, unrelated). Builder's cse_ gate still refused (new test). Non-blocking: gates()/tier4_missing/pm_order compare ident(m)==builder without normalising builder; safe today since handover_problems requires a session_ builder, worth normalising later."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5iFSTWa4rvRyfoa6oY"
+ },
+ "msg": "Support move: decision record (session_01CXLi5iFSTWa4rvRyfoa6oY)"
+}
