@@ -37277,6 +37277,22 @@
    "ticket": 407,
    "context_k": 110,
    "at": "2027-01-01T07:53:15Z"
+  },
+  {
+   "n": 2815,
+   "task": 2380,
+   "ticket": 371,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: four Diagnostic runs give ADR Go (already set: 0184 \u00a78, machinery-only bypass) and the same duplicate No-go (TRV-20261226-00093/94/97, TRV-20261230-00010/18), which are only similarity hits and unread here, so a duplicate close would be unsupported. Task #1478 already found the cause: the site had no step recording a ticket's answer itself, so a session (move 1023 on TRV-20261230-00012) did it by hand against 0184 \u00a78 / move 22459. Choosing cause found; the duplicate merge stays available from Related tickets.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause (task #1478, decisions/0184 \u00a78): the site has no step that records a ticket answer itself, so a session did it by hand; the fix is for the site to take that step. Possible duplicates remain mergeable from Related tickets."
+    }
+   ],
+   "session": "st-2380-270101075051"
   }
  ]
 }
