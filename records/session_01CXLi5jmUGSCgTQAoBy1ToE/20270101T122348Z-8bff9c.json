@@ -1,0 +1,22 @@
+{
+ "id": "20270101T122348Z-8bff9c",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T12:23:48Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "565",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Tier IV (CTO) ruling on the builder's suggestion for 0184 §5 (asked in the session manager's message): a System ticket's duplicate check doesn't name a ticket from another intake family. APPROVE WITH CONDITIONS. Prior Ruling Check: 2787 condition 2 says the family is code's, never a text match. The intake map's 'one ticket per finding' (#516, #524) means two System findings of different families are two findings. R0 says what code can decide, code does. So a word match across families is a false duplicate, and its No-go only feeds decide tasks a session must answer. Conditions: (1) System channel only, with both tickets' families read by SupportSettle::family (the intake map's families, else the stable id itself). A member's, staff's, Agent's or Work import's ticket keeps today's duplicate check. (2) A cross-family match isn't dropped: it's written on the thread as 'Related (another finding): TRV-…', so a person still sees it, and it doesn't make the duplicate half No-go. (3) Same-family matches keep today's behaviour, and feed 2787's code answer. (4) It's in SupportQueue::diagnose's duplicate half, by code, tested for cross-family related, same-family duplicate, and non-System unchanged, in settle_by_code.php or no_dead_ends.php. (5) Undo is reverting the release. The tick reports how many checks it made 'related' instead of No-go. The note goes into 0184 §5 with that release's tier4 Go."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
