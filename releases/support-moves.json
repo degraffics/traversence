@@ -58934,6 +58934,22 @@
     }
    ],
    "session": "st-3065-270101190352"
+  },
+  {
+   "n": 4401,
+   "task": 3369,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3360 ruled a session with the whole mirror must build this, but #3367 went to the Batch release job (rel-st3367-270101190228), which again got only SupportIntake.php and support_tick.php and said CANNOT. A rerun would fail the same way, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3367 was meant for a session with the whole mirror but was sent to the Batch release job, which lacks SupportQueue.php, ControlLog.php, the intake map and schemas. A rerun fails identically, so it needs a higher tier to route it to a real session."
+    }
+   ],
+   "session": "st-3369-270101190423"
   }
  ]
 }
