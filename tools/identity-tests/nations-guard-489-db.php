@@ -157,10 +157,10 @@ $t('Undo refused without a role, or for a role that isn\'t the Guard or an Edito
     && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'cto', '489', 'off-land', 'Ed Itor', $src), 'Privacy & 0066 Guard')
     && $pt($u) === [null, null] && $held($u)['undone_at'] === null, $pt($u));
 $t('… refused without a ticket, with a reason that isn\'t off the land or the nation opening it, without the Editor, or without a public https source',
-    $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '', 'off-land', 'Ed Itor', $src), 'ticket')
-    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'the owner asked', 'Ed Itor', $src), 'reason')
-    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', '', $src), 'Editor')
-    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', 'a phone call'), 'public source')
+    $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '', 'off-land', 'Ed Itor', $src, 'move 2822'), 'ticket')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'the owner asked', 'Ed Itor', $src, 'move 2822'), 'reason')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', '', $src, 'move 2822'), 'Editor')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', 'a phone call', 'move 2822'), 'public source')
     && $pt($u) === [null, null] && $held($u)['undone_at'] === null);
 Nations::$webTest = true; Access::actAs(null);
 [$okW, $whyW] = Nations::undoAllowed('editor');
@@ -178,14 +178,14 @@ $t('a confirmed Undo: the listing\'s point is back, the row kept and marked with
     $pt($u) === [35.74, -110.34] && $hu2['undone_at'] !== null && round((float) $hu2['lat'], 2) == 35.74
     && $r2 === ['undone_by' => 'Ed Itor (staff #7)', 'undo_ticket' => '489', 'undo_role' => 'editor', 'undo_why' => 'off-land', 'confirmed_by' => 'Ed Itor', 'undo_source' => $src], [$pt($u), $r2]);
 $t('… its line says why, who confirmed it, the ticket, and that code won\'t hold it again', strpos($line, 'off the land') !== false && strpos($line, 'Ed Itor confirmed') !== false && strpos($line, '#489') !== false && strpos($line, 'won\'t hold this point again') !== false, $line);
-$t('… twice: refused (undone already), nothing changes', $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', $src), 'undone already') && $pt($u) === [35.74, -110.34]);
+$t('… twice: refused (undone already), nothing changes', $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', $src, 'move 2822'), 'undone already') && $pt($u) === [35.74, -110.34]);
 $t('… a confirmed undo stays: the next machine write doesn\'t hold it again', Nations::guardNow($pdo, $u, 'ingest') === null && $pt($u) === [35.74, -110.34] && $heldN($u) === 1);
 SearchIndex::indexListings($pdo, [$u]);
 $t('… and search shows it as stored', $si($u) === [35.74, -110.34], $si($u));
 $v = $mk('Changed Since', 35.73, -110.33);
 Nations::guardNow($pdo, $v, Nations::WALK);
 $pdo->prepare('UPDATE entities SET latitude = 34.7, longitude = -110.6 WHERE id = ?')->execute([$v]);   // a person moved it since
-$t('… a point changed since the hold is never overwritten by Undo', $refused(fn () => Nations::undoHold($pdo, (int) $held($v)['id'], 'test', 'privacy-guard', '489', 'nation-opens', 'Ed Itor', $src), 'changed') && $pt($v) === [34.7, -110.6]);
+$t('… a point changed since the hold is never overwritten by Undo', $refused(fn () => Nations::undoHold($pdo, (int) $held($v)['id'], 'test', 'privacy-guard', '489', 'nation-opens', 'Ed Itor', $src, 'move 2822'), 'changed') && $pt($v) === [34.7, -110.6]);
 $pdo->prepare('UPDATE entities SET latitude = NULL, longitude = NULL WHERE id = ?')->execute([$v]);
 
 // r2c (Guard move 2769 (2), the session manager's addition): undoSource(WALK) is the release's rollback, never an exemption

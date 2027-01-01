@@ -9,6 +9,7 @@
 //   (e) a person's or the Census's point is never changed, even by the find's own point (unchanged, decisions/0058 §15);
 //   (f) nations' land (Privacy & 0066 Guard move 2596): a precise point on a nation's land is not kept by this path (live's
 //       write), and ListingIdentity still holds the pair there;
+//       #510: upsertEntity holds a point it writes on the land itself (Nations::guardNow), so the listing shows none there;
 //   (g) with the land shapes not loaded, no point is kept by this path (live's write).
 //   php recrawl-point.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD; loopback only): it lays its own
 //   bench first (tools/release-b-tests/schema.sql, then handoffs/339-r2/bench.sql), a fresh one each run. Fails on live's code.
@@ -30,7 +31,7 @@ $pdo->exec('CREATE TABLE IF NOT EXISTS categories (id INT PRIMARY KEY, name VARC
 $pdo->exec("INSERT IGNORE INTO categories VALUES (903, 'Food', NULL)");
 $pdo->exec('DELETE FROM zip_coordinates');
 $pdo->exec("INSERT INTO zip_coordinates (zip, latitude, longitude, city, state) VALUES ('85929', 34.1700000, -109.9800000, 'Lakeside', 'AZ'), ('86043', 35.8300000, -110.5100000, 'Second Mesa', 'AZ')");
-$pdo->exec('CREATE TABLE IF NOT EXISTS nations (id INT PRIMARY KEY)'); $pdo->exec('CREATE TABLE IF NOT EXISTS nation_decision_log (id INT PRIMARY KEY)');
+$pdo->exec('DROP TABLE IF EXISTS nations'); $pdo->exec('DROP TABLE IF EXISTS nation_held_points'); $pdo->exec('CREATE TABLE nations (id INT PRIMARY KEY, name VARCHAR(120), match_names VARCHAR(400))'); $pdo->exec("INSERT INTO nations VALUES (1, 'The Hopi Tribe', 'Hopi Reservation')"); $pdo->exec('CREATE TABLE IF NOT EXISTS nation_decision_log (id INT PRIMARY KEY)');
 $pdo->exec('CREATE TABLE IF NOT EXISTS nation_shapes (name VARCHAR(120), rings LONGTEXT, min_lat DOUBLE, max_lat DOUBLE, min_lon DOUBLE, max_lon DOUBLE)');
 $pdo->exec('DELETE FROM nation_shapes');
 $pdo->prepare('INSERT INTO nation_shapes VALUES (?, ?, 35.7, 36.0, -110.6, -110.2)')->execute(['Hopi Reservation', json_encode([[[-110.6, 35.7], [-110.2, 35.7], [-110.2, 36.0], [-110.6, 36.0], [-110.6, 35.7]]])]);
@@ -84,7 +85,9 @@ foreach (['staff', 'match'] as $i => $s) {
 $h = CrawlerIngest::upsertEntity($pdo, ['name' => 'Second Mesa Crafts', 'address' => '3 Hwy 264', 'city' => 'Second Mesa', 'state' => 'AZ', 'zip' => '86043', 'phone' => '928-555-0202', 'latitude' => 35.8000, 'longitude' => -110.4000]);
 $hid = (int) $h['entity_id'];
 CrawlerIngest::upsertEntity($pdo, ['name' => 'Second Mesa Crafts', 'address' => '3 Hwy 264', 'city' => 'Second Mesa', 'state' => 'AZ', 'zip' => '86043', 'phone' => '928-555-0202']);
-$t('(f) a precise point on a nation\'s land is not kept by a re-crawl with none: the write is live\'s (the ZIP\'s middle)', $point($hid) === [35.83, -110.51], $point($hid));
+$t('(f) a precise point on a nation\'s land is not kept by a re-crawl with none, and (#510) upsertEntity holds what it writes there: no raw point, no ZIP middle', $point($hid) === [null, null], $point($hid));
+$hn = $pdo->prepare('SELECT COUNT(*) FROM nation_held_points WHERE entity_id = ? AND source = ?'); $hn->execute([$hid, 'crawler:upsertEntity']);
+$t('(f) … both points held, each a row of its own (the find\'s and the ZIP\'s middle)', (int) $hn->fetchColumn() === 2);
 $pdo->prepare('UPDATE entities SET category_id = 903 WHERE id = ?')->execute([$hid]);   // a kind that isn't a public place: only the land holds it
 $r = ListingIdentity::resolve($pdo, ['name' => 'Second Mesa Crafts Gallery', 'zip' => '86043', 'phone' => '928-555-0202', 'address' => '3 Hwy 264']);
 $t('(f) and the identity check still holds a name inside another there (never exact)', !empty($r['hits'][0]['held']) && empty($r['exact']), $r);
