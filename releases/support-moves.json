@@ -47287,6 +47287,21 @@
    "verdict": "notpage",
    "sha": "c43ef3ef6442a0c6e688d69ef993cb0994d4c6f8a8285d008bc3cb76af44be5e",
    "at": "2027-01-01T13:25:44Z"
+  },
+  {
+   "n": 3541,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-diagnosing-late-priority (PR #3159; zip sha256 c43ef3ef matches). Diffed against the live mirror: SupportQueue.php (tick's stoppedClocks and the function) and the FAQ; php -l is clean. It carries out my 3465 exactly. An import whose Diagnostic is No-go and still carries capacity_wait = 1 (stopped before #407 r4's ran(), or reached by a path that missed it) has its clock started, safe twice through the capacity_wait = 1 guard on its UPDATE. It writes one clock line, which lastActivity leaves out, so the time allowed counts from the stop, not from now. The raise is tick()'s own, priority only, never the tier. No share of RUN_CAP, no cap change and no order change, per Jason's #399 move 1398. Its SQL needs no cursor, because each updated row leaves the set. Reach today is 3 tickets; most hit Routine's 1440-minute limit from about 19:00 UTC, so measure Diagnosing's share of the 6 places from then. Tests per the builder (late_priority 28/28); not rerun here.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-diagnosing-late-priority (PR #3159; zip sha256 c43ef3ef matches). Diffed against the live mirror: SupportQueue.php (tick's stoppedClocks and the function) and the FAQ; php -l is clean. It carries out my 3465 exactly. An import whose Diagnostic is No-go and still carries capacity_wait = 1 (stopped before #407 r4's ran(), or reached by a path that missed it) has its clock started, safe twice through the capacity_wait = 1 guard on its UPDATE. It writes one clock line, which lastActivity leaves out, so the time allowed counts from the stop, not from now. The raise is tick()'s own, priority only, never the tier. No share of RUN_CAP, no cap change and no order change, per Jason's #399 move 1398. Its SQL needs no cursor, because each updated row leaves the set. Reach today is 3 tickets; most hit Routine's 1440-minute limit from about 19:00 UTC, so measure Diagnosing's share of the 6 places from then. Tests per the builder (late_priority 28/28); not rerun here.",
+   "ticket": 567,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "c43ef3ef6442a0c6e688d69ef993cb0994d4c6f8a8285d008bc3cb76af44be5e",
+   "at": "2027-01-01T13:27:07Z"
   }
  ]
 }
