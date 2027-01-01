@@ -50065,6 +50065,23 @@
     }
    ],
    "session": "st-2992-270101151711"
+  },
+  {
+   "n": 3745,
+   "task": 2376,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, no data fix or setting). Cause: SiteShare (site/app/lib/SiteShare.php) flags every session-made 'start' record as a session move; only a Builder's own start/result/release/end is exempt (isBuild, BUILD_KINDS, move 23454). Non-builder sessions (diagnosing, planning, design roles; moves 817-2874 on the thread) still post a 'start' by hand via support_move.py (RECORD_KINDS 'start') because the site never writes it when it hands them a task. SupportRun already confirms a run's start ('Running: ... its start is confirmed', call st-N-ts) for task calls, so the fix is to make that the one start record. Changes: (1) app/lib/SupportRun.php: on the run-start confirmation, also write the ticket's 'start' record (SupportIntake::record kind=start, role=the task's owner, session=the call id) once per call, idempotent; (2) app/lib/SiteShare.php: count a start record as the site's own when its session is a call id (st-<task>-<stamp>) or a task-call start, leaving every other session move counted; (3) tools/page-audit/support_move.py: a 'start' for a session that already has a site-written start on that ticket returns 'already recorded by the site' instead of writing a second. Tests: extend tools/support-tests with test_support_run_start_record.php (run-start writes exactly one start record, twice-safe) and a SiteShare case (call-id start not flagged; hand-made session_... start still flagged; builder exemption unchanged); run the existing test_support_run_loads_queue.php and test_support_pause.php with $SITE_APP as regression. Not run here: site code is on the live mirror (degraffics/traverse-3way-sync), so the build is a release via send.py under a ticket, Tier 1 (publishes alone after BEFORE check). Duplicate list (TRV-20261226-00093/94/97, 20261230-00010/18) stays unverified; merge from Related tickets if a reviewer confirms.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the site-written ticket start: SupportRun writes the start record on run confirmation; SiteShare counts call-id starts as the site own; support_move.py start is a no-op when the site already wrote it; with tests in tools/support-tests",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2376-270101151645"
   }
  ]
 }
