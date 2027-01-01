@@ -1,0 +1,54 @@
+{
+    "id": 945,
+    "title": "A Diagnostic's No-go question gets its runner: one Project Manager decide task, typed answers, no re-handing, the clock started, and a standing catch-up for the",
+    "why": "Support #407 release 4, under the CTO's Tier IV Go with six conditions (support move 1961, on the diagnosis move 1960; 0184 §5's note of 2027-01-01, PR #3116). A Diagnostic's No-go asked the Project Manager one question that nothing ran: the watchdog skips it, no decide task was made outside Escalated, reclaim reran it once only, and an import's clock never started (178 tasks at 02:40 UTC). (1) SupportRun::handOff, after the question, makes one Project Manager decide task per stopped Diagnostic (decideStep → makeDecide → SupportQueue::addTask), started on its event through inPlace (RUN_CAP, in the queue's order) and aiHeld (the AI cap); never made again while one is open or done for it, and reclaim leaves such a Diagnostic to it. (2) Its result is refused unless it is one typed answer: a move of closed_duplicate or closed_set (each with its cite), cause_found or escalate, or no action (decideAnswerRefusal); an answer the engine refuses is the stop rule. When it is done (afterDecided, from afterDone; or at once when its answer closed or merged the ticket), the Diagnostic runs again once (its retry spent) or is withdrawn by that answer; one whose Diagnostic no longer waits is done by code (runCode). (3) A decide task that stops, or a second Diagnostic No-go after it, makes no further hand-off: the ticket escalates by §2's table (SupportQueue::apply 'escalate', escalateStop) and the Escalated watchdog asks it once. (4) block calls ran() when a Diagnostic stops, so an import's clock starts; time_exceeded still raises priority, never tier. (5) SupportSettle::decideBacklog, called by the tick before SupportRun::sweep: since the CTO's No-go (move 2057) a standing catch-up with a cursor (as release 1's 'settle' and 'work' cursors), LIMIT tickets a clock run, so a ticket busy on one pass is read on a later one; each ticket backed up once before its task is made, one decide task per stopped ticket ever (an Undo holds), each in one transaction with its tasks locked (stillFree) and its Undo line (settle_decide: withdraw the task), made only so the sweep starts them in the queue's order under the run cap; it reports the count (its count row and the tick's decide_made). The alarm's path is real: an alarm's next step ('Alarm raised…', which LIKE read as an asked question) is asked again by the watchdog after WAIT_HOURS and keeps 'the Diagnostic gave No-go', so the re-ask makes the missing decide task. (6) no_dead_ends.php gains these cases. The PM's design move 2078: the decide task's choices in plain words (its runner gets the codes, decideCodes); the ticket page shows a stopped task's question line as one short question first, the run's details behind its ▾ (SupportRun::staffWords, the raw line kept), and a decide task without its key; no release name and no record number in the lines this release writes; no '?.'. Words kept true: the question's thread line names its runner for a Diagnostic; handOff's, block's and the watchdog's headers; a new FAQ entry.",
+    "proposals": "",
+    "zip": "sq-decide-407d.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/support-ticket-console.php": {
+            "sha": "fd880d4e3cc9cc73c3ce87cbfd21163bbc99dddb6c15ac044e909ead45faaa8a",
+            "size": 136830,
+            "live_was": "f6597928ede56a560bce4424117ec181a36941abb7af6dbd578df306d2fc811f"
+        },
+        "app/ui/faq/180-work-queue/0180-support-diagnostic-no-go-answered.md": {
+            "sha": "5e1f1bac43a4425cb730c3c09703632dc46de6f292f3ab7c53310133678b7b34",
+            "size": 1779,
+            "live_was": null
+        },
+        "app/lib/SupportSettle.php": {
+            "sha": "2528e1ccceabc86a9b308c9de79ebec16880ff5f8001349ff7de532b01a6396d",
+            "size": 58846,
+            "live_was": "06c0d99dc4287d71a7c89922efadd0f9aca7c55db6e813b65fc0daf28970f4eb"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "67a749a7e189cf5a0f3b77fce178419129421eb65d6938ddd21e0866f9a59d37",
+            "size": 295271,
+            "live_was": "cb9b1d4157d4d42f07fb8c1609da946b2a1fbe3860ec9007c7585898110c8bbc"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "284c2afe328ff41bf4999dab184f56986f7124158a9769d54853d783c969c03b",
+            "size": 273857,
+            "live_was": "cd7cb9f6bb64536f87038e0f15fd71684099a05ac195ce876844aafd2bd83f79"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T03:27:30+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-decide-407d.zip: 5 files."
+        }
+    ]
+}
