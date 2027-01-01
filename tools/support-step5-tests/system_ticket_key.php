@@ -1,5 +1,5 @@
 <?php
-// sm-system-ticket-key (#516; the CTO's diagnosis, support move 2779 (3)): System tickets are keyed by what they are about (the release job's
+// sm-system-ticket-key (#516; the CTO's diagnosis, support move 2779 (3); section 6: sm-system-key-2, #524): System tickets are keyed by what they are about (the release job's
 // ticket), never by the call, so repeats fold into one open ticket with a count and the latest call; today's per-call tickets fold once into the
 // oldest of each family through SupportQueue::merge, with its Undo. Real classes on MariaDB.
 //   MYSQL_TEST_DSN=… php system_ticket_key.php <site root>/app
@@ -102,6 +102,40 @@ $s = $seen($a[0]);
 $ok('5: past the window a new count line carries the running count', count($s) === 2 && (json_decode((string) $s[1]['evidence'], true)['repeat'] ?? 0) === $was + 1 && $was > 0, $s);
 $tick = (string) file_get_contents($app . '/scripts/support_tick.php');
 $ok('5: the support clock runs the fold', str_contains($tick, 'SupportIntake::foldSystemDuplicates($pdo)'));
+
+// ---- 6. sm-system-key-2 (the CTO's 2888, R&Q's 2893): BUSY_SQL inside the lock, the fold's name, an always-refused merge backs off -------------
+$src = (string) file_get_contents($app . '/lib/SupportIntake.php');
+$fold = (string) substr($src, (int) strpos($src, 'function foldSystemDuplicates'), 6000);
+$ok('6 (1): the re-check inside the merge locks the member\'s tasks and reads each by SupportSettle::BUSY_SQL itself, not a copy of its test',
+    (bool) preg_match('/\'SELECT \' \. \$busySql \. \' AS busy FROM support_tasks t WHERE t\.ticket_id = \? FOR UPDATE\'/', $fold) && !str_contains($fold, "=== 'Running'") && !preg_match("/status\s*=\s*'Running'/", $fold));
+$ok('6 (2): the fold is named for what it does (a sweep, safe twice): no foldSystemOnce, and the clock calls foldSystemDuplicates',
+    !method_exists('SupportIntake', 'foldSystemOnce') && !str_contains($src, 'foldSystemOnce') && !str_contains($tick, 'foldSystemOnce') && str_contains($tick, 'foldSystemDuplicates'));
+foreach (['support_tickets', 'support_ticket_seq', 'support_tasks', 'support_thread', 'support_ticket_links'] as $t) $pdo->exec('DROP TABLE IF EXISTS ' . $t);
+SupportQueue::reset(); SupportQueue::ensure($pdo); ControlLog::ensure($pdo); $pdo->exec("DELETE FROM control_log WHERE proc = 'support intake'");
+$k1 = $old('release-job-21-rel-k1', 'A Batch release job was not sent (ticket #21)');
+$m1 = $old('release-job-21-rel-k2', 'A Batch release job was not sent (ticket #21)');
+$child = $old('support-batch-21', 'Another alarm');
+$pdo->exec("UPDATE support_tasks SET status = 'Done'");   // nothing busy: only the merge's own rule refuses
+SupportQueue::merge($pdo, $child, $m1, 'Release & QA', '', 'a person merged it here');   // the member now has a ticket merged into it: merge refuses it, every time
+$tries = 0; SupportIntake::$foldHook = function () use (&$tries) { $tries++; };
+$lines = fn (): int => (int) $pdo->query('SELECT COUNT(*) FROM support_thread')->fetchColumn();
+$logs = fn (): int => (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE proc = 'support intake'")->fetchColumn();
+$said = function (int $id) use ($pdo): array { $q = $pdo->prepare("SELECT body, evidence FROM support_thread WHERE ticket_id = ? AND body LIKE 'Not folded into %' ORDER BY id"); $q->execute([$id]); return $q->fetchAll(PDO::FETCH_ASSOC); };
+$r6 = SupportIntake::foldSystemDuplicates($pdo);
+$s6 = $said($m1);
+$ok('6 (3): a refused merge is said once on the refused ticket, in plain words: the reason, the kept ticket, and that the clock waits for a change',
+    $row($m1)['merged_into'] === null && count($s6) === 1 && str_contains((string) $s6[0]['body'], $row($k1)['ticket_no']) && str_contains((string) $s6[0]['body'], 'has tickets merged into it')
+    && str_contains((string) $s6[0]['body'], 'won\'t try again until') && (json_decode((string) $s6[0]['evidence'], true)['state'] ?? '') !== '' && isset($r6['failed'][$row($m1)['ticket_no']]), [$r6, $s6]);
+$ok('6 (3): and one No-go for it', $logs() === 1, $logs());
+$l0 = $lines(); $g0 = $logs(); $t0 = $tries; $q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ?'); $q->execute([$k1]); $kl0 = (int) $q->fetchColumn();
+for ($i = 0; $i < 3; $i++) $r7 = SupportIntake::foldSystemDuplicates($pdo);
+$q->execute([$k1]);
+$ok('6 (3): three more clock runs with nothing changed: no merge tried, no line on either ticket, no No-go; reported as backed off',
+    $tries === $t0 && $lines() === $l0 && $logs() === $g0 && (int) $q->fetchColumn() === $kl0 && ($r7['skipped'][$row($m1)['ticket_no']] ?? '') === 'refused before, nothing changed since' && $r7['failed'] === [], [$tries - $t0, $lines() - $l0, $logs() - $g0, $r7]);
+SupportQueue::unmerge($pdo, $child, 'Release & QA', '', 'it belongs on its own');   // something changes: the ticket merged into the member is restored
+$r8 = SupportIntake::foldSystemDuplicates($pdo);
+$ok('6 (3): once something changes, the next run tries again and the merge goes through', (int) $row($m1)['merged_into'] === $k1 && $r8['merged'] === 1 && $tries === $t0 + 1 && count($said($m1)) === 1, $r8);
+SupportIntake::$foldHook = null;
 
 echo "\n" . ($n - $fails) . ' of ' . $n . " pass\n";
 exit($fails ? 1 : 0);
