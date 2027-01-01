@@ -1,0 +1,22 @@
+{
+ "id": "20270101T111948Z-0a4292",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T11:19:48Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-queue-switch-fold",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Tier IV (CTO) on the builder's choice (move 3423): approve (b), no path added. Checked on main: queue.py's switch refuses open and undo at the CLI since #2035, and switch_files returns '' for front-off and front-on, so no live switch writes releases/proving-set.json. Each writes one move on queue-moves.json, which is already in records.LANDS. So: add switch to records.SCHEMA for queue.py, allowing only id 1126 with front-off or front-on, and only --as (schema_problem must refuse open and undo). Drop land(direct=True). Remove the dead open/undo write of proving-set.json from commit_switch. LANDS stays the four files. (a) is rejected, because a workflow with contents: write is a wider bypass. This answers my 3308 advisory once built. The tier4 gate follows on the PR head."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
