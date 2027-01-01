@@ -51628,6 +51628,16 @@
    "verdict": "go",
    "sha": "9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea",
    "at": "2027-01-01T16:03:17Z"
+  },
+  {
+   "n": 3860,
+   "task": 2157,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from research/ai-results/site-build-rel-st2136-270101060706/ (answer: 'CANNOT: the plans name files I was not given: SupportQueue.php, QueueTruth.php, scripts/support_tick.php, migration conventions'; 32k tokens in, only SupportIntake.php and the intake map were sent) and SupportRun::toBuildJob (handoffs/2525-release/build/app/lib/SupportRun.php ~L808-830). It collects live files only by regex '(app|website|trvgo)/...' over the DONE tasks' evidence and named handoffs, never over the build task's own text (#2136 lists its files there), and the regex misses scripts/ and tools/ paths (scripts/support_tick.php) and any app/migrations example. So the job is packet-starved, not the task wrong. Not a duplicate: TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 (support-moves.json) are 'no FILE block' faults on ReleaseWatch tasks, a different cause; do not merge. Fix (machinery, for the builder): in toBuildJob also scan $t['task'] for paths, widen the regex to scripts/ and tools/, and add one app/migrations file as conventions; then re-run #2136. Tier I, no Jason.",
+   "actions": [],
+   "session": "st-2157-270101160034"
   }
  ]
 }
