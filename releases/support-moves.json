@@ -40036,6 +40036,22 @@
    "run": "53115402532",
    "evidence": "Actions run 53115402532 started (call st-2340-270101085004)",
    "session": "st-2340-270101085004"
+  },
+  {
+   "n": 3015,
+   "task": 2340,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: Diagnostic run 3 repeats runs 1-2: ADR check open (0184 only names the queue, sets nothing on this fault); duplicate check gives five similarity matches, none proven to be task #1211's job. Task #2333 already ruled: not a duplicate, machinery fault in the Batch lane (build job batch ended with no release twice), fix task queued for Operations & Reconciliation Manager. Re-escalating or re-running would repeat the same No-go, so the ticket moves on to that fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Fault located to the Batch lane (tools/batch/release_job.py, ReleaseJob): build job for task #1211 ended with no release twice. Not closed as duplicate (unproven). The exact empty-result reason is the open fix task for Operations & Reconciliation Manager, per ruling of task #2333."
+    }
+   ],
+   "session": "st-2340-270101085004"
   }
  ]
 }
