@@ -45,9 +45,13 @@ jobs:
           fetch-depth: 2
       - name: Which delivery just went live with Support files
         id: which
+        env:   # input and event values through env, never pasted into the script (#2067; sm-workflow-env-inject)
+          ZIPS_IN: ${{ inputs.zips }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
-          if [ -n "${{ inputs.zips }}" ]; then echo "${{ inputs.zips }}" | tr ',' '\n' | sed 's/^/SUPPORT /' | tee out.txt
-          else python3 tools/page-audit/support_live.py "${{ github.event.before }}" "${{ github.sha }}" | tee out.txt; fi
+          if [ -n "$ZIPS_IN" ]; then printf '%s\n' "$ZIPS_IN" | tr ',' '\n' | sed 's/^/SUPPORT /' | tee out.txt
+          else python3 tools/page-audit/support_live.py "$BEFORE" "$AFTER" | tee out.txt; fi
           echo "go=$(grep -c '^SUPPORT ' out.txt || true)" >> "$GITHUB_OUTPUT"
           echo "zips=$(grep '^SUPPORT ' out.txt | awk '{print $2}' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       - name: Start the Support read
@@ -59,9 +63,11 @@ jobs:
         if: steps.which.outputs.go != '0'
         env:
           GH_TOKEN: ${{ github.token }}
+          ZIPS: ${{ steps.which.outputs.zips }}   # through env, never pasted into the script (#2067; sm-workflow-env-inject)
         run: |
           git config user.name "support-live-read"; git config user.email "support-live-read@users.noreply.github.com"
-          python3 tools/page-audit/support_verify.py run ${{ steps.which.outputs.zips }} --record
+          read -ra zips <<< "$ZIPS"   # space-separated zip names, one argument each
+          python3 tools/page-audit/support_verify.py run "${zips[@]}" --record
 
   # #2263 B2: one support ticket's Verify by code. Reads only (the live read signs in as the test Executive); the one write is its result move
   # on main (releases/support-moves.json), which the site applies on the push's ping. The tests run on the live mirror and a local MariaDB, never live data.
