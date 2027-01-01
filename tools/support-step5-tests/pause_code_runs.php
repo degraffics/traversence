@@ -54,7 +54,7 @@ try {
     $ok('codeReady runs the held backlog\'s code checks (the needs-mapping one is a session\'s, never selected)', $nr === 1 && $task($b2)['status'] === 'Done' && $task($mapped)['status'] === 'Queued' && $st($b) === 'Diagnosing', [$nr, $task($b2), $task($mapped), $st($b)]);
     $ok('codeReady leaves a task code already tried, and never starts a run', $task($sess)['next_step'] === $before && $task($sess)['status'] === 'Queued' && $sent === [], [$task($sess), $sent]);
     $ok('a second sweep finds nothing new (no loop)', $R::codeReady($pdo) === 0);
-    $ok('the sweep itself counts it in (sweep → codeReady)', preg_match('/function sweep\(PDO \$pdo, int \$limit = 50\): int\s*\{[^}]*?\+ self::codeReady\(\$pdo\)/s', (string) file_get_contents($app . '/lib/SupportRun.php')) === 1);   // sm-sweep-starve: sweep's own sum, whatever its startReady passes
+    $ok('the sweep itself counts it in (sweep → codeReady)', preg_match('/function sweep\(PDO \$pdo, int \$limit = 50\): int\s*\{(?:(?!\n    (?:public |private |protected )?(?:static )?function ).)*?\+ self::codeReady\(\$pdo\)/s', (string) file_get_contents($app . '/lib/SupportRun.php')) === 1);   // sm-sweep-starve: sweep's own sum, whatever its startReady passes; read to the next function, not the first '}' (sm-queue-six-tickets: the sweep's backstop has its own braces)
 
     // 3. a full stop (an empty list) holds everything, code's checks included
     $put(['why' => 'test full stop', 'since' => '2026-12-23T15:40:00Z']);

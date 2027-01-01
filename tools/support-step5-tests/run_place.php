@@ -335,7 +335,7 @@ try {
     // the words stay true
     $ok('the comment names the test that exists (no stop_rule.php)', strpos($src, 'stop_rule.php') === false);
     $faq = $app . '/ui/faq/180-work-queue/0115-support-queue-six-at-once.md';
-    $ok('the FAQ entry says tickets are worked 6 at once, start to finish', is_file($faq) && strpos((string) file_get_contents($faq), 'How many support tickets are worked at once, and why is mine "in line for a free place"?') !== false);
+    $ok('the FAQ entry says tickets are worked 6 at once, start to finish', is_file($faq) && strpos((string) file_get_contents($faq), 'the support queue works 6 tickets at once, each from start to finish, one paid task of each at a time.') !== false);   // the heading kept as live has it (R16: no drop of its question, faq.php# anchors)
 } catch (Throwable $x) { $ok('no exception in the words stay true', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
 finally {
     if (property_exists($R, 'sweepSeam')) $R::$sweepSeam = null; if (property_exists($S, 'placeSeam')) $S::$placeSeam = null; $S::$follow = true; putenv('ANTHROPIC_API_KEY');

@@ -113,7 +113,9 @@ try {
     foreach (['event', 'clock', 'clock'] as $k) $ps[] = popen(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . escapeshellarg($app) . ' send ' . $at . ' ' . $k . ' ' . escapeshellarg($f) . ' 2>&1', 'r');
     $res = []; foreach ($ps as $p) { $res[] = trim((string) stream_get_contents($p)); pclose($p); }
     $was = array_map('intval', file($f, FILE_IGNORE_NEW_LINES)); unlink($f); sort($was); $want = array_map('intval', $pdo->query("SELECT id FROM support_tasks WHERE ticket_id = $b ORDER BY id")->fetchAll(PDO::FETCH_COLUMN));
-    $ok('the event and two clock runs at once: each ready task is sent once', $was === $want && count($want) === 4, [$was, $want, $res]);
+    if (class_exists('SupportRun') && method_exists('SupportRun', 'placesHeld'))   // sm-queue-six-tickets (#407 move 4747 §2.5): a ticket holding its place runs one paid task at a time
+        $ok('the event and two clock runs at once: the ticket\'s first ready task is sent once, its other three wait for it (one paid task at a time)', $was === [$want[0]] && count($want) === 4 && (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $b AND status = 'Queued' AND call_id = ''")->fetchColumn() === 3, [$was, $want, $res]);
+    else $ok('the event and two clock runs at once: each ready task is sent once', $was === $want && count($want) === 4, [$was, $want, $res]);
     // every lane goes through that one lock (a build job is paid for)
     $pdo->exec("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, call_id, next_step) VALUES ($b, UTC_TIMESTAMP(), 'Build it', 'build', 'Builder', 'Queued', '', '')"); $tb = (int) $pdo->lastInsertId();
     $other = $con(); $name = $other->query("SELECT CONCAT('tv-st-', LEFT(MD5(DATABASE()), 12), '-', $tb)")->fetchColumn(); $other->query("SELECT GET_LOCK('$name', 0)")->fetchColumn();

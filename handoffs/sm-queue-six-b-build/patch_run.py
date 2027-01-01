@@ -134,6 +134,10 @@ new_in = r'''    /**
                 }
                 return $start();
             }
+            if ((string) ($ticket['status'] ?? '') === 'Escalated' && stripos((string) $t['task'], 'Answer the escalation') !== 0) {   // builder 2: the line holds an Escalated ticket only for its answer (move 4929); say so, never "the tickets before it"
+                self::holdAs($pdo, $t, 'Queued: its ticket is Escalated, so it holds no place: this task runs by itself once the escalation is answered (the ticket\'s "Answer the escalation" task goes first; support #407, moves 4747, 4929).');
+                return 'waits for its escalation\'s answer';
+            }
             if ($lock === '0') {
                 self::holdAs($pdo, $t, self::PLACE . ': ' . self::RUN_CAP . ' tickets are worked at once and another start holds the count now; it starts by itself, in the queue\'s order, as soon as a place is free (support #407, move 4747).');
                 return 'in line: another start holds the count';
@@ -197,7 +201,7 @@ new_in = r'''    /**
         return "t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND t.next_step NOT LIKE " . $pdo->quote(self::AI_HELD . '%')
             . ($paused ? ' AND t.next_step NOT LIKE ' . $pdo->quote('%' . self::CODE_TRIED . '%') : '')
             . " AND t.next_step NOT LIKE 'Queued: a test ticket%'"
-            . " AND NOT (t.action = 'diagnose' AND (t.task LIKE 'ADR check%' OR t.task LIKE 'ADR and duplicate check%' OR (t.task LIKE 'Confirm category%' AND (t.task NOT LIKE '%needs mapping%' OR k.legacy_task_id > 0))))";
+            . " AND NOT (t.action = 'diagnose' AND (t.task LIKE 'ADR check%' OR t.task LIKE 'ADR and duplicate check%' OR (t.task LIKE 'Confirm category%' AND (t.task NOT LIKE '%needs mapping%' OR COALESCE(k.legacy_task_id, 0) > 0))))";   // COALESCE: a new ticket's legacy_task_id is NULL, and NOT (… NULL) would leave its flagged Confirm out of the line (r5h)
     }
 
     /** sm-queue-six-tickets: the line's SQL (nextInLine's predicate), its tickets in the queue's order. */
@@ -345,6 +349,15 @@ rep("""        if ($flight > 0 && self::flightNow($pdo) < $flight) self::freed($
 
 # L. the comment names the test that exists
 rep("tools/support-step5-tests/no_dead_ends.php and stop_rule.php check every state's exit.", "tools/support-step5-tests/no_dead_ends.php checks every state's exit.")
+
+# founder_wait (builder 2, session_01CXLi5jxjSAwxtmy4CVDxmN): one paid task at a time: Jason's own answer to a task is never closed by another's result
+rep("""        $esc = stripos((string) $t['task'], 'Answer the escalation') === 0;   // the ticket's open question; any other decide task: only the stopped task its words name
+        return self::answerOf(""", """        $esc = stripos((string) $t['task'], 'Answer the escalation') === 0;   // the ticket's open question; any other decide task: only the stopped task its words name
+        // sm-queue-six-tickets (#407 move 4747 §2.5; founder_wait): one paid task at a time means a brief's task Jason answered can come after another
+        // decide task's result; his own answer to this task, still counting, is its own to run with his words, never closed by another's
+        $own = self::ownRulings($pdo, (int) $t['ticket_id']);
+        foreach ($own as $x) if ($x['brief'] === (int) $t['id'] && self::rulingCounts($pdo, (int) $t['ticket_id'], $own, $x)) return null;
+        return self::answerOf(""")
 
 open(p, 'w', encoding='utf-8').write(s)
 print('ok')

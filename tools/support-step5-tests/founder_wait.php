@@ -147,8 +147,18 @@ try {
     $ask($id, $b, 'and the third draft?'); $ok('asked again: his older answer no longer counts, and the ticket waits for both', $is($id) === 'Pending · founder' && count($S::openBriefs($pdo, $id)) === 2 && strpos($packetOf($b), 'leave them out') === false, [$is($id), $packetOf($b)]);
     $rule($id, 'Yes to both', $a); $rule($id, 'Yes to the third', $b); $ok('both answered: both named', $S::waitingOn($pdo, $tk($id)) === 'Waiting on: tasks #' . $a . ' and #' . $b . ', which run with Jason\'s words when this ticket\'s turn comes.', $S::waitingOn($pdo, $tk($id)));
     $save('all-answered-staff', $h = $page($id, 'staff')); $ok('staff\'s form then says he has already ruled', strpos($text($h), 'Jason has already recorded his ruling on his own login. What you record here is kept with your name on it: it isn\'t his approval.') !== false);
-    $pause(null); $R::sweep($pdo); $ok('with the turn, both tasks are sent', in_array($a, $sent, true) && in_array($b, $sent, true), $sent);
-    $R::applyResult($pdo, ['task' => $a, 'outcome' => 'done', 'evidence' => 'Approved by his ruling'], 'CEO'); $R::applyResult($pdo, ['task' => $b, 'outcome' => 'done', 'evidence' => 'Decided: it goes on'], 'CEO');
+    $pause(null); $R::sweep($pdo);
+    if (method_exists($R, 'placesHeld')) {   // sm-queue-six-tickets (#407 move 4747 §2.5, move 4929): a ticket holding its place runs one paid task at a time; an Escalated one runs its "Answer the escalation" task first
+        [$p1, $p2] = in_array($b, $sent, true) ? [$b, $a] : [$a, $b];
+        $ok('with the turn, one answered brief\'s task is sent (the escalation\'s answer first, while Escalated); the other waits for it', in_array($p1, $sent, true) && !in_array($p2, $sent, true) && (string) $k($p2)['call_id'] === '' && preg_match('/^Queued: (waits for its ticket\'s task #' . $p1 . '|its ticket is Escalated)/', (string) $k($p2)['next_step']) === 1, [$sent, $k($p2)['next_step']]);
+        $R::applyResult($pdo, ['task' => $p1, 'outcome' => 'done', 'evidence' => $p1 === $a ? 'Approved by his ruling' : 'Decided: it goes on'], 'CEO');
+        $ok('...and the first one\'s end sends the second on that event (R38), with his words: his own answer to it is never closed by the first\'s result', in_array($p2, $sent, true) && strpos($packetOf($p2), $p2 === $b ? 'Yes to the third' : 'Yes to both') !== false, [$sent, $k($p2)]);
+        $R::applyResult($pdo, ['task' => $p2, 'outcome' => 'done', 'evidence' => $p2 === $a ? 'Approved by his ruling' : 'Decided: it goes on'], 'CEO');
+    } else {
+        $ok('with the turn, both tasks are sent', in_array($a, $sent, true) && in_array($b, $sent, true), $sent);
+        $R::applyResult($pdo, ['task' => $a, 'outcome' => 'done', 'evidence' => 'Approved by his ruling'], 'CEO');
+        $R::applyResult($pdo, ['task' => $b, 'outcome' => 'done', 'evidence' => 'Decided: it goes on'], 'CEO');
+    }
     $ok('the briefs\' own runs finish them, and the ticket goes on from its phase', $k($b)['status'] === 'Done' && !in_array($is($id), ['Escalated', 'Pending · founder'], true), $is($id));
 
     // ---- 5. a Tier V question ----------------------------------------------------------------------------------------------------------------

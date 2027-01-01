@@ -65,10 +65,13 @@ try {
     $ok('a run ends: the first in line is sent on that event', in_array($line[1], $sent, true) && count($sent) === 7 && $R::inFlight($pdo) === 6, [$sent, $R::inFlight($pdo)]);
 
     // places free at the sweep (a finish event missed): the first in line still take them first, then the rest of the 50 goes to other work
-    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW() WHERE id IN (" . $run[2] . ',' . $run[3] . ")");   // two places free, no event
+    $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW() WHERE id IN (" . $run[2] . ',' . $run[3] . ")");   // two runs end, no event
+    // sm-queue-six-tickets (#407 move 4747 §1, §3): the places are tickets, so two free places are two holders whose release call was missed:
+    // nothing running, held past HOLD_IDLE_MIN; the sweep's backstop frees them and the first in line take them (no finish event needed)
+    if (method_exists($R, 'placesHeld')) $pdo->exec("UPDATE support_tickets SET run_place = '" . gmdate('Y-m-d H:i:s', time() - ($R::HOLD_IDLE_MIN + 1) * 60) . "' WHERE id IN (" . $rt[2] . ',' . $rt[3] . ")");
     $more = $add($ct[4], 'ADR and duplicate check (Diagnose steps 1-2)');
     $R::sweep($pdo);
-    $ok('with two places free the sweep fills them with the next two in line, in order', in_array($line[2], $sent, true) && in_array($line[3], $sent, true) && count($sent) === 9 && $R::inFlight($pdo) === 6, [$sent, $R::inFlight($pdo)]);
+    $ok('with two places free the sweep fills them with the next two in line, in order', in_array($line[2], $sent, true) && in_array($line[3], $sent, true) && count($sent) === 9 && $R::inFlight($pdo) === 6 && (!method_exists($R, 'placesHeld') || $R::placesHeld($pdo) === 6), [$sent, $R::inFlight($pdo)]);
     $ok('...and still runs the code task behind the line', $task($more)['status'] === 'Done', $task($more));
 
     // a test ticket's task is left out of the sweep outside the tests (it starts nothing on the site)

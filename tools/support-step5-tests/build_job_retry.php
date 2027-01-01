@@ -105,13 +105,18 @@ $R::lostBuilds($pdo);
 $ok('5. a repeat (a re-run failing again) opens no second machinery ticket, and no second thread line', $mach() === 1 && $lines('The build job failed twice:%') === 1 && $st()['status'] === 'No-go', [$mach(), $st()]);
 
 // 6. a refusal by ReleaseJob of a rel-st call: no per-call ticket; retried once; the second opens nothing new for the same task
+// sm-queue-six-tickets (#407 move 4747 §2.5): a ticket holding its place runs one paid task at a time, so the stop's decide task (its runner, sent) is
+// answered before its task runs again, as a real re-run comes from that answer; a re-run while it is still at work waits for it, never a second run
+// (and an Escalated ticket is in line only for its escalation's answer, move 4929: the answer brings it back to its phase before the re-run)
+$answered = function () use ($pdo, $id, $tid) { $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = UTC_TIMESTAMP(), evidence = 'Run it again (the Project Manager, test)' WHERE ticket_id = $id AND id <> $tid AND action = 'decide' AND status IN ('Queued', 'Running')"); $pdo->exec("UPDATE support_tickets SET status = IF(COALESCE(resume_status, '') <> '', resume_status, 'Resolving') WHERE id = $id AND status = 'Escalated'"); };
+$answered();
 $pdo->exec("UPDATE support_tasks SET status = 'Running', tries = 0 WHERE id = $tid"); $c6 = $put(5, 'done', 0); BatchRun::$sent = []; $saved = [];
 $before = (int) $pdo->query("SELECT COUNT(*) FROM support_tickets")->fetchColumn();
 $line = ReleaseJob::send($pdo, 2266, $c6, "no blocks at all");
 $ok('6. a refused rel-st answer opens no per-call ticket and is re-sent once', (int) $pdo->query("SELECT COUNT(*) FROM support_tickets")->fetchColumn() === $before && count(BatchRun::$sent) === 1 && $st()['status'] === 'Running' && (int) $st()['tries'] === 1, [$line, $st()]);
 $c6b = $st()['call_id']; ReleaseJob::send($pdo, 2266, $c6b, "no blocks at all");
 $ok('6. its second refusal stops the task and finds the open machinery ticket (none new)', $st()['status'] === 'No-go' && $mach() === 1 && (int) $pdo->query("SELECT COUNT(*) FROM support_tickets")->fetchColumn() === $before, $st());
-$pdo->exec("UPDATE support_tasks SET status = 'Queued', tries = 0, call_id = '' WHERE id = $tid"); BatchRun::$sent = []; BatchRun::$refuse = 'Claude said: HTTP 400 invalid request';
+$answered(); $pdo->exec("UPDATE support_tasks SET status = 'Queued', tries = 0, call_id = '' WHERE id = $tid"); BatchRun::$sent = []; BatchRun::$refuse = 'Claude said: HTTP 400 invalid request';
 $r = $R::onTask($pdo, $tid); BatchRun::$refuse = '';
 $ok('6. a submit that fails goes the same way: tried once more at once (two submits), then stopped, and the open machinery ticket is found, none new', count(BatchRun::$sent) === 2 && $st()['status'] === 'No-go' && $mach() === 1 && $lines('No-go: the build job rel-st' . $tid . '-% was not sent (Claude said: HTTP 400%') === 2, [$r, $st(), BatchRun::$sent]);
 

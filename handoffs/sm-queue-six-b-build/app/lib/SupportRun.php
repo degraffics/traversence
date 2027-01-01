@@ -725,6 +725,9 @@ final class SupportRun
     {
         SupportQueue::ensure($pdo);
         $skip = $notInLine ? ' AND t.next_step NOT LIKE ' . $pdo->quote(self::PLACE . '%') . (getenv('TV_TEST') !== '1' && self::testCol($pdo) ? ' AND k.is_test = 0' : '') : '';
+        // builder 2 (r5f, the sm-sweep-starve rule for the new hold): a holder's task whose sibling is at work starts on that sibling's end (freed's holders
+        // pass), so no pass spends its $limit on it; an Alert or a ticket with no place is never held this way
+        $skip .= ' AND NOT (k.run_place IS NOT NULL AND EXISTS (SELECT 1 FROM support_tasks w WHERE w.ticket_id = k.id AND w.id <> t.id AND ' . self::holdsWorkSql($pdo, 'w') . '))';
         $ids = $pdo->query("SELECT t.id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND k.status <> 'Closed' AND k.merged_into IS NULL" . $skip . ($holders ? ' AND k.run_place IS NOT NULL' : '') . self::pauseSql('k.id', $pdo) . ($ticket > 0 ? ' AND k.id = ' . $ticket : '') . " ORDER BY k.run_place IS NULL, k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT " . (int) $limit)->fetchAll(PDO::FETCH_COLUMN);
         $n = 0;
         foreach ($ids as $id) { if ($untilFull && !$holders && self::placesHeld($pdo) >= self::cap()) break; self::onTask($pdo, (int) $id); $n++; }
@@ -816,6 +819,10 @@ final class SupportRun
                 }
                 return $start();
             }
+            if ((string) ($ticket['status'] ?? '') === 'Escalated' && stripos((string) $t['task'], 'Answer the escalation') !== 0) {   // builder 2: the line holds an Escalated ticket only for its answer (move 4929); say so, never "the tickets before it"
+                self::holdAs($pdo, $t, 'Queued: its ticket is Escalated, so it holds no place: this task runs by itself once the escalation is answered (the ticket\'s "Answer the escalation" task goes first; support #407, moves 4747, 4929).');
+                return 'waits for its escalation\'s answer';
+            }
             if ($lock === '0') {
                 self::holdAs($pdo, $t, self::PLACE . ': ' . self::RUN_CAP . ' tickets are worked at once and another start holds the count now; it starts by itself, in the queue\'s order, as soon as a place is free (support #407, move 4747).');
                 return 'in line: another start holds the count';
@@ -857,9 +864,9 @@ final class SupportRun
     }
 
     /** sm-queue-six-tickets (#407 move 4747 §2): a task of the ticket's own at work: inFlight's terms for one ticket (a build confirmed at Batch is not, #574). */
-    private static function holdsWorkSql(PDO $pdo): string
+    private static function holdsWorkSql(PDO $pdo, string $t = 't'): string
     {
-        return "((t.status = 'Running' AND t.call_id <> '' AND t.call_id NOT LIKE 'rel-st%') OR (t.status = 'Queued' AND t.call_id <> '' AND t.call_id NOT LIKE 'rel-st%' AND t.next_step LIKE " . $pdo->quote(self::SENT . '%') . ") OR (t.status = 'Queued' AND t.call_id LIKE 'rel-st%'))";
+        return "(($t.status = 'Running' AND $t.call_id <> '' AND $t.call_id NOT LIKE 'rel-st%') OR ($t.status = 'Queued' AND $t.call_id <> '' AND $t.call_id NOT LIKE 'rel-st%' AND $t.next_step LIKE " . $pdo->quote(self::SENT . '%') . ") OR ($t.status = 'Queued' AND $t.call_id LIKE 'rel-st%'))";
     }
 
     /** sm-queue-six-tickets: the id of another of the ticket's tasks at work (holdsWorkSql), else 0. */
@@ -886,7 +893,7 @@ final class SupportRun
         return "t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %'" . $ai
             . ($paused ? ' AND t.next_step NOT LIKE ' . $pdo->quote('%' . self::CODE_TRIED . '%') : '')
             . " AND t.next_step NOT LIKE 'Queued: a test ticket%'"
-            . " AND NOT (t.action = 'diagnose' AND (t.task LIKE 'ADR check%' OR t.task LIKE 'ADR and duplicate check%' OR (t.task LIKE 'Confirm category%' AND (t.task NOT LIKE '%needs mapping%' OR k.legacy_task_id > 0))))";
+            . " AND NOT (t.action = 'diagnose' AND (t.task LIKE 'ADR check%' OR t.task LIKE 'ADR and duplicate check%' OR (t.task LIKE 'Confirm category%' AND (t.task NOT LIKE '%needs mapping%' OR COALESCE(k.legacy_task_id, 0) > 0))))";   // COALESCE: a new ticket's legacy_task_id is NULL, and NOT (… NULL) would leave its flagged Confirm out of the line (r5h)
     }
 
     /** sm-queue-six-tickets: the line's SQL (nextInLine's predicate), its tickets in the queue's order. */
@@ -1625,6 +1632,10 @@ final class SupportRun
     {
         if ((string) $t['action'] !== 'decide') return null;
         $esc = stripos((string) $t['task'], 'Answer the escalation') === 0;   // the ticket's open question; any other decide task: only the stopped task its words name
+        // sm-queue-six-tickets (#407 move 4747 §2.5; founder_wait): one paid task at a time means a brief's task Jason answered can come after another
+        // decide task's result; his own answer to this task, still counting, is its own to run with his words, never closed by another's
+        $own = self::ownRulings($pdo, (int) $t['ticket_id']);
+        foreach ($own as $x) if ($x['brief'] === (int) $t['id'] && self::rulingCounts($pdo, (int) $t['ticket_id'], $own, $x)) return null;
         return self::answerOf($pdo, (int) $t['ticket_id'], (int) $t['id'], (string) $t['task'] . ' ' . (string) $t['next_step'], $esc);
     }
 
