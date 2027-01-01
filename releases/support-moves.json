@@ -37931,6 +37931,23 @@
    "evidence": "Not compared. The words of place_guides town:198 and town:80 are live data in /admin/explore/place_guides; this job has no live access. Checked: support-packet.json and the repo (town:198 appears only in releases/support-moves.json, no guide text); the test MariaDB (lv_main) has no place_guides table. Nothing was edited or merged (0164: code never edits a person's words). Needs an editor with live admin access to compare the two guides, keep what is worth keeping, or record that both stay. Undo of run 1 stays available.",
    "actions": [],
    "session": "st-2468-270101080316"
+  },
+  {
+   "n": 2864,
+   "task": 2469,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: a data fix, no code fix. Evidence: batches for task #1302 (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504) each ended end_turn with one CANNOT line, which tools/batch/release_job.py's SYSTEM prompt prescribes when the sources are too thin. So release_job.py behaved as designed. The cause is task #1302's packet on TRV-20261225-00119: its task text ('the crawler assigns only Open hubs') does not match that ticket's plan (release 1 of 7, who can see a ticket, already live as release #866), and the files it names (support-console.php, website/api/support.php) are not the ones the model asked for. Change: on TRV-20261225-00119, (1) withdraw task #1302 if release 1 is live, or (2) reword it to the real remaining change and name the whole files it needs (SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source), then re-run it from that ticket. Files changed in this repo: none. Tests: none needed. Proof after the fix is that the re-run returns a release instead of CANNOT. I ran no test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1302 on TRV-20261225-00119 is withdrawn or reworded with matching text and whole files, and its re-run returns a release, not CANNOT.",
+     "cite": "decisions/0184; tools/batch/release_job.py SYSTEM prompt (CANNOT rule)"
+    }
+   ],
+   "session": "st-2469-270101080349"
   }
  ]
 }
