@@ -51580,6 +51580,29 @@
    "verdict": "go",
    "sha": "9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea",
    "at": "2027-01-01T16:01:52Z"
+  },
+  {
+   "n": 3857,
+   "task": 2158,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 19-line thread, earlier results (#2156 duplicate check lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 for merge). Category Alert (system-raised failure, 0184 \u00a71 rule by intake) and area config/releases (the releases component) confirmed. Tier I confirmed: an internal build-job packet fault (the job was not given SupportQueue.php, QueueTruth.php, support_tick.php), no live site harm, no money, no high-risk area. Priority confirmed as Due (provisional 3); the clock's Urgent is time-allowed escalation only, the window stays at the set priority (0184 windowPriority). Critical not warranted: no evidence of live harm.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184-the-support-queue.md (tier 1-4 set by code; internal build-job fault, no live harm)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for task #2136 is given the files its plans name (SupportQueue.php, QueueTruth.php, support_tick.php and the migration conventions) and builds, or its failure is merged into the duplicate ticket that already covers it.",
+     "cite": "ticket request: Next: fix what the error names (the job packet, tools/batch/release_job.py)"
+    }
+   ],
+   "session": "st-2158-270101160036"
   }
  ]
 }
