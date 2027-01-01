@@ -50792,6 +50792,22 @@
    "run": "53160250453",
    "evidence": "Actions run 53160250453 started (call st-2079-270101154027)",
    "session": "st-2079-270101154027"
+  },
+  {
+   "n": 3800,
+   "task": 2804,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: CODE FIX, no data or setting change. Checked live mirror: GaugeTasks::supportClosed (app/lib/GaugeTasks.php:1796-1802) require_onces only SupportRun.php and calls SupportRun::onWork(..'closed') (app/lib/SupportRun.php:1706), whose closed path calls self::wakeFollowers (l.1711); wakeFollowers (l.1682) calls SupportQueue::ensure first thing, and SupportRun.php has no unconditional require_once of SupportQueue.php, so with only GaugeTasks loaded it throws 'Class SupportQueue not found' (swallowed by the catch at l.1803). Change 1: app/lib/SupportRun.php, in onWork at the top of the 'closed' branch (l.1709) and at the top of wakeFollowers (l.1684): if (!class_exists('SupportQueue')) require_once __DIR__ . '/SupportQueue.php'; (PHP 8.0 safe, R37). Change 2 (test): add tools/support-tests/test_support_closed_loads_queue.php <root>/app in the style of test_support_run_loads_queue.php (which passes today for fromGit only: 'ok fromGit loads SupportQueue.php before it calls SupportQueue::ensure'): a static check that onWork's closed branch and wakeFollowers load SupportQueue.php before SupportQueue::ensure, plus a runtime check in a fresh php process that requires only GaugeTasks.php, closes a Work ticket on the test MariaDB (lv_main) and sees no 'Class SupportQueue not found'. Also add a FAQ-free note: no visitor-facing change. Why #2748 failed twice: the Batch job's rule is whole files and it was given no live SupportRun.php; 2 files of this size cannot go through it. So: build by a session with the live files (R0: the session acts as the builder role), via send.py release, not the Batch lane; ticket's tier 1, ticks a live harm (closed Work tickets do not wake support followers). Done when: the new test and test_support_run_loads_queue.php print ok and the release is live and byte-checked. Not run: no code changed in this planning step.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: the fix is a code fix (SupportRun loads SupportQueue.php in onWork closed branch and wakeFollowers, plus test_support_closed_loads_queue.php). It is built by a session with the live files and sent with send.py, not by the Batch whole-file job, which failed twice on task #2748. Task #2748 is to be re-routed to that session when stopped task #3025 is decided.",
+     "cite": "tasks #2064, #2748, #2804; decisions/0184-the-support-queue.md"
+    }
+   ],
+   "session": "st-2804-270101154012"
   }
  ]
 }
