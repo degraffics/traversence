@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T04:49:52.583Z",
+ "at": "2027-01-01T05:51:27.661Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -32,14 +32,6 @@
    "tier": 5,
    "offered_utc": "2026-12-17T22:15:10Z",
    "at_utc": "2026-11-25T01:18:19Z"
-  },
-  {
-   "id": 82,
-   "what": "Repair the path checker: the sign-in selector and the staff two-step (C.2)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2026-12-18T00:30:46Z",
-   "at_utc": "2026-11-28T15:00:08Z"
   },
   {
    "id": 612,
@@ -580,7 +572,7 @@
    "tier": null,
    "build_brief": "Ack is final: no Undo on any alarm acknowledgement; ControlAlarms::unack() itself stays (r3a test), not edited.\n1) control-console.php::tv_cb_alarms (l.677): drop the $btn('unack','Undo') branch; an acknowledged alarm shows no button, only an info state line 'Seen by <ack_name>, <time>' (data-tv-time, R27; no name reads 'Seen'); keep Acknowledge/Seen for unacknowledged alarms and the Undo on Resolve.\n2) module-cards.php::tv_mc_zone4 (l.555): when ack_at is set add no unack button; show the same 'Seen by …, <time>' line (trips only).\n3) Pulse.php::mark (l.1123), case 'undo': remove the alarm:<id> ControlAlarms::unack call so Pulse offers no revert; alarms: group path unchanged.\n4) website/admin/api.php (whole file, 64KB; script-level, no functions): remove the 'unack' action branch (l.214) so the server refuses a revert too (unknown action error).\n5) app/ui/faq.md (524KB, too large, not function-shaped) is left out of this draft: follow-up (R16) to update the FAQ entry on acknowledging alarms (no Undo; 'Seen by') in a later part.\nTest: the apply session adds tools/control-board-tests/no-undo.php: board and module-card HTML for an acknowledged trip has no unack button and has 'Seen by'; api.php unack is refused; Pulse mark undo on alarm:<id> doesn't unack; ControlAlarms::unack still works directly.",
    "done_when": "on live /admin/config/control, an acknowledged trip (including a whole-workflow trip) shows 'Seen by <name>, <time>' as its state line with an Undo button; Undo reopens it unacknowledged ('Undone: it's open and unacknowledged again.'); an unacknowledged alarm shows Acknowledge and no Undo",
-   "session": "",
+   "session": "PM task call (3-270101052637)",
    "returned": "",
    "help": [
     "Help request: task call 3-261217084906 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -1731,7 +1723,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Over a week of releases on live, no release is withdrawn for a before-and-after finding with no cause in its own changed lines, and a clean admin-only release (like #308's one Scheduler.php change) passes the check on today's staging, shown by the fixture; the access and 0066 blocks still fire.",
-   "session": "",
+   "session": "PM task call (58-270101052608)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -1898,11 +1890,11 @@
    "tier": null,
    "build_brief": "Tools-only (tools/ in this repo; no site file, no site release). Live repo already has C.2's first repair (8b4ad8465: phone-menu Sign in selectors a.tvpm-sin/a.tvn-in; staffIn never reuses a two-step step, retries on next step), so the draft verifies and closes gaps, not rewrites.\n- paths.mjs::sign-in path (def 'sign-in', SIGN_IN list, firstVisible): confirm selectors match app/ui/header.php now (live mirror sync-app/ui/header.php); fix any drift; guest = signed-out context that opens the menu and reaches /login.php; make the run record (paths data/md output) list guest, member and staff sign-ins each as pass or fail, so Joining reads measured.\n- paths.mjs::context setup (ctx build near line 170-176, calls memberIn/staffIn): record a sign-in failure per who as a problem in the run record, never silently skipped.\n- check-kit.mjs::staffIn,totp,freshStep: keep the one-time step file and retry; check it still matches StaffLogin::totpMatch (last-step rule) in the live mirror; add a clear error text on failure.\n- tools/path-checker-tests/staff-in.mjs: extend to assert three in a row plus one retry after a taken step still pass against fake/, and add a case for the member and guest selectors against a stand-in header if cheap.\nTest: php -S 127.0.0.1:8795 -t tools/path-checker-tests/fake & node tools/path-checker-tests/staff-in.mjs; then a CHECK_ACCOUNTS run whose record shows all three signed in.\nFollow-up (not this release): flip Joining from Not measured in research/launch-plan-jan1-2026-11-26.md once a run record shows it.",
    "done_when": "The path checker signs in as guest, member and staff (two-step code) on every run, shown by its run record and tools/path-checker-tests/staff-in.mjs passing; Joining is no longer 'Not measured' in the launch plan's table.",
-   "session": "",
+   "session": "PM task call (82-270101052617)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -1911,9 +1903,9 @@
    "offered_utc": "2026-12-18T00:30:46Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Delayed",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -1972,7 +1964,7 @@
    "build_brief": "Get Local at ~10,000 rows. api/search_listings.php: the page's COUNT(*) and the facet queries (kinds, towns, up to 3 more scans of the same subquery) run once per request; cache the facet block per (q, place, has/open) for a short time and skip the loose-fallback recount when strict total is enough; keep per_page cap 100 and LIMIT/OFFSET; fetch only the page's ids then rows (already so). directory/index.php: Table view column filters (TF/TS, paintTable rows filter+sort) re-run over S.items on every keystroke: debounce the column-menu search (~150ms), build each column's value list/counts once per paint and not per open, and cap rows painted (Show more adds the next) so 10,000 loaded rows never render at once; Refine toggles/Sort refetch with the existing seq guard. New migration app/migrations/2026121001_directory_filter_indexes.php: guarded (information_schema, safe twice, no IF NOT EXISTS in ALTER) indexes for the columns the finder filters and sorts on (category_id, city, is_suppressed) on the listing source table; find its database first (DataMove::GROUPS). Test the apply session adds: a tools/search-tests/ script seeding 10,000 listings and asserting the API answers a filtered page in under 1s and the Table view paints the capped rows. Follow-up (not here): a map-pin query at 10,000 (MAX_PINS).",
    "done_when": "directory-filter-10k-test passes (a test under tools/listing-tests seeds 10,000 listings and times /api/search_listings.php with a category, a place and an open-now filter, each under the time recorded on the ticket); /directory shows 'Get Local' and filtering by a category lists results with no sideways scroll at 390; live: the measured filter time at 10,000 rows is recorded on the ticket",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 05:20 UTC: PM task call (86-261230172002) was silent on it.",
+   "returned": "",
    "help": [
     "Help request: task call 86-261213013028 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 86-261218101514 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -2732,7 +2724,7 @@
    "tier": null,
    "build_brief": "New app/lib/LadderReport.php: ensure() makes ladder_reports (week DATE PK, counts JSON, filed_at) like DailyReport::ensure; build() returns only ints/null for the past 7 days. Sources (real, git grep confirmed): visitors = SUM(visits) of platform_counts metric 'land' (PlatformCounts::total, no ids; day-level, no identity); taps per listing = platform_counts metric 'act' keys that are data-out taps (apply session confirms the exact key prefix in ListingActions 'out' + PlatformCounts::add callers), total and total/listings tapped; invites = COUNT of listing_invites + people_invites rows created in window (listing_invites is in lib/Clients.php/Team.php); claims = COUNT listing_claims created in window (status column; table checked via Claims::ready-style SELECT 1); multipliers partnered: no table named multiplier exists in the mirror, so count it from whatever Clients/Team marks as a partner (apply session git greps; if none exists, store null and say 'not yet tracked'). Each query in try/catch returning null. file() INSERT IGNORE one row per week (Monday, Arizona), safe twice; tick() files when the week's row is missing. New app/scripts/ladder_report.php: CLI-only like scripts/daily_report.php (Scheduler::run then LadderReport::tick). Scheduler.php::JOBS,AUTO: add 'ladder_report' hourly2-style job and AUTO entry. staging-tables.php: add 'ladder_reports' to the records list (R14 class). Apply session adds tools/ test: build() returns only ints/null, file twice leaves one row, tick files the first report; also files the first dated report. Follow-up: admin view with 4a/4b targets beside counts; answer to draft Q: table names resolved as above, the multiplier source is the one open assumption.",
    "done_when": "The first weekly ladder report is filed (dated, in the records) and shows only counts for the five measures 0181 names: visitors, taps per listing, invites, claims, multipliers partnered; no names or private data.",
-   "session": "",
+   "session": "PM task call (138-270101052641)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -4943,7 +4935,7 @@
    "tier": 1,
    "build_brief": "app/admin/team-console.php (the panel's words only; all in the one team-console function): (1) Tier 1 and 2 lines: drop 'waits for the Founder's daily batch' — a data_reason change goes to its Tier 4 executive's Prior Ruling Check per 0182 Settled, no daily batch; (2) Tier 3 line: 'The eight middle managers' (0180 V12, 36 roles, no IT Manager lane), PM obtains Tier 3-5 approvals; drop the 'next release (R2)' tense if live; (3) the spending note: replace 'each role may spend $0.00 a month' with the limits-bound wording (spend stays within each role's set limit, $0 until one is set; read TeamRunner::spendLimit per role, not a typed number); (4) 'Always the Founder's': remove 'approving the daily batch' and 'never answer a Tier 3' (PM obtains Tier 3-5 approvals); (5) the 'next step' note under the steps: 'Undo in the daily summary' stays only if the digest exists, else say 'in the digest'. Do NOT edit TeamRunner::STEPS/TERRITORIES/TIER1/TIER5_WORDS or ruleData: STEPS text (e.g. triage 'IT Manager's lane') is fingerprinted, so changing it clears the Founder's approval; list it as a follow-up under a Tier 5 ruling. Test the apply session adds: tools/team-tests/console-words.php renders the panel, asserts none of 'IT Manager', 'daily batch', '$0.00 a month', 'never answer a Tier 3' appear, and asserts TeamRunner::fingerprint() equals the pre-change value.",
    "done_when": "Every line on the decision tree panel (admin team console) matches decisions/0180 V12 (36 roles, no IT Manager, eight middle managers) and decisions/0182's Settled list (limits-bound spend, no daily batch, PM obtains Tier 3-5 approvals); the wording change leaves the tree fingerprint unchanged.",
-   "session": "",
+   "session": "PM task call (711-270101052623)",
    "returned": "",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 711-261218121955 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
@@ -5744,7 +5736,7 @@
    "tier": 3,
    "build_brief": "New app/lib/PmAsk.php: answer(PDO,?int ticket,string q) by code, no AI (R36): 'what happened overnight?' reads QueueDispatch::records of the last 24h (stage moves, releases, flags); 'why is #X stuck?' uses QueueTruth::waitingOn/flags and PmCommand::mismatches, citing record ids; direction(PDO,?int,string,who) records text starting 'Direction:' via QueueDispatch::record kind decision as the Founder's direction. TaskThread.php::post,render: a question in the thread also posts the PmAsk answer as 'system · Project Manager'; render gets the ask box label. website/admin/api.php: new action qask added to the qpost-family allowlist (line 239); ticket optional (page level), Response::success rows. website/js/admin-control.js: wqpSend reuse; submit handler for data-wqp-tform sends qask when body is a question or Direction; new page-level ask form handler. app/admin/control-console.php::tv_cb_wq_page,tv_cb_workqueue: ask box on the ticket and above the Work queue list. app/ui/faq.md: add entry 'Ask the PM on the Work queue' (check faq anchors first). Test the apply session adds: tools/pm-ask-tests/test_pm_ask.py (overnight answer cites records, stuck answer names the wait, Direction recorded, unknown question gets a way forward R26). Follow-up: none.",
    "done_when": "On /admin/config/work-queue and on a ticket, asking 'what happened overnight?' or 'why is #X stuck?' returns an answer drawn from the records within seconds, and a direction Jason gives there is recorded on the queue.",
-   "session": "",
+   "session": "PM task call (741-270101052644)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -6984,7 +6976,7 @@
    "tier": null,
    "build_brief": "TaskCall::briefFrom (design-review branch, after the 'Review it as each role' line): add one paragraph for a re-review (a newer mockup after earlier verdicts): each named role checks (1) the changes it asked for earlier, (2) what the new mockup changed from the previous one, (3) a page standard broken (R17, R23, R24, R26) or the Done when unmet. Any other new point is a pass with the note 'for the build', not changes (as the Editorial Director already does). Each role is still asked again, so 0180 §8's note holds. A first review keeps its whole-mockup check. Named-function size: one function; no change to DesignGate, Thresholds or queue.py. Test: the apply session adds a tools/ test that builds a design-review brief for a ticket with a prior 'changes' verdict and asserts the paragraph and its three checks appear (and the first-review brief is unchanged). Follow-up, not in scope: the PM settles #201 and #837 by records (DesignGate help request); #162 stays with G5. Ships with G31's TaskCall release.",
    "done_when": "Re-reviews on #201 and #837 settle within one more round; the brief carries the paragraph",
-   "session": "",
+   "session": "PM task call (1033-270101052620)",
    "returned": "",
    "help": [
     "Help request: task call 1033-261213022013 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
@@ -8226,7 +8218,7 @@
    "item": "Alarm: The Work queue's drain keeps flapping",
    "what": "Alarm: The Work queue's drain keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (62 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
+   "why": "It stays down: open since Dec 17, 23:00 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (63 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-5860. Opened by the system; it close",
    "source": "The system: an alarm (joblate:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10099,7 +10091,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10409,8 +10401,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (2202-261231172402)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 05:25 UTC: PM task call (2202-261231172402) was silent on it.",
    "help": [],
    "lane": "editorial-director",
    "ready": false,
@@ -10422,7 +10414,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -10606,7 +10598,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 13 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 15 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 2, accounted for 1 (received 2, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10979,7 +10971,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "claude-docs/support-queue-playbooks.md and releases/support-queue-playbooks.json merged in main with the schema and the Issue playbook; a validator test refuses a playbook step with no tool, no output check or no time allowed; Jason approves the draft",
-   "session": "",
+   "session": "PM task call (2272-270101052614)",
    "returned": "",
    "help": [],
    "lane": "editorial-director",
@@ -10998,7 +10990,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12824,7 +12816,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. Each release's integration map lists its states and exits; a scenario runner walks them on a test database (happy path, failure, stop and restart, retry, timeout, paused queue, missing table, two at once) and reports each outcome.\n2. Replay: the last 7 days of real support and Work ticket events (from releases/support-moves.json and queue-moves.json) are run through the built code on a copy, and the outcome is compared with what live did; any ticket that ends differently is named.\n3. An invariant check after every scenario and replay: every task, alarm and claim opened is closed, and no ticket is left in a state with no next step.\n4. send.py's door refuses a release whose simulations or invariants fail. No real money, mail or outside call in any simulation (R29, mock mode).",
-   "session": "",
+   "session": "PM task call (2386-270101052604)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
@@ -12837,7 +12829,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -21987,8 +21979,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 38,
+   "count": 40,
    "last_day": [
+    {
+     "record": 47845,
+     "ticket": 2202,
+     "kind": "incident",
+     "words": "R6: PM task call (2202-261231172402) · task #2202 · 2027-01-01 05:25 UTC · claim held with no sign of work since Dec 31…"
+    },
+    {
+     "record": 47844,
+     "ticket": 2202,
+     "kind": "incident",
+     "words": "0182: ticket #2202 · task #2202 · 2027-01-01 05:25 UTC · No activity for 108.3 hours at Planning (Priority 4: its stall…"
+    },
+    {
+     "record": 47841,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 05:23 UTC · A fetched batch answer (Jan 1, 04:53 UTC) not applied: no file…"
+    },
     {
      "record": 47834,
      "ticket": 2263,
@@ -22090,24 +22100,6 @@
      "ticket": 2263,
      "kind": "incident",
      "words": "0182: ticket #2263 · task #2263 · 2027-01-01 01:10 UTC · A fetched batch answer (Jan 1, 01:01 UTC) not applied: no file…"
-    },
-    {
-     "record": 47727,
-     "ticket": 2161,
-     "kind": "incident",
-     "words": "0182: ticket #2161 · task #2161 · 2027-01-01 00:57 UTC · A fetched batch answer (Jan 1, 00:48 UTC) not applied: no file…"
-    },
-    {
-     "record": 47720,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 00:51 UTC · A fetched batch answer (Jan 1, 00:46 UTC) not applied: no file…"
-    },
-    {
-     "record": 47708,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 00:41 UTC · A fetched batch answer (Jan 1, 00:22 UTC) not applied: no file…"
     }
    ]
   },
@@ -22140,13 +22132,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4125,
+   "agent": 4227,
    "escalation": 0,
    "substitution": 1719,
-   "person": 575,
+   "person": 577,
    "governance": 0
   },
-  "agent_share": 0.706,
+  "agent_share": 0.711,
   "days": [
    {
     "day": "2026-12-19",
@@ -22254,10 +22246,10 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 80,
+    "agent": 182,
     "escalation": 0,
     "substitution": 0,
-    "person": 9,
+    "person": 11,
     "governance": 0
    }
   ],
@@ -22352,10 +22344,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1364,
+    "agent": 1391,
     "escalation": 0,
     "substitution": 1124,
-    "person": 325,
+    "person": 326,
     "governance": 0
    },
    {
@@ -22363,7 +22355,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 158,
-    "person": 104,
+    "person": 105,
     "governance": 0
    },
    {
@@ -22384,7 +22376,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1370,
+    "agent": 1438,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22392,7 +22384,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 348,
+    "agent": 355,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23330,10 +23322,10 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 77,
+    "agent": 104,
     "escalation": 0,
     "substitution": 0,
-    "person": 7,
+    "person": 8,
     "governance": 0
    },
    {
@@ -23342,13 +23334,22 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 1,
+    "person": 2,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
+    "role": "result vs time (#2067)",
+    "agent": 68,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
     "governance": 0
    },
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 3,
+    "agent": 10,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23535,9 +23536,9 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 395,
+  "planning": 394,
   "briefs_being_completed": 10,
-  "building": 2,
+  "building": 3,
   "implementation": 0,
   "confirmation": 134,
   "stuck": 49,
