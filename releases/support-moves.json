@@ -40499,6 +40499,20 @@
     }
    ],
    "session": "st-2572-270101085925"
+  },
+  {
+   "n": 3050,
+   "event": "record",
+   "kind": "result",
+   "note": "r3 for R&Q No-go 3037+3040: (1) Nations::holdReady runs no DDL inside a transaction (SELECT probe; CREATE only outside one; inside one a missing table throws and the caller's write rolls back), fixing the live harm since #489 (sm-nations-ddl-tx); test (0) in 510-db: guardEntity in an open transaction commits or rolls back with its hold, no throw (live code: 'There is no active transaction'). (2) map-view.js::backToList claimed. upsertEntity's one-transaction wrap left for sm-nations-guard-3. PR #3140 head c25c522f8, zip sha256 84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3, built on clean mirror e8448f6 (Sync 08:55 UTC); preflight passed. Tests: 510-db 37/37, 510-paths 27/27, 489-db 85/85, 489-paths 47/47, recrawl-point 17/17, variants-db 99/0, census-backup 14/15 (as live). Needs: every gate again.",
+   "role": "CTO",
+   "session": "session_01CXLi5gqXGWcx1DvnNPv5ja",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3140"
+   ],
+   "evidence": "r3 for R&Q No-go 3037+3040: (1) Nations::holdReady runs no DDL inside a transaction (SELECT probe; CREATE only outside one; inside one a missing table throws and the caller's write rolls back), fixing the live harm since #489 (sm-nations-ddl-tx); test (0) in 510-db: guardEntity in an open transaction commits or rolls back with its hold, no throw (live code: 'There is no active transaction'). (2) map-view.js::backToList claimed. upsertEntity's one-transaction wrap left for sm-nations-guard-3. PR #3140 head c25c522f8, zip sha256 84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3, built on clean mirror e8448f6 (Sync 08:55 UTC); preflight passed. Tests: 510-db 37/37, 510-paths 27/27, 489-db 85/85, 489-paths 47/47, recrawl-point 17/17, variants-db 99/0, census-backup 14/15 (as live). Needs: every gate again.",
+   "key": "sm-nations-guard-2",
+   "at": "2027-01-01T09:02:12Z"
   }
  ]
 }
