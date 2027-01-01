@@ -27968,6 +27968,23 @@
    "evidence": "Read packet, decisions/0184 \u00a71 and 0183 priority definitions. Category Alert confirmed (system-raised failure, 0184 \u00a71). Area config/releases confirmed: raised by the release build job (tools/batch/release_job.py / ReleaseJob). Tier 1 kept (routine machinery fault, no money or live-site harm). Priority: stored provisionally as 3 (Due), no due date exists; the fault blocks task #1637 on TRV-20261218-00012, which under 0183 fits Urgent (blocks other tickets), so Urgent is suggested. set_field cannot set priority, so code or the Project Manager must raise it. Note: duplicate check flagged TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates; that is task #1638's open question, not settled here.",
    "actions": [],
    "session": "st-1640-270101025727"
+  },
+  {
+   "n": 2105,
+   "task": 1639,
+   "ticket": 410,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: both failed jobs (rel-st1637-261231233521, rel-st1637-261231233717; research/ai-results/site-build-*/rel-*.md) were not malformed answers. Each is a one-line 'CANNOT: ...' (the format release_job.py SYSTEM allows): the change for task #1637 (crawler assigns only Open hubs, per ticket 12's plan) sits in app/lib/TaskCall.php (start(), liveGap, skippedByGate, onAsked), which the job was not given (only Corrections.php), and no failing output of tools/pm-run-tests/verify-repeat-gate-2160-test.py or tools/deciding-pm-tests/r6h_2067_db.php was supplied. ReleaseJob::parse (app/lib/ReleaseJob.php:15) doesn't recognise CANNOT and throws 'the answer has no FILE or RELEASE blocks'; send() then reports it as a failure and the stop rule re-sends the same inputs, so the retry fails identically. Two defects: (1) ReleaseJob::send should treat a CANNOT first line as a hand-off (needs named, no re-send, ticket asks for the missing files); (2) SupportRun::toBuildJob's file list for #1637 omitted the file its plan names. Not diagnosed further: I did not run the two named tests. Next: task for the builder to fix (1) in ReleaseJob with a test, and re-run #1637 with TaskCall.php and the two tests' output in its files.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix ReleaseJob::send: a CANNOT answer is a hand-off naming what is needed, not a parse failure re-sent unchanged; add a test; then re-run #1637 with app/lib/TaskCall.php and the two repeat-gate tests in its files",
+     "action": "build",
+     "agent": "Release & QA Manager"
+    }
+   ],
+   "session": "st-1639-270101025726"
   }
  ]
 }
