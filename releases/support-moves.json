@@ -27404,6 +27404,21 @@
    "run": "53078146623",
    "evidence": "Actions run 53078146623 started (call st-1479-270101024845)",
    "session": "st-1479-270101024845"
+  },
+  {
+   "n": 2062,
+   "task": 1482,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from research/ai-results/site-build-rel-st1293-261230015240 and -261231020004 (cost.json + answer .md): both batch runs returned a valid answer (stop_reason end_turn, blank: []), not a blank one. Each answer is one line 'CANNOT: ...' (tools/batch/release_job.py SYSTEM allows it when the job lacks enough to build whole). The job was given no files: it never got tools/release-tests/release-send-refusal-test.py or release_send.py, and the task is a Python docs-repo test, not a PHP app/website release, which release_job.py's prompt assumes (FILE app/lib..., php test). So no release could come; the re-send repeated the same packet and failed the same way. Not a bug in the Batch lane. Fix: do not batch this task; build it in a session with the named files (the task is a fixture change in that test), or add the files to the job. Duplicate check listed TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possibles (same failure class); left to task #1483/PM to merge.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: both build-job batches (rel-st1293-261230015240, rel-st1293-261231020004) answered CANNOT because the job carried no files and the task is a Python docs-repo test fix, which release_job.py (PHP app/website releases only) cannot build. Not a Batch-lane fault; re-sending unchanged repeats it. Next: run task #1293 in a session with tools/release-tests/release-send-refusal-test.py and release_send.py, not as a batch job."
+    }
+   ],
+   "session": "st-1482-270101024847"
   }
  ]
 }
