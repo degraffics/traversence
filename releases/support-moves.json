@@ -23450,6 +23450,22 @@
    "run": "53059017172",
    "evidence": "Actions run 53059017172 started (call st-1647-270101000026)",
    "session": "st-1647-270101000026"
+  },
+  {
+   "n": 1754,
+   "task": 1647,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question is pending and nothing is blocked. Task #501 found the cause in live code: GaugeTasks::supportClosed loads only SupportRun.php, and SupportRun::wakeFollowers calls SupportQueue::ensure, so a non-admin process throws 'Class SupportQueue not found'. The watchdog (scripts/support_tick.php loads SupportQueue) wakes the followers on its next run, so no task waits for good. Fix task #1652 is already queued. It is a Tier I machinery fix within the PM's authority; nothing goes to Jason. Decision: keep Tier I and priority as stored, and let #1652 run in the queue's order (add the require_once, and a test that closes a Work ticket with only GaugeTasks loaded). I ran no site test; this was read-only.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the alert stands as diagnosed in task #501. Fix task #1652 (load SupportQueue.php in GaugeTasks::supportClosed, with a test) goes ahead in the queue order. The watchdog covers the wait until then. Nothing is sent to Jason.",
+     "cite": "decisions/0184 (support queue); task #501 result; R20 tiers"
+    }
+   ],
+   "session": "st-1647-270101000026"
   }
  ]
 }
