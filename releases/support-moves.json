@@ -23543,6 +23543,16 @@
    "verdict": "notpage",
    "sha": "346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8",
    "at": "2027-01-01T00:08:48Z"
+  },
+  {
+   "n": 1761,
+   "task": 810,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: request (alert raised by QbProbe::stuck, site/app/lib/QbProbe.php:315-327, id qb-probe-stuck-43868, read each tick by app/scripts/qb_probe_tick.php), the #2415 hand-off (handoffs/2415-qb-probe.md) and QbProbe::run/execute (lines 145-195). Cause by code: the run key qbprobe:run:43868 is written 'running' first (claim, S2) and is changed only by the UPDATE at the end of execute() (line 191). If the job process is killed or hangs in a sandbox call before that line, the entry stays 'running'. After STUCK_AFTER=600s (twice the Routine kill timer) stuck() marks it 'stuck' and raises this alert once. That is the designed alert, not a site defect. Not read: the live entry's steps/items and the job's last run (on live; only live-read.yml may read it, and this job has no live access), so which step hung is not known. The run is once-per-record (claim refuses a second run on 43868); a retry needs a new question/decision record starting with the ask words (QbProbe::ASK). grep for 43868 in the repo finds no other record. No tests run; no code changed. Next for the IT manager: read https://traversence.com/admin/config/scheduler#job-qb_probe_tick last run and the entry's items to find the hung step, then ask again with a new asking record. Priority/tier confirmation is task 811 (Project Manager).",
+   "actions": [],
+   "session": "st-810-270101000623"
   }
  ]
 }
