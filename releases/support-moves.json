@@ -61622,6 +61622,16 @@
    "run": "53191365206",
    "evidence": "Actions run 53191365206 started (call st-3499-270101195711)",
    "session": "st-3499-270101195711"
+  },
+  {
+   "n": 4581,
+   "task": 2917,
+   "ticket": 576,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st2795-270101143406: the Batch release job answered 'CANNOT: ... Done-when already landed in main (PR #3034 ...)'; ticket TRV-20261226-00089 was closed as duplicate of sm-work-2334 (move 495). Verified in main: tools/page-audit/support_gates.py, release_send.py, queue.py support_only() (line 700), support_move.py, tools/workflow-tests/test_support_only_gates.py exist; commit e22048944 (#3034). Cause: the job had nothing to build and its only legitimate answer (CANNOT) is counted as a build failure; release_job.py's SYSTEM prompt and packet are not at fault (Python tooling isn't a PHP site release). No site/code defect; remaining gap (pm-run/pm-task/run-failures recording) is follow-up under sm-work-2334. Suggest closing as not-a-defect.",
+   "actions": [],
+   "session": "st-2917-270101195413"
   }
  ]
 }
