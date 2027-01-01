@@ -50050,6 +50050,21 @@
    "run": "53157497989",
    "evidence": "Actions run 53157497989 started (call st-2992-270101151711)",
    "session": "st-2992-270101151711"
+  },
+  {
+   "n": 3744,
+   "task": 2992,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and checked live code. Plan: (1) app/lib/SiteShare.php line 48: BUILD_KINDS = ['start','result','release','end','files']; this one constant feeds isBuild (51-54), buildLineSql (59), buildMoveSql (65) and the builder counts (78-81), so the flag, ticket share and queue share agree. Role test is unchanged (role starts 'Builder'), so a non-Builder files record still flags. Update the docblock at line 50 to name files. Mirror to sync-app/lib/SiteShare.php through send.py. (2) tools/support-step5-tests/test_site_share.php: in 7a (line 142-143) add isBuild('Builder','files') true and isBuild('Release & QA','files') false; in 7b (line 153) add 'files' to the kinds loop and change the applied count from 4 to 5; add a case where a Builder files record flags 0 and a non-Builder files record flags 1. Run: php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" (with PASS lines cited), and site_share_display.php in the same folder. (3) decisions/0184-the-support-queue.md line 277: add 'files' (a builder's hand-over of its built files) to the list of build records in the 2026-12-26 note. (4) FAQ: no visitor-facing change. Done-when (already set): BUILD_KINDS includes files; test_site_share.php passes with Builder files flagging 0 and non-Builder flagging 1; no new Builder files move adds to this ticket once live. Tier 1; no design gate; no migration.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Scope confirmed: one constant (SiteShare::BUILD_KINDS gains files), tests in test_site_share.php 7a/7b plus a flag-0 Builder and flag-1 non-Builder files case, and one line in 0184 \u00a78 naming files. Done-when unchanged."
+    }
+   ],
+   "session": "st-2992-270101151711"
   }
  ]
 }
