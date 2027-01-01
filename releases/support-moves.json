@@ -46142,6 +46142,21 @@
    "evidence": "Tier IV (CTO) on the builder's choice (move 3423): approve (b), no path added. Checked on main: queue.py's switch refuses open and undo at the CLI since #2035, and switch_files returns '' for front-off and front-on, so no live switch writes releases/proving-set.json. Each writes one move on queue-moves.json, which is already in records.LANDS. So: add switch to records.SCHEMA for queue.py, allowing only id 1126 with front-off or front-on, and only --as (schema_problem must refuse open and undo). Drop land(direct=True). Remove the dead open/undo write of proving-set.json from commit_switch. LANDS stays the four files. (a) is rejected, because a workflow with contents: write is a wider bypass. This answers my 3308 advisory once built. The tier4 gate follows on the PR head.",
    "key": "sm-queue-switch-fold",
    "at": "2027-01-01T11:19:48Z"
+  },
+  {
+   "n": 3456,
+   "event": "record",
+   "kind": "result",
+   "note": "Built: PR #3153 head 431b99acdbb72e2b981e9dda00d697e7504100a2. queue.py switch (front-off|front-on, the only live acts) now lands through checkout.land() like every record, so the fold carries it: it's on records.SCHEMA with records.WORDS pinning 1126 and the act and --as the only flag. proving-set.json is no longer written (the retired open/undo path is removed), land(direct=) is gone, and records.LANDS is unchanged. test_records_fold passes 17/17, and test_schema plus test_switch_goes_through_the_fold fail before. Records/queue/claims/gates/release-send tests give the same results before and after (5 older queue tests already fail on main). Waiting on the CTO's tier4 and R&Q's build review; the SM merges after both.",
+   "role": "Builder",
+   "session": "session_01CXLi5j9BDKopYjFyS6t3gB",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3153"
+   ],
+   "evidence": "Built: PR #3153 head 431b99acdbb72e2b981e9dda00d697e7504100a2. queue.py switch (front-off|front-on, the only live acts) now lands through checkout.land() like every record, so the fold carries it: it's on records.SCHEMA with records.WORDS pinning 1126 and the act and --as the only flag. proving-set.json is no longer written (the retired open/undo path is removed), land(direct=) is gone, and records.LANDS is unchanged. test_records_fold passes 17/17, and test_schema plus test_switch_goes_through_the_fold fail before. Records/queue/claims/gates/release-send tests give the same results before and after (5 older queue tests already fail on main). Waiting on the CTO's tier4 and R&Q's build review; the SM merges after both.",
+   "key": "sm-queue-switch-fold",
+   "context_k": 75,
+   "at": "2027-01-01T11:19:53Z"
   }
  ]
 }
