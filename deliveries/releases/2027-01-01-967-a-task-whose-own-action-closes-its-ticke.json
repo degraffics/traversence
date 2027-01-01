@@ -1,0 +1,41 @@
+{
+    "id": 967,
+    "title": "A task whose own action closes its ticket ends Done (sm-close-then-done)",
+    "why": "Task 2675's one action was closed_set: it closed ticket 439 first, the task_done after it was refused (the ticket is Closed) and applyResult threw, so the task stayed Running since 09:58 UTC (#572's follow-up, support move 3566; ticket sm-close-then-done, move 3568). (1) SupportRun::applyResult: a done result whose own actions close or merge its open ticket ends the task Done with it, for every task kind (before, only a decide task, decideOf > 0). A ticket closed by something else before the result still takes today's task_done path. (2) A one-off migration ends task 2675 Done on Closed ticket 439, with one thread line, safe twice.",
+    "proposals": "",
+    "zip": "sm-close-then-done.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/migrations/2027-01-01_task_2675_done.sql": {
+            "sha": "04cbdd1348410d98a3e2a447a4a2005f314555e4b0467f931a9f791ec17843fb",
+            "size": 1398,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "c66af46a9079dabdc1fbec87bea2a284ff798e8951a6933c43f2d47d04e5c5d0",
+            "size": 334011,
+            "live_was": "6d0b9743fbc64227b374267ced9819563471c252da0179cc573b00f3cdb53a47"
+        }
+    },
+    "migrations": [
+        "app/migrations/2027-01-01_task_2675_done.sql"
+    ],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T14:58:25+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-close-then-done.zip: 2 files."
+        }
+    ]
+}
