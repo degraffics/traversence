@@ -45684,6 +45684,19 @@
    "evidence": "Cannot submit task #874 through the Batch lane from this session: BATCH_API_KEY (also TRV_ANTHROPIC_API_KEY/ANTHROPIC_API_KEY) is not set in the environment, and tools/batch/batch.py exits 'BATCH_API_KEY isn't set: Jason adds it in the cloud environment's settings'. Not routed around (no hand edit of the test, per R0: only machinery bypasses the site). Current state checked: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints FAIL 'no migration still marked' (Failed opening required tools/release-gate-tests/DocsRepo.php), because line 12's str_replace strip list lacks the third entry for the DocsRepo require_once; the needed change is unchanged and still open. Done once the key is present in the environment and the job is submitted.",
    "actions": [],
    "session": "st-2761-270101105711"
+  },
+  {
+   "n": 3425,
+   "event": "new",
+   "key": "sm-main-writer-apps",
+   "subject": "The site and the workflows write main as their own GitHub Apps",
+   "request": "The CTO's step (2) in 3229: 'main by PR' can bypass only two apps. (a) The site's DocsRepo writes with the degraffics PAT today; switch it to an installation token from the site's own GitHub App (key in .env, the Founder creates the app), keeping the PAT as fallback until proven. (b) The 15 main-writing workflows move to the 'records writer' app's token from a main-only Actions environment (records-fold's shared action is the pattern), and default workflow permissions go to read. Build the code so each switches on when its app's id is set; the Founder's settings are briefed separately.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: The site and the workflows write main as their own GitHub Apps"
   }
  ]
 }
