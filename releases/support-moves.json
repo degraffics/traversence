@@ -57725,6 +57725,22 @@
    "run": "53181053676",
    "evidence": "Actions run 53181053676 started (call st-3319-270101183132)",
    "session": "st-3319-270101183132"
+  },
+  {
+   "n": 4314,
+   "task": 3315,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread. Task #3314 was sent to the batch release job a second time and got CANNOT again. TeamRunner.php and TaskCall.php are withheld at the size limit, and the hub-assignment class is not named. Running it again would repeat the same packet and the same answer, so I'm escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3314 stopped with CANNOT: its named sources exceed the batch size limit, so a rerun gets the same answer. It needs a session that reads the files directly, or a machinery fix (TRV-20270101-00123)."
+    }
+   ],
+   "session": "st-3315-270101182851"
   }
  ]
 }
