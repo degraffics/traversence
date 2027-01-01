@@ -59970,6 +59970,22 @@
    "run": "53187998507",
    "evidence": "Actions run 53187998507 started (call st-3081-270101192855)",
    "session": "st-3081-270101192855"
+  },
+  {
+   "n": 4471,
+   "task": 3395,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: task #3389's No-go (CANNOT) says GaugeTasks.php is 171542 bytes, over the 150000-byte packet limit and the 32000-token output limit, and 'Not re-sent: same packet, same answer'. The task itself says not to use the Batch build job. A rerun would fail the same way, so it is escalated for the machinery fix by send.py.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3389 cannot run through the Batch build job: GaugeTasks.php (171542 bytes) is over the 150000-byte packet limit and the 32000-token output limit. A rerun gives the same CANNOT. It needs the expedited machinery fix by send.py, as the task says."
+    }
+   ],
+   "session": "st-3395-270101192451"
   }
  ]
 }
