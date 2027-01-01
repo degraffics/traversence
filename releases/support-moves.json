@@ -58500,6 +58500,22 @@
    "run": "53183988697",
    "evidence": "Actions run 53183988697 started (call st-3354-270101185553)",
    "session": "st-3354-270101185553"
+  },
+  {
+   "n": 4372,
+   "task": 3355,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3349 ended CANNOT (packet had support.php and CrawlQueue.php, not Frontier.php/HubOpening.php); same failure as #2662 (twice). Ruling 3326 says don't resend same packet. A rerun would repeat it. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3349 got CANNOT again: its packet lacked Frontier.php and HubOpening.php, as #2662 did. A rerun of the same packet fails the same way. The packet builder needs a machinery fix."
+    }
+   ],
+   "session": "st-3355-270101185232"
   }
  ]
 }
