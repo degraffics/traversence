@@ -33857,6 +33857,16 @@
    "verdict": "go",
    "sha": "a4eca2981b8446bdf3b113e2b8ce4b6c594a7fcb",
    "at": "2027-01-01T06:17:21Z"
+  },
+  {
+   "n": 2562,
+   "task": 2163,
+   "ticket": 191,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (test-only code fix). File: tools/release-gate-tests/test_markdelivery_migration.php, line 12 (the str_replace that strips the loader's requires): add \"require_once __DIR__ . '/DocsRepo.php';\" to the search array, so the eval'd ReleaseWatch source (live line 379, inside markDelivery) no longer loads the real DocsRepo and the stub class at line 15 is used. No site file changes (live app/lib/ReleaseWatch.php already skips app/migrations and requires a mirrored match). Test: that file itself. Before the change, php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP fails: 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' and 'FAIL no migration still marked' (reproduced here). After it, all checks must print ok, exit 0. release.json: scope is that test alone, tests = itself, ticket 191. Then re-run task 725 from TRV-20261218-00006 with the test file given as a source (the earlier CANNOT came from the job lacking its text). Done-when on the ticket already matches.",
+   "actions": [],
+   "session": "st-2163-270101061430"
   }
  ]
 }
