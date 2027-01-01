@@ -52184,6 +52184,31 @@
    "evidence": "Plan. Reproduced: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" gives 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' (eval'd ReleaseWatch.php line 379, markDelivery) and 'FAIL no migration still marked'. Change: one file, tools/release-gate-tests/test_markdelivery_migration.php, line 12: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list beside the Database.php and Releases.php requires; the inline DocsRepo class already in the test is then used. app/lib/ReleaseWatch.php is unchanged. Proof test: the same command must print no FAIL line (all ok). Delivery: task #3069 (release job rel-st3069-270101161433, running); if it CANNOTs again because the packet lacks the test file, the packet builder is tracked on machinery ticket TRV-20270101-00183 and a session machinery-fix release (R0) delivers it. Done-when on the ticket already states this and stands.",
    "actions": [],
    "session": "st-3070-270101161346"
+  },
+  {
+   "n": 3904,
+   "task": 2738,
+   "ticket": 477,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2189 (ADR and duplicate check) stopped twice with 'open, for the ADR manager' only because it named 0184 without deciding. The ADR question is answered by reading 0184: it sets the queue and tickets for failures the site finds in itself (System/Alert); it sets nothing about this fix. The fix is a one-line edit to tools/release-gate-tests/test_markdelivery_migration.php line 14 (add DocsRepo.php require_once to the strip list). Tasks #2190 and #2191 are done and found the cause: the file was missing from the job's --files, so release_job.py correctly answered CANNOT; its prompt needs no change. Tier I, no money, no high-risk area.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2189,
+     "reason": "Its ADR result is decided here: 0184 sets only the queue and System/Alert intake, nothing conflicts with the one-line test fix; tasks 2190 and 2191 cover the diagnosis. Duplicates are merged from Related tickets, not by this task."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: no ADR blocks this. Cause is the job packet missing test_markdelivery_migration.php; release_job.py stays unchanged. Re-run ticket 187 task #2161 with that file passed as --files. Duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017 to be merged into one from Related tickets.",
+     "cite": "decisions/0184-the-support-queue.md section 1; task results 2190, 2191"
+    },
+    {
+     "type": "reply",
+     "body": "Answer to the escalation: task #2189 withdrawn (ADR check resolved: nothing in 0184 conflicts). Next: re-run task #2161 with tools/release-gate-tests/test_markdelivery_migration.php in its files; merge the listed duplicates."
+    }
+   ],
+   "session": "st-2738-270101161440"
   }
  ]
 }
