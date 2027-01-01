@@ -59,10 +59,26 @@ $ok('system: a component with no section (database) is flagged needs mapping: ar
 $c = $I::conform('system', ['id' => 'x', 'what' => 'Seen on /admin/config/scheduler', 'detail' => '', 'component' => 'nothing']);
 $ok('system: the finding\'s own words naming one admin page decide its area', $c['values']['area'] === 'config/scheduler');
 // every receive('system') call in the live code names a component the map knows, or is one flagged on purpose
-$calls = []; foreach (glob($app . '/lib/*.php') as $f) { if (preg_match_all("~receive\('system',.{0,900}?'component' => '([a-z-]+)'~s", (string) file_get_contents($f), $mm)) foreach ($mm[1] as $x) $calls[basename($f) . ':' . $x] = $x; }
+// #530 (R&Q moves 3074, 3076): every PHP file under app/, website/ and trvgo/, each call read to its own closing parenthesis, a component with "/" too
+$calls = []; $site = dirname($app);
+foreach (['app' => $app, 'website' => $site . '/website', 'trvgo' => $site . '/trvgo'] as $root => $dir) {
+    if (!is_dir($dir)) continue;
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)) as $fi) {
+        if (substr($fi->getFilename(), -4) !== '.php') continue;
+        $src = (string) file_get_contents($fi->getPathname()); $rel = $root . substr($fi->getPathname(), strlen($dir));
+        if (!preg_match_all("~receive\\(\\s*'system'~", $src, $hits, PREG_OFFSET_CAPTURE)) continue;
+        foreach ($hits[0] as [$h, $at]) {
+            $i = $at + strlen('receive'); $d = 0; $len = strlen($src);
+            for ($k = $i; $k < $len; $k++) { if ($src[$k] === '(') $d++; elseif ($src[$k] === ')' && --$d === 0) break; }
+            if (preg_match("~'component'\\s*=>\\s*'([a-z0-9_/-]+)'~", substr($src, $i, $k - $i + 1), $cm)) $calls[$rel . ':' . $cm[1]] = $cm[1];
+        }
+    }
+}
 $known = array_keys((array) $map['sources']['system']['fields']['area']['rules'][0]['table']);
-$ok('the site\'s receive(\'system\') callers were found (at least six)', count($calls) >= 6, $calls);
-$ok('every caller\'s component maps to an area, except database (flagged, the .env skip)', !array_filter($calls, fn ($x) => !in_array($x, $known, true) && $x !== 'database'), $calls);
+$ok('the site\'s receive(\'system\') callers were found in app/ and website/ (at least six, a module/section component among them)', count($calls) >= 6 && array_filter(array_keys($calls), fn ($k) => strpos($k, 'website/') === 0) && array_filter($calls, fn ($x) => strpos($x, '/') !== false), $calls);
+$ok('every caller\'s component maps to an area, except database (flagged, the .env skip)', !array_filter($calls, fn ($x) => !in_array($x, $known, true) && !in_array($x, SupportQueue::areas(), true) && $x !== 'database'), $calls);
+$unrouted = []; foreach (array_unique(array_values($calls)) as $x) { if ($x === 'database') continue; $c = $I::conform('system', ['id' => 'x-' . $x, 'what' => 'W', 'detail' => 'D', 'component' => $x]); if (in_array('area', $c['flags'], true) || !in_array($c['values']['area'], SupportQueue::areas(), true)) $unrouted[$x] = $c['values']['area']; }
+$ok('every caller\'s component opens in a real manifest section, unflagged (database excepted)', !$unrouted, $unrouted);
 
 // ---- (b) the system door: the site's own alarms make tickets now, one per finding ----------------------------------------------------------
 $before = $count();
