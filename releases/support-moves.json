@@ -25283,6 +25283,23 @@
     }
    ],
    "session": "st-1714-270101011625"
+  },
+  {
+   "n": 1888,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-settle-407b r2 (zip 02ad5104 verified = PR #3115 head 2a356240), on live mirror e5a6a10 (Sync 01:09). The six libraries there are byte-equal to fafb766, where I gave Go 1872 on fa500761. The only code change since then is in SupportSettle. reopenCandidates now needs an EXISTS on a support_thread line whose undo_data is rule 'work' and not yet undone. A Pending, Other ticket wait that a person set is never read; the escaped quotes inside a task's evidence can't match that pattern. It reads past a kept cursor, run 'reopen', ids above the cursor first, then wrapping to the top, the same shape as workCandidates. sweep() moves the cursor to the last id it read. This answers the CTO's 1870 and my advisory in 1872. The FAQ now says a Founder's import closes too. Everything else I checked for 1872 is unchanged. MariaDB 10.11, fresh database each, both arguments: settle_work 54/54 (live 1 of 1 failed: no rule 4), and on fa500761 the new case fails 2 of 54 (LIMIT+1 person-set waits ahead of an older rule-4 close reopened with no event). settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. Lint clean. Zip check as the handover's session (session_01CXLi5jqa5UsF1RGKVtPs2f), with main's claims: clean. map_check Go. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3115"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-settle-407b r2 (zip 02ad5104 verified = PR #3115 head 2a356240), on live mirror e5a6a10 (Sync 01:09). The six libraries there are byte-equal to fafb766, where I gave Go 1872 on fa500761. The only code change since then is in SupportSettle. reopenCandidates now needs an EXISTS on a support_thread line whose undo_data is rule 'work' and not yet undone. A Pending, Other ticket wait that a person set is never read; the escaped quotes inside a task's evidence can't match that pattern. It reads past a kept cursor, run 'reopen', ids above the cursor first, then wrapping to the top, the same shape as workCandidates. sweep() moves the cursor to the last id it read. This answers the CTO's 1870 and my advisory in 1872. The FAQ now says a Founder's import closes too. Everything else I checked for 1872 is unchanged. MariaDB 10.11, fresh database each, both arguments: settle_work 54/54 (live 1 of 1 failed: no rule 4), and on fa500761 the new case fails 2 of 54 (LIMIT+1 person-set waits ahead of an older rule-4 close reopened with no event). settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. Lint clean. Zip check as the handover's session (session_01CXLi5jqa5UsF1RGKVtPs2f), with main's claims: clean. map_check Go. Not run: send.py --check (refused by the session hook).",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "02ad51042543aac79c59a385c2bc7cbaecfb48d2c5928984ed69f0afa7603aaf",
+   "at": "2027-01-01T01:19:34Z"
   }
  ]
 }
