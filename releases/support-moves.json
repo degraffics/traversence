@@ -50631,6 +50631,22 @@
     }
    ],
    "session": "st-2896-270101153147"
+  },
+  {
+   "n": 3786,
+   "task": 2878,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #2700's thread: two build runs both ended CANNOT because app/lib/SupportIntake.php was given only as excerpts and the job needs it whole. A third run without changed inputs would fail the same way, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2700 failed twice with the same CANNOT: the job needs app/lib/SupportIntake.php whole (plus QueueTruth/SupportQueue details) and was given only excerpts. Rerunning unchanged will not help; the task's files need changing by its owner."
+    }
+   ],
+   "session": "st-2878-270101153209"
   }
  ]
 }
