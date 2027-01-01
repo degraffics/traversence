@@ -1,0 +1,22 @@
+{
+ "id": "20270101T113758Z-7ce59b",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T11:37:58Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "407",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "CTO read, numbers only (asked by the session manager): where the 64 Incoming come from. Runs kept: 53131737565, 53131906496, 53132579869 and 53132802953. Incoming ids now span 22 to 563; page 1 is 563–523, page 2 521–472, page 3 470 down to 22. So about 50 are newer than 10:49's 511. A sample of the 8 newest (563, 562, 561, 560, 550, 540, 530, 523), read row by row: 5 are channel System and 3 are Agent, each of those with a session: intake key. None is keyed release-job-*, build-job-end-* or stuck-task-*, and none has a per-call key. So it isn't the old per-call stream #516 fixed. Of the 5 System, 1 is a system:support-* finding, and 4 carry System ids outside the families probed (nations-, zone-, run-, release-, batch, place, task-, watch, guard, stall, alarm, verify, deliver, sync, intake, decide, settle, crawl, lost). Next, owner the session manager: read those 4 keys' family on the ticket page (live-read support with order_id), and if one family repeats, it's a new stream to key by finding, as #516 did. The sessions' own new tickets (Agent) are about 3 in 8 of the newest."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
