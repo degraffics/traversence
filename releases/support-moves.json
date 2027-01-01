@@ -62258,6 +62258,22 @@
    "run": "53193109763",
    "evidence": "Actions run 53193109763 started (call st-3526-270101201131)",
    "session": "st-3526-270101201131"
+  },
+  {
+   "n": 4623,
+   "task": 3512,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3508's No-go and the thread: the release job refused (CANNOT) because the task is Python machinery, which a site release can't change or test (R0, 0184 s8). Earlier rulings (#2998, #3500) say the same. A rerun gets the same answer ('Not re-sent: the same packet gets the same answer'), so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3508 is Python machinery (support_move.py, release_send.py, a Python test). The Batch release job refused it and would refuse it again. It needs a session to build it as an expedited machinery fix (R0, 0184 s8). A rerun would fail the same way."
+    }
+   ],
+   "session": "st-3512-270101200831"
   }
  ]
 }
