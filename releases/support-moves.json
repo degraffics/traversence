@@ -26208,6 +26208,19 @@
    "evidence": "CTO Tier IV ruling done: move 1961 (approve with conditions) on move 1960 (A). The 0184 \u00a75 note is in main via PR #3116 (merged be3d7c9). Needed: the builder plans the release under its six conditions.",
    "ticket": 407,
    "at": "2027-01-01T02:24:48Z"
+  },
+  {
+   "n": 1963,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder start, #407 release 3 sq-places-407c (move 1960's fix B). Plan: (1) support-task.yml pings /api/queue-pull.php once after the run's moves are on main (always(), one try, a 429 waited once past the site's 20 s window), so a place frees within a minute of the result; workflow to main on a claude/ PR. (2) DocsRepo::now: support-moves.json is 2.7 MB, over the contents API's 1 MB, so GitHub answers encoding none and now() fell back to raw.githubusercontent.com's CDN copy (~5 min cache): the 'none new' pings. Fix: read the file by its blob sha (git/blobs, bytes checked, fresh), kept by sha so an unchanged file costs one small metadata call. Site code as a handover zip with named tests.",
+   "role": "CTO",
+   "session": "session_01CXLi5iCfmg85a7m3YrxdvY",
+   "links": [],
+   "evidence": "Builder start, #407 release 3 sq-places-407c (move 1960's fix B). Plan: (1) support-task.yml pings /api/queue-pull.php once after the run's moves are on main (always(), one try, a 429 waited once past the site's 20 s window), so a place frees within a minute of the result; workflow to main on a claude/ PR. (2) DocsRepo::now: support-moves.json is 2.7 MB, over the contents API's 1 MB, so GitHub answers encoding none and now() fell back to raw.githubusercontent.com's CDN copy (~5 min cache): the 'none new' pings. Fix: read the file by its blob sha (git/blobs, bytes checked, fresh), kept by sha so an unchanged file costs one small metadata call. Site code as a handover zip with named tests.",
+   "ticket": 407,
+   "context_k": 45,
+   "at": "2027-01-01T02:24:59Z"
   }
  ]
 }
