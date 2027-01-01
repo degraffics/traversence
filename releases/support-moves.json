@@ -28332,6 +28332,22 @@
    "run": "53080059083",
    "evidence": "Actions run 53080059083 started (call st-1770-270101030717)",
    "session": "st-1770-270101030717"
+  },
+  {
+   "n": 2132,
+   "task": 1767,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Earlier rulings (tasks 179, 421, 1607, 1696) found the progress wheel already live (tv_support_wheel in app/admin/support-console.php; support #2527 r3, #2536 r2b). Re-ran tools/support-step5-tests/one_line.php: 100 checks, 0 failed. Nothing to build; the Done-when is checked at 1280 and 390 in Verifying. No move sent: Escalated refuses all_tasks_done and verify applies only to Work-queue tickets.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): answered within Tier I, never sent to Jason. The progress wheel is live and tested; no build is needed. Verifying checks the Done-when at 1280 and 390. Repeat escalation tasks add nothing: the code moves the status, not a session.",
+     "cite": "tools/support-step5-tests/one_line.php PASS (100 checks, 0 failed); decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-1767-270101030605"
   }
  ]
 }
