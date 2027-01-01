@@ -49241,6 +49241,22 @@
    "evidence": "release-send pushed 5ee17c980a96c954bcd42941d9f7b2c6f7c33c55 for PR #3163 sm-close-then-done.zip (sha256 acbdbf71f7cd699255eb6fb733561e033d782593a13d30761075bcb7d0e9a530): send.py passed; merging.",
    "ticket": 575,
    "at": "2027-01-01T14:57:47Z"
+  },
+  {
+   "n": 3685,
+   "task": 2944,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2929 (Fix the cause) failed its build job three times with the same No-go: the Done-when is already on main as PR #3034. A Tier II ruling at 14:46 already recorded that nothing is left to build. Running it again would only repeat that No-go, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2929 is refused every time because the Done-when is already on main (PR #3034). Re-running it cannot change that. The ticket needs closing as a duplicate of sm-work-2334, not another build."
+    }
+   ],
+   "session": "st-2944-270101145527"
   }
  ]
 }
