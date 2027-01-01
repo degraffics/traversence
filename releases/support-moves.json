@@ -66844,6 +66844,22 @@
    "run": "53208996599",
    "evidence": "Actions run 53208996599 started (call st-3664-270101222437)",
    "session": "st-3664-270101222437"
+  },
+  {
+   "n": 4926,
+   "task": 3655,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #3544's No-go on the thread: release job rel-st3544-270101220259 answered CANNOT because app/lib/SupportRun.php and tools/support-step5-tests/build_job_retry.php were not given. The thread says the same packet gets the same answer, so running it again would fail again. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3544 stopped with CANNOT: the release job lacks app/lib/SupportRun.php and tools/support-step5-tests/build_job_retry.php. A re-run sends the same packet and gets the same No-go, so it needs a decision on how to supply the files."
+    }
+   ],
+   "session": "st-3655-270101221811"
   }
  ]
 }
