@@ -65351,6 +65351,22 @@
    "run": "53202145091",
    "evidence": "Actions run 53202145091 started (call st-3600-270101212637)",
    "session": "st-3600-270101212637"
+  },
+  {
+   "n": 4820,
+   "task": 3618,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3611's No-go: fix is in tools/page-audit/release_send.py (Python), already in main (PR #3084, e3fed4e3d); build job has no PHP to build and the same packet gives the same answer. Re-running would fail again (#1695, #2797, #3305, #3531 all did), so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Stopped task #3611 cannot be built: the fix is Python, already in main (PR #3084, e3fed4e3d, gates_test.py OK). A rerun gives the same No-go; the ticket needs closing as already fixed, not another build."
+    }
+   ],
+   "session": "st-3618-270101212334"
   }
  ]
 }
