@@ -67756,6 +67756,22 @@
    "verdict": "go",
    "sha": "03bf005ffe1b595a61ededb84a04000acadec2fd8effbcca91533bb542844aac",
    "at": "2027-01-01T23:20:47Z"
+  },
+  {
+   "n": 4993,
+   "task": 3696,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task 3694 (live SupportQueue merge, an operational action) got a No-go from the release job: not a code change, no source file to build, and the site will not re-send the same packet because it would get the same answer. Running it again would repeat the failure, so I chose escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 3694 is a live-site machinery action (SupportQueue merge), not a code build. The release job returned a No-go and the same packet would get the same answer. It needs the higher tier or the expedited machinery-fix lane (CLAUDE.md R0, 0184 section 8)."
+    }
+   ],
+   "session": "st-3696-270101231749"
   }
  ]
 }
