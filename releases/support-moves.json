@@ -30876,6 +30876,28 @@
    "run": "53088199426",
    "evidence": "Actions run 53088199426 started (call st-2048-270101042525)",
    "session": "st-2048-270101042525"
+  },
+  {
+   "n": 2334,
+   "task": 2048,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #1616's rebuilt change (PlaceCoverage OUT_OF_SCOPE AS FM GU MH MP PW VI counted apart; AK, PR stay gaps; no hub_counties typed; place-cleanup.php 66 ok 0 failed) is blocked only by the check-out on app/lib/PlaceCoverage.php held by st-1616-261231224252, the timed-out earlier call of the same task; releases/checkouts.json shows that claim already lapsed 2027-01-01T03:00:06Z. Machinery only, inside Tier III; no Jason ruling needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The stale check-out on app/lib/PlaceCoverage.php held by st-1616-261231224252 (timed-out earlier call of task #1616, lapsed) is released; task #1616 may claim it afresh and send place-coverage-oos.zip. Scope stays as in the Done-when: out-of-scope states listed apart, no hub_counties row typed by hand.",
+     "cite": "decisions/0161 check-out; R6 (claim silent returns to queue); decisions/0170 \u00a75"
+    },
+    {
+     "type": "task_add",
+     "task": "Claim app/lib/PlaceCoverage.php afresh (the lapsed claim by st-1616-261231224252 is released) and send place-coverage-oos.zip for #340 via send.py; then verify hub-coverage shows MH out of scope",
+     "action": "release",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2048-270101042525"
   }
  ]
 }
