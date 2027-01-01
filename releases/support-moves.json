@@ -62190,6 +62190,34 @@
     }
    ],
    "session": "st-3519-270101200710"
+  },
+  {
+   "n": 4619,
+   "task": 3511,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, thread, and live mirror traverse-3way-sync/sync-app/lib (SupportRun::sendBuildJob ~1531-1560, ReleaseJob ~70-81). Cause of all CANNOTs (#1080, #2263, #2264, #2954, #3299, #3300): sendBuildJob puts only WHOLE live files named in done tasks' evidence into the job, skips any past a 150000-byte total ('is not given'), and has no slice option; the '--files slices' in task words (tools/batch/release_job.py is a CLI, not used by this lane) never reach the job. SupportQueue.php is 273 KB and SupportRun.php is larger, and the job must answer whole files in 32k tokens, so no wording of a task can make these two builds succeed: the PM's 'new tasks naming slices' cannot work. The no-identical-resend half already exists (ReleaseJob ~70: CANNOT is not re-sent unchanged and opens a SupportIntake event naming the need; thread shows 'Not re-sent: the same packet gets the same answer'). Within Tier III; nothing to Jason (R20, R0).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Stop re-running #1080/#3299/#3300 as they are: the batch build lane cannot build a change to a file over its 150000-byte total because it gives whole files only and has no slice input. Fix the lane once (machinery fix, the one work a session may do off-site, R0/0184 \u00a78): in SupportRun::sendBuildJob, a path named as path#method (or path:startline-endline) gives only that slice plus signatures; and for files over the limit, release_job SYSTEM accepts a REPLACE block (exact old text to new text, applied and byte-checked by ReleaseJob) instead of a whole file. Then re-run #1080 (SupportQueue slice) through it. The no-resend half is already live (ReleaseJob CANNOT hand-off).",
+     "cite": "SupportRun.php sendBuildJob (150000-byte cap, whole files only); ReleaseJob.php ~70-81; tools/batch/release_job.py SYSTEM; results of tasks #1082, #1877, #3301, #3302"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1080 (or its replacement) re-run through the build lane with SupportQueue.php given as a slice returns a release, not CANNOT; the lane accepts path#method slices and replace-block answers for files over its size cap, proven by a test that fails on the old code. (The resend step not resending an identical CANNOT and opening a ticket event naming the need is already live in ReleaseJob.)",
+     "cite": "this decision; ReleaseJob.php ~70-81"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix: make the build lane (SupportRun::sendBuildJob, release_job SYSTEM, ReleaseJob) carry named slices (path#method) and accept replace-block answers for files over the 150000-byte cap, with a CLI test that fails on the old code; then re-run task #1080 with SupportQueue.php#inbound, #ticket, #apply slices.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3511-270101200642"
   }
  ]
 }
