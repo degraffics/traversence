@@ -27510,6 +27510,21 @@
     }
    ],
    "session": "st-1487-270101024945"
+  },
+  {
+   "n": 2070,
+   "task": 1486,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both failed batches (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504, msgbatch_01LM3AU..., msgbatch_01G5Wq...): each ended stop_reason end_turn with a single 'CANNOT:' line, which release_job.py's SYSTEM prompt tells the model to give when the sources are not enough; so the batch was not blank or erroring, its answer had no release to apply. Cause in both: the packet for task #1302 (TRV-20261225-00119) is mismatched. The task line says 'the crawler assigns only Open hubs' but the ticket's plan is release 1 of 7, who can see a ticket (already live, release #866, 61 checks passing). The files given were only support-console.php and website/api/support.php; the model asked for SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source. Resending unchanged (it did, once) gives the same CANNOT. Not a defect in tools/batch/release_job.py; the fix belongs on TRV-20261225-00119 task #1302: correct its task text to the real remaining change, or drop it if release 1 is done, and give it the whole files it names. Tier 1 / priority 3 stay as stored; the duplicate check already lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017 as likely the same failure, to merge by the Project Manager.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the build job for task #1302 got a mismatched packet (task text is about crawler Open hubs; the ticket plan is the already-live visibility release #866; the needed files were not supplied), so the model answered CANNOT both times. The release_job.py is working as designed. Fix on TRV-20261225-00119: correct task #1302 and its files, or withdraw it; then merge the duplicate tickets here."
+    }
+   ],
+   "session": "st-1486-270101024944"
   }
  ]
 }
