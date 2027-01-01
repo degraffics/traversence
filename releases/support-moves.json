@@ -47631,6 +47631,19 @@
    "verdict": "go",
    "sha": "e4fb596f73d6147635d9aa0d8ae83e83fec3286981c5ac86e87f8b7163cea4f6",
    "at": "2027-01-01T13:57:16Z"
+  },
+  {
+   "n": 3566,
+   "event": "record",
+   "kind": "action",
+   "note": "Follow-ups the Project Manager asked for (numbers-only live reads, runs kept). (1) Batches 795-805: batch_tick's newest runs (job_runs 180389-180416, 13:49-13:53 UTC, all ok) got the Batch service's own answer, 'still in_progress', for the build batches, with no HTTP error and nothing held (run 53148205692). Our poll reads the state correctly: the service simply hasn't ended them. This is no poll bug and needs no second ticket. (2) Task 2675: its done result (move 3247) carried one action, a closed_set move. That move closed ticket 439 first, then the task_done that followed was refused because the ticket is Closed ('not done', 'is Closed': run 53148213441), so applyResult's done path threw and left the task Running on its call. It holds no place (inFlight and lostCalls both leave out Closed tickets), and this fix doesn't change it. Suggest a change to SupportRun::applyResult: when a result's own action closes its ticket, the task is Done with it for every task kind (today that happens only where decideOf > 0), as its own small ticket.",
+   "role": "Builder",
+   "session": "session_01CXLi5hC7mHXSQX8NKN9ra8",
+   "links": [],
+   "evidence": "Follow-ups the Project Manager asked for (numbers-only live reads, runs kept). (1) Batches 795-805: batch_tick's newest runs (job_runs 180389-180416, 13:49-13:53 UTC, all ok) got the Batch service's own answer, 'still in_progress', for the build batches, with no HTTP error and nothing held (run 53148205692). Our poll reads the state correctly: the service simply hasn't ended them. This is no poll bug and needs no second ticket. (2) Task 2675: its done result (move 3247) carried one action, a closed_set move. That move closed ticket 439 first, then the task_done that followed was refused because the ticket is Closed ('not done', 'is Closed': run 53148213441), so applyResult's done path threw and left the task Running on its call. It holds no place (inFlight and lostCalls both leave out Closed tickets), and this fix doesn't change it. Suggest a change to SupportRun::applyResult: when a result's own action closes its ticket, the task is Done with it for every task kind (today that happens only where decideOf > 0), as its own small ticket.",
+   "key": "sm-queue-stalled-1111",
+   "context_k": 150,
+   "at": "2027-01-01T13:58:53Z"
   }
  ]
 }
