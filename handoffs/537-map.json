@@ -1,0 +1,180 @@
+{
+  "ticket": 537,
+  "path": [
+    {
+      "kind": "manifest",
+      "name": "local/nations"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/nations.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Nations.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/CrawlerIngest.php"
+    },
+    {
+      "kind": "table",
+      "name": "nation_held_points"
+    }
+  ],
+  "data": [
+    {
+      "kind": "table",
+      "name": "entities",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "nation_held_points",
+      "access": "write",
+      "where": "live-code"
+    },
+    {
+      "kind": "table",
+      "name": "staff_accounts",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "support_tickets",
+      "access": "read",
+      "where": "live-code"
+    },
+    {
+      "kind": "table",
+      "name": "nation_shapes",
+      "access": "read",
+      "where": "live-db"
+    }
+  ],
+  "reuse": [
+    "app/lib/Nations.php:guardEntity",
+    "app/lib/Nations.php:holdReady",
+    "app/lib/Nations.php:undoHold",
+    "app/lib/Nations.php:undoSource",
+    "app/lib/Nations.php:undoAllowed",
+    "app/lib/Nations.php:heldList",
+    "app/admin/Access.php:canAs",
+    "app/lib/StaffLogin.php:levelName",
+    "app/lib/Workspaces.php:levelOf",
+    "app/lib/Workspaces.php:isTestLogin"
+  ],
+  "new": [
+    {
+      "ref": "app/lib/CrawlerIngest.php:pointAndHold",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "pointAndHold",
+          "guardNow($pdo, $entityId"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:confirmers",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "confirmers",
+          "staff_accounts WHERE status = 'active'",
+          "canAs(self::UNDO_ACCESS"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:confirmer",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "confirmer(",
+          "staff:"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:rollbackTicket",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "rollbackTicket",
+          "ROLLBACK_CATEGORIES",
+          "SELECT category FROM support_tickets"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "page": "/admin/nations.php?held=1",
+      "account": "executive",
+      "width": 1280,
+      "element": "Editor who confirmed it",
+      "expected": "a choice of staff accounts, with who can be picked in plain words",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/nations.php?held=1",
+      "account": "executive",
+      "width": 390,
+      "element": "For an incident only",
+      "expected": "the rollback says incident tickets only (Issue or Alert), no sideways scroll",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/faq.php#how-do-tribal-lands-appear",
+      "account": "none",
+      "width": 390,
+      "element": "How do tribal lands appear?",
+      "expected": "the staff account that confirmed it is recorded",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    }
+  ],
+  "placement": {
+    "module": "local",
+    "aos_workspace": 3,
+    "quote": "Directory & Places (Get Local 360\u00b0 Workspace)"
+  },
+  "public_page": {
+    "pages_entry": "/faq.php",
+    "menu": "none",
+    "quote": "their tools are the help pages (Help Center, Our approach, Privacy, Terms), in the rail on wider screens"
+  }
+}

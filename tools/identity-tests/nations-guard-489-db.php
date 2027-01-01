@@ -171,13 +171,17 @@ Access::actAs('staff', 'eng');
 $t('… a Staff login outside Content is refused too (greyed with who can)', !$okS && stripos($whyS, 'Content') !== false, $whyS);
 Access::actAs('manager', 'con');
 $t('… an Editor-level login in Content may', Nations::undoAllowed('editor') === [true, '']);
-$line = Nations::undoHold($pdo, $hid, 'Ed Itor (staff #7)', 'editor', '#489', 'off-land', 'Ed Itor', $src);
+// #537 (sm-nations-guard-3): from a page the Editor who confirmed it is a staff account data.nations allows, recorded as that account
+$pdo->exec("CREATE TABLE IF NOT EXISTS staff_accounts (id INT AUTO_INCREMENT PRIMARY KEY, staff_id VARCHAR(12) NULL, name VARCHAR(100) NOT NULL DEFAULT '', role VARCHAR(20) NOT NULL DEFAULT '', level VARCHAR(20) NULL, department VARCHAR(8) NULL, status VARCHAR(20) NOT NULL DEFAULT 'active', email VARCHAR(190) NOT NULL DEFAULT '', user_id INT NULL, assists INT NULL)");
+$pdo->exec("DELETE FROM staff_accounts"); $pdo->exec("INSERT INTO staff_accounts (staff_id, name, role, level, department, status, email) VALUES ('TRV-0007', 'Ed Itor', 'editor', 'editor', 'con', 'active', 'ed@traversence.com')");
+$edAcct = 'staff:' . (int) $pdo->lastInsertId();
+$line = Nations::undoHold($pdo, $hid, 'Ed Itor (staff #7)', 'editor', '#489', 'off-land', $edAcct, $src);
 Access::actAs(null); Nations::$webTest = null;
 $hu2 = $held($u); $r2 = $pdo->query("SELECT undone_by, undo_ticket, undo_role, undo_why, confirmed_by, undo_source FROM nation_held_points WHERE id = $hid")->fetch(PDO::FETCH_ASSOC);
 $t('a confirmed Undo: the listing\'s point is back, the row kept and marked with who, the ticket, the reason, the Editor and the source',
     $pt($u) === [35.74, -110.34] && $hu2['undone_at'] !== null && round((float) $hu2['lat'], 2) == 35.74
-    && $r2 === ['undone_by' => 'Ed Itor (staff #7)', 'undo_ticket' => '489', 'undo_role' => 'editor', 'undo_why' => 'off-land', 'confirmed_by' => 'Ed Itor', 'undo_source' => $src], [$pt($u), $r2]);
-$t('… its line says why, who confirmed it, the ticket, and that code won\'t hold it again', strpos($line, 'off the land') !== false && strpos($line, 'Ed Itor confirmed') !== false && strpos($line, '#489') !== false && strpos($line, 'won\'t hold this point again') !== false, $line);
+    && $r2 === ['undone_by' => 'Ed Itor (staff #7)', 'undo_ticket' => '489', 'undo_role' => 'editor', 'undo_why' => 'off-land', 'confirmed_by' => 'Ed Itor · Editor · Content (TRV-0007)', 'undo_source' => $src], [$pt($u), $r2]);
+$t('… its line says why, who confirmed it, the ticket, and that code won\'t hold it again', strpos($line, 'off the land') !== false && strpos($line, 'Ed Itor') !== false && strpos($line, 'confirmed against a public source') !== false && strpos($line, '#489') !== false && strpos($line, 'won\'t hold this point again') !== false, $line);
 $t('… twice: refused (undone already), nothing changes', $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', $src, 'move 2822'), 'undone already') && $pt($u) === [35.74, -110.34]);
 $t('… a confirmed undo stays: the next machine write doesn\'t hold it again', Nations::guardNow($pdo, $u, 'ingest') === null && $pt($u) === [35.74, -110.34] && $heldN($u) === 1);
 SearchIndex::indexListings($pdo, [$u]);
@@ -205,7 +209,7 @@ $rb = $pdo->query("SELECT undone_by, undo_ticket, undo_role, confirmed_by, undo_
 $t('the rollback: every walk hold still as the walk left it gets its stored point back', $un >= 2 && $pt($s1) === [35.75, -110.35] && $pt($v) === [35.73, -110.33], [$un, $left, $pt($s1)]);
 $t('… each row kept, marked undone_by rollback with the ticket and the Guard\'s Go, no Editor and no reason (never an exemption)',
     $rb['undone_by'] === 'rollback' && $rb['undo_ticket'] === '489' && $rb['undo_role'] === 'privacy-guard' && $rb['confirmed_by'] === null && $rb['undo_why'] === null && strpos((string) $rb['undo_source'], 'Guard Go move 2790') === 0, $rb);
-$t('… a confirmed undo isn\'t touched by it (still its Editor\'s)', $pdo->query("SELECT confirmed_by FROM nation_held_points WHERE id = $hid")->fetchColumn() === 'Ed Itor');
+$t('… a confirmed undo isn\'t touched by it (still its Editor\'s)', $pdo->query("SELECT confirmed_by FROM nation_held_points WHERE id = $hid")->fetchColumn() === 'Ed Itor · Editor · Content (TRV-0007)');
 $t('… its line says search still shows none raw and the next write holds them again', strpos($rline, '#489') !== false && strpos($rline, 'Search still shows none') !== false && strpos($rline, 'holds each again') !== false, $rline);
 $t('… not undone for the guard or search (Nations::undone is false for a rollback row)', !Nations::undone($pdo, $s1, 35.75, -110.35));
 SearchIndex::indexListings($pdo, [$s1, $v]);
