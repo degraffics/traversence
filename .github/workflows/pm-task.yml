@@ -392,6 +392,7 @@ jobs:
           python3 -c 'import json,os; e=os.environ; print("json=" + json.dumps({"--as": [e["AS"]], "--session": [e["AS"]], "--ticket": [e["TICKET"]], "@work": [e["TICKET"]]}))' >> "$GITHUB_OUTPUT"
       - id: fold
         name: The agent's records on main (schema-checked, ALLOW and its own identity only, main's code)
+        if: needs.task.result != 'skipped'   # a call the gate didn't run has no agent and no hand-off
         uses: ./.github/actions/agent-land
         with:
           name: pm-task-handoff
@@ -400,6 +401,7 @@ jobs:
           bind: ${{ steps.bind.outputs.json }}
       - id: outcome
         name: The call's verdict, read here from its execution file (main's code)
+        if: needs.task.result != 'skipped'   # as before the split: a call not run posts its job's result alone
         env:
           EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
           READ_OK: ${{ needs.task.outputs.read_ok }}
