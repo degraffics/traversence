@@ -26334,6 +26334,16 @@
    "evidence": "Read the packet: request, 137-line thread, 2 earlier results, decisions/0184 \u00a78 (move 22459, and the 2026-12-26 note on builder records). Cause: SiteShare raised this System alert (site-share-support-record-result) because session_01CXLi5i9BvotZMgLbweXvpN recorded results by hand on TRV-20261225-00128 (config/control). It isn't builder or machinery work, so it counts against the site's share. The thread repeats the same 'Another session move' line about every hour from move 485 to 1919, for Diagnosing and then Evaluating. The step the site didn't take is recording a ticket's result from its step output. Task #1150 returned No-go: a possible duplicate of TRV-20261226-00094, -00097, TRV-20261230-00010, -00018 and -00021 (same per-step System ticket family). No rulings on the ticket. The ticket's fields are unchanged: category Alert and channel System fit; priority 3 and tier 1 were stored provisionally and are left to #1152. Not changed: I made no edits, and nothing here is a Jason ruling. Next: merge it with those tickets, or close it as a duplicate citing 0184 \u00a78, and fix the code that lets TRV-20261225-00128's result be recorded by hand.",
    "actions": [],
    "session": "st-1151-270101022257"
+  },
+  {
+   "n": 1974,
+   "task": 1082,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from research/ai-results/site-build-rel-st1080-261226133439 and -135002 (cost.json and answer .md): both batch answers ended end_turn with a one-line 'CANNOT: app/lib/SupportQueue.php is not given' (out 184 and 236 tokens, no blank answers). That is release_job.py's designed answer (SYSTEM: 'When what you are given is not enough ... answer only CANNOT'), not a Batch or ReleaseJob fault; the job for task #1080 was built without its --files including SupportQueue.php (inbound(), ticket(), apply(), thread writer, prior-status field, held list). The resend repeated the same input, so it failed identically. SupportQueue.php is 273475 bytes (~70k tokens), so passing it whole will not fit; fix is to re-run #1080 with a sliced source file (inbound(), ticket(), apply(), the Pending/Requester-reply return, support_thread schema) in --files, and to say a held-list table may be created if needed. The resend-once-by-code step should not resend an identical CANNOT answer. Tickets 00007 (task #1080) is the one to re-run; this ticket's duplicates (00139, 00146, 00148, 00003, 00017) are likely the same cause.",
+   "actions": [],
+   "session": "st-1082-270101022254"
   }
  ]
 }
