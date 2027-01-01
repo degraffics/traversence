@@ -41993,6 +41993,21 @@
    "run": "53119966656",
    "evidence": "Actions run 53119966656 started (call st-2430-270101093357)",
    "session": "st-2430-270101093357"
+  },
+  {
+   "n": 3158,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. No-go on PR #3144 r2 head b5ca8651. What passed: the r1 findings are fixed (IntakeStager path, the eight readers plus held-hashes, the FAQ listed by file). test_guard_required passes 11/11 with TV_MIRROR set (the mirror check runs). release-send-refusal-test and preflight-parity pass. Every call site passes the nations list. The Guard role is read only from a role starting 'Privacy'. What fails: NATIONS_READERS misses the guard's other entry points. Six live files call it only through Landmarks::isProtected() or the Landmarks::NATION / Landmarks::SENSITIVE patterns, and none of them is caught: app/lib/Gemini.php (NATION, SENSITIVE: keeps nations' content from Gemini, R12/0164), GuideAudits.php, HelpFind.php, LiveEvents.php, SupportQueue.php (isProtected) and StockLibrary.php (SENSITIVE). A zip that weakens one of those checks goes out without the Guard. Fix: widen the pattern to Landmarks::(visible\\w*|isProtected|NATION|SENSITIVE), and add these six to the mirror test's set of expected callers. Cosmetic: high_risk() now has two docstrings, and the second is a no-op string.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: No-go. No-go on PR #3144 r2 head b5ca8651. What passed: the r1 findings are fixed (IntakeStager path, the eight readers plus held-hashes, the FAQ listed by file). test_guard_required passes 11/11 with TV_MIRROR set (the mirror check runs). release-send-refusal-test and preflight-parity pass. Every call site passes the nations list. The Guard role is read only from a role starting 'Privacy'. What fails: NATIONS_READERS misses the guard's other entry points. Six live files call it only through Landmarks::isProtected() or the Landmarks::NATION / Landmarks::SENSITIVE patterns, and none of them is caught: app/lib/Gemini.php (NATION, SENSITIVE: keeps nations' content from Gemini, R12/0164), GuideAudits.php, HelpFind.php, LiveEvents.php, SupportQueue.php (isProtected) and StockLibrary.php (SENSITIVE). A zip that weakens one of those checks goes out without the Guard. Fix: widen the pattern to Landmarks::(visible\\w*|isProtected|NATION|SENSITIVE), and add these six to the mirror test's set of expected callers. Cosmetic: high_risk() now has two docstrings, and the second is a no-op string.",
+   "key": "sm-guard-required",
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "b5ca86516b9fa4983e3ec1fb5941764c0e33b55b",
+   "at": "2027-01-01T09:36:35Z"
   }
  ]
 }
