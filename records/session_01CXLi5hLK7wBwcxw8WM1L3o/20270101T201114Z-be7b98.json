@@ -1,0 +1,24 @@
+{
+ "id": "20270101T201114Z-be7b98",
+ "session": "session_01CXLi5hLK7wBwcxw8WM1L3o",
+ "at": "2027-01-01T20:11:14Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "--ticket",
+  "407",
+  "--key",
+  "sm-diagnosing-share",
+  "result",
+  "--note",
+  "ADR manager's check (R20) on the drafted Decision Brief, moves 4419 and 4598 (sm-diagnosing-share). Verdict: OPEN: whether part of RUN_CAP's 6 places may be kept for Diagnosing tickets, out of queue order. Nothing already sets it. Searched (full text: reserve/reserved share/places/RUN_CAP/6 at once/queue order/fair/starve/machinery vs import/Alert priority/Diagnosing): decisions/ (0183 §3 Dispatch order: expedited, live harm, priority, due, oldest; 0184 §1 and its #2426 note: Critical first, then tier, soonest due, oldest; 0184 §5 notes of 2027-01-01 incl. 1960/1961 and the ~16:50 note: the clock raises priority, never tier; 0184's stall notes of 2027-01-01 (moves 3548, #572/#574): \"No share of the places is reserved, and the cap and the queue's order are unchanged (move 1398 as written; the CTO's move 3465)\", which records today's reading, not a ruling on a share; 0184 §8 note of 2026-12-25, Jason: machinery fixes are expedited, move 22459), faq.md (nothing on run places or queue order), handoffs/ (399-sq-drain-399b: RUN_CAP = 6 with the ruling; session-manager hand-off 2027-01-01 16:05 names this brief as the next step), support-moves.json and queue-moves.json (no Founder ruling on RUN_CAP, places or Alert vs Diagnosing order after move 1398; CTO 3465 routes a reserved share to Tier V; 3451 cause 2 gives \"for example 2 of 6\"). So it is Tier V and goes to Jason through the CEO.\n\nBrief checked against the ledger. Corrections made: (1) restored the quote of move 1398 and the reason it is Tier V (CTO 3465); (2) \"this morning\" given its time (311 at 10:49 UTC); (3) 80 starts confirmed from started moves n4391-4592 (they are on 30 tickets, not 29 as move 4598 says; the brief's words don't depend on it); (4) \"2 of the 6\" marked as the CTO's example size (3451); (5) option B's trade-off added: Jason's 2026-12-25 direction that machinery fixes are expedited (0184 §8, move 22459) and machinery Alerts would get 4 places, not 6; (6) A's consequence and the Undo said plainly. Releases #962, #963, #964, #966 confirmed Live and byte-checked (moves 3517, 3528, 3547, 3655); note #962's code answer read 0 after Live (3524).\n\nFINAL Decision Brief (not sent; to the CEO): Decision (nothing changes on the site yet): should 2 of the 6 run places be kept for the oldest Diagnosing tickets? Today the queue runs at most 6 at once in queue order (Critical first, then highest tier, then soonest due, then oldest), your ruling on #399 (move 1398, 2026-12-31 ~19:00 UTC: \"run session work on any ticket in queue order, at most 6 at once, inside the AI cap\"). A kept share changes \"in queue order\", so the CTO ruled it yours (Tier V, move 3465). Diagnosing is 363 at 20:01 UTC, up from 311 at 10:49 UTC; Incoming 3. In 19:03-20:03 UTC all 80 task starts went to machinery Alert tickets the site raised about itself, which come first by priority and tier; none reached a Diagnosing import. The fixes within your ruling are live (releases #962, #963, #964, #966) and Diagnosing still grows, more slowly (+2 in the last hour; it was about 6 an hour). Options: (A) keep strict queue order, no change: machinery Alerts keep all 6 places, and Diagnosing tickets get none while Alerts keep arriving. (B) keep 2 of the 6 places (the CTO's example size, move 3451) for the oldest Diagnosing tickets' next task (decide or Diagnostic), the other 4 in queue order. Trade-off: machinery fixes, which you said are expedited (0184 §8, 2026-12-25, move 22459), get 4 places instead of 6. It spends nothing new: same cap of 6, same AI cap. Measured by Diagnosing falling each hour; Undo: revert the release, and strict queue order returns. Recommended: B. Ruling asked: \"B\" or \"A\". The queue: https://traversence.com/admin/dashboard/support?sq_st=all . The thread: https://traversence.com/admin/dashboard/support/407",
+  "--role",
+  "ADR manager",
+  "--session",
+  "session_01CXLi5hLK7wBwcxw8WM1L3o"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hLK7wBwcxw8WM1L3o"
+ },
+ "msg": "Support move: result record (session_01CXLi5hLK7wBwcxw8WM1L3o)"
+}
