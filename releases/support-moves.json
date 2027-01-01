@@ -46818,6 +46818,21 @@
    "verdict": "notpage",
    "sha": "60dea06f10e8e85e8576115dd6f83dbfc35502d35c923bfaa862859be257d1ea",
    "at": "2027-01-01T12:21:38Z"
+  },
+  {
+   "n": 3506,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-dup-answer-live (PR #3157; zip sha256 60dea06f matches). Diffed against the live mirror: SupportSettle.php (pureDup) and the FAQ; php -l is clean. The live cause (move 3503) is right. pureDup took only 'ADR check (Go)' with answer open, but SupportQueue::diagnose also writes 'ADR check (Go: open, for the ADR manager at Planning)' with answer ask, which is 1420 of 3329 live lines. pureDup now takes both shapes, each only with its own answer, and never 'already set' or 'couldn't check'. This is within 2787's condition 1. An 'ask' answer is the possible ruling Jason's 2026-12-19 direction moved to Planning, not something that holds Diagnosing. A pure duplicate merged into its older twin of the same family leaves that question with the kept ticket, which carries the same finding, so nothing is lost. Conditions 2 to 6 of 2787 are unchanged by this diff.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-dup-answer-live (PR #3157; zip sha256 60dea06f matches). Diffed against the live mirror: SupportSettle.php (pureDup) and the FAQ; php -l is clean. The live cause (move 3503) is right. pureDup took only 'ADR check (Go)' with answer open, but SupportQueue::diagnose also writes 'ADR check (Go: open, for the ADR manager at Planning)' with answer ask, which is 1420 of 3329 live lines. pureDup now takes both shapes, each only with its own answer, and never 'already set' or 'couldn't check'. This is within 2787's condition 1. An 'ask' answer is the possible ruling Jason's 2026-12-19 direction moved to Planning, not something that holds Diagnosing. A pure duplicate merged into its older twin of the same family leaves that question with the kept ticket, which carries the same finding, so nothing is lost. Conditions 2 to 6 of 2787 are unchanged by this diff.",
+   "ticket": 565,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "60dea06f10e8e85e8576115dd6f83dbfc35502d35c923bfaa862859be257d1ea",
+   "at": "2027-01-01T12:23:24Z"
   }
  ]
 }
