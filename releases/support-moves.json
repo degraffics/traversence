@@ -62173,6 +62173,23 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4618,
+   "task": 3519,
+   "ticket": 576,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Job rel-st2795 answered CANNOT because the ticket's Done-when already landed in main (PR #3034), which release_job.py's SYSTEM prompt rightly allows ('CANNOT: <why>'). Tasks 2916/2917 and ruling from task 3347 agree: not a defect. No files change and no tests needed; close as not-a-defect. Optional follow-up (record CANNOT as done-already, not a build failure) belongs under sm-work-2334, not here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Nothing to fix: the job correctly answered CANNOT because the work is already in main (PR #3034).",
+     "cite": "tools/batch/release_job.py SYSTEM prompt; tasks 2916, 2917, 3347"
+    }
+   ],
+   "session": "st-3519-270101200710"
   }
  ]
 }
