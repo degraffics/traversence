@@ -33987,6 +33987,22 @@
     }
    ],
    "session": "st-1872-270101061811"
+  },
+  {
+   "n": 2572,
+   "task": 1804,
+   "ticket": 198,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results #813/#814. Task #812's No-go was (a) ADR check 'open' (site can't tell which decision sets it; 0184 only names the queue, nothing sets this failure) and (b) a possible-duplicate list (-00139, -00148, -00003, -00017, -00051) that I have not verified as the same ticket, so no duplicate close. Cause already found by #813 and confirmed by #814: both batch runs ended end_turn with 'CANNOT: files this change edits are not given'; the job never included releases/support-queue-playbooks.json or claude-docs/support-queue-playbooks.md, which release_job.py requires whole. Not a release_job.py fault; #808 needs a session whole-file edit plus tools/page-audit/playbook_check.py, not a re-send. Rerunning #812 would give the same No-go.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch job for #808 was not given the two whole files it edits, so the model answered CANNOT and the site counted it as no release handled (task #813, confirmed #814). Fix: build #808 by a session, whole-file edit then playbook_check.py; CANNOT answers should ticket the missing files."
+    }
+   ],
+   "session": "st-1804-270101061809"
   }
  ]
 }
