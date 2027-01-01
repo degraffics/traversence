@@ -36134,6 +36134,22 @@
    "run": "53105931915",
    "evidence": "Actions run 53105931915 started (call st-1886-270101071825)",
    "session": "st-1886-270101071825"
+  },
+  {
+   "n": 2729,
+   "task": 1886,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the two Diagnostic lines on the thread (run 1 and run 2 both: ADR check open, for the ADR manager; duplicate check lists 5 possible duplicates, unmerged). Task #1304 already found the cause: not a fault in tools/batch/release_job.py; both failed jobs answered its designed 'CANNOT: ...' line because the job's file list omitted SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php. Duplicates are unverified, so I do not close on them; the No-go is a repeat of the same check and rerunning it adds nothing. Next: re-run task #1247 on TRV-20261225-00124 with those files, or split it per file.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by task #1304: the build job was under-supplied (its file list omitted the files the change edits), so it answered CANNOT by design; re-run task #1247 on TRV-20261225-00124 with SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php, or split into one file per job. The duplicate list is not merged."
+    }
+   ],
+   "session": "st-1886-270101071825"
   }
  ]
 }
