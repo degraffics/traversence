@@ -42735,6 +42735,16 @@
    "key": "sm-records-off-main",
    "context_k": 60,
    "at": "2027-01-01T09:50:15Z"
+  },
+  {
+   "n": 3212,
+   "task": 2663,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Cause (task #1774, ruling on #2428): both batch answers for rel-st1484 were one-line CANNOTs because the job packet described another release (release 6 'Create ticket for staff'), not task #1484 (crawler assigns only Open hubs); the resend repeated that packet. tools/batch/release_job.py is not at fault: its SYSTEM prompt correctly allows CANNOT when the inputs do not fit. Plan: no site code changes. What changes: task #2662 (already queued and running as rel-st2662-270101094818) re-runs #1484 with a packet built from that ticket's own request plus the crawler hub-assignment files; the rel-st1484 packet is not reused. Files changed: none by this ticket; the release it returns names its own files and test. Tests: the release's own test (php tools/<area>-tests/test_<name>.php $SITE_APP) must fail on old code and pass on new, run by the release step. Done-when (already set, unchanged): task #1484 is re-run and returns a release or a recorded CANNOT, with the cause of the two failed answers fixed or named here. The cause is named on this thread (ruling on #2428); completion is then the #2662 outcome recorded on this ticket. Not run: no test named for this planning step.",
+   "actions": [],
+   "session": "st-2663-270101094755"
   }
  ]
 }
