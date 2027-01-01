@@ -1,0 +1,44 @@
+{
+    "id": 963,
+    "title": "A stopped task's question to the Project Manager gets its one runner: 1961's decide task, extended (r2: the catch-up never starves)",
+    "why": "Support #566 (sm-stopped-question-runner, move 3454), the CTO's diagnosis move 3451 (3): about 59 No-go tasks outside the Diagnostic (244 'Question to Project Manager' less 185 Diagnostic No-gos on live, runs 53132947256 and 53132949067) ask the Project Manager a question no task answers, so their tickets sit still. Move 1961's one decide task is extended to them, with the same typed answers and no re-handing: (1) handOff (and a runner's own question outcome to the Project Manager) makes ONE 'Decide the stopped task #N' task for the Project Manager through addTask (queue order, RUN_CAP, AI cap), never a second while one is open or done (stopDecideFor); (2) it answers only with the typed moves its ticket's status takes (stopMoves: closed_duplicate/closed_set with cite and cause_found in Diagnosing, escalate in Diagnosing/Evaluating/Resolving/Verifying) or none, which runs the stopped task once more with its retry spent; a move withdraws the stopped task (afterDecided, movedSince); (3) its own stop, or the task's second stop after it, escalates the ticket with no further hand-off (escalateStop); a decide task's run the machinery could not send (owner the session manager) is left to the machinery's route, never an escalation; (4) code answers first where it can: the stopped task no longer waits (runCode, $0) or a ruling on the thread names it (answeredBy); when the stopped task is answered another way its unstarted decide task is withdrawn at once on derive (standDown) so it never holds the ticket; (5) the ones stopped before this release get theirs from the watchdog's catch-up (stopDecideBacklog): every exclusion in its SQL (stopDecideCandidates: no Diagnostic No-go, no decide task of either prefix ever made for it), read past a kept cursor that wraps (SupportSettle::cursor, run STOP_DECIDE_RUN), as SupportSettle's sweeps do (the CTO's No-go, move 3500: the same class as 1706 and 1870), once per stopped task ever, each with an Undo (type stop_decide, withdraws it; the Undo's line points to Run or Escalate), counted in the watchdog's return; (6) none for a private ticket (its tasks never go to a run, PRIVATE_HOLD), an Escalated, Resolved or Closed one, a decide task, or a question to another owner. The Diagnostic's own decide task (isDecide, SupportSettle) is unchanged. r2 (the CTO's No-go, move 3500): the catch-up's exclusions are in its SQL and its read wraps past a kept cursor, so about 185 Diagnostic No-gos and any stops already answered on the thread never hold back the about 59 it is for; a refused answer names only the choices its ticket takes (decideAnswerRefusal, decideRefusalWords with stopMoves).",
+    "proposals": "",
+    "zip": "stop-decide-566.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0181-support-stopped-task-question-answered.md": {
+            "sha": "f02685d4441b51856e282218558a18d931eabe0ebbb9400df12dba1b4e103632",
+            "size": 2949,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "222a49656b2e0d1564ecef08c1907f60f7af37a7c30c24223e7325fc0cfcaee3",
+            "size": 332206,
+            "live_was": "1ae46a6f855a45e6ed2620d3a4ad38eb5251c12ff9dbb1aa893c67908b11ebb8"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "c993992966151e0e7608be69b7061933ca2c0273d0373857c680b6a7468c26c8",
+            "size": 274585,
+            "live_was": "4425c05169ceda977bdd07740caa10543817801aeae7dc5f1c5b9bb82ec0b7ce"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T12:48:53+00:00",
+            "by": 0,
+            "msg": "Uploaded stop-decide-566.zip: 3 files."
+        }
+    ]
+}
