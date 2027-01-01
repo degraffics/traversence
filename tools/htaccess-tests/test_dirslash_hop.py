@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""sm-dirslash-hop: the root .htaccess adds a folder's slash on the public path (rule 1b).
+"""sm-dirslash-hop and sm-htaccess-404-rule: the root .htaccess adds a folder's slash on the public path (rule 1b)
+and serves the site's own 404 page again (rule 7, restored from the 2026-10-23 backup).
 
 Runs a local Apache 2.4 with the live layout (the domain root holding .htaccess, website/ and app/; Host
 traversence.com) twice: once with the canonical live .htaccess (canonical/public_html-traversence.htaccess in
@@ -33,6 +34,7 @@ class Rig:
         for f, body in (('website/index.html', 'home'), ('website/claim/index.html', 'claim folder'),
                         ('website/claim.php', 'claim page'), ('website/experiences/index.html', 'exp'),
                         ('website/guides/coast/index.html', 'coast'), ('website/_errors/403.html', 'no'),
+                        ('website/_errors/404.php', 'SITE-404-PAGE'),
                         ('app/lib/x.php', 'secret')):
             open(os.path.join(root, f), 'w').write(body)
         shutil.copy(htaccess, os.path.join(root, '.htaccess'))
@@ -64,7 +66,7 @@ TypesConfig /etc/mime.types
 
     def get(self, path, host='traversence.com'):
         c = http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)
-        c.request('GET', path, headers={'Host': host}); r = c.getresponse(); r.read(); c.close()
+        c.request('GET', path, headers={'Host': host}); r = c.getresponse(); self.body = r.read().decode('utf-8', 'replace'); c.close()
         loc = r.getheader('Location') or ''
         for pre in ('http://%s' % host, 'https://%s' % host):
             if loc.startswith(pre):
@@ -119,6 +121,16 @@ class Staged(unittest.TestCase):
         self.assertEqual(self.rig.get('/app/lib/x.php')[0], 403)
         self.assertEqual(self.rig.get('/website/claim.php'), (301, '/claim.php'))
 
+    def test_missing_page_gets_the_sites_404_page(self):   # sm-htaccess-404-rule: rule 7 restored (decisions/0112)
+        for path in ('/no-such-page', '/no-such-folder/deeper', '/claim/missing.html'):
+            self.assertEqual(self.rig.get(path), (404, ''), path)
+            self.assertIn('SITE-404-PAGE', self.rig.body, path)
+
+    def test_existing_pages_keep_their_own_body(self):
+        for path, body in (('/', 'home'), ('/claim/', 'claim folder'), ('/claim.php', 'claim page')):
+            self.assertEqual(self.rig.get(path), (200, ''), path)
+            self.assertEqual(self.rig.body, body, path)
+
 
 @unittest.skipUnless(APACHE and os.path.isdir(MODS) and os.path.exists(CANON), 'apache2 or canonical copy missing')
 class CanonicalReproducesLive(unittest.TestCase):
@@ -126,17 +138,28 @@ class CanonicalReproducesLive(unittest.TestCase):
         rig = Rig(CANON)
         try:
             self.assertEqual(rig.get('/claim'), (301, '/website/claim/'))
+            self.assertEqual(rig.get('/no-such-page')[0], 404)
+            self.assertNotIn('SITE-404-PAGE', rig.body)   # live today: Apache's plain 404
         finally:
             rig.stop()
 
 
 @unittest.skipUnless(os.path.exists(CANON), 'canonical copy missing')
-class OnlyRule1bAdded(unittest.TestCase):
-    def test_diff_is_one_block_before_rule_2(self):
+class OnlyRule1bAndRule7(unittest.TestCase):
+    def test_diff_is_rule_1b_and_rule_7(self):
         canon = open(CANON).read(); staged = open(STAGED).read()
         start = staged.index('# 1b. '); end = staged.index('# 2. Internally serve')
-        self.assertEqual(staged[:start] + staged[end:], canon)
+        rule7 = staged.index('\n# 7. The site')
+        self.assertEqual(staged[:start] + staged[end:rule7], canon)
         self.assertLess(staged.index('# 1. If a visitor'), start)
+        self.assertTrue(staged.endswith('ErrorDocument 404 /website/_errors/404.php\n'))
+
+    def test_rule_7_is_the_backups_word_for_word(self):
+        backup = os.path.join(os.path.dirname(os.path.dirname(CANON)), 'sync-storage', '_htaccess-backups', '20261023-111617Z.htaccess')
+        if not os.path.exists(backup):
+            self.skipTest('backup not checked out')
+        staged = open(STAGED).read()
+        self.assertEqual(open(backup).read()[len(open(CANON).read()):], staged[staged.index('\n# 7. The site'):])
 
 
 if __name__ == '__main__':

@@ -57,3 +57,7 @@ Options -Indexes
 # anyone who lands on a blocked internal path (rule 4). Status code stays
 # 403 -- this only changes what's shown, not the actual access decision.
 ErrorDocument 403 /website/_errors/403.html
+
+# 7. The site's own "page not found" (2026-10-23, decisions/0112): the site's header, search and the main places to
+# go, for any address that isn't there. Status code stays 404, so search engines don't list it.
+ErrorDocument 404 /website/_errors/404.php

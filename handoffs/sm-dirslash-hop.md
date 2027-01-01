@@ -14,9 +14,12 @@ The same for every folder under `website/` (`/experiences`, `/journeys`…). Cau
 
 One block, rule 1b, in the root `.htaccess` before rule 2: a traversence.com address (not under `/website/`) whose
 `website/<path>` is a folder and that doesn't end in `/` gets a 301 to `/<path>/` on the public path, query kept.
-Nothing else changes. The whole file is `handoffs/sm-dirslash-hop/_htaccess-staged.txt`: the canonical live copy
+Nothing else changes. With it, rule 7 (ticket `sm-htaccess-404-rule`, move 1855): `ErrorDocument 404
+/website/_errors/404.php` restored word for word from `_htaccess-backups/20261023-111617Z` (decisions/0112), so a
+missing page shows the site's own "We couldn't find that page" with status 404 (`website/_errors/404.php` is on the
+live mirror and answers live today). One promotion carries both. The whole file is `handoffs/sm-dirslash-hop/_htaccess-staged.txt`: the canonical live copy
 (`degraffics/traverse-3way-sync` `canonical/public_html-traversence.htaccess`, which the sync run of 2027-01-01 00:42
-UTC confirmed matches live) plus rule 1b. After it: `/claim` → `/claim/` → `/claim.php` (2 hops, none with /website/).
+UTC confirmed matches live) plus rule 1b and rule 7. After it: `/claim` → `/claim/` → `/claim.php` (2 hops, none with /website/).
 
 ## Route: .htaccess staged promotion, not a release zip
 
@@ -34,16 +37,18 @@ no address shows `/website/`.
 
 ## Tests
 
-`tools/htaccess-tests/test_dirslash_hop.py` (local Apache 2.4 with the live layout, Host traversence.com): 7/7 pass.
+`tools/htaccess-tests/test_dirslash_hop.py` (local Apache 2.4 with the live layout, Host traversence.com): 10/10 pass.
 The canonical file reproduces live's `/claim` → `/website/claim/`; the staged file adds the slash on the public path
 for `/claim`, `/experiences`, `/guides/coast` and www, keeps the query, no hop shows `/website/` (≤2 hops), and `/`,
-`/claim/`, `/claim.php`, 404s, `/app` 403 and `/website/claim.php` → `/claim.php` are unchanged; the file differs from
-canonical only by rule 1b.
+`/claim/`, `/claim.php`, 404s, `/app` 403 and `/website/claim.php` → `/claim.php` are unchanged; a missing page gets the site's 404 page with
+status 404 (canonical: Apache's plain one) and existing pages keep their own body; the file differs from canonical only
+by rule 1b and rule 7, which is the backup's word for word.
 
 ## What the system learned
 
 - The live `.htaccess` has lost rule 7 (`ErrorDocument 404 /website/_errors/404.php`, decisions/0112): the newest
   backup (`_htaccess-backups/20261023-111617Z`) has it, canonical and live don't, and live's 404 is Apache's plain
-  page. A promotion on 2026-10-23 replaced a hand edit with an older staged file. Its own ticket; not bundled here.
+  page. A promotion on 2026-10-23 replaced a hand edit with an older staged file. Ticketed as sm-htaccess-404-rule
+  (move 1855) and folded into this staged file at the session manager's word.
 - A staged file left in OneDrive after its promotion can silently undo a later cPanel hand edit on the next run
   (it differs from live, so it's promoted again). After a promotion, the staged file should be removed.
