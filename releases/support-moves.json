@@ -66106,6 +66106,42 @@
    "run": "53204805163",
    "evidence": "Actions run 53204805163 started (call st-3597-270101214913)",
    "session": "st-3597-270101214913"
+  },
+  {
+   "n": 4873,
+   "task": 3640,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #3631 (Fix the cause) was sent to the Batch release job, which cannot be given app/lib/SupportRun.php (345253 bytes, over its 150000-byte cap); a rerun gets the same CANNOT. This is not a Founder ruling: 0184 \u00a78 and R0 already route machinery fixes to an expedited session, and that is already under way: Release A2 (PR #3184, zip sm-queue-six-a2-644) has planning Go, build Go, and CTO tier4 Go at 21:45; Release B design (PR #3185) has Release & QA Go at 21:37. Jason's 21:05 direction (no asks to merge or approve) stands. Decision: withdraw the stopped job task, drop the ticket back to Tier 4 (its CTO), and let the session releases finish.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier V is not needed: the size-capped Batch job is the wrong tool for SupportRun.php. The fix is built by expedited machinery sessions (0184 \u00a78, R0): Release A2 (PR #3184) and Release B (design PR #3185), in the CTO order of moves 4747/4750. Nothing here goes to Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R20; CTO move 4747/4750; Jason move 4735"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3631,
+     "reason": "Its job cannot be given SupportRun.php at the size limit; the same packet gets the same No-go. The fix is built by the session releases A2 and B instead."
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 4,
+     "cite": "CTO ruling 4747/4750: the CTO decides it; escalation to V was only the size-limit stop, answered here"
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "CEO answered the escalation: session releases A2 and B carry the fix; the stopped job task is withdrawn"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: the build job cannot take SupportRun.php at its size, so task #3631 is withdrawn. Releases A2 (PR #3184) and B (PR #3185) are built by machinery sessions under 0184 \u00a78 and continue through their gates. Nothing needs Jason."
+    }
+   ],
+   "session": "st-3640-270101214616"
   }
  ]
 }
