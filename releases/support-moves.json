@@ -23870,6 +23870,16 @@
    "run": "53061255022",
    "evidence": "Actions run 53061255022 started (call st-1669-270101001931)",
    "session": "st-1669-270101001931"
+  },
+  {
+   "n": 1786,
+   "task": 1148,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in tools/page-audit/release_send.py: latest_on() falls back to (on or ms)[-1], so gates()/tier4_missing() reported 'its latest record is No-go (move N)' for a record on another sha. Already fixed in main by PR #3084 (e3fed4e3d): no_record_on() (release_send.py:344) says 'no <gate> record on this zip's sha (...) yet; records on other shas ... do not count' and names no other move, used at lines 365 and 415 guarded by on_zip(). Test tools/workflow-tests/gates_test.py: 21 tests OK, including test_no_record_on_this_zip_names_no_other_zips_move. Remaining: Release & QA on PR #3084 per the builder's result.",
+   "actions": [],
+   "session": "st-1148-270101001933"
   }
  ]
 }
