@@ -323,5 +323,74 @@ $ok('r5: through fromGit a refused answer is applied as the stop rule (never a r
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 
 $ok('#407 (CTO move 2170): ...and its Run does it: the stopped Diagnostic runs again (the button\'s action, SupportRun::rerun)', ($rr = SupportRun::rerun($pdo, (int) $sd1[0], $s1)) !== '' && strpos($rr, 'Run: ') === 0, [$rr ?? null, $task($sd1[0])]);
+// 13. #407 r6 sq-dup-407f (0184 §5's note of 2027-01-01, later; the CTO's Tier IV Go with six conditions, support move 2787): code answers a
+// pure-duplicate No-go itself: the merge into the oldest ticket of the same intake family, with its Undo, closing the decide task and the Diagnostic
+// in one transaction; a mixed No-go keeps its decide task; a person's or the Founder's ticket is left alone; an Undo stays undone for the pair.
+require_once $app . '/lib/SupportSettle.php'; $pdo->exec('DROP TABLE IF EXISTS support_settle_backup');
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+$sysN = 0;
+$sys = function (string $key, string $channel = 'System', string $subj = 'A Batch release job was not sent (ticket #407)') use ($S, $pdo, &$sysN) {   // a machine alert entering Diagnosing with its Diagnostic, as the intake door and derive make it
+    $sysN++;
+    $id = $S::open($pdo, ['channel' => $channel, 'category' => 'Alert', 'area' => SupportQueue::areas()[0], 'subject' => $subj, 'request' => $subj . ' Detail: call ' . $key . ' run ' . $sysN, 'sent_by' => 'releases', 'priority' => 3, 'tier' => 1, 'first' => ['kind' => 'intake', 'body' => 'Imported from the system record ' . $key . ' as received.']], 'Intake (system)');
+    $pdo->prepare("UPDATE support_tickets SET intake_key = ?, visibility = 'staff', status = 'Diagnosing', capacity_wait = 0 WHERE id = ?")->execute(['system:' . $key, $id]);
+    $pdo->exec("DELETE FROM support_tasks WHERE ticket_id = $id"); return $id; };
+$diagOn = function (int $k) use ($S, $pdo) { return $S::addTask($pdo, $k, 'ADR and duplicate check (the Diagnostic)', 'diagnose', 'Project Manager', 'the system'); };
+$whyNot = function (int $k) use ($pdo, $decides) { $pdo->exec("UPDATE support_tasks SET call_id = '' WHERE ticket_id = $k AND action = 'decide' AND status = 'Queued'"); return SupportSettle::dupWhyNot($pdo, $decides($k)[0]); };   // the reason code gives, its decide task taken back from its session (as if not sent yet)
+$undoLineOn = function (int $k) use ($pdo) { $q = $pdo->prepare("SELECT * FROM support_thread WHERE ticket_id = ? AND undo_data LIKE '%\"rule\":\"family\"%' ORDER BY id DESC LIMIT 1"); $q->execute([$k]); return $q->fetch(PDO::FETCH_ASSOC) ?: null; };
+$ok('r6 (2): the family is the map\'s: the call taken out, one per ticket or task; any other id is its own family; no key, none',
+    SupportSettle::family('system:release-job-407-rel-st88-270101074100') === ['system', 'release-job-407'] && SupportSettle::family('system:release-job-cannot-407-rel-st88-270101') === ['system', 'release-job-cannot-407']
+    && SupportSettle::family('system:build-job-end-rel-st88-270101074100') === ['system', 'build-job-end-rel-st88'] && SupportSettle::family('system:domain-recheck-2027-01-01') === ['system', 'domain-recheck-2027-01-01'] && SupportSettle::family('') === ['', '']);
+// the pure duplicate, on the event path: the Diagnostic's No-go (after its one retry) makes the decide task, and code answers it at once
+$o1 = $sys('release-job-407-rel-st88-270101070000'); $pdo->exec("UPDATE support_tickets SET status = 'Evaluating' WHERE id = $o1");   // the original, open and older
+$calls = []; $d1 = $sys('release-job-407-rel-st91-270101071500'); $g1 = $diagOn($d1); $dk1 = $decides($d1);
+$k1 = $S::ticket($pdo, $d1); $ul = $undoLineOn($o1); $ud = $ul ? json_decode((string) $ul['undo_data'], true) : [];
+$ok('r6 (1, 4): a pure duplicate (ADR open, only the duplicate check No-go) is merged by code into the older ticket of its family, with no session sent', (int) $k1['merged_into'] === $o1 && count($dk1) === 1 && !array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === (int) $dk1[0]['id']), [$k1['merged_into'], $dk1, $calls]);
+$ok('r6 (4): in the same move the decide task is Done with its typed answer (closed_duplicate, its cite), the Diagnostic withdrawn by it', $task((int) $dk1[0]['id'])['status'] === 'Done' && strpos((string) $task((int) $dk1[0]['id'])['evidence'], 'close as a duplicate of ' . $S::ticket($pdo, $o1)['ticket_no']) !== false && $task($g1)['status'] === 'Withdrawn', [$task((int) $dk1[0]['id']), $task($g1)]);
+$ok('r6 (4): the Undo line is on the kept ticket, naming the pair and the two tasks', $ul !== null && ($ud['type'] ?? '') === 'settle_merge' && (int) ($ud['old'] ?? 0) === $d1 && (int) ($ud['into'] ?? 0) === $o1 && (int) ($ud['decide'] ?? 0) === (int) $dk1[0]['id'] && (int) ($ud['diag'] ?? 0) === $g1, $ud);
+$ok('r6 (6): it is counted', SupportSettle::dupMerged($pdo) === 1);
+// a mixed No-go keeps its decide task: the ADR check couldn't check, or found it already set
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => '', 'line' => ''];
+$calls = []; $d2 = $sys('release-job-407-rel-st92-270101072000'); $g2 = $diagOn($d2); $dk2 = $decides($d2);
+$ok('r6 (1): a mixed No-go (the ADR check couldn\'t check) is not merged: its decide task is its runner, sent in its turn', $S::ticket($pdo, $d2)['merged_into'] === null && count($dk2) === 1 && array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === (int) $dk2[0]['id']), [$dk2, $calls]);
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'set', 'line' => 'already set: decisions/0184 §2', 'by' => 'code', 'src' => ['decisions/0184 §2']];
+$d3 = $sys('release-job-407-rel-st93-270101072500'); $g3 = $diagOn($d3);
+$ok('r6 (1): ...and so is one whose ADR half found it already set (not a pure duplicate)', $S::ticket($pdo, $d3)['merged_into'] === null && count($decides($d3)) === 1 && $whyNot($d3) === 'not a pure duplicate', $whyNot($d3));
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+// condition 2: another family (another ticket's release job) is never merged, though its words match
+$d4 = $sys('release-job-412-rel-st94-270101073000'); $g4 = $diagOn($d4);
+$ok('r6 (2): a ticket of another family (release-job-412 named beside release-job-407 by words) is left for its decide task', $S::ticket($pdo, $d4)['merged_into'] === null && count($decides($d4)) === 1 && $whyNot($d4) === 'no open, older ticket of its intake family was named', $whyNot($d4));
+// R&Q's advisory on r5 (move 2838): a stray '#N' or ticket number in the words is never a cite here: code merges only into a ticket the duplicate
+// check named and whose intake family it reads from the records
+$o1no = $S::ticket($pdo, $o1)['ticket_no'];
+$d9 = $sys('release-job-413-rel-st99-270101073200', 'System', 'A Batch release job was not sent (ticket #407), the same as #' . $o1 . ' and ' . $o1no); $g9 = $diagOn($d9);
+$ok('r6 (2): a stray "#N" and the ticket number of a family ticket in the words merge nothing: another family stays for its decide task', $S::ticket($pdo, $d9)['merged_into'] === null && count($decides($d9)) === 1 && $whyNot($d9) === 'no open, older ticket of its intake family was named', $whyNot($d9));
+// condition 3: a person's ticket, the Founder's, and a machine's ticket a person wrote on are left alone
+$d5 = $sys('release-job-407-rel-st95-270101073500', 'Customer'); $g5 = $diagOn($d5);
+$d6 = $sys('release-job-407-rel-st96-270101074000', 'Founder'); $g6 = $diagOn($d6);
+$d7 = $sys('release-job-407-rel-st97-270101074500'); $pdo->exec("UPDATE support_tickets SET channel = 'Customer' WHERE id = $d7"); $g7 = $diagOn($d7);   // held while a person writes on it
+$S::line($pdo, $d7, 'note', 'Dana (Project Manager)', 'I am looking at this one.'); $pdo->exec("UPDATE support_tickets SET channel = 'System' WHERE id = $d7");
+$ok('r6 (3): a member\'s and the Founder\'s ticket are never merged by code, each keeps its decide task', $S::ticket($pdo, $d5)['merged_into'] === null && $S::ticket($pdo, $d6)['merged_into'] === null && count($decides($d5)) === 1 && count($decides($d6)) === 1
+    && strpos($whyNot($d5), 'a person\'s ticket') === 0 && strpos($whyNot($d6), 'a person\'s ticket') === 0, [$whyNot($d5), $whyNot($d6)]);
+$ok('r6 (3): ...and a System ticket a person wrote on after intake is left alone too, by the sweep as well', SupportSettle::dupSweep($pdo) === 0 && $S::ticket($pdo, $d7)['merged_into'] === null && strpos($whyNot($d7), 'a person wrote on it') === 0, $whyNot($d7));
+// condition 3: a busy decide task (sent to its session) is not answered under it
+$pdo->exec("UPDATE support_tickets SET channel = 'Customer' WHERE id = $o1");   // hold the event path: made only, then freed for the sweep
+$d8 = $sys('release-job-407-rel-st98-270101075000', 'Customer'); $g8 = $diagOn($d8); $dk8 = $decides($d8)[0]; $pdo->exec("UPDATE support_tickets SET channel = 'System' WHERE id IN ($o1, $d8)");
+$pdo->prepare("UPDATE support_tasks SET status = 'Queued', call_id = 'st-busy' WHERE id = ?")->execute([(int) $dk8['id']]);
+$ok('r6 (3): a decide task sent to its session is busy: code does not answer under it', SupportSettle::dupSweep($pdo) === 0 && $S::ticket($pdo, $d8)['merged_into'] === null);
+// the clock: one left Queued (in line for a place) is answered by the tick, and the tick counts it
+$pdo->prepare("UPDATE support_tasks SET call_id = '', next_step = ? WHERE id = ?")->execute([SupportRun::PLACE, (int) $dk8['id']]);
+$tk8 = SupportQueue::tick($pdo);
+$ok('r6 (6): the tick answers a decide task waiting for a place (code needs none) and reports how many it merged', (int) ($tk8['dup_merged'] ?? -1) === 1 && (int) $S::ticket($pdo, $d8)['merged_into'] === $o1 && $task((int) $dk8['id'])['status'] === 'Done' && $task($g8)['status'] === 'Withdrawn' && SupportSettle::dupMerged($pdo) === 2, [$tk8, $task((int) $dk8['id'])]);
+$ok('r6 (4): in a transaction code gives no answer (its own transaction, with its Undo line, or none)', (function () use ($pdo, $decides, $d4) { $pdo->beginTransaction(); $w = SupportSettle::dupAnswer($pdo, $decides($d4)[0]); $pdo->rollBack(); return $w === ''; })());
+// condition 5: an Undo is final for the pair; the ticket is back in Diagnosing with its decide task Queued (and started in its turn)
+$ul8 = null; $q8 = $pdo->prepare("SELECT * FROM support_thread WHERE ticket_id = ? AND undo_data LIKE ? ORDER BY id DESC LIMIT 1"); $q8->execute([$o1, '%"old":' . $d8 . ',%']); $ul8 = $q8->fetch(PDO::FETCH_ASSOC);
+$calls = []; $ru = SupportRun::applyActions($pdo, $o1, [['type' => 'undo', 'line_id' => (int) $ul8['id'], 'reason' => 'test: not the same job']], 'Project Manager', 'page');
+$k8 = $S::ticket($pdo, $d8); $t8 = $task((int) $dk8['id']);
+$ok('r6 (5): Undo brings the ticket back to Diagnosing on its own, its Diagnostic back to its question, its decide task Queued and sent in its turn', !empty($ru[0]['ok']) && $k8['merged_into'] === null && (string) $k8['status'] === 'Diagnosing' && $task($g8)['status'] === 'No-go' && strpos((string) $task($g8)['next_step'], SupportRun::DIAG_NOGO) !== false && $t8['status'] === 'Queued' && (string) $t8['call_id'] !== '' && array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === (int) $dk8['id']), [$ru, $k8['merged_into'], $task($g8), $t8]);
+$pdo->prepare("UPDATE support_tasks SET call_id = '', next_step = ? WHERE id = ?")->execute([SupportRun::PLACE, (int) $dk8['id']]);
+$ok('r6 (5): the Undo stays undone: neither the sweep, the tick nor the decide task\'s own start merges it again, into that ticket or another of its family', SupportSettle::dupSweep($pdo) === 0 && (int) (SupportQueue::tick($pdo)['dup_merged'] ?? -1) === 0 && SupportRun::onTask($pdo, (int) $dk8['id']) !== '' && $S::ticket($pdo, $d8)['merged_into'] === null && SupportSettle::pairUndone($pdo, $d8, $o1) && $whyNot($d8) === 'a person undid code\'s merge of it: its decision task answers it' && SupportSettle::dupMerged($pdo) === 2, [$S::ticket($pdo, $d8)['merged_into'], $whyNot($d8)]);
+$ok('r6 (5): the Undo line says so, and the ticket that came back names its next step', (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $o1 AND body LIKE '%code never merges these two again%'")->fetchColumn() >= 2 && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $d8 AND body LIKE 'Back on its own after the merge by code was undone. The Project Manager\\'s decision task decides it in its turn.%'")->fetchColumn() === 1);
+$ok('r6: the one other decide task on the pair\'s tickets is untouched (the first merge stands)', (int) $S::ticket($pdo, $d1)['merged_into'] === $o1);
+
 if ($keptNde !== null) file_put_contents($pfNde, $keptNde);
 echo "$n checks, $fails failed\n"; exit($fails ? 1 : 0);

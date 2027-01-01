@@ -271,6 +271,35 @@ try {
     $w = $R::onTask($pdo, $xt5);
     $ok('...once the close commits, the send reads the ticket closed and stands down', !in_array($xt5, $sent, true) && strpos((string) $task($xt5)['next_step'], SupportRun::STOOD_DOWN . 'its ticket was closed') === 0, [$w, $task($xt5)]);
     $p2 = null; $R::$capSeam = null;
+
+    // #407 r6 sq-dup-407f (the CTO's Tier IV Go with six conditions, support move 2787): the clock's catch-up answers a pure duplicate's decide task
+    // by code: the merge into the oldest of its intake family with its Undo; a mixed No-go and a Founder's ticket keep their decide task; a task that
+    // starts between the read and the move stops it; an Undo stays undone for the pair.
+    $S::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+    $dupCase = function (string $channel, string $key) use ($pdo, $S, $R, $mk, $add) {   // a ticket stopped at its Diagnostic, its decide task made only (the paused queue starts nothing)
+        $k = $mk($channel, 'Alert', 'A build job\'s end could not be told to its task (#2440)', 'A build job\'s end could not be told to its task (#2440) Detail: ' . $key, 'system:' . $key);
+        $pdo->prepare("UPDATE support_thread SET kind = 'intake' WHERE ticket_id = ? ORDER BY id LIMIT 1")->execute([$k]);
+        $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status) VALUES (?, ?, 'ADR and duplicate check (the Diagnostic)', 'diagnose', 'Project Manager', 'Queued')")->execute([$k, gmdate('Y-m-d H:i:s')]);   // no event: the case is set up, then the catch-up reads it
+        $g = (int) $pdo->lastInsertId(); $S::diagnose($pdo, $k, 'the system (test)');
+        $pdo->prepare("UPDATE support_tasks SET status = 'No-go', next_step = ? WHERE id = ?")->execute(['No-go: ' . $R::DIAG_NOGO . ' · Question to Project Manager: task #' . $g . ' stopped', $g]);
+        $d = $R::makeDecide($pdo, $R::task($pdo, $g), $S::ticket($pdo, $k), '', false); return [$k, $g, $d]; };
+    $y0 = $mk('System', 'Alert', 'A build job\'s end could not be told to its task (#2440)', 'A build job\'s end could not be told to its task (#2440) Detail: first', 'system:build-job-end-rel-st2440-270101060000');
+    [$y1, $yg1, $yd1] = $dupCase('System', 'build-job-end-rel-st2440-270101063000');
+    $S::$adrSeam = fn (array $t) => ['answer' => '', 'line' => '']; [$y2, $yg2, $yd2] = $dupCase('System', 'build-job-end-rel-st2440-270101064000');
+    $S::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+    [$y3, $yg3, $yd3] = $dupCase('Founder', 'build-job-end-rel-st2440-270101065000');
+    [$y4, $yg4, $yd4] = $dupCase('System', 'build-job-end-rel-st2440-270101066000');
+    SupportSettle::$beforeMove = function (PDO $pdo, int $id) use ($y4, $yg4) { if ($id === $y4) $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = 'st-race' WHERE id = ?")->execute([$yg4]); };
+    $m6 = SupportSettle::dupSweep($pdo); SupportSettle::$beforeMove = null;
+    $ok('#407 r6: the catch-up merges the pure duplicate into the oldest of its intake family, its decide task Done and its Diagnostic withdrawn in the same move', (int) $tk($y1)['merged_into'] === $y0 && $task($yd1)['status'] === 'Done' && $task($yg1)['status'] === 'Withdrawn' && $undoLine($y0, 'settle_merge') !== null, [$m6, $tk($y1)['merged_into'], $task($yd1)]);
+    $ok('#407 r6: a mixed No-go (the ADR check couldn\'t check) keeps its decide task; a Founder\'s ticket is left alone', $tk($y2)['merged_into'] === null && $task($yd2)['status'] === 'Queued' && $tk($y3)['merged_into'] === null && $task($yd3)['status'] === 'Queued');
+    $ok('#407 r6: a task that starts between the read and the move stops it (the tasks locked and read again): nothing merged, its decide task as it was', $tk($y4)['merged_into'] === null && $task($yd4)['status'] === 'Queued' && $m6 === 1, [$m6, $tk($y4)['merged_into']]);
+    $ul6 = $undoLine($y0, 'settle_merge'); $u6 = $undo($y0, (int) $ul6['id']);
+    $ok('#407 r6: its Undo brings it back to Diagnosing with its decide task Queued', !empty($u6[0]['ok']) && $tk($y1)['merged_into'] === null && (string) $tk($y1)['status'] === 'Diagnosing' && $task($yd1)['status'] === 'Queued' && $task($yg1)['status'] === 'No-go', [$u6, $task($yd1)]);
+    $pdo->prepare("UPDATE support_tasks SET status = 'No-go', call_id = '' WHERE id = ?")->execute([$yg4]);
+    $pdo->prepare("UPDATE support_tasks SET call_id = '' WHERE id = ?")->execute([$yd1]);
+    $t6 = $S::tick($pdo);
+    $ok('#407 r6: the Undo stays undone (the tick merges the other one now free, never that pair again), and the tick counts what it merged', $tk($y1)['merged_into'] === null && (int) $tk($y4)['merged_into'] === $y0 && (int) ($t6['dup_merged'] ?? -1) === 1 && SupportSettle::dupMerged($pdo) === 2, [$t6['dup_merged'] ?? null, $tk($y1)['merged_into'], $tk($y4)['merged_into']]);
 } catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
 finally { if (property_exists('SupportRun', 'beforeClaim')) SupportRun::$beforeClaim = null; if (class_exists('SupportSettle', false) && property_exists('SupportSettle', 'beforeMove')) SupportSettle::$beforeMove = null; try { $pdo->exec('DROP TRIGGER IF EXISTS settle_line_fails'); } catch (Throwable $x) { echo ''; } if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }
 echo ($fails ? "$fails of $n failed" : "all $n passed") . "\n";

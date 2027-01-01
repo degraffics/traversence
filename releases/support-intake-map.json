@@ -118,6 +118,12 @@
    "about": "What the site's own code finds wrong (FAILURE-IS-A-TICKET; app/data/release-job-system.txt's door rule): SupportIntake::receive('system', ['id' => '<stable id>', 'what', 'detail', 'component'], $pdo) from the stuck-task watchdog, a refused support move, an unapplied Batch answer, a missing runner, the queue pull, an .env line skipped, a Batch release job not sent, staff logins and the test accounts. Before this map had it, every such call was skipped (each is guarded by isset(sources['system'])) and no ticket was made. Its stable id finds the open ticket again: one ticket per finding, never a stream.",
    "id_field": "id",
    "legacy_column": "support_tickets.intake_key (system:<id>)",
+   "families_about": "#407 r6 sq-dup-407f (the CTO's Tier IV Go, support move 2787, condition 2; 0184 \u00a75's note of 2027-01-01, later): a key's stable family, for code's answer to a pure-duplicate No-go (SupportSettle::dupAnswer). Each pattern is matched against the id after 'system:' and names its family with the call taken out; an id no pattern matches is its own family (the same stable id). Never a text match.",
+   "families": [
+    {"match": "^release-job-cannot-(\\d+)-.+$", "family": "release-job-cannot-$1", "why": "ReleaseJob::run's CANNOT hand-off, release-job-cannot-<ticket>-<call>: the call taken out, one family per ticket"},
+    {"match": "^release-job-(\\d+)-.+$", "family": "release-job-$1", "why": "ReleaseJob::run's unsent job, release-job-<ticket>-<call>: the call taken out, one family per ticket"},
+    {"match": "^build-job-end-(rel-st\\d+)-\\d+$", "family": "build-job-end-$1", "why": "BatchRun's untold build-job end, build-job-end-rel-st<task>-<time>: the time taken out, one family per task"}
+   ],
    "info_fields": ["id", "component", "type", "line_id", "ok"],
    "provisional": {"channel": "System", "category": "Alert", "area": "config/alarms", "priority": 3, "tier": 1},
    "fields": {
