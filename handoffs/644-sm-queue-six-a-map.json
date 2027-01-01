@@ -1,7 +1,7 @@
 {
  "ticket": 644,
- "release": "sm-queue-six-a-644",
- "checked_against": "degraffics/traverse-3way-sync main b7c1b7f (Sync: 2027-01-01 18:48 UTC), with release #972 live (its SupportRun.php sha 074f5d18… equals the mirror's)",
+ "release": "sm-queue-six-a2-644",
+ "checked_against": "degraffics/traverse-3way-sync main dbd5f2d (Sync: 2027-01-01 21:22 UTC), its SupportRun.php sha 074f5d18… unchanged since 18:48",
  "path": [
   {
    "kind": "manifest",
@@ -60,7 +60,7 @@
    "where": "live-code"
   }
  ],
- "data_note": "No new table or column. alertMove stops calling SupportIntake::receive('system', support-move-<md5>), so it writes no support_tickets row; it reads control_alarms (open 'support:move:%' alarms naming the ticket) before raising the same live alarm. foldAlertTickets writes support_tickets.merged_into/merged_at only through SupportQueue::merge (undone by SupportQueue::unmerge).",
+ "data_note": "No new table or column. alertMove stops calling SupportIntake::receive('system', support-move-<md5>), so it writes no support_tickets row; it reads control_alarms (open 'support:move:%' alarms naming the ticket) before raising the same live alarm. foldAlertTickets writes support_tickets.merged_into/merged_at only through SupportQueue::merge (undone by SupportQueue::unmerge). A2: the fold reads support_thread for a 'Merge undone:' line and never folds that ticket again (CTO 4812); it reads 200 at a time by id.",
  "reuse": [
   "app/lib/SupportRun.php:alertMove",
   "app/lib/SupportQueue.php:line",

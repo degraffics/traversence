@@ -1,5 +1,5 @@
 <?php
-// #407 machinery fix (0184 §8; support key sm-move-fail-no-ticket; Jason 2027-01-01 20:58 UTC, move 4735: "You need to get the queue
+// #644 machinery fix (0184 §8; support key sm-queue-six-tickets; Jason 2027-01-01 20:58 UTC, move 4735: "You need to get the queue
 // functional!"): a support move that is not applied is folded into its OWN ticket, never a new one. On the live code of 2027-01-01
 // SupportRun::alertMove also opened a 'system' intake ticket ("A support move was not applied", TRV-20270101-00214..00218); those took run
 // places, their own moves failed and opened more, and all 80 task starts of 19:03-20:03 UTC went to them.
@@ -66,6 +66,9 @@ $ok('(6) both are merged into the real ticket, the chained one too (never delete
 $ok('(6) the real ticket\'s thread says each was merged in', $lines($src, '% merged into this ticket%') === 2);
 $ok('(6) an Alert ticket naming no open ticket stays as it is', $S::ticket($pdo, $al)['merged_into'] === null);
 $ok('(6) Undo of merge brings one back', $S::unmerge($pdo, $a1, 'test', '', 'checking the Undo') === 'Restored.' && $S::ticket($pdo, $a1)['merged_into'] === null);
+$move(['task' => $ta, 'ticket' => $a, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'u', 'session' => 'st-u']);   // the next ping runs the fold again
+$ok('(6) the Undo sticks: the next ping does not fold it back (CTO No-go 4812)', $S::ticket($pdo, $a1)['merged_into'] === null && $lines($src, 'TRV-________-_____ merged into this ticket%') === 2, [$S::ticket($pdo, $a1)['merged_into']]);
+$ok('(6) the fold says where its merge note points: #644', $lines($a1, '%(#644)%') + $lines($src, '%(#644)%') >= 1 && $lines($src, '%(#407)%') === 0);
 // (7) a failed move with no ticket still takes the no-ticket path (SupportIntake::noGo), and opens no ticket
 $before = $tickets();
 SupportRun::fromGit($pdo, json_encode(['moves' => [['n' => 7900, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'v', 'session' => 'st-g']]]));
