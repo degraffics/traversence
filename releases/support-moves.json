@@ -56809,6 +56809,21 @@
    "run": "53177989969",
    "evidence": "Actions run 53177989969 started (call st-2557-270101180703)",
    "session": "st-2557-270101180703"
+  },
+  {
+   "n": 4249,
+   "task": 3283,
+   "ticket": 533,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Checked the packet: task #2549 recorded the cause (release job rel-st2539 got only app/admin/manifests.php, a static menu, so the crawler task had no source; tools/batch/release_job.py correctly tells the model to use only sources given). Done-when requires no change to release_job.py. Files changed: none. Tests: none needed (no code change). Remaining: re-run #2539 only from a new ticket that names the crawler hub-assignment source, its tests and the Open rule changed; otherwise it stays withdrawn. This ticket is closed as a duplicate of the earliest twin TRV-20261225-00139 (the related tickets came in as other intake families, so the merge is the PM's call at close).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed. Cause recorded (no crawler source in the job packet, task #2549); release_job.py stays unchanged. Close as a duplicate of the earliest twin (TRV-20261225-00139)."
+    }
+   ],
+   "session": "st-3283-270101180058"
   }
  ]
 }
