@@ -48743,6 +48743,27 @@
    "run": "53153607476",
    "evidence": "Actions run 53153607476 started (call st-2920-270101144332)",
    "session": "st-2920-270101144332"
+  },
+  {
+   "n": 3649,
+   "task": 2847,
+   "ticket": 414,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: cause found (task #1654/#2398): task #1476's packet named no live source files and the task was withdrawn; release_job.py and the Batch lane need no change. Only open item: task #2525 (tell the owner of TRV-20261225-00120) stopped twice with 'no reply text is written yet'; this ticket came in as System, so a reply has no account to write to (refused at st-1654). Decided: withdraw #2525 and record the notice text as a ruling on this ticket, for TRV-20261225-00120's owner to see when re-planning.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2525,
+     "reason": "A reply cannot be written on a System-raised ticket (no account); the notice is recorded as a ruling instead."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I decision: task #1476 (TRV-20261225-00120, the crawler assigns only Open hubs) is not re-run as it stands: its packet named no live source files. If the fix is still wanted, the owner of TRV-20261225-00120 re-plans it with real source files. No change to tools/batch/release_job.py or the Batch lane.",
+     "cite": "task #1654 result; task #2398 ruling; tools/batch/release_job.py SYSTEM prompt; decisions/0184"
+    }
+   ],
+   "session": "st-2847-270101144335"
   }
  ]
 }
