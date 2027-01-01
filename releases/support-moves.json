@@ -62124,6 +62124,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4615,
+   "task": 3510,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: thread (112 lines), rulings, tasks 999/2283/2938 results. Task #999, #2283 and #2938 all ended CANNOT with the files named, so the packet is not the whole cause: the Batch whole-file lane cannot carry SupportQueue.php/Scheduler.php (size cap), and 20+ sibling tickets in the queue show the same limit. Mirror check: traverse-3way-sync/sync-app/lib/SupportQueue.php has inbound/reply/escalate; Scheduler.php has support_tick and mail_sync but no support_mail job, so the only missing piece is the support@ reader job. Duplicates unverified, none merged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (Tier III, nothing changes on the site yet): no further re-runs of #999, #2283 or #2938 through the Batch release job; it cannot carry these files. The one missing piece, the support@ reader job (Scheduler support_mail in JOBS and AUTO and NOT_ON_STAGING, reading support@ via MailImap/Mailboxes, matching the TRV-number and calling SupportQueue::inbound once per message, safe twice, with a test), is built by a Builder session reading the files directly, as an expedited machinery fix (0184 s8), one small release verified through live-read. The build-job size limit itself stays on machinery tickets TRV-20270101-00096 and TRV-20270101-00172.",
+     "cite": "decisions/0184 s8; CLAUDE.md R0; traverse-3way-sync/sync-app/lib/Scheduler.php (no support_mail); tasks #2283, #2938 results"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the support@ reader job (Scheduler support_mail: JOBS, AUTO, NOT_ON_STAGING) as one small release by reading SupportQueue::inbound, MailImap and Mailboxes directly; with a test; verify through live-read",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3510-270101200517"
   }
  ]
 }
