@@ -54791,6 +54791,23 @@
     }
    ],
    "session": "st-3192-270101171016"
+  },
+  {
+   "n": 4095,
+   "task": 2292,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert, the ticket thread and app/lib/SupportRun.php (sendBuildJob ~l.1466-1500, buildFailed ~l.1606) and tools/batch/release_job.py. Cause: sendBuildJob puts into the job only whole live files whose app/|website/|trvgo/ paths appear in the done tasks' evidence or the handoffs they name, and skips any file once the total passes 150000 bytes ('not given: the job is at its size limit'). Task #2263's text names a slice of SupportQueue.php, not SupportRun.php, so SupportRun.php was never a named path; and it is 337590 bytes (SupportQueue.php 279101), each over the 150000 cap on its own, so whole files can never be given. The builder rightly answered CANNOT: app/lib/SupportRun.php is not given (onBuildAnswer l.1514 -> buildFailed -> this machinery ticket after the one re-send). So the re-send could not succeed: same packet, no slicing in sendBuildJob (release_job.py's --files also takes whole files). Not a Batch outage. Fix: sliced file inclusion (named function/line-range slices) in sendBuildJob and release_job.py, or re-run #2263 from its ticket with the slice given in the packet; both are a build ticket, not done here. Not run: no tests (nothing changed).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix the build job packet: give large live files (over the 150000-byte cap, e.g. SupportRun.php 337 KB, SupportQueue.php 279 KB) as named slices (function or line range) in SupportRun::sendBuildJob and tools/batch/release_job.py, and include the files a task names in its own text, then re-run task #2263 (TRV-20261226-00074)",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2292-270101170943"
   }
  ]
 }
