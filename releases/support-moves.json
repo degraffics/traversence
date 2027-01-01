@@ -34436,6 +34436,23 @@
     }
    ],
    "session": "st-2202-270101063107"
+  },
+  {
+   "n": 2603,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-run-failures-list r3, PR #3131 head 8c884a08. My No-go 2598 (the builder cites it as 2608) is answered. due() now takes the ticket where() picks (the one the run names, or its lane's) and counts only records on that ticket: run_record's work field, which the live records carry (moves 1566 and 1907: work 2061), or the #2061 fallback's '(its ticket #t refused the record)'. So #500's failure no longer holds #501's, and repeats on one ticket are still held for 6 h. A repeat's count is that ticket's own runs when the run names its ticket (display_title or head_branch matching '#N' or 'pm-task-N-'), else the workflow's. Everything from r2 stands: PR runs skipped, no queue ping from Queue ping or from the failed-runs workflow itself, and a held repeat writes and pings nothing. test_r2e_2061 and test_runs_to_support: 25 passed, with the two-ticket cases (#500 and #501, and the fallback #502 and #503). sync --check 0.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3131"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-run-failures-list r3, PR #3131 head 8c884a08. My No-go 2598 (the builder cites it as 2608) is answered. due() now takes the ticket where() picks (the one the run names, or its lane's) and counts only records on that ticket: run_record's work field, which the live records carry (moves 1566 and 1907: work 2061), or the #2061 fallback's '(its ticket #t refused the record)'. So #500's failure no longer holds #501's, and repeats on one ticket are still held for 6 h. A repeat's count is that ticket's own runs when the run names its ticket (display_title or head_branch matching '#N' or 'pm-task-N-'), else the workflow's. Everything from r2 stands: PR runs skipped, no queue ping from Queue ping or from the failed-runs workflow itself, and a held repeat writes and pings nothing. test_r2e_2061 and test_runs_to_support: 25 passed, with the two-ticket cases (#500 and #501, and the fallback #502 and #503). sync --check 0.",
+   "key": "sm-run-failures-list",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "8c884a08e16d641f99801161b2c63b044be0de6a",
+   "at": "2027-01-01T06:34:16Z"
   }
  ]
 }
