@@ -56504,6 +56504,21 @@
    "evidence": "Live: 'Delivery sm-incoming-new-family-568: live (release #971)' a5b3b58c; session manager byte-checked app/lib/SupportRun.php on mirror c41396d: matches. Effect (no new build-job-st System tickets after 17:45 UTC) and closing the ~50 open ones go to a fresh Project Manager session.",
    "ticket": 568,
    "at": "2027-01-01T17:57:56Z"
+  },
+  {
+   "n": 4226,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate C6 (PR #3183 head 40722728): zip sha256 b5513440\u2026eb7 matches. Diffed the 4 files against the newest live mirror (traverse-3way-sync c41396d, Sync 2027-01-01 17:45 UTC): only the scoped changes, no drops \u2014 OwnCodes::unexpire re-reads SELECT * \u2026 forUpdate() inside its transaction, rebuilds payload from that row, refuses if the pressed expiry id is no longer lastExpired's; ListingExtractor exclusion adds contactpoint|postaladdress|geocoordinates; SiteFetcher::publicIp refuses 2001::/32 and 64:ff9b:1::/48 (fec0::/10 already refused, now tested), deadline_seconds one clock from startClock() before robots.txt, request() caps _MS timeouts to what's left, none when unnamed; ClaimSite::READER deadline_seconds 10. php -l clean; added lines use no 8.1+ syntax (PHP 8.0 ok). New tests (MariaDB, local server): unexpire-lock laid 10/10, live 6/10 FAIL; c6-followups laid 21/21, live 9/21 FAIL. Existing suites identical laid vs live, all passing: end-dates 56, own-codes 97, ledger 60, offers 83, claim-word 16, c5-site 131, c4-card 78, c4b-read 25, c3-onboarding 76, c3b-zip 37. word-codes 17 ok/3 fail + fatal identically on both (needs app/migrations, absent from the mirror: environmental). pause-tests/pause.php: 20 ok, 1 FAIL ('ingest not paused') identically on live and laid; its sandbox uses only website/api/ingest.php plus stand-ins (none of the C6 files), and the unpaused path requires app/lib/Nations.php, which the sandbox does not provide: independent of this release. Go.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5gYSra7KPCVs2yqTqr",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate C6 (PR #3183 head 40722728): zip sha256 b5513440\u2026eb7 matches. Diffed the 4 files against the newest live mirror (traverse-3way-sync c41396d, Sync 2027-01-01 17:45 UTC): only the scoped changes, no drops \u2014 OwnCodes::unexpire re-reads SELECT * \u2026 forUpdate() inside its transaction, rebuilds payload from that row, refuses if the pressed expiry id is no longer lastExpired's; ListingExtractor exclusion adds contactpoint|postaladdress|geocoordinates; SiteFetcher::publicIp refuses 2001::/32 and 64:ff9b:1::/48 (fec0::/10 already refused, now tested), deadline_seconds one clock from startClock() before robots.txt, request() caps _MS timeouts to what's left, none when unnamed; ClaimSite::READER deadline_seconds 10. php -l clean; added lines use no 8.1+ syntax (PHP 8.0 ok). New tests (MariaDB, local server): unexpire-lock laid 10/10, live 6/10 FAIL; c6-followups laid 21/21, live 9/21 FAIL. Existing suites identical laid vs live, all passing: end-dates 56, own-codes 97, ledger 60, offers 83, claim-word 16, c5-site 131, c4-card 78, c4b-read 25, c3-onboarding 76, c3b-zip 37. word-codes 17 ok/3 fail + fatal identically on both (needs app/migrations, absent from the mirror: environmental). pause-tests/pause.php: 20 ok, 1 FAIL ('ingest not paused') identically on live and laid; its sandbox uses only website/api/ingest.php plus stand-ins (none of the C6 files), and the unpaused path requires app/lib/Nations.php, which the sandbox does not provide: independent of this release. Go.",
+   "ticket": 322,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7",
+   "at": "2027-01-01T17:58:13Z"
   }
  ]
 }
