@@ -26943,6 +26943,26 @@
    "evidence": "Confirmed from the packet and decisions/0184 \u00a71 (Alert = a failure the site found in itself; tier 1-4 set by code, filing by rule): category Alert, channel System, area config/releases (the releases component raised it) are right. Priority 3 (Due): a failed build job holds one ticket's fix (#1249), no live harm, so not Critical/Urgent. Tier 1: machinery fix in the releases lane, not high-risk, no Founder ruling. Task #1297's finding (batch answers were designed CANNOT: exits because the packet omitted the files; not a defect in release_job.py) supports the mapping. Priority and tier confirmed as stored; needs-mapping cleared.",
    "actions": [],
    "session": "st-1298-270101023921"
+  },
+  {
+   "n": 2024,
+   "task": 1746,
+   "ticket": 343,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 27-line thread, results 1392-1394, decisions/0164. The alert is by design (PlaceCleanup raises it after Re-place run 1 folded guide town:77 into town:198); the merge is done, nothing waits, Undo of run 1 restores both towns. 0164: curators not controllers, code never merges or edits a person's words. The open question is only whether code should merge the two guides: no.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision (CEO): code does not merge or edit the two Phoenix guides (town:198 kept, town:77 kept under its old key, words as they were). Both stay as they are; any keep/trim of their text is a by-hand editor review in /admin/explore/place_guides, not a blocker and not a launch item. The possible-duplicate ticket TRV-20261230-00030..34 are sibling alerts from the same run and are handled the same way. No Jason decision needed.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person words); R3"
+    },
+    {
+     "type": "reply",
+     "body": "Decided at Tier III: both guides stay untouched by code; the merge stands. Compare them by hand in https://traversence.com/admin/explore/place_guides when an editor has time; Undo of run 1 remains at https://traversence.com/admin/cluster-tools.php?view=places#replace."
+    }
+   ],
+   "session": "st-1746-270101023918"
   }
  ]
 }
