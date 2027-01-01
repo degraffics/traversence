@@ -35644,6 +35644,22 @@
    "run": "53104521809",
    "evidence": "Actions run 53104521809 started (call st-1883-270101070510)",
    "session": "st-1883-270101070510"
+  },
+  {
+   "n": 2693,
+   "task": 1883,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and packet. The Diagnostic's two No-go lines: (1) ADR check: open, the site can't tell whether 0184 sets it; (2) duplicate check: five similar tickets (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), matched on similarity only. Both runs gave the same result, so a third run would add nothing. The packet doesn't show that any of the five is for task #1211, and their statuses differ (Resolving, Evaluating, Diagnosing). A duplicate close without that proof would be wrong. Nothing in the packet sets the cause either: it names only a batch that ended with no release twice (release_job.py / Batch lane), and the parent TRV-20261225-00126 is already Escalated. So I'm escalating, not closing or guessing a cause.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Diagnostic No-go twice (task #1256): ADR check open and not settled by 0184; duplicate check gives only similarity matches, with no proof any of the five is task #1211. Machinery fault: build job batch ended with no release twice. Needs the owner of the Batch/release lane (tools/batch/release_job.py, ReleaseJob) to read the batch result and confirm duplicate or cause."
+    }
+   ],
+   "session": "st-1883-270101070510"
   }
  ]
 }
