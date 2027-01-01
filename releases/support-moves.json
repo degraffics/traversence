@@ -48764,6 +48764,27 @@
     }
    ],
    "session": "st-2847-270101144335"
+  },
+  {
+   "n": 3650,
+   "task": 2920,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran tools/workflow-tests/test_support_only_gates.py: 14 tests OK (includes a release gated only on support). Done-when is met on main (PR #3034: support_gates.py, release_send.py, queue.py support_only refusal, support_move.py record --gate). The open question is the stale 'crawler assigns only Open hubs' playbook task looping (#1614..#2795); it is unrelated, so it is not run again.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, Project Manager: this ticket's Done-when is met on main (PR #3034; test_support_only_gates 14/14). The stale crawler Open hubs task is unrelated and is not to be re-added or run here. Its re-creation is machinery for the session manager. The pm-run/pm-task/run-failures gap stays a follow-up under Work #2334 (sm-work-2334). No new build task is needed; the ticket is closed as a duplicate of sm-work-2334 (move 495).",
+     "cite": "decisions/0184 s1; support move 495; tools/workflow-tests/test_support_only_gates.py"
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Tier II decided: Done-when met on main, nothing left to build; the ticket is ready to close as a duplicate of sm-work-2334."
+    }
+   ],
+   "session": "st-2920-270101144332"
   }
  ]
 }
