@@ -49591,6 +49591,21 @@
    "run": "53156065920",
    "evidence": "Actions run 53156065920 started (call st-2959-270101150509)",
    "session": "st-2959-270101150509"
+  },
+  {
+   "n": 3709,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3164 head 4e6c3506 (sm-agent-job-split release 1). My No-go 3693 is fixed.\n- support-task's ALLOW is now result, cannot and done only (no record).\n- NEVER refuses --gate, --verdict, --sha and --self from any agent job.\n- FOLD_BIND is built in the pusher from the dispatch, never from the hand-off. support-task binds --session to the call, --ticket and @task. The plan group binds --as to QUEUE_AS, --role to the PM's, and @work to the group's tickets plus 2035. bind_problem checks every occurrence of a bound flag in both the `--f v` and `--f=v` forms. An allow list without FOLD_BIND is refused outright.\n- The plan's ALLOW is narrowed from queue.py:* to done-when, goal, plan and open-work.\nProbed with the real functions on this head, under support-task's ALLOW and a bind for task 11 on ticket 5:\n- My forged tier4 Go is refused (its command is off the allow list; --gate would be refused by NEVER anyway).\n- Another task id, another ticket, a second --session, --session=other and an abbreviated --sess are all refused.\n- The job's own result and done pass.\ntest_agent_job_split passes 9/9, including the forged-gate test.\nThe rest stands as in 3693. The agent jobs are contents:read, with no credential kept and no main-writer. The hand-off is sealed. The pusher runs our code only, with schema, allow, bind, LANDS and the tree diff, a refusal recorded, and safe twice.\nStill to be seen on first runs: claude-code-action on a read-only token, the matrix over a reusable workflow, and refusal_reasons_test (it timed out for the builder; I didn't run it).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3164 head 4e6c3506 (sm-agent-job-split release 1). My No-go 3693 is fixed.\n- support-task's ALLOW is now result, cannot and done only (no record).\n- NEVER refuses --gate, --verdict, --sha and --self from any agent job.\n- FOLD_BIND is built in the pusher from the dispatch, never from the hand-off. support-task binds --session to the call, --ticket and @task. The plan group binds --as to QUEUE_AS, --role to the PM's, and @work to the group's tickets plus 2035. bind_problem checks every occurrence of a bound flag in both the `--f v` and `--f=v` forms. An allow list without FOLD_BIND is refused outright.\n- The plan's ALLOW is narrowed from queue.py:* to done-when, goal, plan and open-work.\nProbed with the real functions on this head, under support-task's ALLOW and a bind for task 11 on ticket 5:\n- My forged tier4 Go is refused (its command is off the allow list; --gate would be refused by NEVER anyway).\n- Another task id, another ticket, a second --session, --session=other and an abbreviated --sess are all refused.\n- The job's own result and done pass.\ntest_agent_job_split passes 9/9, including the forged-gate test.\nThe rest stands as in 3693. The agent jobs are contents:read, with no credential kept and no main-writer. The hand-off is sealed. The pusher runs our code only, with schema, allow, bind, LANDS and the tree diff, a refusal recorded, and safe twice.\nStill to be seen on first runs: claude-code-action on a read-only token, the matrix over a reusable workflow, and refusal_reasons_test (it timed out for the builder; I didn't run it).",
+   "key": "sm-agent-job-split",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "4e6c350679fc4c69d4f8d04779ef9c6b4aaa756e",
+   "at": "2027-01-01T15:07:27Z"
   }
  ]
 }
