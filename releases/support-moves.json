@@ -26637,6 +26637,23 @@
    "verdict": "go",
    "sha": "8e6bc0920baba5fc7cf784c9a9a4c91cbd160d4f5aaff9a735fcb020c11372ab",
    "at": "2027-01-01T02:33:38Z"
+  },
+  {
+   "n": 1999,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for the workflow half of #407 r3, PR #3117 head 7581b405 (.github/workflows/support-task.yml plus its test; no zip). A last step, if: always() with timeout-minutes 3, POSTs '{}' to https://traversence.com/api/queue-pull.php with the host's bot-check cookie, the same request as queue-ping.yml. Rate and back-off (R38): one ping per task run, the event and not a cadence. At most 2 tries; a 429 waits 25 s, past the site's 20 s window, and anything else waits 10 s. 200 or 404 ends it, and a second failure is a ::warning:: with no loop. Each try runs under curl --max-time 60, inside the step's 3 minutes. No secret: the step uses no secrets.* and no env. The log prints only the HTTP code and a count of 'Support move N' matches, never the answer's words (queue-ping.yml prints up to 1,500 bytes of it, so this is tighter). The 409 cookie it re-reads isn't printed, and pull.txt is removed either way. The YAML parses. tools/workflow-tests/test_support_task_ping.py: 9 PASS, 0 failed. Cosmetic, not blocking: on a curl transport error, -w prints 000 and '|| echo 000' adds another, so the log shows 000000. It still retries and warns as meant. Not run: the workflow itself (it runs on GitHub).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3117"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for the workflow half of #407 r3, PR #3117 head 7581b405 (.github/workflows/support-task.yml plus its test; no zip). A last step, if: always() with timeout-minutes 3, POSTs '{}' to https://traversence.com/api/queue-pull.php with the host's bot-check cookie, the same request as queue-ping.yml. Rate and back-off (R38): one ping per task run, the event and not a cadence. At most 2 tries; a 429 waits 25 s, past the site's 20 s window, and anything else waits 10 s. 200 or 404 ends it, and a second failure is a ::warning:: with no loop. Each try runs under curl --max-time 60, inside the step's 3 minutes. No secret: the step uses no secrets.* and no env. The log prints only the HTTP code and a count of 'Support move N' matches, never the answer's words (queue-ping.yml prints up to 1,500 bytes of it, so this is tighter). The 409 cookie it re-reads isn't printed, and pull.txt is removed either way. The YAML parses. tools/workflow-tests/test_support_task_ping.py: 9 PASS, 0 failed. Cosmetic, not blocking: on a curl transport error, -w prints 000 and '|| echo 000' adds another, so the log shows 000000. It still retries and warns as meant. Not run: the workflow itself (it runs on GitHub).",
+   "key": "sm-diagnosing-backlog",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "7581b405816ac7e23136645d7d209e026abb595a",
+   "at": "2027-01-01T02:34:07Z"
   }
  ]
 }
