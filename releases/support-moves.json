@@ -29448,6 +29448,33 @@
    "run": "53082596791",
    "evidence": "Actions run 53082596791 started (call st-1857-270101033114)",
    "session": "st-1857-270101033114"
+  },
+  {
+   "n": 2222,
+   "task": 1857,
+   "ticket": 360,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #1443 stopped on a duplicate-check No-go naming TRV-20261230-00029..00033; the ADR check was Go (already set: decisions/0164, code never merges or edits a person's words). Task #1444 found these are sibling alerts from the same Re-place run 1 (one per folded guide pair, e.g. town:228/town:222 here), not the same finding, so the duplicate flag is a false positive for this pair. Merge is done; nothing waits; Undo of run 1 exists. Tier III decided here, not Jason's.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of TRV-20261230-00029..00033: each is its own folded-guide pair from Re-place run 1. Keep this ticket. The two Tucson guides (town:228 kept, town:222 folded) are compared and merged by hand by the Explore content owner; code never merges or edits a person's words.",
+     "cite": "decisions/0164 (R2, never overwrite a person's words); task #1444 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1443,
+     "reason": "Duplicate-check No-go is a false positive: sibling pair alerts from the same run, not duplicates; ADR check was Go (0164)."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The two Tucson place_guides (town:228 kept, town:222 folded) have been compared by hand at https://traversence.com/admin/explore/place_guides and what is worth keeping is kept, or the ticket is closed with the reason that both stand.",
+     "cite": "decisions/0164; task #1444"
+    }
+   ],
+   "session": "st-1857-270101033114"
   }
  ]
 }
