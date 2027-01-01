@@ -54280,6 +54280,16 @@
    "verdict": "go",
    "sha": "e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a",
    "at": "2027-01-01T17:00:17Z"
+  },
+  {
+   "n": 4057,
+   "task": 3175,
+   "ticket": 493,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked live mirror app/lib/SupportRun.php sendBuildJob (line ~1485): each file named in earlier task results is put in the build job's prompt only while the running total stays under 150000 bytes; otherwise the prompt says '(path is not given: the job is at its size limit; say CANNOT...)'. app/lib/SupportQueue.php is 279101 bytes and Scheduler.php 73221 bytes, so SupportQueue.php can never fit and the job answers CANNOT (task #2246 failed twice). Fix = a code fix, no data fix or setting. PLAN: (1) app/lib/SupportRun.php sendBuildJob: when a file is over the remaining budget, give a slice instead of dropping it: the file's outline (each class/const/function signature with line numbers) plus full bodies for any path#Class::method the plans name, trimmed to the remaining budget; the prompt says it is an outline/slice and that the job may name more slices in a CANNOT line. (2) Add a helper SupportRun::fileSlice(string $txt, array $wanted, int $budget): string (pure, PHP 8.0). (3) Order files smallest first so small files are whole, and keep the 150000 total. (4) tools/batch/release_job.py: no change needed beyond its SYSTEM text in app/data/release-job-system.txt, which gets one line saying an outline may be given and FILE blocks must be whole-file only for files given whole (a change to an outline-only file is sent as a path#Class::method replacement, or CANNOT). Decide with the builder whether the release job can apply method-level replacements; if not, that step is the task's open point. TESTS: extend tools/support-step5-tests/build_place.php: an oversize file gives an outline and the named method body, not the 'not given' line; a small file stays whole; the total stays at or under 150000; no_dead_ends.php keeps SYSTEM and release-job-system.txt in step. Then re-run task #1034 on TRV-20261218-00007 / task #2246 from its ticket. Merge the related duplicates under this fix (per the #2752 ruling).",
+   "actions": [],
+   "session": "st-3175-270101165826"
   }
  ]
 }
