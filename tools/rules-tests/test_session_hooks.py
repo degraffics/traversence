@@ -380,6 +380,43 @@ class HeredocsPipesAndDirectRuns(unittest.TestCase):
         self.assertEqual(pre('./tools/page-audit/queue.py list', cwd=ROOT)[0], 0)
 
 
+class EvalTrapAliasAndFalseRefusals(unittest.TestCase):
+    """sm-hook-eval-ceiling (moves 2661, 2700, 3076): the strings eval, trap and alias run are checked as commands, with a $ word there refused
+    where it could become a push, API or network command; a case arm's pattern and a variable set after `do` are not commands."""
+    def test_eval_trap_and_alias_strings_are_checked_as_commands(self):
+        for cmd in ('eval "git push origin main"', "eval 'git push origin main'", 'eval git push origin main', 'eval -- git push origin HEAD:main',
+                    'builtin eval "git push origin main"', 'command eval "git push origin main"', 'timeout 5 eval "git push origin main"',
+                    'eval "eval \\"git push origin main\\""', "eval 'bash -c \"git push origin main\"'", "eval 'curl -X POST https://traversence.com/api/queue-pull.php'",
+                    'eval "$(echo git push origin main)"', 'if true; then eval "git push origin main"; fi',
+                    'trap "git push origin main" EXIT', "trap -- 'git push origin main' EXIT", "trap 'x=$(git push origin main)' EXIT",
+                    'alias p="git push origin main"', "alias a=ls p='git push origin main'"):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+        self.assertIn('git push to main, in `git push origin main, in `eval "git push origin main"`', pre('eval "git push origin main"')[1])
+
+    def test_a_word_eval_trap_or_alias_works_out_only_when_it_runs_is_refused_where_it_matters(self):
+        for cmd in ('V="git push origin main"; eval "$V"', 'eval $V', 'eval "git $X"', 'eval "curl $U"', 'trap "$CMD" EXIT', "alias p='$X'", 'eval "bash $F"'):
+            code, msg = pre(cmd)
+            self.assertEqual(code, 2, cmd); self.assertIn('(sm-hook-eval-ceiling)', msg)
+        for cmd in ('eval echo hi', 'eval "echo $X"', "trap 'rm -f \"$tmp\"' EXIT", 'trap - EXIT', 'trap -p', "trap '' INT", 'alias ll="ls -l"', 'alias', 'eval true'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)
+
+    def test_a_case_arm_s_pattern_is_not_a_command(self):
+        # move 2700 (R&Q, move 2696): `website/*)` was read as a command run by its path
+        for cmd in ('for f in a b; do case $f in app/*) echo a;; website/*) echo w;; esac; done', 'case $f in\n  app/*)\n    echo a\n    ;;\n  website/*|trvgo/*) echo w ;;\nesac',
+                    'case $f in a | b) echo;; esac', 'case $f in (x/*) echo;; (*) echo;; esac', 'case "$f" in "a b"/*) echo;; esac', 'case $f in a) echo ;& b/*) echo ;;& c/*) echo;; esac'):
+            self.assertEqual(pre(cmd), (0, ''), cmd)
+        for cmd in ('case x in a) :;; b/*) git push origin main;; esac', 'case $f in\n  */x)\n    git push origin main\n    ;;\nesac', 'case x in a) :;; $(git push origin main)) :;; esac',
+                    'case x in a) :;; b) curl -X POST https://traversence.com/api/queue-pull.php;; esac', 'echo;; ./nope.sh', '(echo; ./nope.sh)', 'case x in a) :;;\n./nope.sh\nesac'):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+
+    def test_a_variable_set_after_a_keyword_is_not_a_command_path(self):
+        # move 3076: `do mod=${a%/*}` was read as a command run by its path
+        for cmd in ('for a in x/y; do mod=${a%/*}; echo $mod; done', 'for a in x; do mod=${a%/*}; done', 'if true; then d=${p%/*}; fi', 'while read l; do f=${l##*/} g=${l%/*}; done < x'):
+            self.assertEqual(pre(cmd), (0, ''), cmd)
+        for cmd in ('for a in x; do A=1 git push origin main; done', 'if true; then B=${x%/*} git push origin main; fi', 'do mod=1 ./nope.sh'):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+
+
 class PrefixesAndHereStrings(unittest.TestCase):
     """sm-hook-prefix-gap (move 2013; Release & QA 1996, 2011): a prefix (timeout, env, nice, nohup, sudo, stdbuf, command, exec, time, xargs,
     find -exec) is unwrapped and the command it runs is checked like the bare command; a here-string is not a heredoc; a script a heredoc

@@ -116,6 +116,16 @@ def split(command):
             q = c; cur.append(c)
         elif c == '&' and (text[i - 1:i] == '>' or text[i + 1:i + 2] == '>'):
             cur.append(c)   # 2>&1, &>file: a redirection, not a command separator
+        elif c == ';' and text[i + 1:i + 2] in (';', '&'):
+            # sm-hook-eval-ceiling (move 2700): ;; ;& ;;& end a case arm, and the next arm's pattern (`website/*)`) is a pattern, not a command
+            segs.append((''.join(cur), piped)); cur = []; piped = False
+            i += 3 if text[i + 1:i + 3] == ';&' else 2
+            i = arm_end(text, i)
+            continue
+        elif c in ' \t\n;' and case_in(''.join(cur)):
+            segs.append((''.join(cur), piped)); cur = []; piped = False   # `case W in`: the first arm's pattern comes next
+            i = arm_end(text, i + 1)
+            continue
         elif c in ';\n' or (c in '&|' and text[i:i + 2] in ('&&', '||')) or c in '|&':
             segs.append((''.join(cur), piped)); cur = []
             piped = c == '|' and text[i:i + 2] != '||'
@@ -142,6 +152,53 @@ def split(command):
             if len(tk) >= 3 and os.path.basename(tk[0]) in ('bash', 'sh', 'zsh') and tk[1] in ('-c', '-lc'):
                 res += split(tk[2])
     return res
+
+
+def case_in(cur):
+    """sm-hook-eval-ceiling (move 2700): True when the text so far is `case WORD in` (after compound keywords), so a pattern comes next."""
+    if not cur.rstrip().endswith('in'):
+        return False
+    try:
+        tk = shlex.split(cur.strip().lstrip('('))
+    except ValueError:
+        return False
+    while tk and tk[0] in COMPOUND_WORDS:
+        tk = tk[1:]
+    return len(tk) == 3 and tk[0] == 'case' and tk[2] == 'in'
+
+
+def arm_end(text, i):
+    """sm-hook-eval-ceiling (move 2700): at a place where bash reads a case arm's pattern (after `case W in`, `;;`, `;&`, `;;&`), the index just
+    past the pattern's closing `)`, so the pattern isn't read as a command. i itself (nothing taken, read as before) for `esac`, or for anything
+    that isn't a plain pattern: unquoted spaces other than around `|`, a newline, ; & < > or a $( ), <( ) or backtick, which could run something."""
+    k = i
+    while k < len(text) and text[k] in ' \t\n':
+        k += 1
+    if re.match(r'esac(?![\w.-])', text[k:k + 5]):
+        return i
+    j, q = k + (text[k:k + 1] == '('), ''
+    while j < len(text):
+        ch = text[j]
+        if q:
+            if ch == q and (q == "'" or text[j - 1] != '\\'):
+                q = ''
+        elif ch in '\'"':
+            q = ch
+        elif ch == '\\':
+            j += 1
+        elif ch == ')':
+            pat = text[k:j]
+            if j == k or '$(' in pat or '`' in pat or '<(' in pat or '>(' in pat:
+                return i
+            return j + 1
+        elif ch in ' \t':
+            before, after = text[k:j].rstrip(' \t'), text[j:].lstrip(' \t')
+            if not (before.endswith('|') or after[:1] in ('|', ')')):
+                return i
+        elif ch in '\n;&<>`(':
+            return i
+        j += 1
+    return i
 
 
 SUBST = '$__SUBST__'   # what a $( ) reads as in its segment: a word that can't be worked out before it runs, like any other $ word
@@ -225,6 +282,7 @@ PREFIX_OPTS = {
     'setsid': (),
     'flock': ('-w', '-E', '--timeout', '--conflict-exit-code'),
     'watch': ('-n', '-d', '--interval', '--differences'),
+    'builtin': (),   # sm-hook-eval-ceiling: `builtin eval "…"` runs eval
 }
 FIND_EXEC = ('-exec', '-execdir', '-ok', '-okdir')
 
@@ -341,7 +399,7 @@ FUNC_HEAD = r'^[A-Za-z_][\w.:-]*\(\)\{?$'
 def unkeyword(tk):
     """sm-hook-compound-gap: the command a compound form's words put in front of: `{ git push …`, `if git …`, `then git …`, `do git …`,
     `! git …`, `f() { git …`, `function f { git …`, `case $x in a) git …`, `b) git …` (a case arm) all give `git …`. tk itself when none leads."""
-    tk = list(tk)
+    tk = tk0 = list(tk)
     for _ in range(32):
         if not tk:
             break
@@ -358,6 +416,8 @@ def unkeyword(tk):
             tk = tk[2:]
         elif t != ')' and re.match(r'^\(?[^()\s]*\)$', t):
             tk = tk[1:]   # a case arm's pattern: a) *) (x) — never a command's first word otherwise
+        elif len(tk) < len(tk0) and re.match(r'^[A-Za-z_]\w*=', t):
+            tk = tk[1:]   # sm-hook-eval-ceiling (move 3076): `do mod=${a%/*}` sets a variable; `do A=1 git …` runs git
         else:
             break
     return tk
@@ -391,6 +451,38 @@ def shell_string(tk):
         if not a.startswith(('-', '+')):
             return None
     return None
+
+
+def eval_strings(tk):
+    """sm-hook-eval-ceiling (move 2661): the command text a word runs later, checked as commands: eval's words joined as bash joins them, trap's
+    action (its first operand, when a signal follows), each alias's value. [] for any other command."""
+    if not tk:
+        return []
+    cmd, rest = os.path.basename(tk[0]), tk[1:]
+    if cmd == 'eval':
+        rest = rest[1:] if rest[:1] == ['--'] else rest
+        return [' '.join(rest)] if rest else []
+    if cmd == 'trap':
+        while rest and rest[0] in ('-l', '-p', '-lp', '-pl'):
+            rest = rest[1:]
+        rest = rest[1:] if rest[:1] == ['--'] else rest
+        return [rest[0]] if len(rest) >= 2 and rest[0] != '-' else []
+    if cmd == 'alias':
+        return [a.split('=', 1)[1] for a in rest if re.match(r'^[^=\s/$`]+=', a)]
+    return []
+
+
+def dynamic_problem(tk):
+    """sm-hook-eval-ceiling: inside an eval, trap or alias string, a word with $ is expanded and split again when it runs, so it can become any
+    command or argument. A command whose name has $, or a push, API, network or shell command with a $ word, can't be checked: refused."""
+    if not tk:
+        return ''
+    if '$' in tk[0] or '`' in tk[0]:
+        return 'its command `%s` is worked out only when it runs' % tk[0][:40]
+    cmd = os.path.basename(tk[0])
+    if cmd in ADDED_REFUSED + SCRIPT_SHELLS + ('eval', 'trap', 'alias') and any('$' in t or '`' in t for t in tk[1:]):
+        return '`%s` gets words worked out only when it runs' % ' '.join(tk)[:80]
+    return ''
 
 
 def added_args(tk):
@@ -672,7 +764,7 @@ def read_script(path, where, env, limit=None):
     return data.decode('utf-8', 'replace'), ''
 
 
-def check(command, c, rp, where, env, rel, depth=0, via=''):
+def check(command, c, rp, where, env, rel, depth=0, via='', dyn=False):
     """(code, message) for one command line: each simple command checked, and each script it runs through a shell read and checked
     line by line the same way (sm-hook-script-gap), one level of nesting deep."""
     for seg, piped in split(command):
@@ -687,9 +779,17 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
                 return 2, ('Refused by the session-alignment hook (sm-hook-prefix-gap): `%s` runs `%s` with arguments added when it runs (xargs, find -exec), '
                            'so what it pushes, writes or runs cannot be checked. Next: name the arguments in the command itself, or loop over them '
                            '(for x in …; do …; done); owner this session, now.' % (shown, ' '.join(tk)[:80]))
+            dp = dyn and dynamic_problem(tk)
+            if dp:
+                return 2, ('Refused by the session-alignment hook (sm-hook-eval-ceiling): in `%s`, %s, so what it pushes, writes or runs cannot be checked. '
+                           'Next: write the command out in full without eval, trap or alias, or with its words fixed; owner this session, now.' % (via or shown, dp))
             sub = shell_string(tk)
             if sub is not None and not (n == 0 and split_reads(seg)):
-                code, msg = check(sub, c, rp, where, env, rel, depth, via or seg[:60])   # `timeout 5 bash -c "…"`, `bash -ec "…"`
+                code, msg = check(sub, c, rp, where, env, rel, depth, via or seg[:60], dyn)   # `timeout 5 bash -c "…"`, `bash -ec "…"`
+                if code:
+                    return code, msg
+            for ev in eval_strings(tk):   # sm-hook-eval-ceiling: eval "…", trap "…" EXIT, alias p="…": the string is commands, checked the same way
+                code, msg = check(ev, c, rp, where, env, rel, depth, via or seg[:60], True)
                 if code:
                     return code, msg
             if cmd == 'cd' and len(tk) == 2 and '$' not in tk[1]:   # where a later script path is read from
@@ -727,7 +827,7 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
             if script is None and reads_stdin(tk):
                 feed = stdin_feed(seg)
                 if feed and feed[0] == 'text':
-                    code, msg = check(feed[1], c, rp, where, env, rel, depth + 1, '<<< in %s' % (via or seg[:60]))
+                    code, msg = check(feed[1], c, rp, where, env, rel, depth + 1, '<<< in %s' % (via or seg[:60]), dyn)
                     if code:
                         return code, msg
                     continue
@@ -757,7 +857,7 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
                 return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s, and %s, so its pushes, GitHub API writes and '
                            'live-site writes cannot be checked. Next: give a script path that exists and can be read (absolute, or relative to the folder the command runs in), '
                            'or run its commands directly; owner this session, now.' % (seg[:120], here, why))
-            code, msg = check(text, c, rp, where, env, rel, depth + 1, here)
+            code, msg = check(text, c, rp, where, env, rel, depth + 1, here, dyn)
             if code:
                 return code, msg
     return 0, ''
