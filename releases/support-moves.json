@@ -35327,6 +35327,1215 @@
    "evidence": "Routed to the Founder as a Tier 5 Decision Brief (GitHub settings are his), at about 07:00 UTC. The CTO's steps (1) and (2) are in 2664. (3) is ticketed as sm-records-off-main.",
    "key": "sm-hook-eval-ceiling",
    "at": "2027-01-01T06:58:41Z"
+  },
+  {
+   "n": 2668,
+   "task": 1880,
+   "ticket": 299,
+   "event": "started",
+   "call": "st-1880-270101065705",
+   "run": "53103679327",
+   "evidence": "Actions run 53103679327 started (call st-1880-270101065705)",
+   "session": "st-1880-270101065705"
+  },
+  {
+   "n": 2669,
+   "task": 1881,
+   "ticket": 301,
+   "event": "started",
+   "call": "st-1881-270101065716",
+   "run": "53103697234",
+   "evidence": "Actions run 53103697234 started (call st-1881-270101065716)",
+   "session": "st-1881-270101065716"
+  },
+  {
+   "n": 2670,
+   "task": 1881,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #1180 ADR check was Go (nothing set covers it); duplicate check flagged TRV-20261225-00137 and TRV-20261226-00100 as only 'possible' and I can't verify them from the packet alone, so not closing as a duplicate. Task #1181 already found the cause: move 511 (task #1175) was refused because #1175 was Queued on a newer call, so the older call's result was stale. The guard worked and the task was re-dispatched. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Support move 511 for task #1175 came from a stale older call (st-1175-261226213502) after the task was re-queued on st-1175-261226230547. The site guard refused it correctly. Found in task #1181. The possible duplicates TRV-20261225-00137 and TRV-20261226-00100 can be merged from Related tickets."
+    }
+   ],
+   "session": "st-1881-270101065716"
+  },
+  {
+   "n": 2671,
+   "task": 1880,
+   "ticket": 299,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, 0184 and task #1163's result. ADR check was Go (already set: 0184 \u00a78, move 22459). The duplicate check's five tickets (TRV-20261226-00093/00094, TRV-20261230-00010/00018/00021) are the same per-step System-alert family: earlier results in releases/support-moves.json call them sibling alerts for other hand-made step kinds, not the same finding, so this is not closed as a duplicate. This ticket's own finding is distinct: non-Builder sessions recorded a ticket's end by hand (moves 498, 927, 1401, 2025, 2083). Task #1163 read the alert and found the cause: the site has no code path that records a ticket's end itself (Done-when checks, reply, Resolved). The alert is genuine, not a false positive.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: the site has no code path that records a ticket end itself, so sessions do it by hand (moves 498, 927, 1401, 2025, 2083); per 0184 \u00a78 (move 22459) this counts against the site share. Not a duplicate: sibling alerts cover other step kinds. Fix: the site records the ticket end from the step output."
+    }
+   ],
+   "session": "st-1880-270101065705"
+  },
+  {
+   "n": 2672,
+   "task": 2316,
+   "ticket": 296,
+   "event": "started",
+   "call": "st-2316-270101065800",
+   "run": "53103766944",
+   "evidence": "Actions run 53103766944 started (call st-2316-270101065800)",
+   "session": "st-2316-270101065800"
+  },
+  {
+   "n": 2673,
+   "task": 2316,
+   "ticket": 296,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, no data fix or setting). Cause (task #1154): SiteShare::afterMoves (app/lib/SiteShare.php, source support, event record) flags every session 'support_move.py record decision' move on a non-machinery ticket as 'recording the ticket's decision by hand' (stepWords line ~315). But R0 (Sessions mirror the agents, #1136) requires a role session to write start, decision, question and end records on its ticket, so the record is the mandated route, not a step the site should take. The same reasoning already exempts builders' start/result/release/end via SiteShare::isBuild (BUILD_KINDS) in afterMoves. Changes: (1) SiteShare.php: add a role-session record exemption beside isBuild: a record whose role is non-empty and whose kind is decision or question (and start/end for any role) is not flagged, applied in both the support path (event=record) and the queue path (m.record); gate-verdict records (r.gate set) stay flagged because the site's gate code should record those itself, so the gap that remains real is named in a separate ticket, not hidden. (2) Same change for the matching SQL helpers (buildLineSql/buildMoveSql) so counts of the site's share agree. (3) Tests in tools/support-step5-tests/test_site_share.php: add 7b (a Release & QA decision record and a Project Manager question record are not flagged), 7c (a gate verdict record still is flagged), 7d (an empty-role decision is still flagged); keep 7a isBuild. Ran the existing test: php tools/support-step5-tests/test_site_share.php $SITE_APP gives PASS all 40. (4) Ship as one release via send.py with FAQ entry under app/ui/faq/ and 0184 \u00a78 note; then close this and its ~440 repeats by the next afterMoves run (no replays). Nothing changed on the site by this step.",
+   "actions": [],
+   "session": "st-2316-270101065800"
+  },
+  {
+   "n": 2674,
+   "task": 2321,
+   "ticket": 301,
+   "event": "started",
+   "call": "st-2321-270101065958",
+   "run": "53103953157",
+   "evidence": "Actions run 53103953157 started (call st-2321-270101065958)",
+   "session": "st-2321-270101065958"
+  },
+  {
+   "n": 2675,
+   "task": 2322,
+   "ticket": 299,
+   "event": "started",
+   "call": "st-2322-270101070034",
+   "run": "53104030721",
+   "evidence": "Actions run 53104030721 started (call st-2322-270101070034)",
+   "session": "st-2322-270101070034"
+  },
+  {
+   "n": 2676,
+   "task": 2321,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed. No file or code change. Move 511 (task #1175) came from the stale call st-1175-261226213502 after #1175 was re-queued on st-1175-261226230547. The site guard refused it correctly, and the newer call's result is the one that counts (thread and task #1181). No tests apply because nothing changes. Only housekeeping remains: the possible duplicates TRV-20261225-00137 and TRV-20261226-00100 can be merged from Related tickets.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Nothing needed: the guard refused a stale call's move correctly; the newer call for task #1175 carries the result; ticket closed with that cause recorded.",
+     "cite": "task #1181 result and thread line 2027-01-01 06:59:58"
+    },
+    {
+     "type": "reply",
+     "body": "No fix needed: the stale-call refusal is the guard working as designed."
+    }
+   ],
+   "session": "st-2321-270101065958"
+  },
+  {
+   "n": 2677,
+   "task": 2322,
+   "ticket": 299,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix). Cause (task 1163/1880): moves 498 (PM closing a duplicate), 927 (session manager: PR merged), 1401/2025/2083 (CTO: hand-offs, PR merged) are non-Builder 'end' records typed by sessions; SiteShare::isBuild exempts only Builder-role end records, so afterMoves (site/app/lib/SiteShare.php:227) flags each, and SiteShare::stepKind gives key site-share-support-record-end. Three kinds of 'end' are site facts: (a) a ticket closes/merges/pends (SupportSettle::close, SupportQueue::merge, SupportQueue::apply); (b) a release goes Live and claims return (ReleaseWatch::onLive/supportOnLive, site/app/lib/ReleaseWatch.php:214/236); (c) a PR merges into main (already seen by the site's git sync). Changes: 1) SupportQueue::apply / SupportSettle::close: on the ticket's close, merge or pend events, write the ticket's 'end' thread record by code (agent 'the system', role of the owning task, cite the closing event and its ADR/duplicate link) via QueueDispatch::record($pdo,$id,QueueDispatch::BY,'end',...). 2) ReleaseWatch::supportOnLive: after the byte-check, record 'end' by code naming release, sync sha and claims returned. 3) QueueDispatch hand-off: when the guard rail (R6, >200k context) or stall sweeps end a session, the existing 'end' by QueueDispatch::BY already covers it; add the session's hand-off file pointer from build-requests.json so a session needs only commit its handoffs/ file, not a record. 4) support_move.py: a 'record end' by a non-Builder role is answered 'the site records this itself' (refused with the cause) after 1-3 are live, so the by-hand path stops at the source (R8: send.py refusals fixed at the cause). 5) SiteShare unchanged (measure stays honest). Tests: extend tools/support-step5-tests/test_site_share.php (a code-written 'end' is not flagged; a non-Builder session 'end' still is) and add tools/support-step5-tests/test_end_by_code.php (ticket Resolved/Closed/merged/Pending each yields exactly one code 'end' line; twice-safe; Undo of the close leaves no stale end; release Live writes one end naming the sync sha). Run: php tools/support-step5-tests/test_site_share.php \"$SITE_APP\". Done-when for the ticket: each of the five moves' cases (duplicate close, PR merged, hand-off, release live) ends with a code-written end record and no new site-share-support-record-end flag. Not run here: no tests executed in this planning step; live code read only from site/app/lib in the repo.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The site writes the ticket end record by code on close, merge, pend and release Live (SupportQueue::apply, SupportSettle::close, ReleaseWatch::supportOnLive); tools/support-step5-tests/test_end_by_code.php and test_site_share.php PASS; no new site-share-support-record-end flag for those cases.",
+     "cite": "decisions/0184 \u00a78 (move 22459); task #1880 cause found"
+    }
+   ],
+   "session": "st-2322-270101070034"
+  },
+  {
+   "n": 2678,
+   "task": 2323,
+   "ticket": 296,
+   "event": "started",
+   "call": "st-2323-270101070107",
+   "run": "53104100815",
+   "evidence": "Actions run 53104100815 started (call st-2323-270101070107)",
+   "session": "st-2323-270101070107"
+  },
+  {
+   "n": 2679,
+   "task": 2323,
+   "ticket": 296,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix; no data fix or setting), confirming task #2316. Checked $SITE_APP/lib/SiteShare.php: afterMoves (line ~239) skips only isBuild records (Builder role + start/result/release/end, BUILD_KINDS line 48); stepWords (line 315/323) names every other 'record' move 'recording the ticket's <kind> by hand', which raised this alert. R0 (#1136) makes a role session's start/decision/question/end records on its ticket the mandated route, so they are not a step the site should take. Files and functions: (1) app/lib/SiteShare.php: add SiteShare::isRoleRecord(role, kind, gate): true when role is non-empty, gate is empty and kind is decision or question (start/end for any non-empty role); call it beside isBuild in afterMoves for both the support path (event=record) and the queue path (m.record); gate-verdict records (r.gate set) and empty-role records stay flagged. (2) Matching SQL helpers buildLineSql/buildMoveSql: extend so the site-share counts agree with the exemption. (3) tools/support-step5-tests/test_site_share.php (keeps 7a isBuild at line 142): add 7b (Release & QA decision record and Project Manager question record not flagged), 7c (gate verdict record still flagged), 7d (empty-role decision still flagged); run php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" and cite PASS lines. Gap that stays real (gate verdicts recorded by hand) is a separate ticket, not hidden. Nothing changed on the site by this step.",
+   "actions": [],
+   "session": "st-2323-270101070107"
+  },
+  {
+   "n": 2680,
+   "event": "record",
+   "kind": "result",
+   "note": "Handover on PR #3135, zip sha256 018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee (built on Sync 2027-01-01 06:49 UTC, d22095e). Live, numbers only: 140 nation_shapes, 15,695 listings in search_index; on-land listings can't be counted by live-read (no boundary test), so the release's walk records them (search_index_state nations_walk1_moved / nations_walk1_hidden). Fix: Nations::guardEntity (held in nation_held_points, never deleted; pin to a public place or none) in api/ingest.php and IntakeStager approve/merge transactions; SearchIndex pins machine points on the land + one-time walk; publicPlace holds a ZIP-middle or held party. Tests: nations-guard-489-db.php 28/28 (MariaDB), nations-guard-489-paths.py 10/10, variants-db.php (Guard 2612 test changed; other results as live). Preflight clean but gates (planning; tier4 CTO). Left open: existing entities' raw points kept (search hides them); pages reading entities.latitude directly (listing map) not checked. The live-read run records (7) couldn't be deleted by this session (refused); their logs were deleted when read.",
+   "role": "CTO",
+   "session": "session_01CXLi5hWMcbEnEB5Vqq2XrG",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "Handover on PR #3135, zip sha256 018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee (built on Sync 2027-01-01 06:49 UTC, d22095e). Live, numbers only: 140 nation_shapes, 15,695 listings in search_index; on-land listings can't be counted by live-read (no boundary test), so the release's walk records them (search_index_state nations_walk1_moved / nations_walk1_hidden). Fix: Nations::guardEntity (held in nation_held_points, never deleted; pin to a public place or none) in api/ingest.php and IntakeStager approve/merge transactions; SearchIndex pins machine points on the land + one-time walk; publicPlace holds a ZIP-middle or held party. Tests: nations-guard-489-db.php 28/28 (MariaDB), nations-guard-489-paths.py 10/10, variants-db.php (Guard 2612 test changed; other results as live). Preflight clean but gates (planning; tier4 CTO). Left open: existing entities' raw points kept (search hides them); pages reading entities.latitude directly (listing map) not checked. The live-read run records (7) couldn't be deleted by this session (refused); their logs were deleted when read.",
+   "key": "sm-ingest-nations-guard",
+   "context_k": 145,
+   "at": "2027-01-01T07:03:53Z"
+  },
+  {
+   "n": 2681,
+   "task": 2324,
+   "ticket": 301,
+   "event": "started",
+   "call": "st-2324-270101070231",
+   "run": "53104249287",
+   "evidence": "Actions run 53104249287 started (call st-2324-270101070231)",
+   "session": "st-2324-270101070231"
+  },
+  {
+   "n": 2682,
+   "task": 2324,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed; no files and no tests change. Cause (tasks #1181, #1881, #2321): move 511 for task #1175 came from stale call st-1175-261226213502 after #1175 was re-queued on st-1175-261226230547; the guard refused it correctly. Done-when already set on the ticket (from task #2321): nothing needed, newer call carries the result, close with that cause recorded. Scope: no code, no data, no setting. Housekeeping only: possible duplicates TRV-20261225-00137 and TRV-20261226-00100 may be merged from Related tickets.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 2324,
+     "evidence": "Scope confirmed as nothing needed; Done-when already set from task #2321."
+    }
+   ],
+   "session": "st-2324-270101070231"
+  },
+  {
+   "n": 2683,
+   "task": 2325,
+   "ticket": 299,
+   "event": "started",
+   "call": "st-2325-270101070311",
+   "run": "53104318319",
+   "evidence": "Actions run 53104318319 started (call st-2325-270101070311)",
+   "session": "st-2325-270101070311"
+  },
+  {
+   "n": 2684,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on nations-guard-489. The ingest (api/ingest.php) and the intake (IntakeStager) route a machine-written point on a nation's land through Nations::guardEntity. The raw point is kept, never deleted, in nation_held_points, and the listing keeps only Nations::pin's point. SearchIndex hides the raw point. The release's walk records how many rows moved or were hidden. Open, for follow-up: existing entities' raw points are kept with search hiding them, and pages that read entities.latitude directly haven't been checked.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on nations-guard-489. The ingest (api/ingest.php) and the intake (IntakeStager) route a machine-written point on a nation's land through Nations::guardEntity. The raw point is kept, never deleted, in nation_held_points, and the listing keeps only Nations::pin's point. SearchIndex hides the raw point. The release's walk records how many rows moved or were hidden. Open, for follow-up: existing entities' raw points are kept with search hiding them, and pages that read entities.latitude directly haven't been checked.",
+   "ticket": 489,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
+   "at": "2027-01-01T07:05:36Z"
+  },
+  {
+   "n": 2685,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approved. FAQ 0500 adds a plain passage: a pin shows only at a nation's public place within about half a mile, or search shows the business with no pin. The Guard must confirm the last sentence, 'Once a business claims its listing, it decides what shows', against 0066's authorization line; if it isn't true, reword it.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approved. FAQ 0500 adds a plain passage: a pin shows only at a nation's public place within about half a mile, or search shows the business with no pin. The Guard must confirm the last sentence, 'Once a business claims its listing, it decides what shows', against 0066's authorization line; if it isn't true, reword it.",
+   "ticket": 489,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
+   "at": "2027-01-01T07:05:40Z"
+  },
+  {
+   "n": 2686,
+   "task": 1882,
+   "ticket": 302,
+   "event": "started",
+   "call": "st-1882-270101070348",
+   "run": "53104380558",
+   "evidence": "Actions run 53104380558 started (call st-1882-270101070348)",
+   "session": "st-1882-270101070348"
+  },
+  {
+   "n": 2687,
+   "task": 2325,
+   "ticket": 299,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix; checked site/app/lib: SiteShare::isBuild (l.51) exempts only Builder-role start/result/release/end; SiteShare::afterMoves (l.227) flags any other session's 'end'; QueueDispatch::record($pdo,$id,$session,$kind,$body,$role,$x) (l.457) and QueueDispatch::BY exist and already write system 'end' lines (l.572/601/618); SupportSettle::close (l.158) calls SupportQueue::apply inside its transaction then SupportQueue::after; ReleaseWatch::supportOnLive (l.236) calls SupportQueue::onReleaseLive. tools/support-step5-tests/test_site_share.php exists; test_end_by_code.php does NOT yet exist and must be created). FILES/FUNCTIONS: 1) site/app/lib/SupportQueue.php apply(): for events close, merge, pend (and resolve-to-Closed), write the 'end' record by code via QueueDispatch::record($pdo,$id,QueueDispatch::BY,'end',<closing event, status, duplicate link or ADR cite>,<owning task role>), inside apply's transaction so it is atomic with the close and idempotent (skip if an 'end' by BY already exists for that event). 2) site/app/lib/SupportSettle.php close(): no separate write needed (goes through apply); add the settle rule name to the ctx so the end line cites it. 3) site/app/lib/ReleaseWatch.php supportOnLive(): after the byte-check and onReleaseLive, record 'end' by code per support ticket of the release (release id, sync sha, claims returned), idempotent per release. 4) site/app/lib/SiteShare.php: no change to isBuild; add a guard in afterMoves so a session's 'end' on a ticket whose end the site already wrote by code is not flagged (stepKind key site-share-support-record-end stays for true hand-made ends). 5) tools/page-audit/support_move.py: a non-Builder 'end' record is answered 'the site records the end itself' instead of accepted. TESTS: create tools/support-step5-tests/test_end_by_code.php (close, merge, pend and release Live each yield exactly one system 'end' line, none twice on replay, rolled back with a failed close); extend test_site_share.php (a site-written end raises no site-share-support-record-end flag; a hand-typed non-Builder end still does). Done when: php tools/support-step5-tests/test_end_by_code.php \"$SITE_APP\" and test_site_share.php PASS, and no new site-share-support-record-end flag for those cases. Existing moves 498/927/1401/2025/2083 stay as history. Tier 1, no money, no live-data change; R3 build-in-place, no drops. Next: Builder release from this plan.",
+   "actions": [],
+   "session": "st-2325-270101070311"
+  },
+  {
+   "n": 2688,
+   "task": 1882,
+   "ticket": 302,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and task #1184's result. Cause: move 512 (task #1177, TRV-20261218-00005) came from the older call st-1177-261226214501 after #1177 was re-queued on st-1177-261226231502; the site guard refused the stale result by design. No fault. The Diagnostic's duplicate flag (TRV-20261225-00137, TRV-20261226-00099) is only 'possible' and I cannot verify those tickets' content from the packet, so no duplicate close. ADR check said open, so not 'already set'. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Stale-call result refused as designed: task #1177 was re-queued on st-1177-261226231502, so the older call st-1177-261226214501 result was rejected. Found in task #1184 result. Next: #1177 result is recorded from its current call; possible duplicates can be merged from Related tickets."
+    }
+   ],
+   "session": "st-1882-270101070348"
+  },
+  {
+   "n": 2689,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-489 (PR #3135 head 3f3e11b; zip sha256 018164b3 matches). Diffed against live mirror d22095e: Nations (+93), SearchIndex (+39), IntakeStager (+13), ListingIdentity (+11), ingest.php (+9), staging-tables (+2), and a new migration that only does CREATE TABLE IF NOT EXISTS (R34, safe twice, writes no rows). php -l is clean on all. Architecture: Nations::guardEntity is one function, run inside each write's own transaction (ingest.php's upsert closure, IntakeStager approve and merge); a failed hold throws and the write rolls back. It touches only a machine's point on an unclaimed listing; an owner's listing and a person's point (staff, owner, visitor) are left alone. The raw point is kept in nation_held_points, never deleted (0066, R33). The search gate covers every writer: indexListings shows a machine's point on the land only where pin() puts it, or none, and keeps the stored point. ListingIdentity now holds a pair if either party is at a ZIP's middle or has a held point (the safe side). Performance: at() is a bounding-box SQL on nation_shapes, which is simplified, then a point-in-polygon test, so it's bounded. nationsWalk reindexes 1000 listings a refresh, about 16 runs for 15,695, once (state 'done'), and counts moved and hidden in search_index_state. Rollback: files revert cleanly; the table is additive, and a reindex after a rollback shows stored points again. Points guardEntity rewrote on entities stay pinned after a file rollback; their raw points are in nation_held_points. Advisories, not blocking, for follow-up tickets: (1) One write path: the guard sits at two callers, not at the point-writing functions. Geocoder's three UPDATE entities SET latitude paths, ListingLocation's ZIP write and TrustScore's call of CrawlerIngest::upsertEntity write points unguarded (search still hides them). Move guardEntity into CrawlerIngest::upsertEntity and Geocoder's write once #455 frees CrawlerIngest. (2) guardEntity's REPLACE overwrites an earlier held raw point when a re-crawl writes a different one. Keep the first, or a history, so the held point is never lost (0066 'never delete the data'); this is the Guard's call on the nations side. (3) Cache the decoded rings per process in Nations::at(): indexListings now runs it for every listing it indexes, and most pilot listings sit inside large nations' boxes. (4) Give the rewritten entity points an Undo (restore from nation_held_points) so a rollback can put them back (R23).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-489 (PR #3135 head 3f3e11b; zip sha256 018164b3 matches). Diffed against live mirror d22095e: Nations (+93), SearchIndex (+39), IntakeStager (+13), ListingIdentity (+11), ingest.php (+9), staging-tables (+2), and a new migration that only does CREATE TABLE IF NOT EXISTS (R34, safe twice, writes no rows). php -l is clean on all. Architecture: Nations::guardEntity is one function, run inside each write's own transaction (ingest.php's upsert closure, IntakeStager approve and merge); a failed hold throws and the write rolls back. It touches only a machine's point on an unclaimed listing; an owner's listing and a person's point (staff, owner, visitor) are left alone. The raw point is kept in nation_held_points, never deleted (0066, R33). The search gate covers every writer: indexListings shows a machine's point on the land only where pin() puts it, or none, and keeps the stored point. ListingIdentity now holds a pair if either party is at a ZIP's middle or has a held point (the safe side). Performance: at() is a bounding-box SQL on nation_shapes, which is simplified, then a point-in-polygon test, so it's bounded. nationsWalk reindexes 1000 listings a refresh, about 16 runs for 15,695, once (state 'done'), and counts moved and hidden in search_index_state. Rollback: files revert cleanly; the table is additive, and a reindex after a rollback shows stored points again. Points guardEntity rewrote on entities stay pinned after a file rollback; their raw points are in nation_held_points. Advisories, not blocking, for follow-up tickets: (1) One write path: the guard sits at two callers, not at the point-writing functions. Geocoder's three UPDATE entities SET latitude paths, ListingLocation's ZIP write and TrustScore's call of CrawlerIngest::upsertEntity write points unguarded (search still hides them). Move guardEntity into CrawlerIngest::upsertEntity and Geocoder's write once #455 frees CrawlerIngest. (2) guardEntity's REPLACE overwrites an earl",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
+   "at": "2027-01-01T07:07:12Z"
+  },
+  {
+   "n": 2690,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO tier4 gate done: nations-guard-489 Go, move 2689, on zip 018164b3 (PR #3135), with 4 advisories for follow-up tickets. Nothing of my own changed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO tier4 gate done: nations-guard-489 Go, move 2689, on zip 018164b3 (PR #3135), with 4 advisories for follow-up tickets. Nothing of my own changed.",
+   "ticket": 489,
+   "at": "2027-01-01T07:07:24Z"
+  },
+  {
+   "n": 2691,
+   "event": "new",
+   "key": "sm-nations-guard-2",
+   "subject": "Nations guard follow-ups after #489",
+   "request": "The CTO's four advisories on #489 (move 2689). (1) Put Nations::guardEntity in the point-writing functions themselves (Geocoder, CrawlerIngest; #455 is live, so it's free now), so no caller can skip it. (2) Don't let REPLACE in nation_held_points overwrite a held raw point; keep the first, and add rows for later ones. (3) Cache the decoded rings in Nations::at, for the search walk's performance. (4) Give the walk's rewritten points an Undo (R23). Also the builder's open item: check the pages that read entities.latitude directly. Tests for each. Wait until #489 is live.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Nations guard follow-ups after #489"
+  },
+  {
+   "n": 2692,
+   "task": 1883,
+   "ticket": 310,
+   "event": "started",
+   "call": "st-1883-270101070510",
+   "run": "53104521809",
+   "evidence": "Actions run 53104521809 started (call st-1883-270101070510)",
+   "session": "st-1883-270101070510"
+  },
+  {
+   "n": 2693,
+   "task": 1883,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and packet. The Diagnostic's two No-go lines: (1) ADR check: open, the site can't tell whether 0184 sets it; (2) duplicate check: five similar tickets (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017), matched on similarity only. Both runs gave the same result, so a third run would add nothing. The packet doesn't show that any of the five is for task #1211, and their statuses differ (Resolving, Evaluating, Diagnosing). A duplicate close without that proof would be wrong. Nothing in the packet sets the cause either: it names only a batch that ended with no release twice (release_job.py / Batch lane), and the parent TRV-20261225-00126 is already Escalated. So I'm escalating, not closing or guessing a cause.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Diagnostic No-go twice (task #1256): ADR check open and not settled by 0184; duplicate check gives only similarity matches, with no proof any of the five is task #1211. Machinery fault: build job batch ended with no release twice. Needs the owner of the Batch/release lane (tools/batch/release_job.py, ReleaseJob) to read the batch result and confirm duplicate or cause."
+    }
+   ],
+   "session": "st-1883-270101070510"
+  },
+  {
+   "n": 2694,
+   "task": 1884,
+   "ticket": 314,
+   "event": "started",
+   "call": "st-1884-270101070622",
+   "run": "53104648876",
+   "evidence": "Actions run 53104648876 started (call st-1884-270101070622)",
+   "session": "st-1884-270101070622"
+  },
+  {
+   "n": 2695,
+   "task": 2326,
+   "ticket": 302,
+   "event": "started",
+   "call": "st-2326-270101070624",
+   "run": "53104650385",
+   "evidence": "Actions run 53104650385 started (call st-2326-270101070624)",
+   "session": "st-2326-270101070624"
+  },
+  {
+   "n": 2696,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for nations-guard-489 (zip 018164b3 verified = PR #3135 head 3f3e11b8), on live mirror d22095e (Sync 06:49). 9 files read in full; lint clean on all 7 PHP files, nothing past PHP 8.0.\n\nMigration (R34): app/migrations/2027-01-01_nation_held_points.sql is one CREATE TABLE IF NOT EXISTS: no ALTER, no DELIMITER or procedure, no rows written, so no data_reason is needed and it's safe twice. Nations::holdReady() makes the same table on the same $pdo as entities before any write, so the table lands in the entities' database whichever way it's made.\n\nThe hold: Nations::guardEntity(), called inside the write's own transaction by website/api/ingest.php (after upsertEntity) and by IntakeStager approve and merge, acts only on a machine's point on an unclaimed listing (Nations::machinePoint: never an owner's listing, never staff, owner or visitor sources) that Nations::at places on a nation's land. It REPLACEs the raw point into nation_held_points (never deleted) and sets the listing's point to pin()'s (a public place within the pin distance, never the listing's own row, else none). Safe twice: a second run with the stored point still where pin put it changes nothing, and the held point is never overwritten by the shown one. A failed hold throws, so the write rolls back.\n\nSearch: SearchIndex shows nationsPoint(); off the land, with no boundaries, or for an owner's or a person's point, pin() returns the stored point unchanged, so off-land listings are served exactly as before (tested: 'off the land: as stored'). The walk re-indexes every listing once, 1000 a run, with its counts kept in search_index_state. It writes only search_index (derived), not entities, so there's nothing in it to back up or undo beyond the next index; the stored points are untouched.\n\nListingIdentity: a listing with a held point counts as on the land (heldAny), and a ZIP's middle on either side now holds the pair even beside a twin's own off-land point. That's a deliberate tightening of #393's 'cleared' case (Guard move 2612), so pairs hold instead of clearing.\n\nTests, MariaDB 10.11 with a fresh bench each: nations-guard-489-db 28 passed, 0 failed (live: fatal, no heldAny); nations-guard-489-paths 10 passed, 0 failed (live fails); variants-db 99 passed, 0 failed (live 98/1, the new #489 case). Zip check as the handover's session (session_01CXLi5hWMcbEnEB5Vqq2XrG), with main's claims: clean. map_check Go.\n\nAdvisories, not blocking: (1) a held point has no restore path: if the Guard or a person decides a held listing's raw point may show, there's no button or tool that moves it back from nation_held_points. Worth a follow-up with its Undo (R23), Guard-owned. (2) The tightened identity rule sends more pairs to the identity queue (every pair with a ZIP-middle party): watch the queue's size after Live.\n\nMachinery, for the session manager: the new hook (#3134) refused my read-only loop `for f in \u2026; do case $f in app/*) \u2026;; website/*) \u2026;; esac; \u2026; done` as 'runs website/*) by its path': a case arm's pattern is read as a command. I rewrote the loop without case.\n\nThe nations'-land side is the Guard's gate. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for nations-guard-489 (zip 018164b3 verified = PR #3135 head 3f3e11b8), on live mirror d22095e (Sync 06:49). 9 files read in full; lint clean on all 7 PHP files, nothing past PHP 8.0.\n\nMigration (R34): app/migrations/2027-01-01_nation_held_points.sql is one CREATE TABLE IF NOT EXISTS: no ALTER, no DELIMITER or procedure, no rows written, so no data_reason is needed and it's safe twice. Nations::holdReady() makes the same table on the same $pdo as entities before any write, so the table lands in the entities' database whichever way it's made.\n\nThe hold: Nations::guardEntity(), called inside the write's own transaction by website/api/ingest.php (after upsertEntity) and by IntakeStager approve and merge, acts only on a machine's point on an unclaimed listing (Nations::machinePoint: never an owner's listing, never staff, owner or visitor sources) that Nations::at places on a nation's land. It REPLACEs the raw point into nation_held_points (never deleted) and sets the listing's point to pin()'s (a public place within the pin distance, never the listing's own row, else none). Safe twice: a second run with the stored point still where pin put it changes nothing, and the held point is never overwritten by the shown one. A failed hold throws, so the write rolls back.\n\nSearch: SearchIndex shows nationsPoint(); off the land, with no boundaries, or for an owner's or a person's point, pin() returns the stored point unchanged, so off-land listings are served exactly as before (tested: 'off the land: as stored'). The walk re-indexes every listing once, 1000 a run, with its counts kept in search_index_state. It writes only search_index (derived), not entities, so there's nothing in it to back up or undo beyond the next index; the stored points are untouched.\n\nListingIdentity: a listing with a held point counts as on the land (heldAny), and a ZIP's middle on either side now holds the pair even beside a twin's own off-land point. That's a deliberate tigh",
+   "ticket": 489,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
+   "at": "2027-01-01T07:08:38Z"
+  },
+  {
+   "n": 2697,
+   "task": 1884,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1286's two lines: the ADR check is Go/open (0184 is only a possible source, nothing it sets covers this failure) and the duplicate check only lists possible matches (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) without showing they share this cause, so I don't close as a duplicate or already set. Task #1287 already found the cause: the batch jobs for #1242 (rel-st1242-261229231502 and -261228171637) ended end_turn with a one-line CANNOT, because the job was sent with no source files and a plan about a different change. release_job.py and the Batch lane are not at fault, and a re-send can't fix it. Cause found; the fix is to re-run #1242 on TRV-20261225-00120 once its plan names the real crawler Open-hubs files and they are passed in --files.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1287: the #1242 build job was sent without source files and with a plan/title mismatch, so the model answered CANNOT (no release). release_job.py and the Batch lane work. Re-run #1242 on TRV-20261225-00120 after its plan names the real files and they are passed in --files."
+    }
+   ],
+   "session": "st-1884-270101070622"
+  },
+  {
+   "n": 2698,
+   "task": 2326,
+   "ticket": 302,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Per task #1184 and #1882 results, move 512 for task #1177 (TRV-20261218-00005) came from the superseded call st-1177-261226214501 after #1177 was re-queued on st-1177-261226231502; the queue's stale-call guard refused it by design. No files or tests change. Remaining for the Done-when: #1177's result is recorded from its current call (231502) on TRV-20261218-00005, and this ticket is merged or closed against its duplicate (possible: TRV-20261225-00137, TRV-20261226-00099; not verified from this packet). I did not read those tickets.",
+   "actions": [],
+   "session": "st-2326-270101070624"
+  },
+  {
+   "n": 2699,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Tier 4 No-go on nations-guard-489 (zip sha matches; diffed against mirror d22095e, still live: Nations, SearchIndex, ListingIdentity, IntakeStager, staging-tables, api/ingest.php, migration, FAQ 0500). What holds: api/ingest.php and IntakeStager approve/merge hold a crawler point on the land in nation_held_points inside the write's transaction and keep only Nations::pin's point; SearchIndex shows no raw machine point; publicPlace holds a ZIP-middle party and a held party (answers 2612's twin-point note); the migration is safe twice (CREATE TABLE IF NOT EXISTS, no rows). (1) Four paths still store or show a raw point on the land. (a) Refill: when guardEntity empties a point (no public place near), Geocoder::APPROX is true again, so Geocoder::run/apply (census batch, api/crawl/geocode.php), Geocoder::locateOne (api/locate.php, which any visitor's map card POSTs, and which returns the raw point in its JSON; DataCleanup place) and crawler Refresh.php:177 setPoint('site') write a machine point back into entities with no guard. Fix: call Nations::guardEntity after every machine write in Geocoder (apply, locateOne, setPoint for source census|site) and return only the guarded point from locate.php. (b) Existing rows keep raw points, and these read entities.latitude directly and show them: listing/view.php 53/171-172/223/231 (map, Google Maps link, geo), VCard.php 13/30, UniversalSearch.php 3301/3323 (directions link), api/search_listings.php 216, discovery/index.php 305, api/place.php 342, ListingLocation.php 45/56, Trips.php 64-85, JourneyPlan.php 71/83, Nexus.php 114 (Experiences.php 449 reads it for an area only). Fix: have SearchIndex's one-time walk run Nations::guardEntity on each existing machine point (the raw point is held first, so nothing is lost and the hold table is the Undo), instead of hiding points in search only. (c) machinePoint treats claimed-unverified and pending-verification as the owner's, and any claim sets claimed-unverified at once (Claims.php:318), so a bare claim makes SearchIndex show an existing raw point. Only 'verified' counts as the owner's. (2) Something is lost: guardEntity's REPLACE INTO overwrites the held raw point when a re-crawl brings a different one. Keep every held point (key the row on entity_id plus the point, or insert a new row; never overwrite lat/lon). The entities point is otherwise kept in the hold table, and nothing else is deleted. (3) FAQ 0500's 'Once a business claims its listing, it decides what shows' is not true: a claim alone isn't a verified owner, nothing shows an Editor confirming under 0066's authorization line, and 0066 doesn't give an owner the decision on a pin on the land. Words to use: 'A pin our team or the business's verified owner sets isn't moved by code. A place the nation has closed stays closed.' The owner exemption itself goes to the ADR manager as 'Suggest a change to 0066: a verified owner's own point on a nation's land is the owner's publication, not a public-source find'. (4) Migration safe twice: yes. Re-send for Tier 4 after (1a)-(1c), (2) and the FAQ words.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5gZDV9sqgPrkbYcMmF",
+   "links": [],
+   "evidence": "Gate tier4: No-go. Tier 4 No-go on nations-guard-489 (zip sha matches; diffed against mirror d22095e, still live: Nations, SearchIndex, ListingIdentity, IntakeStager, staging-tables, api/ingest.php, migration, FAQ 0500). What holds: api/ingest.php and IntakeStager approve/merge hold a crawler point on the land in nation_held_points inside the write's transaction and keep only Nations::pin's point; SearchIndex shows no raw machine point; publicPlace holds a ZIP-middle party and a held party (answers 2612's twin-point note); the migration is safe twice (CREATE TABLE IF NOT EXISTS, no rows). (1) Four paths still store or show a raw point on the land. (a) Refill: when guardEntity empties a point (no public place near), Geocoder::APPROX is true again, so Geocoder::run/apply (census batch, api/crawl/geocode.php), Geocoder::locateOne (api/locate.php, which any visitor's map card POSTs, and which returns the raw point in its JSON; DataCleanup place) and crawler Refresh.php:177 setPoint('site') write a machine point back into entities with no guard. Fix: call Nations::guardEntity after every machine write in Geocoder (apply, locateOne, setPoint for source census|site) and return only the guarded point from locate.php. (b) Existing rows keep raw points, and these read entities.latitude directly and show them: listing/view.php 53/171-172/223/231 (map, Google Maps link, geo), VCard.php 13/30, UniversalSearch.php 3301/3323 (directions link), api/search_listings.php 216, discovery/index.php 305, api/place.php 342, ListingLocation.php 45/56, Trips.php 64-85, JourneyPlan.php 71/83, Nexus.php 114 (Experiences.php 449 reads it for an area only). Fix: have SearchIndex's one-time walk run Nations::guardEntity on each existing machine point (the raw point is held first, so nothing is lost and the hold table is the Undo), instead of hiding points in search only. (c) machinePoint treats claimed-unverified and pending-verification as the owner's, and any claim sets claimed-unverified at on",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
+   "at": "2027-01-01T07:09:13Z"
+  },
+  {
+   "n": 2700,
+   "event": "record",
+   "kind": "decision",
+   "note": "One more for this ticket, from R&Q (move 2696): since #3134, the hook reads a case arm's pattern (e.g. 'a)') as a command, a false refusal. Fix it alongside eval, trap and alias.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "One more for this ticket, from R&Q (move 2696): since #3134, the hook reads a case arm's pattern (e.g. 'a)') as a command, a false refusal. Fix it alongside eval, trap and alias.",
+   "key": "sm-hook-eval-ceiling",
+   "at": "2027-01-01T07:09:18Z"
+  },
+  {
+   "n": 2701,
+   "event": "record",
+   "kind": "decision",
+   "note": "The four required gates are Go on 018164b3 (planning 2684, design 2685, CTO 2689, build 2696), so release-send will send it. The Privacy & 0066 Guard's extra review (session_01CXLi5gZDV9sqgPrkbYcMmF) is still open, on the FAQ 0500 claim sentence and the pages that read entities.latitude. This release only tightens privacy compared with live, so it goes ahead. If the Guard finds a problem, it's fixed in the next release, sm-nations-guard-2 (2691), which also carries R&Q's Undo advisory and the identity-queue growth to watch.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "The four required gates are Go on 018164b3 (planning 2684, design 2685, CTO 2689, build 2696), so release-send will send it. The Privacy & 0066 Guard's extra review (session_01CXLi5gZDV9sqgPrkbYcMmF) is still open, on the FAQ 0500 claim sentence and the pages that read entities.latitude. This release only tightens privacy compared with live, so it goes ahead. If the Guard finds a problem, it's fixed in the next release, sm-nations-guard-2 (2691), which also carries R&Q's Undo advisory and the identity-queue growth to watch.",
+   "ticket": 489,
+   "at": "2027-01-01T07:09:22Z"
+  },
+  {
+   "n": 2702,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: changes. Design: changes needed. This replaces my approval 2685 on 018164b3. The Guard's No-go 2699 finds that FAQ 0500's sentence 'Once a business claims its listing, it decides what shows' isn't true, and public words must be true (R8). Use the Guard's words in 2699. This also holds the release until the Guard's fixes (a) to (d) are in a new zip.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: changes. Design: changes needed. This replaces my approval 2685 on 018164b3. The Guard's No-go 2699 finds that FAQ 0500's sentence 'Once a business claims its listing, it decides what shows' isn't true, and public words must be true (R8). Use the Guard's words in 2699. This also holds the release until the Guard's fixes (a) to (d) are in a new zip.",
+   "ticket": 489,
+   "gate": "design",
+   "verdict": "changes",
+   "sha": "018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee",
+   "at": "2027-01-01T07:10:02Z"
+  },
+  {
+   "n": 2703,
+   "event": "record",
+   "kind": "end",
+   "note": "Hand-off at 150k+ context after Guard No-go 2699: handoffs/489-nations-guard/handoff-r2.md on PR #3135 lists r2 (a)-(d), the FAQ words, how to run the tests and what was learned. Claims held until ~10:44 UTC; the next builder renews them.",
+   "role": "CTO",
+   "session": "session_01CXLi5hWMcbEnEB5Vqq2XrG",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "Hand-off at 150k+ context after Guard No-go 2699: handoffs/489-nations-guard/handoff-r2.md on PR #3135 lists r2 (a)-(d), the FAQ words, how to run the tests and what was learned. Claims held until ~10:44 UTC; the next builder renews them.",
+   "key": "sm-ingest-nations-guard",
+   "context_k": 160,
+   "at": "2027-01-01T07:10:35Z"
+  },
+  {
+   "n": 2704,
+   "task": 1885,
+   "ticket": 315,
+   "event": "started",
+   "call": "st-1885-270101070823",
+   "run": "53104862503",
+   "evidence": "Actions run 53104862503 started (call st-1885-270101070823)",
+   "session": "st-1885-270101070823"
+  },
+  {
+   "n": 2705,
+   "task": 1885,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #1296's two lines (ADR check: open, nothing cited to close on; duplicate check: possible duplicates 00139/00146/00148/26-00003/00017, 'possible' only, not confirmed same ticket) and #1297's result: both batch answers were designed CANNOT: exits because the packet for release 7 omitted SupportQueue.php and support-ticket-console.php and did not match the task's crawler cause; release_job.py and the Batch lane are not defective. The cause is found, so it is not closed as duplicate or already set, and no Founder ruling is needed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch job packet lacked the files its scope named (and mismatched #1249 crawler cause), so both answers were CANNOT:; not a defect in release_job.py. Fix: re-run #1249 from TRV-20261225-00125 with the crawler hub-assignment files, or split release 7 to fit. Source: task #1297 result."
+    }
+   ],
+   "session": "st-1885-270101070823"
+  },
+  {
+   "n": 2706,
+   "task": 2332,
+   "ticket": 302,
+   "event": "started",
+   "call": "st-2332-270101070903",
+   "run": "53104924285",
+   "evidence": "Actions run 53104924285 started (call st-2332-270101070903)",
+   "session": "st-2332-270101070903"
+  },
+  {
+   "n": 2707,
+   "task": 2331,
+   "ticket": 314,
+   "event": "started",
+   "call": "st-2331-270101070901",
+   "run": "53104923384",
+   "evidence": "Actions run 53104923384 started (call st-2331-270101070901)",
+   "session": "st-2331-270101070901"
+  },
+  {
+   "n": 2708,
+   "event": "record",
+   "kind": "decision",
+   "note": "Released the ended builder session_01CXLi5hWMcbEnEB5Vqq2XrG's #489 claims (0161 \u00a76) so the fresh builder session_01CXLi5hESfNUUTrWj6Nzwnh can claim them for r2.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Released the ended builder session_01CXLi5hWMcbEnEB5Vqq2XrG's #489 claims (0161 \u00a76) so the fresh builder session_01CXLi5hESfNUUTrWj6Nzwnh can claim them for r2.",
+   "ticket": 489,
+   "at": "2027-01-01T07:11:36Z"
+  },
+  {
+   "n": 2709,
+   "task": 2332,
+   "ticket": 302,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes and no tests (per #1184, #1882, #2326: the stale-call guard refused move 512 by design). Scope: (1) record task #1177's result on TRV-20261218-00005 from its current call st-1177-261226231502 with support_move.py; (2) close this ticket against its duplicate (possible: TRV-20261225-00137, TRV-20261226-00099), or close it with the cause if neither is confirmed. The Done-when already on the ticket covers this, so it stays as set. I read only the packet.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 2332,
+     "evidence": "Plan recorded: no files or tests change; two remaining steps are the #1177 result from its current call and the duplicate close."
+    }
+   ],
+   "session": "st-2332-270101070903"
+  },
+  {
+   "n": 2710,
+   "task": 2331,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix. Checked tools/batch/release_job.py: its SYSTEM rule answers one-line CANNOT when given too little, which is correct; the two #1242 jobs (rel-st1242-261229231502, -261228171637) got no --files and a plan for another change, so CANNOT was the right answer (tasks #1287, #1884). The Batch lane and release_job.py need no change, so no test is added. The crawler's Open-hubs code is not in this repo (grep of workers/crawler finds nothing), so the real files come from the live mirror (degraffics/traverse-3way-sync). The fix is on TRV-20261225-00120: correct task #1242's plan and title to the crawler Open-hubs change, name the live-mirror files it touches, then re-run it with those passed in --files. Done when: a #1242 build job returns a release, not CANNOT.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1242 on TRV-20261225-00120 is re-run with a plan that names the crawler Open-hubs files, and those files in --files; its build job returns a release (not CANNOT).",
+     "cite": "tasks #1287 and #1884 on this ticket; tools/batch/release_job.py SYSTEM rule"
+    },
+    {
+     "type": "reply",
+     "body": "Fix: nothing needed in release_job.py or the Batch lane. Correct the plan and title of task #1242 on TRV-20261225-00120 (crawler assigns only Open hubs), name its real files from the live mirror, and re-run it with them in --files."
+    }
+   ],
+   "session": "st-2331-270101070901"
+  },
+  {
+   "n": 2711,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder (CTO) r2 starts on PR #3135 after the Guard's No-go (2699): guard inside Geocoder's and Refresh's point writers and api/locate.php's answer; the walk runs guardEntity on existing rows (held first, data_reason, Undo); only 'verified' is the owner's; held points never overwritten; FAQ 0500 in the Guard's words.",
+   "role": "CTO",
+   "session": "session_01CXLi5hESfNUUTrWj6Nzwnh",
+   "links": [],
+   "evidence": "Builder (CTO) r2 starts on PR #3135 after the Guard's No-go (2699): guard inside Geocoder's and Refresh's point writers and api/locate.php's answer; the walk runs guardEntity on existing rows (held first, data_reason, Undo); only 'verified' is the owner's; held points never overwritten; FAQ 0500 in the Guard's words.",
+   "ticket": 489,
+   "key": "sm-ingest-nations-guard",
+   "context_k": 30,
+   "at": "2027-01-01T07:13:03Z"
+  },
+  {
+   "n": 2712,
+   "task": 2334,
+   "ticket": 315,
+   "event": "started",
+   "call": "st-2334-270101071147",
+   "run": "53105223210",
+   "evidence": "Actions run 53105223210 started (call st-2334-270101071147)",
+   "session": "st-2334-270101071147"
+  },
+  {
+   "n": 2713,
+   "task": 2333,
+   "ticket": 310,
+   "event": "started",
+   "call": "st-2333-270101071122",
+   "run": "53105176577",
+   "evidence": "Actions run 53105176577 started (call st-2333-270101071122)",
+   "session": "st-2333-270101071122"
+  },
+  {
+   "n": 2714,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send 3f3e11b8acab 3a12a332f4: PR #3135 (nations-guard-489.zip) not merged: it is high-risk (release.json marks it high-risk (True)) and design: no approve or notpage on the ticket (DesignGate; support_move.py record decision --ticket 489 --gate design --verdict notpage --role \u2026 --note \u2026). Next: record the missing gate, then push to the branch.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send 3f3e11b8acab 3a12a332f4: PR #3135 (nations-guard-489.zip) not merged: it is high-risk (release.json marks it high-risk (True)) and design: no approve or notpage on the ticket (DesignGate; support_move.py record decision --ticket 489 --gate design --verdict notpage --role \u2026 --note \u2026). Next: record the missing gate, then push to the branch.",
+   "ticket": 489,
+   "at": "2027-01-01T07:14:22Z"
+  },
+  {
+   "n": 2715,
+   "task": 2334,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix = nothing needed in code or data; a re-run of #1249 with the right inputs. Checked: research/ai-results/site-build-rel-st1249-261229231515/ answer is a one-line designed 'CANNOT:' naming the missing SupportQueue.php and support-ticket-console.php and noting the stated cause (crawler assigns only Open hubs) does not match the release-7 scope supplied; tools/batch/release_job.py SYSTEM prompt's CANNOT exit works as designed (tools/releases-tests/test_release_job_cannot.php covers the CANNOT path, so no file change). Plan: no files change in this ticket; #1249's packet is rebuilt on TRV-20261225-00125 with the files its actual cause names (crawler hub-assignment files) or release 7 split so each job's files fit ~45k input; tests are the ones #1249 names. The retry repeated identical inputs, so re-sending unchanged would fail again.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run #1249 on TRV-20261225-00125 with a corrected packet: first reconcile its stated cause (crawler assigns only Open hubs) with its scope; supply the files that cause names (crawler hub-assignment code), or split release 7 so SupportQueue.php and support-ticket-console.php fit. Do not resend the same inputs.",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2334-270101071147"
+  },
+  {
+   "n": 2716,
+   "task": 2335,
+   "ticket": 314,
+   "event": "started",
+   "call": "st-2335-270101071228",
+   "run": "53105293998",
+   "evidence": "Actions run 53105293998 started (call st-2335-270101071228)",
+   "session": "st-2335-270101071228"
+  },
+  {
+   "n": 2717,
+   "task": 2333,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: Diagnostic No-go twice (ADR open; duplicate check similarity-only, no proof any of 5 is task #1211); #1883 escalated. Tier II decision: not closed as duplicate (unproven), not re-run (same result twice). It is a machinery fault in the Batch/release lane (tools/batch/release_job.py, ReleaseJob) for task #1211 of TRV-20261225-00126; the fix is a task, not a Jason question.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1211 runs again and its Batch job ends with a release (non-blank answer handled by ReleaseJob), or the cause of the empty result is named on this ticket and fixed in the Batch lane.",
+     "cite": "decisions/0184 (support queue: ticket is the request, Done-when)"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier II decided by the Project Manager: keep open, not a duplicate without proof; a machinery fix on the Batch lane, no Jason approval needed. Read the batch result for job of task #1211, find why it ended with no release twice, fix the cause, re-run from the parent ticket TRV-20261225-00126.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site), R20; decisions/0184"
+    },
+    {
+     "type": "task_add",
+     "task": "Read the batch result of task #1211 build job (tools/batch/release_job.py, ReleaseJob): say why it ended with no release twice (no answer, blank, or unhandled) and fix that cause; then re-run task #1211 from TRV-20261225-00126.",
+     "action": "diagnose",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2333-270101071122"
+  },
+  {
+   "n": 2718,
+   "event": "record",
+   "kind": "result",
+   "note": "Workflow run failed (#2061 r2e): Release send (a handed-over release, sent and merged by code) run 53104779367 (attempt 1) ended failure: \"Support move: new ticket (session_01CXLi5i9BvotZMgLbweXvpN)\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53104779367",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Workflow run failed (#2061 r2e): Release send (a handed-over release, sent and merged by code) run 53104779367 (attempt 1) ended failure: \"Support move: new ticket (session_01CXLi5i9BvotZMgLbweXvpN)\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53104779367",
+   "key": "sm-work-2061",
+   "at": "2027-01-01T07:15:14Z",
+   "work": 2061,
+   "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 2719,
+   "task": 2335,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Plan so far: no code change to release_job.py/Batch lane (its SYSTEM rule answered CANNOT correctly; tasks #1287, #1884, #2331). Fix = on TRV-20261225-00120 correct #1242's plan/title to the crawler Open-hubs change, name the files, re-run with them in --files; test = the build job returns a release, not CANNOT, plus the named test from that plan. I searched the live mirror ($SITE_APP/lib/crawler, lib/CrawlerIngest.php, lib/HubOpening.php, workers/crawler/crawler.py) and could not pin the Open-hubs assignment with confidence: HubOpening::hubs() maps hub stage to planned/open (lib/HubOpening.php:62) and CrawlQueue::seed/CrawlerIngest::loadClusters (lib/CrawlerIngest.php:271) take a geo_hub_id with no status filter, but I found no code that assigns only Open hubs. Naming guessed files would repeat the CANNOT failure, so the file list must come from #1242's own request.",
+   "actions": [],
+   "session": "st-2335-270101071228",
+   "to": "Operations & Reconciliation Manager",
+   "question": "Which live-mirror files does task #1242's fix (the crawler assigns only Open hubs, TRV-20261225-00120) change? Its own plan and request are not in this ticket's packet; please post the request text and the files it names."
+  },
+  {
+   "n": 2720,
+   "task": 2340,
+   "ticket": 310,
+   "event": "started",
+   "call": "st-2340-270101071518",
+   "run": "53105593889",
+   "evidence": "Actions run 53105593889 started (call st-2340-270101071518)",
+   "session": "st-2340-270101071518"
+  },
+  {
+   "n": 2721,
+   "task": 2337,
+   "ticket": 315,
+   "event": "started",
+   "call": "st-2337-270101071443",
+   "run": "53105525469",
+   "evidence": "Actions run 53105525469 started (call st-2337-270101071443)",
+   "session": "st-2337-270101071443"
+  },
+  {
+   "n": 2722,
+   "task": 2338,
+   "ticket": 310,
+   "event": "started",
+   "call": "st-2338-270101071542",
+   "run": "53105639625",
+   "evidence": "Actions run 53105639625 started (call st-2338-270101071542)",
+   "session": "st-2338-270101071542"
+  },
+  {
+   "n": 2723,
+   "task": 2337,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code or data change in this ticket. Files: none changed; tools/batch/release_job.py and ReleaseJob stay as is (its SYSTEM prompt's designed CANNOT: exit fired correctly, per #1297/#2334; covered by tools/releases-tests/test_release_job_cannot.php). The fix is task #2336: rebuild #1249's packet on TRV-20261225-00125 (reconcile its stated cause 'crawler assigns only Open hubs' with the release-7 scope; include the crawler hub-assignment files, or split release 7 so SupportQueue.php and support-ticket-console.php fit ~45k input) and re-run; never resend identical inputs. Tests: the ones #1249 names, plus test_release_job_cannot.php unchanged. Done-when set below.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1249 on TRV-20261225-00125 has been re-run with a corrected packet (its stated cause reconciled with its scope, and the files that scope names supplied or the release split to fit) and produced a release that passes its named tests; no build job ends in CANNOT for missing files; release_job.py unchanged.",
+     "cite": "tasks #1297, #2334 results; decisions/0184"
+    }
+   ],
+   "session": "st-2337-270101071443"
+  },
+  {
+   "n": 2724,
+   "task": 2340,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: Diagnostic runs 3 and 4 repeat runs 1 and 2 exactly (ADR check open; duplicate check similarity-only, five tickets, no proof any is task #1211). Already decided in #1883 and #2333: not a duplicate without proof, machinery fault in the Batch lane. The fix task (#2338, Operations & Reconciliation Manager) is already queued, so no new escalation or close is needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2340 (Project Manager): the Diagnostic on task #2339 repeats its earlier No-go, with no new evidence. The duplicate stays unproven and the ADR check stays open. The ticket is already Escalated with the cause task #2338 under way in the Batch lane. Not closing, and no further move.",
+     "cite": "decisions/0184; thread rulings of tasks #1883 and #2333"
+    }
+   ],
+   "session": "st-2340-270101071518"
+  },
+  {
+   "n": 2725,
+   "task": 2338,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both batch results (research/ai-results/site-build-rel-st1211-261227183205 and -261228231008): each ended stop_reason end_turn, ~170 output tokens, not blank, with one line 'CANNOT: ... no crawler source file (and no SupportRun class) is given; only app/data/support-paused.json'. So the job was sent with no crawler source, and the model correctly declined; ReleaseJob handles this as a hand-off, not a parse failure (tools/releases-tests/test_release_job_cannot.php: all ok). The Batch lane and release_job.py are working, so there is nothing to fix there and a re-run would give the same CANNOT. The real cause is upstream: 'Fix the cause: the crawler assigns only Open hubs' is the Issue playbook's leftover example step (issue.r0; design/mockups/2487/audit.md B13, REC5: remove it, ticketed as move 22220), copied onto real tickets with no crawler work behind it. Task #1211 should be withdrawn and the playbook step removed, not re-run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause of the twice-empty build job for task #1211: no crawler source was in its packet, so both batch answers were the one-line CANNOT the lane already handles. The step is the Issue playbook example (issue.r0), not real work. Withdraw task #1211 on TRV-20261225-00126 and remove the playbook step; do not re-run.",
+     "cite": "research/ai-results/site-build-rel-st1211-*/; tools/releases-tests/test_release_job_cannot.php; design/mockups/2487/audit.md B13"
+    }
+   ],
+   "session": "st-2338-270101071542"
+  },
+  {
+   "n": 2726,
+   "task": 2336,
+   "ticket": 315,
+   "event": "started",
+   "call": "st-2336-270101071754",
+   "run": "53105877272",
+   "evidence": "Actions run 53105877272 started (call st-2336-270101071754)",
+   "session": "st-2336-270101071754"
+  },
+  {
+   "n": 2727,
+   "task": 2336,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no file changes): reconciled #1249's stated cause with its scope. Cause 'crawler assigns only Open hubs' came from a mis-mapped diagnosis (#745); #1249's real scope was support release 7 (SupportQueue.php, support-ticket-console.php, support-reply-drafts.mjs). Both batch answers were designed CANNOT: exits (release_job.py unchanged; covered by tools/releases-tests/test_release_job_cannot.php). Checked releases/support-moves.json move n=1056 (task 1281, ticket 177): release 7's Done-when (support-reply-drafts-test) already got Go 2026-12-26 01:09 (run 51875200859, release #869 live and byte-checked) and #1249 was withdrawn there with a ruling: no re-run. So a re-run with a corrected packet would rebuild live work and the crawler hub-assignment files are not this scope; no packet is built and nothing is resent. Lesson for the system: a build job's packet must supply every file its scope names, and a stated cause that does not match the scope stops the job before it is batched.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1249 on TRV-20261225-00125 is confirmed withdrawn (its work, release 7, already live with Go 2026-12-26 run 51875200859), the cause of the two failed build jobs is recorded (packet lacked the files its scope named; stated cause mismatched scope), and release_job.py is unchanged.",
+     "cite": "releases/support-moves.json n=1056 (task 1281); tasks #1297, #2334, #2337 results; decisions/0184"
+    },
+    {
+     "type": "reply",
+     "body": "Re-run of #1249 not needed: it was withdrawn on TRV-20261225-00125 (ticket 177, move 1056) because release 7 is already live with Go (2026-12-26 01:09, run 51875200859). The crawler Open-hubs cause was a mis-mapped diagnosis. The two build failures were designed CANNOT: exits from an incomplete packet; release_job.py is correct and unchanged."
+    }
+   ],
+   "session": "st-2336-270101071754"
+  },
+  {
+   "n": 2728,
+   "task": 1886,
+   "ticket": 316,
+   "event": "started",
+   "call": "st-1886-270101071825",
+   "run": "53105931915",
+   "evidence": "Actions run 53105931915 started (call st-1886-270101071825)",
+   "session": "st-1886-270101071825"
+  },
+  {
+   "n": 2729,
+   "task": 1886,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the two Diagnostic lines on the thread (run 1 and run 2 both: ADR check open, for the ADR manager; duplicate check lists 5 possible duplicates, unmerged). Task #1304 already found the cause: not a fault in tools/batch/release_job.py; both failed jobs answered its designed 'CANNOT: ...' line because the job's file list omitted SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php. Duplicates are unverified, so I do not close on them; the No-go is a repeat of the same check and rerunning it adds nothing. Next: re-run task #1247 on TRV-20261225-00124 with those files, or split it per file.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by task #1304: the build job was under-supplied (its file list omitted the files the change edits), so it answered CANNOT by design; re-run task #1247 on TRV-20261225-00124 with SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php, or split into one file per job. The duplicate list is not merged."
+    }
+   ],
+   "session": "st-1886-270101071825"
+  },
+  {
+   "n": 2730,
+   "task": 2346,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-2346-270101072101",
+   "run": "53106212951",
+   "evidence": "Actions run 53106212951 started (call st-2346-270101072101)",
+   "session": "st-2346-270101072101"
+  },
+  {
+   "n": 2731,
+   "task": 2346,
+   "ticket": 14,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. The only open item is the Resolving overrun (123 of 120 min), the same late flag CEO rulings on tasks 1688, 1759 and 2070 already answered. No question is asked and no task is blocked. Ticket 14 stays Tier IV. Under decisions/0184 section 2 and Jason's 2026-12-19 direction, time passing never changes tier.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason. The Resolving overrun (123 of 120 minutes) is a late flag, shown as late and handled within Tier IV, not an escalation. Ticket 14 stays Tier IV. Build work goes on in Resolving: time_exceeded must not change tier, re-tier TRV-20261218-00002..00008 by their real condition, test, and verify at 1280 and 390. Every tier change names who set it and why. Standing answer as on task 2070: repeat overrun tasks need no new ruling.",
+     "cite": "CEO rulings tasks 426/1605/1688/1759/2070; Jason 2026-12-19 direction (Work #2328); decisions/0184 section 2; R20"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2346,
+     "evidence": "Ruling recorded; the work goes on."
+    }
+   ],
+   "session": "st-2346-270101072101"
+  },
+  {
+   "n": 2732,
+   "task": 2345,
+   "ticket": 4,
+   "event": "started",
+   "call": "st-2345-270101072141",
+   "run": "53106278599",
+   "evidence": "Actions run 53106278599 started (call st-2345-270101072141)",
+   "session": "st-2345-270101072141"
+  },
+  {
+   "n": 2733,
+   "task": 2345,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the thread: no question is open. Tasks 422, 1687, 1758 and 2069 already ruled: the server-side signed-in smoke check isn't built (it needs a stored staff test login, a new Tier 4 security decision, and no ticket is open for it, R5); the smoke check reports couldn't check on a sign-in redirect; the signed-in read is live-read.yml support; the other items were delivered under #2271. The clock re-queued this escalation only because Resolving passed 120 minutes.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No open question (repeat of the rulings on tasks 422, 1687, 1758 and 2069). Nothing changes: the ticket is ready for verification. The clock should not re-queue an escalation while no question is open.",
+     "cite": "decisions/0184 \u00a72; rulings on tasks 422, 1687, 1758, 2069; R5"
+    }
+   ],
+   "session": "st-2345-270101072141"
+  },
+  {
+   "n": 2734,
+   "event": "record",
+   "kind": "result",
+   "note": "r2 handover on PR #3135 head 8b78d34, zip sha256 1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886 (mirror d22095e, Sync 06:49). Guard 2699: (a) the guard is inside the point writers: Geocoder::write is the Geocoder's one point write (Census batch run/runOrHandOff/takeAnswers, locateOne, setPoint, so Refresh.php's setPoint('site')), guarding a machine point in the same transaction; ListingLocation's ZIP middle guarded; api/locate.php returns only the point shown. (b) Nations::walk (from SearchIndex::refresh, 500 a run, once) runs guardEntity on stored raw points: held row first, one transaction, safe twice, data_reason in release.json, Undo Nations::undoHold / undoSource('walk1'); changed listings reindexed; a failure is a ticket. (c) machinePoint: only 'verified' is the owner's. (d) nation_held_points: a row per raw point (UNIQUE entity_id+lat+lon), never overwritten, no REPLACE. FAQ 0500 in the Guard's words. Tests: nations-guard-489-db 61/61 (MariaDB; live stops at the first guard), nations-guard-489-paths 37/37 with the mirror (the 11 pages read entities only; every UPDATE entities SET latitude = ? is guarded; live 13/37), variants-db 93/6 build vs 92/7 live (6 bench-only), census-backup 14/15 and recrawl-point 16/16 same as live. Preflight: clean but the old builder session_01CXLi5hWMcbEnEB5Vqq2XrG's function claims (ListingIdentity::publicPlace, SearchIndex::indexListings, Nations::pin/publicPlaceNear, ingest.php top; until 10:44 UTC), which block the zip check; asked the session manager. Button for Undo not in this release (functions only).",
+   "role": "CTO",
+   "session": "session_01CXLi5hESfNUUTrWj6Nzwnh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "r2 handover on PR #3135 head 8b78d34, zip sha256 1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886 (mirror d22095e, Sync 06:49). Guard 2699: (a) the guard is inside the point writers: Geocoder::write is the Geocoder's one point write (Census batch run/runOrHandOff/takeAnswers, locateOne, setPoint, so Refresh.php's setPoint('site')), guarding a machine point in the same transaction; ListingLocation's ZIP middle guarded; api/locate.php returns only the point shown. (b) Nations::walk (from SearchIndex::refresh, 500 a run, once) runs guardEntity on stored raw points: held row first, one transaction, safe twice, data_reason in release.json, Undo Nations::undoHold / undoSource('walk1'); changed listings reindexed; a failure is a ticket. (c) machinePoint: only 'verified' is the owner's. (d) nation_held_points: a row per raw point (UNIQUE entity_id+lat+lon), never overwritten, no REPLACE. FAQ 0500 in the Guard's words. Tests: nations-guard-489-db 61/61 (MariaDB; live stops at the first guard), nations-guard-489-paths 37/37 with the mirror (the 11 pages read entities only; every UPDATE entities SET latitude = ? is guarded; live 13/37), variants-db 93/6 build vs 92/7 live (6 bench-only), census-backup 14/15 and recrawl-point 16/16 same as live. Preflight: clean but the old builder session_01CXLi5hWMcbEnEB5Vqq2XrG's function claims (ListingIdentity::publicPlace, SearchIndex::indexListings, Nations::pin/publicPlaceNear, ingest.php top; until 10:44 UTC), which block the zip check; asked the session manager. Button for Undo not in this release (functions only).",
+   "ticket": 489,
+   "key": "sm-ingest-nations-guard",
+   "context_k": 115,
+   "at": "2027-01-01T07:25:39Z"
+  },
+  {
+   "n": 2735,
+   "task": 2344,
+   "ticket": 15,
+   "event": "started",
+   "call": "st-2344-270101072340",
+   "run": "53106482406",
+   "evidence": "Actions run 53106482406 started (call st-2344-270101072340)",
+   "session": "st-2344-270101072340"
+  },
+  {
+   "n": 2736,
+   "task": 2344,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: thread of 114 lines, last entries are the clock notice 'Time allowed passed: 120 minutes in Resolving, 120 allowed' (2027-01-01 07:15 UTC) and this task queued. No question is open and no task is blocked; the same notice was ruled on at 00:51, 03:04 and 05:14 UTC. Rulings hold no Jason-only entry that changes the Done-when.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: no question is open. The Resolving clock notice (07:15 UTC) is not a blocker; the build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174; R17 phone check at 390 and R7 apply. Tier I, decided here.",
+     "cite": "CLAUDE.md R20; decisions/0184 \u00a72; Work #2330"
+    }
+   ],
+   "session": "st-2344-270101072340"
+  },
+  {
+   "n": 2737,
+   "task": 2347,
+   "ticket": 316,
+   "event": "started",
+   "call": "st-2347-270101072433",
+   "run": "53106573855",
+   "evidence": "Actions run 53106573855 started (call st-2347-270101072433)",
+   "session": "st-2347-270101072433"
+  },
+  {
+   "n": 2738,
+   "task": 2347,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. tools/batch/release_job.py is correct: its SYSTEM prompt tells the job to answer 'CANNOT: <why and what it needs>' when its sources can't build the release whole and safe, and both failed jobs (rel-st1247-261228172106, rel-st1247-261229231508; 1 answer each, 0 blank, end_turn) did exactly that, per task #1304's result. The cause is an under-supplied job, so the fix is to re-run task #1247 on TRV-20261225-00124 with SupportIntake.php, SupportQueue.php (create and visibility signatures), app/config/support-intake-map.json, upload-targets.php and support-ticket-console.php in its --files. If the job would exceed its size (last run was 40.7k input tokens), split it into one file per job, with release 1's access code and the SupportIntake::receive contract in the files of the staff 'Create ticket' form job. Files changed: none. Tests: none needed for this ticket, since no code changes; the re-run's own release.json names its test, which send.py's door checks. Proof: read support-packet.json, tools/batch/release_job.py and the results of tasks #1304, #1305 and #1886. I ran no test.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1247 (TRV-20261225-00124) as a Batch job with its files supplied: SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php, support-ticket-console.php (split into one file per job if over the size limit)",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2347-270101072433"
+  },
+  {
+   "n": 2739,
+   "event": "record",
+   "kind": "result",
+   "note": "Preflight passed on PR #3135 (zip sha256 1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886, unchanged), zip check included, after the old builder's claims were released (move 2708) and the branch took main's claims file. Waits only for the gates on this sha: tier4 (cto; and the Guard's re-review), design, build.",
+   "role": "CTO",
+   "session": "session_01CXLi5hESfNUUTrWj6Nzwnh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "Preflight passed on PR #3135 (zip sha256 1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886, unchanged), zip check included, after the old builder's claims were released (move 2708) and the branch took main's claims file. Waits only for the gates on this sha: tier4 (cto; and the Guard's re-review), design, build.",
+   "ticket": 489,
+   "key": "sm-ingest-nations-guard",
+   "context_k": 125,
+   "at": "2027-01-01T07:28:09Z"
+  },
+  {
+   "n": 2740,
+   "task": 1786,
+   "ticket": 435,
+   "event": "started",
+   "call": "st-1786-270101072631",
+   "run": "53106779568",
+   "evidence": "Actions run 53106779568 started (call st-1786-270101072631)",
+   "session": "st-1786-270101072631"
+  },
+  {
+   "n": 2741,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Planning Go on nations-guard-489 r2 (1fe10aa4): the fixes for all of the Guard's 2699 (a) to (d). The guard is inside Geocoder::write and ListingLocation, and api/locate.php returns only the shown point. Nations::walk guards existing raw points: 500 a run, hold row first, safe twice, Undo by function. Only 'verified' counts as the owner's. One held row per raw point, never overwritten. Open for a follow-up: an Undo button (the functions exist).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate planning: Go. Planning Go on nations-guard-489 r2 (1fe10aa4): the fixes for all of the Guard's 2699 (a) to (d). The guard is inside Geocoder::write and ListingLocation, and api/locate.php returns only the shown point. Nations::walk guards existing raw points: 500 a run, hold row first, safe twice, Undo by function. Only 'verified' counts as the owner's. One held row per raw point, never overwritten. Open for a follow-up: an Undo button (the functions exist).",
+   "ticket": 489,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
+   "at": "2027-01-01T07:28:36Z"
+  },
+  {
+   "n": 2742,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Design approved on 1fe10aa4. FAQ 0500 now uses the Guard's words: a pin shows only at a nation's public place within about half a mile, or none; 'A pin our team or the business's verified owner sets isn't moved by code. A place the nation has closed stays closed.' Replaces my changes-needed 2702.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Gate design: approve. Design approved on 1fe10aa4. FAQ 0500 now uses the Guard's words: a pin shows only at a nation's public place within about half a mile, or none; 'A pin our team or the business's verified owner sets isn't moved by code. A place the nation has closed stays closed.' Replaces my changes-needed 2702.",
+   "ticket": 489,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
+   "at": "2027-01-01T07:28:40Z"
+  },
+  {
+   "n": 2743,
+   "task": 1786,
+   "ticket": 435,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the batch job rel-st\u2026 (ticket #2525, who can see a support ticket) answered CANNOT because it was given the wrong inputs, not because 2525 is unbuilt. (1) Its task text 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json, ref 'Crawler change and its named tests'), which matches nothing in #2525 (handoffs/2525-plan.md, 2525-build.md: SupportQueue visibility, access, masking). The same mismatch was already found on tickets 1 and 9 (releases/support-moves.json, 'title does not match ticket 9'; decision: REPLACE the task, do not rerun as is). (2) The files it names (app/lib/SupportQueue.php, UniversalSearch.php, app/admin/support-ticket-console.php) exist on the live mirror ($SITE_APP) but were not put in the job's files. (3) Per handoffs/2525-build.md, #2525 release 1a is mid-build and not live; the job's claim that release 1 is live (#866) is not supported by what I read. Fix: do not rerun the job as is; the owner of #2525's build replaces it with a task that names its real files and plan (handoffs/2525-plan.md), and the generic issue.r0 text is corrected in the playbook so it stops generating this mismatch. Not run: tests (the task named none).",
+   "actions": [],
+   "session": "st-1786-270101072631"
+  },
+  {
+   "n": 2744,
+   "task": 2349,
+   "ticket": 316,
+   "event": "started",
+   "call": "st-2349-270101072718",
+   "run": "53106861972",
+   "evidence": "Actions run 53106861972 started (call st-2349-270101072718)",
+   "session": "st-2349-270101072718"
+  },
+  {
+   "n": 2745,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-489 r2 (PR #3135 head 79a3290; zip sha256 1fe10aa4 matches). This replaces 2689 on 018164b3. Diffed against live mirror d22095e: Nations (+172), Geocoder (+37), SearchIndex (+45), ListingLocation (+6), locate.php (+5), plus r1's IntakeStager, ListingIdentity, ingest.php and staging-tables. The migration is CREATE TABLE IF NOT EXISTS only (R34). php -l is clean on all. My 2689 advisories: (1) done where it matters. Geocoder::write is now the Geocoder's one point writer, and its three UPDATE paths go through it, with guardEntity in the same transaction for any machine source. ListingLocation's ZIP-middle write calls guardNow. api/locate.php returns only the point the listing shows. TrustScore's path through CrawlerIngest::upsertEntity is still unguarded at the write while #455 holds CrawlerIngest, but the walk and search cover it. (2) Done: one row per raw point (UNIQUE entity_id, lat, lon), INSERT \u2026 ON DUPLICATE KEY refreshes only what's shown, and nothing is overwritten or deleted. (4) Done: undoHold puts the raw point back, under FOR UPDATE, only while the listing still shows the guard's point, so a newer point is never overwritten; the row is kept, marked undone. undoSource undoes a whole source, such as the walk. The stored-point walk, Nations::walk, reads only listings inside a nation's bounding box that aren't verified, 500 a run, once (state 'done'). Each listing is its own transaction, held first; a failure rolls back that one and opens one ticket per id (FAILURE-IS-A-TICKET). Moved and hidden counts are kept. Rollback: files revert cleanly; points the walk rewrote come back with undoSource(WALK). (3) Still open, not blocking: Nations::at has no per-process cache of decoded rings, and indexListings runs it for every listing it indexes. Cache it in a later release, and measure the first walk's run time from the search_index_state counts. Note: a later machine write after an Undo holds the point again (ON DUPLICATE clears undone_at). That's the rule working, not a bug; Undo is for rollback, and a person's pin (staff, owner) is never guarded.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-489 r2 (PR #3135 head 79a3290; zip sha256 1fe10aa4 matches). This replaces 2689 on 018164b3. Diffed against live mirror d22095e: Nations (+172), Geocoder (+37), SearchIndex (+45), ListingLocation (+6), locate.php (+5), plus r1's IntakeStager, ListingIdentity, ingest.php and staging-tables. The migration is CREATE TABLE IF NOT EXISTS only (R34). php -l is clean on all. My 2689 advisories: (1) done where it matters. Geocoder::write is now the Geocoder's one point writer, and its three UPDATE paths go through it, with guardEntity in the same transaction for any machine source. ListingLocation's ZIP-middle write calls guardNow. api/locate.php returns only the point the listing shows. TrustScore's path through CrawlerIngest::upsertEntity is still unguarded at the write while #455 holds CrawlerIngest, but the walk and search cover it. (2) Done: one row per raw point (UNIQUE entity_id, lat, lon), INSERT \u2026 ON DUPLICATE KEY refreshes only what's shown, and nothing is overwritten or deleted. (4) Done: undoHold puts the raw point back, under FOR UPDATE, only while the listing still shows the guard's point, so a newer point is never overwritten; the row is kept, marked undone. undoSource undoes a whole source, such as the walk. The stored-point walk, Nations::walk, reads only listings inside a nation's bounding box that aren't verified, 500 a run, once (state 'done'). Each listing is its own transaction, held first; a failure rolls back that one and opens one ticket per id (FAILURE-IS-A-TICKET). Moved and hidden counts are kept. Rollback: files revert cleanly; points the walk rewrote come back with undoSource(WALK). (3) Still open, not blocking: Nations::at has no per-process cache of decoded rings, and indexListings runs it for every listing it indexes. Cache it in a later release, and measure the first walk's run time from the search_index_state counts. Note: a later machine write after an Undo holds the point again (ON DUPLICATE clears undone_",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
+   "at": "2027-01-01T07:29:53Z"
+  },
+  {
+   "n": 2746,
+   "task": 2349,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change): tools/batch/release_job.py (SYSTEM prompt, job()) is correct and stays byte-identical; its designed 'CANNOT: <why and what it needs>' answer is what both failed jobs (rel-st1247-261228172106, rel-st1247-261229231508; 1 answer each, 0 blank, end_turn, ~$0.042) returned, per tasks #1304/#1886/#2347. Cause: under-supplied job. Change: task #2348 re-runs task #1247 on TRV-20261225-00124 via 'python3 tools/batch/release_job.py --ticket <id> --id <new job id> --prompt <the change> --files app/lib/SupportIntake.php app/lib/SupportQueue.php app/config/support-intake-map.json <upload-targets.php path> <support-ticket-console.php path> ...' (plus support-console.php and api/support.php for the staff Create ticket form), split into one file per job, sharing files in one jobs.jsonl, if over the 40.7k input-token size; the form job also carries release 1's access code and the SupportIntake::receive contract. Tests: none for this ticket (no code changes); the re-run's release.json names its own test, which send.py's door runs. Files changed here: none. Proof: read support-packet.json and release_job.py; I ran no test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1247 on TRV-20261225-00124 is re-run as a Batch job (or one job per file) with SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php and support-ticket-console.php supplied, and its answer is a release (not CANNOT) that send.py accepts; tools/batch/release_job.py is unchanged.",
+     "cite": "decisions/0184 section 1 (Alert playbook); tasks #1304, #2347"
+    }
+   ],
+   "session": "st-2349-270101072718"
+  },
+  {
+   "n": 2747,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO tier4 re-gate done: nations-guard-489 r2 Go, move 2745, on zip 1fe10aa4 (PR #3135). Nothing of my own changed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO tier4 re-gate done: nations-guard-489 r2 Go, move 2745, on zip 1fe10aa4 (PR #3135). Nothing of my own changed.",
+   "ticket": 489,
+   "at": "2027-01-01T07:30:03Z"
+  },
+  {
+   "n": 2748,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on nations-guard-489 r2, answering No-go 2699 (zip sha 1fe10aa4\u2026 matches PR #3135 head 79a3290; diffed against mirror d22095e, still live). (a) Every Geocoder point now goes through Geocoder::write: the Census batch apply, locateOne and setPoint, so Refresh's setPoint('site') and DataCleanup's locateOne are covered too. For any source but staff, owner or visitor it runs Nations::guardEntity in the same transaction, and a failed hold rolls the write back. The listing's identity records only the point it now shows. locateOne and api/locate.php return only that point, or ok:false when it's held with none. ListingLocation's ZIP-middle fallback runs guardNow. (b) Nations::walk takes up to 500 listings a run from SearchIndex::refresh: every one that isn't verified and has a point inside a nation's box goes through guardNow (the hold row first, one transaction each), and the listings it changed are indexed again. So the 11 pages that read entities.latitude directly then read the guarded point: listing/view.php, VCard, UniversalSearch directions, search_listings, discovery, api/place, ListingLocation, Trips, JourneyPlan, Nexus, and Experiences (area only). Until the walk finishes they still read the old point; search hides it meanwhile. A failure is counted and ticketed, never deleted. Undo is undoHold/undoSource: the row is kept and marked undone, and Undo never overwrites a point that changed since. (c) machinePoint: only 'verified' is the owner's. (d) One row per raw point (UNIQUE entity_id, lat, lon); ON DUPLICATE refreshes only shown_*, updated_at and undone_*, so a held point's lat/lon is never overwritten, and no DELETE. (2) Nothing is deleted. (3) FAQ 0500 uses the Guard's words and is true under this code. (4) The migration is CREATE TABLE IF NOT EXISTS, writes no rows, and is safe twice (r1 never went live, so no table with the old shape exists). Follow-ups, not blocking: AddBusiness::create's ZIP-middle fallback (AddBusiness.php:192/207, a person's add) inserts a ZIP middle on the land unguarded once the walk is done. Search pins it, the listing page shows a ZIP centroid, not the business's place, and the Census write after it is guarded; guard it like ListingLocation for consistency. Also the owner exemption is still to go to the ADR manager as 'Suggest a change to 0066' (move 2699).",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5gZDV9sqgPrkbYcMmF",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go on nations-guard-489 r2, answering No-go 2699 (zip sha 1fe10aa4\u2026 matches PR #3135 head 79a3290; diffed against mirror d22095e, still live). (a) Every Geocoder point now goes through Geocoder::write: the Census batch apply, locateOne and setPoint, so Refresh's setPoint('site') and DataCleanup's locateOne are covered too. For any source but staff, owner or visitor it runs Nations::guardEntity in the same transaction, and a failed hold rolls the write back. The listing's identity records only the point it now shows. locateOne and api/locate.php return only that point, or ok:false when it's held with none. ListingLocation's ZIP-middle fallback runs guardNow. (b) Nations::walk takes up to 500 listings a run from SearchIndex::refresh: every one that isn't verified and has a point inside a nation's box goes through guardNow (the hold row first, one transaction each), and the listings it changed are indexed again. So the 11 pages that read entities.latitude directly then read the guarded point: listing/view.php, VCard, UniversalSearch directions, search_listings, discovery, api/place, ListingLocation, Trips, JourneyPlan, Nexus, and Experiences (area only). Until the walk finishes they still read the old point; search hides it meanwhile. A failure is counted and ticketed, never deleted. Undo is undoHold/undoSource: the row is kept and marked undone, and Undo never overwrites a point that changed since. (c) machinePoint: only 'verified' is the owner's. (d) One row per raw point (UNIQUE entity_id, lat, lon); ON DUPLICATE refreshes only shown_*, updated_at and undone_*, so a held point's lat/lon is never overwritten, and no DELETE. (2) Nothing is deleted. (3) FAQ 0500 uses the Guard's words and is true under this code. (4) The migration is CREATE TABLE IF NOT EXISTS, writes no rows, and is safe twice (r1 never went live, so no table with the old shape exists). Follow-ups, not blocking: AddBusiness::create's ZIP-middle fallback (AddBusiness.php:192/207,",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
+   "at": "2027-01-01T07:30:10Z"
+  },
+  {
+   "n": 2749,
+   "event": "new",
+   "key": "sm-guard-required",
+   "subject": "Release-send doesn't require the Guard's tier4 on nations'-land releases",
+   "request": "Found on #489: release-send's gates() takes any executive's tier4 unless tier4_roles() names the roles. A release touching nations'-land code (Nations.php, ListingIdentity::publicPlace, SearchIndex, Geocoder, IntakeStager, FAQ 02x tribal entries) could go out on the CTO's Go alone, before the Privacy & 0066 Guard rules. Make tier4_roles() require 'Privacy & 0066 Guard' whenever a release touches those paths (R33), with a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Release-send doesn't require the Guard's tier4 on nations'-land releases"
+  },
+  {
+   "n": 2750,
+   "event": "record",
+   "kind": "decision",
+   "note": "More for this ticket, from the Guard's Go 2748 on #489 r2. (1) AddBusiness's ZIP-middle fallback isn't guarded yet. (2) The owner exemption (a verified owner's pin isn't moved by code) needs its 'Suggest a change to decisions/0066', checked by the ADR manager and decided at its tier; the Guard is Tier 4. (3) The CTO's 2745: cache the decoded rings in Nations::at, and the TrustScore-to-CrawlerIngest path. (4) An Undo button for Nations::undoHold and undoSource.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "More for this ticket, from the Guard's Go 2748 on #489 r2. (1) AddBusiness's ZIP-middle fallback isn't guarded yet. (2) The owner exemption (a verified owner's pin isn't moved by code) needs its 'Suggest a change to decisions/0066', checked by the ADR manager and decided at its tier; the Guard is Tier 4. (3) The CTO's 2745: cache the decoded rings in Nations::at, and the TrustScore-to-CrawlerIngest path. (4) An Undo button for Nations::undoHold and undoSource.",
+   "key": "sm-nations-guard-2",
+   "at": "2027-01-01T07:30:53Z"
+  },
+  {
+   "n": 2751,
+   "task": 1787,
+   "ticket": 435,
+   "event": "started",
+   "call": "st-1787-270101072923",
+   "run": "53107065260",
+   "evidence": "Actions run 53107065260 started (call st-1787-270101072923)",
+   "session": "st-1787-270101072923"
+  },
+  {
+   "n": 2752,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for nations-guard-489 r2 (zip 1fe10aa4 verified = PR #3135 head 79a32904), on live mirror d22095e (Sync 06:49, still the newest). Read in full against r1 (018164b3, my Go 2696): Nations, SearchIndex, the migration, FAQ 0500, and the new Geocoder, ListingLocation and api/locate.php. Lint clean on all PHP files, nothing past PHP 8.0.\n\nWhat holds:\n- The migration (R34): one CREATE TABLE IF NOT EXISTS with an id primary key, UNIQUE KEY entity_point (entity_id, lat, lon), KEY by_source, and undone_at and undone_by; no ALTER, no rows. holdReady() makes the same schema on the same connection. No site ever ran r1's schema (r1 was never sent), so CREATE IF NOT EXISTS can't meet an older shape.\n- The hold: INSERT \u2026 ON DUPLICATE KEY UPDATE keeps one row per raw point, never overwritten or deleted, and it's written before the listing changes, in the same transaction.\n- Every machine writer goes through guardEntity: ingest, the intake, Geocoder::write (the Census batch, locateOne, setPoint; person sources skipped), ListingLocation's ZIP middle (guardNow), and api/locate.php, which returns only the point shown, never a raw one.\n- Safe twice: guardEntity returns null when the stored point is already where pin() puts it, and a hidden listing has no point for the walk to read.\n- Undo: undoHold() locks the row, restores the raw point only while the listing still shows the guarded one (it never overwrites a newer point), and marks the row undone. undoSource(WALK) undoes the walk's holds.\n- Performance: 500 listings a run from refresh(), pre-filtered by the nation boxes, one short transaction each.\n- Tests, MariaDB 10.11 with a fresh bench: nations-guard-489-db 61 passed, 0 failed; paths 36 passed, 0 failed (live fails both). variants-db 99 passed, 0 failed here, where live is 98/1. So on this machine no old failure remains and none is new; the builder's 93/6 against 92/7 is their environment's. Zip check as the handover's session: clean. map_check Go.\n\nBLOCK, the walk's failure path:\n(1) A listing the walk can't guard is passed: the cursor moves past it (out['last'] = id before the try), and the walk ends 'done' when a page comes back short. So that listing keeps its raw point in entities for good. Search hides it (nationsPoint), but the pages that read entities' point (the listing page's map, VCard, directions, trips, which the walk is meant to cover) show the raw point on a nation's land. Nothing runs it again; the fix in its ticket is by hand.\n(2) Each failure opens its own ticket ('nations-walk-<id>'). A systematic error (the hold table can't be written, a shape read failing) fails every listing in a page, giving 500 system tickets a run, the stream FAILURE-IS-A-TICKET forbids.\nFix: keep failed ids and try them again on the next run before moving on, or don't mark the walk done while any failed (for example, a nations_walk1_failed_ids state); and raise one ticket 'nations-walk' with the count and the first ids, updated, not one per listing. Add a test: a failing guard on 3 listings leaves the walk not done and one ticket; once fixed, the next run guards them.\n\nAdvisories, not blocking:\n(a) Undo restores the listing's stored point, but search still shows the guarded point (nationsPoint applies the rule to any machine point), and a later machine write re-holds it (ON DUPLICATE clears undone_at). Say so in Undo's line, or have nationsPoint and guardEntity respect an undone hold.\n(b) Geocoder::locateOne now returns null when it didn't write (the listing isn't at its ZIP's middle), so api/locate.php answers ok:false there, where it gave the Census point before. Check that the map's locate button only asks for listings without a point of their own.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "Gate build: No-go. Build gate No-go for nations-guard-489 r2 (zip 1fe10aa4 verified = PR #3135 head 79a32904), on live mirror d22095e (Sync 06:49, still the newest). Read in full against r1 (018164b3, my Go 2696): Nations, SearchIndex, the migration, FAQ 0500, and the new Geocoder, ListingLocation and api/locate.php. Lint clean on all PHP files, nothing past PHP 8.0.\n\nWhat holds:\n- The migration (R34): one CREATE TABLE IF NOT EXISTS with an id primary key, UNIQUE KEY entity_point (entity_id, lat, lon), KEY by_source, and undone_at and undone_by; no ALTER, no rows. holdReady() makes the same schema on the same connection. No site ever ran r1's schema (r1 was never sent), so CREATE IF NOT EXISTS can't meet an older shape.\n- The hold: INSERT \u2026 ON DUPLICATE KEY UPDATE keeps one row per raw point, never overwritten or deleted, and it's written before the listing changes, in the same transaction.\n- Every machine writer goes through guardEntity: ingest, the intake, Geocoder::write (the Census batch, locateOne, setPoint; person sources skipped), ListingLocation's ZIP middle (guardNow), and api/locate.php, which returns only the point shown, never a raw one.\n- Safe twice: guardEntity returns null when the stored point is already where pin() puts it, and a hidden listing has no point for the walk to read.\n- Undo: undoHold() locks the row, restores the raw point only while the listing still shows the guarded one (it never overwrites a newer point), and marks the row undone. undoSource(WALK) undoes the walk's holds.\n- Performance: 500 listings a run from refresh(), pre-filtered by the nation boxes, one short transaction each.\n- Tests, MariaDB 10.11 with a fresh bench: nations-guard-489-db 61 passed, 0 failed; paths 36 passed, 0 failed (live fails both). variants-db 99 passed, 0 failed here, where live is 98/1. So on this machine no old failure remains and none is new; the builder's 93/6 against 92/7 is their environment's. Zip check as the handover's session: clean. map_check G",
+   "ticket": 489,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
+   "at": "2027-01-01T07:31:43Z"
+  },
+  {
+   "n": 2753,
+   "task": 1787,
+   "ticket": 435,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirms task 1786's cause, re-read from source. (1) The job's task text 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part at releases/support-queue-playbooks.json:590 (ref line 609, 'Crawler change and its named tests'). It does not match ticket #2525 (handoffs/2525-plan.md, 2525-build.md: SupportQueue visibility, access, masking). (2) The named files (app/lib/SupportQueue.php etc.) exist on the live mirror. The job was not given them, so it answered CANNOT. (3) handoffs/2525-build.md line 3 says 'Not live, not handed over': release 1a is mid-build, with its files in handoffs/2525-release/build/ and release.json evidence to refresh. The job's claim that release 1 is live (#866) is not supported. Fix: do not rerun the job as is. The owner of #2525's build replaces it with a task that names the real files and plan, and the generic issue.r0 playbook text is corrected. No tests run (none named). Open: priority and tier are still provisional (priority 3, tier 1); task #1788 (Project Manager) confirms them.",
+   "actions": [],
+   "session": "st-1787-270101072923"
+  },
+  {
+   "n": 2754,
+   "task": 1788,
+   "ticket": 435,
+   "event": "started",
+   "call": "st-1788-270101073003",
+   "run": "53107132623",
+   "evidence": "Actions run 53107132623 started (call st-1788-270101073003)",
+   "session": "st-1788-270101073003"
+  },
+  {
+   "n": 2755,
+   "task": 1788,
+   "ticket": 435,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the thread and task #1786's result: category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (the releases component raised it), channel System. Cause: the batch job for #2525 got the generic playbook text issue.r0 (crawler) and not its files, so it is a job-input fault with no harm to visitors or data. Tier 1 stands (internal release machinery, no money, no tribal-land or high-risk area). Priority: the provisional 3 was set by Intake and the clock later raised it to Urgent on time allowed. I kept that and changed nothing. Fix stays as #1786 said: replace the job's task with one that names handoffs/2525-plan.md and its real files, and correct issue.r0.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71; Intake mapping confirmed in Diagnosing"
+    }
+   ],
+   "session": "st-1788-270101073003"
+  },
+  {
+   "n": 2756,
+   "task": 1800,
+   "ticket": 185,
+   "event": "started",
+   "call": "st-1800-270101073005",
+   "run": "53107138300",
+   "evidence": "Actions run 53107138300 started (call st-1800-270101073005)",
+   "session": "st-1800-270101073005"
+  },
+  {
+   "n": 2757,
+   "task": 1800,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and the earlier results on releases/support-moves.json. The Diagnostic's ADR hit (a faq.md entry about ticket checks) does not address this alert, so 'already set' is not a fit. Its duplicate list (00106, 00108, 00129, 00131, 00135) shares the cause but the siblings were not verified each. So I did not close it as a duplicate. Cause, found by the earlier diagnoses on this ticket: job rel-st764-261225145128 (ticket #2266) answered only the one-line CANNOT that release_job.py's SYSTEM prompt allows. It needed tools/release-gate-tests/test_markdelivery_migration.php, which was not in the job's --files. The send step read a CANNOT as 'no FILE or RELEASE blocks' and raised this alert. This is a job-input gap, not a fault in release_job.py. ReleaseWatch::markDelivery already has the fix. What is left is a test-only repair: add DocsRepo.php to the test's strip list. Next: re-request the job with that test file as a source, or build the repair in a session.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php was not among its files; the send step counted that as no FILE or RELEASE blocks. Re-request with that file, or build the test-only repair in a session."
+    }
+   ],
+   "session": "st-1800-270101073005"
+  },
+  {
+   "n": 2758,
+   "task": 2350,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-2350-270101073214",
+   "run": "53107381503",
+   "evidence": "Actions run 53107381503 started (call st-2350-270101073214)",
+   "session": "st-2350-270101073214"
   }
  ]
 }
