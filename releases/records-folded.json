@@ -1,5 +1,5 @@
 {
- "last": "fcdd00b033b442b06f1ae6ae14f7254544e8df4b",
+ "last": "ed2bbadee07dcb516743386cf21c4097fac74aa0",
  "folded": [
   {
    "id": "20270101T101616Z-e68804",
@@ -3845,6 +3845,65 @@
    "tool": "tools/page-audit/support_move.py",
    "results": [
     4239
+   ]
+  },
+  {
+   "id": "20270101T180410Z-7e10cf",
+   "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+   "at": "2027-01-01T18:04:10Z",
+   "tool": "tools/page-audit/checkout.py",
+   "results": [
+    [
+     {
+      "path": "app/admin/support-ticket-console.php",
+      "functions": [
+       "tv_support_ticket_page"
+      ],
+      "kind": "change",
+      "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+      "why": "#518 · sm-thread-words: plain words for the support thread's system lines",
+      "since": "2027-01-01T17:12:25Z",
+      "expires": "2027-01-01T21:12:25Z",
+      "release": "thread-words-518.zip",
+      "callers": {
+       "tv_support_ticket_page": [
+        "app/admin/support-ticket-visibility.php"
+       ]
+      }
+     },
+     {
+      "path": "app/lib/SupportRun.php",
+      "functions": [
+       "staffWords"
+      ],
+      "kind": "change",
+      "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+      "why": "#518 · sm-thread-words: plain words for the support thread's system lines",
+      "since": "2027-01-01T17:50:22Z",
+      "expires": "2027-01-01T21:50:22Z",
+      "release": "thread-words-518-2.zip",
+      "callers": {
+       "staffWords": [
+        "app/admin/support-ticket-console.php"
+       ]
+      }
+     },
+     {
+      "path": "app/lib/SupportRun.php",
+      "functions": [
+       "taskKind",
+       "threadWords",
+       "whoWords"
+      ],
+      "kind": "add",
+      "session": "session_01CXLi5kPZfee144P6Gfw6B6",
+      "why": "#518 · sm-thread-words: plain words for the support thread's system lines",
+      "since": "2027-01-01T17:51:50Z",
+      "expires": "2027-01-01T21:51:50Z",
+      "release": "thread-words-518-2.zip",
+      "callers": {}
+     }
+    ]
    ]
   }
  ],
