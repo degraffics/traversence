@@ -61057,6 +61057,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4541,
+   "task": 3455,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the release job for #2136 was packet-starved (plans name SupportQueue.php, QueueTruth.php, scripts/support_tick.php; only SupportIntake.php sent). The fix task #3067 failed twice with the same CANNOT: SupportRun.php is at the job's whole-file size limit and was not given, so a third run fails identically. Machinery ticket TRV-20270101-00194 already covers that. Tier II, within authority; nothing for Jason (R0, 0184 \u00a78). The earlier merge ruling (#2720) is superseded: #3063 found no duplicate.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not rerun the whole-file release job for SupportRun.php (it cannot fit). The packet fix (scan the build task text and next_step for paths, widen the regex to scripts/ and tools/, add one newest app/migrations file, plus a test in tools/support-step5-tests/) is a machinery fix: a session makes it as an edit-in-place change to sendBuildJob only, tracked on TRV-20270101-00194. After it is live, re-run task #2136 from TRV-20261219-00005. Do not merge this ticket into TRV-20261225-00139 or the others: they are no-FILE-block faults, a different cause (diagnostic run 3, task #2157).",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site; 0184 \u00a78); thread: #3067 No-gos, #2157, #3063"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix on TRV-20270101-00194: edit app/lib/SupportRun.php sendBuildJob in place (no whole-file rebuild): also scan the build task text and next_step for paths, widen the path regex to (app|website|trvgo|scripts|tools)/, add one newest app/migrations file as conventions; add tools/support-step5-tests/build_job_packet.php proving the prompt carries those files; then re-run task #2136 from TRV-20261219-00005",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3455-270101194008"
   }
  ]
 }
