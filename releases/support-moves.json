@@ -65174,6 +65174,27 @@
    "evidence": "Read live mirror site/app/lib/SupportRun.php, confirming task 3582. (1) Places count TASKS, not tickets: RUN_CAP=6 (l.722), inFlight() (l.744) counts runs, inPlace() (l.763) enforces; no ticket-level hold. A ticket's next task exists only after the prior one ends, so freed() (l.817) -> startReady() (l.708, queue order) hands the place to any Queued task, often another ticket's first; the finishing ticket re-queues behind it, so tickets are not carried start to finish and Diagnosing stays full. (2) Failed moves open tickets by three paths: alertMove() (l.3347-3356) opens a system 'support-move-<md5>' ticket per failed move key (one ticket per key, each taking a place and running moves that can fail: a self-feeding loop; Release A of the CTO ruling, moves 4747/4750, targets this); ticketEvent() (l.1314-1316) opens 'stuck-task-N'; onCannot()/block() (l.1346/l.592) stop a task the same way. Fix direction: count and hold 6 TICKET places (startReady prefers a running ticket's next task; freed() also on stops); record failures on the source ticket's thread with the alarm, no new ticket (alertMove, ticketEvent). No test run: read-only diagnosis.",
    "actions": [],
    "session": "st-3583-270101211838"
+  },
+  {
+   "n": 4808,
+   "task": 3596,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3537 (build, Builder) went to the Batch release job, which is never given SupportRun.php (345253 bytes, over the 150000-byte cap) or support_move.py; it stopped twice with the same CANNOT, and the PM escalated (#3542). A rerun repeats it. The fix is a machinery fix for a Builder session (0184 \u00a78, move 22459), tracked on TRV-20270101-00178. Done-when unchanged. Tier IV, nothing goes to Jason (R20). No code edited by this session.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (CEO, Tier IV): task #3537 is withdrawn from the Batch release job, which cannot be given SupportRun.php or support_move.py. The fix (SupportRun::onStarted writes the start once per call id; SiteShare::afterMoves does not flag a call-id start, session_ starts still flagged; support_move.py start a no-op when the site already wrote it; tests in tools/support-tests) is built by a Builder session as an expedited machinery fix on TRV-20270101-00178, starting from the live copies. Not re-run through the batch lane. Done-when unchanged.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78 (machinery fixes, move 22459); CLAUDE.md R0"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3537,
+     "reason": "Wrong lane: the Batch release job cannot be given SupportRun.php or support_move.py; a rerun repeats the No-go. The build goes to a Builder session on TRV-20270101-00178 (0184 \u00a78)."
+    }
+   ],
+   "session": "st-3596-270101211732"
   }
  ]
 }
