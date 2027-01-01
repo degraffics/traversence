@@ -28158,6 +28158,21 @@
    "run": "53079640943",
    "evidence": "Actions run 53079640943 started (call st-1764-270101030317)",
    "session": "st-1764-270101030317"
+  },
+  {
+   "n": 2121,
+   "task": 1645,
+   "ticket": 412,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found, read from research/ai-results/site-build-rel-st1631-261231232921 and -261231234511 (both answers), site/app/lib/ReleaseJob.php:14-16 and SupportRun.php sendBuildJob (~1020-1050). Both Batch answers for task #1631 were not broken output. Each was the one-line answer the job is told to give when it lacks a file: 'CANNOT: ... needs app/lib/Releases.php, the releases tick script, the Permissions seed migration and tools/support-step3-tests/gate.php, which were not given'. ReleaseJob::parse() only knows FILE/RELEASE blocks, so it reports a CANNOT as 'the answer has no FILE or RELEASE blocks'. The stop rule then re-sent the same prompt with the same files, which gave the same CANNOT. tools/batch/release_job.py is not at fault: its SYSTEM prompt already allows CANNOT. Two defects: (1) ReleaseJob::send/parse has no CANNOT branch, so a legitimate CANNOT is treated as a malformed answer; (2) sendBuildJob only attaches files whose app/|website|trvgo paths appear in earlier tasks' evidence, so Releases.php etc. were never attached, and a retry can't help. Fix (machinery, config/releases): in ReleaseJob::send, detect /^\\**CANNOT\\**:/ first and hand the task off with the model's reason, with no re-send; in sendBuildJob attach the files a prior CANNOT named, or split the ticket so Releases::pages() goes first with Releases.php supplied. Not run: no test was named for this step; nothing on the live site was touched.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosed: the build job for #1631 failed twice because the model correctly answered CANNOT (Releases.php, the releases tick, the Permissions seed migration and gate.php were not given). ReleaseJob::parse() does not recognise CANNOT and reports it as no FILE or RELEASE blocks, and the retry re-sent the same prompt. Fix: make ReleaseJob::send treat CANNOT as a hand-off with its reason and no re-send, and have sendBuildJob attach the files a CANNOT names. TRV-20261218-00001 should also be split so Releases::pages() goes first with app/lib/Releases.php supplied."
+    }
+   ],
+   "session": "st-1645-270101025902"
   }
  ]
 }
