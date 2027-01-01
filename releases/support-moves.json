@@ -45581,6 +45581,33 @@
    "run": "53128368748",
    "evidence": "Actions run 53128368748 started (call st-2751-270101105407)",
    "session": "st-2751-270101105407"
+  },
+  {
+   "n": 3418,
+   "task": 2751,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2235 stopped because this job has no BATCH_API_KEY (by design: R0, only the site's Batch lane holds it; a session must not hand-edit the test). Cause already settled (#889/#1874): #874's packet omitted tools/release-gate-tests/test_markdelivery_migration.php, so the model answered CANNOT twice. Answer: yes, the site's Batch lane re-submits #874 with both files; that is routine machinery within Tier I, nothing goes to Jason. Follow-up noted in #889: a CANNOT answer should become a needs-files question.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I decision: the site Batch lane (tools/batch/release_job.py, which holds BATCH_API_KEY) re-submits task #874 on TRV-20261218-00006 with --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php. Sessions without the key do not hand-edit or bypass it (R0).",
+     "cite": "tasks #889, #1874, #2235; R0; tools/batch/release_job.py"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2235,
+     "reason": "Answered by the ruling: this job cannot submit (no BATCH_API_KEY); the site Batch lane does it as a new task."
+    },
+    {
+     "type": "task_add",
+     "task": "Submit task #874 on TRV-20261218-00006 through the site Batch lane (release_job.py) with --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php; the release must return the test file whole with only line 12 changed (third strip-list entry), then php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints only ok lines.",
+     "action": "run",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2751-270101105407"
   }
  ]
 }
