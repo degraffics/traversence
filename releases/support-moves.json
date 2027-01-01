@@ -50246,6 +50246,28 @@
     }
    ],
    "session": "st-3000-270101152207"
+  },
+  {
+   "n": 3758,
+   "task": 2996,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and results. Task #2806 (test) failed twice because its text names table support_intake_batch but no source gives its schema, and #2805 (the build that creates it) is still Running, so the test had nothing to read. Not a plan contradiction: the 11:14 ruling (marker in its own table, SupportQueue/QueueTruth untouched) stands. Fix: a ruling that fixes the schema and a replacement test task that states it and creates the table itself in the test DB. Decided at Tier II, nothing to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): table support_intake_batch is fixed as: ticket_id INT NOT NULL PRIMARY KEY, batch INT NOT NULL, taken_at DATETIME NOT NULL. The migration from task #2805 creates it (guarded by information_schema, safe twice, R34). SupportQueue.php and QueueTruth.php stay unedited. Open batch = any support_tickets row whose id is in the highest batch has status other than Closed. The test may create this table itself in the test DB with this exact schema if absent. Tier II, nothing to Jason. Not Jason ruling.",
+     "cite": "decisions/0184 s1, s7; CLAUDE.md R6, R11, R34; ruling of 2027-01-01 11:14 (task #2799)"
+    },
+    {
+     "type": "task_add",
+     "task": "Add tools/support-step5-tests/rolling.php covering each Done-when line (10 taken in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing). Run only after task #2805 is Done. Files: app/lib/SupportIntake.php, app/scripts/support_tick.php, app/data/support-intake-map.json. Table support_intake_batch (ticket_id INT NOT NULL PRIMARY KEY, batch INT NOT NULL, taken_at DATETIME NOT NULL) is created by the #2805 migration; the test also creates it with CREATE TABLE IF NOT EXISTS of that exact schema. Use the test DB (lv_main) only; seed 25 Work tickets; set first_batch.rolling {on:true,size:10}; no edit to SupportQueue.php or QueueTruth.php.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2996-270101152124"
   }
  ]
 }
