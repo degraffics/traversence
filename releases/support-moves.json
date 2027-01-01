@@ -59232,6 +59232,23 @@
    "run": "53186213174",
    "evidence": "Actions run 53186213174 started (call st-3386-270101191406)",
    "session": "st-3386-270101191406"
+  },
+  {
+   "n": 4422,
+   "task": 3378,
+   "ticket": 540,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read tools/batch/release_job.py, app/lib/SupportRun.php sendBuildJob/toBuildJob lines 323,1525-1560, tools/batch/test_batch_blank.py for test style; no site test run needed for a plan). Cause: release_job.job() takes files as a bare argument and the CLI --files defaults to [], so a job with no files is accepted; SupportRun::sendBuildJob collects only app|website|trvgo paths, so a task naming tools/... gets no files and the job answers CANNOT. PART A (session machinery fix, repo-only, R0; not a site release): 1) tools/batch/release_job.py job(): raise ValueError('release job needs at least one file') when files is empty/None (and CLI --files: required, nargs='+' so an empty list exits non-zero); keep every other line byte-identical. 2) NEW tools/batch/test_release_job_files.py (style of test_batch_blank.py, prints 'N of N checks pass', exit 1 on fail): checks job() with [] raises, job() with ['app/lib/X.php'] returns the dict with files, CLI with no --files exits non-zero; it must fail on the old code (old job() returns a dict for []). Run: python3 tools/batch/test_release_job_files.py. PART B (site release, one file): app/lib/SupportRun.php toBuildJob/sendBuildJob: when the task text and the plans' evidence name a tools/ or other repo-only path and no app|website|trvgo path (the $paths list is empty), do not send a Batch job: route to toSession (a session machinery fix) or block with the reason 'repo-only change: a session machinery fix (R0)'; add a test under tools/support-step5-tests/ that feeds such a task and asserts no submitBuildJob call and a session route, and one with an app/ path that still sends. FAQ (R16): no visitor-facing change, none needed. FINISH: merge Part A to main (R2), ship Part B as a release via send.py under its ticket, then re-run task #2568 from TRV-20270101-00007. DONE-WHEN: test_release_job_files.py passes and fails on the old release_job.py; the SupportRun routing test passes; re-run of #2568 builds or goes to a session with no CANNOT.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "release_job.py refuses an empty files list (tools/batch/test_release_job_files.py passes, fails on old code); SupportRun sends repo-only build tasks to a session, not the site build job (its test passes); task #2568 re-run from TRV-20270101-00007 without a CANNOT.",
+     "cite": "R0; tools/batch/release_job.py job(); app/lib/SupportRun.php sendBuildJob"
+    }
+   ],
+   "session": "st-3378-270101190945"
   }
  ]
 }
