@@ -64774,6 +64774,21 @@
    "session": "st-3592-270101210954",
    "to": "Session manager",
    "question": "Start one Builder session on TRV-20261218-00007 as a machinery fix (0184 s8) to build the support_mail reader job from the files directly, since the site's build task always routes to the Batch lane?"
+  },
+  {
+   "n": 4781,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. zip sha matches; diff vs live sync-app/lib/SupportRun.php (3way-sync b7c1b7f, Sync 18:48 UTC) is only alertMove: docblock, thread-line wording, ControlAlarm raised once per open ticket (ensure+count), SupportIntake::receive removed; no drops (failPayload still used at 3 sites); no #971/#972 lines in either copy to lose; FAQ 0188 is new; PHP 8.0-only syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 7/11 FAIL live, 11/11 PASS zip. task_contract 28/3 on both (3 fails, all the support-task.yml packet check, identical on live: pre-existing); task_states 33/33 both; test_support_pause, test_support_run_loads_queue pass both; test_queue_pull_lines (needs website/) and test_support_batch_lane (stale sqlite stub: no column tries) fail identically on live, pre-existing harness.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5i4pV9zEcZTToGEPhk",
+   "links": [],
+   "evidence": "Gate build: Go. zip sha matches; diff vs live sync-app/lib/SupportRun.php (3way-sync b7c1b7f, Sync 18:48 UTC) is only alertMove: docblock, thread-line wording, ControlAlarm raised once per open ticket (ensure+count), SupportIntake::receive removed; no drops (failPayload still used at 3 sites); no #971/#972 lines in either copy to lose; FAQ 0188 is new; PHP 8.0-only syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 7/11 FAIL live, 11/11 PASS zip. task_contract 28/3 on both (3 fails, all the support-task.yml packet check, identical on live: pre-existing); task_states 33/33 both; test_support_pause, test_support_run_loads_queue pass both; test_queue_pull_lines (needs website/) and test_support_batch_lane (stale sqlite stub: no column tries) fail identically on live, pre-existing harness.",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
+   "at": "2027-01-01T21:14:57Z"
   }
  ]
 }
