@@ -66344,6 +66344,24 @@
     }
    ],
    "session": "st-3643-270101215126"
+  },
+  {
+   "n": 4887,
+   "task": 3642,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read packet and thread: tasks #3105, #3488 and #3580 each returned CANNOT because the release job's packet lacks release_job.py and SupportRun.php (345 KB, over the size cap); the release job cannot fix its own packet, so a rerun repeats the failure (tools/batch/release_job.py:32,40 default --files empty, max_tokens 16000). Rulings #3456 and #3573 already set a session-built machinery fix, but its task was dispatched back to the release job. The fix is machinery, so it is decided within Tier IV and goes to the session manager (R6/R20), never to Jason. Ten open tickets wait on the same cause.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision: the fix to the release job packet is a machinery fix and is built only by a session handed release_job.py, SupportRun.php and ReleaseJob.php directly. Do not route it to the release job again (three CANNOTs: #3105, #3488, #3580). One fix covers every same-cause ticket; task #2199 is re-planned as releases that fit after it. Nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184-the-support-queue.md"
+    }
+   ],
+   "session": "st-3642-270101215245",
+   "to": "Session manager",
+   "question": "Start one expedited machinery-fix session (CLAUDE.md R0, 0184 \u00a78) handed tools/batch/release_job.py, app/lib/SupportRun.php (sendBuildJob/toBuildJob) and app/lib/ReleaseJob.php directly, to pass every file a task names into the job packet, refuse a whole-file job over max_tokens with a split-into-releases message, add tools/batch-tests/test_release_job_files.py and cite PASS; it covers this ticket and the same-cause tickets (TRV-20270101-00193, -00022, -00025, -00042, -00124, TRV-20261226-00051); then re-run task #2199 as json and md releases that fit."
   }
  ]
 }
