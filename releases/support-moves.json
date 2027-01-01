@@ -39388,6 +39388,23 @@
     }
    ],
    "session": "st-2513-270101083137"
+  },
+  {
+   "n": 2968,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go for sm-wake-nozip, PR #3141 head 30573b9a (release_send.py +2, test_live_wakes_next.py +11; no zip). In cmd_wake, when show() returns None for a merged release's inbox zip, it now raises ValueError inside the existing try. That takes the same path as any other read failure (its claims returned if it's recorded Live, then continue), instead of hashlib.sha256(None) throwing out of the loop and skipping every later release's Live wake (run 53112759421). The rest of the loop is unchanged. tools/workflow-tests/test_live_wakes_next.py: 7 passed; its new case (a gone zip before a live one: the live one is told, the gone one isn't posted) fails on main's release_send.py (1 failed, 6 passed) and passes with the fix. release_send_test: 54 passed.\n\nAdvisory, not blocking: a merged release whose zip left the inbox before its Live was recorded (DocsRepo::takeFromInbox removes it once it's a release) is now skipped for good, so its Live record and its builder's wake never come. If that can happen before the mirror is byte-equal, read the zip from the commit that merged it (git show <merge>:releases/inbox/<stem>.zip), not origin/main.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3141"
+   ],
+   "evidence": "Gate build: Go. Go for sm-wake-nozip, PR #3141 head 30573b9a (release_send.py +2, test_live_wakes_next.py +11; no zip). In cmd_wake, when show() returns None for a merged release's inbox zip, it now raises ValueError inside the existing try. That takes the same path as any other read failure (its claims returned if it's recorded Live, then continue), instead of hashlib.sha256(None) throwing out of the loop and skipping every later release's Live wake (run 53112759421). The rest of the loop is unchanged. tools/workflow-tests/test_live_wakes_next.py: 7 passed; its new case (a gone zip before a live one: the live one is told, the gone one isn't posted) fails on main's release_send.py (1 failed, 6 passed) and passes with the fix. release_send_test: 54 passed.\n\nAdvisory, not blocking: a merged release whose zip left the inbox before its Live was recorded (DocsRepo::takeFromInbox removes it once it's a release) is now skipped for good, so its Live record and its builder's wake never come. If that can happen before the mirror is byte-equal, read the zip from the commit that merged it (git show <merge>:releases/inbox/<stem>.zip), not origin/main.",
+   "key": "sm-wake-nozip",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "30573b9adb92c9f6924d552761661bc9ead1b3ae",
+   "at": "2027-01-01T08:34:05Z"
   }
  ]
 }
