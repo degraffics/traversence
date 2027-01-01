@@ -42889,6 +42889,33 @@
    "verdict": "nogo",
    "sha": "da946d37da4f0eaa44241bd59089511091deb4fa",
    "at": "2027-01-01T09:53:45Z"
+  },
+  {
+   "n": 3224,
+   "task": 2666,
+   "ticket": 363,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #1863 (Editor compare) stopped twice: the words of place_guides town:228 and town:225 exist only in the live database; this job's lv_main has no place_guides table, and R7 allows live data only via test accounts and live-read.yml. So an agent session cannot compare by hand. Both guides are intact, the merge is done, nothing waits (ticket request), Undo of run 1 exists. ADR 0164 R2/R4: code never merges or edits a person's words, so the comparison is a person Editor's work at /admin/explore/place_guides.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The Tucson guide comparison (town:228 vs town:225) is a person Editor's by-hand job at https://traversence.com/admin/explore/place_guides, not an agent-session task: agent sessions have no live guide text. Both guides stay untouched until the Editor records which was kept. Nothing is urgent (merge done, nothing waits). Tier III stays decided here; nothing goes to Jason.",
+     "cite": "decisions/0164 R2, R4; CLAUDE.md R7"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1863,
+     "reason": "An agent session cannot read the live guide words (no place_guides in the test DB; R7); replaced by a task for a person Editor at the admin page."
+    },
+    {
+     "type": "task_add",
+     "task": "Editor (person): open https://traversence.com/admin/explore/place_guides, compare Tucson guides town:228 and town:225, keep what is worth keeping by hand, and record on the ticket which was kept",
+     "action": "task",
+     "agent": "Editor"
+    }
+   ],
+   "session": "st-2666-270101095051"
   }
  ]
 }
