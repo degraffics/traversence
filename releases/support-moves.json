@@ -38037,6 +38037,22 @@
    "evidence": "Plan (data fix, no code change): tools/batch/release_job.py is not at fault. Its SYSTEM prompt says to answer 'CANNOT: <why>' when the sources are too thin, and both batches for task #1302 (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504) ended end_turn with that one line. The fault is task #1302's packet on TRV-20261225-00119. Its text ('crawler assigns only Open hubs') doesn't match that ticket's plan (release 1 of 7, who can see a ticket, live as release #866). Its named files (support-console.php, website/api/support.php) aren't the ones the model asked for (SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source). Steps: (1) on TRV-20261225-00119, withdraw #1302 if its release is live; (2) otherwise reword it to the real remaining change and name the whole files it needs; (3) re-run it from that ticket. Files changed in this repo: none. Tests: none to add. Proof: the re-run returns a release, not CANNOT (the Done-when set by #2469). I ran no test.",
    "actions": [],
    "session": "st-2473-270101080605"
+  },
+  {
+   "n": 2873,
+   "task": 2472,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code or data. Cause (task #1489): build job answered CANNOT because task #1299's packet had a generic title and lacked files; not a fault in release_job.py or the Batch lane (the SYSTEM prompt allows CANNOT by design). Task #1299 was already withdrawn on ticket TRV-20261225-00123 by move 2274 (releases/support-moves.json; release 5 live as #867, founder_answer_flow 47/47 passed), so no rerun is pending. The crawler 'assigns only Open hubs' fix is a separate matter: if still wanted it needs its own new ticket with the right title and files (R5 checklist link required); not made here. No files, no tests to change. Duplicate list (00139, 00146, 00148, 20261226-00003, -00017) is unverified; left to merge from Related tickets.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: nothing needed. #1299 is already withdrawn (move 2274); the build failure was a bad task packet, not a code or setting fault.",
+     "cite": "releases/support-moves.json move 2274; task #1489 result"
+    }
+   ],
+   "session": "st-2472-270101080602"
   }
  ]
 }
