@@ -36789,6 +36789,22 @@
    "run": "53107998626",
    "evidence": "Actions run 53107998626 started (call st-1889-270101073816)",
    "session": "st-1889-270101073816"
+  },
+  {
+   "n": 2778,
+   "task": 1889,
+   "ticket": 335,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #1361's two Diagnostic lines (both runs): ADR check Go (already set: decisions/0184, so not new); duplicate check No-go, listing five possible duplicates (TRV-20261226-00093/-00094/-00097, TRV-20261230-00010/-00018) without establishing they are the same alert. This alert is one ticket per step kind (stepKind, move 22538) and keeps collecting kind=files moves, so I did not close it as a duplicate. Task #1362 (done) found the cause: SiteShare::stepWords counts a builder's hand-over recorded as kind 'files' as a session step; the 0184 \u00a78 note of 2026-12-26 exempts build records (start, results, release, end) but not 'files'. Task #1363 confirmed category, area, priority 3 and tier 1. Choice: cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause read in #1362: the builder hand-over recorded as kind files is not exempt under the 0184 \u00a78 note of 2026-12-26, so SiteShare counts it as a session step. Resolution: (a) count a builder files hand-over as a build record (changes the ruled measure) or (b) the site records a release files itself from the zip/PR (machinery fix). Duplicate list from #1361 is not confirmed as the same alert; merge can be checked at Evaluating."
+    }
+   ],
+   "session": "st-1889-270101073816"
   }
  ]
 }
