@@ -53306,6 +53306,33 @@
    "run": "53167694657",
    "evidence": "Actions run 53167694657 started (call st-3128-270101164212)",
    "session": "st-3128-270101164212"
+  },
+  {
+   "n": 3985,
+   "task": 2746,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2219 (ADR+duplicate check) stopped twice with No-go (ADR check open, duplicates listed incl. parent TRV-20261225-00148, whose task #2197 is this job). Task #2220 found the cause: test_markdelivery_migration.php line 14 strips only Database.php/Releases.php requires, not DocsRepo.php, so ReleaseWatch.php's require_once fails in the test; ReleaseWatch.php is right; one-line test fix. Nothing new is set (test repair), Tier I, no money.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2219 is withdrawn, not re-run: the ADR check asks which decision sets a one-line test repair (none; it sets nothing new), and the duplicate hits are the parent ticket TRV-20261225-00148 the job came from. The work is the fix: add the DocsRepo.php require to the strip list on line 14 of tools/release-gate-tests/test_markdelivery_migration.php, then send it as a release.",
+     "cite": "decisions/0184 (support queue); task #2220 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2219,
+     "reason": "Stopped twice; ADR check sets nothing for a one-line test repair and the duplicate is the originating ticket TRV-20261225-00148. Answered by ruling on task #2746."
+    },
+    {
+     "type": "task_add",
+     "task": "Fix tools/release-gate-tests/test_markdelivery_migration.php: add \"require_once __DIR__ . /DocsRepo.php;\" to the str_replace strip list on line 14 (the test stubs DocsRepo itself), run it with $SITE_APP until all lines are ok, and send it as a release naming this ticket.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-2746-270101163947"
   }
  ]
 }
