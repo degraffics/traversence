@@ -56010,6 +56010,31 @@
    "run": "53175355603",
    "evidence": "Actions run 53175355603 started (call st-2998-270101174507)",
    "session": "st-2998-270101174507"
+  },
+  {
+   "n": 4188,
+   "task": 2997,
+   "ticket": 515,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results. Open question: task #2365 (ADR and duplicate check) stopped twice with the same output: the ADR check is 'open' only because two of 0184's lines can't be told apart by code (the source, decisions/0184-the-support-queue.md, is cited: the queue/tickets and build tasks are set there), and the duplicate check lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017. Re-running gives the same answer, so it is not re-run. Cause (task #2366, done): the Batch job's packet lacked #1247's request text and 4 of 5 files; release_job.py's CANNOT behaved as designed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2365 is withdrawn, not re-run: a re-run returns the same No-go. The ADR check is answered: already set by decisions/0184 (a failed build job is an Alert ticket; development is one kind of task), nothing new is proposed. The duplicate candidates are handled in Confirm category and area, merging from Related tickets. The fix is in the job packet (include #1247 request text and all named files, one file per job), not in release_job.py.",
+     "cite": "decisions/0184-the-support-queue.md; task #2366 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2365,
+     "reason": "Same No-go twice; ADR answered (0184 sets it); duplicates go to merge from Related tickets."
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered (Tier I): task #2365 withdrawn; ADR check = already set by 0184; merge duplicates TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 from Related tickets; re-run #1247 with its request text and every named file supplied."
+    }
+   ],
+   "session": "st-2997-270101174154"
   }
  ]
 }
