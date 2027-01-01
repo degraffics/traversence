@@ -66,13 +66,30 @@ t("Nations::walk: one ticket a run ('nations-walk', after the loop), never one p
   wk.count('SupportIntake::receive(') == 1 and "'id' => 'nations-walk'," in wk and wk.find('SupportIntake::receive(') > wk[:wk.find('return $out;')].rfind('foreach ('))
 t("SearchIndex::nationsWalk: done only when nothing failed and none is left to try again",
   "$r['failed'] === 0 && !$r['failed_ids'] ? 'done'" in nw and "'nations_walk1_failed_ids'" in nw)
-t('an undone hold is the person\'s call: guardEntity never holds it again, search shows it as stored',
+t('a confirmed undo stands: guardEntity never holds it again, search shows it as stored',
   'if (self::undone($pdo, $id, $lat, $lon)) return null;' in na and 'undone_at = NULL' not in na and 'Nations::undone($pdo, $id, $lat, $lon)) return [$lat, $lon];' in si)
 ge = na[na.index('public static function guardEntity'):na.index('public static function guardNow')]
 t('Nations::guardEntity writes the hold row before the listing\'s point', ge.find('INSERT INTO') < ge.find('UPDATE entities'))
 t('Nations: an Undo that restores the held point (undoHold, undoSource)', 'public static function undoHold' in na and 'public static function undoSource' in na)
+# r2c (Guard move 2769; the session manager's addition): who may undo, with what, and the rollback never exempts
+uh = na[na.index('public static function undoHold'):na.index('public static function undoSource')]
+us = na[na.index('public static function undoSource'):na.index('public static function walk')]
+ua = na[na.index('public static function undoAllowed'):na.index('private static function ticketNo')]
+un = na[na.index('public static function undone'):na.index('public static function guardNow')]
+t('Nations::undoAllowed: only the Guard or an Editor (UNDO_ROLES), and from a page Access::can(data.nations) with its reason',
+  "'privacy-guard' =>" in na and "'editor' =>" in na and "UNDO_ACCESS = 'data.nations'" in na and 'Access::can(self::UNDO_ACCESS' in ua and 'if (self::web())' in ua)
+t('Nations::undoHold refuses without the role, a ticket, a reason in UNDO_WHY, the Editor and a public https source',
+  'self::undoAllowed($role)' in uh and 'self::ticketNo($ticket)' in uh and 'isset(self::UNDO_WHY[$why])' in uh and "$confirmedBy === ''" in uh and "'#^https://" in uh and uh.find('self::restore(') > uh.find("'#^https://"))
+t('Nations::undoSource (the rollback) refuses without a ticket and a role, checks undoAllowed, and from the CLI needs the Guard\'s Go',
+  "$tk === ''" in us and "$role === ''" in us and 'self::undoAllowed($role)' in us and "!self::web() && $go === ''" in us and us.find('self::restore(') > us.find("!self::web() && $go === ''"))
+t("the rollback marks undone_by 'rollback' with the ticket and no Editor or reason (never an exemption)",
+  "'by' => self::ROLLBACK, 'ticket' => $tk" in us and "'why' => null, 'confirmed_by' => null" in us)
+t('Nations::undone counts only a confirmed undo (ticket, Editor, reason), never a rollback row',
+  'confirmed_by IS NOT NULL' in un and 'undo_ticket IS NOT NULL' in un and "undo_why IN ('off-land', 'nation-opens')" in un and 'self::ROLLBACK' in un)
+t('the next machine write holds a rolled-back row again (ON DUPLICATE clears undone_at only where no Editor confirmed it)',
+  'undone_at = IF(confirmed_by IS NULL, NULL, undone_at)' in ge)
 mig = read('app/migrations/2027-01-01_nation_held_points.sql')
-t('the migration: one CREATE TABLE IF NOT EXISTS, the unique raw point, no rows written', mig.count('CREATE TABLE IF NOT EXISTS') == 1 and 'UNIQUE KEY entity_point (entity_id, lat, lon)' in mig and not re.search(r'\b(INSERT|UPDATE|DELETE|REPLACE|ALTER|DROP)\b', re.sub(r'--[^\n]*', '', mig)))
+t('the migration: one CREATE TABLE IF NOT EXISTS, the unique raw point, the undo\'s columns (r2c), no rows written', mig.count('CREATE TABLE IF NOT EXISTS') == 1 and all(c in mig and c in na for c in ('undo_ticket', 'undo_role', 'undo_why', 'confirmed_by', 'undo_source')) and 'UNIQUE KEY entity_point (entity_id, lat, lon)' in mig and not re.search(r'\b(INSERT|UPDATE|DELETE|REPLACE|ALTER|DROP)\b', re.sub(r'--[^\n]*', '', mig)))
 
 gc = Sec(read('app/lib/Geocoder.php'))
 wr = Sec(gc[gc.index('private static function write'):])

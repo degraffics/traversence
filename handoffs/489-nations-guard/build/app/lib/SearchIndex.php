@@ -424,7 +424,7 @@ final class SearchIndex
         if (!class_exists('Nations')) require_once __DIR__ . '/Nations.php';
         if (!Nations::ready($pdo) || !Nations::machinePoint((string) $e['status'], $geocodeSource)) return [$lat, $lon];
         [$la, $lo] = Nations::pin($pdo, $lat, $lon, $id);
-        if (($la === null || abs((float) $la - $lat) > 0.0000002 || abs((float) $lo - $lon) > 0.0000002) && Nations::undone($pdo, $id, $lat, $lon)) return [$lat, $lon];   // a person undid its hold (Nations::undoHold): as stored
+        if (($la === null || abs((float) $la - $lat) > 0.0000002 || abs((float) $lo - $lon) > 0.0000002) && Nations::undone($pdo, $id, $lat, $lon)) return [$lat, $lon];   // a confirmed undo (Nations::undoHold: ticket, reason, an Editor's public source): as stored; a rollback's row isn't, so it follows the rule
         if ($la === null) { self::$nations['hidden']++; return [null, null]; }
         if (abs((float) $la - $lat) > 0.0000002 || abs((float) $lo - $lon) > 0.0000002) self::$nations['moved']++;
         return [(float) $la, (float) $lo];

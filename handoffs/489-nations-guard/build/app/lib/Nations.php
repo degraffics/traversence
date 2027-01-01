@@ -168,6 +168,20 @@ final class Nations
     public const WALK = 'walk1';
     /** The most failures the walk keeps to try again; past it, it stops where it is (a systematic error) rather than pass listings by. */
     public const WALK_MAX_FAILED = 50;
+    /**
+     * Why a person may undo one hold (#489 r2c, Guard move 2769 (1); 0066's authorization line): the point is off the land
+     * (the boundary was wrong), or the nation opens the place to visitors. Each with an Editor's confirmation against a
+     * public source. Nothing else makes a raw point on the land shown.
+     */
+    public const UNDO_WHY = ['off-land' => 'off the land (the boundary was wrong)', 'nation-opens' => 'the nation opens it to visitors'];
+    /** Who may undo a hold or roll the walk back: the Privacy & 0066 Guard, or an Editor with data.nations (ApprovalMatrix data.nations). */
+    public const UNDO_ROLES = ['privacy-guard' => 'the Privacy & 0066 Guard', 'editor' => 'an Editor with data.nations'];
+    /** The access row a page or endpoint checks before an Undo (Access::can; its reason greys the button, R14). */
+    public const UNDO_ACCESS = 'data.nations';
+    /** undone_by on a row the release's rollback put back (undoSource): never exempt, held again by the next machine write. */
+    public const ROLLBACK = 'rollback';
+    /** Tests only: true acts as a page or endpoint (Access::can runs), false as the command line; null reads PHP_SAPI. */
+    public static ?bool $webTest = null;
 
     /**
      * Whether a listing's stored point follows the pin rule. Only a verified owner's listing is the owner's (#489 r2, Guard
@@ -199,6 +213,7 @@ final class Nations
         $pdo->exec('CREATE TABLE IF NOT EXISTS nation_held_points (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, entity_id INT UNSIGNED NOT NULL,
             lat DECIMAL(10,7) NOT NULL, lon DECIMAL(10,7) NOT NULL, nation VARCHAR(160) NOT NULL, shown_lat DECIMAL(10,7) NULL, shown_lon DECIMAL(10,7) NULL,
             source VARCHAR(40) NOT NULL, held_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, undone_at DATETIME NULL, undone_by VARCHAR(80) NULL,
+            undo_ticket VARCHAR(40) NULL, undo_role VARCHAR(40) NULL, undo_why VARCHAR(40) NULL, confirmed_by VARCHAR(80) NULL, undo_source VARCHAR(300) NULL,
             UNIQUE KEY entity_point (entity_id, lat, lon), KEY by_source (source))');
         $made = true;
     }
@@ -229,24 +244,30 @@ final class Nations
         $same = fn ($a, $b): bool => $a !== null && $b !== null && abs((float) $a - (float) $b) < 0.0000002;
         if ($la !== null && $same($la, $lat) && $same($lo, $lon)) return null;   // already at the public place pin() shows: safe twice
         self::holdReady($pdo);
-        if (self::undone($pdo, $id, $lat, $lon)) return null;   // a person undid this point's hold (undoHold): their call stays, never held again by code
+        if (self::undone($pdo, $id, $lat, $lon)) return null;   // a confirmed undo (undoHold: a ticket, a reason, an Editor's public source): never held again by code
         $now = date('Y-m-d H:i:s');
-        // the raw point first (the backup): a row of its own; the same point again only refreshes what's shown
+        // the raw point first (the backup): a row of its own; the same point again refreshes what's shown, and a row the
+        // rollback put back (undone_by 'rollback', never confirmed) is held again, its rollback's ticket kept on the row
         $pdo->prepare('INSERT INTO ' . self::HOLD_TABLE . ' (entity_id, lat, lon, nation, shown_lat, shown_lon, source, held_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                       ON DUPLICATE KEY UPDATE shown_lat = VALUES(shown_lat), shown_lon = VALUES(shown_lon), updated_at = VALUES(updated_at)')
+                       ON DUPLICATE KEY UPDATE shown_lat = VALUES(shown_lat), shown_lon = VALUES(shown_lon), updated_at = VALUES(updated_at), undone_at = IF(confirmed_by IS NULL, NULL, undone_at)')
             ->execute([$id, $lat, $lon, mb_substr($shape, 0, 160), $la, $lo, mb_substr($source, 0, 40), $now, $now]);
         $pdo->prepare('UPDATE entities SET latitude = ?, longitude = ?, updated_at = NOW() WHERE id = ?')->execute([$la, $lo, $id]);
         return ['nation' => self::label($pdo, $shape), 'lat' => $la, 'lon' => $lo];
     }
 
-    /** Whether a person undid the hold of this raw point (undoHold): then it is theirs, shown as stored and never held again by code. */
+    /**
+     * Whether this raw point's hold was undone by a confirmed undo (undoHold: a ticket, a reason in UNDO_WHY and an Editor's
+     * confirmation against a public source; Guard move 2769 (1)): only then is it shown as stored and never held again by
+     * code. A row the release's rollback put back (undone_by 'rollback', undoSource) is not: it stays a machine's point.
+     */
     public static function undone(PDO $pdo, int $id, float $lat, float $lon): bool
     {
         try {
-            $st = $pdo->prepare('SELECT 1 FROM ' . self::HOLD_TABLE . ' WHERE entity_id = ? AND ABS(lat - ?) < 0.0000002 AND ABS(lon - ?) < 0.0000002 AND undone_at IS NOT NULL LIMIT 1');
+            $st = $pdo->prepare('SELECT 1 FROM ' . self::HOLD_TABLE . " WHERE entity_id = ? AND ABS(lat - ?) < 0.0000002 AND ABS(lon - ?) < 0.0000002 AND undone_at IS NOT NULL
+                                 AND undo_ticket IS NOT NULL AND undo_ticket <> '' AND confirmed_by IS NOT NULL AND confirmed_by <> '' AND undo_why IN ('off-land', 'nation-opens') AND undone_by <> '" . self::ROLLBACK . "' LIMIT 1");
             $st->execute([$id, round($lat, 7), round($lon, 7)]);
         } catch (PDOException $x) {
-            if ((string) $x->getCode() === '42S02') return false;   // the table isn't made yet: nothing undone
+            if (in_array((string) $x->getCode(), ['42S02', '42S22'], true)) return false;   // the table (or r2c's columns) isn't made yet: nothing confirmed
             throw $x;
         }
         return (bool) $st->fetchColumn();
@@ -261,13 +282,34 @@ final class Nations
         catch (Throwable $x) { $pdo->rollBack(); throw $x; }
     }
 
+    /** Whether code runs for a page or an endpoint (Access::can applies), not the command line. */
+    private static function web(): bool { return self::$webTest ?? (PHP_SAPI !== 'cli'); }
+
     /**
-     * Undo one hold (R23; Guard move 2699 (b): the hold table is the Undo): the listing's point goes back to the raw point
-     * held, as if the guard never ran, and the row is marked undone (kept, never deleted). Only while the listing still
-     * shows the point the guard gave it: a point changed since (a person's, a newer crawl's) is never overwritten. $by:
-     * who undid it. Returns the line to show; throws InvalidArgumentException when it can't.
+     * May this role undo a hold or roll the walk back? [true, ''] or [false, why], the why a page shows on the greyed button
+     * (R14, R23). Only the Privacy & 0066 Guard or an Editor with data.nations (Guard move 2769; ApprovalMatrix data.nations);
+     * where a page or endpoint asks, Access::can('data.nations') decides for the person signed in as well.
      */
-    public static function undoHold(PDO $pdo, int $holdId, string $by): string
+    public static function undoAllowed(string $role): array
+    {
+        if (!isset(self::UNDO_ROLES[$role])) return [false, 'Only the Privacy & 0066 Guard or an Editor with data.nations can undo a hold on a nation\'s land.'];
+        if (self::web()) {
+            if (!class_exists('Access')) require_once __DIR__ . '/../admin/Access.php';
+            [$ok, $why] = Access::can(self::UNDO_ACCESS, ['min' => 'manager', 'depts' => ['con']]);   // an Editor (rank 3) in Content, or above
+            if (!$ok) return [false, 'Undo on a nation\'s land needs data.nations: ' . $why . '.'];
+        }
+        return [true, ''];
+    }
+
+    /** A ticket as '#489' or '489' → '489', else ''. */
+    private static function ticketNo(string $t): string { return preg_match('/^#?([1-9]\d{0,8})$/', trim($t), $m) ? $m[1] : ''; }
+
+    /**
+     * Put one held row's raw point back on the listing, only while it still shows the point the guard gave it (a point
+     * changed since, a person's or a newer crawl's, is never overwritten), and mark the row with $mark. In its own
+     * transaction when the caller has none. Throws InvalidArgumentException when it can't.
+     */
+    private static function restore(PDO $pdo, int $holdId, array $mark): void
     {
         self::holdReady($pdo);
         $own = !$pdo->inTransaction();
@@ -281,23 +323,67 @@ final class Nations
             $eq = fn ($a, $b): bool => ($a === null && $b === null) || ($a !== null && $b !== null && abs((float) $a - (float) $b) < 0.0000002);
             if (!$eq($r['now_lat'], $r['shown_lat']) || !$eq($r['now_lon'], $r['shown_lon'])) throw new InvalidArgumentException('The listing\'s point changed after it was held, so Undo would overwrite a newer point. Set the pin with Edit listing instead.');
             $pdo->prepare('UPDATE entities SET latitude = ?, longitude = ?, updated_at = NOW() WHERE id = ?')->execute([$r['lat'], $r['lon'], (int) $r['entity_id']]);
-            $pdo->prepare('UPDATE ' . self::HOLD_TABLE . ' SET undone_at = ?, undone_by = ? WHERE id = ?')->execute([date('Y-m-d H:i:s'), mb_substr($by, 0, 80), $holdId]);
+            $pdo->prepare('UPDATE ' . self::HOLD_TABLE . ' SET undone_at = ?, undone_by = ?, undo_ticket = ?, undo_role = ?, undo_why = ?, confirmed_by = ?, undo_source = ? WHERE id = ?')
+                ->execute([date('Y-m-d H:i:s'), mb_substr((string) $mark['by'], 0, 80), $mark['ticket'], $mark['role'], $mark['why'], $mark['confirmed_by'], $mark['source'] !== null ? mb_substr((string) $mark['source'], 0, 300) : null, $holdId]);
             if ($own) $pdo->commit();
         } catch (Throwable $x) { if ($own) $pdo->rollBack(); throw $x; }
-        return 'The listing\'s point is back where it was before the hold, on every page and in search, and code won\'t hold it again. The held row is kept, marked undone.';
     }
 
-    /** Undo every hold one source made that isn't undone yet (the walk: Nations::WALK). Returns [undone, left as they are]. */
-    public static function undoSource(PDO $pdo, string $source, string $by): array
+    /**
+     * Undo one hold (#489 r2c, Guard move 2769 (1); 0066's authorization line). Only for a reason in UNDO_WHY ('off-land':
+     * the boundary was wrong; 'nation-opens': the nation opens it to visitors), on a ticket, with the Editor who confirmed it
+     * ($confirmedBy) against a public source ($publicSource, an https link). Only the Privacy & 0066 Guard or an Editor with
+     * data.nations ($role in UNDO_ROLES; where a page or endpoint calls it, Access::can('data.nations') too). The listing's
+     * point goes back to the raw point held, the row kept with who, why, the ticket, the Editor and the source; only such a
+     * row is exempt (undone): search shows the point as stored and code never holds it again. $by: who undid it. Returns
+     * the line to show; throws InvalidArgumentException (its message the reason) when refused or when it can't.
+     */
+    public static function undoHold(PDO $pdo, int $holdId, string $by, string $role = '', string $ticket = '', string $why = '', string $confirmedBy = '', string $publicSource = ''): string
     {
+        [$ok, $no] = self::undoAllowed($role);
+        if (!$ok) throw new InvalidArgumentException($no);
+        $tk = self::ticketNo($ticket);
+        if ($tk === '') throw new InvalidArgumentException('An undo on a nation\'s land needs its ticket (#number).');
+        if (!isset(self::UNDO_WHY[$why])) throw new InvalidArgumentException('An undo on a nation\'s land needs its reason: the point is off the land (the boundary was wrong), or the nation opens it to visitors.');
+        $confirmedBy = trim($confirmedBy);
+        if ($confirmedBy === '') throw new InvalidArgumentException('An undo on a nation\'s land needs the Editor who confirmed it against a public source.');
+        $publicSource = trim($publicSource);
+        if (!preg_match('#^https://[^\s]+$#i', $publicSource)) throw new InvalidArgumentException('An undo on a nation\'s land needs the public source the Editor checked, as an https:// link.');
+        if (trim($by) === '' || trim($by) === self::ROLLBACK) throw new InvalidArgumentException('An undo on a nation\'s land needs who is undoing it.');
+        self::restore($pdo, $holdId, ['by' => trim($by), 'ticket' => $tk, 'role' => $role, 'why' => $why, 'confirmed_by' => mb_substr($confirmedBy, 0, 80), 'source' => $publicSource]);
+        return 'The listing\'s point is back where it was before the hold, on every page and in search, because it is ' . self::UNDO_WHY[$why]
+            . ', as ' . $confirmedBy . ' confirmed against a public source (ticket #' . $tk . '). Code won\'t hold this point again. The held row is kept, marked undone with the reason.';
+    }
+
+    /**
+     * The release's rollback (#489 r2c, Guard move 2769 (2)): every hold one source made that isn't undone yet (the walk:
+     * Nations::WALK) has its stored point put back, each row kept and marked undone_by 'rollback' with the ticket. Never an
+     * exemption: search still shows none of these raw points (SearchIndex::nationsPoint applies the pin rule) and the next
+     * machine write holds each again. It takes a ticket and a role (UNDO_ROLES) and refuses without them; where a page or
+     * endpoint calls it, Access::can('data.nations') decides too; from the command line it needs the Privacy & 0066 Guard's
+     * recorded Go on the ticket ($guardGo: its support move, 'move 1234'), kept on each row. $by: who ran it.
+     * Returns [put back, left as they are (changed since), the line to show]; throws InvalidArgumentException when refused.
+     */
+    public static function undoSource(PDO $pdo, string $source, string $by, string $ticket = '', string $role = '', string $guardGo = ''): array
+    {
+        $tk = self::ticketNo($ticket);
+        if ($tk === '') throw new InvalidArgumentException('The rollback needs its ticket (#number).');
+        if ($role === '') throw new InvalidArgumentException('The rollback needs the role running it: the Privacy & 0066 Guard or an Editor with data.nations.');
+        [$ok, $no] = self::undoAllowed($role);
+        if (!$ok) throw new InvalidArgumentException($no);
+        $go = preg_match('/^(?:move\s*)?#?([1-9]\d{0,8})$/i', trim($guardGo), $m) ? 'Guard Go move ' . $m[1] : '';
+        if (!self::web() && $go === '') throw new InvalidArgumentException('The rollback from the command line needs the Privacy & 0066 Guard\'s recorded Go on the ticket (its support move, as "move 1234").');
         self::holdReady($pdo);
         $st = $pdo->prepare('SELECT id FROM ' . self::HOLD_TABLE . ' WHERE source = ? AND undone_at IS NULL ORDER BY id DESC');
         $st->execute([$source]);
         $u = 0; $left = 0;
+        $mark = ['by' => self::ROLLBACK, 'ticket' => $tk, 'role' => $role, 'why' => null, 'confirmed_by' => null, 'source' => ($go !== '' ? $go . '; ' : '') . 'run by ' . trim($by)];
         foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $hid) {
-            try { self::undoHold($pdo, (int) $hid, $by); $u++; } catch (InvalidArgumentException) { $left++; }
+            try { self::restore($pdo, (int) $hid, $mark); $u++; } catch (InvalidArgumentException) { $left++; }
         }
-        return [$u, $left];
+        $line = 'Rolled back on ticket #' . $tk . ': ' . $u . ' listing' . ($u === 1 ? '\'s' : 's\'') . ' stored point' . ($u === 1 ? ' is' : 's are') . ' back as before the hold'
+            . ($left ? ', ' . $left . ' left as they are (changed since)' : '') . '. Search still shows none of them at a raw point, and the next machine write holds each again. The held rows are kept, marked rollback.';
+        return [$u, $left, $line];
     }
 
     /**

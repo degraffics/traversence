@@ -13,6 +13,9 @@
 //     points already stored (held first, safe twice, counted) and Undo puts one back; only 'verified' is the owner's; a
 //     held point is never overwritten; (6) the pages' own reads (VCard, ListingLocation::get, and the entities read every
 //     page makes) get only the guarded point.
+// r2c (Guard move 2769): (5) a per-point undo only by the Guard or an Editor with data.nations (Access::can from a page),
+//     with a ticket, a reason ('off-land', 'nation-opens') and an Editor's public source, and only it is exempt; the
+//     rollback (undoSource) takes a ticket, a role and, from the command line, the Guard's recorded Go, and never exempts.
 //   php nations-guard-489-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD on a loopback test database):
 //   it lays its own bench (tools/release-b-tests/schema.sql, handoffs/339-r2/bench.sql, and the tables below), a fresh one each run.
 declare(strict_types=1);
@@ -20,6 +23,7 @@ $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/Nations.php")) { fwrite(STDERR, "usage: php nations-guard-489-db.php <app dir>\n"); exit(2); }
 if ((getenv('DB_DATABASE') ?: 'lv_main') !== 'lv_main' || !in_array((string) (getenv('DB_HOST') ?: 'localhost'), ['127.0.0.1', 'localhost', '::1'], true)) { fwrite(STDERR, "a loopback lv_main test database only\n"); exit(2); }
 require "$app/lib/Database.php";
+require_once "$app/admin/Access.php";
 foreach (['Nations', 'ListingIdentity', 'CrawlerIngest', 'SearchIndex', 'TrustScore', 'Geocoder', 'VCard', 'ListingLocation'] as $c) require_once "$app/lib/$c.php";
 $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 foreach ([dirname(__DIR__) . '/release-b-tests/schema.sql', dirname(__DIR__, 2) . '/handoffs/339-r2/bench.sql'] as $sql) {
@@ -144,22 +148,71 @@ $pdo->exec("DELETE FROM search_index_state WHERE k LIKE 'nations_walk1%'"); $pdo
 SearchIndex::refresh($pdo, true);
 $hu = $held($u);
 $t('(walked again for the test: held)', $pt($u) === [null, null] && $hu !== null);
-$line = Nations::undoHold($pdo, (int) $hu['id'], 'test');
-$t('Undo: the listing\'s point is back where it was, the row kept and marked undone', $pt($u) === [35.74, -110.34] && ($hu2 = $held($u)) && $hu2['undone_at'] !== null && round((float) $hu2['lat'], 2) == 35.74, [$pt($u), $held($u)]);
-$again = false; try { Nations::undoHold($pdo, (int) $hu['id'], 'test'); } catch (InvalidArgumentException $x) { $again = true; }
-$t('… twice: refused (undone already), nothing changes', $again && $pt($u) === [35.74, -110.34]);
+// r2c (Guard move 2769 (1)): a per-point undo needs the role, a ticket, a reason and an Editor's public source
+$src = 'https://www.hopi-nsn.gov/visitors/';
+$refused = function (callable $f, string $needle = '') { try { $f(); return false; } catch (InvalidArgumentException $x) { return $needle === '' || stripos($x->getMessage(), $needle) !== false; } };
+$hid = (int) $hu['id'];
+$t('Undo refused without a role, or for a role that isn\'t the Guard or an Editor (the CTO, a builder): nothing changes',
+    $refused(fn () => Nations::undoHold($pdo, $hid, 'test', '', '489', 'off-land', 'Ed Itor', $src), 'Privacy & 0066 Guard')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'cto', '489', 'off-land', 'Ed Itor', $src), 'Privacy & 0066 Guard')
+    && $pt($u) === [null, null] && $held($u)['undone_at'] === null, $pt($u));
+$t('… refused without a ticket, with a reason that isn\'t off the land or the nation opening it, without the Editor, or without a public https source',
+    $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '', 'off-land', 'Ed Itor', $src), 'ticket')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'the owner asked', 'Ed Itor', $src), 'reason')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', '', $src), 'Editor')
+    && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', 'a phone call'), 'public source')
+    && $pt($u) === [null, null] && $held($u)['undone_at'] === null);
+Nations::$webTest = true; Access::actAs(null);
+[$okW, $whyW] = Nations::undoAllowed('editor');
+$t('… from a page or endpoint, Access::can(\'data.nations\') decides: nobody signed in is refused, the reason shown greyed',
+    !$okW && stripos($whyW, 'data.nations') !== false && $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'editor', '489', 'off-land', 'Ed Itor', $src), 'data.nations') && $pt($u) === [null, null], $whyW);
+Access::actAs('staff', 'eng');
+[$okS, $whyS] = Nations::undoAllowed('editor');
+$t('… a Staff login outside Content is refused too (greyed with who can)', !$okS && stripos($whyS, 'Content') !== false, $whyS);
+Access::actAs('manager', 'con');
+$t('… an Editor-level login in Content may', Nations::undoAllowed('editor') === [true, '']);
+$line = Nations::undoHold($pdo, $hid, 'Ed Itor (staff #7)', 'editor', '#489', 'off-land', 'Ed Itor', $src);
+Access::actAs(null); Nations::$webTest = null;
+$hu2 = $held($u); $r2 = $pdo->query("SELECT undone_by, undo_ticket, undo_role, undo_why, confirmed_by, undo_source FROM nation_held_points WHERE id = $hid")->fetch(PDO::FETCH_ASSOC);
+$t('a confirmed Undo: the listing\'s point is back, the row kept and marked with who, the ticket, the reason, the Editor and the source',
+    $pt($u) === [35.74, -110.34] && $hu2['undone_at'] !== null && round((float) $hu2['lat'], 2) == 35.74
+    && $r2 === ['undone_by' => 'Ed Itor (staff #7)', 'undo_ticket' => '489', 'undo_role' => 'editor', 'undo_why' => 'off-land', 'confirmed_by' => 'Ed Itor', 'undo_source' => $src], [$pt($u), $r2]);
+$t('… its line says why, who confirmed it, the ticket, and that code won\'t hold it again', strpos($line, 'off the land') !== false && strpos($line, 'Ed Itor confirmed') !== false && strpos($line, '#489') !== false && strpos($line, 'won\'t hold this point again') !== false, $line);
+$t('… twice: refused (undone already), nothing changes', $refused(fn () => Nations::undoHold($pdo, $hid, 'test', 'privacy-guard', '489', 'off-land', 'Ed Itor', $src), 'undone already') && $pt($u) === [35.74, -110.34]);
+$t('… a confirmed undo stays: the next machine write doesn\'t hold it again', Nations::guardNow($pdo, $u, 'ingest') === null && $pt($u) === [35.74, -110.34] && $heldN($u) === 1);
+SearchIndex::indexListings($pdo, [$u]);
+$t('… and search shows it as stored', $si($u) === [35.74, -110.34], $si($u));
 $v = $mk('Changed Since', 35.73, -110.33);
 Nations::guardNow($pdo, $v, Nations::WALK);
 $pdo->prepare('UPDATE entities SET latitude = 34.7, longitude = -110.6 WHERE id = ?')->execute([$v]);   // a person moved it since
-$no = false; try { Nations::undoHold($pdo, (int) $held($v)['id'], 'test'); } catch (InvalidArgumentException $x) { $no = true; }
-$t('… a point changed since the hold is never overwritten by Undo', $no && $pt($v) === [34.7, -110.6]);
+$t('… a point changed since the hold is never overwritten by Undo', $refused(fn () => Nations::undoHold($pdo, (int) $held($v)['id'], 'test', 'privacy-guard', '489', 'nation-opens', 'Ed Itor', $src), 'changed') && $pt($v) === [34.7, -110.6]);
 $pdo->prepare('UPDATE entities SET latitude = NULL, longitude = NULL WHERE id = ?')->execute([$v]);
-[$un, $left] = Nations::undoSource($pdo, Nations::WALK, 'test');
-$t('Undo the walk (undoSource): every walk hold still as the walk left it is put back', $un >= 2 && $pt($s1) === [35.75, -110.35] && $pt($v) === [35.73, -110.33], [$un, $left, $pt($s1)]);
-$t('an undone hold is the person\'s call: the guard doesn\'t hold it again', Nations::guardNow($pdo, $s1, Nations::WALK) === null && $pt($s1) === [35.75, -110.35] && $heldN($s1) === 1);
-SearchIndex::indexListings($pdo, [$s1]);
-$t('… and search shows it as stored (Undo reaches search too)', $si($s1) === [35.75, -110.35], $si($s1));
-$pdo->exec('UPDATE nation_held_points SET undone_at = NULL, undone_by = NULL');   // the test's own reset: held again for what follows
+
+// r2c (Guard move 2769 (2), the session manager's addition): undoSource(WALK) is the release's rollback, never an exemption
+$open = fn (): int => (int) $pdo->query("SELECT COUNT(*) FROM nation_held_points WHERE source = 'walk1' AND undone_at IS NULL")->fetchColumn();
+$before = $open();
+$t('the rollback refused without a ticket, without a role, or for a role that isn\'t the Guard or an Editor: nothing put back',
+    $refused(fn () => Nations::undoSource($pdo, Nations::WALK, 'test', '', 'privacy-guard', 'move 2790'), 'ticket')
+    && $refused(fn () => Nations::undoSource($pdo, Nations::WALK, 'test', '489', '', 'move 2790'), 'role')
+    && $refused(fn () => Nations::undoSource($pdo, Nations::WALK, 'test', '489', 'cto', 'move 2790'), 'Privacy & 0066 Guard')
+    && $open() === $before && $pt($s1) === [null, null], [$before, $open()]);
+$t('… from the command line, refused without the Guard\'s recorded Go', $refused(fn () => Nations::undoSource($pdo, Nations::WALK, 'test', '489', 'privacy-guard', ''), 'recorded Go') && $open() === $before);
+Nations::$webTest = true; Access::actAs(null);
+$t('… from a page or endpoint, refused by Access::can(\'data.nations\') when nobody with it is signed in', $refused(fn () => Nations::undoSource($pdo, Nations::WALK, 'test', '489', 'privacy-guard', ''), 'data.nations') && $open() === $before);
+Nations::$webTest = null;
+[$un, $left, $rline] = Nations::undoSource($pdo, Nations::WALK, 'session_test', '#489', 'privacy-guard', 'move 2790');
+$rb = $pdo->query("SELECT undone_by, undo_ticket, undo_role, confirmed_by, undo_why, undo_source FROM nation_held_points WHERE entity_id = $s1")->fetch(PDO::FETCH_ASSOC);
+$t('the rollback: every walk hold still as the walk left it gets its stored point back', $un >= 2 && $pt($s1) === [35.75, -110.35] && $pt($v) === [35.73, -110.33], [$un, $left, $pt($s1)]);
+$t('… each row kept, marked undone_by rollback with the ticket and the Guard\'s Go, no Editor and no reason (never an exemption)',
+    $rb['undone_by'] === 'rollback' && $rb['undo_ticket'] === '489' && $rb['undo_role'] === 'privacy-guard' && $rb['confirmed_by'] === null && $rb['undo_why'] === null && strpos((string) $rb['undo_source'], 'Guard Go move 2790') === 0, $rb);
+$t('… a confirmed undo isn\'t touched by it (still its Editor\'s)', $pdo->query("SELECT confirmed_by FROM nation_held_points WHERE id = $hid")->fetchColumn() === 'Ed Itor');
+$t('… its line says search still shows none raw and the next write holds them again', strpos($rline, '#489') !== false && strpos($rline, 'Search still shows none') !== false && strpos($rline, 'holds each again') !== false, $rline);
+$t('… not undone for the guard or search (Nations::undone is false for a rollback row)', !Nations::undone($pdo, $s1, 35.75, -110.35));
+SearchIndex::indexListings($pdo, [$s1, $v]);
+$t('… search never re-shows a rolled-back raw point: it follows the pin rule', $si($s1) === [null, null] && $si($v) !== [35.73, -110.33], [$si($s1), $si($v)]);
+$t('… and the next machine write holds it again: the same row, held, the rollback\'s ticket kept', Nations::guardNow($pdo, $s1, 'ingest') !== null && $pt($s1) === [null, null] && $held($s1)['undone_at'] === null && $heldN($s1) === 1
+    && $pdo->query("SELECT undo_ticket FROM nation_held_points WHERE entity_id = $s1")->fetchColumn() === '489', [$pt($s1), $held($s1)]);
+$pdo->exec('UPDATE nation_held_points SET undone_at = NULL, undone_by = NULL, undo_ticket = NULL, undo_role = NULL, undo_why = NULL, confirmed_by = NULL, undo_source = NULL');   // the test's own reset: held again for what follows
 foreach ([$s1, $s2, $v, $u] as $hid) Nations::guardNow($pdo, $hid, Nations::WALK);
 SearchIndex::indexListings($pdo, [$s1, $s2]);
 $t('… (reset for the test: held again, the same row, no new row)', $pt($s1) === [null, null] && $held($s1)['undone_at'] === null && $heldN($s1) === 1);
