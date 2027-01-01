@@ -29072,6 +29072,16 @@
    "evidence": "Confirmed from the packet and decisions/0184 \u00a71 (line 65-66): channel System, category Alert (a failure the site found in itself), area config/releases (Batch/release-job lane; the named files tools/batch/release_job.py). Priority 3 (Due): a build job failed twice, no live-site harm, no data or money at risk, so not Critical/Urgent; Critical is only on evidence. Tier 1 kept: code-set tier 1-4 per 0184 line 66, a machinery fix with no high-risk area; raised only on escalation. Done-when still empty: to be set after task #1717 reads the alert.",
    "actions": [],
    "session": "st-1718-270101032206"
+  },
+  {
+   "n": 2189,
+   "task": 1717,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Task #1693's two Batch answers (research/ai-results/site-build-rel-st1693-270101010014 and -270101011523, each stop_reason end_turn, 205 and 220 output tokens) were both a one-line 'CANNOT: app/lib/TaskCall.php is not given ... and .github/workflows/pm-task.yml ... send them in full, plus tools/deciding-pm-tests/r6h_2067_db.php, and confirm the ticket id (prompt says 2161, plans say ticket 11)'. The release job's own system prompt (tools/batch/release_job.py) told the model to answer with that line when it lacks sources. The site's ReleaseJob::parse then threw 'the answer has no FILE or RELEASE blocks' because the code live at 01:19 UTC had no CANNOT handling, so the job was re-sent unchanged and failed again. Two causes: (1) the job packet for #1693 left out TaskCall.php, pm-task.yml and the test model, and gave a ticket id that conflicts with the plans (2161 vs 11); (2) ReleaseJob did not treat CANNOT as a hand-off. (2) is already fixed in main by commit 555b48588 (ticket #2263, ReleaseJob::cannot and send), which was made after the failure. I ran tools/releases-tests/test_release_job_cannot.php against $SITE_APP: 6 of 6 ok, including 'line is not the parse failure'. What is left is (1): re-run #1693 with those three files in its packet and the ticket id settled. The category Alert and area config/releases fit; tier 1 and priority 3 are left for task #1718. The duplicate candidates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are for the ADR/duplicate task #1716.",
+   "actions": [],
+   "session": "st-1717-270101032142"
   }
  ]
 }
