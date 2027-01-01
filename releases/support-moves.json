@@ -40457,6 +40457,21 @@
    "evidence": "Not runnable yet: the task says re-run once the fix ships. The fix is task #2568 (release_job.py refusing an empty files list), and it has not shipped. On current main, tools/batch/test_release_job_files.py does not exist, and tools/batch/release_job.py:40 still has --files nargs='*' default=[] with no refusal. Task #2568's build job rel-st2568-270101085725 ended No-go at 08:59 UTC (CANNOT: the fix needs tools/batch/release_job.py and SupportRun::toBuildJob, neither of which was given to it). Its retry rel-st2568-270101085906 was still running when I checked. A re-run of #1652 now would run against the unfixed tool and could fail the same way. Re-run task #2569 after #2568 is live and its test passes.",
    "actions": [],
    "session": "st-2569-270101085729"
+  },
+  {
+   "n": 3047,
+   "task": 2570,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and ls tools/batch. Confirmed: job() and --files (nargs='*', default=[]) accept an empty files list, so the job carries only the system prompt and the model can only answer CANNOT. The Done-when set by #2559 stands. PLAN. (1) tools/batch/release_job.py: job() raises ValueError('a release job needs its source files') when files is empty or all blank; --files becomes nargs='+', required=True; the rest stays byte-identical. (2) New tools/batch/test_release_job_files.py (python3 tools/batch/test_release_job_files.py, PASS/FAIL lines, exit 1 on fail): job(1,'x','p',[]) and job(1,'x','p',['']) raise; job(1,'x','p',['app/lib/GaugeTasks.php']) returns files, SYSTEM, id and ticket unchanged; it fails on the old code. Existing tools/batch/test_batch_*.py and test_ticket_200_evidence.py must still pass. (3) Site caller, app/lib/SupportRun.php (toBuildJob) and app/lib/ReleaseJob.php send(): an empty files list opens a session-build task and a SupportIntake::receive('system', ...) event, not a batch job. These app files are not in this packet (stubs only), so the builder must be given them. (4) Re-run task #1652 (#2569) with --files app/lib/GaugeTasks.php app/lib/SupportRun.php app/lib/SupportQueue.php after the fix ships. WARNING: build task #2568 hit the same fault. Its first batch answered CANNOT because release_job.py and SupportRun.php were not given, and its retry is running the same way. Run #2568 as a session build with tools/batch/release_job.py, tools/batch/test_batch_blank.py, app/lib/SupportRun.php and app/lib/ReleaseJob.php given as sources. Scope is three files plus the test, Tier I, no money or member data.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: release_job.py refuses an empty files list (job() raises, --files required), new test test_release_job_files.py, site caller SupportRun::toBuildJob routes an empty list to a session build, then #1652 is re-run with its three files. Build #2568 has the same fault (no source files given): it needs a session build with release_job.py, SupportRun.php and ReleaseJob.php given."
+    }
+   ],
+   "session": "st-2570-270101085700"
   }
  ]
 }
