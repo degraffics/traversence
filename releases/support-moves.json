@@ -34825,6 +34825,29 @@
    "run": "53101873700",
    "evidence": "Actions run 53101873700 started (call st-2247-270101063940)",
    "session": "st-2247-270101063940"
+  },
+  {
+   "n": 2632,
+   "task": 2247,
+   "ticket": 264,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Checked site/app/lib/SupportRun.php sendBuildJob (lines ~1239-1285) and the packet. Cause of the second CANNOT (call rel-st2246-270101064004, again rel-st2246-270101064208): re-running with the files named in the task text cannot work. (1) sendBuildJob takes live files only from paths found in the Done tasks' evidence (and handoffs/ plans they name), never from the task's own text, and has no --files. (2) It gives files in order up to a 150000-byte total and then writes '(<path> is not given: the job is at its size limit)'. app/lib/SupportQueue.php is 273857 bytes and SupportRun.php 305610, so SupportQueue.php is never given whole, whatever is named; the job then answers the prescribed one-line CANNOT (the batch for #2246 said: the reader needs SupportQueue.php, not given, and the comms_mail/comms_route schema). release_job.py, ReleaseJob and the Batch lane are not at fault; the re-run as planned in #2237 is therefore the wrong fix. Fix by file and function: (a) site/app/lib/SupportRun.php::sendBuildJob: when a named file is over the remaining budget, give an outline instead of 'not given': the file's header comment plus every function signature with its doc line and line number (public static methods), and let a plan name a slice as path#Class::method or path:start-end so the job gets those function bodies whole (a file over the limit is sliced, never dropped); also scan the build task's own text for paths, and add site/app/lib/CommsSetup.php (it holds the comms_mail/comms_route DDL) when the task names comms_mail or comms_route. (b) Keep the total under 150000 and keep the privacy rule (staff-visible tickets only). (c) No change to release_job.py, ReleaseJob or BatchRun. (d) Then re-run task #1034 on TRV-20261218-00007 once its evidence names SupportQueue.php#SupportQueue::ticket (lookup), SupportQueue::apply/line (filing), Scheduler.php's JOBS/AUTO entry and CommsSetup.php; split the reader into two releases (first: inbound filing by ticket number, idempotent on Message-ID, unmatched held; second: the Scheduler job for the support@ read) if it does not fit. Tests that prove it: tools/support-step5-tests/build_job_retry.php and build_job_finish.php (job sent, retried once, failure opens one machinery ticket), tools/support-step5-tests/no_dead_ends.php (system prompt kept in step), tools/releases-tests/test_release_job_cannot.php (CANNOT still hands off), tools/release-tests/test_release_job.php, plus a new test in tools/support-step5-tests/ that builds the packet for a ticket naming SupportQueue.php and asserts the prompt holds the outline and the named function body, carries CommsSetup.php, and stays under 150000 bytes. I did not run them here: this step writes the plan only. Task #2246's retry is still running and may end CANNOT again; it is withdrawn if so.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportRun::sendBuildJob gives an outline (signatures with doc lines) or a named slice of any file over the 150000-byte budget instead of dropping it, reads paths from the build task text, and a new test in tools/support-step5-tests/ plus build_job_retry.php, build_job_finish.php, no_dead_ends.php and tools/releases-tests/test_release_job_cannot.php PASS; then task #1034 on TRV-20261218-00007 is re-run and its build job returns a release instead of CANNOT.",
+     "cite": "task #2247 plan: SupportRun::sendBuildJob 150000-byte cap vs SupportQueue.php 273857 bytes; CANNOT on rel-st2246-270101064004"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix SupportRun::sendBuildJob (site/app/lib/SupportRun.php): an oversized named file is given as an outline plus named slices (path#Class::method), task-text paths are read, CommsSetup.php carried for comms_mail/comms_route; add a test in tools/support-step5-tests/ and run build_job_retry.php, build_job_finish.php, no_dead_ends.php, test_release_job_cannot.php",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2247-270101063940"
   }
  ]
 }
