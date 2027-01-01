@@ -37781,6 +37781,22 @@
     }
    ],
    "session": "st-2456-270101080020"
+  },
+  {
+   "n": 2852,
+   "task": 2384,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and the five 'possible duplicates' (00139, 00146, 00148, 20261226-00003, -00017) in releases/support-moves.json: each is a machinery ticket for a different ticket's task (#725, #808, #819/#839/#874), so none is this one and a merge would lose the cause. The duplicate check is a similarity match on 'build job ended with no release'. The ADR check is Go (open, 0184 only, nothing new set). Task #1486's result read the batch answer: it was a CANNOT, not blank or an error. Task #1302's packet is mismatched: the task text says 'crawler assigns only Open hubs', the files given were support-console.php and api/support.php, and the model asked for SupportQueue, SupportRun, SupportIntake, UniversalSearch or the crawler source. A plain resend gives the same CANNOT.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: the packet for task #1302 (TRV-20261225-00119) does not match its task line, so the build job returns CANNOT and no release. Fix: correct the task text or its named files on TRV-20261225-00119, then re-run it from its ticket. Not a duplicate of the five listed tickets (different tasks, different packets). Tool code is not at fault."
+    }
+   ],
+   "session": "st-2384-270101080051"
   }
  ]
 }
