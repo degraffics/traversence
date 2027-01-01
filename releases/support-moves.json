@@ -41257,6 +41257,32 @@
    "run": "53118070304",
    "evidence": "Actions run 53118070304 started (call st-2605-270101091556)",
    "session": "st-2605-270101091556"
+  },
+  {
+   "n": 3105,
+   "task": 2603,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Task #1724 found the cause: both batch jobs (rel-st1703-270101005712, -270101011015) ended normally but answered CANNOT under release_job.py's rule, because the task #1703 packet gave only SupportIntake.php and not SupportQueue.php, releases/support-intake-map.json, GaugeTasks.php (control_gauge_tasks schema) or scripts/support_tick.php. The batch lane and release_job.py work as designed; the code-side re-send repeats the same input, so it fails the same way. No code change is needed. The ADR check is open (0184 is only a topic match). The five duplicate candidates are unconfirmed as the same failure. Decided within Tier II: re-run task #1703 on TRV-20261219-00005 with those files named.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause: task #1703 packet did not name the files the change needs (SupportQueue.php, releases/support-intake-map.json, GaugeTasks.php, scripts/support_tick.php), so the batch model correctly answered CANNOT. release_job.py and ReleaseJob are not at fault; no code change. Fix: re-run task #1703 on TRV-20261219-00005 with those files named, or scope it to SupportIntake.php plus the map.",
+     "cite": "task #1724 result; tools/batch/release_job.py system prompt (CANNOT rule)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1703 on TRV-20261219-00005 is re-run with the needed files named in its packet, and its release is built and sent; or its change is scoped to the files given.",
+     "cite": "task #1724 result"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier II): the build job failed because its packet lacked the files the change needs, so the model answered CANNOT twice. The lane and release_job.py are fine. Re-run task #1703 on TRV-20261219-00005 with SupportQueue.php, releases/support-intake-map.json, GaugeTasks.php and scripts/support_tick.php named."
+    }
+   ],
+   "session": "st-2603-270101091555"
   }
  ]
 }
