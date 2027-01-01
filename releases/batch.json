@@ -214,6 +214,12 @@
    "at": "2026-12-25T07:15:23Z",
    "subject": "Decision (nothing changes on the site yet): should a brief to you ever close by time?",
    "body": "Decision (nothing changes on the site yet): Suggest a change to 0184 §2: a Decision Brief to the Founder never closes by time. It is reminded at 2 days, then weekly, while it stays Pending · Requester reply (Jason), until you answer or withdraw it. Today an unanswered brief is closed with a note at 7 days (0184 §2; claude-docs/support-queue-actions.md, the Decision Brief's On failure: https://github.com/degraffics/traversence/blob/main/claude-docs/support-queue-actions.md). That close never counts as approval and can be reopened, but it would quietly drop a decision of yours. The CTO ruled this change is yours (Tier V). Yes makes it a small follow-up to Work #2445; No keeps the 7-day close. No rush."
+  },
+  {
+   "id": "sm-trigger-repoint-2027-01-01",
+   "at": "2027-01-01T16:20:00Z",
+   "subject": "Action (nothing changes on the site): the hourly check-in still wakes the old session manager",
+   "body": "The session manager handed off at 16:05 UTC to session_01CXLi5iqgViD1CokVVAX3SF, but the hourly scheduled task can't be re-pointed from a session (its prompt and target are owner-only). It still fires into the old session_01CXLi5i9BvotZMgLbweXvpN. Please open https://claude.ai/code/routines/trig_01J1tm3sdp7gKyikRiuKVUUb and set its session to session_01CXLi5iqgViD1CokVVAX3SF (the new manager's session: https://claude.ai/code/session_01CXLi5iqgViD1CokVVAX3SF). Until then the work goes on; only the hourly wake reaches the old session. Recorded on ticket 407 (move 3871): https://traversence.com/admin/dashboard/support/407"
   }
  ]
 }

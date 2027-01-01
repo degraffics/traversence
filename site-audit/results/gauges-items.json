@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T19:35:18Z",
+ "generated_at": "2027-01-01T16:08:58Z",
  "version": 2,
  "generated_by": "tools/page-audit/gauges.py",
  "note": "Each gauge's detail for its drawer (ControlGauges::detail): read when the drawer opens.",
@@ -128,7 +128,7 @@
    "name": "The rendered check: each page in a real browser",
    "status": "built",
    "result": "per page",
-   "latest": "run 2026-12-18 09:57 UTC",
+   "latest": "run 2027-01-01 10:19 UTC",
    "target": "every page answers, with no console error, no failed request, no sideways scroll at 390 and card edges at 3px, as each account; the accessibility basics at WCAG 2.2 AA",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/rendered.md"
   },
@@ -136,7 +136,7 @@
    "name": "The paths check: what a visitor comes to do, end to end",
    "status": "built",
    "result": "per path",
-   "latest": "run 2026-12-18 10:04 UTC",
+   "latest": "run 2027-01-01 10:26 UTC",
    "target": "every path reaches its goal: 3 taps or fewer from home to a place to eat and to a town's guide, 5 or fewer for the rest",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/paths.md"
   },
@@ -144,7 +144,7 @@
    "name": "The search probe and its scorecard",
    "status": "built",
    "result": "fail",
-   "latest": "85 of 106 cases pass (2026-12-18 11:05 UTC)",
+   "latest": "85 of 106 cases pass (2027-01-01 10:54 UTC)",
    "target": "every probe case passes; typing suggestions answer within 300 ms",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/search-scorecard.md"
   },
@@ -152,7 +152,7 @@
    "name": "The layout probe: what a phone shows at the top of a page",
    "status": "built",
    "result": "pass",
-   "latest": "no gap above the hero on 3 pages (2026-12-18 11:05 UTC)",
+   "latest": "no gap above the hero on 3 pages (2027-01-01 10:54 UTC)",
    "target": "no gap between the top bar and the hero; nothing drawn over a card's action icons",
    "evidence": "https://github.com/degraffics/traversence/blob/main/site-audit/layout-probe.md"
   },
@@ -176,41 +176,41 @@
    "name": "Each tool and endpoint, used by every type of account",
    "status": "built",
    "result": "per item",
-   "latest": "3 no check, 703 pass, 334 partial (2026-12-18 10:26 UTC)",
+   "latest": "3 no check, 703 pass, 395 partial (2027-01-01 10:48 UTC)",
    "target": "every tool does what site-audit/tools.md says, for every account that may use it, and is refused with the reason for every account that may not",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/50264466642"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320"
   },
   "LOAD": {
    "name": "Load time for every page against a target",
    "status": "built",
    "result": "per item",
-   "latest": "255 fail, 121 pass (2026-12-18 17:40 UTC)",
+   "latest": "122 pass, 258 fail (2027-01-01 11:20 UTC)",
    "target": "Core Web Vitals \"good\": LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms, each at the 75th percentile",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/50351710412"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320"
   },
   "PHOTOS-SHOWN": {
    "name": "Every photo on a page shown",
    "status": "built",
    "result": "per item",
-   "latest": "364 pass (2026-12-18 11:01 UTC)",
+   "latest": "368 pass (2027-01-01 11:20 UTC)",
    "target": "every image on the page loaded and drawn (decoded, wider than 0) and with a text alternative",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/50264466642"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320"
   },
   "BRAND": {
    "name": "The brand and design standards on every page",
    "status": "built",
    "result": "per item",
-   "latest": "185 fail, 181 partial (2026-12-18 11:01 UTC)",
+   "latest": "187 fail, 183 partial (2027-01-01 11:20 UTC)",
    "target": "the readable standards of brand.md met: its tokens, one header per view, filters as one dropdown, card anatomy, icons; text contrast at least 4.5:1, focus visible",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/50264466642"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320"
   },
   "AUDIT": {
    "name": "The audit's own load: what each run asks of the site",
    "status": "built",
    "result": "per item",
-   "latest": "5 pass, 2 fail (2026-12-18 17:40 UTC)",
+   "latest": "4 pass, 3 fail (2027-01-01 11:20 UTC)",
    "target": "a light run asks at most about 20 requests, one at a time with a 1 s gap; the probe pages' response times stay within 20% of their 7-day median, or the next run backs off",
-   "evidence": "https://github.com/degraffics/traversence/actions/runs/50351710412"
+   "evidence": "https://github.com/degraffics/traversence/actions/runs/53121361320"
   }
  },
  "results_read": [
@@ -321,7 +321,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open finding: f-c9499ea13e: A surprise: the page jumps as it loads (layout shift 0.34)",
+     "review": "open finding: f-c9499ea13e: A surprise: the page jumps as it loads (layout shift 0.27)",
      "route": "/hub/",
      "source": "site-audit/pages.md:21; in the mirror (Sync e229587, 22:55 UTC Nov 21); pages.md says \"Live, placeholder\"; release #171 (live 2026-11-19)"
     },
@@ -652,6 +652,7 @@
      "met": [
       "decided",
       "built",
+      "reviewed",
       "live"
      ],
      "checks": [
@@ -665,7 +666,7 @@
       ],
       [
        "LOAD",
-       "pass"
+       "no check"
       ],
       [
        "PHOTOS",
@@ -673,11 +674,11 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "pass"
+       "no check"
       ],
       [
        "BRAND",
-       "fail"
+       "partial"
       ],
       [
        "TOOLS",
@@ -685,11 +686,13 @@
       ]
      ],
      "no_check": [
+      "LOAD",
       "PHOTOS",
+      "PHOTOS-SHOWN",
       "TOOLS"
      ],
-     "review": "open issue: BRAND fails",
-     "route": "/user/experiences/",
+     "review": "no open issue",
+     "route": "/user/profile.php?id=&tab=videos",
      "source": "site-audit/pages.md:92; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -806,6 +809,7 @@
      "met": [
       "decided",
       "built",
+      "reviewed",
       "live"
      ],
      "checks": [
@@ -819,7 +823,7 @@
       ],
       [
        "LOAD",
-       "fail"
+       "pass"
       ],
       [
        "PHOTOS",
@@ -842,7 +846,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open issue: LOAD fails",
+     "review": "no open issue",
      "route": "/journeys/",
      "source": "site-audit/pages.md:30; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
@@ -1284,7 +1288,7 @@
      "checks": [],
      "no_check": [],
      "review": "",
-     "route": "/",
+     "route": null,
      "source": "decisions/0013; site-audit/pages.md:269 (Coming)"
     },
     {
@@ -1377,7 +1381,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/ai/",
+     "route": "/terms.php",
      "source": "site-audit/pages.md:45; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     }
    ],
@@ -1621,6 +1625,108 @@
      "met": [
       "decided",
       "built",
+      "reviewed",
+      "live"
+     ],
+     "checks": [
+      [
+       "R01–R15",
+       "pass"
+      ],
+      [
+       "RENDER",
+       "pass"
+      ],
+      [
+       "LOAD",
+       "pass"
+      ],
+      [
+       "PHOTOS",
+       "no check"
+      ],
+      [
+       "PHOTOS-SHOWN",
+       "pass"
+      ],
+      [
+       "BRAND",
+       "partial"
+      ],
+      [
+       "TOOLS",
+       "no check"
+      ]
+     ],
+     "no_check": [
+      "PHOTOS",
+      "TOOLS"
+     ],
+     "review": "no open issue",
+     "route": "/claim.php",
+     "source": "site-audit/pages.md:39; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #215 (live 2026-11-19); decisions/0070"
+    },
+    {
+     "name": "Verify a listing from its link",
+     "kind": "page",
+     "status": "live",
+     "phase": "p1",
+     "weight": 1,
+     "met": [
+      "decided",
+      "built",
+      "reviewed",
+      "live"
+     ],
+     "checks": [
+      [
+       "R01–R15",
+       "pass"
+      ],
+      [
+       "RENDER",
+       "pass"
+      ],
+      [
+       "LOAD",
+       "no check"
+      ],
+      [
+       "PHOTOS",
+       "no check"
+      ],
+      [
+       "PHOTOS-SHOWN",
+       "no check"
+      ],
+      [
+       "BRAND",
+       "partial"
+      ],
+      [
+       "TOOLS",
+       "no check"
+      ]
+     ],
+     "no_check": [
+      "LOAD",
+      "PHOTOS",
+      "PHOTOS-SHOWN",
+      "TOOLS"
+     ],
+     "review": "no open issue",
+     "route": "/takedown.php",
+     "source": "site-audit/pages.md:70; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
+    },
+    {
+     "name": "The business portal: claims, plan, the listing editor (listing side)",
+     "kind": "page",
+     "status": "live",
+     "phase": "p1",
+     "weight": 1,
+     "met": [
+      "decided",
+      "built",
       "live"
      ],
      "checks": [
@@ -1658,105 +1764,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/claim.php",
-     "source": "site-audit/pages.md:39; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #215 (live 2026-11-19); decisions/0070"
-    },
-    {
-     "name": "Verify a listing from its link",
-     "kind": "page",
-     "status": "live",
-     "phase": "p1",
-     "weight": 1,
-     "met": [
-      "decided",
-      "built",
-      "live"
-     ],
-     "checks": [
-      [
-       "R01–R15",
-       "pass"
-      ],
-      [
-       "RENDER",
-       "pass"
-      ],
-      [
-       "LOAD",
-       "fail"
-      ],
-      [
-       "PHOTOS",
-       "no check"
-      ],
-      [
-       "PHOTOS-SHOWN",
-       "pass"
-      ],
-      [
-       "BRAND",
-       "fail"
-      ],
-      [
-       "TOOLS",
-       "no check"
-      ]
-     ],
-     "no_check": [
-      "PHOTOS",
-      "TOOLS"
-     ],
-     "review": "open issue: LOAD, BRAND fails",
-     "route": "/verify-listing.php",
-     "source": "site-audit/pages.md:70; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
-    },
-    {
-     "name": "The business portal: claims, plan, the listing editor (listing side)",
-     "kind": "page",
-     "status": "live",
-     "phase": "p1",
-     "weight": 1,
-     "met": [
-      "decided",
-      "built",
-      "live"
-     ],
-     "checks": [
-      [
-       "R01–R15",
-       "pass"
-      ],
-      [
-       "RENDER",
-       "pass"
-      ],
-      [
-       "LOAD",
-       "fail"
-      ],
-      [
-       "PHOTOS",
-       "no check"
-      ],
-      [
-       "PHOTOS-SHOWN",
-       "pass"
-      ],
-      [
-       "BRAND",
-       "partial"
-      ],
-      [
-       "TOOLS",
-       "no check"
-      ]
-     ],
-     "no_check": [
-      "PHOTOS",
-      "TOOLS"
-     ],
-     "review": "open issue: LOAD fails",
-     "route": "/dashboard.php",
+     "route": "/user/journeys/",
      "source": "site-audit/pages.md:93; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0070, 0115"
     },
     {
@@ -1822,7 +1830,7 @@
       "TOOLS"
      ],
      "review": "open issue: PATHS fails",
-     "route": "/push-sw.js",
+     "route": "/api/comment-act.php",
      "source": "/listing/api/update-metadata (site-audit/pages.md:222)"
     },
     {
@@ -1834,6 +1842,7 @@
      "met": [
       "decided",
       "built",
+      "reviewed",
       "live"
      ],
      "checks": [
@@ -1859,7 +1868,7 @@
       ],
       [
        "BRAND",
-       "fail"
+       "partial"
       ],
       [
        "TOOLS",
@@ -1871,8 +1880,8 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open issue: BRAND fails",
-     "route": "/listing/confirm.php",
+     "review": "no open issue",
+     "route": "/listing/businessportal.php",
      "source": "site-audit/pages.md:114; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0172; release #135 (live 2026-11-18) (comms-all)"
     },
     {
@@ -1905,7 +1914,7 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "pass"
+       "no check"
       ],
       [
        "BRAND",
@@ -1919,10 +1928,11 @@
      "no_check": [
       "RENDER",
       "PHOTOS",
+      "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/listing/requests.php",
+     "route": "/listing/confirm-referral.php",
      "source": "site-audit/pages.md:115; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0172; release #135 (live 2026-11-18)"
     },
     {
@@ -1954,7 +1964,7 @@
       "TOOLS"
      ],
      "review": "open issue: PATHS fails",
-     "route": "/api/journeys.php",
+     "route": "/api/engage.php",
      "source": "/api/guest-inquiry.php (site-audit/pages.md:211); decisions/0052, 0172"
     },
     {
@@ -2078,7 +2088,7 @@
       "TOOLS"
      ],
      "review": "open issue: SEARCH fails",
-     "route": "/api/search.php",
+     "route": "/api/release-bar.php",
      "source": "/api/search_listings.php, /api/categories.php (site-audit/pages.md:199); decisions/0060 Phases A and B built"
     },
     {
@@ -2168,7 +2178,7 @@
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/api/nearby_hubs.php",
+     "route": "/api/place.php",
      "source": "/api/open-places.php (site-audit/pages.md:206); decisions/0065"
     },
     {
@@ -2219,7 +2229,7 @@
       "TOOLS"
      ],
      "review": "open issue: PATHS, SEARCH fails",
-     "route": "/api/staging-updates.php",
+     "route": "/api/stg-bar.php",
      "source": "/api/search.php (site-audit/pages.md:198)"
     }
    ],
@@ -2686,7 +2696,7 @@
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/api/tags.php",
+     "route": "/api/nearby_hubs.php",
      "source": "/api/engage.php (site-audit/pages.md:208); decisions/0058"
     },
     {
@@ -2949,7 +2959,7 @@
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/market/view.php",
+     "route": "/market/ticket.php",
      "source": "site-audit/pages.md:58; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3002,7 +3012,7 @@
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/market/item.php",
+     "route": "/market/download.php",
      "source": "site-audit/pages.md:54; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3028,7 +3038,7 @@
       ],
       [
        "LOAD",
-       "pass"
+       "no check"
       ],
       [
        "PHOTOS",
@@ -3036,7 +3046,7 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "pass"
+       "no check"
       ],
       [
        "BRAND",
@@ -3048,11 +3058,13 @@
       ]
      ],
      "no_check": [
+      "LOAD",
       "PHOTOS",
+      "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/market/cart.php",
+     "route": "/gallery/m.php",
      "source": "site-audit/pages.md:52; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3105,11 +3117,63 @@
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/market/order.php",
+     "route": "/market/item.php",
      "source": "site-audit/pages.md:55; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
      "name": "The Marketplace rules",
+     "kind": "page",
+     "status": "live",
+     "phase": "p1",
+     "weight": 1,
+     "met": [
+      "decided",
+      "built",
+      "reviewed",
+      "live"
+     ],
+     "checks": [
+      [
+       "R01–R15",
+       "pass"
+      ],
+      [
+       "RENDER",
+       "pass"
+      ],
+      [
+       "LOAD",
+       "no check"
+      ],
+      [
+       "PHOTOS",
+       "no check"
+      ],
+      [
+       "PHOTOS-SHOWN",
+       "no check"
+      ],
+      [
+       "BRAND",
+       "partial"
+      ],
+      [
+       "TOOLS",
+       "no check"
+      ]
+     ],
+     "no_check": [
+      "LOAD",
+      "PHOTOS",
+      "PHOTOS-SHOWN",
+      "TOOLS"
+     ],
+     "review": "no open issue",
+     "route": "/market/order.php",
+     "source": "site-audit/pages.md:56; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
+    },
+    {
+     "name": "A ticket bought on the Marketplace",
      "kind": "page",
      "status": "live",
      "phase": "p1",
@@ -3126,7 +3190,8 @@
       ],
       [
        "RENDER",
-       "pass"
+       "fail",
+       "f-2b9518ed8c"
       ],
       [
        "LOAD",
@@ -3153,60 +3218,8 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open issue: BRAND fails",
+     "review": "open issue: RENDER, BRAND fails",
      "route": "/market/rules.php",
-     "source": "site-audit/pages.md:56; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
-    },
-    {
-     "name": "A ticket bought on the Marketplace",
-     "kind": "page",
-     "status": "live",
-     "phase": "p1",
-     "weight": 1,
-     "met": [
-      "decided",
-      "built",
-      "live"
-     ],
-     "checks": [
-      [
-       "R01–R15",
-       "pass"
-      ],
-      [
-       "RENDER",
-       "fail",
-       "f-b804d7e15c"
-      ],
-      [
-       "LOAD",
-       "no check"
-      ],
-      [
-       "PHOTOS",
-       "no check"
-      ],
-      [
-       "PHOTOS-SHOWN",
-       "no check"
-      ],
-      [
-       "BRAND",
-       "partial"
-      ],
-      [
-       "TOOLS",
-       "no check"
-      ]
-     ],
-     "no_check": [
-      "LOAD",
-      "PHOTOS",
-      "PHOTOS-SHOWN",
-      "TOOLS"
-     ],
-     "review": "open issue: RENDER fails",
-     "route": "/market/ticket.php",
      "source": "site-audit/pages.md:57; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3228,11 +3241,11 @@
       [
        "RENDER",
        "fail",
-       "f-6c27af96ba"
+       "f-9219ecdb79"
       ],
       [
        "LOAD",
-       "no check"
+       "pass"
       ],
       [
        "PHOTOS",
@@ -3240,7 +3253,7 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "no check"
+       "pass"
       ],
       [
        "BRAND",
@@ -3252,13 +3265,11 @@
       ]
      ],
      "no_check": [
-      "LOAD",
       "PHOTOS",
-      "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "open issue: RENDER fails",
-     "route": "/market/download.php",
+     "route": "/market/cart.php",
      "source": "site-audit/pages.md:53; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3307,7 +3318,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/user/market/",
+     "route": "/user/delete-account.php",
      "source": "site-audit/pages.md:97; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3356,7 +3367,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/user/orders.php",
+     "route": "/user/market/",
      "source": "site-audit/pages.md:99; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3660,6 +3671,7 @@
      "met": [
       "decided",
       "built",
+      "reviewed",
       "live"
      ],
      "checks": [
@@ -3673,7 +3685,7 @@
       ],
       [
        "LOAD",
-       "pass"
+       "no check"
       ],
       [
        "PHOTOS",
@@ -3681,11 +3693,11 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "pass"
+       "no check"
       ],
       [
        "BRAND",
-       "fail"
+       "partial"
       ],
       [
        "TOOLS",
@@ -3693,11 +3705,13 @@
       ]
      ],
      "no_check": [
+      "LOAD",
       "PHOTOS",
+      "PHOTOS-SHOWN",
       "TOOLS"
      ],
-     "review": "open issue: BRAND fails",
-     "route": "/shop/",
+     "review": "no open issue",
+     "route": "/wo.php",
      "source": "site-audit/pages.md:42; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0154:116, 143 Built"
     },
     {
@@ -3723,7 +3737,7 @@
       ],
       [
        "LOAD",
-       "pass"
+       "no check"
       ],
       [
        "PHOTOS",
@@ -3731,7 +3745,7 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "pass"
+       "no check"
       ],
       [
        "BRAND",
@@ -3743,11 +3757,13 @@
       ]
      ],
      "no_check": [
+      "LOAD",
       "PHOTOS",
+      "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/plans.php",
+     "route": "/pages/view.php",
      "source": "site-audit/pages.md:62; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3773,6 +3789,57 @@
       ],
       [
        "LOAD",
+       "pass"
+      ],
+      [
+       "PHOTOS",
+       "no check"
+      ],
+      [
+       "PHOTOS-SHOWN",
+       "pass"
+      ],
+      [
+       "BRAND",
+       "partial"
+      ],
+      [
+       "TOOLS",
+       "no check"
+      ]
+     ],
+     "no_check": [
+      "RENDER",
+      "PHOTOS",
+      "TOOLS"
+     ],
+     "review": "no open issue",
+     "route": "/plans.php",
+     "source": "site-audit/pages.md:63; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
+    },
+    {
+     "name": "GO Codes and QR codes (0094–0096)",
+     "kind": "page",
+     "status": "live",
+     "phase": "p1",
+     "weight": 1,
+     "met": [
+      "decided",
+      "built",
+      "reviewed",
+      "live"
+     ],
+     "checks": [
+      [
+       "R01–R15",
+       "pass"
+      ],
+      [
+       "RENDER",
+       "pass"
+      ],
+      [
+       "LOAD",
        "no check"
       ],
       [
@@ -3793,63 +3860,13 @@
       ]
      ],
      "no_check": [
-      "RENDER",
       "LOAD",
       "PHOTOS",
       "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/promo.php",
-     "source": "site-audit/pages.md:63; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
-    },
-    {
-     "name": "GO Codes and QR codes (0094–0096)",
-     "kind": "page",
-     "status": "live",
-     "phase": "p1",
-     "weight": 1,
-     "met": [
-      "decided",
-      "built",
-      "live"
-     ],
-     "checks": [
-      [
-       "R01–R15",
-       "pass"
-      ],
-      [
-       "RENDER",
-       "pass"
-      ],
-      [
-       "LOAD",
-       "pass"
-      ],
-      [
-       "PHOTOS",
-       "no check"
-      ],
-      [
-       "PHOTOS-SHOWN",
-       "pass"
-      ],
-      [
-       "BRAND",
-       "fail"
-      ],
-      [
-       "TOOLS",
-       "no check"
-      ]
-     ],
-     "no_check": [
-      "PHOTOS",
-      "TOOLS"
-     ],
-     "review": "open issue: BRAND fails",
-     "route": "/qr/",
+     "route": "/q-file.php",
      "source": "site-audit/pages.md:65; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3898,7 +3915,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/qr/cart.php",
+     "route": "/qr/",
      "source": "site-audit/pages.md:66; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -3947,7 +3964,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/qr/manage.php",
+     "route": "/qr/cart.php",
      "source": "site-audit/pages.md:67; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -4210,7 +4227,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/shop/domains.php",
+     "route": "/shop/",
      "source": "site-audit/pages.md:43; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #71 (live 2026-11-17), release #76 (live 2026-11-17)"
     },
     {
@@ -4235,7 +4252,7 @@
       ],
       [
        "LOAD",
-       "fail"
+       "pass"
       ],
       [
        "PHOTOS",
@@ -4258,8 +4275,8 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open issue: LOAD, BRAND fails",
-     "route": "/user/domains/",
+     "review": "open issue: BRAND fails",
+     "route": "/user/accounts.php",
      "source": "site-audit/pages.md:96; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #71 (live 2026-11-17)"
     },
     {
@@ -4290,6 +4307,58 @@
    "list": [
     {
      "name": "A person's public profile (Posts tab)",
+     "kind": "page",
+     "status": "live",
+     "phase": "p1",
+     "weight": 1,
+     "met": [
+      "decided",
+      "built",
+      "reviewed",
+      "live"
+     ],
+     "checks": [
+      [
+       "R01–R15",
+       "pass"
+      ],
+      [
+       "RENDER",
+       "pass"
+      ],
+      [
+       "LOAD",
+       "no check"
+      ],
+      [
+       "PHOTOS",
+       "no check"
+      ],
+      [
+       "PHOTOS-SHOWN",
+       "no check"
+      ],
+      [
+       "BRAND",
+       "partial"
+      ],
+      [
+       "TOOLS",
+       "no check"
+      ]
+     ],
+     "no_check": [
+      "LOAD",
+      "PHOTOS",
+      "PHOTOS-SHOWN",
+      "TOOLS"
+     ],
+     "review": "no open issue",
+     "route": null,
+     "source": "site-audit/pages.md:88; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
+    },
+    {
+     "name": "The profile's Videos tab: the Channel and playlists (0153 §7)",
      "kind": "page",
      "status": "live",
      "phase": "p1",
@@ -4335,10 +4404,10 @@
      ],
      "review": "open issue: BRAND fails",
      "route": "/user/profile.php",
-     "source": "site-audit/pages.md:88; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
+     "source": "site-audit/pages.md:90; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0154:116 Built"
     },
     {
-     "name": "The profile's Videos tab: the Channel and playlists (0153 §7)",
+     "name": "The member Dashboard: Pulse, Address Book, links, saved searches, roles",
      "kind": "page",
      "status": "live",
      "phase": "p1",
@@ -4386,11 +4455,11 @@
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/user/profile.php?id=&tab=videos",
-     "source": "site-audit/pages.md:90; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0154:116 Built"
+     "route": null,
+     "source": "site-audit/pages.md:87; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #237 (live 2026-11-20)"
     },
     {
-     "name": "The member Dashboard: Pulse, Address Book, links, saved searches, roles",
+     "name": "The Gallery: your photos and files (0126)",
      "kind": "page",
      "status": "live",
      "phase": "p1",
@@ -4435,57 +4504,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/user/dashboard.php",
-     "source": "site-audit/pages.md:87; in the mirror (Sync e229587, 22:55 UTC Nov 21); release #237 (live 2026-11-20)"
-    },
-    {
-     "name": "The Gallery: your photos and files (0126)",
-     "kind": "page",
-     "status": "live",
-     "phase": "p1",
-     "weight": 1,
-     "met": [
-      "decided",
-      "built",
-      "reviewed",
-      "live"
-     ],
-     "checks": [
-      [
-       "R01–R15",
-       "pass"
-      ],
-      [
-       "RENDER",
-       "pass"
-      ],
-      [
-       "LOAD",
-       "pass"
-      ],
-      [
-       "PHOTOS",
-       "no check"
-      ],
-      [
-       "PHOTOS-SHOWN",
-       "pass"
-      ],
-      [
-       "BRAND",
-       "partial"
-      ],
-      [
-       "TOOLS",
-       "no check"
-      ]
-     ],
-     "no_check": [
-      "PHOTOS",
-      "TOOLS"
-     ],
-     "review": "no open issue",
-     "route": "/gallery/",
+     "route": "/data-deletion.php",
      "source": "site-audit/pages.md:47; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -4507,11 +4526,11 @@
       [
        "RENDER",
        "fail",
-       "f-ba1ddc132b"
+       "f-ced856aa2b"
       ],
       [
        "LOAD",
-       "no check"
+       "pass"
       ],
       [
        "PHOTOS",
@@ -4519,7 +4538,7 @@
       ],
       [
        "PHOTOS-SHOWN",
-       "no check"
+       "pass"
       ],
       [
        "BRAND",
@@ -4531,13 +4550,11 @@
       ]
      ],
      "no_check": [
-      "LOAD",
       "PHOTOS",
-      "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "open issue: RENDER fails",
-     "route": "/gallery/album.php",
+     "route": "/gallery/",
      "source": "site-audit/pages.md:48; in the mirror"
     },
     {
@@ -4573,7 +4590,7 @@
      ],
      "no_check": [],
      "review": "",
-     "route": "/terms.php",
+     "route": "/shop/domains.php",
      "source": "site-audit/pages.md:44 (placeholder \"to replace before launch\"); market360-build-briefs.md:169"
     },
     {
@@ -4621,7 +4638,7 @@
       "PHOTOS",
       "TOOLS"
      ],
-     "review": "open finding: f-5244888eb9: Dead end: searching \"Winslow, AZ\" offered no guide; f-1a7c49a7be: Dead end: searching \"places to stay in Springerville, AZ\" found nothing; f-fa4b26d6a3: Dead end: the search showed no places to eat near Show Low; f-4208b3d3f3: palette: /; f-ff3c438e4e: type: /; f-c93daeab66: Not accurate: \"We have no listings in …\" shows above 17 results for Winslow, AZ (decisions/0181 §1 gate 3); f-bbf46fb448: Not clear: the results don't say how many have known hours (P10); f-b8d53e3690: Slow: took 19.9 s to open",
+     "review": "open finding: f-5244888eb9: Dead end: searching \"Winslow, AZ\" offered no guide; f-6550b320ea: Dead end: searching \"Dana Point, CA\" offered no guide; f-fa4b26d6a3: Dead end: the search showed no places to eat near Show Low; f-4208b3d3f3: palette: /; f-ff3c438e4e: type: /; f-c93daeab66: Not accurate: \"We have no listings in …\" shows above 17 results for Winslow, AZ (decisions/0181 §1 gate 3); f-bbf46fb448: Not clear: the results don't say how many have known hours (P10)",
      "route": "/",
      "source": "site-audit/pages.md:17; in the mirror (Sync e229587, 22:55 UTC Nov 21); decisions/0138:95, 114 Built"
     },
@@ -4648,7 +4665,7 @@
       ],
       [
        "LOAD",
-       "pass"
+       "no check"
       ],
       [
        "PHOTOS",
@@ -4668,12 +4685,13 @@
       ]
      ],
      "no_check": [
+      "LOAD",
       "PHOTOS",
       "PHOTOS-SHOWN",
       "TOOLS"
      ],
      "review": "no open issue",
-     "route": "/login.php",
+     "route": null,
      "source": "site-audit/pages.md:78; in the mirror (Sync e229587, 22:55 UTC Nov 21)"
     },
     {
@@ -4739,7 +4757,7 @@
       "TOOLS"
      ],
      "review": "open issue: PATHS fails",
-     "route": "/login.php",
+     "route": null,
      "source": "site-audit/pages.md:78"
     },
     {
@@ -4888,7 +4906,7 @@
      "checks": [],
      "no_check": [],
      "review": "",
-     "route": "/guide/{slug}",
+     "route": "/{hub-slug}",
      "source": "site-audit/pages.md:272 (Coming); decisions/0026; nothing in the mirror"
     },
     {
@@ -4986,7 +5004,7 @@
       "TOOLS"
      ],
      "review": "open issue: BRAND fails",
-     "route": "/terms.php",
+     "route": "/shop/domains.php",
      "source": "site-audit/pages.md:44"
     }
    ],
@@ -6699,7 +6717,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open finding: f-1340741089: type: /admin/market/codes; f-2a23d816ed: folds: /admin/market/codes; f-7c2745dc2c: palette: /admin/market/codes; f-9f731b6d1d: contrast: /admin/market/codes",
+     "review": "open finding: f-1340741089: type: /admin/market/codes; f-2a23d816ed: folds: /admin/market/codes; f-7c2745dc2c: palette: /admin/market/codes; f-9f731b6d1d: contrast: /admin/market/codes; f-aca031b0f4: Cards not 3px from the screen edge at 390px: /admin/market/codes",
      "route": "/admin/market/codes",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):77 ($W)"
     },
@@ -8443,7 +8461,7 @@
       ],
       [
        "BRAND",
-       "partial"
+       "fail"
       ],
       [
        "TOOLS",
@@ -8453,7 +8471,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open finding: f-55d16cb955: palette: /admin/insights/crawler; f-70472db7fa: contrast: /admin/insights/crawler; f-7c90f9fb53: type: /admin/insights/crawler; f-ac3f7ff10a: folds: /admin/insights/crawler",
+     "review": "open finding: f-55d16cb955: palette: /admin/insights/crawler; f-70472db7fa: contrast: /admin/insights/crawler; f-7c90f9fb53: type: /admin/insights/crawler",
      "route": "/admin/insights/crawler",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):144 ($W)"
     },
@@ -9850,7 +9868,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open finding: f-156e0a1460: type: /admin/config/register; f-3326aec469: folds: /admin/config/register; f-360bd2b7bd: contrast: /admin/config/register; f-7e9535d42d: palette: /admin/config/register; f-b1c4d2dd7e: Cards not 3px from the screen edge at 390px: /admin/config/register",
+     "review": "open finding: f-1804de7881: The page doesn't open: /admin/config/register; f-156e0a1460: type: /admin/config/register; f-360bd2b7bd: contrast: /admin/config/register; f-7e9535d42d: palette: /admin/config/register",
      "route": "/admin/config/register",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):174 ($W)"
     },
@@ -9873,7 +9891,7 @@
       [
        "RENDER",
        "fail",
-       "f-97786667c0"
+       "f-6a47fbb0fc"
       ],
       [
        "LOAD",
@@ -9891,7 +9909,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open finding: f-97786667c0: Cards not 3px from the screen edge at 390px: /admin/config/costs; f-6a47fbb0fc: palette: /admin/config/costs; f-8807711a5b: type: /admin/config/costs; f-9c59e25406: folds: /admin/config/costs; f-9f6661a1e8: tables: /admin/config/costs; f-e4f54afd21: contrast: /admin/config/costs",
+     "review": "open finding: f-6a47fbb0fc: palette: /admin/config/costs; f-8807711a5b: type: /admin/config/costs; f-97786667c0: Cards not 3px from the screen edge at 390px: /admin/config/costs; f-9c59e25406: folds: /admin/config/costs; f-9f6661a1e8: tables: /admin/config/costs; f-e4f54afd21: contrast: /admin/config/costs",
      "route": "/admin/config/costs",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):175 ($W)"
     },
@@ -9914,7 +9932,7 @@
       [
        "RENDER",
        "fail",
-       "f-316f5c935f"
+       "f-0d8cc20260"
       ],
       [
        "LOAD",
@@ -9932,7 +9950,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open finding: f-316f5c935f: Cards not 3px from the screen edge at 390px: /admin/config/board; f-0d8cc20260: type: /admin/config/board; f-4b4db50c49: palette: /admin/config/board; f-67f8fd53c5: folds: /admin/config/board; f-9841d8c0e5: contrast: /admin/config/board",
+     "review": "open finding: f-0d8cc20260: type: /admin/config/board; f-316f5c935f: Cards not 3px from the screen edge at 390px: /admin/config/board; f-4b4db50c49: palette: /admin/config/board; f-67f8fd53c5: folds: /admin/config/board; f-9841d8c0e5: contrast: /admin/config/board",
      "route": "/admin/config/board",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):176 ($W)"
     },
@@ -10243,7 +10261,7 @@
       ],
       [
        "BRAND",
-       "partial"
+       "fail"
       ],
       [
        "TOOLS",
@@ -10373,7 +10391,7 @@
      "no_check": [
       "TOOLS"
      ],
-     "review": "open finding: f-2969da852b: palette: /admin/config/staging; f-50959b26f3: type: /admin/config/staging; f-5162439902: contrast: /admin/config/staging; f-94af18f24a: tables: /admin/config/staging; f-ec20e69bf8: folds: /admin/config/staging",
+     "review": "open finding: f-2969da852b: palette: /admin/config/staging; f-50959b26f3: type: /admin/config/staging; f-5162439902: contrast: /admin/config/staging; f-94af18f24a: tables: /admin/config/staging; f-ec20e69bf8: folds: /admin/config/staging; f-cf14240580: Sideways scroll at 390px: /admin/config/staging",
      "route": "/admin/config/staging",
      "source": "app/admin/manifests.php (mirror Sync e229587, 22:55 UTC Nov 21):187 ($W)"
     },
@@ -10633,7 +10651,7 @@
    "setup_why": {
     "probe": "the rendered check: every page as each kind of visitor, at 1280 and 390",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 18, 2:57 AM MST",
+    "check": "Less than optimal · Jan 1, 3:19 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "page answers (the rendered check: every page as each visitor, 1280 and 390)",
@@ -10686,7 +10704,7 @@
    "setup_why": {
     "probe": "the paths check: sign in, then sign out",
     "target": "both pass on every run",
-    "check": "Working · Dec 18, 3:04 AM MST",
+    "check": "Working · Jan 1, 3:26 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "sign-ins and sign-outs (the paths check)",
@@ -10739,7 +10757,7 @@
    "setup_why": {
     "probe": "the rendered check at 390 and the layout probe",
     "target": "no sideways scroll; 3px card edges (decisions/0058 §11)",
-    "check": "Less than optimal · Dec 18, 2:57 AM MST",
+    "check": "Less than optimal · Jan 1, 3:19 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "page views at 390 (the rendered check, the layout probe)",
@@ -10769,7 +10787,7 @@
    "setup_why": {
     "probe": "the search scorecard (decisions/0060 and the probe's cases)",
     "target": "target: set by Jason (the probe's own bar: every case passes)",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "search answers (the scorecard's 106 cases)",
@@ -10993,7 +11011,7 @@
    "setup_why": {
     "probe": "the paths check: a visitor's whole task, start to finish",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 18, 3:04 AM MST",
+    "check": "Less than optimal · Jan 1, 3:26 AM MST",
     "alarm": "its reading isn't from the alarms yet"
    },
    "records": "visitors' whole tasks (the paths check)",
@@ -11012,7 +11030,7 @@
    "setup_why": {
     "probe": "each copy's last load inside its cadence (the health report's status)",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "each copy's last load",
@@ -11344,7 +11362,7 @@
    "setup_why": {
     "probe": "workflows running, and records in and stored (the alarms snapshot)",
     "target": "every workflow on; records in every day",
-    "check": "Trip · Dec 18, 4:05 AM MST",
+    "check": "Trip · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "records in and stored (the alarms snapshot: 0 in 24 hours)",
@@ -11776,7 +11794,7 @@
    "setup_why": {
     "probe": "billing_tick, a critical job (payments)",
     "target": "runs on time",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "plan renewals (billing_tick)",
@@ -11845,7 +11863,7 @@
    "setup_why": {
     "probe": "spend against its monthly cap",
     "target": "$40.00 a month (ai_month_usd)",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "Claude's spend this month",
@@ -11952,7 +11970,7 @@
    "setup_why": {
     "probe": "checks against the monthly cap",
     "target": "1,000 checks a month",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "Google Places checks this month",
@@ -12059,7 +12077,7 @@
    "setup_why": {
     "probe": "each trip's email and push",
     "target": "every trip, at once",
-    "check": "Working · Dec 18, 4:05 AM MST",
+    "check": "Working · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "trips and the messages that reached a person",
@@ -12089,7 +12107,7 @@
    "setup_why": {
     "probe": "the whole system's uptime, last 24 hours (the historian)",
     "target": "target: set by Jason",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "the whole system's hours up (the historian)",
@@ -12125,7 +12143,7 @@
    "setup_why": {
     "probe": "open IRs and their root cause",
     "target": "every IR closed with a confirmed cause",
-    "check": "Less than optimal · Dec 18, 4:05 AM MST",
+    "check": "Less than optimal · Jan 1, 3:54 AM MST",
     "alarm": "read from the alarms snapshot"
    },
    "records": "open Incident Reports",
