@@ -1,0 +1,225 @@
+{
+ "ticket": 407,
+ "release": "sq-decide-407d",
+ "checked_against": "degraffics/traverse-3way-sync main 936dd0c (Sync: 2027-01-01 02:44 UTC; the three libraries byte-equal to b5afb4c's, where the suites ran), with release 2 (sq-settle-407b, #942) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:block"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:handOff"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideStep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:makeDecide"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:escalateStop"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:afterDecided"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:afterDone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:runCode"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyResult"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:reclaim"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:decideBacklog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:decideCandidates"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:decideOne"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_settle_backup",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration and no new column or table. A decide task is a support_tasks row (action 'decide', agent Project Manager), made by SupportQueue::addTask on the stop's event or, in the one-time sweep, inserted with addTask's own 'Task added' line and left for SupportRun::sweep to start in the queue's order. The sweep backs up each ticket's row and tasks in support_settle_backup (release 1's ensureBackup; run sq-decide-407d-backlog, rule 'backlog') and writes its marker row (rule 'marker'); each decide task is made in one transaction with the ticket's tasks locked and read again (stillFree, FOR UPDATE, BUSY_SQL) and its Undo line (support_thread.undo_data, type settle_decide: withdraw the task). Tickets move only through the status engine (SupportQueue::apply: closed_duplicate, closed_set, cause_found, escalate). capacity_wait is set to 0 by the existing ran(). Nothing is deleted.",
+ "reuse": [
+  "app/lib/SupportSettle.php:stillFree",
+  "app/lib/SupportSettle.php:undoLineIn",
+  "app/lib/SupportSettle.php:backup",
+  "app/lib/SupportSettle.php:ensureBackup",
+  "app/lib/SupportSettle.php:BUSY_SQL",
+  "app/lib/SupportSettle.php:failed",
+  "app/lib/SupportSettle.php:seam",
+  "app/lib/SupportRun.php:ran",
+  "app/lib/SupportRun.php:alarm",
+  "app/lib/SupportRun.php:onCannot",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:freed",
+  "app/lib/SupportRun.php:startReady",
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:decideStep",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the Diagnostic",
+     "decide task",
+     "DECIDE_PREFIX",
+     "the Diagnostic gave No-go"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 the note of 2027-01-01 (Tier IV, move 1961): the rule and its six conditions",
+     "app/lib/SupportRun.php:292 startTask: the Diagnostic's No-go goes to block with 'the Diagnostic gave No-go' (extended: its question gets its runner in handOff)",
+     "app/lib/SupportRun.php:896 watchdog: the Escalated ticket's 'Answer the escalation' decide task, the shape this one follows"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportSettle.php:decideBacklog",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "decideBacklog",
+     "sq-decide-407d-backlog",
+     "settle_decide",
+     "BACKLOG_RUN"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportSettle.php:542 backlog (release 2's one-time sweep, marker row in support_settle_backup): the pattern reused, with its backup(), stillFree and undoLineIn"
+    ],
+    "none": "decideBacklog, settle_decide and sq-decide-407d-backlog: nothing in decisions/, tools/ or .github/, nothing on the live mirror"
+   }
+  },
+  {
+   "ref": "app/ui/faq/180-work-queue/0180-support-diagnostic-no-go-answered.md",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Diagnostic gives No-go",
+     "decide task",
+     "No-go"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/ui/faq/180-work-queue/0110-support-task-never-waits-silently.md:1 a task never waits silently (kept true); no entry answers a Diagnostic's No-go",
+     "app/ui/faq/180-work-queue/0040-support-task-states.md:1 the task states (unchanged)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket in Diagnosing whose Diagnostic gave No-go, its Resolution tasks and thread",
+   "expected": "within an hour of Live, the ticket shows one Project Manager task 'Decide the Diagnostic's No-go on task #N', Queued in line or sent, and the thread's sweep line 'Decide task #M made for task #N' with its Undo; the tickets waiting on 'the Diagnostic gave No-go' with no such task fall to 0",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a ticket in Diagnosing whose Diagnostic gave No-go, its Resolution tasks and thread",
+   "expected": "within an hour of Live, the ticket shows one Project Manager task 'Decide the Diagnostic's No-go on task #N', Queued in line or sent, and the thread's sweep line 'Decide task #M made for task #N' with its Undo; the tickets waiting on 'the Diagnostic gave No-go' with no such task fall to 0",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
