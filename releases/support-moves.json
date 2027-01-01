@@ -35026,6 +35026,19 @@
     }
    ],
    "session": "st-1878-270101064449"
+  },
+  {
+   "n": 2645,
+   "event": "new",
+   "key": "sm-hook-compound-gap",
+   "subject": "Hook: a compound keyword in front hides the command",
+   "request": "URGENT, from Release & QA (move 2640). tools/session-hooks/align.py on main lets 8 push and POST forms through when a compound keyword comes first: '{ \u2026; }', 'if \u2026 then \u2026 fi', 'for \u2026 do \u2026 done', '!', 'f(){ \u2026; }; f', 'case \u2026 esac', and their relatives. Parse these compound forms and check every command inside, or refuse any compound in a held session when its body can't be parsed. Tests for each of the 8 forms, plus parity: nothing refused becomes allowed.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Hook: a compound keyword in front hides the command"
   }
  ]
 }
