@@ -38864,6 +38864,31 @@
    "run": "53112452670",
    "evidence": "Actions run 53112452670 started (call st-2396-270101082135)",
    "session": "st-2396-270101082135"
+  },
+  {
+   "n": 2933,
+   "task": 2500,
+   "ticket": 349,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #2024 (Editor) stopped twice: the two guides' words (town:93, town:146) live only in the live admin at explore/place_guides; a session's packet holds no guide text, and live-site reads are only through live-read.yml. Cause already found (task 1411/1944): Re-place run 1 kept both guides as designed. Nothing is harmed or waiting; Undo of run 1 exists. decisions/0164 R4: code never merges or edits a person's words, so the comparison is by hand in the admin. Retrying the same session task cannot succeed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task 2024 is withdrawn as a session task: it needs the guides text, which only the live admin holds. The by-hand comparison of town:93 and town:146 is done by a human Editor in https://traversence.com/admin/explore/place_guides; nothing is built or edited by code, nothing waits, and Undo of run 1 remains. The ticket stays open at its Done-when until the Editor records what was kept.",
+     "cite": "decisions/0164 R4 (never overwrite a person words)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2024,
+     "reason": "A session cannot see the live guide text; the comparison is the human Editor work in the admin (decisions/0164 R4). Retrying cannot succeed."
+    },
+    {
+     "type": "reply",
+     "body": "Editor: please compare the two Albuquerque guides (town:93 and town:146) by hand at https://traversence.com/admin/explore/place_guides, keep what is worth keeping from each in one guide, and note what was kept here. Code edits nothing; nothing is urgent (the merge is done; Undo of run 1 is at https://traversence.com/admin/cluster-tools.php?view=places#replace)."
+    }
+   ],
+   "session": "st-2500-270101082029"
   }
  ]
 }
