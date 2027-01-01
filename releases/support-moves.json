@@ -33264,6 +33264,22 @@
    "run": "53097069778",
    "evidence": "Actions run 53097069778 started (call st-2113-270101055314)",
    "session": "st-2113-270101055314"
+  },
+  {
+   "n": 2519,
+   "task": 1799,
+   "ticket": 183,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and releases/support-moves.json. Duplicate check only lists 'possible' siblings (00106/108/129/133/135); those are different jobs (e.g. rel-st581, rel-st754-261225144914), so not a same-job duplicate. This ticket's own job rel-st754-261225145106 (ticket #2266) left one line 'CANNOT: ...' (169 output tokens, stop_reason end_turn): release_job.py SYSTEM allows a one-line CANNOT when inputs are insufficient (live ReleaseWatch.php already has the fix; test file not in --files), so no FILE/RELEASE blocks. Cause is input gap, not a code bug.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job rel-st754-261225145106 answered the one-line CANNOT permitted by tools/batch/release_job.py SYSTEM (test file not in --files; live ReleaseWatch already has the fix), so no FILE/RELEASE blocks. Fix: re-request with the test file as a source or build in a session; sibling tickets are other job ids."
+    }
+   ],
+   "session": "st-1799-270101055755"
   }
  ]
 }
