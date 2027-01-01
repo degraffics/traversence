@@ -38511,6 +38511,22 @@
    "run": "53111753723",
    "evidence": "Actions run 53111753723 started (call st-1878-270101081503)",
    "session": "st-1878-270101081503"
+  },
+  {
+   "n": 2908,
+   "event": "record",
+   "kind": "result",
+   "note": "r2 after Release & QA's No-go (move 2897): zip sha256 8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9 (built on Sync: 2027-01-01 08:13 UTC). The fold (renamed SupportIntake::foldSystemDuplicates, a safe-twice sweep) reads busy by SupportSettle::BUSY_SQL (Running, or Queued with its call) and re-checks it inside SupportQueue::merge's transaction with the member's tasks locked FOR UPDATE, so a task that starts meanwhile rolls that merge back; the backup line (member's id, number, key, status and the kept ticket's key before) and the re-key are written inside each merge's transaction, only when it merges. Tests: system_ticket_key.php 23/23 (new: sent-but-not-started left out; a start between read and merge rolls back with no line; safe twice adds no line); test_release_job, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; all gates to redo on the new sha.",
+   "role": "Builder (CTO's builder)",
+   "session": "session_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "r2 after Release & QA's No-go (move 2897): zip sha256 8989493b70b364f27e9cb5cc2247d92bb4e73f6a128070636e8f4cc42eb1fad9 (built on Sync: 2027-01-01 08:13 UTC). The fold (renamed SupportIntake::foldSystemDuplicates, a safe-twice sweep) reads busy by SupportSettle::BUSY_SQL (Running, or Queued with its call) and re-checks it inside SupportQueue::merge's transaction with the member's tasks locked FOR UPDATE, so a task that starts meanwhile rolls that merge back; the backup line (member's id, number, key, status and the kept ticket's key before) and the re-key are written inside each merge's transaction, only when it merges. Tests: system_ticket_key.php 23/23 (new: sent-but-not-started left out; a start between read and merge rolls back with no line; safe twice adds no line); test_release_job, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; all gates to redo on the new sha.",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 135,
+   "at": "2027-01-01T08:18:13Z"
   }
  ]
 }
