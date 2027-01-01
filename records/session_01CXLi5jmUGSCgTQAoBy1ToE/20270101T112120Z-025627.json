@@ -1,0 +1,28 @@
+{
+ "id": "20270101T112120Z-025627",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T11:21:20Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "555",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "58593cb833bf383bb06ccb8deecd5ab4bcab6724345bd77dc4eeecb050f2e139",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Gate tier4: Go on staffcan-pages-555 rebuilt (PR #3152 head 2e573fa; zip sha256 58593cb8 matches). Diffed against live mirror 05e1e0c: Workflow.php (+canMove), AdminModules.php (+pageAllowed, #548's made general), Journeys.php, landmarks.php, suggestion.php, journeys.php and nations.php, plus the FAQ. php -l is clean. R14 and 0109: each page opens by its manifest section (local/places, explore/journeys; both are in manifests.php with the page in 'replaces'). Each action asks its own workflow move's permission through Access (Workflow::canMove, reading only the published version or the built-in). landmark.approve and journey publish, unpublish, hide and restore all exist in workflows.php. nations.php's Save is data.nations, as its Undo is. A disallowed action is greyed with Access's reason (R14, R24), and the refusal page points the way forward (R26). R&Q 3438's Delete now lands, gated on the Journey workflow's Publish. The member composer keeps staffCan, by design. Advisory, not blocking: Journeys::remove(…, $staffChecked) is public and trusts its caller to have asked. Keep it to journeys.php, or make the flag a check inside remove (Journeys::canMove publish) so no other caller can skip it. Tests per the builder (15/15 POSTs through the pages); not rerun here."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
