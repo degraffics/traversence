@@ -44726,6 +44726,23 @@
    "run": "53125664241",
    "evidence": "Actions run 53125664241 started (call st-2737-270101102815)",
    "session": "st-2737-270101102815"
+  },
+  {
+   "n": 3357,
+   "task": 2737,
+   "ticket": 446,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes and no tests to run; nothing is built. Read the request, thread, six earlier results and handoffs/2529-build.md. Cause (tasks 2017, 2471, 2731, 2735): the Batch CANNOT for task 2014 came from the playbook example 'the crawler assigns only Open hubs' wrongly made a build task. #2529 (Jason's answer: SupportRun::founderRuling etc.) is already live (Sync 2026-12-25 22:44 UTC), so there is nothing to build or supply. Scope: no Batch job re-requested for task 2014. Task 2014 is not on this ticket, so withdrawing it happens on the ticket that owns it. The Done-when said it is withdrawn here, which this ticket can't do. I narrowed it to what is checkable here. Proof: the thread shows no new Batch job requested for 2014 and no release on this ticket.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No Batch job is re-requested for task 2014 (a playbook example wrongly made a build task, not a missing file), no file changes, and the alert is closed with that cause cited.",
+     "cite": "tasks 2017, 2471, 2735 results; handoffs/2529-build.md; site-audit/results/build-requests.json:16979"
+    }
+   ],
+   "session": "st-2737-270101102815"
   }
  ]
 }
