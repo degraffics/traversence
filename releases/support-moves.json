@@ -33523,6 +33523,22 @@
    "run": "53098094991",
    "evidence": "Actions run 53098094991 started (call st-2124-270101060337)",
    "session": "st-2124-270101060337"
+  },
+  {
+   "n": 2537,
+   "task": 2124,
+   "ticket": 183,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix. tools/batch/release_job.py behaved as designed: its SYSTEM allows a one-line CANNOT when inputs are short; job rel-st754-261225145106 got that because its --files lacked tools/release-gate-tests/test_markdelivery_migration.php (file exists in repo, checked). Change: re-request the job with python3 tools/batch/release_job.py --ticket 2266 --id rel-st754-261225145106 --prompt '<repair test_markdelivery_migration.php against live ReleaseWatch::markDelivery>' --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php (live copy). Test that proves it: the answer holds FILE/RELEASE blocks, and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints ok. Optional later hardening (not needed for this ticket, R5): have ReleaseJob.php report a CANNOT answer as 'needs more sources' instead of a missing-blocks failure.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: nothing to change in code; re-request the Batch job with the test file as a source.",
+     "cite": "task 766 and 1799 results; tools/batch/release_job.py SYSTEM"
+    }
+   ],
+   "session": "st-2124-270101060337"
   }
  ]
 }
