@@ -58976,6 +58976,22 @@
    "run": "53185548946",
    "evidence": "Actions run 53185548946 started (call st-2621-270101190838)",
    "session": "st-2621-270101190838"
+  },
+  {
+   "n": 4404,
+   "task": 3375,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3368's release job rel-st3368-270101190347 returned No-go (CANNOT): whole-file rule needs live SupportRun.php and the live test files, which the Batch packet didn't supply; earlier #2056/#2748 failed the same way and #3361 already noted a third Batch run can't succeed. Re-running the same packet gets the same answer, so escalating to the machinery fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3368 stopped twice more on the same cause: the Batch whole-file lane is not given the live SupportRun.php/GaugeTasks.php or test files. Rerunning the same packet cannot succeed; it needs a machinery fix to the release-job packet (tools/batch/release_job.py) or a session build with the live files."
+    }
+   ],
+   "session": "st-3375-270101190548"
   }
  ]
 }
