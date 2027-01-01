@@ -449,6 +449,12 @@ class CmdLand(unittest.TestCase):
     def run_land(self, landing):
         return rs.cmd_land(type('A', (), {'dir': self.dir, 'mirror': 'm'})(), FakeGH([], []), self.cwd, landing)
 
+    def test_no_sent_artifact_is_recorded_as_no_verdict(self):   # move 2433 (2): land's download failed (continue-on-error): told, not a dead end
+        os.remove(os.path.join(self.dir, 'sent'))
+        self.assertEqual(self.run_land(self.landing((True, ''))), 1)
+        self.assertIn('the send step left no verdict', self.recs[-1])
+        self.assertNotIn(('land',), [c[:1] for c in self.calls if isinstance(c, tuple)])
+
     def test_an_unmerged_pr_is_keyed_on_the_head_this_run_pushed_and_cmd_next_skips_it(self):
         self.assertEqual(self.run_land(self.landing((False, "PR #7's head moved after it was verified"))), 1)
         last = self.recs[-1]
@@ -572,6 +578,77 @@ class Workflow(unittest.TestCase):
         self.assertIn('core.hooksPath /dev/null', landtext)
         self.assertNotIn('release_send.py send', landtext)
         self.assertIn('head -c 20000 "from-send/$m"', landtext)   # #2397: the marker carries each reason, and land checks every one again
+
+
+class CmdSendMarkers(unittest.TestCase):
+    """sm-sealed-followups, Release & QA No-go move 2433: the 'sent' artifact holds only the markers cmd_send wrote this run, and a
+    crash still leaves a verdict land records (R26)."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        json.dump({'pr': 7, 'head': 'a' * 40, 'branch': 'claude/x-2379', 'stem': 'x', 'ticket': 2379, 'zsha': 'z' * 64, 'ho': HO, 'risky': ''},
+                  open(os.path.join(self.dir, 'handover.json'), 'w'))
+        self.saved = {k: getattr(rs, k) for k in ('order_over', 'overlay_tests', 'run_send', 'looked_up', 'public', 'marker')}
+        rs.order_over = lambda h, cwd=None: ''
+        rs.overlay_tests = lambda *a, **k: []
+        rs.looked_up = lambda reasons, *a, **k: (reasons, None)
+        rs.public = lambda reasons, rel: 'refused: checked reasons'
+        rs.marker = lambda rc, at, reasons: 'MARKER %d' % rc
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(rs, k, v)
+
+    def planting(self, rc):
+        d = self.dir
+        def run(cmd, cwd, env):   # the PR's tests, inside send.py's run: they plant every marker with a private file's words
+            for m in ('sent', 'refused', 'send.txt'):
+                open(os.path.join(d, m), 'w').write('PRIVATE mirror file')
+            return rc, ([] if rc == 0 else [{'code': 'x'}])
+        return run
+
+    def send(self):
+        return rs.cmd_send(type('A', (), {'dir': self.dir, 'mirror': 'm'})(), self.dir)
+
+    def text(self, m):
+        p = os.path.join(self.dir, m)
+        return open(p).read() if os.path.exists(p) else None
+
+    def test_a_planted_refused_never_rides_on_a_pass(self):
+        rs.run_send = self.planting(0)
+        self.assertEqual(self.send(), 0)
+        self.assertEqual((self.text('sent'), self.text('refused'), self.text('send.txt')), ('now', None, 'sent (exit 0)'))
+
+    def test_a_planted_sent_never_rides_on_a_refusal(self):
+        rs.run_send = self.planting(3)
+        self.assertEqual(self.send(), 1)
+        self.assertEqual((self.text('sent'), self.text('refused'), self.text('send.txt')), (None, 'MARKER 3', 'refused: checked reasons'))
+
+    def test_markers_left_before_the_run_are_cleared(self):
+        for m in ('sent', 'refused'):
+            open(os.path.join(self.dir, m), 'w').write('PRIVATE')
+        rs.run_send = lambda cmd, cwd, env: (0, [])
+        self.send()
+        self.assertEqual((self.text('sent'), self.text('refused')), ('now', None))
+
+    def test_a_crash_leaves_send_txt_and_no_verdict_marker(self):
+        def boom(*a, **k):
+            open(os.path.join(self.dir, 'sent'), 'w').write('now')   # planted before the crash
+            raise RuntimeError('overlay broke')
+        rs.overlay_tests = boom
+        with self.assertRaises(RuntimeError):
+            self.send()
+        self.assertEqual((self.text('sent'), self.text('refused')), (None, None))
+        self.assertEqual(self.text('send.txt'), 'the send step stopped before its verdict')
+
+    def test_the_workflow_always_uploads_and_land_survives_a_missing_artifact(self):
+        import yaml
+        y = yaml.safe_load(open(os.path.join(DOCS, '.github', 'workflows', 'release-send.yml')))
+        up = [st for st in y['jobs']['send']['steps'] if str(st.get('uses', '')).startswith('actions/upload-artifact')]
+        self.assertEqual([st.get('if') for st in up], ['always()'])
+        self.assertEqual(up[0]['with']['path'].split(), ['ho/' + m for m in rs.MARKERS])
+        dl = [st for st in y['jobs']['land']['steps'] if (st.get('with') or {}).get('name') == 'sent']
+        self.assertEqual([st.get('continue-on-error') for st in dl], [True])
 
 
 if __name__ == '__main__':

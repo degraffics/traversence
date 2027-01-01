@@ -80,9 +80,16 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 tools/page-audit/release_send.py reviewed
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4   # sm-sealed-followups: the three files cmd_next writes, by name (never a folder)
         if: steps.next.outputs.pr != ''
-        with: { name: handover, path: ho/, retention-days: 1 }
+        with:
+          name: handover
+          path: |
+            ho/*.zip
+            ho/handover.json
+            ho/handover.env
+          if-no-files-found: error
+          retention-days: 1
 
   send:
     needs: pick
@@ -108,8 +115,15 @@ jobs:
         run: |
           rc=0; python3 tools/page-audit/release_send.py send --dir ho --mirror traverse-3way-sync || rc=$?
           echo "send exit $rc"
-      - uses: actions/upload-artifact@v4
-        with: { name: sent, path: ho/, retention-days: 1 }
+      - uses: actions/upload-artifact@v4   # sm-sealed-followups: only cmd_send's markers, by name (cmd_send clears them first: move 2433 (1))
+        if: always()                        # move 2433 (2): a verdict, or send.txt alone after a crash, always reaches land
+        with:
+          name: sent
+          path: |
+            ho/sent
+            ho/refused
+            ho/send.txt
+          retention-days: 1
 
   land:
     needs: [pick, send]
@@ -132,6 +146,7 @@ jobs:
       - uses: actions/download-artifact@v4   # the handover's facts as pick read them (never the send job's copy)
         with: { name: handover, path: ho }
       - uses: actions/download-artifact@v4
+        continue-on-error: true   # move 2433 (2): no 'sent' artifact is a verdict too: cmd_land records 'the send step left no verdict'
         with: { name: sent, path: from-send }
       - name: The live mirror (send.py's data-only door, the claims, the territories; no tests run in this job)
         uses: ./.github/actions/site-test-setup

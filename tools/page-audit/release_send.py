@@ -1178,7 +1178,36 @@ def record_refusal(h, zp, mirror, rc, at, reasons, cwd=DOCS, gh=None):
     record(h['ticket'], 'result', text, cwd)
 
 
+MARKERS = ('sent', 'refused', 'send.txt')   # the send job's only upload (release-send.yml 'sent'; sm-sealed-followups)
+
+
+def clear_markers(d):
+    """Remove every marker the 'sent' artifact takes: only what cmd_send writes this run reaches it (Release & QA No-go, move 2433 (1):
+    a PR's test, run with the private mirror checked out, could plant ho/refused or ho/sent)."""
+    for m in MARKERS:
+        p = os.path.join(d, m)
+        if os.path.lexists(p):
+            if os.path.isdir(p) and not os.path.islink(p):
+                shutil.rmtree(p)
+            else:
+                os.remove(p)
+
+
 def cmd_send(a, cwd=DOCS):
+    clear_markers(a.dir)
+    done = False
+    try:
+        rc = _send(a, cwd)
+        done = True
+        return rc
+    finally:
+        if not done:   # move 2433 (2): a crash still leaves a verdict land can read (no 'sent', so land records it, never a dead end)
+            clear_markers(a.dir)
+            with open(os.path.join(a.dir, 'send.txt'), 'w') as f:
+                f.write('the send step stopped before its verdict')
+
+
+def _send(a, cwd):
     with open(os.path.join(a.dir, 'handover.json')) as f:
         h = json.load(f)
     ho = dict(h['ho'], ahead_of=order_over(h, cwd))   # #2564: never read from the PR
@@ -1189,6 +1218,7 @@ def cmd_send(a, cwd=DOCS):
         env.pop(k)
     started = datetime.datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')
     rc, reasons = run_send(cmd, cwd, env)
+    clear_markers(a.dir)   # whatever the PR's tests wrote there while send.py ran is gone before cmd_send writes its own
     line = 'sent (exit 0)'
     if rc != 0:   # the marker and send.txt reach a public artifact: only facts looked up here, with main's code, go in (#2397)
         reasons, _facts = looked_up(reasons, h, os.path.join(a.dir, h['stem'] + '.zip'), a.mirror, cwd)
