@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T18:21:56.504Z",
+ "at": "2027-01-01T18:40:46.653Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -21533,22 +21533,22 @@
    "late": false
   },
   {
-   "id": 2674,
-   "at_utc": "2027-01-01T17:41:13Z",
+   "id": 2675,
+   "at_utc": "2027-01-01T18:40:06Z",
    "gauge": "area:alarms",
    "build": "",
-   "item": "Guard rail: a PM run changed nothing (#2035)",
-   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "item": "Alarm: The Work queue's drain stays down",
+   "what": "Alarm: The Work queue's drain stays down",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 17:38 UTC: a change on #2263: a result record) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 316 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2",
-   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (4 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
+   "source": "The system: an alarm (dispatch:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
    "ticket": "work",
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
    "session": "",
    "returned": "",
    "help": [],
@@ -21557,11 +21557,17 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "",
-   "design_due": [],
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2675 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
    "offered_utc": "",
    "shown": "planning",
-   "shown_stage": "Planning",
+   "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
   }
@@ -22003,8 +22009,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 108,
+   "count": 109,
    "last_day": [
+    {
+     "record": 48900,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:33 UTC · A fetched batch answer (Jan 1, 18:27 UTC) not applied: no file…"
+    },
     {
      "record": 48883,
      "ticket": 2263,
@@ -22118,12 +22130,6 @@
      "ticket": 2263,
      "kind": "incident",
      "words": "0182: ticket #2263 · task #2263 · 2027-01-01 17:03 UTC · A fetched batch answer (Jan 1, 16:58 UTC) not applied: no file…"
-    },
-    {
-     "record": 48572,
-     "ticket": 2334,
-     "kind": "incident",
-     "words": "0182: ticket #2334 · task #2334 · 2027-01-01 17:03 UTC · A fetched batch answer (Jan 1, 16:56 UTC) not applied: no file…"
     }
    ]
   },
@@ -22156,7 +22162,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4862,
+   "agent": 4878,
    "escalation": 0,
    "substitution": 1719,
    "person": 600,
@@ -22270,7 +22276,7 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 817,
+    "agent": 833,
     "escalation": 0,
     "substitution": 0,
     "person": 34,
@@ -22280,7 +22286,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 365,
+    "agent": 366,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22368,7 +22374,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1861,
+    "agent": 1875,
     "escalation": 0,
     "substitution": 1124,
     "person": 346,
@@ -22408,7 +22414,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 418,
+    "agent": 419,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23337,7 +23343,7 @@
    {
     "day": "2027-01-01",
     "role": "ADR check",
-    "agent": 5,
+    "agent": 6,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23364,7 +23370,7 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 574,
+    "agent": 588,
     "escalation": 0,
     "substitution": 0,
     "person": 28,
@@ -23400,7 +23406,7 @@
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 73,
+    "agent": 74,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23593,6 +23599,6 @@
   "implementation": 0,
   "confirmation": 136,
   "stuck": 47,
-  "done": 46
+  "done": 47
  }
 }
