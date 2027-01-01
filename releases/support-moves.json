@@ -40970,6 +40970,22 @@
    "run": "53117420154",
    "evidence": "Actions run 53117420154 started (call st-2420-270101090954)",
    "session": "st-2420-270101090954"
+  },
+  {
+   "n": 3084,
+   "task": 2420,
+   "ticket": 427,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1727 already found the cause (batch answers were CANNOT replies because the job's source omitted app/lib/TaskCall.php, pm-task.yml and r6h_2067_db.php; fix is in the input: re-run #1692 with those files and the ticket id settled). The Diagnostic's No-go is only the possible-duplicate list plus an ADR-manager 'open' on 0184, which close nothing.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by task #1727: the job input omitted three files the task says to return whole, so the model answered CANNOT; re-run task #1692 from TRV-20261218-00011 with those files."
+    }
+   ],
+   "session": "st-2420-270101090954"
   }
  ]
 }
