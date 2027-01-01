@@ -65390,6 +65390,33 @@
    "key": "sm-queue-six-tickets",
    "context_k": 45,
    "at": "2027-01-01T21:28:18Z"
+  },
+  {
+   "n": 4823,
+   "task": 3599,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause chain: #1703 (and #2618) got CANNOT because the packet's live files omit the ones named; the fix (#3551, path finder in SupportRun::sendBuildJob) itself failed CANNOT because SupportRun.php was not in its own packet (circular). A re-run repeats it. 0184 s8 lets a session do expedited machinery fixes by hand, so the fix is done by hand with files named explicitly, then #2618 re-runs once.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run #3551, #2618 or #1703 unchanged. The path-finder fix cannot build itself through the batch lane (SupportRun.php is not in its packet). Do it as an expedited machinery fix by a session (0184 s8): edit app/lib/SupportRun.php sendBuildJob to resolve bare file names and releases/, scripts/ and tools/ paths into the packet live files and hold the send with a question when a named file is not found; add a test; send it via send.py; then re-run #2618 once.",
+     "cite": "decisions/0184 s8; tasks #3551, #3557, #2618 results; CLAUDE.md R0 note (only machinery bypasses the site)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3551,
+     "reason": "Cannot build through the batch lane: its packet lacks app/lib/SupportRun.php. Replaced by a by-hand machinery fix."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by hand (session, expedited, ticket TRV-20270101-00133): in app/lib/SupportRun.php sendBuildJob, resolve bare file names (e.g. SupportIntake.php to app/lib/) and releases/, scripts/, tools/ paths named by the task or its evidence into the packet live files; hold the send with a question when a named file is not found. Add a test under tools/, send through send.py, then re-run task #2618 once.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3599-270101212449"
   }
  ]
 }
