@@ -25101,6 +25101,28 @@
    "run": "53067158945",
    "evidence": "Actions run 53067158945 started (call st-428-270101011005)",
    "session": "st-428-270101011005"
+  },
+  {
+   "n": 1876,
+   "task": 428,
+   "ticket": 16,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json: no new question is open; the escalation is the Tier I task made after the tier reset (task #229 withdrawn). Prior rulings stand: #101/#171 (half 1, moves only through support_move.py, already set by 0184 Package row and FAILURE-IS-A-TICKET; half 2, refusing an unparseable releases/*.json, is open, a live harm under R5, CTO Tier 4 review: pass) and #180's plan (new tools/page-audit/json_gate.py check/revert plus queue-json-gate.yml on push to main, a test with a conflict-marked file, the support-task brief stating moves only via support_move.py). Checked the repo: json_gate.py and queue-json-gate.yml do not exist yet, so the build is still to do. Within Tier I: no ADR change, no money, reversible via git.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the open half is decided as in #101/#171/#180: build it as planned, with no further escalation. Add json_gate.py (check and revert, recording a ticket event through support_move.py) and the queue-json-gate.yml push check on releases/*.json, with a test using a conflict-marked file; state in support-task.yml brief that moves are written only through support_move.py.",
+     "cite": "tasks #101, #171, #180; decisions/0184 Package row and FAILURE-IS-A-TICKET; CLAUDE.md R5"
+    },
+    {
+     "type": "task_add",
+     "task": "Build per task #180 plan: tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml, the conflict-marked-file test, and the support-task.yml brief line (moves only through support_move.py)",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-428-270101011005"
   }
  ]
 }
