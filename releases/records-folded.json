@@ -1,5 +1,5 @@
 {
- "last": "2f99eb17bd46c28d227b3141541c4d5cc7474f98",
+ "last": "23284662b8900453eca59a97ab6f1871c8caefd8",
  "folded": [
   {
    "id": "20270101T101616Z-e68804",
@@ -1605,6 +1605,43 @@
    "tool": "tools/page-audit/support_move.py",
    "results": [
     3547
+   ]
+  },
+  {
+   "id": "20270101T134133Z-568e17",
+   "session": "session_01CXLi5k3xT11pe27JioNsbJ",
+   "at": "2027-01-01T13:41:33Z",
+   "tool": "tools/page-audit/checkout.py",
+   "results": [
+    {
+     "taken": [
+      {
+       "path": "app/lib/SupportQueue.php",
+       "functions": [
+        "diagnose",
+        "tick"
+       ],
+       "kind": "change",
+       "session": "session_01CXLi5k3xT11pe27JioNsbJ",
+       "why": "#571 · #571 sm-dup-cross-family: the tick reports dup_related (CTO ruling 3508 condition 5)",
+       "since": "2027-01-01T12:50:29Z",
+       "expires": "2027-01-01T17:41:33Z",
+       "release": "sm-dup-cross-family.zip",
+       "callers": {
+        "diagnose": [
+         "app/lib/SupportRun.php",
+         "website/api/support.php"
+        ],
+        "tick": [
+         "app/scripts/support_tick.php"
+        ]
+       }
+      }
+     ],
+     "skipped": [],
+     "notes": [],
+     "freed": []
+    }
    ]
   }
  ],
