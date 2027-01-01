@@ -37754,6 +37754,33 @@
    "run": "53110268990",
    "evidence": "Actions run 53110268990 started (call st-2384-270101080051)",
    "session": "st-2384-270101080051"
+  },
+  {
+   "n": 2851,
+   "task": 2456,
+   "ticket": 345,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1986 (Editor compare) no-go'd twice because the guide words of place_guides town:198 and town:80 are live data an agent session cannot read (R7: live data only via test accounts/live-read). decisions/0164: code/agents never merge or edit a person's words; the comparison is by hand by an editor in /admin/explore/place_guides. Nothing waits on it (merge done, Undo of run 1 available). Decided in Tier III authority: no code change, no Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1986 cannot be run by an agent session: the two guides are live data and their words are a person's to compare by hand. Withdraw it and leave one staff Editor task on the ticket; the Done-when allows either keeping what is worth keeping or recording that both stay as they are. Nothing blocks on it and the merge stays (Undo of run 1 is available). Not for Jason.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person's words); R7 live data"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1986,
+     "reason": "An agent session cannot read live guide words; replaced by a staff Editor task done by hand in /admin/explore/place_guides."
+    },
+    {
+     "type": "task_add",
+     "task": "Compare place_guides town:198 and town:80 for Phoenix by hand in https://traversence.com/admin/explore/place_guides: keep what is worth keeping, or record that both stay as they are",
+     "action": "task",
+     "agent": "Editor (staff, by hand)"
+    }
+   ],
+   "session": "st-2456-270101080020"
   }
  ]
 }
