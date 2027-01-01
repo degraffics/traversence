@@ -36805,6 +36805,283 @@
     }
    ],
    "session": "st-1889-270101073816"
+  },
+  {
+   "n": 2779,
+   "event": "record",
+   "kind": "decision",
+   "note": "Diagnosis (CTO, read-only; live reads 07:00-07:50 UTC through live-read.yml, numbers only by expect patterns, every run deleted). Diagnosing falls ~3/h because half the run places are held by refused decide answers and the rest go to new tickets first. Neither the AI cap nor the test accounts hold anything.\n\nNumbers. Decide tasks: 466 (action=decide). The newest 100: about 62 Queued, 37 Done, 1 No-go, 0 Running by status, 0 Withdrawn. Tasks Queued: 662, of them 638 'in line for a free place'; AI-held: 0; sent, not yet confirmed: 3; Running: 4 (2340, 1878, 1873, 1800). Three of those four are decide tasks whose run ended long before (1878 at 06:48, 1873 at 06:23, 1800 at 06:03): their result moves (2644, 2576, 2525) were refused by decideAnswerRefusal. 2644 and 2576 send closed_duplicate with the duplicate named in 'reason' but no 'cite'. 2525 sends two actions (cause_found plus a reply). applyResult throws before its onCannot path, so the task stays Running with its call. It keeps its place until lostCalls times it out at 90 minutes. Then it runs once more (1800 was sent again at 07:30) and is likely refused the same way. support_moves_applied: 180 refused in all, 9 of them this decide refusal (newest 2724). So at the read, inFlight was 7 against RUN_CAP 6, with only 3 real runs. support-task.yml runs started per hour: 00h 33, 01h 19, 02h 69, 03h 85, 04h 28, 05h 57, 06h 43. Mean runs actually under way (run time): 04h 1.5, 05h 3.1, 06h 2.5 of 6. Of the 125 starts since 04:34, 34 were decide answers. The rest were chained tasks on the newest machinery tickets (ids 296-366), which queue order (priority, tier) serves first. Incoming: 64, all of them ids 448-511, made 04:17-07:18, channel System. A sample of 17 of the new System tickets: 8 are intake keys release-job-<ticket>-<call> or release-job-cannot-<ticket>-<call> (ReleaseJob::send), 7 are build-job-end-<call> (BatchRun), and 1 is support-. Each is keyed by its call, so every failed Batch job opens its own ticket: a stream, not one ticket per finding. The run-failures watcher (#3131) makes none: it records a result on an existing ticket, and none of the sampled subjects is a run failure. Test tickets: 0 of the 25 rows sampled, and 0 of 466 decide tasks held. Diagnosing tickets with no task at all: not measured, because the read kit's data API can't join tickets to tasks.\n\nFix, owner the CTO's builder, #407 release 5 (machinery, Tier 4):\n(1) No rule change. A decide task's refused answer ends its run. applyResult refuses it through onCannot (No-go, the stop rule) instead of throwing, so its place frees at once. The decide brief (decideCodes) gives the exact action shape, {\"type\":\"move\",\"event\":\"closed_duplicate\",\"cite\":\"TRV-\u2026\"}, with one action only. A 'reason' that names a ticket number or a decision is read as the cite.\n(2) Suggest a change to decisions/0184 \u00a75's note of 2027-01-01 (condition 2 of move 1961): when the Diagnostic's No-go is only its duplicate check, and it names open tickets of the same intake family, code gives the typed answer (closed_duplicate with that cite, $0, with its Undo). A session decide task runs only for the rest. Expected: most of the 466 settle without a place.\n(3) No rule change (the intake map's own rule, 'one ticket per finding'): key ReleaseJob's and BatchRun's system tickets by the ticket, release-job-<ticket> and build-job-end-<ticket>, not by the call. Fold the open per-call ones into that ticket with their Undo. Owner: the CTO's builder, a separate release.\nExpected once (1) is live: 6 of 6 places real, about 90 runs/h. Diagnosing should fall by the decide answers' rate; read again at the next hourly.",
+   "role": "CTO",
+   "session": "session_01CXLi5knNcEjsxNFQNbQmFW",
+   "links": [],
+   "evidence": "Diagnosis (CTO, read-only; live reads 07:00-07:50 UTC through live-read.yml, numbers only by expect patterns, every run deleted). Diagnosing falls ~3/h because half the run places are held by refused decide answers and the rest go to new tickets first. Neither the AI cap nor the test accounts hold anything.\n\nNumbers. Decide tasks: 466 (action=decide). The newest 100: about 62 Queued, 37 Done, 1 No-go, 0 Running by status, 0 Withdrawn. Tasks Queued: 662, of them 638 'in line for a free place'; AI-held: 0; sent, not yet confirmed: 3; Running: 4 (2340, 1878, 1873, 1800). Three of those four are decide tasks whose run ended long before (1878 at 06:48, 1873 at 06:23, 1800 at 06:03): their result moves (2644, 2576, 2525) were refused by decideAnswerRefusal. 2644 and 2576 send closed_duplicate with the duplicate named in 'reason' but no 'cite'. 2525 sends two actions (cause_found plus a reply). applyResult throws before its onCannot path, so the task stays Running with its call. It keeps its place until lostCalls times it out at 90 minutes. Then it runs once more (1800 was sent again at 07:30) and is likely refused the same way. support_moves_applied: 180 refused in all, 9 of them this decide refusal (newest 2724). So at the read, inFlight was 7 against RUN_CAP 6, with only 3 real runs. support-task.yml runs started per hour: 00h 33, 01h 19, 02h 69, 03h 85, 04h 28, 05h 57, 06h 43. Mean runs actually under way (run time): 04h 1.5, 05h 3.1, 06h 2.5 of 6. Of the 125 starts since 04:34, 34 were decide answers. The rest were chained tasks on the newest machinery tickets (ids 296-366), which queue order (priority, tier) serves first. Incoming: 64, all of them ids 448-511, made 04:17-07:18, channel System. A sample of 17 of the new System tickets: 8 are intake keys release-job-<ticket>-<call> or release-job-cannot-<ticket>-<call> (ReleaseJob::send), 7 are build-job-end-<call> (BatchRun), and 1 is support-. Each is keyed by its call, so every failed Batch job opens its own ticket:",
+   "ticket": 407,
+   "at": "2027-01-01T07:41:01Z"
+  },
+  {
+   "n": 2780,
+   "task": 1887,
+   "ticket": 324,
+   "event": "started",
+   "call": "st-1887-270101073806",
+   "run": "53107984335",
+   "evidence": "Actions run 53107984335 started (call st-1887-270101073806)",
+   "session": "st-1887-270101073806"
+  },
+  {
+   "n": 2781,
+   "event": "new",
+   "key": "sm-system-ticket-key",
+   "subject": "System tickets are keyed per Batch call, so each failed job makes its own ticket",
+   "request": "From the CTO's diagnosis 2779. All 64 Incoming tickets are System tickets (ids 448 to 511) keyed per Batch call (release-job-*, build-job-end-*), one ticket per failed job. Key them by the ticket or release they're about, so repeats fold into one ticket with a count and the latest call. Merge today's duplicates with Undo. Tests.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: System tickets are keyed per Batch call, so each failed job makes its own ticket"
+  },
+  {
+   "n": 2782,
+   "task": 1890,
+   "ticket": 341,
+   "event": "started",
+   "call": "st-1890-270101073914",
+   "run": "53108096826",
+   "evidence": "Actions run 53108096826 started (call st-1890-270101073914)",
+   "session": "st-1890-270101073914"
+  },
+  {
+   "n": 2783,
+   "task": 1887,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #1328's No-go is only the duplicate check listing five possible duplicates (TRV-20261226-00093/94/97, TRV-20261230-00018/21); support-numbers.json shows them as tickets but carries no subjects, so I could not confirm any is the same alert and did not close as a duplicate. ADR check Go: already set in decisions/0184 \u00a78 (move 22459). Cause already found by task #1329: SiteShare code raises this alert for each session move that isn't machinery work (31 moves by 19 sessions, mostly stage/planning/gate records the site should take itself). Fields confirmed by #1330. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1329 traced the alert to sessions recording ticket actions by hand that the site should take itself (0184 \u00a78, move 22459); duplicate candidates on #1328 could not be verified as same-subject."
+    }
+   ],
+   "session": "st-1887-270101073806"
+  },
+  {
+   "n": 2784,
+   "event": "record",
+   "kind": "start",
+   "note": "r2c builder started on PR #3135: the Undo policy per the Guard's No-go 2769 and the session manager's addition (undoSource takes a ticket and a role; rollback never exempts). Claimed the 11 scope files; branch merged with main (checkouts.json from main, 2739).",
+   "role": "CTO",
+   "session": "session_01CXLi5j8TJNqucSf5Gtnf3g",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "r2c builder started on PR #3135: the Undo policy per the Guard's No-go 2769 and the session manager's addition (undoSource takes a ticket and a role; rollback never exempts). Claimed the 11 scope files; branch merged with main (checkouts.json from main, 2739).",
+   "ticket": 489,
+   "context_k": 30,
+   "at": "2027-01-01T07:41:55Z"
+  },
+  {
+   "n": 2785,
+   "task": 1890,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1381 ran twice; ADR check Go (already set: 0184 \u00a78, machinery-only bypass); duplicate check only a text-similarity list (5 tickets with other statuses/keys in releases/support-numbers.json, none keyed site-share-support-record-start), no proof they are the same finding, so not closing as duplicate. This ticket has its own key and is the live collector of the finding: sessions keep recording a ticket's start by hand (moves 817, 818, 924... 2357) because the site does not record the start itself. Cause found: the site lacks the code that records a ticket's start; fix is a machinery fix per 0184 \u00a78.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: the site does not record a ticket start itself, so sessions do it by hand (0184 \u00a78, move 22459). Next: add the code step / machinery fix; duplicate list unverified, merge from Related tickets if a reviewer confirms."
+    }
+   ],
+   "session": "st-1890-270101073914"
+  },
+  {
+   "n": 2786,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder (CTO's builder), #407 release 5 sq-refused-407e: a refused decide answer goes to onCannot at once (its place frees, the refusal's reason on the thread), the re-ask brief states the exact cite shape and one action only, re-asks capped then escalate. Under the CTO's diagnosis move 2779 (1); no rule change. Not building (2) (waits on a CTO ruling).",
+   "role": "CTO's builder",
+   "session": "cse_01CXLi5kxCxNeCS9rCRn7cz6",
+   "links": [],
+   "evidence": "Builder (CTO's builder), #407 release 5 sq-refused-407e: a refused decide answer goes to onCannot at once (its place frees, the refusal's reason on the thread), the re-ask brief states the exact cite shape and one action only, re-asks capped then escalate. Under the CTO's diagnosis move 2779 (1); no rule change. Not building (2) (waits on a CTO ruling).",
+   "ticket": 407,
+   "context_k": 60,
+   "at": "2027-01-01T07:42:34Z"
+  },
+  {
+   "n": 2787,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier IV (CTO) on move 2779 (2): APPROVE WITH CONDITIONS; a rule decision, the sha is the docs PR's head. Prior Ruling Check: (a) 0184 \u00a72's table: Diagnosing leaves to Closed as a duplicate, with its reason. (b) \u00a72's note of 2026-12-31 (sq-settle-407) rule 1: code already merges a word-for-word duplicate System alert through SupportQueue::merge, with its Undo, and never touches a Founder's, staff or member question (rule 3). (c) \u00a75's note of 2027-01-01 (move 1961) condition 2: a decide task answers only with typed actions, and closed_duplicate with its cite is one of them. (d) R0: what code can decide, code does. (e) R26 and R23. So a pure duplicate is a decision code can make, with the same answer and the same merge. What's new is only that the match is by intake family, not word for word, so the conditions bound it. Conditions: (1) the duplicate half is the only No-go; a mixed one keeps the decide task. (2) The family is code's own (the same intake source and stable key family), never a text match; the named ticket is open, not merged, and older. (3) System, Agent or Audit only, with nothing a person wrote, no reply and nothing busy. (4) The existing merge into the oldest, in one transaction with the tasks locked and re-read, closing the decide task and the Diagnostic, with its Undo on the kept ticket. (5) An Undo is final for that pair, and the ticket returns with its decide task Queued. (6) The tick counts them, and no_dead_ends.php and settle_by_code.php cover them. Parts (1) and (3) of 2779 need no rule change. Next: the builder plans release 5 under these conditions. The note goes into 0184 \u00a75 through a docs PR.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier IV (CTO) on move 2779 (2): APPROVE WITH CONDITIONS; a rule decision, the sha is the docs PR's head. Prior Ruling Check: (a) 0184 \u00a72's table: Diagnosing leaves to Closed as a duplicate, with its reason. (b) \u00a72's note of 2026-12-31 (sq-settle-407) rule 1: code already merges a word-for-word duplicate System alert through SupportQueue::merge, with its Undo, and never touches a Founder's, staff or member question (rule 3). (c) \u00a75's note of 2027-01-01 (move 1961) condition 2: a decide task answers only with typed actions, and closed_duplicate with its cite is one of them. (d) R0: what code can decide, code does. (e) R26 and R23. So a pure duplicate is a decision code can make, with the same answer and the same merge. What's new is only that the match is by intake family, not word for word, so the conditions bound it. Conditions: (1) the duplicate half is the only No-go; a mixed one keeps the decide task. (2) The family is code's own (the same intake source and stable key family), never a text match; the named ticket is open, not merged, and older. (3) System, Agent or Audit only, with nothing a person wrote, no reply and nothing busy. (4) The existing merge into the oldest, in one transaction with the tasks locked and re-read, closing the decide task and the Diagnostic, with its Undo on the kept ticket. (5) An Undo is final for that pair, and the ticket returns with its decide task Queued. (6) The tick counts them, and no_dead_ends.php and settle_by_code.php cover them. Parts (1) and (3) of 2779 need no rule change. Next: the builder plans release 5 under these conditions. The note goes into 0184 \u00a75 through a docs PR.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "6eb3c658bafeed5c4cf4ad6f473560054ece7710",
+   "at": "2027-01-01T07:42:43Z"
+  },
+  {
+   "n": 2788,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO Tier IV ruling done: move 2787 on move 2779 (2), approved with conditions. The 0184 \u00a75 note is in main via PR #3136 (merged 407aeae). Needed: the builder plans release 5 under its conditions.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO Tier IV ruling done: move 2787 on move 2779 (2), approved with conditions. The 0184 \u00a75 note is in main via PR #3136 (merged 407aeae). Needed: the builder plans release 5 under its conditions.",
+   "ticket": 407,
+   "at": "2027-01-01T07:43:15Z"
+  },
+  {
+   "n": 2789,
+   "task": 2369,
+   "ticket": 332,
+   "event": "started",
+   "call": "st-2369-270101074050",
+   "run": "53108266720",
+   "evidence": "Actions run 53108266720 started (call st-2369-270101074050)",
+   "session": "st-2369-270101074050"
+  },
+  {
+   "n": 2790,
+   "event": "record",
+   "kind": "decision",
+   "note": "The plan after the CTO's diagnosis 2779: r5 sq-refused-407e (a refused decide answer frees its place; builder session_01CXLi5kxCxNeCS9rCRn7cz6), then r6 sq-dup-407f (code answers pure-duplicate No-gos under the CTO's 2787, with the note in PR #3136). System tickets keyed per call are ticketed as sm-system-ticket-key (2781).",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "The plan after the CTO's diagnosis 2779: r5 sq-refused-407e (a refused decide answer frees its place; builder session_01CXLi5kxCxNeCS9rCRn7cz6), then r6 sq-dup-407f (code answers pure-duplicate No-gos under the CTO's 2787, with the note in PR #3136). System tickets keyed per call are ticketed as sm-system-ticket-key (2781).",
+   "ticket": 407,
+   "at": "2027-01-01T07:43:30Z"
+  },
+  {
+   "n": 2791,
+   "task": 2369,
+   "ticket": 332,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ADR check Go (already set: decisions/0184 \u00a78, move 22459); duplicate check flagged TRV-20261226-00093/94/97, TRV-20261230-00010/21, but the packet and releases/ carry no subjects or requests for them, so I cannot verify they share this cause and will not close on a guess. Ran twice, same No-go; a third run would repeat it. Escalating for a tier that can read those tickets and merge or fix the code that should record the question.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Diagnostic No-go twice on possible duplicates (TRV-20261226-00093, -00094, -00097, TRV-20261230-00010, -00021) that the Project Manager cannot read from the packet; need a tier that can confirm the merge or fix the step the site should take itself (0184 \u00a78)."
+    }
+   ],
+   "session": "st-2369-270101074050"
+  },
+  {
+   "n": 2792,
+   "task": 1934,
+   "ticket": 438,
+   "event": "started",
+   "call": "st-1934-270101074227",
+   "run": "53108424966",
+   "evidence": "Actions run 53108424966 started (call st-1934-270101074227)",
+   "session": "st-1934-270101074227"
+  },
+  {
+   "n": 2793,
+   "task": 1933,
+   "ticket": 438,
+   "event": "started",
+   "call": "st-1933-270101074226",
+   "run": "53108423490",
+   "evidence": "Actions run 53108423490 started (call st-1933-270101074226)",
+   "session": "st-1933-270101074226"
+  },
+  {
+   "n": 2794,
+   "task": 1934,
+   "ticket": 438,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json. Category Alert and area dashboard/support confirmed: raised by the site's own code (support-queue component, a support move refused on TRV-20261225-00108), so a failure the site found in itself is an Alert (0184 \u00a71). Tier 1 confirmed: a refused typed action on the queue's own record, no money, no people-facing page, no high-risk area. Priority is 2 (Urgent), set by the clock after 243 min in Incoming. Not decided here: the possible duplicates of TRV-20261225-00137, TRV-20261226-00099 and TRV-20261226-00100 (task #1932) and the cause (task #1933).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: a failure the site found in itself is an Alert; low-risk queue-record fault, Tier 1"
+    }
+   ],
+   "session": "st-1934-270101074227"
+  },
+  {
+   "n": 2795,
+   "task": 1933,
+   "ticket": 438,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (ticket 438, 18-line thread, 2 earlier results, no rulings). Cause: support move 2233 (task #1797, a Diagnostic decide task on TRV-20261225-00108) was refused because that task takes exactly one typed action, closed_duplicate, with a cite naming the ticket it duplicates or the decision that sets it. The move did not carry it, so nothing was applied. This is a refusal in the support-queue path, not a site fault. The ticket's own duplicate check flags TRV-20261225-00137, TRV-20261226-00099 and TRV-20261226-00100 (all in Resolving in releases/support-numbers.json) as possible duplicates of the same alert class. The ADR check found nothing set for this alert. Not verified: the content of move 2233 or the state of #1797, which I did not open. Fix: the Project Manager reads TRV-20261225-00108 and records task #1797 again with one closed_duplicate action that cites its ticket. This ticket should then be merged into, or closed as a duplicate of, the oldest of the three related tickets.",
+   "actions": [],
+   "session": "st-1933-270101074226"
+  },
+  {
+   "n": 2796,
+   "task": 2375,
+   "ticket": 324,
+   "event": "started",
+   "call": "st-2375-270101074451",
+   "run": "53108657971",
+   "evidence": "Actions run 53108657971 started (call st-2375-270101074451)",
+   "session": "st-2375-270101074451"
+  },
+  {
+   "n": 2797,
+   "task": 1939,
+   "ticket": 439,
+   "event": "started",
+   "call": "st-1939-270101074450",
+   "run": "53108656699",
+   "evidence": "Actions run 53108656699 started (call st-1939-270101074450)",
+   "session": "st-1939-270101074450"
+  },
+  {
+   "n": 2798,
+   "task": 1939,
+   "ticket": 439,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request is support move 2239 (task #1867, TRV-20261230-00029) refused because a Diagnostic's decide task must answer with one typed action, closed_set, naming its cite. Confirmed: category Alert (a failure the site found in itself, 0184 \u00a71); area dashboard/support (support queue machinery); channel System. Priority: Urgent (2), as the clock set it after 242 of 240 minutes. Tier: I, confirmed (a machinery fault in a support move, decided in its lane, no Founder ruling). Done-when was empty, so I set it. Duplicate check listed TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100 and TRV-20270101-00026 as possible duplicates. Task #1937 (ADR and duplicate check) stopped on that No-go, and the escalation task #2431 decides it. Task #1938 reads the alert's source.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71: machinery fault in a support move, decided in its lane; no Founder ruling needed"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Support move 2239 (task #1867) is recorded again with closed_set naming its cite and applied on TRV-20261230-00029, or this ticket is closed or merged as a duplicate of the ticket it repeats, citing it.",
+     "cite": "the ticket request"
+    }
+   ],
+   "session": "st-1939-270101074450"
+  },
+  {
+   "n": 2799,
+   "task": 2375,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code for this alert. Read site/app/lib/SiteShare.php: afterMoves() files one System ticket per step kind (id site-share-<kind>; stepKind/stepWords give 'recording the ticket's action by hand' = support event 'record', kind 'action') and appends each further session move to it as 'Another session move' (lines ~240-262). Builder build records are already exempt (isBuild, move 23454); new-request and refused moves are skipped. So the alert is the 0184 \u00a78 measure (move 22459) working as decided, not a fault; changing SiteShare to silence it would hide the measure (R3). The thread's 31+ moves are sessions (19) hand-recording actions on TRV-20261230-00008/-00009/-00012 and others, i.e. stage/planning/gate records the site should take itself; that gap belongs to the tickets that own those steps, each proved by test_site_share.php (tools/support-step5-tests) once the site records them. No test run needed since no file changes. Priority 3/tier 1 stand (#1330). Done when: no new session move of this kind is flagged for a week.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No new session \"record\" move (recording a ticket action by hand) is flagged by SiteShare for 7 days, because the site records those actions itself; SiteShare and its alert are unchanged.",
+     "cite": "decisions/0184 \u00a78 (move 22459); site/app/lib/SiteShare.php afterMoves/stepKind"
+    }
+   ],
+   "session": "st-2375-270101074451"
   }
  ]
 }
