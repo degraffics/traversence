@@ -23716,6 +23716,16 @@
    "evidence": "Cause: tools/page-audit/merge_reviewed.py ticket_of() read a ticket only from the branch's trailing -<id>, a 'Ticket: #<id>' line, a 'Support ticket: <key>' line or one #<id>; run() then skipped a PR that named none with only a print, so PRs #3021 and #3024 waited silently. Not a data fault. The fix is already in main: PR #3084 (head e3fed4e3d, MERGED 2026-12-31 17:59Z, an ancestor of HEAD) added no_ticket_note() and a session_tell.tell call keyed 'reviewed noticket <head12>', which tells the PR once per head what to add. Release & QA recorded a Go on that head. Re-ran python3 tools/workflow-tests/test_merge_reviewed_pr.py: OK (PR #9 skipped: names no ticket, told once). Not merged on a Go because gate code stays for a person (R19), so Done-when's 'one comment saying what to add' branch is met, with the test. Tier 1 confirmed.",
    "actions": [],
    "session": "st-1145-270101001125"
+  },
+  {
+   "n": 1774,
+   "task": 1616,
+   "ticket": 340,
+   "event": "started",
+   "call": "st-1616-270101001506",
+   "run": "53060731674",
+   "evidence": "Actions run 53060731674 started (call st-1616-270101001506)",
+   "session": "st-1616-270101001506"
   }
  ]
 }
