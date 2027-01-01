@@ -44115,6 +44115,21 @@
    "run": "53123921965",
    "evidence": "Actions run 53123921965 started (call st-2710-270101101144)",
    "session": "st-2710-270101101144"
+  },
+  {
+   "n": 3312,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3147 head 9086ea92 (supersedes my Go 3307 on 5269f676). off_paths is now `git diff --name-only <pre-apply> HEAD`. It compares trees, so a root commit or a moved ref can no longer hide a path (the advisory in 3307 is closed). It is used per request, for the refusal's commits, and before the push. test_records_fold passes 13/13. queue.py switch now always takes the direct path (land(direct=True), which is never used inside a fold). With the switch off, nothing changes from today. Advisory for the later steps: switch stays a session's direct push to main, so before the \"main by PR\" ruleset (design \u00a73 step 3) it needs a path of its own (proving-set.json added to LANDS with the CTO's OK, or the switch run from Actions). Otherwise it will be refused once the ruleset is on.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3147 head 9086ea92 (supersedes my Go 3307 on 5269f676). off_paths is now `git diff --name-only <pre-apply> HEAD`. It compares trees, so a root commit or a moved ref can no longer hide a path (the advisory in 3307 is closed). It is used per request, for the refusal's commits, and before the push. test_records_fold passes 13/13. queue.py switch now always takes the direct path (land(direct=True), which is never used inside a fold). With the switch off, nothing changes from today. Advisory for the later steps: switch stays a session's direct push to main, so before the \"main by PR\" ruleset (design \u00a73 step 3) it needs a path of its own (proving-set.json added to LANDS with the CTO's OK, or the switch run from Actions). Otherwise it will be refused once the ruleset is on.",
+   "key": "sm-records-off-main",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9086ea92072c26bae205875d00edeb421773bf1a",
+   "at": "2027-01-01T10:14:19Z"
   }
  ]
 }
