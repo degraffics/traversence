@@ -47392,6 +47392,18 @@
    "evidence": "Tier IV (CTO) on the session manager's question (sm-queue-stalled-1111, #572): should RUN_CAP count Batch waits? No, beyond the moment of sending. Prior Ruling Check: Jason's #399 move 1398 says 'run session work on any ticket in queue order, at most 6 at once, inside the AI cap'. The 6 is about session runs at once, the work that needs a Claude session and its context. A Batch build job is asynchronous half-price work, whose money is already bounded by the AI cap and R36 (0183's money line), and it holds no session while it waits for Anthropic's batch to finish (up to 24 h). Counting it as a place for that wait lets 6 slow batches stop every session run. That's this incident, and it breaks the ruling's intent of six sessions at work. Ruling: a Batch build holds a place only while it's being submitted and confirmed (its call's start), capped at LOST_CALL_MIN (90 min) as #572's fix builds. After that it waits without a place, and its answer applies whenever the batch ends (R38, the event). Approve #572's 90-minute shape as the expedited fix. A later ticket (sm-batch-no-place) may cut it further to the call's confirmation only, measured by places held by Batch waits, which should be 0 outside submission. No rule text changes: this reads 1398 as written. The note goes into 0184 \u00a75 with #572's Go.",
    "ticket": 407,
    "at": "2027-01-01T13:42:28Z"
+  },
+  {
+   "n": 3549,
+   "event": "record",
+   "kind": "result",
+   "note": "CTO ruling done: move 3548 (RUN_CAP counts a Batch build only up to 90 min after its call). #572's tier4 follows when its zip arrives.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "CTO ruling done: move 3548 (RUN_CAP counts a Batch build only up to 90 min after its call). #572's tier4 follows when its zip arrives.",
+   "ticket": 407,
+   "at": "2027-01-01T13:42:46Z"
   }
  ]
 }
