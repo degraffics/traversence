@@ -49203,6 +49203,22 @@
    "run": "53154825158",
    "evidence": "Actions run 53154825158 started (call st-2939-270101145419)",
    "session": "st-2939-270101145419"
+  },
+  {
+   "n": 3682,
+   "task": 2939,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2930 stopped twice with the same No-go: the work is Python repo tooling already on main (PR #3085, commit 3385e26db) and the build job has no site source file to build. A third run would repeat it; machinery ticket TRV-20270101-00167 is already open. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2930 stopped twice with the same No-go: the release job cannot build repo tooling already on main (PR #3085). A rerun would fail the same way."
+    }
+   ],
+   "session": "st-2939-270101145419"
   }
  ]
 }
