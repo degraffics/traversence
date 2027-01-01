@@ -41420,6 +41420,22 @@
    "run": "53118377611",
    "evidence": "Actions run 53118377611 started (call st-2604-270101091850)",
    "session": "st-2604-270101091850"
+  },
+  {
+   "n": 3117,
+   "task": 2609,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2603 already recorded the cause (task #1703 packet omitted the files the change needs, so the batch model correctly answered CANNOT; no code change). Duplicate candidates unconfirmed; ADR check only a topic match. So cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1703 packet did not name the needed files; batch lane worked as designed; re-run with files named (ruling by task #2603)."
+    }
+   ],
+   "session": "st-2609-270101091822"
   }
  ]
 }
