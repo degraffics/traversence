@@ -50009,6 +50009,27 @@
     }
    ],
    "session": "st-2829-270101151615"
+  },
+  {
+   "n": 3741,
+   "task": 2991,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: PR #3085 head bfa432fae is an ancestor of main; python3 tools/workflow-tests/test_runs_to_support.py -> Ran 15 tests, OK. Release & QA re-review was Go. Task #2970 failed twice because the release job builds site files and this is repo tooling already in main; a rerun fails the same way (machinery ticket TRV-20270101-00174 covers the job).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2970 is not run again; the stopped task is already withdrawn. The work is done and in main (PR #3085, 3385e26db; test_runs_to_support 15/15), so the Done-when is met. Tier IV decided here; nothing goes to Jason. Move to Verifying, then Resolved.",
+     "cite": "decisions/0184 section 1; R2 (work is in main)"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met: run records written via support_move, test 15/15, work in main"
+    }
+   ],
+   "session": "st-2991-270101151542"
   }
  ]
 }
