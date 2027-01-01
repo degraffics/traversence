@@ -41194,6 +41194,23 @@
     }
    ],
    "session": "st-2599-270101091211"
+  },
+  {
+   "n": 3100,
+   "task": 2600,
+   "ticket": 427,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and task #1727's result. Cause is the job's input, not code: both batch answers (stop_reason end_turn, 1 answer, 0 blank) are CANNOT replies, because the job's --files omitted app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, and the release ticket id was unsettled (task named 2161; plans say TRV-20261218-00011, ticket 11). tools/batch/release_job.py is working as designed: its SYSTEM prompt says answer CANNOT when sources are absent. Fix: nothing needed in code or data. Plan: re-run task #1692 from TRV-20261218-00011 with those 3 files in --files and ticket 11 as --ticket. Proof it worked: the answer has FILE/RELEASE sections, release.json names ticket 11, and its test runs ok. No new test needed; release_job.py is unchanged.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1692 of TRV-20261218-00011 is re-run with app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php in its job files and ticket 11 as its release ticket, and its batch answer is a release (not CANNOT).",
+     "cite": "task #1727 result; tools/batch/release_job.py SYSTEM prompt (CANNOT rule)"
+    }
+   ],
+   "session": "st-2600-270101091255"
   }
  ]
 }
