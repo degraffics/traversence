@@ -54488,6 +54488,21 @@
    "run": "53170820593",
    "evidence": "Actions run 53170820593 started (call st-2776-270101170806)",
    "session": "st-2776-270101170806"
+  },
+  {
+   "n": 4073,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on PR #3176 head 8467abef: diff is only release_send.py (sess_of/ident/builder_problem) + gates_test.py. cse_X is read as session_X via support_gates.sess_id, the same normaliser support_gates.builder_problem/voided already use; it only maps an id to its own suffix, so no session can pass as another. Independence is tightened, not loosened: a builder's gate under its cse_ id now resolves to the builder (gates() line 480, tier4_missing, pm_order) and one session can't hold two exec roles via session_/cse_ forms. Builder arrives session_-form (handover_problems fullmatch). New start test fails on the base, passes on head; all tools/workflow-tests pass. Non-blocking: gates()/tier4_missing compare against the raw builder; normalise it too if a cse_ builder ever becomes possible.",
+   "role": "CTO",
+   "session": "session_01CXLi5igsAo2FJdu64sd1JD",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go on PR #3176 head 8467abef: diff is only release_send.py (sess_of/ident/builder_problem) + gates_test.py. cse_X is read as session_X via support_gates.sess_id, the same normaliser support_gates.builder_problem/voided already use; it only maps an id to its own suffix, so no session can pass as another. Independence is tightened, not loosened: a builder's gate under its cse_ id now resolves to the builder (gates() line 480, tier4_missing, pm_order) and one session can't hold two exec roles via session_/cse_ forms. Builder arrives session_-form (handover_problems fullmatch). New start test fails on the base, passes on head; all tools/workflow-tests pass. Non-blocking: gates()/tier4_missing compare against the raw builder; normalise it too if a cse_ builder ever becomes possible.",
+   "ticket": 522,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "8467abefaea329b1a07c2f71d4eee1dcadbf1826",
+   "at": "2027-01-01T17:08:09Z"
   }
  ]
 }
