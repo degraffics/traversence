@@ -37821,6 +37821,22 @@
    "key": "sm-system-ticket-key",
    "context_k": 95,
    "at": "2027-01-01T08:03:52Z"
+  },
+  {
+   "n": 2855,
+   "task": 2382,
+   "ticket": 372,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #1482's result. The ADR check is 'Go: open' (it only asks the ADR manager). The duplicate check only lists possible duplicates (TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017) and names no confirmed one, so I did not close this as a duplicate or as already set. The cause is already on the ticket: both batch runs returned a valid 'CANNOT:' answer because the job got no files (it lacked tools/release-tests/release-send-refusal-test.py and release_send.py), and the task is a Python docs-repo test, not the PHP release job release_job.py assumes. It is not a Batch-lane bug. Fix: do not batch task #1293, build it in a session with the named files, or add the files to the job.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch job rel-st1293 got no files and the task is a Python docs-repo test, so the job answered CANNOT twice; not a Batch-lane bug (task #1482). Build #1293 in a session with the named files instead of batching it."
+    }
+   ],
+   "session": "st-2382-270101080049"
   }
  ]
 }
