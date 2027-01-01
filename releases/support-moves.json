@@ -66322,6 +66322,28 @@
    "run": "53205685358",
    "evidence": "Actions run 53205685358 started (call st-3648-270101215656)",
    "session": "st-3648-270101215656"
+  },
+  {
+   "n": 4886,
+   "task": 3643,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause of the failed batch answers: task #3627's packet named only CrawlQueue.php, Frontier.php and crawler/HubOpening.php (which does not exist; it is app/lib/HubOpening.php). The job correctly answered CANNOT; re-sending the same packet gives the same answer. Checked live mirror: the hub is chosen by staff in website/admin/cluster-tools.php:141 (case c_queue passes $hubId to CrawlQueue::seed($pdo,$hubId,$adminId), app/lib/crawler/CrawlQueue.php:72 which loads clusters via CrawlerIngest::loadClusters, app/lib/CrawlerIngest.php:271); CrawlQueue::lease (line 114) hands out jobs without a hub check; Open = HubOpening::hubs() stage 'open' (app/lib/HubOpening.php:48). Frontier.php assigns no hubs. Not a Founder-level question: a packet fix within machinery authority (0184 stage checks; R0 only machinery fixes bypass).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The cause of the two failed batch answers is a wrong file list, not the job. The fix is a new packet for the crawler-open-hubs change naming: website/admin/cluster-tools.php (case c_queue, ~line 141), app/lib/crawler/CrawlQueue.php (seed line 72, lease line 114), app/lib/CrawlerIngest.php (loadClusters line 271) and app/lib/HubOpening.php (hubs() line 48; NOT under crawler/). Frontier.php is dropped. The change: seed() and lease() skip hubs whose HubOpening stage is not open, with a test. Nothing is sent to Jason: this is not a Tier 5 question.",
+     "cite": "decisions/0184 stage checks; CLAUDE.md R0 machinery fixes; code read on the live mirror"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix: make the crawler assign and queue only Open hubs. Read TRV-20261225-00124 request and ONLY these files: website/admin/cluster-tools.php, app/lib/crawler/CrawlQueue.php, app/lib/CrawlerIngest.php, app/lib/HubOpening.php (app/lib/, not crawler/; Open = stage open from HubOpening::hubs()). In CrawlQueue::seed() refuse/skip a geo hub whose hub stage is not open, and in lease() skip jobs of clusters under non-open hubs; add a CLI test; send the release. Do not give Frontier.php (it assigns no hubs).",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3643-270101215126"
   }
  ]
 }
