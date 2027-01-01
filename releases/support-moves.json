@@ -62798,6 +62798,22 @@
    "run": "53194972401",
    "evidence": "Actions run 53194972401 started (call st-3542-270101202650)",
    "session": "st-3542-270101202650"
+  },
+  {
+   "n": 4660,
+   "task": 3536,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3531's No-go: the fix is tools/page-audit/release_send.py (Python), already in main via PR #3084 (e3fed4e3d), gates_test.py 21 OK per earlier rulings. A rerun gets the same CANNOT (same packet). Escalating so the stopped task is not run again.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3531 is stale: the fix is already in main (PR #3084, e3fed4e3d, gates_test.py 21 OK) and a rerun would give the same No-go. Needs the tier above to withdraw it and move the ticket to Verifying; nothing for Jason."
+    }
+   ],
+   "session": "st-3536-270101202310"
   }
  ]
 }
