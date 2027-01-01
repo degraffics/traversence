@@ -48820,6 +48820,27 @@
    "run": "53153868976",
    "evidence": "Actions run 53153868976 started (call st-2803-270101144551)",
    "session": "st-2803-270101144551"
+  },
+  {
+   "n": 3654,
+   "task": 2923,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Verified: PR #3085 head bfa432fae is an ancestor of main (git merge-base --is-ancestor). tools/workflow-tests/test_runs_to_support.py: 15 tests OK. Release & QA re-review was Go. The work is already done and in main; it is Python repo tooling (run_record.py, workflows), so no site file exists for a release job to build. Task #2798 (Fix the cause) must not run again.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2798 is withdrawn: the fix is already in main (PR #3085, bfa432fae; test_runs_to_support 15/15), and it has no site file for the release job to build. Close the ticket on that evidence.",
+     "cite": "decisions/0184 \u00a71; R2 (work is in main)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2798,
+     "reason": "Work already in main via PR #3085; repo tooling, nothing for the site release job to build."
+    }
+   ],
+   "session": "st-2923-270101144509"
   }
  ]
 }
