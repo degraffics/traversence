@@ -28616,6 +28616,16 @@
    "evidence": "Read research/ai-results/site-build-rel-st1694-270101004144 and -270101004620 (cost.json + answer .md). Both batches ended normally (stop_reason end_turn, blank: [], ~60k in, ~250-300 out, ~$0.06 each). Cause: each answer is a one-line 'CANNOT:' (release_job.py's SYSTEM allows it when the packet lacks inputs), not a release. Both say the same: task #1694 (TRV-20261218-00011) needs app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, none of which were in the job's files; and it is too big for one answer: split into (1) evidence step + workflow + test, (2) the 'judge' kind. Both also note the prompt gave ticket id 2161 where release.json needs 11. The automatic resend used the identical packet, so it failed identically: a packet defect (missing files, unsplit scope, wrong ticket id), not a Batch/API fault. Next: re-run #1694 with those three files attached, split in two releases, ticket id 11; optionally make the resend treat CANNOT as a needs-input question rather than a blind retry. Also noted: duplicate check on this ticket lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates (task #1704, Project Manager).",
    "actions": [],
    "session": "st-1705-270101031308"
+  },
+  {
+   "n": 2155,
+   "task": 1706,
+   "ticket": 421,
+   "event": "started",
+   "call": "st-1706-270101031407",
+   "run": "53080786825",
+   "evidence": "Actions run 53080786825 started (call st-1706-270101031407)",
+   "session": "st-1706-270101031407"
   }
  ]
 }
