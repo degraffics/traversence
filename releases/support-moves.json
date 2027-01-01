@@ -62669,6 +62669,28 @@
     }
    ],
    "session": "st-2927-270101201849"
+  },
+  {
+   "n": 4651,
+   "task": 3358,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and tasks #2925/#2926: cause is that task #2798 of TRV-20261226-00096 is tools-only (run_record.py, test_runs_to_support.py), so the Batch release-job lane correctly answered CANNOT (no site file). Work is already on main (3385e26db ancestor of HEAD; test_runs_to_support.py 15/15 OK per both diagnoses). No job defect; nothing to rebuild. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "TRV-20261226-00096 task #2798 is closed by records as already on main (3385e26db), and tools-only tasks are not sent to the Batch release-job lane.",
+     "cite": "tasks #2925/#2926 results; tools/batch/release_job.py CANNOT rule"
+    },
+    {
+     "type": "ruling",
+     "text": "Not a release_job.py defect: its CANNOT for a job with no site file is intended. Task #2798 is tools-only and already on main; close it by records, do not re-run it through the Batch lane. Tools-only tasks take the pm-task commit path.",
+     "cite": "tasks #2925, #2926; queue.py tools-only path"
+    }
+   ],
+   "session": "st-3358-270101201918"
   }
  ]
 }
