@@ -45370,6 +45370,19 @@
    "run": "53127595946",
    "evidence": "Actions run 53127595946 started (call st-2744-270101104635)",
    "session": "st-2744-270101104635"
+  },
+  {
+   "n": 3404,
+   "event": "record",
+   "kind": "decision",
+   "note": "Live read (numbers only, runs 53126710064 as the test Executive, 53126711981 as the test Founder): both see Staff only on /admin/landmarks.php and /admin/journeys.php at 1280 and 390; both open /admin/nations.php but its Save shows Saving needs an Editor on ?id=1 and ?id=2 (the same Journeys::staffCan publish that suggestion.php:39 and :152 ask). All four are refused today and all are in. Mapping, no new permission name: landmarks page -> Local > Landmarks (Modules::pageAllowed, #548's rule made general), Approve -> landmark.move.approve (Workflow::canMove); suggestion's shown-at-once -> landmark.move.approve; journeys page -> Journeys & Exploration > Journeys, Publish/Unpublish/Hide/Restore -> journey.move.* (Journeys::setEditorial accepts it too, so the pipeline's Publish works), Write/Edit stay the composer's member roles (greyed with why), Delete -> journey.move.publish; nations Save -> data.nations (Nations::UNDO_RULE). suggestion.php's page gate is IntakeStager (not staffCan): read in runs 53127410711, 53127412913.",
+   "role": "Builder",
+   "session": "session_01CXLi5ioW2p5F2Pf1FUpWKM",
+   "links": [],
+   "evidence": "Live read (numbers only, runs 53126710064 as the test Executive, 53126711981 as the test Founder): both see Staff only on /admin/landmarks.php and /admin/journeys.php at 1280 and 390; both open /admin/nations.php but its Save shows Saving needs an Editor on ?id=1 and ?id=2 (the same Journeys::staffCan publish that suggestion.php:39 and :152 ask). All four are refused today and all are in. Mapping, no new permission name: landmarks page -> Local > Landmarks (Modules::pageAllowed, #548's rule made general), Approve -> landmark.move.approve (Workflow::canMove); suggestion's shown-at-once -> landmark.move.approve; journeys page -> Journeys & Exploration > Journeys, Publish/Unpublish/Hide/Restore -> journey.move.* (Journeys::setEditorial accepts it too, so the pipeline's Publish works), Write/Edit stay the composer's member roles (greyed with why), Delete -> journey.move.publish; nations Save -> data.nations (Nations::UNDO_RULE). suggestion.php's page gate is IntakeStager (not staffCan): read in runs 53127410711, 53127412913.",
+   "ticket": 555,
+   "context_k": 120,
+   "at": "2027-01-01T10:49:46Z"
   }
  ]
 }
