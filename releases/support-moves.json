@@ -42526,6 +42526,27 @@
    "evidence": "Not re-run, same finding as the first run of #2643. 'Fix the cause: the crawler assigns only Open hubs' is the Issue playbook's leftover example step (issue.r0, releases/support-queue-playbooks.json; claude-docs/support-queue-playbooks.md:51). It is not this ticket's work. design/mockups/2487/audit.md B13 and findings/release-qa-lead.md record it as a stray task and plan to withdraw it. There are no crawler hub-assignment files in the packet (tools/batch/release_job.py, decisions/0184, website/api/support.php, the playbooks json) and no crawler change is asked for, so there is no crawler packet to build. The real failures are CANNOT answers: release job rel-st2644 says the fix lives in SupportRun::onBuildAnswer, which is not supplied. Next: the Project Manager's reconcile task (call st-2651) names the real packet files or withdraws #1480, and #2644 needs SupportRun and ReleaseJob source in its packet.",
    "actions": [],
    "session": "st-2643-270101094230"
+  },
+  {
+   "n": 3197,
+   "task": 2648,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread: the progress wheel is already live and tested (earlier rulings, #2081, #2350); nothing is asked and no task is blocked. The ticket sits in Resolving only because time allowed passed; Verifying checks the Done-when at 1280 and 390.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): answered within Tier I, never sent to Jason. Same as the earlier rulings: the progress wheel is live and tested, no build is needed, and Verifying checks the Done-when at 1280 and 390.",
+     "cite": "decisions/0184 section 2; R20"
+    },
+    {
+     "type": "task_done",
+     "task_id": 2648,
+     "evidence": "Answered within Tier I and recorded as a ruling."
+    }
+   ],
+   "session": "st-2648-270101094257"
   }
  ]
 }
