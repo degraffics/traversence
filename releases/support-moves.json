@@ -46065,6 +46065,21 @@
    "verdict": "go",
    "sha": "58593cb833bf383bb06ccb8deecd5ab4bcab6724345bd77dc4eeecb050f2e139",
    "at": "2027-01-01T11:15:58Z"
+  },
+  {
+   "n": 3450,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on staffcan-pages-555 r2, zip 58593cb8 (sha verified), PR #3152 head 2e573fa. My No-go 3438 is fixed. A diff against bea1ffc0 shows journeys.php line 79 as the only code change (`\u2026remove(\u2026, true); $done = 'Deleted.'; break;   // \u2026`), plus release.json; landmarks, nations, suggestion, Journeys, AdminModules and Workflow are byte-identical. I ran the builder's page bench myself: setup.php and tables.sql, then php -S over the zip laid on mirror e11a586. staffcan-pages-555-post passes 15/15 through the real pages: publish, unpublish, hide, restore and delete each say their notice, and delete says Deleted. and the piece is gone; a contributor's delete is refused; Staff in Content is refused with reasons for publish, hide, delete and pg_hide, and for the landmarks approve and the nation Save; the Executive's Save saves. The account matrix on the bench: the test Executive and the test Founder get 200 on all four pages. The Editor and Staff in Content get 200 on landmarks, journeys and nations; suggestion.php stays 403 'Admin only' for them, as its own IntakeStager gate is unchanged, as release.json says. Sales gets 403 'Staff only' on landmarks, journeys and nations. A member with no staff login is sent to the staff login. 555-db passes 38/38. The rest of 3438's clean review stands.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on staffcan-pages-555 r2, zip 58593cb8 (sha verified), PR #3152 head 2e573fa. My No-go 3438 is fixed. A diff against bea1ffc0 shows journeys.php line 79 as the only code change (`\u2026remove(\u2026, true); $done = 'Deleted.'; break;   // \u2026`), plus release.json; landmarks, nations, suggestion, Journeys, AdminModules and Workflow are byte-identical. I ran the builder's page bench myself: setup.php and tables.sql, then php -S over the zip laid on mirror e11a586. staffcan-pages-555-post passes 15/15 through the real pages: publish, unpublish, hide, restore and delete each say their notice, and delete says Deleted. and the piece is gone; a contributor's delete is refused; Staff in Content is refused with reasons for publish, hide, delete and pg_hide, and for the landmarks approve and the nation Save; the Executive's Save saves. The account matrix on the bench: the test Executive and the test Founder get 200 on all four pages. The Editor and Staff in Content get 200 on landmarks, journeys and nations; suggestion.php stays 403 'Admin only' for them, as its own IntakeStager gate is unchanged, as release.json says. Sales gets 403 'Staff only' on landmarks, journeys and nations. A member with no staff login is sent to the staff login. 555-db passes 38/38. The rest of 3438's clean review stands.",
+   "ticket": 555,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "58593cb833bf383bb06ccb8deecd5ab4bcab6724345bd77dc4eeecb050f2e139",
+   "at": "2027-01-01T11:17:32Z"
   }
  ]
 }
