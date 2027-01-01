@@ -301,7 +301,12 @@ final class Nations
         foreach (array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)) as $id) {
             $out['scanned']++; $out['last'] = $id;
             try { $r = self::guardNow($pdo, $id, self::WALK); }
-            catch (Throwable $x) { $out['failed']++; error_log('Nations::walk ' . $id . ': ' . $x->getMessage()); continue; }   // nothing changed for it (rolled back); counted
+            catch (Throwable $x) {   // nothing changed for it (rolled back): counted, and a ticket (FAILURE-IS-A-TICKET: one id, one ticket)
+                $out['failed']++; error_log('Nations::walk ' . $id . ': ' . $x->getMessage());
+                try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'nations-walk-' . $id, 'what' => 'The nations\' land walk could not hold listing #' . $id . '\'s point', 'component' => 'data/nations',
+                    'detail' => mb_substr($x->getMessage(), 0, 240) . '. Next: the CTO reads the error (Nations::walk, guardEntity) and runs Nations::guardNow for it once fixed; until then search shows no raw point for it (SearchIndex::nationsPoint), and the walk carries on.'], $pdo); } catch (Throwable $y) {}
+                continue;
+            }
             if ($r === null) continue;
             $out[$r['lat'] === null ? 'hidden' : 'moved']++; $out['ids'][] = $id;
         }
