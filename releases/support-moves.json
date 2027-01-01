@@ -42516,6 +42516,16 @@
    "run": "53120910585",
    "evidence": "Actions run 53120910585 started (call st-2648-270101094257)",
    "session": "st-2648-270101094257"
+  },
+  {
+   "n": 3196,
+   "task": 2643,
+   "ticket": 430,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not re-run, same finding as the first run of #2643. 'Fix the cause: the crawler assigns only Open hubs' is the Issue playbook's leftover example step (issue.r0, releases/support-queue-playbooks.json; claude-docs/support-queue-playbooks.md:51). It is not this ticket's work. design/mockups/2487/audit.md B13 and findings/release-qa-lead.md record it as a stray task and plan to withdraw it. There are no crawler hub-assignment files in the packet (tools/batch/release_job.py, decisions/0184, website/api/support.php, the playbooks json) and no crawler change is asked for, so there is no crawler packet to build. The real failures are CANNOT answers: release job rel-st2644 says the fix lives in SupportRun::onBuildAnswer, which is not supplied. Next: the Project Manager's reconcile task (call st-2651) names the real packet files or withdraws #1480, and #2644 needs SupportRun and ReleaseJob source in its packet.",
+   "actions": [],
+   "session": "st-2643-270101094230"
   }
  ]
 }
