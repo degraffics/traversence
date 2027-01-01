@@ -56963,6 +56963,16 @@
    "evidence": "Confirmed from the ticket thread and app/admin/manifests.php line 212. Channel System, category Alert (a site-found failure is an Alert, decisions/0184 \u00a71), area config/releases (the 'releases' section exists in the manifests). The Releases job (release_job.py) raised it, so that is its component. Tier 1 stays: a failed build job is a machinery fault that the Tier I role decides in its lane, with no money or member data involved. Priority is Urgent (2): the clock raised it when the 240-minute Incoming allowance passed, replacing the provisional 3 (Due), and it stays there. Nothing was defaulted.",
    "actions": [],
    "session": "st-2558-270101180745"
+  },
+  {
+   "n": 4261,
+   "task": 3287,
+   "ticket": 533,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read support-packet.json: request, thread, rulings, results #2548/#2549/#2550/#3016/#3282/#3283, and app/admin/manifests.php). What changes: nothing in code, data or settings. Files changed: none; tools/batch/release_job.py is NOT touched (Done-when forbids it; #2549 showed its prompt correctly tells the model to use only the sources given). Cause (recorded by #2549): release job rel-st2539 was given only app/admin/manifests.php, a static menu, so the build task 'the crawler assigns only Open hubs' had no crawler hub-assignment source; the fault is #2539's file list. Tests: none needed, as there is no code change. Scope: this ticket is closed as a duplicate of the earliest twin TRV-20261225-00139, or merged into it, as the PM's close step. Re-running #2539 needs a new ticket naming the crawler hub-assignment source, its tests and which Open rule changes. The current Done-when already states this, so it is unchanged.",
+   "actions": [],
+   "session": "st-3287-270101180806"
   }
  ]
 }
