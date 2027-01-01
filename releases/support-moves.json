@@ -35049,6 +35049,22 @@
    "run": "53102535633",
    "evidence": "Actions run 53102535633 started (call st-2262-270101064554)",
    "session": "st-2262-270101064554"
+  },
+  {
+   "n": 2647,
+   "task": 2262,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: the Diagnostic's two lines (runs 3 and 4 on task #2261) repeat runs 1-2: ADR check is open (0184 is the queue's own rule, not a ruling on this failure) and the duplicate check only lists five unverified possible duplicates. Cause already found and ruled in task #2249 (cite task #1001 result; tools/batch/release_job.py CANNOT line): the job packet for task #999 lacked the files gaps 1 and 2 need, so the batch answered CANNOT twice. Re-running the Diagnostic gives the same No-go, so I record the cause.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #999 failed because its job packet lacked the files gaps 1 and 2 need (model answered CANNOT twice); fix: re-run #999 with those files in --files, or split gaps 1 and 2 into separate releases. Possible duplicates unverified, none merged. Cite: task #1001 result; task #2249 ruling; tools/batch/release_job.py."
+    }
+   ],
+   "session": "st-2262-270101064554"
   }
  ]
 }
