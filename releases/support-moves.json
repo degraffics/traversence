@@ -51311,6 +51311,21 @@
     }
    ],
    "session": "st-3041-270101155357"
+  },
+  {
+   "n": 3838,
+   "event": "record",
+   "kind": "result",
+   "note": "Built and handed over on PR #3168: sm-batch-no-place.zip, sha256 9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea, built on Sync 2027-01-01 15:00 UTC (mirror 605f28f). SupportRun::inFlight counts a rel-st build job only while it is Queued on its call (claimed, not yet confirmed by Batch's create response with a batch id). A confirmed one holds no place at any age. lostBuilds' new lostSends settles an unconfirmed call after BUILD_PLACE_MIN by the ledger: sent or done goes on Running at Batch, anything else goes to buildFailed. FAQ 0115 is updated. Tests with the zip: build_place 23/23 (16 fail on live), run_cap 22/22, sweep_starve 10/10, task_states 33/33 (its code check now counts lostSends), lost_calls 4/4, session_door 124/124. Across the support-step5 PHP suite, the zip and live differ in nothing else. build_job_finish 9 and build_job_retry 4 and 6 flake on both (a call id masked as a card number). Preflight passed (send.py's door, mirror at HEAD). It waits for the planning, design, build and tier4 gates. The 0184 \u00a75 note follows in a docs PR after the merge. The before numbers are on move 3777. The after numbers come once it is live.",
+   "role": "Builder",
+   "session": "session_01CXLi5gh6WFSgaQ4AFzxAwu",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3168"
+   ],
+   "evidence": "Built and handed over on PR #3168: sm-batch-no-place.zip, sha256 9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea, built on Sync 2027-01-01 15:00 UTC (mirror 605f28f). SupportRun::inFlight counts a rel-st build job only while it is Queued on its call (claimed, not yet confirmed by Batch's create response with a batch id). A confirmed one holds no place at any age. lostBuilds' new lostSends settles an unconfirmed call after BUILD_PLACE_MIN by the ledger: sent or done goes on Running at Batch, anything else goes to buildFailed. FAQ 0115 is updated. Tests with the zip: build_place 23/23 (16 fail on live), run_cap 22/22, sweep_starve 10/10, task_states 33/33 (its code check now counts lostSends), lost_calls 4/4, session_door 124/124. Across the support-step5 PHP suite, the zip and live differ in nothing else. build_job_finish 9 and build_job_retry 4 and 6 flake on both (a call id masked as a card number). Preflight passed (send.py's door, mirror at HEAD). It waits for the planning, design, build and tier4 gates. The 0184 \u00a75 note follows in a docs PR after the merge. The before numbers are on move 3777. The after numbers come once it is live.",
+   "key": "sm-batch-no-place",
+   "context_k": 190,
+   "at": "2027-01-01T15:56:47Z"
   }
  ]
 }
