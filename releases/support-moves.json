@@ -51232,6 +51232,21 @@
     }
    ],
    "session": "st-3036-270101155306"
+  },
+  {
+   "n": 3833,
+   "task": 3047,
+   "ticket": 459,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked on main: tools/workflow-tests/test_runs_to_support.py passes context=40 to support_move.add_record at Readers.rec (line 119) and the inline call (line 136), so the #2085 change (asked as 30) is already in, with a higher value from support move 1158. python3 -m unittest tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. Cause (tasks #2093, #2094, #2642): the build job's packet carried no source files, so release_job.py correctly answered CANNOT twice; release_job.py is not defective. Files changed: none. Tests: that same file. Close as already fixed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed. #2085 is already on main (context=40 at lines 119 and 136 of tools/workflow-tests/test_runs_to_support.py, 15/15 tests OK). The build job failed only because its packet had no source files."
+    }
+   ],
+   "session": "st-3047-270101155319"
   }
  ]
 }
