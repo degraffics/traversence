@@ -23920,6 +23920,22 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: A task can start on a ticket closed milliseconds earlier"
+  },
+  {
+   "n": 1790,
+   "task": 1670,
+   "ticket": 197,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (action plan): nothing needed in code or data; no file or test changes. Checked handoffs/2415-qb-probe.md and traverse-3way-sync/sync-app/lib/QbProbe.php: QbProbe::stuck (line 315) marks a run left 'running' past STUCK_AFTER=600 as 'stuck' and raises this alert once, so the entry qbprobe:run:43868 is already in its designed end state and must be left as is (the Done-when says so). A run is once per asking record, so a retry needs a NEW question/decision record whose body starts with QbProbe::ASK ('behaviour-check: quickbooks'). Steps: (1) IT manager reads the job-qb_probe_tick last run at https://traversence.com/admin/config/scheduler#job-qb_probe_tick (live reads only via live-read.yml) and records which step hung; (2) IT manager files a new asking record starting 'behaviour-check: quickbooks' (optionally 'for #2372'), which QueueDispatch::record hands to QbProbe::onRecord; it needs QB_SANDBOX_* keys and the sandbox company connected (https://traversence.com/admin/config/register#svc-quickbooks); (3) confirm the new qbprobe:run:<record> ends done or failed, not running. Proof test if a code fix is later found: php tools/order-tests/qb-probe.php $SITE_APP (93 passed, 0 failed per the Release 3 hand-off; not re-run, as no code changes). Sandbox only, no real money (R29). If the last run shows the hang recurs in the same step, open a separate code-fix ticket for that step then.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix = nothing needed in code or data. Operational steps: IT manager reads the job-qb_probe_tick last run to identify the hung step, then asks again with a new record starting with the ask words; qbprobe:run:43868 stays as stuck.",
+     "cite": "handoffs/2415-qb-probe.md; QbProbe::stuck/ASK in sync-app/lib/QbProbe.php"
+    }
+   ],
+   "session": "st-1670-270101001930"
   }
  ]
 }
