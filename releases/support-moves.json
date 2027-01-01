@@ -51159,6 +51159,23 @@
    "evidence": "15:50 UTC queue: Incoming 3 (5 at 14:54), Diagnosing 340 (326)",
    "ticket": 407,
    "at": "2027-01-01T15:52:18Z"
+  },
+  {
+   "n": 3827,
+   "task": 3034,
+   "ticket": 456,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: Diagnostic runs 1 and 2 both gave ADR Go (nothing set) and duplicate No-go listing TRV-20261225-00137 and four later tickets; #2079 found the same alert (move refused for a decide task without a closed_set cite). Earliest is TRV-20261225-00137.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "TRV-20261225-00137",
+     "reason": "Same alert as TRV-20261225-00137: a support move refused for a decide task lacking a closed_set cite; the Diagnostic duplicate check listed it in runs 1 and 2."
+    }
+   ],
+   "session": "st-3034-270101155034"
   }
  ]
 }
