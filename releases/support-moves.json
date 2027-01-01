@@ -55318,6 +55318,31 @@
    "run": "53173222567",
    "evidence": "Actions run 53173222567 started (call st-3215-270101172734)",
    "session": "st-3215-270101172734"
+  },
+  {
+   "n": 4134,
+   "task": 2802,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #2313 stopped twice only because its ADR check said 'open' while citing 0184 itself (the support queue, which sets build-job alerts as System/Alert tickets, Tier I) and its duplicate check listed 5 earlier build-job failure tickets. No ruling from Jason exists; none needed. Cause of the alert (from the request): job #2283 re-ran build task #999 whose packet lacked what the plans say (no code change in this repo); fix belongs to tools/batch/release_job.py / job packet, not a re-send.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check answered: already set by decisions/0184 (a site-raised failure is a System/Alert ticket, Tier I, decided by the Project Manager); nothing new is being decided. Possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are the same failure family and are handled in this ticket, not merged blindly. Next work: fix the job packet / tools/batch/release_job.py cause named in the request, then re-run task #2283 from its ticket.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2313,
+     "reason": "Answered by the ruling: ADR check resolved to already set (0184); duplicates noted; the stop was a false open, not a blocker."
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: 0184 sets how this alert is handled; the diagnosis continues with the remaining tasks and the fix of the job packet named in the request."
+    }
+   ],
+   "session": "st-2802-270101172418"
   }
  ]
 }
