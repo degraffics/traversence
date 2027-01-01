@@ -49046,6 +49046,22 @@
    "run": "53154286193",
    "evidence": "Actions run 53154286193 started (call st-2937-270101144933)",
    "session": "st-2937-270101144933"
+  },
+  {
+   "n": 3670,
+   "task": 2870,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #2610's thread: the release job answered CANNOT twice (rel-st2610-270101092115, ...092308): the plans decide no code change, ReleaseJob::cannot is already in main (#2263). A third run of the same build job would give the same CANNOT, and machinery ticket TRV-20270101-00131 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2610 was a build job that answered CANNOT twice: no code change is needed, because ReleaseJob::cannot is already in main (#2263). Running it again cannot succeed. The remaining work is a re-run of #1693, which needs a decision on its packet and ticket id (11 or 2161). Machinery ticket TRV-20270101-00131 is open."
+    }
+   ],
+   "session": "st-2870-270101144906"
   }
  ]
 }
