@@ -39108,6 +39108,48 @@
    "run": "53112980515",
    "evidence": "Actions run 53112980515 started (call st-2504-270101082636)",
    "session": "st-2504-270101082636"
+  },
+  {
+   "n": 2950,
+   "task": 2504,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ruling (Tier I, nothing to Jason): #2136 and #2137 stopped because the build job was not given scripts/support_tick.php, SupportQueue, QueueTruth or the migration. Cause, read in SupportRun::sendBuildJob: the job gets only live files whose full app/|website|trvgo/ path appears in a Done task's evidence or a handoffs plan it names, never the build task's own text, and the task text wrote scripts/support_tick.php (live path is app/scripts/support_tick.php). Re-running unchanged would fail again (same as #1989, #1990). Fix: the plan's files, by full live path, are: app/lib/SupportIntake.php (runApproved, add runRolling), app/lib/SupportQueue.php, app/lib/QueueTruth.php, app/scripts/support_tick.php (the clock's support_tick), app/data/support-intake-map.json (first_batch.rolling {on:false,size:10}; releases/support-intake-map.json byte-equal copy), and a new migration in app/migrations/ adding support_tickets.intake_batch INT UNSIGNED NULL guarded by information_schema, safe twice (R34). Rolling rule: on only when map rolling.on is true; take size (10) open Work tickets at Incoming, stamping intake_batch; take none while any ticket of the last batch is not Closed; a second run adds nothing; test tools/support-step5-tests/rolling.php covers each Done-when line. Replacing #2136 and #2137 with new build and test tasks, after this Done task so the job reads these paths. Checked: files exist live in site/app (lib, scripts, data); sources decisions/0184 s1, CLAUDE.md R3, R6, R11.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): #2136 and #2137 are changed, not re-run as they were. The build job reads only live files named by full path in a Done task evidence; scripts/support_tick.php was never matched (live path app/scripts/support_tick.php) and SupportQueue and QueueTruth were only in task text. Task #2504 evidence now names every file by full path; replacement build and test tasks follow it. Tier I, nothing to Jason. Not Jason ruling.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; decisions/0184 s1; CLAUDE.md R6"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2136,
+     "reason": "Replaced: its files were not given to the build job (paths not in a Done task evidence); see task 2504."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2137,
+     "reason": "Replaced: same cause as 2136; the test follows the new build task."
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch with the files named in task 2504 evidence (app/lib/SupportIntake.php runRolling, app/lib/SupportQueue.php, app/lib/QueueTruth.php, app/scripts/support_tick.php, app/data/support-intake-map.json with releases/support-intake-map.json byte-equal, new migration app/migrations/ adding support_tickets.intake_batch, guarded and safe twice). Map rolling.on false by default.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "After the build task: add tools/support-step5-tests/rolling.php covering each Done-when line (10 taken in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing).",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "reply",
+     "body": "Project Manager: the two stopped build tasks are replaced; the build job was never given their files (it reads only full paths in a Done task evidence), now named in task 2504."
+    }
+   ],
+   "session": "st-2504-270101082636"
   }
  ]
 }
