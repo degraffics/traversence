@@ -50680,6 +50680,22 @@
    "run": "53159480895",
    "evidence": "Actions run 53159480895 started (call st-2949-270101153357)",
    "session": "st-2949-270101153357"
+  },
+  {
+   "n": 3790,
+   "task": 2879,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2701 failed twice with the same CANNOT: job B's test needs SupportIntake::runRolling from job A (#2700, also failed) and SupportIntake/SupportQueue/GaugeTasks sources that were not given. A rerun unchanged repeats it; its inputs need changing by the owner. Same cause as #2700, escalated in #2878.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2701 failed twice with the same CANNOT (depends on job A #2700 and missing SupportIntake/SupportQueue/GaugeTasks sources); rerunning unchanged will not help."
+    }
+   ],
+   "session": "st-2879-270101153355"
   }
  ]
 }
