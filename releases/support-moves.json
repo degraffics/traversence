@@ -38991,6 +38991,23 @@
     }
    ],
    "session": "st-2501-270101082157"
+  },
+  {
+   "n": 2941,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-system-key r3 (zip e544001a verified = PR #3138 head ae498894), on live mirror def7595. It's r2 (my Go 2919) plus one change on SupportIntake.php line 192, which release-send refused as failure-no-ticket. A failed repeat-count write now opens its own System ticket 'support-intake-repeat'. If that can't open, it records a noGo. It's guarded twice: never for the alarm's own key (skey !== 'support-intake-repeat'), and never while an alarm is already being raised (the static lockAlarm, reset in finally).\n\nMy probe: a MariaDB trigger refuses every 'Seen again:' row, then the same System key arrives 6 times. The result is one ticket for the finding and one 'support-intake-repeat' ticket, nothing thrown to the caller, and no recursion: the alarm's own repeat that fails again stops at the key guard.\n\nThe branch now has main's no_dead_ends (no diff in tools/support-step5-tests/ but the new system_ticket_key checks): 90 checks, 0 failed, where r2's branch copy gave 3. Tests, MariaDB 10.11, fresh database each: system_ticket_key 23 of 23, settle_by_code 66, settle_work 54, run_cap 22, test_release_job all passed. Lint clean. Zip check as the handover's session, with main's claims: clean. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-system-key r3 (zip e544001a verified = PR #3138 head ae498894), on live mirror def7595. It's r2 (my Go 2919) plus one change on SupportIntake.php line 192, which release-send refused as failure-no-ticket. A failed repeat-count write now opens its own System ticket 'support-intake-repeat'. If that can't open, it records a noGo. It's guarded twice: never for the alarm's own key (skey !== 'support-intake-repeat'), and never while an alarm is already being raised (the static lockAlarm, reset in finally).\n\nMy probe: a MariaDB trigger refuses every 'Seen again:' row, then the same System key arrives 6 times. The result is one ticket for the finding and one 'support-intake-repeat' ticket, nothing thrown to the caller, and no recursion: the alarm's own repeat that fails again stops at the key guard.\n\nThe branch now has main's no_dead_ends (no diff in tools/support-step5-tests/ but the new system_ticket_key checks): 90 checks, 0 failed, where r2's branch copy gave 3. Tests, MariaDB 10.11, fresh database each: system_ticket_key 23 of 23, settle_by_code 66, settle_work 54, run_cap 22, test_release_job all passed. Lint clean. Zip check as the handover's session, with main's claims: clean. Not run: send.py --check (refused by the session hook).",
+   "ticket": 516,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e544001a8d4914a4881b65967434d27de5b84b2e2a8297dfe96c2bcd9d337cc4",
+   "at": "2027-01-01T08:24:31Z"
   }
  ]
 }
