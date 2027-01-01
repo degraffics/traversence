@@ -11,7 +11,9 @@ land() calls mode() here, which gives one of three ways:
 - 'records': a session with the switch on (releases/rules.json session_hooks.records_fold, or TV_RECORDS_FOLD=1 for
   one command). The same apply runs on origin/main as a dry run, so a refusal shows at once. Then one new file,
   records/<session>/<id>.json, is pushed to the `records` branch. It holds the tool, its arguments, the session and
-  the moment, and is only ever added, never edited. The tool waits for the fold's marker on main and returns the real
+  the moment, and is only ever added, never edited. The tool then dispatches records-fold.yml on ref main (dispatch()):
+  a push to `records` can't start it, because a push runs the workflow file in the pushed commit's own tree and the
+  branch holds only requests (the proving request, moves 3374 and 3386). The tool waits for the fold's marker on main and returns the real
   result. This is a real check, fetched every STEP s, at most WAIT s. Past that it prints `queued <id>` and exits 0.
 - 'fold': tools/page-audit/records_fold.py reruns the request's command with TV_FOLD_HEAD set. Each land() then
   commits on that local ref, one commit per move with a `Records-Request: <id>#<k>` trailer, and pushes nothing.
@@ -29,6 +31,7 @@ LANDS = ('releases/support-moves.json', 'releases/queue-moves.json', 'releases/c
 TOOLS = ('tools/page-audit/support_move.py', 'tools/page-audit/queue.py', 'tools/page-audit/checkout.py')
 ENV_KEEP = ('CLAUDE_CODE_REMOTE_SESSION_ID', 'CHECKOUT_SESSION', 'QUEUE_AS', 'QUEUE_TICKET')
 WAIT = 120
+FOLD_WORKFLOW = 'records-fold.yml'
 STEP = 3
 KEEP = 500          # the marker keeps its newest KEEP entries; `last` says where the fold reached on the branch
 _state = {'id': None, 'k': 0}
@@ -245,6 +248,33 @@ def push_request(req, docs, tries=5):
     raise SystemExit('The records branch kept moving: the request didn\'t land after %d tries. Run it again.' % tries)
 
 
+def github_repo(docs):
+    """'owner/name' of origin when it is GitHub (directly or through the session git proxy's /git/ path), else ''."""
+    _, url, _ = git(docs, 'remote', 'get-url', 'origin')
+    m = re.search(r'(?:github\.com[/:]|/git/)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$', url or '')
+    return '%s/%s' % (m.group(1), m.group(2)) if m else ''
+
+
+def dispatch(docs, repo=None, run=None):
+    """Starts records-fold.yml on ref main, so only main's workflow runs (never the records branch's). True when GitHub took it.
+    A failure is a warning, never an exit: the request is on the branch, the wait goes on, and the next dispatch or the
+    schedule folds it."""
+    repo = github_repo(docs) if repo is None else repo
+    if not repo:
+        print('records: origin is not a GitHub repository; records-fold.yml was not dispatched', file=sys.stderr)
+        return False
+    run = run or subprocess.run
+    cmd = ['gh', 'api', '-X', 'POST', 'repos/%s/actions/workflows/%s/dispatches' % (repo, FOLD_WORKFLOW), '-f', 'ref=main']
+    try:
+        r = run(cmd, capture_output=True, text=True, timeout=30)
+        ok, why = r.returncode == 0, (r.stderr or r.stdout or '').strip()[:200]
+    except (OSError, subprocess.TimeoutExpired) as e:
+        ok, why = False, str(e)[:200]
+    if not ok:
+        print('records: records-fold.yml was not dispatched (%s); the request waits for the next fold' % why, file=sys.stderr)
+    return ok
+
+
 def marker(docs, ref='origin/main'):
     rc, out, _ = git(docs, 'show', '%s:%s' % (ref, MARKER))
     try:
@@ -293,6 +323,7 @@ def request(build, msg, docs):
         req = new_request(docs, msg)
         push_request(req, docs)
         _state['id'] = req['id']
+        dispatch(docs)
     landed, got = wait(_state['id'], k, docs)
     if not landed:
         print('queued %s: records-fold.yml lands it on main' % _state['id'])
