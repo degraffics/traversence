@@ -6,42 +6,49 @@
     "zip": "site-app-token-562.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 12:10:41",
     "staged_at": "2027-01-01 12:10:43",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 12:10:45",
+    "live_at": "2027-01-01 12:10:45",
     "files": {
         "app/ui/faq/170-team/0090-which-github-key-does-the-site-save-records-with.md": {
             "sha": "71a0330c9ffd8d1807f9aacbfd046e247cb70f8ab6b4ae289e64ef5faf3eba1c",
             "size": 693,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Operations.php": {
             "sha": "e3aa8364c37ba647ca3a9cc14330c928427559f4ddf331fc3f8d4a6d4bf23de3",
             "size": 81444,
-            "live_was": "c3afdf2ea1342bb95aa3d862a0f1bd50b773a89941c26b3fd5d3df07150ceef0"
+            "live_was": "c3afdf2ea1342bb95aa3d862a0f1bd50b773a89941c26b3fd5d3df07150ceef0",
+            "existed": true,
+            "old_sha": "c3afdf2ea1342bb95aa3d862a0f1bd50b773a89941c26b3fd5d3df07150ceef0"
         },
         "app/lib/DocsRepo.php": {
             "sha": "235e816a03e8bd833351de4501a51a9a27ae3877fa2d7b7b625b8767e1f68992",
             "size": 36949,
-            "live_was": "dcca12d4a3ca1e578cf1a1de61cfc526dca9384053694b1a3f05fa4329c40e77"
+            "live_was": "dcca12d4a3ca1e578cf1a1de61cfc526dca9384053694b1a3f05fa4329c40e77",
+            "existed": true,
+            "old_sha": "dcca12d4a3ca1e578cf1a1de61cfc526dca9384053694b1a3f05fa4329c40e77"
         },
         "app/lib/service-defs.php": {
             "sha": "5f11cc74c1506e2ed93d07c7745097bd157e0cfb17ddb032b7aa72f617863ca6",
             "size": 49382,
-            "live_was": "af64c2ccaf3e8bffc6242494daa648002d12db40490bb164dd203823175bccf0"
+            "live_was": "af64c2ccaf3e8bffc6242494daa648002d12db40490bb164dd203823175bccf0",
+            "existed": true,
+            "old_sha": "af64c2ccaf3e8bffc6242494daa648002d12db40490bb164dd203823175bccf0"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T12:10:44+00:00",
+        "where": "live",
+        "at": "2027-01-01T12:10:49+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -51,27 +58,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "4 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -96,6 +88,21 @@
             "at": "2027-01-01T12:10:44+00:00",
             "by": 0,
             "msg": "Put on staging (4 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T12:10:45+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T12:10:45+00:00",
+            "by": 0,
+            "msg": "Published: 4 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T12:10:49+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
