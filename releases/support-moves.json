@@ -43831,6 +43831,21 @@
     }
    ],
    "session": "st-2702-270101100532"
+  },
+  {
+   "n": 3291,
+   "event": "record",
+   "kind": "result",
+   "note": "Result: PR #3147 head f73b57eb60f37af287b3f27801a5d3213685722f meets the CTO's four Tier 4 conditions (move 3229). (1) records.SCHEMA whitelists each tool's record commands and flags, checked in the session before the push and again in the fold; a request off it becomes its refusal move; a claim's --mirror uses the fold's own read-only mirror checkout, made only when needed. (2) One concurrency group, safe twice, dispatching release-send and queue-ping. (3) session_hooks.records_fold false. (4) align.py stop counts pending requests. The push token comes from one place: job fold-app mints the records-writer app token from RECORDS_WRITER_KEY in the main-only records-writer environment once vars.RECORDS_WRITER_APP_ID is set, else job fold uses GITHUB_TOKEN; both run .github/actions/records-fold. Tests: test_records_fold.py 10 pass; checkout, claims, release-send, session-hook and workflow-setup checks pass. Needs: Release & QA review on this head, then the session manager merges.",
+   "role": "Builder",
+   "session": "session_01CXLi5m9cK7WazGm7KMwTRz",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3147"
+   ],
+   "evidence": "Result: PR #3147 head f73b57eb60f37af287b3f27801a5d3213685722f meets the CTO's four Tier 4 conditions (move 3229). (1) records.SCHEMA whitelists each tool's record commands and flags, checked in the session before the push and again in the fold; a request off it becomes its refusal move; a claim's --mirror uses the fold's own read-only mirror checkout, made only when needed. (2) One concurrency group, safe twice, dispatching release-send and queue-ping. (3) session_hooks.records_fold false. (4) align.py stop counts pending requests. The push token comes from one place: job fold-app mints the records-writer app token from RECORDS_WRITER_KEY in the main-only records-writer environment once vars.RECORDS_WRITER_APP_ID is set, else job fold uses GITHUB_TOKEN; both run .github/actions/records-fold. Tests: test_records_fold.py 10 pass; checkout, claims, release-send, session-hook and workflow-setup checks pass. Needs: Release & QA review on this head, then the session manager merges.",
+   "key": "sm-records-off-main",
+   "context_k": 175,
+   "at": "2027-01-01T10:09:42Z"
   }
  ]
 }
