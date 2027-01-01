@@ -38975,6 +38975,22 @@
    "verdict": "approve",
    "sha": "8d7a6ea68cc44a9c78b61535223ef39552d8eff1ce45de0fdf56fa8837a8a8bd",
    "at": "2027-01-01T08:24:14Z"
+  },
+  {
+   "n": 2940,
+   "task": 2501,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code/data/setting change. Cause (task #1642): job #1630 was too large and its packet lacked Releases.php, the Permissions seed migration and releases_tick.php, so both runs answered CANNOT (valid end_turn). tools/batch/release_job.py already handles CANNOT: ReleaseJob::cannot()/send() hand it off and open a ticket event; tools/releases-tests/test_release_job_cannot.php ran here, all ok. Fix = re-run #1630 from TRV-20261218-00001 split per handoffs/support-step3-ticket1-plan.md 'Order and size' (split: pages() first): R1 app/lib/Releases.php pages() w/o / and /faq.php fallback, test tools/support-step3-tests/gate.php; R2 checks_ok retry tick + app/scripts/releases_tick.php + Scheduler JOBS/AUTO; R3 ReleaseEnv::slots + AuditClock + Permissions seed migration (releases.direct_upload, safe twice). Each job's --files names every source file it needs. Tests: gate.php, test_package_gate.py, page.php/page.mjs. Tier 1 unchanged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Fix set: code fix by re-running ticket TRV-20261218-00001 task #1630 as three smaller build jobs (pages(); retry tick + releases_tick.php; slots + Permissions migration), each with all needed files in its packet. No change to release_job.py.",
+     "cite": "handoffs/support-step3-ticket1-plan.md (Order and size); tools/releases-tests/test_release_job_cannot.php"
+    }
+   ],
+   "session": "st-2501-270101082157"
   }
  ]
 }
