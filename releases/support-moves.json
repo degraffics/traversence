@@ -25220,6 +25220,21 @@
    "evidence": "admin-words-1503 live: release #941, byte-checked. Record numbers are out of staff text in 36 admin files (gates: design 1860, CTO 1861, CFO 1863, build 1864).",
    "ticket": 339,
    "at": "2027-01-01T01:18:02Z"
+  },
+  {
+   "n": 1884,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sq-settle-407b r2 (PR #3115 head 2a35624; zip sha256 02ad5104 matches). This answers my No-go 1870. Diff against fa500761: SupportSettle.php, the FAQ and release.json; every other file is byte-identical. reopenCandidates now reads only tickets whose thread holds a rule-4 line not yet undone (undo_data with rule work and no undone key). settle_close and settle_wait both carry rule work: close() merges rule into the undo data, and reopenOne and SupportRun::undo set undone. So a Pending, Other ticket wait a person set is never read. It reads past a kept cursor ('reopen'): ids above it, then a wrap to ids at or below it, with no overlap. That closes condition 5's starvation. The builder reports a starvation test (move 1877); I didn't rerun it (no MariaDB here). php -l is clean. The FAQ now says the Founder's imports are included, which answers 1870's advisory. Move 1699's seven conditions are all met. Its 0184 \u00a75 note (PR #3109) already describes this release; no docs change is needed.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sq-settle-407b r2 (PR #3115 head 2a35624; zip sha256 02ad5104 matches). This answers my No-go 1870. Diff against fa500761: SupportSettle.php, the FAQ and release.json; every other file is byte-identical. reopenCandidates now reads only tickets whose thread holds a rule-4 line not yet undone (undo_data with rule work and no undone key). settle_close and settle_wait both carry rule work: close() merges rule into the undo data, and reopenOne and SupportRun::undo set undone. So a Pending, Other ticket wait a person set is never read. It reads past a kept cursor ('reopen'): ids above it, then a wrap to ids at or below it, with no overlap. That closes condition 5's starvation. The builder reports a starvation test (move 1877); I didn't rerun it (no MariaDB here). php -l is clean. The FAQ now says the Founder's imports are included, which answers 1870's advisory. Move 1699's seven conditions are all met. Its 0184 \u00a75 note (PR #3109) already describes this release; no docs change is needed.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "02ad51042543aac79c59a385c2bc7cbaecfb48d2c5928984ed69f0afa7603aaf",
+   "at": "2027-01-01T01:18:35Z"
   }
  ]
 }
