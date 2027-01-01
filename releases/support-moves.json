@@ -68485,6 +68485,16 @@
    "run": "53219565716",
    "evidence": "Actions run 53219565716 started (call st-3744-270101235721)",
    "session": "st-3744-270101235721"
+  },
+  {
+   "n": 5047,
+   "task": 3740,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Edited only app/lib/SupportRun.php (site mirror copy, php -l clean): toBuildJob now calls new buildFitsJob() first and returns toSession() unless the task's words and the ticket's done-task evidence name at least one app/website/trvgo file and none under tools/, handoffs/, decisions/, releases/, .github/, workers/, extension/, deliveries/. Read only toBuildJob/sendBuildJob and the line-323 caller. Not done: tools/support-step5-tests build_job_retry (17 of 30 fail), build_job_cannot (3 of 13) and build_place (4 of 23) PASS with the guard disabled and FAIL with it on, because their fixture build tasks name no file, so they now go to a session (refusal 'packet lacks a file'). The fixtures must name an app/ file (tests only, a separate task), then the change needs a release through send.py; the edit is in the untracked mirror, not in main, and not released.",
+   "actions": [],
+   "session": "st-3740-270101235336"
   }
  ]
 }
