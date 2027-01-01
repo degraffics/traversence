@@ -52589,6 +52589,21 @@
    "run": "53165633229",
    "evidence": "Actions run 53165633229 started (call st-3091-270101162505)",
    "session": "st-3091-270101162505"
+  },
+  {
+   "n": 3933,
+   "task": 2220,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL 'no migration still marked' (others error too): ReleaseWatch::markDelivery does require_once __DIR__.'/DocsRepo.php', and the test evals ReleaseWatch.php from tools/release-gate-tests/ (where __DIR__ has no DocsRepo.php) while stubbing class DocsRepo itself; the strip list on line 14 removes only the Database.php and Releases.php requires. So the cause is that the test is stale: the fix is one line, adding \"require_once __DIR__ . '/DocsRepo.php';\" to that str_replace list. Job #2197 answered CANNOT (message cut at 'that file's curren...') twice: the build job's prompt named the test file, but the answer's reason shows it could not use its current content; the whole file is only 3013 bytes, so the likely gap is in how the job's packet carried the file (tools/batch/release_job.py only passes --files paths). Not a site bug; ReleaseWatch.php is right. Next: re-run #2197 with the file's full text inlined in the prompt, or make the one-line fix by session, then send as a release.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: test_markdelivery_migration.php line 14 strips only the Database.php and Releases.php requires; ReleaseWatch.php also requires DocsRepo.php, which the test stubs, so eval fails to open tools/release-gate-tests/DocsRepo.php. Fix: add the DocsRepo require_once to the strip list. The build job answered CANNOT twice because it could not take the file as given; re-run with the test text inlined, or fix by hand."
+    }
+   ],
+   "session": "st-2220-270101162154"
   }
  ]
 }
