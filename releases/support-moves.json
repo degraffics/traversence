@@ -41473,6 +41473,22 @@
     }
    ],
    "session": "st-2604-270101091850"
+  },
+  {
+   "n": 3121,
+   "task": 2424,
+   "ticket": 429,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1733 already found the cause (batch lane worked; model answered CANNOT both times because the job for task #1722 was given only manifests.php; handler doesn't treat CANNOT as handled). Diagnostic No-go is only an ADR 'open' routing note plus a possible-duplicate list that is unconfirmed; no listed ticket is cited as the same failure, so not closing as duplicate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found in task #1733: release job for task #1722 answered CANNOT (insufficient sources); not a lane fault. Do not re-run #1722; confirm TRV-20261226-00089 closed."
+    }
+   ],
+   "session": "st-2424-270101091923"
   }
  ]
 }
