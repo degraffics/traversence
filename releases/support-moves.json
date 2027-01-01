@@ -65417,6 +65417,22 @@
     }
    ],
    "session": "st-3599-270101212449"
+  },
+  {
+   "n": 4824,
+   "task": 3619,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Read: thread (CTO ruling moves 4747/4750 amending #407; Jason's direction move 4735), task 3583's diagnosis of live SupportRun.php, decisions/0184 (FAILURE-IS-A-TICKET; Alert \u00a73; 2027-01-01 queue-stall note), 0183. Prior rulings found: (1) Jason move 1398 'any ticket in queue order, at most 6 at once, inside the AI cap' = run places, RUN_CAP=6; (2) 0184 note 2027-01-01 (CTO, #572): Batch build waits hold a place only BUILD_PLACE_MIN=90 min, no reserved share, 'a later ticket may cut the hold'; (3) 0184 FAILURE-IS-A-TICKET: on an existing ticket a failure is a task or escalation on that ticket, never a new ticket; Alert from environment escalates the affected ticket, opens none (0184 \u00a73). RESULT: no conflict needing removal (R3). Jason's move 4735 (6 tickets held start to finish) is newer direction and is the ruling; it reads move 1398's 'six' as tickets, so the CTO's 4747 amendment stands and supersedes the runs reading of the 2027-01-01 note only where a ticket's place is held between tasks. Release A (alertMove opens no ticket; fold open system:support-move-* tickets via SupportQueue::merge with Undo) CARRIES OUT 0184's FAILURE-IS-A-TICKET and \u00a73, no drop. Constraint for Release B: the ticket place must still release during a Batch wait past BUILD_PLACE_MIN (else the 2027-01-01 stall returns), and the queue order and AI cap stay unchanged. PLAN. Release A (PR 3184, gated): files app/lib/SupportRun.php (alertMove, foldAlertTickets), app/ui/faq/180-work-queue/0188; tests test_move_fail_no_ticket.php (17/17: a failed move writes one thread line and one alarm, opens 0 tickets; repeat opens 0 and no second line; no-ticket move still takes noGo). Release B (design handoffs/sm-queue-six-tickets-B.md, PR 3185; built by a fresh builder after A is live): app/lib/SupportRun.php: inFlight/inPlace count tickets holding a place (RUN_CAP=6 tickets); startReady prefers a held ticket's next task, then queue order; freed() only when a ticket finishes, stops, is Pending/escalated or its Batch wait passes BUILD_PLACE_MIN; ticketEvent() ('stuck-task-N') and onCannot()/block() record on the source ticket with the alarm, opening no ticket; SupportQueue.php only if the hold needs a field. Tests (new, php tools/*-tests/): six tickets each run consecutive tasks to Resolved with no foreign task starting between; a freed place is taken in the same event; Diagnosing count falls with 12 queued tickets; a failed move/stuck task opens 0 tickets; Batch wait past 90 min frees the place; crash/silent claim 12 h frees the place; alert lane outside the 6 (CTO 4747 \u00a76). Next: Evaluating -> Resolving, Release A ships first, owner Builder. No test run here (read-only check).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check, Tier IV: no prior ruling blocks the plan. Jason move 4735 (6 tickets held start to finish) is the newer direction and governs; the CTO 4747 amendment stands. Release A carries out 0184 FAILURE-IS-A-TICKET and \u00a73. Release B must still free a ticket place when a Batch wait passes BUILD_PLACE_MIN (0184 note 2027-01-01), with queue order and the AI cap unchanged.",
+     "cite": "decisions/0184 (FAILURE-IS-A-TICKET, \u00a73, note 2027-01-01); Jason move 1398 and 4735; CTO move 4747"
+    }
+   ],
+   "session": "st-3619-270101212331"
   }
  ]
 }
