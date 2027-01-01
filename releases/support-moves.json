@@ -27772,6 +27772,21 @@
    "run": "53078599549",
    "evidence": "Actions run 53078599549 started (call st-1585-270101025313)",
    "session": "st-1585-270101025313"
+  },
+  {
+   "n": 2089,
+   "task": 1585,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st1391-261230194443 and -261231195012 (cost.json + answer .md). Both batches (msgbatch_01X2FEuJWsyZcnGR1kRDYyqc, msgbatch_01KSSVLJ4vpA6oBn8UgeKSoe) returned one answer each, stop_reason end_turn, blank=[], ~$0.05 each. Each answer is a one-line 'CANNOT:' (release_job.py's allowed reply when sources are not enough), so no release came out. Cause is not the Batch lane or release_job.py: task #1391 (crawler assigns only Open hubs) was sent with sources from a different ticket (support-console.php, api/support.php, no crawler/hub code), and the plans said release 4 (#872, 38 checks passing) is already live. Fix: re-scope #1391 on TRV-20261225-00122 with the crawler file(s) named, or close it as already live; do not re-send the same job. Also the duplicate check flagged TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as likely duplicates of this alert.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: both build jobs answered CANNOT (valid output, not a lane fault): wrong sources for task #1391 (no crawler/hub code given) and plans say release 4 already live (#872). Next: re-scope #1391 on TRV-20261225-00122 with the crawler files named, or close it; then merge this ticket with its duplicates."
+    }
+   ],
+   "session": "st-1585-270101025313"
   }
  ]
 }
