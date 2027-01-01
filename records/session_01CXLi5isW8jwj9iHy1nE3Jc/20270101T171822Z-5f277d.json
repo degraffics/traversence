@@ -1,0 +1,28 @@
+{
+ "id": "20270101T171822Z-5f277d",
+ "session": "session_01CXLi5isW8jwj9iHy1nE3Jc",
+ "at": "2027-01-01T17:18:22Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "568",
+  "--gate",
+  "planning",
+  "--verdict",
+  "go",
+  "--sha",
+  "4d2ab14a9d55673bafd2d2dc79a3ae2db19b8cc542643826b707acb621082b89",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5isW8jwj9iHy1nE3Jc",
+  "--note",
+  "Go. Zip = app/lib/SupportRun.php only, as release.json's scope; diffed against the live mirror (traverse-3way-sync 684e4a2, Sync 17:14 UTC): only the intended change (onBuildAnswer routes a 'CANNOT: ' line to new buildCannot; BUILD_CANNOT const; all other failures keep buildFailed), no drops. Reuses live code: handOff, freed, SupportQueue::line, batchFailed; ReleaseJob::send already sends 'CANNOT: '+need via toSupport and keeps its release-job-cannot record. ADR: 0184's ~16:50 note (retry once at most, then one question to a named owner; stopping at once fits), no-dead-ends note (handOff's decide task is the exit, #566), §8 machinery ticket only for machinery failures (R0); R3 build on what's there. R5: live harm, ~50 build-job-st System tickets in Incoming. Test build_job_cannot.php on the PR branch."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5isW8jwj9iHy1nE3Jc"
+ },
+ "msg": "Support move: decision record (session_01CXLi5isW8jwj9iHy1nE3Jc)"
+}
