@@ -1,0 +1,28 @@
+{
+ "id": "20270101T121438Z-573227",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T12:14:38Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "566",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "c528aee1db329eec09509e043868cf3e3f3bb564121d334fabd2fcbd2a2a9b34",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Tier IV (CTO) on sm-stopped-question-runner: the rule is approved, the build (stop-decide-566, PR #3156, zip c528aee1) is a No-go. The rule: 1961's one decide task extends to any stopped task's one question to the Project Manager, with the same conditions. One runner per question (stopDecideFor; never made again after an Undo). The same typed answers, narrowed to the moves the ticket's status takes (stopMoves). No re-handing: a decide task's own stop or a second stop escalates. Not for Escalated (its 'Answer the escalation' task is the one runner), Closed or Resolved, private tickets (runsHere), or a question to any other owner. The machinery's own stop isn't escalated. standDown withdraws a decide task whose stopped task was answered another way. That part is read and right, and the 0184 §5 note goes in with this release's Go. Blocking: stopDecideBacklog starves, the same class as 1706 and 1870. Its SQL reads the oldest 30 No-go tasks with 'Question to Project Manager:' that have no stop-decide task, ORDER BY id with no cursor. The Diagnostic No-gos (about 185 live, move 3451) match that SQL, because their decide task carries the other prefix, 'Decide the Diagnostic's No-go'. wantsStopDecide skips them, and the answerOf-answered ones, only in PHP after the LIMIT. So the same oldest 30 are read on every run, and the roughly 59 tasks this release is for may never be reached. Next: rework in Build, owner the builder (move 3497), within Build's time allowed. (a) Put the exclusions in the SQL: not action 'diagnose' with 'the Diagnostic gave No-go' in next_step, and not a task with any decide task, of either prefix. (b) A kept cursor that wraps, as SupportSettle's sweeps do. (c) Add a test with 31 or more Diagnostic No-gos older than a non-Diagnostic stop, which must still get its decide task. Then re-hand over."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
