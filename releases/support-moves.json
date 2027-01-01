@@ -32302,6 +32302,27 @@
    "run": "53095326678",
    "evidence": "Actions run 53095326678 started (call st-2097-270101053539)",
    "session": "st-2097-270101053539"
+  },
+  {
+   "n": 2443,
+   "task": 2096,
+   "ticket": 362,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no data fix, setting or code fix. Cause is in PlaceCleanup::reviewTasks() (task 1450): it opens one Tier 3 ticket per look-alike guide pair after Re-place run 1. The merge is done, nothing waits, and Undo of run 1 exists. Under decisions/0164 (read: code never merges or edits a person's words) only a person can compare the guides town:228 (kept) and town:224 (folded, old key, words untouched) at /admin/explore/place_guides. Files changed: none. Tests: none needed, since no code or data changes. Task 1866 stopped because sessions only read live data, so it stays the open step for a person on the Editorial Director's queue. Not checked: the guides' text, which is live data and not in the packet.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person (Editorial Director) has compared the Tucson guides town:228 (kept) and town:224 (folded) at https://traversence.com/admin/explore/place_guides by hand, kept what is worth keeping, and recorded the outcome on this ticket. No code edits either guide.",
+     "cite": "decisions/0164 (code never merges or edits a person's words)"
+    },
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed from code or data. The fix is the by-hand guide comparison in task 1866, which is a person's step because sessions cannot read live guide text. Done-when recorded."
+    }
+   ],
+   "session": "st-2096-270101053452"
   }
  ]
 }
