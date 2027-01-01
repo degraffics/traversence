@@ -34969,6 +34969,35 @@
    "run": "53102412138",
    "evidence": "Actions run 53102412138 started (call st-1878-270101064449)",
    "session": "st-1878-270101064449"
+  },
+  {
+   "n": 2642,
+   "task": 2250,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan, from the packet only (thread, tasks #1082/#1877, tools/batch/release_job.py). Cause: both batch answers (rel-st1080-261226133439, -135002) were release_job.py's designed one-line 'CANNOT: app/lib/SupportQueue.php is not given'; the #1080 job was built without SupportQueue.php (273 KB, ~70k tokens) in --files, and the resend-once repeated identical input. Not a Batch or SYSTEM-prompt fault, so tools/batch/release_job.py needs no change. Fix = (1) DATA/INPUT FIX: re-run task #1080 from TRV-20261218-00007 with a sliced source file in --files (SupportQueue::inbound(), ticket(), apply(), the Pending/Requester-reply return, support_thread schema, prior-status field, held list) and a prompt line allowing a held-list table if needed; the sliced file must fit the context. (2) CODE FIX (small, separate task): the resend-once step (ReleaseJob/Batch lane on the site, not in this repo's named files; the owner reads it first) must not resend when the first answer is a CANNOT line; it should stop and open a ticket event naming the missing file instead of repeating identical input. Test for (2): a CLI php test under tools/ that feeds a CANNOT answer and asserts no second batch is sent and the ticket event is opened, and that fails on the old code. Proof of (1): task #1080's job returns a release (FILE blocks + release.json + test), not CANNOT. No setting change; no live data touched. Duplicates (00139, 00146, 00148, 00003, 00017) are likely the same cause but unconfirmed, so not merged here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1080 re-run with a sliced SupportQueue.php returns a release (not CANNOT); the resend step no longer resends an identical CANNOT answer and opens a ticket event naming the missing file, proven by a test that fails on the old code.",
+     "cite": "task #1082 and #1877 results on this ticket; tools/batch/release_job.py SYSTEM prompt"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1080 (TRV-20261218-00007) with a sliced SupportQueue.php in --files (inbound(), ticket(), apply(), Pending/Requester-reply return, support_thread schema)",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix: the resend-once step must not resend an identical CANNOT answer; it opens a ticket event naming the missing file; with a CLI test that fails on the old code",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2250-270101064406"
   }
  ]
 }
