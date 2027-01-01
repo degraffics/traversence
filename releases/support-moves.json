@@ -41595,6 +41595,23 @@
    "run": "53118719531",
    "evidence": "Actions run 53118719531 started (call st-2613-270101092204)",
    "session": "st-2613-270101092204"
+  },
+  {
+   "n": 3130,
+   "task": 2613,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: code fix in release_job.py/ReleaseJob not needed (task #1724 result, ruling #2603): both batch jobs ended normally but answered CANNOT because task #1703's packet did not name SupportQueue.php, releases/support-intake-map.json, GaugeTasks.php, scripts/support_tick.php. Change: no code or data change; re-run task #1703 on TRV-20261219-00005 with those four files named in its packet (plus SupportIntake.php and tools/support-step5-tes* test), or scope it to SupportIntake.php plus the map. Proof test: the re-run's release.json scope lists only named files and its test passes (send.py accepts it). Fix kind: nothing needed in code; a packet/task re-run.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1703 on TRV-20261219-00005 with SupportIntake.php, SupportQueue.php, releases/support-intake-map.json, GaugeTasks.php, scripts/support_tick.php and the support-step5 test named in its packet; send its release",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-2613-270101092204"
   }
  ]
 }
