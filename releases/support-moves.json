@@ -25648,6 +25648,23 @@
    "run": "53071706853",
    "evidence": "Actions run 53071706853 started (call st-779-270101015005)",
    "session": "st-779-270101015005"
+  },
+  {
+   "n": 1917,
+   "task": 779,
+   "ticket": 187,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Category Alert is right (raised by the site's own code for a failed Batch release job, decisions/0184 \u00a71). Area config/releases is right (one admin section; the job is tools/batch/release_job.py, rel-st764-261225145406, whose answer had no FILE or RELEASE blocks). Tier 1 and priority 3 fit: no live harm, a release draft wasn't sent, and the fix is to re-request the job or build the release in a session. Tier 1 is confirmed and nothing was defaulted. Open: the duplicate check (task 777) flagged TRV-20261225-00106, -00108, -00129, -00131 and -00133 as possible duplicates. That still needs a merge or close decision.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: system-raised Alert on config/releases, no live harm; provisional value confirmed"
+    }
+   ],
+   "session": "st-779-270101015005"
   }
  ]
 }
