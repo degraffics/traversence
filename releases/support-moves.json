@@ -30630,6 +30630,21 @@
     }
    ],
    "session": "st-1947-270101040849"
+  },
+  {
+   "n": 2314,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-start-closed-418 (PR #3123 head 55377c3; zip sha256 6b6d9692 matches). Diffed against live mirror 1e787df: SupportRun.php (+107), support-ticket-console.php (+4) and two FAQ files. php -l is clean on both PHP files. (1) 1789 holds: a send takes its call in claimCall, one transaction in which goneWhy locks the ticket's task rows FOR UPDATE, the same rows SupportSettle::stillFree locks, then reads the ticket. A close or merge by code therefore comes either before the send, which stands down (Queued, call '', STOOD_DOWN, a thread line, nothing sent), or after it, and then BUSY_SQL sees the call and leaves the ticket alone. Sessions, Batch and the third send path all use claimCall, and a refused Batch submit gives its call back. onStarted re-reads the same way: a ticket closed since the send gets no Running task, its call is taken back, the place is freed (R38) and the thread says why. fetchPacket refuses a closed or merged ticket's run. Lock order is safe: merge locks the ticket and then its tasks, and goneWhy locks tasks and reads the ticket without a lock, so the two can't cross. The ticket read is the transaction's first consistent read, so it sees a close that committed before the lock was granted. (2) 2170 holds: after an Undo of a settle or decide line, undoNext names one next step. It is Run for the Diagnostic the decide task was for (or the newest stopped task), else Escalate, and for a decide Undo it also says 'Nothing runs the Diagnostic's question now'. It is kept in the line's evidence, and the page draws it as Run and Escalate buttons on the existing data-st=trun and esc handlers, each greyed with its reason (R23, R24, R26). A merge undone from the kept ticket puts its next step on the returned ticket. Tests per the builder; not rerun here (no MariaDB).",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-start-closed-418 (PR #3123 head 55377c3; zip sha256 6b6d9692 matches). Diffed against live mirror 1e787df: SupportRun.php (+107), support-ticket-console.php (+4) and two FAQ files. php -l is clean on both PHP files. (1) 1789 holds: a send takes its call in claimCall, one transaction in which goneWhy locks the ticket's task rows FOR UPDATE, the same rows SupportSettle::stillFree locks, then reads the ticket. A close or merge by code therefore comes either before the send, which stands down (Queued, call '', STOOD_DOWN, a thread line, nothing sent), or after it, and then BUSY_SQL sees the call and leaves the ticket alone. Sessions, Batch and the third send path all use claimCall, and a refused Batch submit gives its call back. onStarted re-reads the same way: a ticket closed since the send gets no Running task, its call is taken back, the place is freed (R38) and the thread says why. fetchPacket refuses a closed or merged ticket's run. Lock order is safe: merge locks the ticket and then its tasks, and goneWhy locks tasks and reads the ticket without a lock, so the two can't cross. The ticket read is the transaction's first consistent read, so it sees a close that committed before the lock was granted. (2) 2170 holds: after an Undo of a settle or decide line, undoNext names one next step. It is Run for the Diagnostic the decide task was for (or the newest stopped task), else Escalate, and for a decide Undo it also says 'Nothing runs the Diagnostic's question now'. It is kept in the line's evidence, and the page draws it as Run and Escalate buttons on the existing data-st=trun and esc handlers, each greyed with its reason (R23, R24, R26). A merge undone from the kept ticket puts its next step on the returned ticket. Tests per the builder; not rerun here (no MariaDB).",
+   "ticket": 418,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "6b6d9692a75468a8705e759b0e25acdfcbb6d8dd19ab59536f2087e4b3232c77",
+   "at": "2027-01-01T04:12:05Z"
   }
  ]
 }
