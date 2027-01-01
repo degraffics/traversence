@@ -77,7 +77,8 @@ if (!$had) {
 $ok('(c) nowhere is a task set Running at dispatch except on the Batch API\'s acceptance (code check)', (function () use ($app) {
     $src = (string) file_get_contents($app . '/lib/SupportRun.php');
     preg_match_all("/SET status = 'Running'[^\\n]*/", $src, $m);
-    return count($m[0]) === 3 && count(array_filter($m[0], fn ($l) => strpos($l, 'Batch') !== false || strpos($l, 'its session started') !== false)) === 3;
+    // sm-batch-no-place (#574): the fourth is lostSends, a build job's call the Batch ledger shows the service took (sent or done: its batch id)
+    return count($m[0]) === 4 && count(array_filter($m[0], fn ($l) => strpos($l, 'Batch') !== false || strpos($l, 'its session started') !== false)) === 4;
 })());
 
 // ---- (d) a twice-failed task becomes ONE question, with no new task ------------------------------------------------------------------------
