@@ -53777,6 +53777,21 @@
    "run": "53168727596",
    "evidence": "Actions run 53168727596 started (call st-3161-270101165048)",
    "session": "st-3161-270101165048"
+  },
+  {
+   "n": 4019,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for PR #3175 head fd98779e. Zip sha256 matches. Zip holds release.json + 2 files, both differ from live (3way-sync main d92b3919) and diff cleanly from the live copies (DocsRepo.php: cache write via new keepSecret() only, nothing dropped; FAQ 0090: one sentence added). PHP 8.0 only (php -l clean; no 8.1+ syntax). umask restored by finally on every path; own checks: rename failure and fopen failure return false, umask back, no temp file left. Ran site_app_token.php 38/38 (live copy fails case 13 as expected), now_big.php 13/13. Nit, tests only: a throwing $onKeep hook (cli+TV_TEST only) leaves the temp file; no production effect.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5jfu9pyXkUL6iMos5Z",
+   "links": [],
+   "evidence": "Gate build: Go. Build gate Go for PR #3175 head fd98779e. Zip sha256 matches. Zip holds release.json + 2 files, both differ from live (3way-sync main d92b3919) and diff cleanly from the live copies (DocsRepo.php: cache write via new keepSecret() only, nothing dropped; FAQ 0090: one sentence added). PHP 8.0 only (php -l clean; no 8.1+ syntax). umask restored by finally on every path; own checks: rename failure and fopen failure return false, umask back, no temp file left. Ran site_app_token.php 38/38 (live copy fails case 13 as expected), now_big.php 13/13. Nit, tests only: a throwing $onKeep hook (cli+TV_TEST only) leaves the temp file; no production effect.",
+   "ticket": 570,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "6553b433f79225760b04c40805e490859bf1886acb3aaca131b7611d61c8c426",
+   "at": "2027-01-01T16:50:44Z"
   }
  ]
 }
