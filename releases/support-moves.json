@@ -36207,6 +36207,22 @@
     }
    ],
    "session": "st-2345-270101072141"
+  },
+  {
+   "n": 2734,
+   "event": "record",
+   "kind": "result",
+   "note": "r2 handover on PR #3135 head 8b78d34, zip sha256 1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886 (mirror d22095e, Sync 06:49). Guard 2699: (a) the guard is inside the point writers: Geocoder::write is the Geocoder's one point write (Census batch run/runOrHandOff/takeAnswers, locateOne, setPoint, so Refresh.php's setPoint('site')), guarding a machine point in the same transaction; ListingLocation's ZIP middle guarded; api/locate.php returns only the point shown. (b) Nations::walk (from SearchIndex::refresh, 500 a run, once) runs guardEntity on stored raw points: held row first, one transaction, safe twice, data_reason in release.json, Undo Nations::undoHold / undoSource('walk1'); changed listings reindexed; a failure is a ticket. (c) machinePoint: only 'verified' is the owner's. (d) nation_held_points: a row per raw point (UNIQUE entity_id+lat+lon), never overwritten, no REPLACE. FAQ 0500 in the Guard's words. Tests: nations-guard-489-db 61/61 (MariaDB; live stops at the first guard), nations-guard-489-paths 37/37 with the mirror (the 11 pages read entities only; every UPDATE entities SET latitude = ? is guarded; live 13/37), variants-db 93/6 build vs 92/7 live (6 bench-only), census-backup 14/15 and recrawl-point 16/16 same as live. Preflight: clean but the old builder session_01CXLi5hWMcbEnEB5Vqq2XrG's function claims (ListingIdentity::publicPlace, SearchIndex::indexListings, Nations::pin/publicPlaceNear, ingest.php top; until 10:44 UTC), which block the zip check; asked the session manager. Button for Undo not in this release (functions only).",
+   "role": "CTO",
+   "session": "session_01CXLi5hESfNUUTrWj6Nzwnh",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "r2 handover on PR #3135 head 8b78d34, zip sha256 1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886 (mirror d22095e, Sync 06:49). Guard 2699: (a) the guard is inside the point writers: Geocoder::write is the Geocoder's one point write (Census batch run/runOrHandOff/takeAnswers, locateOne, setPoint, so Refresh.php's setPoint('site')), guarding a machine point in the same transaction; ListingLocation's ZIP middle guarded; api/locate.php returns only the point shown. (b) Nations::walk (from SearchIndex::refresh, 500 a run, once) runs guardEntity on stored raw points: held row first, one transaction, safe twice, data_reason in release.json, Undo Nations::undoHold / undoSource('walk1'); changed listings reindexed; a failure is a ticket. (c) machinePoint: only 'verified' is the owner's. (d) nation_held_points: a row per raw point (UNIQUE entity_id+lat+lon), never overwritten, no REPLACE. FAQ 0500 in the Guard's words. Tests: nations-guard-489-db 61/61 (MariaDB; live stops at the first guard), nations-guard-489-paths 37/37 with the mirror (the 11 pages read entities only; every UPDATE entities SET latitude = ? is guarded; live 13/37), variants-db 93/6 build vs 92/7 live (6 bench-only), census-backup 14/15 and recrawl-point 16/16 same as live. Preflight: clean but the old builder session_01CXLi5hWMcbEnEB5Vqq2XrG's function claims (ListingIdentity::publicPlace, SearchIndex::indexListings, Nations::pin/publicPlaceNear, ingest.php top; until 10:44 UTC), which block the zip check; asked the session manager. Button for Undo not in this release (functions only).",
+   "ticket": 489,
+   "key": "sm-ingest-nations-guard",
+   "context_k": 115,
+   "at": "2027-01-01T07:25:39Z"
   }
  ]
 }
