@@ -49165,6 +49165,22 @@
     }
    ],
    "session": "st-2882-270101145306"
+  },
+  {
+   "n": 3679,
+   "task": 2872,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2618 failed twice with the same cause: its packet names only app/admin/manifests.php, not the files the task lists, so the release job answered CANNOT both times (rel-st2618-270101092759, rel-st2618-270101092906). A third plain re-run has the same inputs and would fail the same way; machinery ticket TRV-20270101-00133 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2618 failed twice with CANNOT: its packet carries only app/admin/manifests.php instead of the files it names. A re-run repeats the failure; the packet build needs a fix."
+    }
+   ],
+   "session": "st-2872-270101145247"
   }
  ]
 }
