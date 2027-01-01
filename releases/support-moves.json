@@ -44472,6 +44472,21 @@
     }
    ],
    "session": "st-2490-270101102003"
+  },
+  {
+   "n": 3338,
+   "event": "record",
+   "kind": "result",
+   "note": "Built sm-system-key-2 on Sync 2027-01-01 09:55 UTC (mirror 0ada585). Handover PR #3149, zip sha256 2390ad28c0570cefc2b4b3f4e1d8b64e2d10fbd77fdce51e23a6752444b9e013, one file: app/lib/SupportIntake.php. (1) The in-transaction re-check reads SupportSettle::BUSY_SQL itself on the member's task rows locked FOR UPDATE; the read before the merge already used BUSY_SQL (since #952 r2). (2) The fold was renamed foldSystemDuplicates in #952 r2; a test now keeps foldSystemOnce out (this check passes on live too). (3) A merge SupportQueue::merge refuses is said once on the refused ticket in plain words (the reason, the kept ticket, and that the clock waits for a change), with the pair's state as evidence (refusalState), plus one No-go. Later runs skip the pair with no transaction, line or No-go until the state changes. Tests on MariaDB 10.11: system_ticket_key 29/29 with the zip, 25/29 on live; session_door 124/124; no_dead_ends, settle_by_code, settle_work and the rest of support-step5 give the same results with the zip as on live (build_job_retry varies between runs on both, timing). Preflight passed against the clean mirror at its HEAD. Needed: planning, design (notpage), CTO tier4, R&Q build.",
+   "role": "Builder",
+   "session": "session_01CXLi5iZGkz9wv3xct6sU2v",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3149"
+   ],
+   "evidence": "Built sm-system-key-2 on Sync 2027-01-01 09:55 UTC (mirror 0ada585). Handover PR #3149, zip sha256 2390ad28c0570cefc2b4b3f4e1d8b64e2d10fbd77fdce51e23a6752444b9e013, one file: app/lib/SupportIntake.php. (1) The in-transaction re-check reads SupportSettle::BUSY_SQL itself on the member's task rows locked FOR UPDATE; the read before the merge already used BUSY_SQL (since #952 r2). (2) The fold was renamed foldSystemDuplicates in #952 r2; a test now keeps foldSystemOnce out (this check passes on live too). (3) A merge SupportQueue::merge refuses is said once on the refused ticket in plain words (the reason, the kept ticket, and that the clock waits for a change), with the pair's state as evidence (refusalState), plus one No-go. Later runs skip the pair with no transaction, line or No-go until the state changes. Tests on MariaDB 10.11: system_ticket_key 29/29 with the zip, 25/29 on live; session_door 124/124; no_dead_ends, settle_by_code, settle_work and the rest of support-step5 give the same results with the zip as on live (build_job_retry varies between runs on both, timing). Preflight passed against the clean mirror at its HEAD. Needed: planning, design (notpage), CTO tier4, R&Q build.",
+   "ticket": 524,
+   "context_k": 120,
+   "at": "2027-01-01T10:22:49Z"
   }
  ]
 }
