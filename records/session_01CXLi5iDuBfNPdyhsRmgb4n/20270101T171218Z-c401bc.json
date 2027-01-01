@@ -1,0 +1,28 @@
+{
+ "id": "20270101T171218Z-c401bc",
+ "session": "session_01CXLi5iDuBfNPdyhsRmgb4n",
+ "at": "2027-01-01T17:12:18Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "573",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "4c9408c92f422362036ac54d6a43f66f4dc03bb9",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5iDuBfNPdyhsRmgb4n",
+  "--note",
+  "PR #3178 head 4c9408c checked out exactly (merge-base 284aad0). Diff: live-read.yml (actions: read, timeout 15->40, new 'Sign in (one run at a time)' step, SIGNED_IN in runner.temp), new live-read-signin.mjs + live-read-turn.mjs, live-read.mjs uses the kept state, check-kit.mjs throttle detection (THROTTLE/throttleWait/noteStep; staffIn stops on 'Too many tries'), test_live_read_concurrency.py +151/-1 (only the summary print replaced; all prior asserts kept). test_live_read_concurrency.py 14/14 OK; all 30 tools/workflow-tests pass on head and on base (identical). node --check ok on all 4 mjs. Deadlock: blockers() only counts earlier (smaller id) runs not completed whose read job's sign-in step isn't completed; cancelled/failed runs are status completed and skipped, a failed sign-in step is completed; waitTurn bounded by TURN_MAX_S=900 then one CHECK FAIL line; API error proceeds without a turn; ids strictly ordered so no cycle. Throttle back-off bounded: 3 tries, WAIT_MAX_S=1080. State never uploaded (sealed upload path live-read/ only; SIGNED_IN in runner.temp). live-read.yml is dispatch-only (no workflow_call), so the runs list covers every read. Logs: new lines are numbers/run ids/login role; non-blocking note: the sign-in ::error::/::warning:: lines carry up to 160 chars of the login page's alert text via e.message, the same pattern live-read.mjs already had (otherPage warning), not new exposure; follow-up suggested to log only the throttle seconds. Nothing else changed. Not merged."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5iDuBfNPdyhsRmgb4n"
+ },
+ "msg": "Support move: decision record (session_01CXLi5iDuBfNPdyhsRmgb4n)"
+}
