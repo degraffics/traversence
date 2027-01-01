@@ -52529,6 +52529,21 @@
     }
    ],
    "session": "st-2745-270101162049"
+  },
+  {
+   "n": 3928,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go on PR #3167 head 8597e2f2 (rebased on main after r1 #3164). Reviewed against main: agent jobs hold contents: read, persist-credentials false, claude-code-action on the read-only token; land jobs run main's code with GITHUB_TOKEN only, bundle refs limited to claude/* and pm-task-* (whole bundle refused otherwise), fetched under refs/agent/ with hooks off, never checked out; push() rechecks REF_OK; never main. My 3879 follow-up is met: kind_of refuses a tools-only branch changing .github/actions/ (tested). Start recorded on the support ticket before the agent; handover must name it. Tests pass: test_agent_job_split, test_main_writer, test_runs_to_support, test_land, pm-run and pm-task tests, site_setup_test, test_every_upload_sealed. Follow-ups (not blocking): a tools-only branch is pushed under the agent's chosen claude/ name, never forced, but could fast-forward another open claude/ PR's branch: suggest refusing a name that already exists on origin unless it is pm-task-<call>; PRs opened with GITHUB_TOKEN start no CI, so Release & QA's review needs its tests run by hand.",
+   "role": "CTO",
+   "session": "session_01CXLi5jDSBmFCqoYpgnm3K2",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go on PR #3167 head 8597e2f2 (rebased on main after r1 #3164). Reviewed against main: agent jobs hold contents: read, persist-credentials false, claude-code-action on the read-only token; land jobs run main's code with GITHUB_TOKEN only, bundle refs limited to claude/* and pm-task-* (whole bundle refused otherwise), fetched under refs/agent/ with hooks off, never checked out; push() rechecks REF_OK; never main. My 3879 follow-up is met: kind_of refuses a tools-only branch changing .github/actions/ (tested). Start recorded on the support ticket before the agent; handover must name it. Tests pass: test_agent_job_split, test_main_writer, test_runs_to_support, test_land, pm-run and pm-task tests, site_setup_test, test_every_upload_sealed. Follow-ups (not blocking): a tools-only branch is pushed under the agent's chosen claude/ name, never forced, but could fast-forward another open claude/ PR's branch: suggest refusing a name that already exists on origin unless it is pm-task-<call>; PRs opened with GITHUB_TOKEN start no CI, so Release & QA's review needs its tests run by hand.",
+   "key": "sm-agent-job-split",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "8597e2f24e189d230c6431988879baba577f06c4",
+   "at": "2027-01-01T16:24:40Z"
   }
  ]
 }
