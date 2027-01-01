@@ -38230,6 +38230,21 @@
    "run": "53111148108",
    "evidence": "Actions run 53111148108 started (call st-2475-270101080913)",
    "session": "st-2475-270101080913"
+  },
+  {
+   "n": 2888,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key (PR #3138 head 575e5f6; zip sha256 43d5d76d matches). Diffed against live mirror d13d138: SupportIntake (+86), ReleaseJob (+6), BatchRun (+3), support_tick.php (+3); php -l is clean. It carries out 2779 (3) under the intake map's own rule (one ticket per finding), so no rule change. (1) Keys: ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>) and carry the call apart. receive() on an open ticket with the same key calls repeat(): one counter line an hour with the count and the latest call, a machine counter, not a person's words. (2) Data fix: foldSystemOnce groups today's open per-call tickets by familyKey. familyKey is code's own parse of the intake key, or for build-job-end by the subject's '(#<ticket>)' as BatchRun writes it, never a text match. It backs up every member's id, number, key and status on the kept ticket's line first, then merges each into the oldest through SupportQueue::merge, whose Undo is Restore (unmerge). It skips a ticket with a Running task or one whose merge was undone (an Undo is final). The keeper takes the family key; intake_key is a plain KEY, not UNIQUE, so there's no clash. It's safe twice: merged ones aren't read again, and a family of one that already has its key is left alone. Advisories, not blocking: (a) use BUSY_SQL (Running, or Queued with a call) and stillFree's FOR UPDATE, as sq-settle-407 does, not status = 'Running' alone. #418's stand-down covers a sent task on a merged ticket meanwhile. (b) 'Once' runs on every tick; it's idempotent, but name it fold, or stop it behind a marker once today's stream is folded.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key (PR #3138 head 575e5f6; zip sha256 43d5d76d matches). Diffed against live mirror d13d138: SupportIntake (+86), ReleaseJob (+6), BatchRun (+3), support_tick.php (+3); php -l is clean. It carries out 2779 (3) under the intake map's own rule (one ticket per finding), so no rule change. (1) Keys: ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>) and carry the call apart. receive() on an open ticket with the same key calls repeat(): one counter line an hour with the count and the latest call, a machine counter, not a person's words. (2) Data fix: foldSystemOnce groups today's open per-call tickets by familyKey. familyKey is code's own parse of the intake key, or for build-job-end by the subject's '(#<ticket>)' as BatchRun writes it, never a text match. It backs up every member's id, number, key and status on the kept ticket's line first, then merges each into the oldest through SupportQueue::merge, whose Undo is Restore (unmerge). It skips a ticket with a Running task or one whose merge was undone (an Undo is final). The keeper takes the family key; intake_key is a plain KEY, not UNIQUE, so there's no clash. It's safe twice: merged ones aren't read again, and a family of one that already has its key is left alone. Advisories, not blocking: (a) use BUSY_SQL (Running, or Queued with a call) and stillFree's FOR UPDATE, as sq-settle-407 does, not status = 'Running' alone. #418's stand-down covers a sent task on a merged ticket meanwhile. (b) 'Once' runs on every tick; it's idempotent, but name it fold, or stop it behind a marker once today's stream is folded.",
+   "ticket": 516,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5",
+   "at": "2027-01-01T08:12:16Z"
   }
  ]
 }
