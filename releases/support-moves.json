@@ -27268,6 +27268,21 @@
    "ticket": 407,
    "context_k": 120,
    "at": "2027-01-01T02:48:43Z"
+  },
+  {
+   "n": 2051,
+   "task": 1382,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 30-line thread, 2 earlier results) and decisions/0184 \u00a78. Cause: the site's own check (system record site-share-support-record-start, component support-queue, channel System, category Alert, area dashboard/support) raises this alert each time a session records a ticket's start by hand (0184 \u00a78, move 22459: only machinery fixes may bypass site functions). The thread shows 10 such session moves (817, 818, 924, 935, 980, 1369, 1379, 1763, 1764, 1956, 1963, 1976, 1982, 2015) on other tickets, so it is one recurring finding, not a one-off. Task #1381 found possible duplicates (TRV-20261226-00093, -00094, -00097, TRV-20261230-00010, -00018) and stopped with a question to the Project Manager, so it is unresolved. No ruling exists, so I did not treat any text as approval. Provisional fields (priority 3, tier 1) were mapped by rule from the import and remain for task #1383 to confirm. Nothing here needs more than this: the fix is in code, so that the site records a ticket's start itself. It is not something a session does by hand.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis (task #1382): this alert comes from the site checking itself. It fires whenever a session records a ticket start by hand, which 0184 \u00a78 (move 22459) allows only for machinery fixes. 14 such moves are listed in the thread, so it is a recurring finding. The duplicate check (#1381) found possible duplicates and is waiting on the Project Manager. Task #1383 confirms category, area, priority 3 and tier 1. The fix belongs in the site code, which should record the start itself."
+    }
+   ],
+   "session": "st-1382-270101024552"
   }
  ]
 }
