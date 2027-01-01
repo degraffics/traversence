@@ -28235,6 +28235,21 @@
    "run": "53079808102",
    "evidence": "Actions run 53079808102 started (call st-1654-270101030456)",
    "session": "st-1654-270101030456"
+  },
+  {
+   "n": 2125,
+   "task": 1654,
+   "ticket": 414,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Read research/ai-results/site-build-rel-st1476-261230232808 and -261231234504 (cost.json + answers). Both batch runs ended normally (stop_reason end_turn, no blanks, ~$0.004 each) but each answer is a one-line 'CANNOT:' under the release_job.py SYSTEM prompt (tools/batch/release_job.py), so no release exists. Both say no live source files were carried; the task 1476 title ('Fix the cause: the crawler assigns only Open hubs') does not match the ticket's matter (support-queue list by status, #2487), and the build task was withdrawn at the last plan step as unrelated. So the fault is in task 1476's packet (wrong or missing files and a mismatched or withdrawn task), not release_job.py or the Batch lane. Nothing in the job code needs fixing. The job was re-sent by code with the same inputs, so it failed the same way. The duplicate check on this ticket lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as likely duplicates; those are likely the same failure. Next: do not re-run 1476 as it stands; the owner of TRV-20261225-00120 should confirm whether the task is still wanted, and if so re-plan it with the real source files named (the crawler hub-assignment class and the data in research/ai-results/site-stask-st-730-261228171003/). Merge this ticket with the duplicates.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: task #1476 build jobs rel-st1476-261230232808 and rel-st1476-261231234504 each returned CANNOT (no live sources carried; task title about crawler Open hubs mismatches the ticket matter and was withdrawn). The job code is working as designed. Do not re-run as is; re-plan TRV-20261225-00120 with real files, and merge this ticket with the listed duplicates."
+    }
+   ],
+   "session": "st-1654-270101030456"
   }
  ]
 }
