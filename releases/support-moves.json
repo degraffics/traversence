@@ -42228,6 +42228,27 @@
    "verdict": "go",
    "sha": "09b46380adf1534d23cb910581dcb18da6ed75a1",
    "at": "2027-01-01T09:41:10Z"
+  },
+  {
+   "n": 3175,
+   "task": 2640,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread. Question: task #2085 (builder release job) stopped twice, no source files given to the job. Checked main: python3 tools/workflow-tests/test_runs_to_support.py -> Ran 15 tests, OK (15/15); commit 3385e26db (sm-main-tests) already fixed the fixture on main. So the two-line test edit is no longer needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2085 is not run again: main already passes test_runs_to_support 15/15 (3385e26db), so the fixture fix is done. Withdrawn; the remaining step is to confirm the Done-when and close. Tier I stays; nothing goes to Jason.",
+     "cite": "decisions/0184 section 1; commit 3385e26db; test run 15/15"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2085,
+     "reason": "Already fixed on main by 3385e26db; test_runs_to_support passes 15/15, so no build is needed."
+    }
+   ],
+   "session": "st-2640-270101093810"
   }
  ]
 }
