@@ -42049,6 +42049,22 @@
    "run": "53120036023",
    "evidence": "Actions run 53120036023 started (call st-2638-270101093434)",
    "session": "st-2638-270101093434"
+  },
+  {
+   "n": 3162,
+   "task": 2428,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet thread. Task #1774 already found the cause: both batch answers for job rel-st1484 were a one-line CANNOT because the job packet was mismatched (it asked for release 6 'Create ticket for staff' with support files, while task #1484 is the crawler hub-assignment fix); the resend repeated the same packet. release_job.py is not at fault. The Diagnostic's ADR line only says the site can't tell whether 0184 sets it (open, for the ADR manager). The duplicate candidates are the old tickets from the same failing build, not this distinct alert. So: cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1774: the job packet did not match task #1484, so the model answered CANNOT twice. Re-run #1484 with a packet built from its own ticket."
+    }
+   ],
+   "session": "st-2428-270101093335"
   }
  ]
 }
