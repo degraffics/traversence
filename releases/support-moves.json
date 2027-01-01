@@ -59692,6 +59692,16 @@
    "run": "53187296239",
    "evidence": "Actions run 53187296239 started (call st-3394-270101192259)",
    "session": "st-3394-270101192259"
+  },
+  {
+   "n": 4452,
+   "task": 3391,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (Done-when unchanged; it already states both fixes). Cause read in live code: (1) app/lib/GaugeTasks.php supportClosed (line ~1796) requires SupportRun.php but not SupportQueue.php, and SupportRun::onWork uses SupportQueue, so a closed Work ticket throws Class SupportQueue not found (caught, error_log + intake ticket). Change: add require_once __DIR__.'/SupportQueue.php' beside the SupportRun require (whole file, in place); test tools/support-tests/test_gauge_supportclosed_loads_queue.php: in a fresh process load only GaugeTasks, close a Work ticket, assert no 'Class SupportQueue not found' and that SupportRun::onWork ran (task 3389, release rel-st3389-270101191953, must not use the Batch job: GaugeTasks.php is 171KB). (2) app/lib/SupportRun.php sendBuildJob (~line 1530): the loop over named paths only appends '(X is not given: the job is at its size limit; say CANNOT...)' when total+size>150000, so a job is sent that can only answer CANNOT (task #2589 failed twice this way). Change: in that loop, when a named existing file is over the limit, stop before claimCall/BatchRun::submitBuildJob and return self::block(...) (the existing hold for a session, as PRIVATE_HOLD does) naming the file and its size and that a session builds it, so no job is sent and no build-job machinery ticket opens; smaller files still go as now. Test: extend tools/support-tests/test_support_batch_lane.php with a task naming an over-limit file (held for a session, no Batch submit) and one naming small files (sent as before) (task 3390, release rel-st3390-270101191957). Both tasks already exist on the ticket and are running by release job; live via send.py, then Verifying by byte-check. No decision conflicts: decisions/0184 (support queue) sets that a task a job cannot do goes to a session; R38 nothing waits on a timer.",
+   "actions": [],
+   "session": "st-3391-270101191925"
   }
  ]
 }
