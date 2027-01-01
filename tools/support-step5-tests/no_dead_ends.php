@@ -358,13 +358,19 @@ $d3 = $sys('release-job-407-rel-st93-270101072500'); $g3 = $diagOn($d3);
 $ok('r6 (1): ...and so is one whose ADR half found it already set (not a pure duplicate)', $S::ticket($pdo, $d3)['merged_into'] === null && count($decides($d3)) === 1 && $whyNot($d3) === 'not a pure duplicate', $whyNot($d3));
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 // condition 2: another family (another ticket's release job) is never merged, though its words match
+$relOn = fn (int $k) => (string) $pdo->query("SELECT body FROM support_thread WHERE ticket_id = $k AND kind = 'action' AND body LIKE 'Related (another finding): %' ORDER BY id DESC LIMIT 1")->fetchColumn();
+$dupOn = fn (int $k) => (string) $pdo->query("SELECT body FROM support_thread WHERE ticket_id = $k AND body LIKE 'Diagnostic run %: duplicate check%' ORDER BY id DESC LIMIT 1")->fetchColumn();
 $d4 = $sys('release-job-412-rel-st94-270101073000'); $g4 = $diagOn($d4);
-$ok('r6 (2): a ticket of another family (release-job-412 named beside release-job-407 by words) is left for its decide task', $S::ticket($pdo, $d4)['merged_into'] === null && count($decides($d4)) === 1 && $whyNot($d4) === 'no open, older ticket of its intake family was named', $whyNot($d4));
+// sm-dup-cross-family (the CTO's ruling, support move 3508): on the System channel another family's match is Related (another finding), never a No-go
+$ok('r6 (2) + 3508 (2): a System ticket of another family (release-job-412 named beside release-job-407 by words) is never merged: its matches are Related (another finding), no decide task', $S::ticket($pdo, $d4)['merged_into'] === null && count($decides($d4)) === 0 && strpos($relOn($d4), $S::ticket($pdo, $o1)['ticket_no']) !== false && strpos($dupOn($d4), 'duplicate check (Go)') !== false && $task($g4)['status'] === 'Done', [$relOn($d4), $dupOn($d4), $task($g4)]);
+// condition 2 for the channels 3508 leaves on today's check: an Agent's ticket (no member) that names another family's System tickets keeps its decide task
+$d4a = $sys('release-job-412-rel-st94-270101073100', 'Agent'); $g4a = $diagOn($d4a);
+$ok('r6 (2) + 3508 (1): an Agent ticket (not System) keeps today\'s duplicate check: No-go, its decide task, no merge across families, no Related line', $S::ticket($pdo, $d4a)['merged_into'] === null && count($decides($d4a)) === 1 && $whyNot($d4a) === 'no open, older ticket of its intake family was named' && $relOn($d4a) === '', [$whyNot($d4a), $relOn($d4a)]);
 // R&Q's advisory on r5 (move 2838): a stray '#N' or ticket number in the words is never a cite here: code merges only into a ticket the duplicate
 // check named and whose intake family it reads from the records
 $o1no = $S::ticket($pdo, $o1)['ticket_no'];
 $d9 = $sys('release-job-413-rel-st99-270101073200', 'System', 'A Batch release job was not sent (ticket #407), the same as #' . $o1 . ' and ' . $o1no); $g9 = $diagOn($d9);
-$ok('r6 (2): a stray "#N" and the ticket number of a family ticket in the words merge nothing: another family stays for its decide task', $S::ticket($pdo, $d9)['merged_into'] === null && count($decides($d9)) === 1 && $whyNot($d9) === 'no open, older ticket of its intake family was named', $whyNot($d9));
+$ok('r6 (2): a stray "#N" and the ticket number of a family ticket in the words merge nothing: another family is Related (3508), never merged', $S::ticket($pdo, $d9)['merged_into'] === null && count($decides($d9)) === 0 && $relOn($d9) !== '', [$relOn($d9), $decides($d9)]);
 // condition 3: a person's ticket, the Founder's, and a machine's ticket a person wrote on are left alone
 $d5 = $sys('release-job-407-rel-st95-270101073500', 'Customer'); $g5 = $diagOn($d5);
 $d6 = $sys('release-job-407-rel-st96-270101074000', 'Founder'); $g6 = $diagOn($d6);
@@ -382,7 +388,7 @@ $ok('r6 (3): a decide task sent to its session is busy: code does not answer und
 $pdo->prepare("UPDATE support_tasks SET call_id = '', next_step = ? WHERE id = ?")->execute([SupportRun::PLACE, (int) $dk8['id']]);
 $tk8 = SupportQueue::tick($pdo);
 $ok('r6 (6): the tick answers a decide task waiting for a place (code needs none) and reports how many it merged', (int) ($tk8['dup_merged'] ?? -1) === 1 && (int) $S::ticket($pdo, $d8)['merged_into'] === $o1 && $task((int) $dk8['id'])['status'] === 'Done' && $task($g8)['status'] === 'Withdrawn' && SupportSettle::dupMerged($pdo) === 2, [$tk8, $task((int) $dk8['id'])]);
-$ok('r6 (4): in a transaction code gives no answer (its own transaction, with its Undo line, or none)', (function () use ($pdo, $decides, $d4) { $pdo->beginTransaction(); $w = SupportSettle::dupAnswer($pdo, $decides($d4)[0]); $pdo->rollBack(); return $w === ''; })());
+$ok('r6 (4): in a transaction code gives no answer (its own transaction, with its Undo line, or none)', (function () use ($pdo, $decides, $d4a) { $pdo->beginTransaction(); $w = SupportSettle::dupAnswer($pdo, $decides($d4a)[0]); $pdo->rollBack(); return $w === ''; })());
 // condition 5: an Undo is final for the pair; the ticket is back in Diagnosing with its decide task Queued (and started in its turn)
 $ul8 = null; $q8 = $pdo->prepare("SELECT * FROM support_thread WHERE ticket_id = ? AND undo_data LIKE ? ORDER BY id DESC LIMIT 1"); $q8->execute([$o1, '%"old":' . $d8 . ',%']); $ul8 = $q8->fetch(PDO::FETCH_ASSOC);
 $calls = []; $ru = SupportRun::applyActions($pdo, $o1, [['type' => 'undo', 'line_id' => (int) $ul8['id'], 'reason' => 'test: not the same job']], 'Project Manager', 'page');
@@ -524,8 +530,8 @@ $ok('live shape (2): the rekeyed family key and its per-call form are one family
 $bS = fn (int $n) => 'A build job\'s end could not be told to its task (#' . $n . ')';
 $bo = $sys('build-job-end-725', 'System', $bS(725)); $pdo->exec("UPDATE support_tickets SET status = 'Evaluating' WHERE id = $bo");
 $calls = []; $bd = $sys('build-job-end-2056', 'System', $bS(2056)); $bg = $diagOn($bd);
-$bDup = (string) $pdo->query("SELECT body FROM support_thread WHERE ticket_id = $bd AND body LIKE 'Diagnostic run %: duplicate check (No-go: %' ORDER BY id DESC LIMIT 1")->fetchColumn();
-$ok('live shape (2): build-job-end-2056, named beside build-job-end-725 by its words, stays for its decide task (another family)', strpos($bDup, $S::ticket($pdo, $bo)['ticket_no']) !== false && $S::ticket($pdo, $bd)['merged_into'] === null && count($decides($bd)) === 1 && $whyNot($bd) === 'no open, older ticket of its intake family was named', [$bDup, $whyNot($bd)]);
+$bRel = $relOn($bd);
+$ok('live shape (2) + 3508: build-job-end-2056, named beside build-job-end-725 by its words, is another finding: Related, never merged, no decide task', strpos($bRel, $S::ticket($pdo, $bo)['ticket_no']) !== false && $S::ticket($pdo, $bd)['merged_into'] === null && count($decides($bd)) === 0 && strpos($dupOn($bd), 'duplicate check (Go)') !== false, [$bRel, $dupOn($bd)]);
 // condition 1 stays strict: each ADR mark only with its own answer, and "already set" under the ask mark is never open
 $pl = function (string $adrBody, string $ans) use ($S, $pdo) {
     $id = $S::open($pdo, ['channel' => 'System', 'category' => 'Alert', 'area' => SupportQueue::areas()[0], 'subject' => 'pureDup shape ' . mt_rand(), 'request' => 'x', 'sent_by' => 'releases', 'priority' => 3, 'tier' => 1], 'Intake (system)');
@@ -534,6 +540,49 @@ $pl = function (string $adrBody, string $ans) use ($S, $pdo) {
     return SupportSettle::pureDup($pdo, $id); };
 $ok('live shape (1): pureDup reads both open marks with their own answer only (Go/open, Planning mark/ask); a crossed pair, set or couldn\'t check is not a pure duplicate',
     $pl('Go', 'open') === ['TRV-20270101-00028'] && $pl($ASK, 'ask') === ['TRV-20270101-00028'] && $pl('Go', 'ask') === null && $pl($ASK, 'open') === null && $pl('Go', 'set') === null && $pl('couldn\'t check', '') === null);
+SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
+
+// sm-dup-cross-family (#571; the CTO's Tier IV ruling, support move 3508; 0184 §5's note of 2027-01-01, later still): on the System channel only, a
+// duplicate check's match of another intake family (SupportSettle::family) is written "Related (another finding): TRV-…", not a No-go; same-family
+// matches keep #953/#962's path; every other channel, and a System ticket with no key, keep today's check. Counted; Undo is reverting the release.
+if (!method_exists('SupportSettle', 'crossFamily') || !method_exists('SupportSettle', 'relatedCount')) $ok('3508: SupportSettle::crossFamily and relatedCount are there', false); else {
+$xS = 'A cross-family finding, the same words (#571)'; $rel0 = SupportSettle::relatedCount($pdo);
+$xa = $sys('build-job-end-rel-st300-270101120000', 'System', $xS); $pdo->exec("UPDATE support_tickets SET status = 'Evaluating' WHERE id = $xa");   // family build-job-end-rel-st300
+$xb = $sys('release-job-cannot-571', 'System', $xS); $pdo->exec("UPDATE support_tickets SET status = 'Evaluating' WHERE id = $xb");                // family release-job-cannot-571
+$xaNo = $S::ticket($pdo, $xa)['ticket_no']; $xbNo = $S::ticket($pdo, $xb)['ticket_no'];
+$ok('3508 (1): the split reads both families by SupportSettle::family: System with a key is split; another channel or no key keeps every match',
+    SupportSettle::crossFamily($S::ticket($pdo, $xa), [$S::ticket($pdo, $xb)]) === [[], [$S::ticket($pdo, $xb)]] && SupportSettle::crossFamily(['channel' => 'Agent', 'intake_key' => 'system:x'], [['intake_key' => 'system:y']]) === [[['intake_key' => 'system:y']], []]
+    && SupportSettle::crossFamily(['channel' => 'System', 'intake_key' => ''], [['intake_key' => 'system:y']]) === [[['intake_key' => 'system:y']], []]
+    && SupportSettle::crossFamily(['channel' => 'System', 'intake_key' => 'system:release-job-cannot-9-rel-st1-2701'], [['intake_key' => 'system:release-job-cannot-9'], ['intake_key' => '']]) === [[['intake_key' => 'system:release-job-cannot-9']], [['intake_key' => '']]]);
+// a cross-family System match: Related, Go, no decide task, the ticket moves on
+$calls = []; $xc = $sys('release-job-cannot-572-rel-st301-270101120500', 'System', $xS); $gc = $diagOn($xc);
+$xcK = $S::ticket($pdo, $xc); $xcRel = $relOn($xc); $xcEv = json_decode((string) $pdo->query("SELECT evidence FROM support_thread WHERE ticket_id = $xc AND body LIKE 'Related (another finding): %' ORDER BY id DESC LIMIT 1")->fetchColumn(), true);
+$ok('3508 (2): a System ticket whose duplicate check names only other families\' tickets writes them as Related (another finding), each named, on its own line', strpos($xcRel, 'Related (another finding): ') === 0 && strpos($xcRel, $xaNo) !== false && strpos($xcRel, $xbNo) !== false && ($xcEv['family'] ?? '') === 'system:release-job-cannot-572' && (int) ($xcEv['count'] ?? 0) === 2, [$xcRel, $xcEv]);
+$xcNext = $pdo->query("SELECT task, status FROM support_tasks WHERE ticket_id = $xc AND task NOT LIKE 'ADR %' ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);   // the next Diagnosing step (Read what raised the alert)
+$xcDiag = (int) $pdo->query("SELECT COUNT(*) FROM support_tasks WHERE ticket_id = $xc AND task LIKE 'ADR %' AND status <> 'Done'")->fetchColumn();
+$ok('3508 (2): ...its duplicate half is Go, so the Diagnostic is Done by code, no decide task is made, nothing merged, and the ticket moves on to its next Diagnosing step',
+    strpos($dupOn($xc), 'duplicate check (Go)') !== false && $task($gc)['status'] === 'Done' && $xcDiag === 0 && count($decides($xc)) === 0 && $xcK['merged_into'] === null && $xcNext && !array_filter($xcNext, fn ($r) => stripos((string) $r['task'], 'Decide the Diagnostic') === 0), [$dupOn($xc), $task($gc), $xcNext]);
+$ok('3508 (2): pureDup still reads only the Diagnostic\'s two lines (the Related line is not one): a Go run is no duplicate', SupportSettle::pureDup($pdo, $xc) === null);
+// a same-family match beside a cross-family one: the No-go names only the same family, the rest is Related, and #953/#962's merge path answers it
+$calls = []; $xd = $sys('build-job-end-rel-st300-270101121000', 'System', $xS); $gd = $diagOn($xd); $dkd = $decides($xd);
+$ok('3508 (3): a same-family match is today\'s No-go (naming only its family), the other family\'s Related, and code merges it into the older ticket of its family (#953, #962), its decide task Done, no session',
+    strpos($dupOn($xd), 'duplicate check (No-go: possible duplicate of ' . $xaNo . ')') !== false && strpos($relOn($xd), $xbNo) !== false && strpos($relOn($xd), $xaNo) === false
+    && (int) $S::ticket($pdo, $xd)['merged_into'] === $xa && count($dkd) === 1 && $task((int) $dkd[0]['id'])['status'] === 'Done' && $task($gd)['status'] === 'Withdrawn' && !array_filter($calls, fn ($p) => (int) ($p['task'] ?? 0) === (int) $dkd[0]['id']), [$dupOn($xd), $relOn($xd), $S::ticket($pdo, $xd)['merged_into'], $dkd]);
+// non-System channels, and a System ticket with no key, are unchanged: No-go with every match, a decide task, no Related line
+$calls = []; $xe = $sys('release-job-cannot-573-rel-st302-270101121500', 'Audit', $xS); $ge = $diagOn($xe);
+$xf = $S::open($pdo, ['channel' => 'Customer', 'category' => 'Request', 'area' => SupportQueue::areas()[0], 'subject' => $xS, 'request' => 'Please look.', 'sender_uid' => 7, 'priority' => 3, 'tier' => 2], 'test'); $pdo->exec("UPDATE support_tickets SET visibility = 'staff', status = 'Diagnosing', capacity_wait = 0 WHERE id = $xf"); $pdo->exec("DELETE FROM support_tasks WHERE ticket_id = $xf"); $gf = $diagOn($xf);
+$xg = $sys('release-job-cannot-574-rel-st303-270101122000', 'System', $xS); $pdo->exec("UPDATE support_tickets SET intake_key = '' WHERE id = $xg"); $pdo->exec("DELETE FROM support_thread WHERE ticket_id = $xg AND kind = 'action'"); $pdo->exec("DELETE FROM support_tasks WHERE ticket_id = $xg"); $gg = $diagOn($xg);
+$ok('3508 (1): an Audit ticket, a member\'s ticket and a System ticket with no key keep today\'s check: No-go naming the other families\' tickets, a decide task each, no Related line',
+    strpos($dupOn($xe), 'duplicate check (No-go: ') !== false && strpos($dupOn($xe), $xbNo) !== false && $relOn($xe) === '' && count($decides($xe)) === 1
+    && strpos($dupOn($xf), 'duplicate check (No-go: ') !== false && $relOn($xf) === '' && $task($gf)['status'] !== 'Done'
+    && strpos($dupOn($xg), 'duplicate check (No-go: ') !== false && $relOn($xg) === '' && count($decides($xg)) === 1 && $S::ticket($pdo, $xe)['merged_into'] === null && $S::ticket($pdo, $xg)['merged_into'] === null,
+    [$dupOn($xe), $relOn($xe), $dupOn($xf), $task($gf), $dupOn($xg), $relOn($xg)]);
+// counted: every Related line, and the tick reports it (condition 5)
+$relN = fn (int $k) => (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $k AND body LIKE 'Related (another finding): %'")->fetchColumn();   // one per Diagnostic run
+$ok('3508 (5): counted: relatedCount grows by each Related line written (one per Diagnostic run of xc and xd), none for the channels left unchanged', $relN($xc) >= 1 && $relN($xd) >= 1 && $relN($xe) + $relN($xf) + $relN($xg) === 0 && SupportSettle::relatedCount($pdo) === $rel0 + $relN($xc) + $relN($xd), [$rel0, SupportSettle::relatedCount($pdo), $relN($xc), $relN($xd)]);
+$tkx = SupportQueue::tick($pdo);
+$ok('3508 (5): the tick reports how many duplicate checks it made Related instead of No-go', array_key_exists('dup_related', $tkx) && (int) $tkx['dup_related'] === SupportSettle::relatedCount($pdo), $tkx);
+}
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 
 if ($keptNde !== null) file_put_contents($pfNde, $keptNde);

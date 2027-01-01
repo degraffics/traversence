@@ -2,7 +2,8 @@
 // #407 r6 sq-dup-407f (the CTO's Tier IV Go, support move 2787): the staff words this release adds, from the real code on MariaDB.
 // dup-kept: the kept ticket after code answered a pure duplicate's decision (its "Settled by code" line, with its Undo).
 // dup-back: the ticket that came back after a person's Undo (its "Back on its own" line, and the Undo's words on the kept ticket).
-// Writes <out dir>/dup-kept.html and <out dir>/dup-back.html for dup_shots.mjs.
+// dup-related (sm-dup-cross-family, #571): a System ticket whose duplicate check named only another intake family's tickets (its Related line).
+// Writes <out dir>/dup-kept.html, dup-back.html, dup-undone.html and dup-related.html for dup_shots.mjs.
 //   php tools/support-step5-tests/dup_shots.php <site root>/app <out dir>
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/'); $out = rtrim($argv[2] ?? '', '/');
@@ -36,4 +37,9 @@ try {
     echo 'dup-back: ' . (!empty($r[0]['ok']) ? 'undone' : 'refused: ' . ($r[0]['line'] ?? '')) . "\n";
     file_put_contents("$out/dup-back.html", $shell(tv_support_ticket_page($pdo, $S::ticket($pdo, $d))));
     file_put_contents("$out/dup-undone.html", $shell(tv_support_ticket_page($pdo, $S::ticket($pdo, $o))));
+    // sm-dup-cross-family (#571, the CTO's ruling, support move 3508): another release job's alert, the same words, another intake family: its Related line
+    $x = $sys('rel-st95-270101073000'); $pdo->prepare('UPDATE support_tickets SET intake_key = ? WHERE id = ?')->execute(['system:release-job-412-rel-st95-270101073000', $x]);
+    $S::addTask($pdo, $x, 'ADR and duplicate check (the Diagnostic)', 'diagnose', 'Project Manager', 'the system');
+    echo 'dup-related: ' . ((int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $x AND body LIKE 'Related (another finding): %'")->fetchColumn() > 0 ? 'related' : 'no related line') . "\n";
+    file_put_contents("$out/dup-related.html", $shell(tv_support_ticket_page($pdo, $S::ticket($pdo, $x))));
 } finally { if ($kept === null) @unlink($pf); else file_put_contents($pf, $kept); }

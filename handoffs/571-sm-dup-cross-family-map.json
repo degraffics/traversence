@@ -1,0 +1,177 @@
+{
+ "ticket": 571,
+ "release": "sm-dup-cross-family",
+ "checked_against": "degraffics/traverse-3way-sync main f594af6 (Sync: 2027-01-01 13:39 UTC), with release #964 (#567 sm-diagnosing-late-priority) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:diagnose"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:duplicates"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:family"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:pureDup"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onTask"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/faq/180-work-queue/0186-support-related-another-finding.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "One more thread line per Diagnostic run with cross-family matches, written in diagnose's own transaction through SupportQueue::line (no new table or column); the count reads support_thread.",
+ "reuse": [
+  "app/lib/SupportSettle.php:family",
+  "app/lib/SupportQueue.php:duplicates",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:related",
+  "app/lib/SupportSettle.php:pureDup",
+  "app/lib/SupportSettle.php:dupSweep"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportSettle.php:crossFamily",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "crossFamily",
+     "cross-family",
+     "another finding",
+     "family("
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [],
+    "none": "no split of the duplicate check's matches by family before this; family() was read only by familyTarget (the merge by code)"
+   }
+  },
+  {
+   "ref": "app/lib/SupportSettle.php:relatedCount",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "relatedCount",
+     "dup_related",
+     "Related (another"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [],
+    "none": "no count of Related lines; the tick counts dup_merged, settled, work_done"
+   }
+  },
+  {
+   "ref": "app/lib/SupportSettle.php:RELATED",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Related (another finding)",
+     "another finding"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [],
+    "none": "the words are the CTO's ruling's (support move 3508, condition 2)"
+   }
+  },
+  {
+   "ref": "app/ui/faq/180-work-queue/0186-support-related-another-finding.md",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "another finding",
+     "Related (another",
+     "0186"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [],
+    "none": "no FAQ entry on it; 0185 covers the merge by code"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a System ticket whose duplicate check matched only another intake family's tickets",
+   "expected": "its thread shows 'Diagnostic run N: duplicate check (Go)' and 'Related (another finding): TRV-…', no 'Decide the Diagnostic's No-go' task, and the ticket's next Diagnosing step queued",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket's thread",
+   "expected": "the same Related line, whole, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
