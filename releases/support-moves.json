@@ -40411,6 +40411,22 @@
    "run": "53116001042",
    "evidence": "Actions run 53116001042 started (call st-2412-270101085606)",
    "session": "st-2412-270101085606"
+  },
+  {
+   "n": 3043,
+   "task": 2412,
+   "ticket": 423,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: both Diagnostic runs give ADR check Go:open (0184 is only the queue's own rule) and a possible-duplicate list for other tickets, not a confirmed duplicate. Task #1712 already found the cause: both batch answers were the designed one-line CANNOT because the job's packet named the wrong file (app/admin/manifests.php); release_job.py and the Batch lane worked. Real fix is already in main (PR #3084). So: cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1712 found it: the job packet was wrong (wrong file); release_job.py and the Batch lane worked as designed; the fix for #1689 is already in main (PR #3084)."
+    }
+   ],
+   "session": "st-2412-270101085606"
   }
  ]
 }
