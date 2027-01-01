@@ -46546,6 +46546,21 @@
    "verdict": "nogo",
    "sha": "d112071fd829f953633b3f6d7d62b908b8661fcb",
    "at": "2027-01-01T12:00:40Z"
+  },
+  {
+   "n": 3486,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3155 head d112071f (sm-main-writer-apps, 26 jobs in 14 workflows).\nWith RECORDS_WRITER_APP_ID unset, every job runs as today: `environment:` evaluates to '' (no environment), and both steps of main-writer are `if: inputs.app-id != ''`, so nothing runs and the checkout's GITHUB_TOKEN stays the credential.\nI parsed every workflow. In all 26 jobs the main-writer step comes after a checkout of this repository at the workspace root, so the local action resolves. No root checkout after it resets the header. None of these jobs runs on pull_request. The push triggers in them (claims-on-live, release-send, support-live-read) are limited to branches: [main], so with the variable set, no run on another ref hits the main-only environment.\nThe one other contents:write job is claude.yml (left out on purpose; under the ruleset it goes by PR). records-fold keeps its own two jobs.\nThe environment being main-only is the Founder's setting: handoffs/main-by-pr-founder-steps.md line 98, Deployment branches: Selected, `main`. That's a GitHub setting I can't read from here, so I checked the written step, not the live setting.\ntest_main_writer passes.\nAdvisory for the switch-on: any of these jobs that writes main through the contents API with GH_TOKEN (not git push) would be refused once the ruleset is on, because API calls stay on GITHUB_TOKEN. Check the 26 for `gh api \u2026 contents` PUTs before step 3.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3155 head d112071f (sm-main-writer-apps, 26 jobs in 14 workflows).\nWith RECORDS_WRITER_APP_ID unset, every job runs as today: `environment:` evaluates to '' (no environment), and both steps of main-writer are `if: inputs.app-id != ''`, so nothing runs and the checkout's GITHUB_TOKEN stays the credential.\nI parsed every workflow. In all 26 jobs the main-writer step comes after a checkout of this repository at the workspace root, so the local action resolves. No root checkout after it resets the header. None of these jobs runs on pull_request. The push triggers in them (claims-on-live, release-send, support-live-read) are limited to branches: [main], so with the variable set, no run on another ref hits the main-only environment.\nThe one other contents:write job is claude.yml (left out on purpose; under the ruleset it goes by PR). records-fold keeps its own two jobs.\nThe environment being main-only is the Founder's setting: handoffs/main-by-pr-founder-steps.md line 98, Deployment branches: Selected, `main`. That's a GitHub setting I can't read from here, so I checked the written step, not the live setting.\ntest_main_writer passes.\nAdvisory for the switch-on: any of these jobs that writes main through the contents API with GH_TOKEN (not git push) would be refused once the ruleset is on, because API calls stay on GITHUB_TOKEN. Check the 26 for `gh api \u2026 contents` PUTs before step 3.",
+   "key": "sm-main-writer-apps",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "d112071fd829f953633b3f6d7d62b908b8661fcb",
+   "at": "2027-01-01T12:01:59Z"
   }
  ]
 }
