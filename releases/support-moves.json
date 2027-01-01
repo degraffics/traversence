@@ -55381,6 +55381,23 @@
    "key": "sm-related-test",
    "context_k": 76,
    "at": "2027-01-01T17:28:11Z"
+  },
+  {
+   "n": 4138,
+   "task": 3212,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read site/app/lib/SupportRun.php::sendBuildJob line 1469, buildSystem, ReleaseJob.php parse/send, tools/batch/release_job.py, app/data/release-job-system.txt). Cause: sendBuildJob collects paths only from Done-task evidence/handoffs, and any file pushing the 150000-byte total is dropped whole ('is not given'), so a 337 KB SupportRun.php can never be given. CHANGES: (1) app/lib/SupportRun.php sendBuildJob: also read paths from the build task text ($t['task']) and allow path::fn1,fn2 and path:from-to; a file over the cap, or with a slice named, is given as named slices (function extracted by brace matching, or line range, each headed '--- live path::fn (lines a-b) ---'), with a clear line 'path is given only as these slices; the rest is not given'; a plain oversize file with no slice still gets the not-given line. (2) The apply step (ReleaseJob::parse/send, used by onBuildAnswer): accept 'SLICE <path>::<fn>' blocks, splice each over that named function in the live file, and refuse if the function is absent or not unique; the output zip holds the whole spliced file. (3) app/data/release-job-system.txt and SYSTEM in tools/batch/release_job.py: add the SLICE rule (for a file given as slices, answer SLICE path::fn blocks with the whole function, never the whole file) and --files path::fn / path:from-to support in release_job.py. TESTS: extend tools/release-tests/test_release_job.php (SLICE parse/splice, refusal of missing function) and add tools/support-step5-tests/build_slices.php (oversize file given as slices, not-given line, task-text paths); rerun tools/support-step5-tests/build-job-retry-test.php, build_job_finish.php, no_dead_ends.php (keeps SYSTEM and the txt in step) and tools/releases-tests/test_release_job_cannot.php, each PASS. Done-when: a build job for a task naming app/lib/SupportRun.php::onBuildAnswer,buildFailed gets those functions in its packet and a SLICE answer is spliced and sent; the listed tests pass. Then task #3211 re-runs #2263.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A build task that names an oversize live file as path::function (or path:from-to) gets those slices in its job packet, a SLICE answer is spliced into the live file and sent, the SLICE rule is in release-job-system.txt and release_job.py, and tools/release-tests/test_release_job.php, tools/support-step5-tests/build_slices.php, build-job-retry-test.php, build_job_finish.php and no_dead_ends.php all PASS.",
+     "cite": "task #3209 plan; decisions/0184-the-support-queue.md"
+    }
+   ],
+   "session": "st-3212-270101172458"
   }
  ]
 }
