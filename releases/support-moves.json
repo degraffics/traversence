@@ -64509,6 +64509,1081 @@
     }
    ],
    "session": "st-3589-270101210529"
+  },
+  {
+   "n": 4766,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Independent CTO review of C6 (PR #3183 head 40722728; zip sha matches). Diff vs live mirror b7c1b7f: only the 4 scoped files change. OwnCodes::unexpire now re-reads SELECT * FOR UPDATE (forUpdate(), as takeBack) inside the transaction, rechecks lastExpired under the lock and requires the same expired row id, builds the payload from the locked row: race closed. SiteFetcher::publicIp refuses 2001::/32 (bytes 20010000), 64:ff9b:1::/48 (0064ff9b0001), fec0::/10; 64:ff9b::/96 and IPv4-mapped still decided by the inner IPv4; every redirect hop re-checked (assertPublicHost+assertPort) and DNS pinned: no way round found. One deadline started before robots.txt, each request capped to what is left via CURLOPT_*_MS, refused under 0.2 s; callers without deadline_seconds unchanged; ClaimSite READER 10 s. ListingExtractor excludes contactpoint|postaladdress|geocoordinates; nested nodes in a business still read. PHP 8.0 syntax, php -l clean. c6-followups 21/21 ok here; c5-site's 13 fails are only files outside my sparse lib/ checkout (website/, ui/faq); unexpire-lock needs MariaDB, not run here (builder 10 ok). Non-blocking: DNS resolve time sits outside the deadline; entity/plan checks stay before the lock (unchanged). No blocking findings.",
+   "role": "CTO",
+   "session": "session_01CXLi5jcZErJSHqvTfiZneu",
+   "links": [],
+   "evidence": "Gate tier4: Go. Independent CTO review of C6 (PR #3183 head 40722728; zip sha matches). Diff vs live mirror b7c1b7f: only the 4 scoped files change. OwnCodes::unexpire now re-reads SELECT * FOR UPDATE (forUpdate(), as takeBack) inside the transaction, rechecks lastExpired under the lock and requires the same expired row id, builds the payload from the locked row: race closed. SiteFetcher::publicIp refuses 2001::/32 (bytes 20010000), 64:ff9b:1::/48 (0064ff9b0001), fec0::/10; 64:ff9b::/96 and IPv4-mapped still decided by the inner IPv4; every redirect hop re-checked (assertPublicHost+assertPort) and DNS pinned: no way round found. One deadline started before robots.txt, each request capped to what is left via CURLOPT_*_MS, refused under 0.2 s; callers without deadline_seconds unchanged; ClaimSite READER 10 s. ListingExtractor excludes contactpoint|postaladdress|geocoordinates; nested nodes in a business still read. PHP 8.0 syntax, php -l clean. c6-followups 21/21 ok here; c5-site's 13 fails are only files outside my sparse lib/ checkout (website/, ui/faq); unexpire-lock needs MariaDB, not run here (builder 10 ok). Non-blocking: DNS resolve time sits outside the deadline; entity/plan checks stay before the lock (unchanged). No blocking findings.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7",
+   "at": "2027-01-01T21:10:14Z"
+  },
+  {
+   "n": 4767,
+   "task": 3592,
+   "ticket": 253,
+   "event": "started",
+   "call": "st-3592-270101210954",
+   "run": "53200110754",
+   "evidence": "Actions run 53200110754 started (call st-3592-270101210954)",
+   "session": "st-3592-270101210954"
+  },
+  {
+   "n": 4768,
+   "task": 3012,
+   "ticket": 590,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st2994 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:29 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #2994 on TRV-20261230-00027 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st2994 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #2994 on TRV-20261230-00027 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4769,
+   "event": "record",
+   "kind": "question",
+   "note": "Session manager: the ADR-checked main-by-PR Decision Brief (move 4763, six steps, all open) is put to Jason in the session manager's session.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "links": [],
+   "evidence": "Session manager: the ADR-checked main-by-PR Decision Brief (move 4763, six steps, all open) is put to Jason in the session manager's session.",
+   "key": "sm-agent-job-split",
+   "at": "2027-01-01T21:09:00Z"
+  },
+  {
+   "n": 4770,
+   "task": 3588,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran tools/support-step5-tests/one_line.php: 100 checks, 0 failed (support-one-line-test passes), incl. the status-wheel API checks. Earlier rulings on the thread already say the wheel is built and live; no build is needed. Earlier attempts to move the ticket failed because 'Verifying' and 'verify' are not ticket moves (the 'verify' move is for a Work-queue ticket's release, not this one). So the only open step is a Verify check of the Done-when at 1280 and 390, which I add as a task for Release & QA rather than repeating escalations.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): answered within Tier I, never sent to Jason. The wheel is built and its tests pass (one_line.php, 100 checks, 0 failed). Nothing more is built. What remains is one Verify task: check the Done-when at 1280 and 390 (spinner only while a task is Working; none otherwise; updates without reload). Do not escalate again for this.",
+     "cite": "decisions/0184 section 2; R20; tools/support-step5-tests/one_line.php"
+    },
+    {
+     "type": "task_add",
+     "task": "Verify the Done-when on /admin/dashboard/support and the ticket page at 1280 and 390: spinner beside the status only while a task is Working, none otherwise, updating without a reload",
+     "action": "verify",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3588-270101210628"
+  },
+  {
+   "n": 4771,
+   "task": 3021,
+   "ticket": 591,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st3018 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:40 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #3018 on TRV-20270101-00025 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st3018 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #3018 on TRV-20270101-00025 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4772,
+   "event": "record",
+   "kind": "release",
+   "note": "Handover PR #3184: releases/handover/sm-move-fail-no-ticket-407.zip sha256 dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144, built on Sync 2027-01-01 18:48 UTC. alertMove opens no ticket (the refusal is one line on its own ticket with the PM's question); live ControlAlarm raised only when none is open for that ticket. test_move_fail_no_ticket.php: 7/11 fail on live, 11/11 with the fix; send.py --check clean; preflight passed. Gates waiting: planning, design notpage, build, CTO tier4.",
+   "role": "Builder",
+   "session": "cse_01CXLi5mBhotb7iHKe8NGvaa",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3184"
+   ],
+   "evidence": "Handover PR #3184: releases/handover/sm-move-fail-no-ticket-407.zip sha256 dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144, built on Sync 2027-01-01 18:48 UTC. alertMove opens no ticket (the refusal is one line on its own ticket with the PM's question); live ControlAlarm raised only when none is open for that ticket. test_move_fail_no_ticket.php: 7/11 fail on live, 11/11 with the fix; send.py --check clean; preflight passed. Gates waiting: planning, design notpage, build, CTO tier4.",
+   "ticket": 407,
+   "context_k": 118,
+   "at": "2027-01-01T21:10:47Z"
+  },
+  {
+   "n": 4773,
+   "task": 3603,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-3603-270101211120",
+   "run": "53200295348",
+   "evidence": "Actions run 53200295348 started (call st-3603-270101211120)",
+   "session": "st-3603-270101211120"
+  },
+  {
+   "n": 4774,
+   "task": 3587,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the thread's open item is only the Resolving clock notice (120 min allowed, now overrun); no question is open. The build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174; earlier rulings say the same. Tier I, decided here; R17 phone check at 390 and R7 apply.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: no question is open. The Resolving clock notice (21:05 UTC) is not a blocker; the build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174. R17 phone check at 390 and R7 apply. Tier I, decided here.",
+     "cite": "CLAUDE.md R20; decisions/0184 \u00a72; Work #2330"
+    }
+   ],
+   "session": "st-3587-270101210627"
+  },
+  {
+   "n": 4775,
+   "task": 3582,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read site/app/lib/SupportRun.php (live mirror). Cause 1 (held to finish / freed place taken at once): the only cap is SupportRun::RUN_CAP=6 (line ~722), counted per TASK by inFlight() (line ~750) and enforced in inPlace() (line ~763). There is no ticket-level hold. A ticket's next task is created only after the previous one ends, so the freed place goes via freed()->startReady() (line ~817, ordered k.priority,k.tier DESC,k.due_at,k.id) to whichever Queued task is first in line, often another ticket's first task. The finishing ticket's follow-on task queues behind it, so 6 tickets are not each carried start to finish and Diagnosing stays full (337 of 404 per SupportSettle.php header). Cause 2 (failed move opens a ticket): SupportRun::ticketEvent() (line ~1314) and alarm() (line ~1321) call SupportIntake::receive('system', id 'stuck-task-N'), and onCannot()/block() (line ~1346) stop a task the same way, so every failed or cannot support move opens a System ticket 'A support task is stuck' that joins Diagnosing and takes a place itself. SupportSettle rule 2 only closes these after the fact. Fix direction for the next step: (a) hold six TICKET places: a ticket with an open task in progress keeps its place, and startReady prefers a running ticket's next task over a new ticket's first task, counting tickets not tasks; (b) on a failed support move, record it on the same ticket's thread (no new ticket; keep the Control alarm), and make freed() also run on that stop. Source: site/app/lib/SupportRun.php, SupportSettle.php, decisions/0184 note 2027-01-01. No tests run (diagnosis only).",
+   "actions": [],
+   "session": "st-3582-270101210415"
+  },
+  {
+   "n": 4776,
+   "task": 3026,
+   "ticket": 592,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st2748 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:42 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #2748 on TRV-20270101-00042 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st2748 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #2748 on TRV-20270101-00042 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4777,
+   "task": 3593,
+   "ticket": 276,
+   "event": "started",
+   "call": "st-3593-270101211239",
+   "run": "53200459395",
+   "evidence": "Actions run 53200459395 started (call st-3593-270101211239)",
+   "session": "st-3593-270101211239"
+  },
+  {
+   "n": 4778,
+   "task": 3594,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-3594-270101211317",
+   "run": "53200530721",
+   "evidence": "Actions run 53200530721 started (call st-3594-270101211317)",
+   "session": "st-3594-270101211317"
+  },
+  {
+   "n": 4779,
+   "task": 3037,
+   "ticket": 593,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st2753 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:51 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #2753 on TRV-20261225-00148 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st2753 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #2753 on TRV-20261225-00148 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4780,
+   "task": 3592,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read packet (thread 132 lines, tasks 999/2283/2938/3520). Files the build needs total 432,520 bytes (SupportQueue.php 279,101; Scheduler 73,221; Mailboxes 53,191; MailImap 27,007), so the Batch whole-file lane cannot carry them; four runs ended CANNOT for that one reason. The CEO ruling of task 3510 (no more Batch re-runs; a Builder session reads the files directly as a machinery fix, 0184 s8, R0) was not carried out: task #3520 was sent to the Batch release job again and failed the same way. Re-running it again cannot succeed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (Tier IV, nothing changes on the site yet): task #3520 is not to run through the Batch release job again; it cannot carry these files. The support@ reader job (Scheduler support_mail: JOBS, AUTO, NOT_ON_STAGING, via MailImap/Mailboxes, SupportQueue::inbound once per message, with a test, verified through live-read) is built by a Builder session reading the files directly, as an expedited machinery fix. The size limit stays on TRV-20270101-00096 and TRV-20270101-00172.",
+     "cite": "decisions/0184 s8; CLAUDE.md R0; task #3510 ruling; tasks #2283, #2938, #3520 results"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3520,
+     "reason": "Routed to the Batch release job, which cannot carry 432 KB of source; a Builder session takes it instead"
+    }
+   ],
+   "session": "st-3592-270101210954",
+   "to": "Session manager",
+   "question": "Start one Builder session on TRV-20261218-00007 as a machinery fix (0184 s8) to build the support_mail reader job from the files directly, since the site's build task always routes to the Batch lane?"
+  },
+  {
+   "n": 4781,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. zip sha matches; diff vs live sync-app/lib/SupportRun.php (3way-sync b7c1b7f, Sync 18:48 UTC) is only alertMove: docblock, thread-line wording, ControlAlarm raised once per open ticket (ensure+count), SupportIntake::receive removed; no drops (failPayload still used at 3 sites); no #971/#972 lines in either copy to lose; FAQ 0188 is new; PHP 8.0-only syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 7/11 FAIL live, 11/11 PASS zip. task_contract 28/3 on both (3 fails, all the support-task.yml packet check, identical on live: pre-existing); task_states 33/33 both; test_support_pause, test_support_run_loads_queue pass both; test_queue_pull_lines (needs website/) and test_support_batch_lane (stale sqlite stub: no column tries) fail identically on live, pre-existing harness.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5i4pV9zEcZTToGEPhk",
+   "links": [],
+   "evidence": "Gate build: Go. zip sha matches; diff vs live sync-app/lib/SupportRun.php (3way-sync b7c1b7f, Sync 18:48 UTC) is only alertMove: docblock, thread-line wording, ControlAlarm raised once per open ticket (ensure+count), SupportIntake::receive removed; no drops (failPayload still used at 3 sites); no #971/#972 lines in either copy to lose; FAQ 0188 is new; PHP 8.0-only syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 7/11 FAIL live, 11/11 PASS zip. task_contract 28/3 on both (3 fails, all the support-task.yml packet check, identical on live: pre-existing); task_states 33/33 both; test_support_pause, test_support_run_loads_queue pass both; test_queue_pull_lines (needs website/) and test_support_batch_lane (stale sqlite stub: no column tries) fail identically on live, pre-existing harness.",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
+   "at": "2027-01-01T21:14:57Z"
+  },
+  {
+   "n": 4782,
+   "task": 3042,
+   "ticket": 594,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st3032 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:53 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #3032 on TRV-20270101-00025 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st3032 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #3032 on TRV-20270101-00025 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4783,
+   "task": 3595,
+   "ticket": 294,
+   "event": "started",
+   "call": "st-3595-270101211506",
+   "run": "53200742552",
+   "evidence": "Actions run 53200742552 started (call st-3595-270101211506)",
+   "session": "st-3595-270101211506"
+  },
+  {
+   "n": 4784,
+   "task": 3059,
+   "ticket": 595,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st3052 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 16:05 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #3052 on TRV-20270101-00054 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st3052 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #3052 on TRV-20270101-00054 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4785,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder: Release A of the CTO ruling (moves 4747, 4750), moved here from #407 (start there was move 4744): alertMove opens no ticket when the move's ticket exists; the open support-move tickets are merged into their source tickets.",
+   "role": "Builder",
+   "session": "session_01CXLi5mBhotb7iHKe8NGvaa",
+   "links": [],
+   "evidence": "Builder: Release A of the CTO ruling (moves 4747, 4750), moved here from #407 (start there was move 4744): alertMove opens no ticket when the move's ticket exists; the open support-move tickets are merged into their source tickets.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 150,
+   "at": "2027-01-01T21:15:40Z"
+  },
+  {
+   "n": 4786,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Go. ADR: 0184 \u00a78 machinery fix (key sm-move-fail-no-ticket), 0183 guard rails, R0 (code does it, no ticket per refusal), R3 (extends alertMove in place). Fits CTO Release A: no support-move-<md5> intake ticket, one thread line with the PM question on the move's own ticket, ControlAlarm only when none open for that ticket. R5: live harm (Alert tickets took all 80 task starts 19:03-20:03 UTC). No drops: zip vs mirror b7c1b7f (Sync 18:48) changes only SupportRun.php alertMove (3 hunks) plus new FAQ 0188; failPayload and SupportIntake still used elsewhere, nothing else removed. Open support-move-* tickets left as they are is acceptable for Go: merging them is a data change (data_reason, backup, Undo) and goes as a separate data step on #407 after this is Live, which the PM tickets as Release B.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hGerf2cnaeW9wHDbJ",
+   "links": [],
+   "evidence": "Gate planning: Go. Go. ADR: 0184 \u00a78 machinery fix (key sm-move-fail-no-ticket), 0183 guard rails, R0 (code does it, no ticket per refusal), R3 (extends alertMove in place). Fits CTO Release A: no support-move-<md5> intake ticket, one thread line with the PM question on the move's own ticket, ControlAlarm only when none open for that ticket. R5: live harm (Alert tickets took all 80 task starts 19:03-20:03 UTC). No drops: zip vs mirror b7c1b7f (Sync 18:48) changes only SupportRun.php alertMove (3 hunks) plus new FAQ 0188; failPayload and SupportIntake still used elsewhere, nothing else removed. Open support-move-* tickets left as they are is acceptable for Go: merging them is a data change (data_reason, backup, Undo) and goes as a separate data step on #407 after this is Live, which the PM tickets as Release B.",
+   "ticket": 407,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
+   "at": "2027-01-01T21:15:49Z"
+  },
+  {
+   "n": 4787,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go. Zip sha matches; SupportRun.php differs from live mirror only in alertMove. SupportIntake::receive is gone, so a refused move opens no ticket and cannot cascade through support-move intake. Every refused move still gets its own thread line per key, with the PM's question (record again or withdraw), so nothing is lost and there's no dead end. The one-alarm-per-ticket dedupe can't hide a second distinct failure: its line is on the thread the open alarm names. A ticket with no number still raises per move. A missing ticket still goes to noGo. PHP 8.0 syntax, php -l clean. The test covers no ticket, no cascade, the line, one alarm and replay. Not a blocker, separate data step: merging the already-open Alert tickets TRV-20270101-00214..00218 and the like into their source tickets goes in a follow-up data release on #407 (backed up, data_reason, Undo, 0184 \u00a77), so this code fix isn't held up. Watch item: ControlAlarms::raise still goes to SystemTickets::onAlarm, which opens an alarm ticket once an alarm stays down past its minutes. That's bounded to one per source ticket and gated by time, but the PM should clear support:move alarms when it re-records.",
+   "role": "CTO",
+   "session": "session_01CXLi5hRa8nPtmBSLnYfN1g",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go. Zip sha matches; SupportRun.php differs from live mirror only in alertMove. SupportIntake::receive is gone, so a refused move opens no ticket and cannot cascade through support-move intake. Every refused move still gets its own thread line per key, with the PM's question (record again or withdraw), so nothing is lost and there's no dead end. The one-alarm-per-ticket dedupe can't hide a second distinct failure: its line is on the thread the open alarm names. A ticket with no number still raises per move. A missing ticket still goes to noGo. PHP 8.0 syntax, php -l clean. The test covers no ticket, no cascade, the line, one alarm and replay. Not a blocker, separate data step: merging the already-open Alert tickets TRV-20270101-00214..00218 and the like into their source tickets goes in a follow-up data release on #407 (backed up, data_reason, Undo, 0184 \u00a77), so this code fix isn't held up. Watch item: ControlAlarms::raise still goes to SystemTickets::onAlarm, which opens an alarm ticket once an alarm stays down past its minutes. That's bounded to one per source ticket and gated by time, but the PM should clear support:move alarms when it re-records.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
+   "at": "2027-01-01T21:15:57Z"
+  },
+  {
+   "n": 4788,
+   "task": 3603,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Go on all 3 Done-when items. Code: tv_support_wheel (support-console.php:285) sits in the status cell (c-st) on every list row; the ticket page draws the line and wheel (support-ticket-console.php:608) and a chip wheel on a Running task row. Wheel shows only when SupportQueue::standing()['running'] is true: a task Queued or Running whose call is live and inside the lost-call window; never as decoration. Ran php tools/support-step5-tests/one_line.php: 100 checks, 0 failed (wheel shown with a live call, gone once the task is done, a stale call shows none, a Queued task held by the pause shows none, it is a span and never a busy control). Ran node one_line.mjs (Chromium, fake clock): 11 checks, 0 failed (the wheel goes without a reload, asks every 15 s while it shows and every 60 s otherwise, at once on tab show, no dialogs). ticket_layout.php: 18 checks, 0 failed. Rendered the list cell with the real wheel CSS in Chromium at 1280 and 390: the running wheel is visible and inside the viewport, the hidden one takes no space, and there is no sideways scroll. Limit: I did not test the full logged-in live pages, only the test-site code, the harnesses and the cell render. Note that the request says status Working, but the site stores Queued or Running now (TASK_STATUS_WAS turns Working into Queued); the wheel follows the live call, as the ticket's ruling says.",
+   "actions": [],
+   "session": "st-3603-270101211120"
+  },
+  {
+   "n": 4789,
+   "task": 3596,
+   "ticket": 341,
+   "event": "started",
+   "call": "st-3596-270101211732",
+   "run": "53201039882",
+   "evidence": "Actions run 53201039882 started (call st-3596-270101211732)",
+   "session": "st-3596-270101211732"
+  },
+  {
+   "n": 4790,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. Approve. No page layout or control changes; staff-visible words only: the thread line now reads 'Question to Project Manager: record the result again with support_move.py result (a new move), or withdraw the task' (true to what the PM can do), no new 'A support move was not applied' ticket in Incoming, one Control alarm per ticket. FAQ 180-work-queue/0188 states it from staff's view (R16). Done-when at 1280 and 390 on /admin/dashboard/support checks the line whole with no sideways scroll.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5hGerf2cnaeW9wHDbJ",
+   "links": [],
+   "evidence": "Gate design: approve. Approve. No page layout or control changes; staff-visible words only: the thread line now reads 'Question to Project Manager: record the result again with support_move.py result (a new move), or withdraw the task' (true to what the PM can do), no new 'A support move was not applied' ticket in Incoming, one Control alarm per ticket. FAQ 180-work-queue/0188 states it from staff's view (R16). Done-when at 1280 and 390 on /admin/dashboard/support checks the line whole with no sideways scroll.",
+   "ticket": 407,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
+   "at": "2027-01-01T21:17:10Z"
+  },
+  {
+   "n": 4791,
+   "event": "record",
+   "kind": "files",
+   "note": "Files: app/lib/SupportRun.php (alertMove opens no ticket; one alarm per source ticket; foldAlertTickets merges open system:support-move-* tickets into their source tickets, Undo of merge), app/ui/faq/180-work-queue/0188; claim on SupportRun.php taken under #407 (queued 20270101T210247Z-9b8851).",
+   "role": "Builder",
+   "session": "session_01CXLi5mBhotb7iHKe8NGvaa",
+   "links": [],
+   "evidence": "Files: app/lib/SupportRun.php (alertMove opens no ticket; one alarm per source ticket; foldAlertTickets merges open system:support-move-* tickets into their source tickets, Undo of merge), app/ui/faq/180-work-queue/0188; claim on SupportRun.php taken under #407 (queued 20270101T210247Z-9b8851).",
+   "key": "sm-queue-six-tickets",
+   "context_k": 155,
+   "at": "2027-01-01T21:17:48Z"
+  },
+  {
+   "n": 4792,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder starts Release B (ticket-held place) per CTO moves 4747/4750/4758; reading and designing while Release A (PR 3184) goes first",
+   "role": "Builder",
+   "session": "session_01CXLi5iVssXZ8PKJbAJJeyn",
+   "links": [],
+   "evidence": "Builder starts Release B (ticket-held place) per CTO moves 4747/4750/4758; reading and designing while Release A (PR 3184) goes first",
+   "key": "sm-queue-six-tickets",
+   "context_k": 40,
+   "at": "2027-01-01T21:18:10Z"
+  },
+  {
+   "n": 4793,
+   "task": 3594,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix is in main: PR #3084 (head e3fed4e3dbf4), Release & QA Go on thread 2026-12-31 15:21; tools/workflow-tests/test_merge_reviewed_pr.py passes (rc=0), incl. test_no_ticket_is_told_once_per_head_and_names_what_to_add. Done-when met. Task #3530 (Fix the cause) is obsolete: the fix is gate code in tools/page-audit, outside the PHP site release job.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close on the fix already in main (PR #3084, Release & QA Go). No rebuild; task #3530 is obsolete. The start-session refusal (thread 2026-12-30 23:28) is a separate machinery fix and gets its own ticket.",
+     "cite": "thread: Release & QA Result 2026-12-31 15:21; test_merge_reviewed_pr.py passes"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3530,
+     "reason": "Obsolete: fix already in main (PR #3084), gate code outside the PHP site release."
+    },
+    {
+     "type": "move",
+     "event": "resolve",
+     "reason": "Done-when met by PR #3084 in main, tested."
+    }
+   ],
+   "session": "st-3594-270101211317"
+  },
+  {
+   "n": 4794,
+   "task": 3593,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, thread, 0184 \u00a78 and the live mirror (SupportQueue.php is 279101 bytes, over the 150000 cap). Task #3527 (the build-lane fix) got CANNOT because the lane sends whole files only and none of the four files were given, so the lane cannot build its own fix. Ruling (Tier IV, decided here): a machinery fix, the one work 0184 \u00a78 lets a session do and expedites. A Builder session takes #3527 with SupportRun.php, ReleaseJob.php, tools/batch/release_job.py and a test; Done-when stands; #1080 re-runs once the lane is live.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3527 is machinery work and goes to a Builder session, because the build lane cannot build its own fix (whole-file input only, over-cap SupportQueue.php). The session adds path#method slices and replace-block answers over the 150000-byte cap, with a CLI test that fails on the old code. Then task #1080 is re-run with SupportQueue.php slices. Tier IV, no Jason ruling needed.",
+     "cite": "decisions/0184 \u00a78 (machinery fixes expedited; the only session work); task #3529 escalation"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: answered. The build-lane fix (#3527) is a machinery fix and a Builder session takes it under 0184 \u00a78. Task #1080 re-runs once the lane carries slices."
+    }
+   ],
+   "session": "st-3593-270101211239"
+  },
+  {
+   "n": 4795,
+   "task": 3583,
+   "ticket": 644,
+   "event": "started",
+   "call": "st-3583-270101211838",
+   "run": "53201169808",
+   "evidence": "Actions run 53201169808 started (call st-3583-270101211838)",
+   "session": "st-3583-270101211838"
+  },
+  {
+   "n": 4796,
+   "event": "record",
+   "kind": "release",
+   "note": "Handover PR #3184: releases/handover/sm-queue-six-a-644.zip sha256 044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2, built on Sync 2027-01-01 18:48 UTC; test_move_fail_no_ticket.php 10/17 FAIL on live, 17/17 with the fix; send.py --check clean; preflight passed. Gates: planning, design notpage, build, CTO tier4 (data_reason) on this sha.",
+   "role": "Builder",
+   "session": "session_01CXLi5mBhotb7iHKe8NGvaa",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3184"
+   ],
+   "evidence": "Handover PR #3184: releases/handover/sm-queue-six-a-644.zip sha256 044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2, built on Sync 2027-01-01 18:48 UTC; test_move_fail_no_ticket.php 10/17 FAIL on live, 17/17 with the fix; send.py --check clean; preflight passed. Gates: planning, design notpage, build, CTO tier4 (data_reason) on this sha.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 156,
+   "at": "2027-01-01T21:18:24Z"
+  },
+  {
+   "n": 4797,
+   "task": 3598,
+   "ticket": 424,
+   "event": "started",
+   "call": "st-3598-270101211907",
+   "run": "53201232477",
+   "evidence": "Actions run 53201232477 started (call st-3598-270101211907)",
+   "session": "st-3598-270101211907"
+  },
+  {
+   "n": 4798,
+   "task": 3595,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: e3fed4e3d (PR #3084) is an ancestor of origin/main; python3 tools/workflow-tests/gates_test.py: Ran 23 tests, OK (incl. test_no_record_on_this_zip_names_no_other_zips_move). Done-when met. The escalation's only point is stale Batch task #3531 (fix is Python in release_send.py, not PHP); it is already withdrawn by the system. Tier IV decision: no rerun, move to Verifying; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision: stopped build task #3531 (and #1695/#2797/#3305) is stale; the fix is in main (PR #3084, e3fed4e3d) and tested. Not run again. Ticket goes on to Verifying. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a71; tools/workflow-tests/gates_test.py"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Fix in main and tested; Done-when met"
+    }
+   ],
+   "session": "st-3595-270101211506"
+  },
+  {
+   "n": 4799,
+   "event": "record",
+   "kind": "result",
+   "note": "release-send pushed 5d4cb624d23ba375208d5d505d068e2b3cf3d243 for PR #3183 trvgo-claim-c6.zip (sha256 b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7): send.py passed; merging.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "release-send pushed 5d4cb624d23ba375208d5d505d068e2b3cf3d243 for PR #3183 trvgo-claim-c6.zip (sha256 b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7): send.py passed; merging.",
+   "ticket": 322,
+   "at": "2027-01-01T21:20:26Z"
+  },
+  {
+   "n": 4800,
+   "event": "record",
+   "kind": "release",
+   "note": "Sent and merged by code (release-send): PR #3183 trvgo-claim-c6.zip (sha256 b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7): trvgo-claim-c6.zip is in main (b71dad2f6, PR #3183), run https://github.com/degraffics/traversence/actions/runs/53200153772.",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Sent and merged by code (release-send): PR #3183 trvgo-claim-c6.zip (sha256 b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7): trvgo-claim-c6.zip is in main (b71dad2f6, PR #3183), run https://github.com/degraffics/traversence/actions/runs/53200153772.",
+   "ticket": 322,
+   "at": "2027-01-01T21:20:54Z"
+  },
+  {
+   "n": 4801,
+   "task": 3612,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-3612-270101212009",
+   "run": "53201357907",
+   "evidence": "Actions run 53201357907 started (call st-3612-270101212009)",
+   "session": "st-3612-270101212009"
+  },
+  {
+   "n": 4802,
+   "event": "record",
+   "kind": "decision",
+   "note": "Release B designed on the live mirror (Sync 2027-01-01 18:48 UTC) per CTO 4747/4750/4758: handoffs/sm-queue-six-tickets-B.md (PR 3185). B stays one release (one state model; splitting leaves holders with no release). This session hands off at the design point: reading plus build does not fit under 170k. A fresh builder builds B once Release A is live.",
+   "role": "Builder",
+   "session": "session_01CXLi5iVssXZ8PKJbAJJeyn",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3185"
+   ],
+   "evidence": "Release B designed on the live mirror (Sync 2027-01-01 18:48 UTC) per CTO 4747/4750/4758: handoffs/sm-queue-six-tickets-B.md (PR 3185). B stays one release (one state model; splitting leaves holders with no release). This session hands off at the design point: reading plus build does not fit under 170k. A fresh builder builds B once Release A is live.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 118,
+   "at": "2027-01-01T21:20:49Z"
+  },
+  {
+   "n": 4803,
+   "event": "record",
+   "kind": "result",
+   "note": "C6 trvgo-claim-c6 merged by release-send (PR #3183, merge 6929841d, in main); releases/inbox/trvgo-claim-c6.zip sha256 b5513440...9eb7, Release #973 Planned and Plan approved. Live and byte-check follow on its sync; claims return on Live. Hand-off: handoffs/322-c6.md (What the system learned included).",
+   "role": "Builder",
+   "session": "session_01CXLi5iX15rCDJJtCNxzZmA",
+   "links": [],
+   "evidence": "C6 trvgo-claim-c6 merged by release-send (PR #3183, merge 6929841d, in main); releases/inbox/trvgo-claim-c6.zip sha256 b5513440...9eb7, Release #973 Planned and Plan approved. Live and byte-check follow on its sync; claims return on Live. Hand-off: handoffs/322-c6.md (What the system learned included).",
+   "ticket": 322,
+   "at": "2027-01-01T21:21:15Z"
+  },
+  {
+   "n": 4804,
+   "event": "record",
+   "kind": "end",
+   "note": "Design hand-off done (PR 3185, move 4802). Not built, no zip, no claim taken (Release A not yet live). Gates: planning = the CTO ruling; design = this file, for review; build and tier4 not reached.",
+   "role": "Builder",
+   "session": "session_01CXLi5iVssXZ8PKJbAJJeyn",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3185"
+   ],
+   "evidence": "Design hand-off done (PR 3185, move 4802). Not built, no zip, no claim taken (Release A not yet live). Gates: planning = the CTO ruling; design = this file, for review; build and tier4 not reached.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 120,
+   "at": "2027-01-01T21:21:18Z"
+  },
+  {
+   "n": 4805,
+   "event": "record",
+   "kind": "result",
+   "note": "Effect check: Go. No build-job-st ticket opened after release #971 (live 17:45 UTC): the family (subject 'A support build job failed twice', 117 in all) still ends at #621, opened 17:41 UTC; re-read at 18:57, 20:50 and 21:21 UTC (live-read runs 53177511102, 53196719225, 53201331988), while ticket ids ran on to #644. Of the 97 open family tickets read (newest 100): 40 closed by my moves as duplicates of #568's fixed cause (cite #568, closed_duplicate, Undo by reopen_same; each had its task Withdrawn, so no question waited), first pass moves 4407-4692 and second pass 4716-4784 (19 the clock had escalated before the first pass landed; higher_tier_acted then close). 8 more were closed by the site meanwhile (534, 544, 545, 547, 551, 553, 556, 557), so 48 are Closed. 13 routed, not closed: their task is No-go with its one question to its named owner, so each is Pending on its source ticket and resumes when that closes: #410, #411, #412, #414, #417, #427, #430, #466, #477, #558, #603, #613, #617. Left open: 36 (#408, #415, #419, #421, #422, #423, #424, #425, #426, #428, #429, #434, #437, #445, #454, #459, #469, #473, #482, #484, #488, #493, #498, #501, #508, #515, #521, #533, #535, #536, #540, #541, #542, #543, #576, #577): Resolving or Evaluating, which 0184 section 2 gives no close, or escalated at tier 3 resuming Evaluating; plus 17 older (December) family tickets, mostly Resolving. They need a Resolving-state close path or their fix tasks withdrawn first, for the PM's next pass. Move 4443 (#473) repeated 4442 and changed nothing.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK",
+   "links": [],
+   "evidence": "Effect check: Go. No build-job-st ticket opened after release #971 (live 17:45 UTC): the family (subject 'A support build job failed twice', 117 in all) still ends at #621, opened 17:41 UTC; re-read at 18:57, 20:50 and 21:21 UTC (live-read runs 53177511102, 53196719225, 53201331988), while ticket ids ran on to #644. Of the 97 open family tickets read (newest 100): 40 closed by my moves as duplicates of #568's fixed cause (cite #568, closed_duplicate, Undo by reopen_same; each had its task Withdrawn, so no question waited), first pass moves 4407-4692 and second pass 4716-4784 (19 the clock had escalated before the first pass landed; higher_tier_acted then close). 8 more were closed by the site meanwhile (534, 544, 545, 547, 551, 553, 556, 557), so 48 are Closed. 13 routed, not closed: their task is No-go with its one question to its named owner, so each is Pending on its source ticket and resumes when that closes: #410, #411, #412, #414, #417, #427, #430, #466, #477, #558, #603, #613, #617. Left open: 36 (#408, #415, #419, #421, #422, #423, #424, #425, #426, #428, #429, #434, #437, #445, #454, #459, #469, #473, #482, #484, #488, #493, #498, #501, #508, #515, #521, #533, #535, #536, #540, #541, #542, #543, #576, #577): Resolving or Evaluating, which 0184 section 2 gives no close, or escalated at tier 3 resuming Evaluating; plus 17 older (December) family tickets, mostly Resolving. They need a Resolving-state close path or their fix tasks withdrawn first, for the PM's next pass. Move 4443 (#473) repeated 4442 and changed nothing.",
+   "ticket": 568,
+   "at": "2027-01-01T21:21:29Z"
+  },
+  {
+   "n": 4806,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Zip sha matches PR #3184. Scope = release.json scope (SupportRun.php, FAQ 0188). Diff vs live mirror Sync 2027-01-01 18:48 UTC (b7c1b7f): additions only in SupportRun.php (alertMove: SupportIntake::receive removed, one alarm per ticket via control_alarms reading check; new foldAlertTickets; one call after the ping's moves); no function or file dropped; FAQ 0188 new, no clash. ADR: 0184 \u00a78 machinery fix and \u00a75 (owner's question on own thread), 0183 (no cascade of run places), R0, R3 builds on alertMove in place, R11 data_reason present, merge only through SupportQueue::merge with unmerge (both live). R5: live harm, all 80 task starts 19:03-20:03 UTC went to Alert tickets (CTO 4747/4750).",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i5uyCX3vZzbKDs5nu",
+   "links": [],
+   "evidence": "Gate planning: Go. Zip sha matches PR #3184. Scope = release.json scope (SupportRun.php, FAQ 0188). Diff vs live mirror Sync 2027-01-01 18:48 UTC (b7c1b7f): additions only in SupportRun.php (alertMove: SupportIntake::receive removed, one alarm per ticket via control_alarms reading check; new foldAlertTickets; one call after the ping's moves); no function or file dropped; FAQ 0188 new, no clash. ADR: 0184 \u00a78 machinery fix and \u00a75 (owner's question on own thread), 0183 (no cascade of run places), R0, R3 builds on alertMove in place, R11 data_reason present, merge only through SupportQueue::merge with unmerge (both live). R5: live harm, all 80 task starts 19:03-20:03 UTC went to Alert tickets (CTO 4747/4750).",
+   "ticket": 644,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
+   "at": "2027-01-01T21:22:06Z"
+  },
+  {
+   "n": 4807,
+   "task": 3583,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read live mirror site/app/lib/SupportRun.php, confirming task 3582. (1) Places count TASKS, not tickets: RUN_CAP=6 (l.722), inFlight() (l.744) counts runs, inPlace() (l.763) enforces; no ticket-level hold. A ticket's next task exists only after the prior one ends, so freed() (l.817) -> startReady() (l.708, queue order) hands the place to any Queued task, often another ticket's first; the finishing ticket re-queues behind it, so tickets are not carried start to finish and Diagnosing stays full. (2) Failed moves open tickets by three paths: alertMove() (l.3347-3356) opens a system 'support-move-<md5>' ticket per failed move key (one ticket per key, each taking a place and running moves that can fail: a self-feeding loop; Release A of the CTO ruling, moves 4747/4750, targets this); ticketEvent() (l.1314-1316) opens 'stuck-task-N'; onCannot()/block() (l.1346/l.592) stop a task the same way. Fix direction: count and hold 6 TICKET places (startReady prefers a running ticket's next task; freed() also on stops); record failures on the source ticket's thread with the alarm, no new ticket (alertMove, ticketEvent). No test run: read-only diagnosis.",
+   "actions": [],
+   "session": "st-3583-270101211838"
+  },
+  {
+   "n": 4808,
+   "task": 3596,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3537 (build, Builder) went to the Batch release job, which is never given SupportRun.php (345253 bytes, over the 150000-byte cap) or support_move.py; it stopped twice with the same CANNOT, and the PM escalated (#3542). A rerun repeats it. The fix is a machinery fix for a Builder session (0184 \u00a78, move 22459), tracked on TRV-20270101-00178. Done-when unchanged. Tier IV, nothing goes to Jason (R20). No code edited by this session.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (CEO, Tier IV): task #3537 is withdrawn from the Batch release job, which cannot be given SupportRun.php or support_move.py. The fix (SupportRun::onStarted writes the start once per call id; SiteShare::afterMoves does not flag a call-id start, session_ starts still flagged; support_move.py start a no-op when the site already wrote it; tests in tools/support-tests) is built by a Builder session as an expedited machinery fix on TRV-20270101-00178, starting from the live copies. Not re-run through the batch lane. Done-when unchanged.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78 (machinery fixes, move 22459); CLAUDE.md R0"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3537,
+     "reason": "Wrong lane: the Batch release job cannot be given SupportRun.php or support_move.py; a rerun repeats the No-go. The build goes to a Builder session on TRV-20270101-00178 (0184 \u00a78)."
+    }
+   ],
+   "session": "st-3596-270101211732"
+  },
+  {
+   "n": 4809,
+   "task": 3619,
+   "ticket": 644,
+   "event": "started",
+   "call": "st-3619-270101212331",
+   "run": "53201779486",
+   "evidence": "Actions run 53201779486 started (call st-3619-270101212331)",
+   "session": "st-3619-270101212331"
+  },
+  {
+   "n": 4810,
+   "task": 3618,
+   "ticket": 294,
+   "event": "started",
+   "call": "st-3618-270101212334",
+   "run": "53201782296",
+   "evidence": "Actions run 53201782296 started (call st-3618-270101212334)",
+   "session": "st-3618-270101212334"
+  },
+  {
+   "n": 4811,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: changes. No layout change. Thread line and alarm words are true and plain. Two staff-visible words cite the withdrawn key, not this ticket: FAQ 0188 opens 'Since 1 January 2027 (support ticket #407)' (support #407 is the settle-by-code ticket of FAQ 0170/0185; this release is support #644, TRV-20270101-00232), and foldAlertTickets' merge note reads '...told on its own ticket (#407)...'. Change both to #644, rezip, new sha; then design approves (notpage).",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i5uyCX3vZzbKDs5nu",
+   "links": [],
+   "evidence": "Gate design: changes. No layout change. Thread line and alarm words are true and plain. Two staff-visible words cite the withdrawn key, not this ticket: FAQ 0188 opens 'Since 1 January 2027 (support ticket #407)' (support #407 is the settle-by-code ticket of FAQ 0170/0185; this release is support #644, TRV-20270101-00232), and foldAlertTickets' merge note reads '...told on its own ticket (#407)...'. Change both to #644, rezip, new sha; then design approves (notpage).",
+   "ticket": 644,
+   "gate": "design",
+   "verdict": "changes",
+   "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
+   "at": "2027-01-01T21:22:59Z"
+  },
+  {
+   "n": 4812,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Tier 4 No-go, one blocker. Fold reviewed vs live mirror SupportRun.php/SupportQueue.php: target resolution (regex 'on TRV-...' on request, chain via alert map, merged target followed one hop) correct; no self-merge (seen set, merge() refuses old===new, child-merged tickets throw and are caught); chain loop bounded by seen; LIMIT 200 per ping, merge() returns 'already merged' so idempotent; merge only, no deletes, words stay on the merged ticket; no money paths; PHP 8.0 clean; alarm watch item met (raise only when no open support:move:% alarm with reading=ticket_no, so a stuck-down alarm is one per source ticket). BLOCKER: Undo of merge does not stick. unmerge() sets merged_into NULL, so the next ping's foldAlertTickets selects it again (merged_into IS NULL AND status<>Closed) and re-merges it into the same target within a minute; the test (6) checks unmerge returns Restored but never pings after it. Fix: skip any Alert ticket whose support_thread has a 'Merge undone' line (or mark folded ones in evidence and never fold one twice), and add to test_move_fail_no_ticket.php: unmerge, run a ping, still unmerged. Non-blocking: unfoldable Alert tickets (no source) are re-read each ping and sit at the head of the LIMIT 200; exclude them or order so they cannot starve later ones. Re-gate the new zip sha.",
+   "role": "CTO",
+   "session": "session_01CXLi5mEGrCLRhmA1RezzXi",
+   "links": [],
+   "evidence": "Gate tier4: No-go. Tier 4 No-go, one blocker. Fold reviewed vs live mirror SupportRun.php/SupportQueue.php: target resolution (regex 'on TRV-...' on request, chain via alert map, merged target followed one hop) correct; no self-merge (seen set, merge() refuses old===new, child-merged tickets throw and are caught); chain loop bounded by seen; LIMIT 200 per ping, merge() returns 'already merged' so idempotent; merge only, no deletes, words stay on the merged ticket; no money paths; PHP 8.0 clean; alarm watch item met (raise only when no open support:move:% alarm with reading=ticket_no, so a stuck-down alarm is one per source ticket). BLOCKER: Undo of merge does not stick. unmerge() sets merged_into NULL, so the next ping's foldAlertTickets selects it again (merged_into IS NULL AND status<>Closed) and re-merges it into the same target within a minute; the test (6) checks unmerge returns Restored but never pings after it. Fix: skip any Alert ticket whose support_thread has a 'Merge undone' line (or mark folded ones in evidence and never fold one twice), and add to test_move_fail_no_ticket.php: unmerge, run a ping, still unmerged. Non-blocking: unfoldable Alert tickets (no source) are re-read each ping and sit at the head of the LIMIT 200; exclude them or order so they cannot starve later ones. Re-gate the new zip sha.",
+   "ticket": 644,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
+   "at": "2027-01-01T21:23:37Z"
+  },
+  {
+   "n": 4813,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. sha 04472030 verified. Diff vs live mirror b7c1b7f (Sync 18:48 UTC; SupportRun.php sha 074f5d18 = #972 live): only alertMove (no SupportIntake::receive, one open support:move alarm per ticket, owner's question line) + new foldAlertTickets + its one call after the moves loop in fromGit; 3 lines removed, all replaced; FAQ 0188 new; no drops, #972 base intact. PHP 8.0 syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 10/17 FAIL on live, 17/17 with the zip. Unchanged live vs fix: related.php 35/0, queue_turn 62/0, system_ticket_key 31/0, task_states 33/0, next_step, no_session_verify, verify_by_code_paths all pass; support-create 76/4, r4a, r4b, task_contract 28/3, session_door, test_site_share fail the same names on live and fix (pre-existing). Fold: safe twice (merged_into IS NULL and status<>Closed filter; merge returns early if already merged), bounded (LIMIT 200 per ping), no self-merge (seen-set plus merge() throws on old==new, caught), chain cycle stops via seen-set and skips. Merge only, no deletes, Undo via unmerge, data_reason present. Note (not blocking): an Alert ticket whose chain parent sits beyond the 200-row window merges into that Alert, which merge() then refuses to fold on later pings (has tickets merged into it); only if more than 200 are open.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5k89E1KJnfHK5qKh2w",
+   "links": [],
+   "evidence": "Gate build: Go. sha 04472030 verified. Diff vs live mirror b7c1b7f (Sync 18:48 UTC; SupportRun.php sha 074f5d18 = #972 live): only alertMove (no SupportIntake::receive, one open support:move alarm per ticket, owner's question line) + new foldAlertTickets + its one call after the moves loop in fromGit; 3 lines removed, all replaced; FAQ 0188 new; no drops, #972 base intact. PHP 8.0 syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 10/17 FAIL on live, 17/17 with the zip. Unchanged live vs fix: related.php 35/0, queue_turn 62/0, system_ticket_key 31/0, task_states 33/0, next_step, no_session_verify, verify_by_code_paths all pass; support-create 76/4, r4a, r4b, task_contract 28/3, session_door, test_site_share fail the same names on live and fix (pre-existing). Fold: safe twice (merged_into IS NULL and status<>Closed filter; merge returns early if already merged), bounded (LIMIT 200 per ping), no self-merge (seen-set plus merge() throws on old==new, caught), chain cycle stops via seen-set and skips. Merge only, no deletes, Undo via unmerge, data_reason present. Note (not blocking): an Alert ticket whose chain parent sits beyond the 200-row window merges into that Alert, which merge() then refuses to fold on later pings (has tickets merged into it); only if more than 200 are open.",
+   "ticket": 644,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
+   "at": "2027-01-01T21:24:14Z"
+  },
+  {
+   "n": 4814,
+   "task": 3598,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #1693's Batch answers were the release job's CANNOT (its packet lacked TaskCall.php, pm-task.yml, r6h_2067_db.php); ReleaseJob::cannot is already in main (#2263, test_release_job_cannot 6 of 6). #3548 failed twice because a session has no BATCH_API_KEY, live queue or ticket-11 build record, so a session re-run cannot succeed and is not to be retried. The re-run is the site's own work (queue dispatch on ticket 11, 0184 \u00a78: sessions only make expedited machinery fixes); machinery ticket TRV-20270101-00131 already carries it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV: a session cannot re-run task #1693 (no BATCH_API_KEY, live queue or ticket-11 build record); #3548 is withdrawn and not retried. No code change is needed here (ReleaseJob::cannot in main, #2263). Task #1693 is re-queued by the site on ticket 11 (TRV-20261218-00011) with TaskCall.php, pm-task.yml and r6h_2067_db.php in its packet, tracked on machinery ticket TRV-20270101-00131; this ticket waits for that run and closes when its answer has FILE and RELEASE blocks and reaches send.py.",
+     "cite": "decisions/0184 \u00a78; #2263; tools/releases-tests/test_release_job_cannot.php"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3548,
+     "reason": "A session cannot run it; the site re-queues #1693 on ticket 11."
+    },
+    {
+     "type": "reply",
+     "body": "CEO: #3548 withdrawn. The re-run of #1693 is the site's queue dispatch on ticket 11, tracked on TRV-20270101-00131; nothing more is asked of Jason."
+    }
+   ],
+   "session": "st-3598-270101211907"
+  },
+  {
+   "n": 4815,
+   "task": 3599,
+   "ticket": 426,
+   "event": "started",
+   "call": "st-3599-270101212449",
+   "run": "53201926830",
+   "evidence": "Actions run 53201926830 started (call st-3599-270101212449)",
+   "session": "st-3599-270101212449"
+  },
+  {
+   "n": 4816,
+   "task": 3612,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3610 No-go says the fix is in tools/page-audit/merge_reviewed.py, already in main via PR #3084 (Release & QA Go 2026-12-31 15:21); the CEO ruled 2027-01-01 21:18 to close on it with no rebuild. A rerun gets the same No-go, so escalate for closing.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3610 is obsolete: the fix is already in main (PR #3084, Release & QA Go) and is Python gate code outside the PHP site release, so a rerun gives the same No-go; the higher tier should close the ticket as the CEO ruled."
+    }
+   ],
+   "session": "st-3612-270101212009"
+  },
+  {
+   "n": 4817,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Release & QA design review of PR #3185 (head 9ac3a3a; changes only handoffs/sm-queue-six-tickets-B.md, 1 file added). Read against CTO moves 4747/4750/4758 and Jason 4735, and live SupportRun.php/SupportQueue.php at Sync 2027-01-01 21:22 UTC. Matches the ruling on: run_place DATETIME NULL guarded (R34 addOnly pattern ~226); placesHeld counts tickets, inFlight report only; take in inPlace under tv-st-cap lock, one paid task at a time in id order; release() clears, writes a line, calls freed (R38) from after() on Resolved/Closed/Escalated/Pending, merge() after commit, block/waiting/noRunner via parkIfIdle, Batch-confirmed build parks (#574), sweep backstop HOLD_IDLE_MIN=LOST_CALL_MIN with line and count; coming back re-queues; freed grants in 0184 s1 order under the lock; Alerts (category Alert, channel System) take no place and are not counted, inside aiHeld, test (h) as amended; code 0-dollar work untouched; tests a-j. NO-GO, blocking gap: nextInLine's startable paid task has no concrete predicate, and freed pre-grants run_place before the task reaches the paid door. As written a builder grants places to (1) Diagnosing tickets whose only Queued task is the code-settled Diagnostic/Confirm (341 today): they settle at 0 dollars and then hold an idle place until the 90-min backstop, (2) tickets whose task is AI_HELD (aiHeld runs after the grant; holdAs is not a parkIfIdle caller), so a build held by Batch budget can fill all 6 while sessions could run, (3) restricted tickets (inPlace returns start() before any grant; their task blocks PRIVATE_HOLD), churning lines; and inPlace's first-in-line rule then defers every other ticket to such a head. Fix: grant only inside inPlace after the aiHeld check (freed calls startReady on the candidate, not an UPDATE), and give nextInLine an SQL predicate: visibility staff, not the code-settled names codeReady uses, next_step not AI_HELD or CODE_TRIED, not held for a person (name the column/words), plus pauseSql and is_test. Non-blocking: (a) stop_rule.php is listed but exists in neither repo: drop it or name the file; (b) release() on Escalated/Pending while a task is still Running lets real runs exceed 6 until it ends: say it is accepted per the ruling or release via parkIfIdle; (c) name the callers that run inside a transaction and must call freed after commit (block's retry path, apply inside a caller's transaction); (d) the s8 data step runs only when the column is first added: a failure after the ALTER (DDL auto-commits) skips it forever: key it on a marker, not column presence; (e) say how startReady still runs non-holders' code-settled tasks once it serves holders only; (f) line numbers are at 18:48, live is 21:22 (alertMove now ~3347).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5hQfKj5a8EZhp6p5D1",
+   "links": [],
+   "evidence": "Gate build: No-go. Release & QA design review of PR #3185 (head 9ac3a3a; changes only handoffs/sm-queue-six-tickets-B.md, 1 file added). Read against CTO moves 4747/4750/4758 and Jason 4735, and live SupportRun.php/SupportQueue.php at Sync 2027-01-01 21:22 UTC. Matches the ruling on: run_place DATETIME NULL guarded (R34 addOnly pattern ~226); placesHeld counts tickets, inFlight report only; take in inPlace under tv-st-cap lock, one paid task at a time in id order; release() clears, writes a line, calls freed (R38) from after() on Resolved/Closed/Escalated/Pending, merge() after commit, block/waiting/noRunner via parkIfIdle, Batch-confirmed build parks (#574), sweep backstop HOLD_IDLE_MIN=LOST_CALL_MIN with line and count; coming back re-queues; freed grants in 0184 s1 order under the lock; Alerts (category Alert, channel System) take no place and are not counted, inside aiHeld, test (h) as amended; code 0-dollar work untouched; tests a-j. NO-GO, blocking gap: nextInLine's startable paid task has no concrete predicate, and freed pre-grants run_place before the task reaches the paid door. As written a builder grants places to (1) Diagnosing tickets whose only Queued task is the code-settled Diagnostic/Confirm (341 today): they settle at 0 dollars and then hold an idle place until the 90-min backstop, (2) tickets whose task is AI_HELD (aiHeld runs after the grant; holdAs is not a parkIfIdle caller), so a build held by Batch budget can fill all 6 while sessions could run, (3) restricted tickets (inPlace returns start() before any grant; their task blocks PRIVATE_HOLD), churning lines; and inPlace's first-in-line rule then defers every other ticket to such a head. Fix: grant only inside inPlace after the aiHeld check (freed calls startReady on the candidate, not an UPDATE), and give nextInLine an SQL predicate: visibility staff, not the code-settled names codeReady uses, next_step not AI_HELD or CODE_TRIED, not held for a person (name the column/words), plus pauseSql and",
+   "ticket": 644,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "9ac3a3ab5c741e2f2fc988b954e66db3d4f722c0",
+   "at": "2027-01-01T21:25:37Z"
+  },
+  {
+   "n": 4818,
+   "event": "record",
+   "kind": "end",
+   "note": "Builder handing off at ~160k (session manager, after CTO No-go 4812 and design changes 4811): claims released; hand-off handoffs/644-release-a-handoff.md on branch claude/sm-move-fail-no-ticket-407 (PR #3184).",
+   "role": "Builder",
+   "session": "session_01CXLi5mBhotb7iHKe8NGvaa",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3184"
+   ],
+   "evidence": "Builder handing off at ~160k (session manager, after CTO No-go 4812 and design changes 4811): claims released; hand-off handoffs/644-release-a-handoff.md on branch claude/sm-move-fail-no-ticket-407 (PR #3184).",
+   "key": "sm-queue-six-tickets",
+   "context_k": 160,
+   "at": "2027-01-01T21:25:48Z"
+  },
+  {
+   "n": 4819,
+   "task": 3600,
+   "ticket": 434,
+   "event": "started",
+   "call": "st-3600-270101212637",
+   "run": "53202145091",
+   "evidence": "Actions run 53202145091 started (call st-3600-270101212637)",
+   "session": "st-3600-270101212637"
+  },
+  {
+   "n": 4820,
+   "task": 3618,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3611's No-go: fix is in tools/page-audit/release_send.py (Python), already in main (PR #3084, e3fed4e3d); build job has no PHP to build and the same packet gives the same answer. Re-running would fail again (#1695, #2797, #3305, #3531 all did), so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Stopped task #3611 cannot be built: the fix is Python, already in main (PR #3084, e3fed4e3d, gates_test.py OK). A rerun gives the same No-go; the ticket needs closing as already fixed, not another build."
+    }
+   ],
+   "session": "st-3618-270101212334"
+  },
+  {
+   "n": 4821,
+   "task": 3601,
+   "ticket": 437,
+   "event": "started",
+   "call": "st-3601-270101212838",
+   "run": "53202378922",
+   "evidence": "Actions run 53202378922 started (call st-3601-270101212838)",
+   "session": "st-3601-270101212838"
+  },
+  {
+   "n": 4822,
+   "event": "record",
+   "kind": "start",
+   "note": "Release A2: fix CTO No-go 4812 (fold skips unmerged tickets) and design 4811 (#407 to #644); zip sm-queue-six-a2-644",
+   "role": "builder",
+   "session": "session_01CXLi5gxQFH8PwPZaFsqqQW",
+   "links": [],
+   "evidence": "Release A2: fix CTO No-go 4812 (fold skips unmerged tickets) and design 4811 (#407 to #644); zip sm-queue-six-a2-644",
+   "key": "sm-queue-six-tickets",
+   "context_k": 45,
+   "at": "2027-01-01T21:28:18Z"
+  },
+  {
+   "n": 4823,
+   "task": 3599,
+   "ticket": 426,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause chain: #1703 (and #2618) got CANNOT because the packet's live files omit the ones named; the fix (#3551, path finder in SupportRun::sendBuildJob) itself failed CANNOT because SupportRun.php was not in its own packet (circular). A re-run repeats it. 0184 s8 lets a session do expedited machinery fixes by hand, so the fix is done by hand with files named explicitly, then #2618 re-runs once.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-run #3551, #2618 or #1703 unchanged. The path-finder fix cannot build itself through the batch lane (SupportRun.php is not in its packet). Do it as an expedited machinery fix by a session (0184 s8): edit app/lib/SupportRun.php sendBuildJob to resolve bare file names and releases/, scripts/ and tools/ paths into the packet live files and hold the send with a question when a named file is not found; add a test; send it via send.py; then re-run #2618 once.",
+     "cite": "decisions/0184 s8; tasks #3551, #3557, #2618 results; CLAUDE.md R0 note (only machinery bypasses the site)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3551,
+     "reason": "Cannot build through the batch lane: its packet lacks app/lib/SupportRun.php. Replaced by a by-hand machinery fix."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by hand (session, expedited, ticket TRV-20270101-00133): in app/lib/SupportRun.php sendBuildJob, resolve bare file names (e.g. SupportIntake.php to app/lib/) and releases/, scripts/, tools/ paths named by the task or its evidence into the packet live files; hold the send with a question when a named file is not found. Add a test under tools/, send through send.py, then re-run task #2618 once.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3599-270101212449"
+  },
+  {
+   "n": 4824,
+   "task": 3619,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Read: thread (CTO ruling moves 4747/4750 amending #407; Jason's direction move 4735), task 3583's diagnosis of live SupportRun.php, decisions/0184 (FAILURE-IS-A-TICKET; Alert \u00a73; 2027-01-01 queue-stall note), 0183. Prior rulings found: (1) Jason move 1398 'any ticket in queue order, at most 6 at once, inside the AI cap' = run places, RUN_CAP=6; (2) 0184 note 2027-01-01 (CTO, #572): Batch build waits hold a place only BUILD_PLACE_MIN=90 min, no reserved share, 'a later ticket may cut the hold'; (3) 0184 FAILURE-IS-A-TICKET: on an existing ticket a failure is a task or escalation on that ticket, never a new ticket; Alert from environment escalates the affected ticket, opens none (0184 \u00a73). RESULT: no conflict needing removal (R3). Jason's move 4735 (6 tickets held start to finish) is newer direction and is the ruling; it reads move 1398's 'six' as tickets, so the CTO's 4747 amendment stands and supersedes the runs reading of the 2027-01-01 note only where a ticket's place is held between tasks. Release A (alertMove opens no ticket; fold open system:support-move-* tickets via SupportQueue::merge with Undo) CARRIES OUT 0184's FAILURE-IS-A-TICKET and \u00a73, no drop. Constraint for Release B: the ticket place must still release during a Batch wait past BUILD_PLACE_MIN (else the 2027-01-01 stall returns), and the queue order and AI cap stay unchanged. PLAN. Release A (PR 3184, gated): files app/lib/SupportRun.php (alertMove, foldAlertTickets), app/ui/faq/180-work-queue/0188; tests test_move_fail_no_ticket.php (17/17: a failed move writes one thread line and one alarm, opens 0 tickets; repeat opens 0 and no second line; no-ticket move still takes noGo). Release B (design handoffs/sm-queue-six-tickets-B.md, PR 3185; built by a fresh builder after A is live): app/lib/SupportRun.php: inFlight/inPlace count tickets holding a place (RUN_CAP=6 tickets); startReady prefers a held ticket's next task, then queue order; freed() only when a ticket finishes, stops, is Pending/escalated or its Batch wait passes BUILD_PLACE_MIN; ticketEvent() ('stuck-task-N') and onCannot()/block() record on the source ticket with the alarm, opening no ticket; SupportQueue.php only if the hold needs a field. Tests (new, php tools/*-tests/): six tickets each run consecutive tasks to Resolved with no foreign task starting between; a freed place is taken in the same event; Diagnosing count falls with 12 queued tickets; a failed move/stuck task opens 0 tickets; Batch wait past 90 min frees the place; crash/silent claim 12 h frees the place; alert lane outside the 6 (CTO 4747 \u00a76). Next: Evaluating -> Resolving, Release A ships first, owner Builder. No test run here (read-only check).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check, Tier IV: no prior ruling blocks the plan. Jason move 4735 (6 tickets held start to finish) is the newer direction and governs; the CTO 4747 amendment stands. Release A carries out 0184 FAILURE-IS-A-TICKET and \u00a73. Release B must still free a ticket place when a Batch wait passes BUILD_PLACE_MIN (0184 note 2027-01-01), with queue order and the AI cap unchanged.",
+     "cite": "decisions/0184 (FAILURE-IS-A-TICKET, \u00a73, note 2027-01-01); Jason move 1398 and 4735; CTO move 4747"
+    }
+   ],
+   "session": "st-3619-270101212331"
+  },
+  {
+   "n": 4825,
+   "task": 3623,
+   "ticket": 644,
+   "event": "started",
+   "call": "st-3623-270101212958",
+   "run": "53202525697",
+   "evidence": "Actions run 53202525697 started (call st-3623-270101212958)",
+   "session": "st-3623-270101212958"
+  },
+  {
+   "n": 4826,
+   "task": 3503,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-3503-270101213005",
+   "run": "53202540202",
+   "evidence": "Actions run 53202540202 started (call st-3503-270101213005)",
+   "session": "st-3503-270101213005"
+  },
+  {
+   "n": 4827,
+   "task": 3602,
+   "ticket": 440,
+   "event": "started",
+   "call": "st-3602-270101212956",
+   "run": "53202520892",
+   "evidence": "Actions run 53202520892 started (call st-3602-270101212956)",
+   "session": "st-3602-270101212956"
+  },
+  {
+   "n": 4828,
+   "task": 3600,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #1484 failed twice (packet mismatch), #2662/#3349/#3558 ended CANNOT on HubOpening.php. Root cause found: the tasks named app/lib/crawler/HubOpening.php, which does not exist. The file is app/lib/HubOpening.php (mirror: traverse-3way-sync/sync-app/lib/HubOpening.php; 183 lines). It defines the meaning: STAGES planned/seeding/budget/soft/open; HubOpening::hubs($pdo) returns hubs with 'stage'; Open = stage 'open'. CrawlQueue.php (seed at ~line 71 queues gaps per geo-hub) and Frontier.php (siteScore, 'places in our hubs first') are in the crawler folder. So the CANNOTs came from a wrong path in our own task text, not missing data.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Open means HubOpening stage = open (HubOpening::hubs(), app/lib/HubOpening.php, NOT app/lib/crawler/). Earlier task text wrongly named app/lib/crawler/HubOpening.php, so three builds ended CANNOT. The fix task is re-issued with the correct path; the gap that a named file missing from the packet gives no warning is already tracked on TRV-20270101-00138.",
+     "cite": "0184 section 8; R0; app/lib/HubOpening.php STAGES; ticket thread 20:45 and 20:50"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3558,
+     "reason": "Named the wrong path (app/lib/crawler/HubOpening.php); replaced by a task with the correct one."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session: read TRV-20261225-00124 request and app/lib/crawler/CrawlQueue.php, app/lib/crawler/Frontier.php and app/lib/HubOpening.php (the last is NOT in the crawler folder; Open = stage open from HubOpening::hubs()). Make the crawler assign and queue only hubs whose stage is open, with a test, and send the release. If it cannot, record a CANNOT naming the missing file.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3600-270101212637"
+  },
+  {
+   "n": 4829,
+   "task": 3624,
+   "ticket": 293,
+   "event": "started",
+   "call": "st-3624-270101213222",
+   "run": "53202823767",
+   "evidence": "Actions run 53202823767 started (call st-3624-270101213222)",
+   "session": "st-3624-270101213222"
+  },
+  {
+   "n": 4830,
+   "event": "record",
+   "kind": "files",
+   "note": "Release B design revision 2 for Release & QA's No-go (move 4817) on PR #3185, head 2e11dca9a800153a687334e5e6a46a46b6f4bd2a (handoffs/sm-queue-six-tickets-B.md only). Blocking fixed: a place is granted only inside inPlace after aiHeld, at the paid door; freed never writes run_place, it walks nextInLine's picks and calls startReady on each (a pick settled by code, AI-held or private takes none and the next is tried). nextInLine has a concrete SQL predicate: staff visibility, not Alert, not test, pauseSql, skip list, an EXISTS on a Queued unsent task not waiting, not AI_HELD, not CODE_TRIED while paused, not codeReady's code-settled names. First-in-line no longer defers to a head that can't run: a deferred task waits PLACE and freed walks the line in the same request. Non-blocking: stop_rule.php dropped (no_dead_ends.php); Escalated/Pending with a Running task released at once per ruling 3 and test d, overshoot bounded and shown by inFlight; transaction callers named, owed freed paid after commit; s8 keyed on a site_release_settings marker; startReady still runs non-holders' code tasks; lines at Sync 21:22 (dbd5f2d). Tests k-q added. Needs a fresh Release & QA Go on 2e11dca.",
+   "role": "Builder",
+   "session": "session_01CXLi5jU1nWUmSWe7ueNZtx",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3185"
+   ],
+   "evidence": "Release B design revision 2 for Release & QA's No-go (move 4817) on PR #3185, head 2e11dca9a800153a687334e5e6a46a46b6f4bd2a (handoffs/sm-queue-six-tickets-B.md only). Blocking fixed: a place is granted only inside inPlace after aiHeld, at the paid door; freed never writes run_place, it walks nextInLine's picks and calls startReady on each (a pick settled by code, AI-held or private takes none and the next is tried). nextInLine has a concrete SQL predicate: staff visibility, not Alert, not test, pauseSql, skip list, an EXISTS on a Queued unsent task not waiting, not AI_HELD, not CODE_TRIED while paused, not codeReady's code-settled names. First-in-line no longer defers to a head that can't run: a deferred task waits PLACE and freed walks the line in the same request. Non-blocking: stop_rule.php dropped (no_dead_ends.php); Escalated/Pending with a Running task released at once per ruling 3 and test d, overshoot bounded and shown by inFlight; transaction callers named, owed freed paid after commit; s8 keyed on a site_release_settings marker; startReady still runs non-holders' code tasks; lines at Sync 21:22 (dbd5f2d). Tests k-q added. Needs a fresh Release & QA Go on 2e11dca.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 85,
+   "at": "2027-01-01T21:32:22Z"
+  },
+  {
+   "n": 4831,
+   "task": 3601,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and rulings. Done-when parts 1-2 already live: build_job_cannot.php (13 checks, 0 failed, per #3333/#3550). Remaining piece (#1765 repeat-gate in app/lib/TaskCall.php) failed twice on the Batch lane: #3562 CANNOT because TaskCall.php is 310232 bytes, over the job's whole-file cap (tests are small: 7927 and 2702 bytes). A re-run sends the same packet, so it fails again. Decided Tier IV: expedited machinery fix by a session (0184 \u00a78).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision: the CANNOT hand-off is live and tested, so no more build-lane work on SupportRun.php or ReleaseJob.php under this ticket. The #1765 repeat-gate fix in app/lib/TaskCall.php (310 KB, over the Batch job whole-file cap) can never be built by the Batch lane, and no re-run of it is to be made. It is done as an expedited machinery fix by a session with the live files, the one work that may bypass the site (0184 \u00a78, CLAUDE.md R0): fix the gate, run tools/batch-tests/chain_repeat_test.py and tools/pm-run-tests/verify-repeat-gate-2160-test.py and build_job_cannot.php, send it through send.py, record it on this ticket. Nothing here needs Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0; tools/support-step5-tests/build_job_cannot.php; task #3562 result (TaskCall.php 310232 bytes)"
+    },
+    {
+     "type": "task_add",
+     "task": "Expedited machinery fix (session, not the Batch lane): fix the repeat gate from task #1765 (ticket TRV-20261231-00040) in app/lib/TaskCall.php; run tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py and tools/support-step5-tests/build_job_cannot.php; release through send.py and record it on this ticket. Files: app/lib/TaskCall.php, tools/batch-tests/chain_repeat_test.py, tools/pm-run-tests/verify-repeat-gate-2160-test.py",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3601-270101212838"
+  },
+  {
+   "n": 4832,
+   "task": 3625,
+   "ticket": 294,
+   "event": "started",
+   "call": "st-3625-270101213419",
+   "run": "53203060425",
+   "evidence": "Actions run 53203060425 started (call st-3625-270101213419)",
+   "session": "st-3625-270101213419"
+  },
+  {
+   "n": 4833,
+   "task": 3602,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #3567 stopped because the plan's RULING section never reached main (push 403). Plan on main (handoffs/plan-2334-rolling-batch.md) says no new column; the task text said 'guarded table': conflict. Decided: no new table/column, Job A/B stand, idempotent via legacy_task_id. My push of the RULING into the plan was also refused 403 (R1), so the ruling text is recorded on the ticket thread instead.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "## RULING (CEO, task #3602, 2027-01-01; Tier IV, decided here)\nThe earlier \"guarded table\" (support_intake_batch) is withdrawn: no new table and no new column. The plan's Job A/B above stand as written.\nSupportIntake::runRolling(PDO $pdo, int $limit = 10): int, in lib/SupportIntake.php, steps:\n1. SELECT id FROM control_gauge_tasks t WHERE cleared_at IS NULL AND undone_at IS NULL AND NOT EXISTS (SELECT 1 FROM support_tickets s WHERE s.legacy_task_id = t.id) ORDER BY id ASC LIMIT $limit (repeat QueueTruth::closed's two-column test in SQL; it is private).\n2. For each id, inside try/catch (Throwable): call the same path as linkWork (receive('work_queue') keyed by legacy_task_id); first thread line \"Linked from Work ticket #N by the rolling migration\"; count it.\n3. A failure is recorded with SupportIntake::noGo and never thrown; return the count.\n4. One call from scripts/support_tick.php per tick. Idempotent: the NOT EXISTS skips any task already linked, so run 1 links 10, run 2 links 2, run 3 links 0; cleared and withdrawn tickets are never selected.\nJob B: tools/support-tests/rolling_batch.php as above, PASS/FAIL lines.\n",
+     "cite": "handoffs/plan-2334-rolling-batch.md (Job A/B); Done-when of ticket 440; CEO Tier IV authority"
+    },
+    {
+     "type": "reply",
+     "body": "Ruling: no guarded table; build from the plan plus the RULING on the thread. ## RULING (CEO, task #3602, 2027-01-01; Tier IV, decided here)\nThe earlier \"guarded table\" (support_intake_batch) is withdrawn: no new table and no new column. The plan's Job A/B above stand as written.\nSupportIntake::runRolling(PDO $pdo, int $limit = 10): int, in lib/SupportIntake.php, steps:\n1. SELECT id FROM control_gauge_tasks t WHERE cleared_at IS NULL AND undone_at IS NULL AND NOT EXISTS (SELECT 1 FROM support_tickets s WHERE s.legacy_task_id = t.id) ORDER BY id ASC LIMIT $limit (repeat QueueTruth::closed's two-column test in SQL; it is private).\n2. For each id, inside try/catch (Throwable): call the same path as linkWork (receive('work_queue') keyed by legacy_task_id); first thread line \"Linked from Work ticket #N by the rolling migration\"; count it.\n3. A failure is recorded with SupportIntake::noGo and never thrown; return the count.\n4. One call from scripts/support_tick.php per tick. Idempotent: the NOT EXISTS skips any task already linked, so run 1 links 10, run 2 links 2, run 3 links 0; cleared and withdrawn tickets are never selected.\nJob B: tools/support-tests/rolling_batch.php as above, PASS/FAIL lines.\n"
+    }
+   ],
+   "session": "st-3602-270101212956"
+  },
+  {
+   "n": 4834,
+   "task": 3503,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Added site/app/lib/BuildFiles.php (slicesFor + given: whole file if it fits the room, else outline with line numbers plus named slices path#Class::method / Class::method / method with doc comment and line numbers; '' if not even the outline fits). SupportRun::sendBuildJob now reads paths also from the task text and request, passes 150000-$total as room and replaces the drop branch with BuildFiles::given (the 150000 total kept). tools/batch/release_job.py SYSTEM prompt now tells the job that an oversized file comes as outline plus slices and must be changed by PATCH blocks. New test tools/batch-tests/build_files_outline.php PASS x11 (incl. real SupportRun.php, 337 KB, fits 150000 as outline plus sendBuildJob slice); php -l clean; batchrun_test.php all passed. Not done here (not in this task's words): ReleaseJob::parse/send PATCH-block handling and the send.py release; shape_test.php fails in DraftCheck line 675 (not touched by this change). Files are in the site mirror and tools, unreleased.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Release: add ReleaseJob PATCH-block handling (old text exactly once, else CANNOT; never a partial file) and ship BuildFiles.php, SupportRun.php, release_job.py and tools/batch-tests/build_files_outline.php with send.py; then re-run #2254",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3503-270101213005"
   }
  ]
 }
