@@ -65040,6 +65040,27 @@
    "run": "53201232477",
    "evidence": "Actions run 53201232477 started (call st-3598-270101211907)",
    "session": "st-3598-270101211907"
+  },
+  {
+   "n": 4798,
+   "task": 3595,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: e3fed4e3d (PR #3084) is an ancestor of origin/main; python3 tools/workflow-tests/gates_test.py: Ran 23 tests, OK (incl. test_no_record_on_this_zip_names_no_other_zips_move). Done-when met. The escalation's only point is stale Batch task #3531 (fix is Python in release_send.py, not PHP); it is already withdrawn by the system. Tier IV decision: no rerun, move to Verifying; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision: stopped build task #3531 (and #1695/#2797/#3305) is stale; the fix is in main (PR #3084, e3fed4e3d) and tested. Not run again. Ticket goes on to Verifying. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a71; tools/workflow-tests/gates_test.py"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Fix in main and tested; Done-when met"
+    }
+   ],
+   "session": "st-3595-270101211506"
   }
  ]
 }
