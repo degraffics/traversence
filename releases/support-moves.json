@@ -64789,6 +64789,34 @@
    "verdict": "go",
    "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
    "at": "2027-01-01T21:14:57Z"
+  },
+  {
+   "n": 4782,
+   "task": 3042,
+   "ticket": 594,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Closed as a duplicate of #568's fixed cause: family build-job-st3032 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 15:53 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #3032 on TRV-20270101-00025 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568."
+    },
+    {
+     "type": "move",
+     "event": "picked_up",
+     "owner": "Project Manager",
+     "reason": "Picked up to close it as #568 directs (only when it resumes to Incoming)."
+    },
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "cite": "#568",
+     "reason": "build-job-st3032 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #3032 on TRV-20270101-00025 is already Withdrawn, so no question waits. Undo: reopen_same."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
   }
  ]
 }
