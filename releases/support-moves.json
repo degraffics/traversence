@@ -40138,6 +40138,16 @@
    "evidence": "08:49 UTC queue: Incoming 28 (61 at 07:50; #952 sm-system-key folds per-call System tickets), Diagnosing 323 (329)",
    "ticket": 407,
    "at": "2027-01-01T08:54:11Z"
+  },
+  {
+   "n": 3023,
+   "task": 2554,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Code fix (no Batch-lane code fault): task #1667 found both #1633 batch answers ended in the one-line 'CANNOT:' reply that tools/batch/release_job.py SYSTEM prompt tells the model to give when its input is short; the packet held only UsageMeter, BatchFeeder, BatchRun. Plan: (1) change no code in release_job.py or the Batch lane; (2) re-run build task #1633 with a full file list from handoffs/2067-r6i-plan-ticket9.md: .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/UsageMeter.php, app/lib/BatchFeeder.php, app/lib/BatchRun.php, app/lib/DecidingPm.php, app/lib/TaskCall.php, plus the harness tools/deciding-pm-tests/r6h_2067_db.php and the plan file; (3) order: TaskCall.php is ticket 11's (plan Claims section), so re-run only after ticket 11's release is live and byte-checked, starting each file from the newest live copy; (4) tests that prove it: new tools/deciding-pm-tests/r6i_ticket9_db.php (triage routed to site lane, failed-verdict fallback, held-lane fallback, ticket named on job; must fail before the change), tools/pm-run triage tests still pass, FAQ entry under app/ui/faq/; one release via send.py with ticket 9. Cost about 0.06 USD per batch, inside the 50 USD month cap. Not verified here: whether ticket 11's release is live yet (tools/pm-run/triage.py, UsageMeter.php and release_job.py are not carried in the packet beyond the SYSTEM prompt I read).",
+   "actions": [],
+   "session": "st-2554-270101085212"
   }
  ]
 }
