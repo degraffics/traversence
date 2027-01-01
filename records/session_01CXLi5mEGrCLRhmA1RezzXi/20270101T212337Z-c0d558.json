@@ -1,0 +1,28 @@
+{
+ "id": "20270101T212337Z-c0d558",
+ "session": "session_01CXLi5mEGrCLRhmA1RezzXi",
+ "at": "2027-01-01T21:23:37Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5mEGrCLRhmA1RezzXi",
+  "--note",
+  "Tier 4 No-go, one blocker. Fold reviewed vs live mirror SupportRun.php/SupportQueue.php: target resolution (regex 'on TRV-...' on request, chain via alert map, merged target followed one hop) correct; no self-merge (seen set, merge() refuses old===new, child-merged tickets throw and are caught); chain loop bounded by seen; LIMIT 200 per ping, merge() returns 'already merged' so idempotent; merge only, no deletes, words stay on the merged ticket; no money paths; PHP 8.0 clean; alarm watch item met (raise only when no open support:move:% alarm with reading=ticket_no, so a stuck-down alarm is one per source ticket). BLOCKER: Undo of merge does not stick. unmerge() sets merged_into NULL, so the next ping's foldAlertTickets selects it again (merged_into IS NULL AND status<>Closed) and re-merges it into the same target within a minute; the test (6) checks unmerge returns Restored but never pings after it. Fix: skip any Alert ticket whose support_thread has a 'Merge undone' line (or mark folded ones in evidence and never fold one twice), and add to test_move_fail_no_ticket.php: unmerge, run a ping, still unmerged. Non-blocking: unfoldable Alert tickets (no source) are re-read each ping and sit at the head of the LIMIT 200; exclude them or order so they cannot starve later ones. Re-gate the new zip sha."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mEGrCLRhmA1RezzXi"
+ },
+ "msg": "Support move: decision record (session_01CXLi5mEGrCLRhmA1RezzXi)"
+}
