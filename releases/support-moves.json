@@ -51947,6 +51947,23 @@
    "run": "53163642155",
    "evidence": "Actions run 53163642155 started (call st-3064-270101160855)",
    "session": "st-3064-270101160855"
+  },
+  {
+   "n": 3885,
+   "task": 3064,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: CODE FIX (machinery). Cause verified in live mirror app/lib/SupportRun.php sendBuildJob (~L1469-1481): live files for the release job are gathered only by regex '(app|website|trvgo)/...(php|js|css|json|html)' over DONE tasks' evidence and named handoffs; never over the build task's own text ($t['task'], where #2136 lists its files), and scripts/ and tools/ paths (scripts/support_tick.php) do not match; no migration example is given. So #2136's job got only SupportIntake.php and CANNOTed. Not a data fix or setting; not a duplicate (earlier tickets 00139/00146/00148 are 'no FILE block' faults on other tasks). Changes: (1) app/lib/SupportRun.php::sendBuildJob: also scan $t['task'] and $t['next_step'] for paths; widen the path regex to (app|website|trvgo|scripts|tools)/; when the plan names app/migrations or a migration, add the newest one file from app/migrations as the conventions example (size-capped by the existing 150000 total). (2) extend tools/support-step5-tests/build_job_retry.php (or a new tools/support-step5-tests/build_job_packet.php) to assert: a build task whose text names app/lib/X.php and scripts/y.php gets both as '--- live ...' blocks in the submitted prompt, and a migration example is included. Run: php tools/support-step5-tests/build_job_retry.php \"$SITE_APP\" (and the new test). (3) Re-run task #2136 from TRV-20261219-00005 after release. Tier I, no Jason.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the fix in one release: in app/lib/SupportRun.php sendBuildJob, scan the build task text and next_step for file paths, widen the path regex to scripts/ and tools/, add one newest app/migrations file as conventions; add a test in tools/support-step5-tests/ proving the prompt carries those files",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3064-270101160855"
   }
  ]
 }
