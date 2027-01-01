@@ -26158,6 +26158,16 @@
    "run": "53074479878",
    "evidence": "Actions run 53074479878 started (call st-1039-270101021506)",
    "session": "st-1039-270101021506"
+  },
+  {
+   "n": 1959,
+   "task": 1039,
+   "ticket": 264,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: both build-job batches (msgbatch_01HCdcKvNsC7v6YMwPFzjy1T rel-st1034-261226104959; msgbatch_01QNR228P9ViSiQSTgP4mU9s rel-st1034-261226110502) ended normally (stop_reason end_turn, answers 1, blank none; research/ai-results/site-build-*/cost.json) but each answer was the one-line 'CANNOT:' that tools/batch/release_job.py's SYSTEM prompt tells the model to give when sources are insufficient, so no release came back. Both said the same: the job's files lacked app/lib/SupportQueue.php (inbound, ticket lookup by ticket_no, requester field, prior status), app/lib/Scheduler.php (to register the support@ read job) and the comms_mail/comms_route schema (held unmatched mail, Message-ID dedupe). The retry resent the same input, so it failed the same way. It is a input gap in the job's packet, not a fault in release_job.py or the Batch lane. Fix: re-run task #1034 on TRV-20261218-00007 with those three sources added to --files (split the reader into releases that fit if too big). Not a duplicate to merge blindly: listed similar tickets should be checked by the duplicate step.",
+   "actions": [],
+   "session": "st-1039-270101021506"
   }
  ]
 }
