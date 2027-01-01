@@ -40667,6 +40667,21 @@
    "run": "53116724155",
    "evidence": "Actions run 53116724155 started (call st-2571-270101090314)",
    "session": "st-2571-270101090314"
+  },
+  {
+   "n": 3062,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-510 rebuilt (PR #3140 head c25c522; zip sha256 84b810d0 matches). This replaces 3026 on c333e990. I diffed the zips: only app/lib/Nations.php (and release.json) changed. admin/nations.php is byte-identical to c333e990, not changed as the brief said. holdReady now probes the table with SELECT 1 \u2026 LIMIT 0. Present: done. Missing and outside a transaction: CREATE. Missing and inside one: it throws, so the caller's write rolls back whole (R&Q 3037/3038, sm-nations-ddl-tx 3041 closed); other errors rethrow. php -l is clean. On the question of whether the table exists on live: yes, on the record. deliveries/nations-guard-489.json (status live, Release #950, byte-checked, sync d13d138) lists app/migrations/2027-01-01_nation_held_points.sql live:true, and migrations run themselves at release, oldest first (R11). Even without it, not every caller is inside a transaction. Nations::guardNow, used by the walk from SearchIndex::refresh and by the Geocoder when it has no outer transaction, calls holdReady before its own beginTransaction, so the first search refresh creates the table. So no further migration is needed; the #489 one is already safe twice. Verify: this release's Done-when should include a numbers-only live read that nation_held_points answers (live-read.yml, an expect on the admin's held list at /admin/nations.php?held=1), so 'exists' is proven on live, not taken from the record.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-510 rebuilt (PR #3140 head c25c522; zip sha256 84b810d0 matches). This replaces 3026 on c333e990. I diffed the zips: only app/lib/Nations.php (and release.json) changed. admin/nations.php is byte-identical to c333e990, not changed as the brief said. holdReady now probes the table with SELECT 1 \u2026 LIMIT 0. Present: done. Missing and outside a transaction: CREATE. Missing and inside one: it throws, so the caller's write rolls back whole (R&Q 3037/3038, sm-nations-ddl-tx 3041 closed); other errors rethrow. php -l is clean. On the question of whether the table exists on live: yes, on the record. deliveries/nations-guard-489.json (status live, Release #950, byte-checked, sync d13d138) lists app/migrations/2027-01-01_nation_held_points.sql live:true, and migrations run themselves at release, oldest first (R11). Even without it, not every caller is inside a transaction. Nations::guardNow, used by the walk from SearchIndex::refresh and by the Geocoder when it has no outer transaction, calls holdReady before its own beginTransaction, so the first search refresh creates the table. So no further migration is needed; the #489 one is already safe twice. Verify: this release's Done-when should include a numbers-only live read that nation_held_points answers (live-read.yml, an expect on the admin's held list at /admin/nations.php?held=1), so 'exists' is proven on live, not taken from the record.",
+   "ticket": 510,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3",
+   "at": "2027-01-01T09:05:32Z"
   }
  ]
 }
