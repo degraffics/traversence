@@ -1,0 +1,39 @@
+{
+    "id": 964,
+    "title": "A stopped import's clock starts at its stop, so the clock's lateness raise reaches it (sm-diagnosing-late-priority)",
+    "why": "Support #567 (sm-diagnosing-late-priority, move 3474), the CTO's Tier IV ruling move 3465 (no reserved share: Jason's #399 ruling, move 1398, keeps queue order, at most 6 at once). 0184 §5's note of 2027-01-01, condition 4 (move 1961): an import's clock starts when its Diagnostic stops. SupportRun::block calls ran() for that only since #407 r4, and the decide backlog (SupportSettle::decideOne) never does, so an import whose Diagnostic stopped before keeps capacity_wait = 1, which SupportQueue::tick skips: the clock's raise never reaches it and its next task waits behind newer work. On live 3 tickets are in that state (22, Incoming since 2026-12-24; 436 and 437), each with a stopped Diagnostic (runs 53137233891, 53141350684, 53141512871). The fix: each clock run, SupportQueue::stoppedClocks starts those clocks (capacity_wait 1 -> 0, one line by the clock, safe twice); the line is the clock's own, so the time allowed still counts from the stop (lastActivity leaves the clock out). Then tick's existing raise (priority one level, never the tier) moves them up the queue's order by themselves. No share is reserved, no cap and no order changes. Also found: the 319-320 Diagnosing tickets are not held by this gap (capacity_wait 0 on those read); most entered Diagnosing 2026-12-31 19:00-23:00 UTC (e.g. #337 at 22:20, its last activity then too) and reach Routine's 1440 minutes today from about 19:00 UTC, when the same raise reaches them; the clock is raising late tickets now (1 to 3 a run, job_runs 179804-179855). Undo: revert this release (the clocks it started stay started, as ran() leaves them).",
+    "proposals": "",
+    "zip": "sm-diagnosing-late-priority.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0180-support-diagnostic-no-go-answered.md": {
+            "sha": "0819204f43531a50e1b4da4eee1b68a169b322c7dc41ce51c4affa5db9ec6b6d",
+            "size": 2969,
+            "live_was": "7777646af9d0aeccd13addf08b3366c4b2b6529dc1287e5f4e9039dd110f6f48"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "1724aa3e2409971867b8131c284001f92521de82097dc930b8a5af63c1bc77fd",
+            "size": 276946,
+            "live_was": "c993992966151e0e7608be69b7061933ca2c0273d0373857c680b6a7468c26c8"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T13:37:57+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-diagnosing-late-priority.zip: 2 files."
+        }
+    ]
+}
