@@ -58418,6 +58418,22 @@
    "run": "53183664400",
    "evidence": "Actions run 53183664400 started (call st-3357-270101185311)",
    "session": "st-3357-270101185311"
+  },
+  {
+   "n": 4366,
+   "task": 3350,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3330's No-go: it needs app/lib/SupportRun.php, which is 345253 bytes on the live mirror, over the 150000-byte cap it is meant to fix. A re-run sends the same packet and gets the same CANNOT (the thread says so), so the fix cannot build itself. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3330 cannot build: SupportRun.php (345253 bytes) exceeds the 150000-byte cap the fix is meant to lift, so a re-run repeats the No-go. It needs a machinery fix outside the build job (a session, or splitting the task)."
+    }
+   ],
+   "session": "st-3350-270101184938"
   }
  ]
 }
