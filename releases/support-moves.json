@@ -47532,6 +47532,21 @@
    "verdict": "go",
    "sha": "e4fb596f73d6147635d9aa0d8ae83e83fec3286981c5ac86e87f8b7163cea4f6",
    "at": "2027-01-01T13:54:39Z"
+  },
+  {
+   "n": 3559,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on sm-dup-cross-family, zip e4fb596f (sha verified), PR #3160.\nOnly the System channel changes. crossFamily returns every match unsplit unless the channel is in SupportSettle::MACHINE, which is ['System'] on the mirror, and the ticket has an intake key with both halves of family(). Agent, Audit, member tickets and System with no key keep today's check, which the new no_dead_ends checks 3508 (1) pin.\nSame-family matches still write today's No-go line naming only them, so pureDup, familyTarget and dupSweep take #953/#962's merge path unchanged (3508 (3)). Other families go on a separate 'Related (another finding):' line, in the same transaction as the two Diagnostic lines, and pureDup doesn't read it.\ntick keeps #567's clock_started line and stoppedClocks (unchanged in the zip). It adds dup_related in its own try.\nTests on the zip over mirror f594af6 with MariaDB: no_dead_ends 152/152 (live fails 4), settle_by_code 71/71, late_priority 28/28, system_ticket_key 31/31, task_states 33/33. zipcheck (as the handover's session) and php -l are clean.\nAdvisory: relatedCount runs `SELECT COUNT(*) FROM support_thread WHERE kind='action' AND body LIKE 'Related\u2026%'` every tick, a scan of the whole thread. A counter, or the evidence marker with an index, would keep it cheap as the thread grows.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on sm-dup-cross-family, zip e4fb596f (sha verified), PR #3160.\nOnly the System channel changes. crossFamily returns every match unsplit unless the channel is in SupportSettle::MACHINE, which is ['System'] on the mirror, and the ticket has an intake key with both halves of family(). Agent, Audit, member tickets and System with no key keep today's check, which the new no_dead_ends checks 3508 (1) pin.\nSame-family matches still write today's No-go line naming only them, so pureDup, familyTarget and dupSweep take #953/#962's merge path unchanged (3508 (3)). Other families go on a separate 'Related (another finding):' line, in the same transaction as the two Diagnostic lines, and pureDup doesn't read it.\ntick keeps #567's clock_started line and stoppedClocks (unchanged in the zip). It adds dup_related in its own try.\nTests on the zip over mirror f594af6 with MariaDB: no_dead_ends 152/152 (live fails 4), settle_by_code 71/71, late_priority 28/28, system_ticket_key 31/31, task_states 33/33. zipcheck (as the handover's session) and php -l are clean.\nAdvisory: relatedCount runs `SELECT COUNT(*) FROM support_thread WHERE kind='action' AND body LIKE 'Related\u2026%'` every tick, a scan of the whole thread. A counter, or the evidence marker with an index, would keep it cheap as the thread grows.",
+   "ticket": 571,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e4fb596f73d6147635d9aa0d8ae83e83fec3286981c5ac86e87f8b7163cea4f6",
+   "at": "2027-01-01T13:55:39Z"
   }
  ]
 }
