@@ -58372,6 +58372,22 @@
     }
    ],
    "session": "st-3345-270101184641"
+  },
+  {
+   "n": 4362,
+   "task": 3348,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3339 (json_gate.py, queue-json-gate.yml, test, support-task.yml line) went to the site's release job, which answered CANNOT; it says the same packet gets the same answer. The files are not in the mirror (not_found). A rerun would fail the same way, and the build is outside this lane's authority, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3339 is Python/CI tooling the site release job cannot carry (CANNOT twice, same packet same answer); a rerun would repeat the no-go, so a higher tier must route it to a session tooling build."
+    }
+   ],
+   "session": "st-3348-270101184808"
   }
  ]
 }
