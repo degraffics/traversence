@@ -68176,6 +68176,16 @@
    "run": "53218141877",
    "evidence": "Actions run 53218141877 started (call st-3410-270101234430)",
    "session": "st-3410-270101234430"
+  },
+  {
+   "n": 5025,
+   "task": 3708,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not done. SupportQueue::merge only runs inside the live site against the live ticket database. This job has only the test MariaDB (lv_main) and no live credentials or session. tools/page-audit/support_move.py has no merge action, and its typed actions (set_field, ruling, task_add, task_withdraw, task_done, move, reply, release) cannot merge tickets. Running it on the test DB would change nothing live, so I did not claim a merge. Live-site actions are on Jason's call (R7). Nothing was merged or closed. Both Tucson guides stay, and no guide was edited. This is the same blocker as the previous attempt, st-3708-270101233140. Needs: someone with live admin access to run Related tickets merge on TRV-20261230-00051 (https://traversence.com/admin/support) for 00029-00033, 00050 and 00052, then close it. Or add a merge action to the typed-action set.",
+   "actions": [],
+   "session": "st-3708-270101234134"
   }
  ]
 }
