@@ -58908,6 +58908,32 @@
    "run": "53185335100",
    "evidence": "Actions run 53185335100 started (call st-3374-270101190654)",
    "session": "st-3374-270101190654"
+  },
+  {
+   "n": 4400,
+   "task": 3065,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, tools/batch/release_job.py, decisions/0184. Cause: release_job.job() only sends the files its caller lists; the caller for task #2589 did not list app/lib/GaugeTasks.php, so the model correctly answered CANNOT (per its SYSTEM prompt). Resend without the file fails identically, so task #2595 is not re-run as is. Its ADR result is 'open' (0184 names no rule on this); it is not a blocker. Duplicate flag (TRV-20261225-00139/146/148, -20261226-00017/051) stays for Related tickets.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: task #2595 is not re-run as is (its retry fails the same way). The fault is the build job packet: the caller must attach the whole current app/lib/GaugeTasks.php (and SupportQueue.php) in --files to release_job.job(). Re-run task #2589 from TRV-20261225-00047 once the packet names the file. Not sent to Jason.",
+     "cite": "tools/batch/release_job.py SYSTEM (CANNOT rule); decisions/0184; CLAUDE.md R20"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix the build job packet for task #2589: include the whole current app/lib/GaugeTasks.php and SupportQueue.php in the job files, then re-run the task from TRV-20261225-00047; if the packet builder omits a changed file the task names, fix that cause.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    },
+    {
+     "type": "reply",
+     "body": "Answer: the job failed because its packet lacked the file it must change. Fix the packet, then re-run #2589; a plain retry cannot succeed."
+    }
+   ],
+   "session": "st-3065-270101190352"
   }
  ]
 }
