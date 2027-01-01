@@ -25501,6 +25501,29 @@
    "evidence": "Cause found. research/ai-results/site-build-rel-st754-261225145106/rel-st754-261225145106.md (488 bytes, stop_reason end_turn, 169 output tokens, cost.json batch msgbatch_01SMJMo2km8NP6VyRFiTN4Z9) holds one line starting CANNOT: the model said live ReleaseWatch.php already has the fix (markDelivery skips app/migrations/, needs matched>=1, marks live), so there was no app change. The job's real task was to repair tools/release-gate-tests/test_markdelivery_migration.php, but that test file was not among the sources given, so it refused to rewrite it blind. The answer had no FILE or RELEASE blocks, so ReleaseJob.php (handoffs/2523-release/files/ReleaseJob.php:16) threw 'the answer has no FILE or RELEASE blocks'. Cause is the job's inputs (missing test file and stub DocsRepo shape), not a site fault. Fix: request the job again with that test file as a source, or repair the test in a session. Task #765's duplicate check also flagged TRV-20261225-00106, 00108, 00129, 00133 and 00135 as possible duplicates, so merge this into one of them instead of fixing it separately. Not verified: whether those five share this cause.",
    "actions": [],
    "session": "st-766-270101013747"
+  },
+  {
+   "n": 1906,
+   "task": 760,
+   "ticket": 181,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Category Alert and area config/releases confirmed: raised by the site's own release-job check (job rel-st754-261225144914, ticket #2266), whose answer had no FILE or RELEASE blocks. release_job.py's SYSTEM prompt allows a one-line 'CANNOT: <why>' answer when the inputs are not enough, so the likely cause is a CANNOT or malformed answer. The release job's own code raised it, so the mapping rule stands. Tier 1 and priority 3 confirmed: a non-live release-build job that did not send. Nothing is user-facing or high-risk, and no data or money is involved. Task #758 flagged possible duplicates (TRV-20261225-00106, 00108, 00131, 00133, 00135); that merge is a separate step and is not done here. The Done-when was empty, so one is proposed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: Diagnosing confirms the provisional mapping; a failed batch build job affects no live page"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Job rel-st754-261225144914 is resubmitted or the release built in a session, and its answer has FILE and RELEASE blocks; or the ticket is merged or closed as a duplicate of the earlier matching tickets with that citation.",
+     "cite": "ticket detail: fix the job (tools/batch/release_job.py) and request it again, or build the release in a session"
+    }
+   ],
+   "session": "st-760-270101013746"
   }
  ]
 }
