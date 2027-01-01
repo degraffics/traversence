@@ -66630,6 +66630,28 @@
    "evidence": "Prior Ruling Check (Tier IV): Rulings on the ticket are empty, so no Jason ruling conflicts. No decision sets R24's scan method; it only bans alert()/confirm()/prompt() (CLAUDE.md R24), and the fix narrows the check to real calls, so it carries out R24 and drops nothing (R3). Plan: nothing left to build. Already in main: PR #3065 (c0b7c722, Jason-merged; Release & QA Go on head f43b8e2). Files: tools/page-audit/rules_dialogs.py (find), tools/page-audit/rules_check.py (check_no_dialogs), tools/rules-tests/test_rules_dialogs.py. Tests: python3 tools/rules-tests/test_rules_dialogs.py -> Ran 15 tests, OK (AiClient and Thresholds strings pass, real calls refused). Done-when met; go to Verifying/close.",
    "actions": [],
    "session": "st-3660-270101220807"
+  },
+  {
+   "n": 4910,
+   "task": 3659,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: Release A2 (PR #3184, sm-queue-six-a2-644) is live and byte-checked (release #974, mirror ee76377); #3645 (Batch job, cannot fit SupportRun.php 345253 B > 150000 cap) is withdrawn; Release B builder session started 22:06 from approved design (PR #3185, R&Q Go). The escalation (#3648) only restated the size-limit CANNOT, which is a machinery-fix matter routed by 0184 \u00a78 and R0 to expedited sessions. Not a Founder ruling; nothing for Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a Founder ruling. The Batch job cannot take SupportRun.php and SupportQueue.php; the fix is built by expedited machinery sessions (0184 \u00a78, R0). Release A2 is live; Release B is being built by a session from the approved design (PR #3185). The Tier 4 executive (CTO) owns the split; nothing goes to Jason (Jason move 4735 direction stands).",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R20; CTO move 4747/4750"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 4,
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R20 (Tier 4 resolves machinery fixes in its lane)"
+    }
+   ],
+   "session": "st-3659-270101220711"
   }
  ]
 }
