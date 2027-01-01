@@ -38027,6 +38027,16 @@
    "run": "53110814162",
    "evidence": "Actions run 53110814162 started (call st-2472-270101080602)",
    "session": "st-2472-270101080602"
+  },
+  {
+   "n": 2872,
+   "task": 2473,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (data fix, no code change): tools/batch/release_job.py is not at fault. Its SYSTEM prompt says to answer 'CANNOT: <why>' when the sources are too thin, and both batches for task #1302 (research/ai-results/site-build-rel-st1302-261230020558 and -261231025504) ended end_turn with that one line. The fault is task #1302's packet on TRV-20261225-00119. Its text ('crawler assigns only Open hubs') doesn't match that ticket's plan (release 1 of 7, who can see a ticket, live as release #866). Its named files (support-console.php, website/api/support.php) aren't the ones the model asked for (SupportQueue.php, SupportRun.php, SupportIntake.php, UniversalSearch.php, support-ticket-console.php, or the crawler source). Steps: (1) on TRV-20261225-00119, withdraw #1302 if its release is live; (2) otherwise reword it to the real remaining change and name the whole files it needs; (3) re-run it from that ticket. Files changed in this repo: none. Tests: none to add. Proof: the re-run returns a release, not CANNOT (the Done-when set by #2469). I ran no test.",
+   "actions": [],
+   "session": "st-2473-270101080605"
   }
  ]
 }
