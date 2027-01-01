@@ -51414,6 +51414,21 @@
    "verdict": "go",
    "sha": "9d5733c852789b10af48d4c569dd5acd05b0d958b1b8b7e84fe75e707ad8deea",
    "at": "2027-01-01T15:58:35Z"
+  },
+  {
+   "n": 3846,
+   "event": "record",
+   "kind": "result",
+   "note": "New head 69f2dc5d150e48b14ffbb77cd5481d4e9f2fcfda on PR #3167, for the PM's condition (the gap from my 3818 and R&Q's advisory in 3821). Before the agent, our code with the writer's token (pm-task gate, deliver-start) runs handoff_land.py start: it finds the support ticket linked to the call's Work ticket on main, then records the build's start there. The start is in the call's own session, session_call<call id>, with role Builder (agent call), taken from the dispatch and never from the agent. The prompt names that ticket for release.json, and the lander hands over only a zip that names it. test_agent_job_split passes 21/21. One new test runs an agent-built handover through release_send.handover_refusals and gates(): it passes as a session's does once its start and the Gos are in, and without its start it is refused. A zip naming another or no support ticket is refused. support_move.py record start with start_argv was also run --local on a copy and accepted. All of tools/workflow-tests passes; tools/pm-task, pm-run and liveread-artifact-tests have 233 passing. test_r2e_2061's 2 failures are the same on release 1's head without this change. refusal_reasons_test.py was not run: it hangs on main regardless (move 3767). The R&Q Go 3821 was on c913cee2, so both reviews are needed again on this head. I'm at 185k context, so after this round the next one is a fresh session's.",
+   "role": "Builder",
+   "session": "session_01CXLi5ktRkFHSgfu8RqxJ1Z",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3167"
+   ],
+   "evidence": "New head 69f2dc5d150e48b14ffbb77cd5481d4e9f2fcfda on PR #3167, for the PM's condition (the gap from my 3818 and R&Q's advisory in 3821). Before the agent, our code with the writer's token (pm-task gate, deliver-start) runs handoff_land.py start: it finds the support ticket linked to the call's Work ticket on main, then records the build's start there. The start is in the call's own session, session_call<call id>, with role Builder (agent call), taken from the dispatch and never from the agent. The prompt names that ticket for release.json, and the lander hands over only a zip that names it. test_agent_job_split passes 21/21. One new test runs an agent-built handover through release_send.handover_refusals and gates(): it passes as a session's does once its start and the Gos are in, and without its start it is refused. A zip naming another or no support ticket is refused. support_move.py record start with start_argv was also run --local on a copy and accepted. All of tools/workflow-tests passes; tools/pm-task, pm-run and liveread-artifact-tests have 233 passing. test_r2e_2061's 2 failures are the same on release 1's head without this change. refusal_reasons_test.py was not run: it hangs on main regardless (move 3767). The R&Q Go 3821 was on c913cee2, so both reviews are needed again on this head. I'm at 185k context, so after this round the next one is a fresh session's.",
+   "key": "sm-agent-job-split",
+   "context_k": 185,
+   "at": "2027-01-01T15:58:57Z"
   }
  ]
 }
