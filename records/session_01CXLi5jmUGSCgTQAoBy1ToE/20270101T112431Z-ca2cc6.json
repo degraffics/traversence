@@ -1,0 +1,28 @@
+{
+ "id": "20270101T112431Z-ca2cc6",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T11:24:31Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "sm-queue-switch-fold",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "431b99acdbb72e2b981e9dda00d697e7504100a2",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Gate tier4: Go on PR #3153 head 431b99a (sm-queue-switch-fold), read after its merge: it was merged at 11:21 UTC, before this gate. The code matches my 3455. land() has no direct path left. commit_switch refuses anything but front-off and front-on and writes only queue-moves.json, with proving-set.json's dead write removed. records.SCHEMA takes switch with --as only, and WORDS pins it to exactly '1126|#1126' then 'front-off|front-on'. records.LANDS is unchanged. This closes my 3308 advisory. Process note for the session manager: a tooling PR that sits under a Tier 4 gate should wait for the gate before merging."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
