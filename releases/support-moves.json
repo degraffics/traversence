@@ -48496,6 +48496,22 @@
     }
    ],
    "session": "st-2914-270101143623"
+  },
+  {
+   "n": 3631,
+   "task": 2869,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: cause was found in task #501 (GaugeTasks::supportClosed requires SupportRun.php but not SupportQueue.php, so SupportRun::wakeFollowers fails with Class SupportQueue not found). Task #2589 (the fix) stopped because the build job was not given app/lib/GaugeTasks.php; that fault is machinery ticket TRV-20270101-00130, not this ticket's cause. A blind re-run would fail the same way, so the cause is recorded.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found in task #501: GaugeTasks::supportClosed does not load SupportQueue.php before SupportRun::onWork. The fix task #2589 is stopped by a build-job input fault, tracked on machinery ticket TRV-20270101-00130."
+    }
+   ],
+   "session": "st-2869-270101143705"
   }
  ]
 }
