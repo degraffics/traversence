@@ -64898,6 +64898,16 @@
    "verdict": "go",
    "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
    "at": "2027-01-01T21:15:57Z"
+  },
+  {
+   "n": 4788,
+   "task": 3603,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Go on all 3 Done-when items. Code: tv_support_wheel (support-console.php:285) sits in the status cell (c-st) on every list row; the ticket page draws the line and wheel (support-ticket-console.php:608) and a chip wheel on a Running task row. Wheel shows only when SupportQueue::standing()['running'] is true: a task Queued or Running whose call is live and inside the lost-call window; never as decoration. Ran php tools/support-step5-tests/one_line.php: 100 checks, 0 failed (wheel shown with a live call, gone once the task is done, a stale call shows none, a Queued task held by the pause shows none, it is a span and never a busy control). Ran node one_line.mjs (Chromium, fake clock): 11 checks, 0 failed (the wheel goes without a reload, asks every 15 s while it shows and every 60 s otherwise, at once on tab show, no dialogs). ticket_layout.php: 18 checks, 0 failed. Rendered the list cell with the real wheel CSS in Chromium at 1280 and 390: the running wheel is visible and inside the viewport, the hidden one takes no space, and there is no sideways scroll. Limit: I did not test the full logged-in live pages, only the test-site code, the harnesses and the cell render. Note that the request says status Working, but the site stores Queued or Running now (TASK_STATUS_WAS turns Working into Queued); the wheel follows the live call, as the ticket's ruling says.",
+   "actions": [],
+   "session": "st-3603-270101211120"
   }
  ]
 }
