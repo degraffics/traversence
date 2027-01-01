@@ -36,7 +36,7 @@
    "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
    "why": "#407 \u00b7 support #407 sq-settle-407b (move 1699): rule 4, Work-queue imports whose Work ticket is done close by code (whole-file: top-level changes)",
    "since": "2027-01-01T00:50:51Z",
-   "expires": "2027-01-01T04:50:51Z",
+   "expires": "2027-01-01T05:28:07Z",
    "release": "sq-settle-407b.zip",
    "callers": {}
   },
@@ -47,9 +47,22 @@
    "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
    "why": "#407 \u00b7 support #407 sq-settle-407b (move 1699): rule 4, Work-queue imports whose Work ticket is done close by code (whole-file: top-level changes)",
    "since": "2027-01-01T00:50:51Z",
-   "expires": "2027-01-01T04:50:51Z",
+   "expires": "2027-01-01T05:28:07Z",
    "release": "sq-settle-407b.zip",
-   "callers": {}
+   "callers": {
+    "apply": [
+     "app/admin/support-ticket-console.php",
+     "app/lib/Scheduler.php",
+     "app/lib/SupportAct.php",
+     "app/lib/SupportIntake.php",
+     "app/lib/SupportRun.php",
+     "app/lib/SupportSettle.php",
+     "website/api/support.php"
+    ],
+    "tick": [
+     "app/scripts/support_tick.php"
+    ]
+   }
   },
   {
    "path": "app/lib/SupportRun.php",
@@ -58,9 +71,14 @@
    "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
    "why": "#407 \u00b7 support #407 sq-settle-407b (move 1699): rule 4, Work-queue imports whose Work ticket is done close by code (whole-file: top-level changes)",
    "since": "2027-01-01T00:50:51Z",
-   "expires": "2027-01-01T04:50:51Z",
+   "expires": "2027-01-01T05:28:07Z",
    "release": "sq-settle-407b.zip",
-   "callers": {}
+   "callers": {
+    "onWork": [
+     "app/lib/GaugeTasks.php",
+     "app/lib/ReleaseWatch.php"
+    ]
+   }
   },
   {
    "path": "app/lib/TaskCall.php",
@@ -102,7 +120,40 @@
    "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
    "why": "#407 \u00b7 support #407 sq-settle-407b: FAQ, closed: Work done",
    "since": "2027-01-01T00:50:54Z",
-   "expires": "2027-01-01T04:50:54Z",
+   "expires": "2027-01-01T05:28:07Z",
+   "release": "sq-settle-407b.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/Corrections.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
+   "why": "release sq-settle-407b.zip",
+   "since": "2027-01-01T01:28:07Z",
+   "expires": "2027-01-01T05:28:07Z",
+   "release": "sq-settle-407b.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/TaskCall.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
+   "why": "release sq-settle-407b.zip",
+   "since": "2027-01-01T01:28:07Z",
+   "expires": "2027-01-01T05:28:07Z",
+   "release": "sq-settle-407b.zip",
+   "callers": {}
+  },
+  {
+   "path": "app/lib/QueueReview.php",
+   "functions": [],
+   "kind": "add",
+   "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
+   "why": "release sq-settle-407b.zip",
+   "since": "2027-01-01T01:28:07Z",
+   "expires": "2027-01-01T05:28:07Z",
    "release": "sq-settle-407b.zip",
    "callers": {}
   }
