@@ -45857,6 +45857,24 @@
    "run": "53129614371",
    "evidence": "Actions run 53129614371 started (call st-2775-270101110552)",
    "session": "st-2775-270101110552"
+  },
+  {
+   "n": 3438,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. No-go on staffcan-pages-555, zip bea1ffc0 (sha verified), PR #3152. Blocker: website/admin/journeys.php line 79, the Delete case, reads `Journeys::remove($pdo, $uid, $id, true);   // #555: its own check is \u2026 (the Journey workflow's Publish) $done = 'Deleted.'; break;`. The `// \u2026` comment swallows `$done = 'Deleted.'; break;`, so after the piece and its photos are deleted (irreversibly), control falls through to `default: throw new InvalidArgumentException('Unknown action.')`. The editor sees \"Unknown action.\" in red after a delete that did happen. That breaks R7 and R23 (the UI tells the truth, done and confirmed) on an action with no Undo. php -l can't catch it, and neither suite drives the page's POST (555-db's delete check calls Journeys::remove directly), which is why 38/38 and 17/17 pass. Fix: move the comment after `break;`, and add a test that POSTs do=delete to the page (or runs its switch) and checks the flash says Deleted.\nThe rest reviewed clean. Modules::pageAllowed generalises #548. Workflow::canMove matches move()'s own rule (moves, then any; auto refused; Access::can with who()). Landmarks' Approve and suggestion.php's \"shown at once\" now use landmark.move.approve (Manager or Editor in Content or Ops), the same rule the Place review pipeline already applies on live, and the nation's-land evidence field is kept. Journeys' publish, unpublish, hide and restore go through journey.move.*, with greyed buttons and reasons. setEditorial accepts staffCan or the move. remove()'s staff path is for Traversence pieces only. nations.php's Save uses data.nations through Access (UNDO_RULE). 555-db 38/38, 555-paths 17/17 on the zip over mirror e11a586, php -l clean. Hand-off for the session manager: builder session_01CXLi5ioW2p5F2Pf1FUpWKM is at 190k context, past 150k, so no further round from that session: it writes handoffs/555-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: No-go. No-go on staffcan-pages-555, zip bea1ffc0 (sha verified), PR #3152. Blocker: website/admin/journeys.php line 79, the Delete case, reads `Journeys::remove($pdo, $uid, $id, true);   // #555: its own check is \u2026 (the Journey workflow's Publish) $done = 'Deleted.'; break;`. The `// \u2026` comment swallows `$done = 'Deleted.'; break;`, so after the piece and its photos are deleted (irreversibly), control falls through to `default: throw new InvalidArgumentException('Unknown action.')`. The editor sees \"Unknown action.\" in red after a delete that did happen. That breaks R7 and R23 (the UI tells the truth, done and confirmed) on an action with no Undo. php -l can't catch it, and neither suite drives the page's POST (555-db's delete check calls Journeys::remove directly), which is why 38/38 and 17/17 pass. Fix: move the comment after `break;`, and add a test that POSTs do=delete to the page (or runs its switch) and checks the flash says Deleted.\nThe rest reviewed clean. Modules::pageAllowed generalises #548. Workflow::canMove matches move()'s own rule (moves, then any; auto refused; Access::can with who()). Landmarks' Approve and suggestion.php's \"shown at once\" now use landmark.move.approve (Manager or Editor in Content or Ops), the same rule the Place review pipeline already applies on live, and the nation's-land evidence field is kept. Journeys' publish, unpublish, hide and restore go through journey.move.*, with greyed buttons and reasons. setEditorial accepts staffCan or the move. remove()'s staff path is for Traversence pieces only. nations.php's Save uses data.nations through Access (UNDO_RULE). 555-db 38/38, 555-paths 17/17 on the zip over mirror e11a586, php -l clean. Hand-off for the session manager: builder session_01CXLi5ioW2p5F2Pf1FUpWKM is at 190k context, past 150k, so no further round from that session: it writes handoffs/555-<release>.md and the session manager starts a fresh builder from it.",
+   "ticket": 555,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "bea1ffc054f2d5acd0a34788e702dfdff31b0b916af304c5628cfe47800041ee",
+   "handoff_for": [
+    "session_01CXLi5ioW2p5F2Pf1FUpWKM"
+   ],
+   "at": "2027-01-01T11:08:21Z"
   }
  ]
 }
