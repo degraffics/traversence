@@ -57600,6 +57600,33 @@
     }
    ],
    "session": "st-3311-270101182557"
+  },
+  {
+   "n": 4306,
+   "task": 3312,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #2568 (release_job.py refuse empty --files + tools/batch/test_release_job_files.py) failed twice with the same CANNOT: tools/batch is machinery, not a site file, and the site release job is given no source for it. Confirmed on main: tools/batch/release_job.py still has --files nargs='*' default=[] (line 40) and test_release_job_files.py does not exist. A rerun would fail again, so: withdraw #2568 and make the fix a session build of tools/batch (machinery fix, the one work allowed to bypass the site per CLAUDE.md R0 / 0184 \u00a78); #2569 (re-run #1652) stays blocked on it. Tier II, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2568 is not buildable by the site release job (tools/batch/release_job.py is machinery and is not given to it). It is built by a session as an expedited machinery fix: release_job.py refuses an empty --files list (argparse error and job() raises), with tools/batch/test_release_job_files.py; existing tools/batch/test_batch_*.py must still pass. Then task #2569 re-runs #1652 with GaugeTasks.php, SupportRun.php and SupportQueue.php. Tier II, decided by the Project Manager; nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site, 0184 \u00a78); R20 tiers; tasks #2568 and #2569 No-go lines"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2568,
+     "reason": "The site release job cannot build tools/batch files and failed twice with the same CANNOT; replaced by a session machinery build."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (not the site release job): in tools/batch/release_job.py make the --files argument refuse an empty list (parser error) and make job() raise on empty files; add tools/batch/test_release_job_files.py (fails on old code); run it and the existing tools/batch/test_batch_*.py; check app/lib/SupportRun.php toBuildJob routes an empty file list to a session build instead of a batch job (tell the site owner if a site change is needed). Send through send.py/PR to main.",
+     "action": "build",
+     "agent": "Senior Developer"
+    }
+   ],
+   "session": "st-3312-270101182642"
   }
  ]
 }
