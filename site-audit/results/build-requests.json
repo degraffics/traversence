@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T02:49:39.351Z",
+ "at": "2027-01-01T03:49:49.236Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -80,14 +80,6 @@
    "tier": null,
    "offered_utc": "",
    "at_utc": "2026-12-18T15:49:10Z"
-  },
-  {
-   "id": 2263,
-   "what": "Support queue step 5: build the queue list and ticket page as approved in design/support-queue-mockup.html v3 (fields, nine statuses, badge, folding, phone layout), as releases sized to fit; then the migration map (Jason's call, after the page exists).",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "",
-   "at_utc": "2026-12-18T16:05:06Z"
   },
   {
    "id": 2372,
@@ -10614,7 +10606,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It stays down: open since Jan 1, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 5, accounted for 2 (received 5, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb",
+   "why": "It keeps flapping: raised 12 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 6, accounted for 4 (received 6, counted 4). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10843,15 +10835,15 @@
    "owner": "system · System Architect",
    "release": "",
    "ticket": "work",
-   "stage": "building",
+   "stage": "confirmation",
    "tier": null,
    "build_brief": "Task #2263: Support queue step 5: build the queue list and ticket page as approved in design/support-queue-mockup.html v3 (fields, nine statuses, badge, folding, phone layout), as releases sized to fit; then the migration map (Jason's call, after the page exists).\nWhy: decisions/0184 order of work step 5; mockup v3 approved by Jason 2026-12-18 ~16:06 UTC ('Approve both'); wireframes design/support-queue-wireframes/.\nGoal: Support queue\nDone when: /admin/backoffice/support and /admin/backoffice/support/<id> render as the approved mockup at 1280 and 390 for the Founder, live and byte-checked, with one ticket made and moved through every status by code",
    "done_when": "/admin/backoffice/support and /admin/backoffice/support/<id> render as the approved mockup at 1280 and 390 for the Founder, live and byte-checked, with one ticket made and moved through every status by code",
-   "session": "",
+   "session": "PM task call (2263-270101030807)",
    "returned": "",
    "help": [],
    "lane": "release-qa-lead",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -10862,7 +10854,7 @@
    "fence": "backend",
    "shown": "confirmation",
    "shown_stage": "Confirmation",
-   "status": "Ready",
+   "status": "Waiting on its verify",
    "late": false
   },
   {
@@ -11027,7 +11019,7 @@
    "build_brief": "",
    "done_when": "A test email reply to a ticket's address appears on its thread on live and returns a Pending · Requester reply ticket to where it was; a forced bounce marks the reply Not delivered and escalates; each read on live via live-read support",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 03:20 UTC: PM task call (2274-261230111905) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11099,7 +11091,7 @@
    "build_brief": "",
    "done_when": "A test ticket escalated to Tier V on live sends Jason one push and one email naming the ticket and linking /admin/dashboard/support/<id>; escalations to Tier II-IV send him nothing (tests); read via live-read support",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 03:20 UTC: PM task call (2278-261230111912) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11735,7 +11727,7 @@
    "build_brief": "",
    "done_when": "On /admin/dashboard/support at 1280 and 390: tapping a ticket's title opens /admin/dashboard/support/<id>; every ticket shows a short title (new tickets get one at intake, the 13 open ones have one); the fold shows status, tier, due, owner and one next-step line of at most ~20 words, the full request and thread behind More; no sideways scroll at 390",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 03:20 UTC: PM task call (2330-261230111922) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11807,7 +11799,7 @@
    "build_brief": "",
    "done_when": "On /admin/dashboard/support and the ticket page at 1280 and 390: a ticket with a Working task shows the spinner beside its status; one with none shows no spinner; it updates without a reload when a task starts or ends",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 03:20 UTC: PM task call (2333-261230111931) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11846,7 +11838,7 @@
    "build_brief": "",
    "done_when": "With the map's rolling batch on, the clock takes 10 open Work tickets in at Incoming; takes none more while any of them is open; takes the next 10 once all are Closed; a second run adds nothing; a test covers each",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 03:20 UTC: PM task call (2334-261230111925) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -11879,7 +11871,7 @@
    "build_brief": "",
    "done_when": "A No-go on any support task starts its owner's task within a minute (a test); TRV-20261219-00001's ADR check is ruled and the ticket moves on; no task stays Blocked with no task running for it",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 03:20 UTC: PM task call (2335-261230111928) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -21448,7 +21440,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 40 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 40 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21995,8 +21987,44 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 43,
+   "count": 35,
    "last_day": [
+    {
+     "record": 47808,
+     "ticket": 2334,
+     "kind": "incident",
+     "words": "0182: ticket #2334 · task #2334 · 2027-01-01 03:44 UTC · A fetched batch answer (Jan 1, 01:19 UTC) not applied: no file…"
+    },
+    {
+     "record": 47801,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 03:20 UTC · A fetched batch answer (Jan 1, 03:06 UTC) not applied: no file…"
+    },
+    {
+     "record": 47799,
+     "ticket": 2525,
+     "kind": "incident",
+     "words": "0182: ticket #2525 · task #2525 · 2027-01-01 03:19 UTC · A fetched batch answer (Dec 31, 02:57 UTC) not applied: no fil…"
+    },
+    {
+     "record": 47796,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 03:08 UTC · At Confirmation with no release named and no \"Landed on main\" …"
+    },
+    {
+     "record": 47791,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 03:04 UTC · A fetched batch answer (Jan 1, 01:47 UTC) not applied: no file…"
+    },
+    {
+     "record": 47787,
+     "ticket": 2530,
+     "kind": "incident",
+     "words": "0182: ticket #2530 · task #2530 · 2027-01-01 02:55 UTC · A fetched batch answer (Dec 31, 02:53 UTC) not applied: no fil…"
+    },
     {
      "record": 47781,
      "ticket": 2531,
@@ -22080,42 +22108,6 @@
      "ticket": 2174,
      "kind": "incident",
      "words": "0182: ticket #2174 · task #2174 · 2027-01-01 00:00 UTC · A fetched batch answer (Dec 31, 23:55 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47680,
-     "ticket": 2174,
-     "kind": "incident",
-     "words": "0182: ticket #2174 · task #2174 · 2026-12-31 23:55 UTC · A fetched batch answer (Dec 31, 23:49 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47676,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "0182: ticket #2162 · task #2162 · 2026-12-31 23:50 UTC · A fetched batch answer (Dec 31, 23:37 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47669,
-     "ticket": 2174,
-     "kind": "incident",
-     "words": "0182: ticket #2174 · task #2174 · 2026-12-31 23:47 UTC · A fetched batch answer (Dec 31, 23:39 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47665,
-     "ticket": 2258,
-     "kind": "incident",
-     "words": "0182: ticket #2258 · task #2258 · 2026-12-31 23:45 UTC · A fetched batch answer (Dec 31, 23:33 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47663,
-     "ticket": 2526,
-     "kind": "incident",
-     "words": "0182: ticket #2526 · task #2526 · 2026-12-31 23:45 UTC · A fetched batch answer (Dec 30, 23:30 UTC) not applied: no fil…"
-    },
-    {
-     "record": 47624,
-     "ticket": 2176,
-     "kind": "incident",
-     "words": "R6: PM task call (2176-261231112301) · task #2176 · 2026-12-31 23:25 UTC · claim held with no sign of work since Dec 31…"
     }
    ]
   },
@@ -22148,10 +22140,10 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4100,
+   "agent": 4117,
    "escalation": 0,
    "substitution": 1719,
-   "person": 572,
+   "person": 574,
    "governance": 0
   },
   "agent_share": 0.705,
@@ -22262,10 +22254,10 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 55,
+    "agent": 72,
     "escalation": 0,
     "substitution": 0,
-    "person": 6,
+    "person": 8,
     "governance": 0
    }
   ],
@@ -22360,10 +22352,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1341,
+    "agent": 1356,
     "escalation": 0,
     "substitution": 1124,
-    "person": 323,
+    "person": 324,
     "governance": 0
    },
    {
@@ -22371,7 +22363,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 158,
-    "person": 103,
+    "person": 104,
     "governance": 0
    },
    {
@@ -22400,7 +22392,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 346,
+    "agent": 348,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23338,16 +23330,25 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 54,
+    "agent": 69,
     "escalation": 0,
     "substitution": 0,
-    "person": 5,
+    "person": 6,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-01",
+    "role": "Release & QA Engineering Lead",
+    "agent": 0,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 1,
     "governance": 0
    },
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 1,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
