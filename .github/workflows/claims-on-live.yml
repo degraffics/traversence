@@ -21,11 +21,16 @@ concurrency:
 jobs:
   return:
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 50
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: Return the claims of the releases this push marks Live
         env:   # event values through env, never pasted into the script (#2067; sm-workflow-env-inject)
           BEFORE: ${{ github.event.before }}

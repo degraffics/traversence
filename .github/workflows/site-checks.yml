@@ -54,6 +54,7 @@ jobs:
       group: site-checks
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 120
     steps:
       - name: Already run in this window? (the site's clock asks first; GitHub's schedule is the fallback)
@@ -67,6 +68,10 @@ jobs:
 
       - uses: actions/checkout@v4
         if: env.SKIP != '1'
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
 
       - name: Read the live mirror (the admin's sections)
         if: env.SKIP != '1'
@@ -194,6 +199,7 @@ jobs:
       group: site-checks-light
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 15
     steps:
       - name: Is the daily run going? (then this hour's probe stands down)
@@ -205,6 +211,10 @@ jobs:
 
       - uses: actions/checkout@v4
         if: env.SKIP != '1'
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
 
       - uses: actions/setup-node@v4
         if: env.SKIP != '1'

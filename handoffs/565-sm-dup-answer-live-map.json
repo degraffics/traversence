@@ -1,0 +1,128 @@
+{
+ "ticket": 565,
+ "release": "sm-dup-answer-live",
+ "checked_against": "degraffics/traverse-3way-sync main 05e1e0c (Sync: 2027-01-01 11:11 UTC), with release #953 (sq-dup-407f) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:pureDup"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:dupWhyNot"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:dupAnswer"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:dupSweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:diagnose"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/faq/180-work-queue/0185-support-duplicate-answered-by-code.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No new write: pureDup only reads the two Diagnostic lines; the writes are #953's unchanged merge (SupportQueue::merge with its Undo).",
+ "reuse": [
+  "app/lib/SupportQueue.php:diagnose",
+  "app/lib/SupportSettle.php:dupWhyNot",
+  "app/lib/SupportSettle.php:dupAnswer",
+  "app/lib/SupportSettle.php:familyTarget",
+  "app/lib/SupportSettle.php:family",
+  "app/lib/SupportQueue.php:merge"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportSettle.php:ADR_OPEN_ASK",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Go: open, for the ADR manager at Planning",
+     "ADR check (Go",
+     "answer ask"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:1277 (diagnose writes the mark for an 'ask' answer: Jason, 2026-12-19, it goes on as open)"
+    ],
+    "none": "no reader of that mark in SupportSettle before this; pureDup read only 'ADR check (Go)' with answer open"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a System ticket whose only No-go was its duplicate check against an older ticket of its intake family, and the kept ticket's thread",
+   "expected": "the merged ticket's decision task Done with 'Answered by code, with no session: close as a duplicate of TRV-…', its Diagnostic Withdrawn, and on the kept ticket the line 'Settled by code: TRV-… merged into this ticket, the Project Manager's decision given by code as a duplicate of …' with its Undo",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same kept ticket's thread",
+   "expected": "the same line, whole, with its Undo, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

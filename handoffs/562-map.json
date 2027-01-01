@@ -1,0 +1,149 @@
+{
+ "ticket": 562,
+ "release": "site-app-token-562",
+ "checked_against": "degraffics/traverse-3way-sync main bcb5cf5 (Sync 2027-01-01 11:32 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/DocsRepo.php:token"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DocsRepo.php:canSave"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DocsRepo.php:putFile"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/DocsRepo.php:save"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Operations.php:keys"
+  },
+  {
+   "kind": "file",
+   "name": "app/lib/service-defs.php"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/170-team/0090-which-github-key-does-the-site-save-records-with.md"
+  }
+ ],
+ "data": [],
+ "reuse": [
+  "app/lib/DocsRepo.php:putFile",
+  "app/lib/DocsRepo.php:why"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/DocsRepo.php:appToken",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "access_tokens",
+     "installations/",
+     "create-github-app-token",
+     "GITHUB_SITE_APP",
+     "openssl_sign",
+     "iss"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     ".github/workflows/records-fold.yml:71",
+     "app/lib/PublicLock.php:188",
+     "app/lib/WebPush.php:313"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/DocsRepo.php:appMint",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "access_tokens",
+     "app/installations"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/DocsRepo.php:appConfigured",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "GITHUB_SITE_APP_ID"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  },
+  {
+   "ref": "app/lib/DocsRepo.php:appForget",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "site-app-token"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": []
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/config/decisions",
+   "account": "executive",
+   "width": 1280,
+   "element": "DocsRepo's write key: no app in .env, the PAT exactly as today; the app set, its installation token",
+   "expected": "site_app_token.php: every check passes",
+   "stage": "Build",
+   "tool": "tools/docsrepo-tests/site_app_token.php"
+  },
+  {
+   "page": "/faq.php",
+   "account": "guest",
+   "width": 390,
+   "element": "Which GitHub key does the site save its records with?",
+   "expected": "the entry is there and opens, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "guest",
+   "width": 1280,
+   "element": "Which GitHub key does the site save its records with?",
+   "expected": "the entry is there and opens",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "kinds": [
+  "library",
+  "faq"
+ ]
+}

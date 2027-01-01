@@ -88,6 +88,7 @@ env:
 jobs:
   read:
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 120
     permissions:
       contents: write          # a capacity wait is a record on #2035 (queue.py)
@@ -108,6 +109,10 @@ jobs:
           fetch-depth: 0
       # #2032 (the CEO, 2026-12-16 15:37 UTC, Jason's own request): the run's calls go through the same capacity check as task calls.
       # Short: the wait is a state on #2035 (never a new ticket), and the site asks this workflow again once capacity is back.
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - id: cap
         name: Capacity first, and each step's route (health.php?part=claude_capacity)
         env:
@@ -348,6 +353,7 @@ jobs:
     needs: read
     if: needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane == 'batch'
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 300
     permissions:
       contents: write          # batch.py's submit and fetch records on #2035 (queue.py)
@@ -359,6 +365,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: ./.github/actions/sealed-download
         with:
           key: ${{ secrets.LIVE_READ_KEY }}
@@ -468,6 +478,7 @@ jobs:
     needs: [read, triage, triage-batch, review]
     if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.review.result == 'success' && needs.review.outputs.waits != '1'
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 20
     permissions:
       contents: write
@@ -481,6 +492,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - run: |
           git config --global user.name "PM run"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -834,6 +849,7 @@ jobs:
     needs: [read, triage, triage-batch, review, apply, deliver, plan]
     if: always()
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 10
     permissions:
       contents: write          # the end record on #2035 (queue.py)
@@ -845,6 +861,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: The run's end on #2035 (the event the site asks the next run on)
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
