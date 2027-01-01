@@ -61270,6 +61270,28 @@
     }
    ],
    "session": "st-3484-270101194608"
+  },
+  {
+   "n": 4556,
+   "task": 3483,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Fix scope is unchanged and the alert stands (GaugeTasks.php:1800-1802 requires SupportRun.php only, no SupportQueue.php). Cause of the loop: SupportRun.php:323 sends every action 'build' to toBuildJob (Batch lane, 150000-byte cap at line 1546). GaugeTasks.php (171542 bytes) and SupportRun.php (345253 bytes) exceed it, so #1652, #2056, #2589, #2928, #3392 and #3413 all got CANNOT. SESSION_ACTIONS (line 13) includes 'task', which runs in a session with the whole mirror. The test file tools/support-tests/test_gauge_closed_loads_queue.php does not exist yet (packet not_found). I did not run tests: no code was changed this turn.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided by the CEO: no more action build tasks for this fix, because build always goes to the Batch job and its size cap (SupportRun.php line 323). The fix is re-added as a session task (action task, Builder, 0184 s8 machinery fix). The session reads the whole GaugeTasks.php, SupportRun.php and SupportQueue.php from the mirror. It adds require_once SupportQueue.php in GaugeTasks::supportClosed before SupportRun, adds class_exists-guarded loads at the top of SupportRun::onWork and wakeFollowers, and adds tools/support-tests/test_gauge_closed_loads_queue.php. It ships through send.py with the zip check and names this ticket in release.json. Nothing goes to Jason. The build job size cap stays with machinery tickets TRV-20270101-00166 and TRV-20270101-00130.",
+     "cite": "decisions/0184 s8; CLAUDE.md R0, R20; SupportRun.php:13,323,1546; thread #3405"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session with the whole mirror (action task, not the Batch build job): in app/lib/GaugeTasks.php supportClosed add require_once SupportQueue.php before SupportRun; in app/lib/SupportRun.php add a class_exists-guarded SupportQueue load at the top of onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php (static order check, plus a process with only GaugeTasks loaded closing a Work ticket: no Class SupportQueue not found, no support-closed-wake ticket). Run that test and ship through send.py with the zip check, release.json naming this ticket.",
+     "action": "task",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3483-270101194528"
   }
  ]
 }
