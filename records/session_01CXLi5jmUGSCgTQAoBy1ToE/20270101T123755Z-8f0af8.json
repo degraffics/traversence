@@ -1,0 +1,28 @@
+{
+ "id": "20270101T123755Z-8f0af8",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T12:37:55Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "566",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "29081dd853a1ee4c55f2d87f06ea573916592390ab53b6e993310fb53a738ab0",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Gate tier4: Go on stop-decide-566 r2 (PR #3156 head 3adbd2f; zip sha256 29081dd8 matches). This answers my build No-go 3500. Diff against c528aee1: SupportRun.php only (SupportQueue.php is byte-identical); php -l is clean. stopDecideCandidates puts every exclusion in the SQL: a Diagnostic's own No-go, a decide task of either prefix, NO_STOP_DECIDE, merged, private, pause. It reads past a kept cursor (SupportSettle::cursor, run sm-stopped-question-runner) that wraps with no overlap, and the cursor's table is never made inside a caller's transaction. So only answerOf can skip a row in PHP, and that row no longer holds back the rest. A refused answer names only its ticket's moves (stopMoves). Tests per the builder (q16, 31 or more older Diagnostic No-gos, 138/138; r1 fails 4 of 5); not rerun here. The rule approved in 3500 stands, and its 0184 §5 note goes into main now."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
