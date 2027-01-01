@@ -29993,6 +29993,28 @@
    "run": "53084160850",
    "evidence": "Actions run 53084160850 started (call st-1985-270101034607)",
    "session": "st-1985-270101034607"
+  },
+  {
+   "n": 2261,
+   "task": 1985,
+   "ticket": 353,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, full thread, rulings. Diagnostic run 3 gave ADR Go (0164) and a duplicate No-go naming TRV-20261230-00029..33; those are sibling alerts from the same Re-place run 1 merge (other towns' guide pairs), not copies of this ticket's pair (place_guides town:93 vs town:170). Not a duplicate; 0164 forbids code merging or editing guide words, so the only work is a by-hand comparison. Nothing is blocked; the merge is done and Undo of run 1 exists.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): this ticket is not a duplicate of TRV-20261230-00029..00033. They are sibling alerts from the same Re-place run 1, each for a different guide pair; this pair (place_guides town:93 and town:170) stays its own ticket. The duplicate-check no-go is overruled for this ticket and closes no ticket as a duplicate. Both guide rows stay as they are; code never merges or edits them. A person compares them by hand in the Guides admin page (https://traversence.com/admin/explore/place_guides) and keeps what is worth keeping.",
+     "cite": "decisions/0164 (never overwrite a person words); CEO Tier IV authority"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person has compared guides place_guides town:93 and town:170 by hand in the Guides admin page and kept what is worth keeping (or recorded that both stay); no code merged or edited either.",
+     "cite": "decisions/0164"
+    }
+   ],
+   "session": "st-1985-270101034607"
   }
  ]
 }
