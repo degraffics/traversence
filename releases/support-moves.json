@@ -57627,6 +57627,39 @@
     }
    ],
    "session": "st-3312-270101182642"
+  },
+  {
+   "n": 4307,
+   "task": 3313,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread, rulings and packet. Task #2584 failed twice (rel-st2584-270101090306, ...090508) with the same CANNOT: the job's sources lacked app/lib/TaskCall.php (withheld at the job), .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, and the scope was too big for one release. Those last two files exist in the repo (24528 and 9915 bytes); the packet's app/lib/TaskCall.php text is present (29993 chars). A third identical run would fail, so #2584 is withdrawn. The fix is to split it into two releases, each with its files attached and release.json ticket 11. ReleaseJob/TaskCall live on the site, not here, so the packet fix is a separate machinery task.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II decision: do not re-run task #2584 as it was. Withdraw it. Build #1694 as two smaller releases (A: the evidence step, pm-task.yml and r6h_2067_db.php; B: the judge kind in TaskCall.php), each with its own files attached to the job and release.json ticket 11. The job packet defect (files withheld or not attached) is a machinery fix under TRV-20270101-00129.",
+     "cite": "tasks #1705, #2408, #2868; decisions/0184; tools/batch/release_job.py"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2584,
+     "reason": "Failed twice with the same CANNOT (missing files, scope too big); replaced by two split tasks."
+    },
+    {
+     "type": "task_add",
+     "task": "Release A of #1694 (TRV-20261218-00011): the evidence step, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php, with those files attached to the job, release.json ticket 11",
+     "action": "build",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Release B of #1694 (TRV-20261218-00011): the judge kind in app/lib/TaskCall.php, with TaskCall.php attached to the job and release.json ticket 11; r6h_2067_db.php must pass 13 of 13",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3313-270101182644"
   }
  ]
 }
