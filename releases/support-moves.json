@@ -63745,6 +63745,33 @@
    "run": "53198188394",
    "evidence": "Actions run 53198188394 started (call st-3570-270101205350)",
    "session": "st-3570-270101205350"
+  },
+  {
+   "n": 4723,
+   "task": 3566,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3489 (and #3067 before it) failed with the same CANNOT: app/lib/SupportRun.php is 345253 bytes (checked in the live mirror), over the release job's 150000-byte whole-file packet cap, so a Batch rerun always gets the same packet and answer. Same cause waits on TRV-20270101-00042/-00061/-00070/-00072/-00089/-00096/-00109/-00130. Decision within Tier III: route is an expedited machinery fix by a session (CLAUDE.md R0, 0184 \u00a78), an in-place edit of sendBuildJob, not the Batch lane.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not rerun the Batch release job for SupportRun.php: it is 345253 bytes, over the 150000-byte cap. A session makes the fix as an expedited machinery edit in place to sendBuildJob only (scan build task text and next_step for paths, widen regex to (app|website|trvgo|scripts|tools)/, add one newest app/migrations file as conventions, add tools/support-step5-tests/build_job_packet.php), released through send.py and tracked on TRV-20270101-00194. Once live, re-run task #2136 from TRV-20261219-00005. Nothing for Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184 \u00a78; thread #3067, #3489 No-gos"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3489,
+     "reason": "The Batch lane cannot be given SupportRun.php (over the size cap); replaced by the machinery-session fix."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (R0, 0184 \u00a78): edit app/lib/SupportRun.php sendBuildJob in place so the build packet carries files named in the task text and next_step, widen the path regex to (app|website|trvgo|scripts|tools)/, add one newest app/migrations file; add tools/support-step5-tests/build_job_packet.php; release via send.py; then re-run task #2136 from TRV-20261219-00005.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3566-270101205119"
   }
  ]
 }
