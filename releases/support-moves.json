@@ -42572,6 +42572,33 @@
    "verdict": "go",
    "sha": "de8bedd993c7f40f96cbef9fad485e47f0e709012b2da7656b5d3539fda03507",
    "at": "2027-01-01T09:46:30Z"
+  },
+  {
+   "n": 3200,
+   "task": 2651,
+   "ticket": 430,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan, no file changes. Real cause: task #1480's title 'Fix the cause: the crawler assigns only Open hubs' is the generic Issue playbook step issue.r0 (releases/support-queue-playbooks.json:590), not TRV-20261225-00125's work. That ticket is support release 7 (reply/drafts), whose Done-when got Go from support-live-read 2026-12-26 01:09 (run 51875200859, releases/support-moves.json:5120, :14160); its sibling task #1249 was already withdrawn as not needed (support-moves.json:36113-36123, same CANNOT pattern). Both #1480 answers (research/ai-results/site-build-rel-st1480-*/) are the designed one-line CANNOT (missing SupportQueue.php and support-ticket-console.php), so there are no crawler hub files to name and no release 7 split to make: the work is live. Re-sending would repeat the CANNOT. The lane already records a CANNOT as the reason and does not send it on as a parse failure: php tools/releases-tests/test_release_job_cannot.php $SITE_APP passes all checks (support task told as not sent with the need; one ticket event opened naming the need). So task #2644's code fix exists; its build job failed for lack of SupportRun/ReleaseJob/BatchRun in the packet. Not checked: the retry-of-identical-packet guard beyond that test.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2643,
+     "reason": "Not needed: TRV-20261225-00125 (release 7) is already live with Go (run 51875200859); #1480 is a mislabelled generic-title task, no crawler hub work exists; a re-run repeats CANNOT."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2644,
+     "reason": "CANNOT handling already exists: tools/releases-tests/test_release_job_cannot.php passes (CANNOT text recorded as the ticket reason, not a parse failure). Its packet lacked SupportRun/ReleaseJob/BatchRun; if an identical-packet retry guard is still wanted, open a new build task carrying site/app/lib/SupportRun.php, ReleaseJob.php, BatchRun.php and that test."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Tasks #1480 and #2643 are withdrawn on the record as not needed (release 7 of TRV-20261225-00125 is live, Go run 51875200859), and the CANNOT path is shown by tools/releases-tests/test_release_job_cannot.php passing.",
+     "cite": "support-moves.json:5120, :36113; test_release_job_cannot.php"
+    }
+   ],
+   "session": "st-2651-270101094305"
   }
  ]
 }
