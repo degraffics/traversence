@@ -24639,6 +24639,37 @@
    "run": "53064433127",
    "evidence": "Actions run 53064433127 started (call st-1684-270101004630)",
    "session": "st-1684-270101004630"
+  },
+  {
+   "n": 1845,
+   "task": 1685,
+   "ticket": 345,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket, thread (24 lines), results of tasks 1398-1400 and decisions/0164. Task 1398 stopped only on the duplicate check naming TRV-20261230-00029/30/32/33/34. Task 1399 found these to be sibling alerts of the same Phoenix merge, each a different guide pair. This ticket's pair is place_guides town:198 (kept) and town:80 (folded, words as they were). The intended 'one town, many guides' result is not a fault, and 0164 bars code from merging or editing a person's words. Not checked: the guides' text (live data, not in the packet).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of the sibling tickets: each covers a different guide pair from the same re-place run 1 merge, so none is merged or closed on that flag. Two guides for Phoenix after the merge is the intended one-town-many-guides result. The comparison and what to keep is an editorial by-hand task, as code never merges or edits a person words. Undo of run 1 stays available.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person words)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1398,
+     "reason": "The duplicate check flag is a false positive: the five named tickets are sibling alerts for other guide pairs of the same merge; this pair (town:198 and town:80) is its own. Withdrawn, not rerun."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An editor has compared place_guides town:198 and town:80 for Phoenix in /admin/explore/place_guides and kept what is worth keeping by hand, or recorded that both stay as they are.",
+     "cite": "decisions/0164; task 1399 result"
+    },
+    {
+     "type": "reply",
+     "body": "Decided at Tier III, not sent to Jason: this is not a duplicate of the sibling tickets (different guide pairs, same merge). The merge is as intended; the guide comparison is an editor task by hand in /admin/explore/place_guides. Nothing waits on it."
+    }
+   ],
+   "session": "st-1685-270101004637"
   }
  ]
 }
