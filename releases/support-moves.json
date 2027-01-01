@@ -62538,6 +62538,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4643,
+   "task": 3523,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Tasks #2994 and #3307 (batch release job) both ended with the same CANNOT: the job is not given app/lib/SupportRun.php or tools/page-audit/support_move.py, so a rerun repeats it. The Project Manager already ruled this a machinery fix for a Builder session (0184 \u00a78, move 22459; machinery ticket TRV-20270101-00178), with the Done-when unchanged. That is within Tier III, decided here, nothing for Jason. Machinery fixes are the one work that may use a session (CLAUDE.md R0). Tests not run: app/lib/SupportRun.php is not in this repo.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (CEO, Tier III): the release job cannot be given SupportRun.php or support_move.py, so the build is a machinery fix by a Builder session, tracked on TRV-20270101-00178. Done-when unchanged. Not re-run through the batch job. The Builder starts from the live copies of both files and delivers tests in tools/support-tests: start written once per call id, call-id start unflagged, session_ start still flagged, support_move.py start a no-op when the site already wrote it.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78 (machinery fixes, move 22459); CLAUDE.md R0"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix (Builder session): make SupportRun::onStarted write the ticket start record once per call id; SiteShare::afterMoves must not flag a call-id start (session_ starts still flagged); support_move.py start is a no-op when the site already wrote it; add tests in tools/support-tests. Link machinery ticket TRV-20270101-00178.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3523-270101201722"
   }
  ]
 }
