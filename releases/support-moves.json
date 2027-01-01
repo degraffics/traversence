@@ -43993,6 +43993,21 @@
    "run": "53123746238",
    "evidence": "Actions run 53123746238 started (call st-2711-270101101010)",
    "session": "st-2711-270101101010"
+  },
+  {
+   "n": 3303,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-records-off-main at 5269f676 (PR #3147). This answers my No-gos 3278 and 3294. Diff against f73b57eb: records.py, records_fold.py, the test and the note. The path limit now holds in three places. (a) records.LANDS is support-moves, queue-moves and checkouts plus the marker. fold_commit refuses any file outside the three record files, the marker included, so a tool can't write the marker. (b) After each request, off_paths checks its commits. An offending request is reset off HEAD, its refusal move is written, that refusal's own commit is checked too, and the batch goes on. (c) Before the push, off_paths checks the whole range base..HEAD, and any stray path refuses the push outright. switch is out of the schema (it writes proving-set.json). TV_RECORD_AT is honoured only inside a fold (R&Q 3287). The schema, the clean no-token reruns, the mirror's read-only checkout and the records-writer job from f73b57eb stand. All four conditions of 3229 are met. Tests per the builder (move 3302); not rerun here. The switch stays off until the live proof (condition 3). Then comes 3229's order: the Founder's two apps, the 15 workflows moved to the writer token, the 'main by PR' ruleset, and Administration removed from the Claude app.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-records-off-main at 5269f676 (PR #3147). This answers my No-gos 3278 and 3294. Diff against f73b57eb: records.py, records_fold.py, the test and the note. The path limit now holds in three places. (a) records.LANDS is support-moves, queue-moves and checkouts plus the marker. fold_commit refuses any file outside the three record files, the marker included, so a tool can't write the marker. (b) After each request, off_paths checks its commits. An offending request is reset off HEAD, its refusal move is written, that refusal's own commit is checked too, and the batch goes on. (c) Before the push, off_paths checks the whole range base..HEAD, and any stray path refuses the push outright. switch is out of the schema (it writes proving-set.json). TV_RECORD_AT is honoured only inside a fold (R&Q 3287). The schema, the clean no-token reruns, the mirror's read-only checkout and the records-writer job from f73b57eb stand. All four conditions of 3229 are met. Tests per the builder (move 3302); not rerun here. The switch stays off until the live proof (condition 3). Then comes 3229's order: the Founder's two apps, the 15 workflows moved to the writer token, the 'main by PR' ruleset, and Administration removed from the Claude app.",
+   "key": "sm-records-off-main",
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "5269f676af6981ea52d214ef0f4c11a616a07dba",
+   "at": "2027-01-01T10:12:47Z"
   }
  ]
 }
