@@ -10,7 +10,8 @@ declare(strict_types=1);
 // default, and Xdebug keeps the local variables of a caught exception's frames alive (from_exception stacks), so a PDOStatement the code
 // under test left mid-read stays open and SQLite refuses the test's own DROP TABLE ("database table is locked"). The test measures the code,
 // not a debugger, so it runs itself again once with XDEBUG_MODE=off (live runs PHP 8.0 and MySQL, with no Xdebug).
-if (extension_loaded('xdebug') && getenv('XDEBUG_MODE') !== 'off' && PHP_SAPI === 'cli') {
+// ZONE_GUARD_XDEBUG=on keeps Xdebug's default, to check the code itself closes its cursors (sm-zone-open-cursors, move 1666)
+if (extension_loaded('xdebug') && getenv('XDEBUG_MODE') !== 'off' && getenv('ZONE_GUARD_XDEBUG') !== 'on' && PHP_SAPI === 'cli') {
     putenv('XDEBUG_MODE=off');
     passthru(escapeshellarg(PHP_BINARY) . ' ' . implode(' ', array_map('escapeshellarg', $argv)), $rc);
     exit((int) $rc);
@@ -191,6 +192,13 @@ foreach (['navajo-country = Pine', 'navajo = Country', 'nav4jo-country = Pine', 
     $t("r3e (Guard 1732): \"" . str_replace("\n", ' / ', $ev) . "\": refused with the address and the name blanked, the reason naming the nation", count($nr) === 1 && $nr[0]['slug'] === '' && $nr[0]['name'] === ''
         && !preg_match('/nav[a4@]?[jb]o|nabajo|jo country/i', json_encode(array_map(fn ($r) => [$r['slug'], $r['name']], $c['refused']))) && !isset($c['names']['navajo-country']), $c);
 }
+// sm-zone-nation-slug (move 1746, Release & QA's 1744 advisory): a zone IN USE whose own address holds a nation's word can't be named: the
+// line fails closed and says why (the nation named, a public fact), the address and name blanked. Live read 2027-01-01: no zone row in use
+// on live (geo_hubs role 'zone': 0 of 15 rows), so no live zone is caught; this pins the message if one ever is (then: the Guard decides, 1746)
+$inUse = $live() + ['navajo-flats-az' => ['id' => 990, 'name' => 'Navajo Flats area']];
+$c = ZoneSuggester::checkNames($db, "navajo-flats-az = Pine Flats\nshow-low-az = White Mountains", $inUse, $s1);
+$t("sm-zone-nation-slug (1746): a zone in use whose address holds a nation's word: refused, fail closed, with the nation named and nothing typed kept",
+    $c['names'] === ['show-low-az' => 'White Mountains'] && $c['refused'] === [['slug' => '', 'name' => '', 'why' => "the address holds a nation's name (Navajo Nation): a nation's land is shown as its own, never inside a zone's name or address"]], $c);
 $c = ZoneSuggester::checkNames($db, "show-low-az = White Mountains\ngallup-nm = Red Mesa", $live(), $s1);
 $t('…plain addresses and names still taken (no false nation match across the slots)', $c['names'] === ['show-low-az' => 'White Mountains', 'gallup-nm' => 'Red Mesa'] && $c['refused'] === [], $c);
 $c = ZoneSuggester::checkNames($db, "navajo-country = Pine\nold-x = Somewhere", $live(), $s1);
@@ -691,16 +699,25 @@ $t('r3e design: …6b, asked again: the stuck line still grouped, with its Show 
 $t('…Admin Zones: the step open, no Ask again button while it is', str_contains($html, 'asks for the names there') && !str_contains($html, 'c_zs_names_ask') && !str_contains($html, 'RENDER ERROR'), mb_substr(strip_tags($html), 0, 600));
 $again = ''; try { ZoneSuggester::askAgain($db, 9, 'Pat', [true, '']); } catch (InvalidArgumentException $x) { $again = $x->getMessage(); }
 $t('…askAgain() while that task is open: refused, nothing opened', str_starts_with($again, 'Nothing to ask again') && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 2, $again);
+$refusedBefore = ZoneSuggester::naming($db, $s3)['refused'];
 $db->prepare("UPDATE support_tasks SET status = 'Done', evidence = 'Asked; no names yet.' WHERE id = ?")->execute([$pm2[1]['id']]);
 ZoneSuggester::onTaskDone($db, $pm2[1]['id']);
 $n3 = ZoneSuggester::naming($db, $s3);
 $t('…that task done with no name: stuck and done again, no loop (no task opened by itself)', $n3['stuck_done'] === true && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 2, $n3);
+$t('sm-zone (the CTO\'s 1722 advisory): …a task with no "<address> = <name>" line keeps the earlier refusals (Admin still says why)', $refusedBefore !== [] && $n3['refused'] === $refusedBefore, [$refusedBefore, $n3['refused']]);
+// …and a later Done task the pick-up adopts, prose only, keeps them too (the row follows it; the names a newer task brings are still read, below)
+$db->prepare("INSERT INTO support_tasks (ticket_id, task, status, evidence) VALUES (?, 'Still waiting', 'Done', 'Asked the Editorial Director again; nothing yet.')")->execute([$stk]);
+$prose = (int) $db->lastInsertId();
+ZoneSuggester::onTaskDone($db, $prose);
+$n3 = ZoneSuggester::naming($db, $s3);
+$t('…a later Done task adopted with no names: the row follows it, the earlier refusals kept, no task opened', $n3['task_id'] === $prose && $n3['refused'] === $refusedBefore && $n3['stuck_done'] === true
+    && count(array_filter(SupportQueue::$calls, fn ($c) => $c['ticket'] === $stk)) === 2, $n3);
 // Release & QA 1384: a person's own further task on the stuck ticket (not opened by the code) is tracked: the names it brings are read
 $db->prepare("INSERT INTO support_tasks (ticket_id, task, status, evidence) VALUES (?, 'Names from the Editorial Director', 'Done', ?)")->execute([$stk, "From the Editorial Director:\nalbuquerque-nm = Sandia Country\ngallup-nm = Red Rock Country"]);
 $own = (int) $db->lastInsertId();
 $db->prepare("INSERT INTO support_tasks (ticket_id, task, status, evidence) VALUES (?, 'Unrelated', 'Done', 'gallup-nm = Elsewhere')")->execute([SupportIntake::$ids['zone-guard-9-v1']]);
 ZoneSuggester::onTaskDone($db, (int) $db->lastInsertId());
-$t('…a done task on another ticket is never taken for the names', ZoneSuggester::naming($db, $s3)['task_id'] === $pm2[1]['id']);
+$t('…a done task on another ticket is never taken for the names', ZoneSuggester::naming($db, $s3)['task_id'] === $prose);   // the row follows the stuck ticket's newest done task (the prose one, above)
 ZoneSuggester::onTaskDone($db, $own);
 $pm[0]['id'] = $own;
 $n3 = ZoneSuggester::naming($db, $s3);
@@ -771,6 +788,28 @@ $t('…a fresh placeholder (another look is opening it) is left alone', $guardCa
 $db->prepare('UPDATE zone_guard SET opened_at = ? WHERE snapshot_id = ?')->execute([$old, $s4]);
 $r = ZoneSuggester::adopt($db);
 $t('…an old one is taken back and the Guard task opens on that look (version 4 waits for it)', count($guardCalls('zone-guard-9-v4')) === 1 && (int) $guardRow($s4)['task_id'] > 0 && $r[9]['adopted'] === 0, [$guardRow($s4), $r]);
+
+// ---- sm-zone-open-cursors (move 1666): every single-row read closes its cursor, so a statement still held (as Xdebug holds a caught
+// exception's frames' locals) never keeps SQLite's tables locked. The probe holds the statement while it drops the table.
+$db->exec('CREATE TABLE cur_probe (id INTEGER)');
+$probe = function (?string $how) use ($db): bool {
+    $db->exec('INSERT INTO cur_probe VALUES (1), (2)');
+    $st = $db->query('SELECT id FROM cur_probe');
+    if ($how === null) $st->fetch();
+    elseif (!method_exists(ZoneSuggester::class, $how)) return false;   // the code before 1666 has no such read
+    else { $m = new ReflectionMethod(ZoneSuggester::class, $how); if (PHP_VERSION_ID < 80100) $m->setAccessible(true); $m->invoke(null, $st); }
+    try { $db->exec('DROP TABLE cur_probe'); $db->exec('CREATE TABLE cur_probe (id INTEGER)'); return true; } catch (PDOException) { return false; }
+};
+$open = $probe(null);
+$t('sm-zone-open-cursors (1666): the probe sees a lock: a statement left mid-read keeps SQLite\'s table locked', $open === false);
+$db->exec('DELETE FROM cur_probe');
+$t('…one() and cell() read a row or a value and close the cursor: the table drops while the statement is still held', $probe('one') && $probe('cell'));
+$lint = [];
+foreach (['ZoneSuggester', 'PlaceCleanup', 'PlaceResolver'] as $cls) {
+    $ln = file("$app/lib/$cls.php", FILE_IGNORE_NEW_LINES) ?: [];
+    foreach ($ln as $i => $l) if (preg_match('/->fetch(Column)?\(/', $l) && !str_contains($l, 'while') && !str_contains($l . ($ln[$i + 1] ?? ''), 'closeCursor')) $lint[] = "$cls:" . ($i + 1);
+}
+$t('…every single-row read in ZoneSuggester, PlaceCleanup and PlaceResolver closes its cursor (a loop or fetchAll() reads to the end)', $lint === [], $lint);
 
 // ---- Admin Zones (move 1152 (6))
 $page = is_file("$root/website/admin/cluster-tools.php") ? (string) file_get_contents("$root/website/admin/cluster-tools.php") : '';
