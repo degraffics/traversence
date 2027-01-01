@@ -60537,6 +60537,26 @@
     }
    ],
    "session": "st-3401-270101192604"
+  },
+  {
+   "n": 4508,
+   "task": 3144,
+   "ticket": 547,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2644's build job answered CANNOT because its packet named only website/api/support.php, not app/lib/SupportRun.php (onBuildAnswer) nor the ReleaseJob/Batch apply step; release_job.py (line 29) correctly refuses when files are missing, so the failure is a packet-file gap, not a code defect. The automatic resend used the identical packet, so it failed the same way (the very behaviour #2644 fixes). #2652's No-go is the duplicate check listing earlier tickets; no Tier 5 matter.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the twice-failed build of #2644 is a packet gap (files not supplied), not a code fault. Re-run #2644 on TRV-20270101-00018 with its packet naming app/lib/SupportRun.php, the ReleaseJob/Batch apply step and tools/batch/release_job.py, plus the test file. Do not resend an identical packet.",
+     "cite": "tools/batch/release_job.py line 29 (CANNOT when files are missing); decisions/0184 \u00a73"
+    },
+    {
+     "type": "reply",
+     "body": "Answered at Tier I: fix the packet of #2644 on TRV-20270101-00018 (add SupportRun.php, the apply step, release_job.py), then re-run it from that ticket. The duplicate check (#2652) lists earlier tickets with the same cause: merge this into the oldest from Related tickets once #2644 is rebuilt."
+    }
+   ],
+   "session": "st-3144-270101193333"
   }
  ]
 }
