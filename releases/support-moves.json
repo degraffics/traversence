@@ -60388,6 +60388,23 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4498,
+   "task": 2632,
+   "ticket": 545,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked releases/support-intake-map.json (system source): channel System and category Alert are by rule (a failure the site found in itself is an Alert, 0184 \u00a71). Area config/releases is the 'releases' section of the config module in app/admin/manifests.php (line 212), and a Batch release job failure belongs there. Tier 1: the provisional tier is the finding's own tier and the fix is machinery (release_job.py / ReleaseJob packet), within Tier I authority. Priority: stored provisionally as 3, now Urgent (2) after the clock's time-allowed rule fired; it stays Urgent because the job failed twice and blocks task #2618's re-run. Not marked Critical: no live harm is evidenced. Duplicate check (task 2630) lists similar tickets; merging is handled there, not here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "releases/support-intake-map.json system.tier rule; decisions/0184 \u00a71"
+    }
+   ],
+   "session": "st-2632-270101193157"
   }
  ]
 }
