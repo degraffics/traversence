@@ -54290,6 +54290,21 @@
    "evidence": "Checked live mirror app/lib/SupportRun.php sendBuildJob (line ~1485): each file named in earlier task results is put in the build job's prompt only while the running total stays under 150000 bytes; otherwise the prompt says '(path is not given: the job is at its size limit; say CANNOT...)'. app/lib/SupportQueue.php is 279101 bytes and Scheduler.php 73221 bytes, so SupportQueue.php can never fit and the job answers CANNOT (task #2246 failed twice). Fix = a code fix, no data fix or setting. PLAN: (1) app/lib/SupportRun.php sendBuildJob: when a file is over the remaining budget, give a slice instead of dropping it: the file's outline (each class/const/function signature with line numbers) plus full bodies for any path#Class::method the plans name, trimmed to the remaining budget; the prompt says it is an outline/slice and that the job may name more slices in a CANNOT line. (2) Add a helper SupportRun::fileSlice(string $txt, array $wanted, int $budget): string (pure, PHP 8.0). (3) Order files smallest first so small files are whole, and keep the 150000 total. (4) tools/batch/release_job.py: no change needed beyond its SYSTEM text in app/data/release-job-system.txt, which gets one line saying an outline may be given and FILE blocks must be whole-file only for files given whole (a change to an outline-only file is sent as a path#Class::method replacement, or CANNOT). Decide with the builder whether the release job can apply method-level replacements; if not, that step is the task's open point. TESTS: extend tools/support-step5-tests/build_place.php: an oversize file gives an outline and the named method body, not the 'not given' line; a small file stays whole; the total stays at or under 150000; no_dead_ends.php keeps SYSTEM and release-job-system.txt in step. Then re-run task #1034 on TRV-20261218-00007 / task #2246 from its ticket. Merge the related duplicates under this fix (per the #2752 ruling).",
    "actions": [],
    "session": "st-3175-270101165826"
+  },
+  {
+   "n": 4058,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3178 ready for gates (R&Q build, CTO tier4) on head 4c9408c92f422362036ac54d6a43f66f4dc03bb9: live-read.yml 'Sign in (one run at a time)' step (turn behind earlier runs' sign-in steps via the GitHub API, actions: read; no job concurrency, 3533 kept), state kept in runner.temp off the sealed artifact; staffIn stops at 'Too many tries' and names its wait; bounded back-off (3 tries, 1080 s) else CHECK FAIL sign-in throttled. test_live_read_concurrency.py 14 pass. What the system learned: a job concurrency group can't serialize parallel runs (it cancels all but one pending), so a turn has to be read from the runs' own steps.",
+   "role": "Builder",
+   "session": "session_01CXLi5iDyAPPVDJpMGSsnPd",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3178"
+   ],
+   "evidence": "PR #3178 ready for gates (R&Q build, CTO tier4) on head 4c9408c92f422362036ac54d6a43f66f4dc03bb9: live-read.yml 'Sign in (one run at a time)' step (turn behind earlier runs' sign-in steps via the GitHub API, actions: read; no job concurrency, 3533 kept), state kept in runner.temp off the sealed artifact; staffIn stops at 'Too many tries' and names its wait; bounded back-off (3 tries, 1080 s) else CHECK FAIL sign-in throttled. test_live_read_concurrency.py 14 pass. What the system learned: a job concurrency group can't serialize parallel runs (it cancels all but one pending), so a turn has to be read from the runs' own steps.",
+   "key": "sm-liveread-concurrency",
+   "context_k": 95,
+   "at": "2027-01-01T17:02:33Z"
   }
  ]
 }
