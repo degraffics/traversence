@@ -46,12 +46,6 @@
    "name": "site_releases",
    "access": "read",
    "where": "live-code"
-  },
-  {
-   "kind": "file",
-   "name": "app/storage/ba-screens/<id>-fold.json",
-   "access": "write",
-   "where": "zip"
   }
  ],
  "reuse": [
@@ -79,11 +73,11 @@
      "live mirror"
     ],
     "found": [
-     "sync-app/lib/BeforeAfter.php:235",
-     "sync-app/lib/BeforeAfter.php:584",
-     "sync-app/admin/sections.php:2232",
-     "sync-app/admin/control-console.php:1697",
-     "sync-storage/admin/api.php:570",
+     "app/lib/BeforeAfter.php:235",
+     "app/lib/BeforeAfter.php:584",
+     "app/admin/sections.php:2232",
+     "app/admin/control-console.php:1697",
+     "website/admin/api.php:570",
      "tools/page-audit/ba_public.py:131"
     ]
    }
@@ -105,11 +99,11 @@
      "live mirror"
     ],
     "found": [
-     "sync-app/lib/BeforeAfter.php:235",
-     "sync-app/lib/BeforeAfter.php:584",
-     "sync-app/admin/sections.php:2232",
-     "sync-app/admin/control-console.php:1697",
-     "sync-storage/admin/api.php:570",
+     "app/lib/BeforeAfter.php:235",
+     "app/lib/BeforeAfter.php:584",
+     "app/admin/sections.php:2232",
+     "app/admin/control-console.php:1697",
+     "website/admin/api.php:570",
      "tools/page-audit/ba_public.py:131"
     ]
    }
@@ -131,11 +125,11 @@
      "live mirror"
     ],
     "found": [
-     "sync-app/lib/BeforeAfter.php:235",
-     "sync-app/lib/BeforeAfter.php:584",
-     "sync-app/admin/sections.php:2232",
-     "sync-app/admin/control-console.php:1697",
-     "sync-storage/admin/api.php:570",
+     "app/lib/BeforeAfter.php:235",
+     "app/lib/BeforeAfter.php:584",
+     "app/admin/sections.php:2232",
+     "app/admin/control-console.php:1697",
+     "website/admin/api.php:570",
      "tools/page-audit/ba_public.py:131"
     ]
    }
@@ -157,11 +151,11 @@
      "live mirror"
     ],
     "found": [
-     "sync-app/lib/BeforeAfter.php:235",
-     "sync-app/lib/BeforeAfter.php:584",
-     "sync-app/admin/sections.php:2232",
-     "sync-app/admin/control-console.php:1697",
-     "sync-storage/admin/api.php:570",
+     "app/lib/BeforeAfter.php:235",
+     "app/lib/BeforeAfter.php:584",
+     "app/admin/sections.php:2232",
+     "app/admin/control-console.php:1697",
+     "website/admin/api.php:570",
      "tools/page-audit/ba_public.py:131"
     ]
    }
@@ -175,7 +169,7 @@
    "element": "a release card checked after 2026-12-31 18:24 UTC",
    "expected": "Before and after: passed · N views compared · no problems. N screens at 1280 and 390 are in the run's sealed record, for signed-in staff (open the run).",
    "stage": "Verify",
-   "tool": "live-read:pages"
+   "tool": "live-read:card"
   },
   {
    "page": "/admin/config/releases",
@@ -184,7 +178,7 @@
    "element": "the same line",
    "expected": "the same words, no sideways scroll, no empty box or broken image",
    "stage": "Verify",
-   "tool": "live-read:pages"
+   "tool": "live-read:card"
   }
  ]
 }
