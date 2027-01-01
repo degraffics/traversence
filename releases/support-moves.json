@@ -41730,6 +41730,33 @@
    "run": "53119041174",
    "evidence": "Actions run 53119041174 started (call st-2617-270101092512)",
    "session": "st-2617-270101092512"
+  },
+  {
+   "n": 3140,
+   "task": 2617,
+   "ticket": 359,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: thread (63 lines), results, ADR 0164 R4. Open question: task #2071 (Editor compares place_guides town:198 and town:199) stopped twice because the job has no guide text (live data; test DB lv_main has no guide tables). Re-running it in a job session cannot succeed, so it is withdrawn. The comparison needs the live words, which only an Editor in the admin (or a live-read of the named page via live-read.yml) can see. Tier III: decided here, nothing goes to Jason; nothing is urgent (merge done, Undo of run 1 exists).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2071 is withdrawn: it cannot be done in a job session, which has no live guide text. The by-hand comparison of place_guides town:198 and town:199 stays the ticket work and is done by an Editor in the admin at https://traversence.com/admin/explore/place_guides (keep one guide, or both with a reason; code never merges or edits the words). A session that is asked to read the words must use a live read of that page (live-read.yml) rather than answer no-go again. Decided at Tier III; nothing goes to Jason.",
+     "cite": "decisions/0164 R4; R7 (live data only through live-read.yml); task #2071 results"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2071,
+     "reason": "A job session has no live guide text; the comparison is done in the admin by an Editor (see the ruling)."
+    },
+    {
+     "type": "task_add",
+     "task": "Compare Phoenix guides town:198 and town:199 by hand in the admin (https://traversence.com/admin/explore/place_guides): keep one guide, or both with a reason; record which and why. Words come from a live read of that page if the session has no live data; code never merges or edits the words.",
+     "action": "task",
+     "agent": "Editor"
+    }
+   ],
+   "session": "st-2617-270101092512"
   }
  ]
 }
