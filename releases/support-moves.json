@@ -56217,6 +56217,29 @@
    "run": "53176072289",
    "evidence": "Actions run 53176072289 started (call st-3270-270101175100)",
    "session": "st-3270-270101175100"
+  },
+  {
+   "n": 4204,
+   "task": 3267,
+   "ticket": 515,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Cause (tasks #2366, #2997): both Batch answers for rel-st2348 were 'CANNOT' because the job packet lacked #1247's request text and 4 of 5 named files. tools/batch/release_job.py's SYSTEM prompt tells the model to answer CANNOT when inputs are insufficient, so it worked as designed and needs no change (read it: job() only passes prompt+files through). Fix type: nothing in the code; a re-run with a corrected packet. Changes: (1) re-run #1247 ('the crawler assigns only Open hubs', ticket TRV-20261225-00124) as one job per file, with #1247's full request text inline in --prompt and the named files that exist on the live mirror (SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php, support-ticket-console.php, plus the crawler hub-assignment file), built with: python3 tools/batch/release_job.py --ticket <id> --id <job> --prompt '<#1247 text>' --files <file>; (2) the resolving task checks every listed file resolves before submitting, and any missing file is named on the ticket rather than sent short. Tests: python3 tools/batch/test_batch_ticket.py and test_batch_records.py still pass unchanged (no code edited); proof of the fix is the re-run's answer being files plus release.json, not CANNOT. Duplicates listed by the check are other intake families (Related tickets), not merged here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1247 (TRV-20261225-00124) is re-run as Batch jobs with its request text and every named file supplied, and the answer is a release (files plus release.json), not CANNOT.",
+     "cite": "decisions/0184-the-support-queue.md; tasks #2366, #2997"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run #1247 with a complete packet",
+     "action": "Build the Batch jobs for #1247 (TRV-20261225-00124): full request text in the prompt, one file per job, all named files present; submit via tools/batch/release_job.py and report the answer.",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3267-270101174646"
   }
  ]
 }
