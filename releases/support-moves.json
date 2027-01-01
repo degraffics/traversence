@@ -66798,6 +66798,22 @@
    "run": "53208226377",
    "evidence": "Actions run 53208226377 started (call st-3655-270101221811)",
    "session": "st-3655-270101221811"
+  },
+  {
+   "n": 4922,
+   "task": 3663,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3662's No-go on the thread: the build job needs SupportRun.php (345253 B) and SupportQueue.php, but its size limit is 150000 B, so the same packet gets the same answer; a rerun would fail again (as #3645 did earlier, withdrawn for the same reason). Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3662 cannot build: the fix is in app/lib/SupportRun.php (345253 B, over the 150000 B job cap) and SupportQueue.php; a rerun gets the same No-go. It needs a different route or a split of the files, decided above this role."
+    }
+   ],
+   "session": "st-3663-270101221730"
   }
  ]
 }
