@@ -432,7 +432,7 @@ class Lander(unittest.TestCase):
         self.assertIn('handed over for review: PR #', f['line'])
 
     def test_a_branch_outside_tooling_or_a_workflow_is_refused(self):
-        for files in ({'app/lib/X.php': 'x'}, {'.github/workflows/x.yml': 'x'}):
+        for files in ({'app/lib/X.php': 'x'}, {'.github/workflows/x.yml': 'x'}, {'.github/actions/agent-land/action.yml': 'x'}):
             self.commit('claude/x', files)
             shutil.rmtree(os.path.join(self.hand, 'files', 'lander')); os.makedirs(os.path.join(self.hand, 'files', 'lander'))
             self.bundle('refs/heads/claude/x')

@@ -11,7 +11,8 @@ its delivery record when nobody committed them (files/releases/inbox/, files/del
 - The bundle is untrusted input. Its refs are checked before anything is fetched: only refs/heads/claude/* and refs/heads/pm-task-*
   (git check-ref-format), so a bundle that moves main, HEAD, a tag or any other ref is refused whole, and nothing of it is pushed.
   Its commits are fetched into refs/agent/* with hooks off; nothing from it is checked out or run. Its files are only read as blobs.
-- A branch that changes only tooling (tools/, workers/, .github/ but never .github/workflows/, as land.py's tools-only rule) is pushed
+- A branch that changes only tooling (tools/, workers/, .github/ but never .github/workflows/ or .github/actions/, as land.py's tools-only rule; the CTO's
+  follow-up, move 3879: the agent jobs' own actions are workflow code) is pushed
   under its own name, never forced, and a PR into main is opened for it (never merged here: release-send's reviewed step merges it once
   Release & QA's Go is on its head). A branch that changes releases/inbox/, releases/handover/ or deliveries/ is never pushed: its zip
   goes out as a handover. Any other branch is refused.
@@ -42,6 +43,7 @@ import land   # noqa: E402  (GH, git, out, outside, workflows: the same rules as
 REF_OK = re.compile(r'refs/heads/(?:claude/|pm-task-)[A-Za-z0-9._-][A-Za-z0-9._/-]{0,150}')
 INBOX, HANDOVER, DELIV = 'releases/inbox/', 'releases/handover/', 'deliveries/'
 RELEASE_PATHS = (INBOX, HANDOVER, DELIV)
+ACTIONS = '.github/actions/'   # the CTO's follow-up (move 3879): the workflows' own actions (agent-handoff, agent-land) run as workflow code
 ZIP = re.compile(r'releases/inbox/([A-Za-z0-9._-]{1,120})\.zip')
 TESTS = re.compile(r'tools/[\w-]+-tests/[A-Za-z0-9._/-]{1,200}')
 NOTE_END = re.compile(r'built on Sync: \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\.?')
@@ -94,9 +96,9 @@ def kind_of(paths):
         return 'refused', 'it changes nothing'
     if any(p.startswith(RELEASE_PATHS) for p in paths):
         return 'release', sorted(m.group(1) + '.zip' for p in paths for m in [ZIP.fullmatch(p)] if m)
-    bad = land.outside(paths) + land.workflows(paths)
+    bad = land.outside(paths) + land.workflows(paths) + sorted(p for p in paths if p.startswith(ACTIONS))
     if bad:
-        return 'refused', 'it changes %s: a branch changes only tools/, workers/ or .github/ (never a workflow); a site file goes out as a release' % ', '.join(bad[:5])
+        return 'refused', 'it changes %s: a branch changes only tools/, workers/ or .github/ (never a workflow or an action); a site file goes out as a release' % ', '.join(bad[:5])
     return 'tooling', []
 
 
