@@ -43112,6 +43112,19 @@
    "evidence": "Cause found. Read research/ai-results/site-build-rel-st1989-270101034410 and ...st2510-270101084707 (answers and cost.json). Two successive Batch build calls for #2334's rolling batch (first_batch.rolling, size 10, intake_batch stamp, guarded migration) answered CANNOT for the same reason: the job's inputs left out the files it must read. st1989 named QueueTruth.php, SupportQueue.php and scripts/support_tick.php; st2510 (62,227 input tokens, 'the job is at its size limit') still lacked SupportQueue.php (support_tickets schema/ensure(), status and merged_into columns) and said it would build whole if given SupportQueue.php or at least ensure(), open() and the status/merged_into column definitions. So it is an input-packing fault, not a design fault: the job is sized so that its named dependencies get dropped, and a plain re-request repeats it (10+ repeats merged here). None of those files is at app/lib or scripts/ in this repo; the current copies are under handoffs/*-release (e.g. handoffs/2563-release/files/app/lib/SupportQueue.php) and on the live mirror. Next step: re-request the job with trimmed excerpts (SupportQueue ensure()/open()/columns, QueueTruth::closed, support_tick.php, control_gauge_tasks cleared_at/undone_at) in place of the large files already given, or split the job into the SupportIntake::runRolling part and the migration/test part. Tier I; no Jason question.",
    "actions": [],
    "session": "st-1993-270101095404"
+  },
+  {
+   "n": 3240,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder start: nations.php gate to Access::can() for Local > Nations; tests 510/537 extended; renders 1280/390; preflight; PR.",
+   "role": "Builder",
+   "session": "session_01CXLi5iiRRss9jBEZYBL5uu",
+   "links": [],
+   "evidence": "Builder start: nations.php gate to Access::can() for Local > Nations; tests 510/537 extended; renders 1280/390; preflight; PR.",
+   "key": "sm-nations-page-access",
+   "context_k": 60,
+   "at": "2027-01-01T09:56:58Z"
   }
  ]
 }
