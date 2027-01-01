@@ -1,0 +1,28 @@
+{
+ "id": "20270101T115915Z-6215af",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T11:59:15Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "562",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "10fd41e73000bbbbf54651d3346a8724fe6be210b7de3d79462fd1ae9e3672b4",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Gate tier4: Go on site-app-token-562 (PR #3154; zip sha256 10fd41e7 matches). Diffed against live mirror bcb5cf5: DocsRepo.php, Operations.php and service-defs.php (the two .env names listed), plus the FAQ. php -l is clean. DocsRepo::token() mints the site's own app's installation token when GITHUB_SITE_APP_ID and GITHUB_SITE_APP_KEY_FILE are set. The JWT is RS256 with openssl, iat now minus 60 and exp now plus 540. The installation is looked up unless named, and the token is narrowed to this repository with contents:write. It's kept in app/storage/docs (0600; app/ is never served, and app/storage never syncs, R10) until 5 minutes before expiry. A 401 forgets it, and a failed mint is asked again only after 5 minutes (R38). Otherwise GITHUB_DOCS_TOKEN is used exactly as today, and the .env setting is the switch; agents never write .env. The errors name the cause and the fix (R26). canSave() mints nothing. Note for step 6: while the PAT is the fallback, a failed mint after 'main by PR' is on means the PAT's push is refused. That's loud, not silent, which is right."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
