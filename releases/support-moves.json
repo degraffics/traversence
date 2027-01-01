@@ -48414,6 +48414,22 @@
     }
    ],
    "session": "st-2906-270101143312"
+  },
+  {
+   "n": 3624,
+   "task": 2883,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #2762's question and No-go: its build job refuses twice ('nothing left to build'; Done-when already on main as PR #3034). The same stale playbook task (crawler Open hubs) has looped through #1614, #1722, #2033, #2209, #2539, #2762 and the task-withdraw route was already ruled repeatedly. Running it again changes nothing, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2762 (crawler Open hubs) is unrelated to this ticket, whose Done-when is met on main (PR #3034, test_support_only_gates 14/14). Its build job refuses it every time, and a rerun only repeats the No-go. The stale playbook task keeps being re-created, which is machinery for the session manager to fix."
+    }
+   ],
+   "session": "st-2883-270101143350"
   }
  ]
 }
