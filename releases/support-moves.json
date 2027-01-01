@@ -50604,6 +50604,33 @@
    "run": "53159274447",
    "evidence": "Actions run 53159274447 started (call st-2878-270101153209)",
    "session": "st-2878-270101153209"
+  },
+  {
+   "n": 3785,
+   "task": 2896,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #1794's diagnosis names the cause (SupportRun::onBuildAnswer treats a CANNOT as buildFailed, re-sends the same packet once, then opens this machinery ticket); ReleaseJob::send() itself already handles CANNOT. Open question was task #1793 (ADR/duplicate check stopped): 0184 is the queue's rule and the duplicate list only shows earlier build-job tickets of the same kind. Tier I, decided here. Not run: no tests named.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A CANNOT answer on the support build lane is a hand-off, not a failure: SupportRun::onBuildAnswer must stop the task with its one question naming the need, with no unchanged re-send and no machinery ticket. Fix it in SupportRun with a test in tools/support-step5-tests/, then re-run #1637 with app/lib/TaskCall.php and the two repeat-gate tests in its files.",
+     "cite": "decisions/0184 (support queue); task #1794 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1793,
+     "reason": "Answered: ADR check resolves to 0184 (nothing new set); the listed duplicates are earlier build-job tickets of the same kind, and this ticket carries the fix."
+    },
+    {
+     "type": "task_add",
+     "task": "Fix SupportRun::onBuildAnswer: a line starting CANNOT: stops the task with its one question naming the need (no buildFailed re-send, no machinery ticket); add a test in tools/support-step5-tests/; then re-run #1637 with app/lib/TaskCall.php and the two repeat-gate tests in its files",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2896-270101153147"
   }
  ]
 }
