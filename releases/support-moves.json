@@ -55891,6 +55891,22 @@
    "run": "53174981898",
    "evidence": "Actions run 53174981898 started (call st-3256-270101174152)",
    "session": "st-3256-270101174152"
+  },
+  {
+   "n": 4178,
+   "task": 3241,
+   "ticket": 506,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #3214 was sent to the release job (Batch lane) twice, rel-st3214-270101172613 and rel-st3214-270101173012. Both answered CANNOT because app/lib/SupportRun.php is over the job's size limit and was not given. The task text says 'session build, not the Batch lane', so running it a third time would fail the same way. Machinery ticket TRV-20270101-00207 is already open for the job failure. I'm escalating so the machinery owner routes #3214 to a session Builder that reads the repo.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3214 is a session build but was sent to the Batch release job, which cannot take SupportRun.php (size limit). It failed twice with an identical CANNOT, and another run would repeat it. It needs routing to a session Builder (see machinery ticket TRV-20270101-00207)."
+    }
+   ],
+   "session": "st-3241-270101173451"
   }
  ]
 }
