@@ -1,0 +1,28 @@
+{
+ "id": "20270101T170015Z-4464b5",
+ "session": "session_01CXLi5jNUAgvtJ3j2eEv9ji",
+ "at": "2027-01-01T17:00:15Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "564",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "e517630a48eaf9b1e395dd04a230932596168c439f2923bf4a094181d6161d2a",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jNUAgvtJ3j2eEv9ji",
+  "--note",
+  "Tier 4 CTO Go. Zip (e517630a…) = 2 files over live mirror d92b391 (= build base, current HEAD), byte diff matches the PR: admin/journeys.php counts moved to one .jm-c row of 30px round brand-SVG chips with counts, sr-only labels, nowrap (0058 §11, R17; render at 390 confirms one line, no sideways scroll); Journeys::remove drops the staffChecked flag and asks canEdit or, for Traversence pieces, canMove(publish) -> Workflow::canMove -> Access::can itself (move 3463). Callers on the mirror: admin/journeys.php (now bare, keeps its own page check) and user/journeys/index.php (already bare; owner passes canEdit first) - no other caller; extra arg from older tests is harmlessly ignored. State: same delete side effects (media files, likes/comments/views/media rows, journey row); new 'That journey is gone.' for a missing id. PHP 8.0-clean (php -l ok; no 8.1+ syntax). No drops, no migration. journeys-card-564-paths re-run here 6/6 on zip over mirror. Non-blocking: Access::can reads the session's staff, not $uid - same person on every current caller; note it if remove() is ever called for another user."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jNUAgvtJ3j2eEv9ji"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jNUAgvtJ3j2eEv9ji)"
+}
