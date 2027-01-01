@@ -59382,6 +59382,22 @@
    "run": "53186621361",
    "evidence": "Actions run 53186621361 started (call st-3080-270101191726)",
    "session": "st-3080-270101191726"
+  },
+  {
+   "n": 4433,
+   "task": 3386,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3385's No-go: the release job could not build the SupportRun.php fix because that file was not given (the same packet defect the fix targets). A re-run sends the same packet and gets the same answer, so it is pointless. It needs a machinery fix outside the release job (CLAUDE.md R0), so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3385 cannot build: its release job was not given app/lib/SupportRun.php, the bug it is meant to fix. A re-run has the same packet and gets the same No-go. It needs a session machinery fix, or a hand-fed packet, by a higher tier."
+    }
+   ],
+   "session": "st-3386-270101191406"
   }
  ]
 }
