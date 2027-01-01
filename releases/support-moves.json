@@ -34582,6 +34582,19 @@
    "verdict": "go",
    "sha": "78f5912ac0168e7fd2a47c44a7f1eec2291032f2ad8ecb8bffed00fb1880f9f3",
    "at": "2027-01-01T06:36:41Z"
+  },
+  {
+   "n": 2613,
+   "event": "new",
+   "key": "sm-ingest-nations-guard",
+   "subject": "Unguarded ingest stores raw points on nations' land, and search shows them",
+   "request": "Pre-existing, found by the Privacy & 0066 Guard on #455 (move 2612). (1) api/ingest.php and IntakeStager store raw points on a nation's land without Nations::pin, and SearchIndex shows them, which goes against R33 and decisions/0066: no pin, coordinates or directions on a nation's land. (2) A point moved off the land to an off-land ZIP middle can let a pair clear on its twin's point. Route every ingest write through Nations::pin, make SearchIndex hide nations'-land coordinates (Landmarks::visibleSql and its like), and close (2). Measure how many live rows are affected first, with numbers only. Never delete data (R33: hold, don't delete).",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Unguarded ingest stores raw points on nations' land, and search shows them"
   }
  ]
 }
