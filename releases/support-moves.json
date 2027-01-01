@@ -38443,6 +38443,27 @@
    "run": "53111530439",
    "evidence": "Actions run 53111530439 started (call st-2484-270101081255)",
    "session": "st-2484-270101081255"
+  },
+  {
+   "n": 2903,
+   "task": 2484,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Its SYSTEM prompt says to answer 'CANNOT: <why>' when the given sources are not enough; the job did that twice (task #1622 cause: the packet lacked the crawler hub-assignment source). So the Batch lane, release_job.py and ReleaseJob behave as designed: nothing needed there (no data fix, setting or code fix, no tests). The crawler code is not in this repo, so I could not check whether TRV-20261226-00089's change already landed (the cause note says it may be PR #3034). Plan: check that ticket; if its fix is merged, close it; if not, re-run task #1614 with the crawler hub-assignment source files in its packet. This ticket then closes as cause found, nothing to change.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Check TRV-20261226-00089: if the crawler Open-hubs fix is merged, close it; otherwise re-run task #1614 with the crawler hub-assignment source files in the packet",
+     "action": "check",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed in the Batch lane (the job correctly answered CANNOT because its packet lacked the crawler hub-assignment source). Next: check TRV-20261226-00089 and close it if merged, else re-run #1614 with the right files."
+    }
+   ],
+   "session": "st-2484-270101081255"
   }
  ]
 }
