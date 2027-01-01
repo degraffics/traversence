@@ -41657,6 +41657,23 @@
    "run": "53119035329",
    "evidence": "Actions run 53119035329 started (call st-2619-270101092509)",
    "session": "st-2619-270101092509"
+  },
+  {
+   "n": 3135,
+   "task": 2616,
+   "ticket": 429,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked: task #1733's cause: both batch answers for task #1722 were 'CANNOT' (release_job.py:29 SYSTEM prompt says to answer so when sources are insufficient); job was given only manifests.php. The batch lane worked. Done-when for #1722 is already on main (PR #3034) and TRV-20261226-00089 was closed as a duplicate of sm-work-2334 (present in releases/support-numbers.json). So no file or test changes; do not re-run #1722. Suggestion (not built, R5: blocks no launch gate): record a CANNOT as a task no-go with its reason instead of a failed job; to be raised as 'Suggest a change to decisions/0184' if wanted. Close this ticket as nothing needed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No release job is re-run for task #1722; TRV-20261226-00089 is confirmed closed; this alert is closed as nothing needed.",
+     "cite": "task #1733 result"
+    }
+   ],
+   "session": "st-2616-270101092418"
   }
  ]
 }
