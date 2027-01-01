@@ -29092,6 +29092,16 @@
    "run": "53081719802",
    "evidence": "Actions run 53081719802 started (call st-1721-270101032255)",
    "session": "st-1721-270101032255"
+  },
+  {
+   "n": 2191,
+   "task": 1720,
+   "ticket": 425,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both build-job answers (research/ai-results/site-build-rel-st1695-270101004633 and ...011008): each is a one-line 'CANNOT', stop_reason end_turn, not blank. Cause: the job was fed the wrong context. Its plans/sources describe the release-send wait-message fix (PR #3084, tools/page-audit/release_send.py, already in main, gates_test 21 OK), its only site file was app/admin/manifests.php, and none of it relates to the task title 'the crawler assigns only Open hubs'. So the job correctly refused; release_job.py's prompt is not at fault. The retry re-sent the same packet and got the same refusal. Fix: re-scope task #1695 on TRV-20261226-00092 with the crawler hub-assignment source as --files (and its own plan), then re-run from that ticket. Also a possible duplicate of TRV-20261225-00139/-00146/-00148, TRV-20261226-00003/-00017 (duplicate check no-go, task #1719).",
+   "actions": [],
+   "session": "st-1720-270101032224"
   }
  ]
 }
