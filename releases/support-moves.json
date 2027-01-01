@@ -41041,6 +41041,26 @@
    "verdict": "notpage",
    "sha": "7633b2aaeb37146b531952030034d7d284402aa93d42685db4766e445304b869",
    "at": "2027-01-01T09:13:32Z"
+  },
+  {
+   "n": 3089,
+   "task": 2598,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and task #1717's finding. Cause: task #1693's Batch answers were the release job's own 'CANNOT: ...sources missing' line (job packet lacked TaskCall.php, pm-task.yml, the test model; ticket id 2161 vs 11 conflict); ReleaseJob then threw 'no FILE or RELEASE blocks' as it had no CANNOT handling. Handling is already in main (ticket #2263, ReleaseJob::cannot). Re-ran tools/releases-tests/test_release_job_cannot.php against SITE_APP: 6 of 6 ok. Duplicate candidates were not confirmed as matches. Remaining work: re-run #1693 from its ticket with those files and the ticket id settled.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided at Tier II: cause found; code fix already in main (#2263, ReleaseJob::cannot, test_release_job_cannot 6/6). No code change needed on this ticket. Remaining: re-run task #1693 with TaskCall.php, pm-task.yml and the test model in its packet and the ticket id settled (11, per plans).",
+     "cite": "task #1717 result; tools/releases-tests/test_release_job_cannot.php"
+    },
+    {
+     "type": "reply",
+     "body": "Tier II answer: the failure was a CANNOT hand-off misread as a parse failure; the reader is fixed in main (#2263). Re-run #1693 from its ticket with the missing files and the confirmed ticket id."
+    }
+   ],
+   "session": "st-2598-270101091109"
   }
  ]
 }
