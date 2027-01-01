@@ -1,0 +1,121 @@
+{
+ "ticket": 572,
+ "release": "sm-queue-stalled-1111",
+ "checked_against": "degraffics/traverse-3way-sync main f594af6 (Sync 2027-01-01 13:39 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startReady"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inFlight"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "read",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportRun.php:inFlight",
+  "app/lib/SupportRun.php:sweep",
+  "app/lib/SupportRun.php:startReady",
+  "app/lib/SupportRun.php:inPlace",
+  "app/lib/SupportRun.php:lostBuilds",
+  "app/lib/BatchRun.php:finish"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:BUILD_PLACE_MIN",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "BUILD_PLACE",
+     "rel-st",
+     "inFlight",
+     "RUN_CAP",
+     "LOST_CALL_MIN",
+     "BUILD_SETTLE_MIN"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/399-sq-drain-399b.md:6 (Jason's #399 ruling, move 1398: \"run session work on any ticket in queue order, at most 6 at once, inside the AI cap\")",
+     "app/lib/SupportRun.php:inFlight (counts every Running call, a build job's too, with no limit on its age)",
+     "app/lib/SupportRun.php:lostBuilds (a batch still in progress is never judged)",
+     "app/lib/SupportRun.php:LOST_CALL_MIN (90: a session or Batch call's window; lostCalls reads only st- calls)",
+     "app/lib/SupportRun.php:BUILD_SETTLE_MIN (10: after a batch ends)",
+     "tools/support-step5-tests/run_cap.php:40 (the cap's tests: sessions only, no build job case)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "support_tasks Running and their calls (numbers only, expect patterns on the data API)",
+   "expected": "before: 7 Running (run 53143865071), six of them build jobs sent 10:18 to 13:10 (53144689919); within 5 minutes of Live: the build jobs sent more than 90 minutes ago hold no place, and the places in use (session calls, Batch-lane calls and build jobs under 90 minutes) are 6 or fewer",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "support-task.yml runs on GitHub Actions",
+   "expected": "new support-task runs after Live (none since 11:11:00 UTC, run 53130172055)",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "tools/support-step5-tests/build_place.php",
+   "expected": "11 of 11 with this zip (it stops at its first check on live), and run_cap.php 22 of 22",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/build_place.php"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
