@@ -61478,6 +61478,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4571,
+   "task": 3487,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread. Task #3210 (build the sliced-file packet) failed twice with the same CANNOT: the release job is not given SupportRun.php (337 KB) or release_job.py, which are over the 150000-byte cap. The fix is the missing slice feature itself, so the job cannot build it. A third run would fail the same way. Machinery ticket TRV-20270101-00206 is already open for this. No code or test was run, because this is a routing decision.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided here: the build job cannot build its own prerequisite, so #3210 is not re-sent. The sliced-file packet (SupportRun::sendBuildJob, the apply step, release_job.py --files path::fn and path:from-to, and the SLICE rule in release-job-system.txt) is made as an expedited machinery fix by the session manager under TRV-20270101-00206. That is the one work allowed to bypass the site. After it is live and synced, task #2263 (TRV-20261226-00074) is re-run from its ticket with the functions named in its text. The Done-when stays as set. Nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site; 0184 \u00a78); decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix (session manager, TRV-20270101-00206): build the sliced-file packet by hand. Oversize live files go to build jobs as named slices (path::function or path:from-to) with a not-given line. A SLICE answer is spliced into the live file. The SLICE rule goes in app/data/release-job-system.txt and tools/batch/release_job.py. Then run tools/release-tests/test_release_job.php, tools/support-step5-tests/build_slices.php, build-job-retry-test.php, build_job_finish.php and no_dead_ends.php. Once they PASS and the fix is live, re-run task #2263 from its ticket.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3487-270101195124"
   }
  ]
 }
