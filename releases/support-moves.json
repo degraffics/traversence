@@ -28871,6 +28871,23 @@
    "evidence": "CTO tier4 gate done: sq-decide-407d r2 Go, move 2170, on zip 220c052e (PR #3122). Nothing of my own changed. Needed: release-send once the ticket's other gates are Go.",
    "ticket": 407,
    "at": "2027-01-01T03:19:51Z"
+  },
+  {
+   "n": 2172,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-decide-407d rework (zip 220c052e verified = PR #3122 head 7dff1ee5), on live mirror 999d092 (Sync 03:08). Its SupportSettle, SupportRun and SupportQueue are byte-equal to 936dd0c's, where I gated 5c2432a0 (move 2065). The CTO's 2057 is answered. decideBacklog is a standing catch-up with no once-only marker. decideCandidates reads LIMIT (60) past a kept cursor (run sq-decide-407d-backlog) that wraps, the same shape as 1706's. It excludes busy tickets at read time, so a ticket busy on one pass is read again once it is free. It excludes any ticket that has ever had a decide task (decidedEver counts a Withdrawn one too), so an Undo holds and there is one per stopped ticket, ever. Each ticket is backed up once (its backlog row checked first), before its task, in one transaction with stillFree's FOR UPDATE, re-checks and the Undo line. The alarm's re-ask: the watchdog's 'Question to' test no longer matches the alarm's own words, and an 'Alarm raised' Diagnostic is asked again after WAIT_HOURS, which makes its decide task then. Staff words (PM move 2078): SupportRun::staffWords only rewrites a string for display (the decide key hidden, a stopped task's question as one short question). app/admin/support-ticket-console.php uses it in 2 lines (it already requires SupportRun.php). The stored text is unchanged. MariaDB 10.11, fresh database each, both arguments: no_dead_ends 76 checks, 0 failed, including busy-then-free, 'an Undo holds', LIMIT past the cursor, and the alarm raised then re-asked after WAIT_HOURS with the task made then. On 5c2432a0 the new suite throws at line 271; on live at 174. run_cap 22, settle_work 54, settle_by_code 48, queue_turn 62, sweep_starve 10, task_contract 31, the same on live. Lint clean (4 PHP files), nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5kMjnMT1PfdhBgNDEt), with main's claims: clean. map_check Go. My 2065 note on run places during the drain still applies, at 60 read per tick. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3122"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-decide-407d rework (zip 220c052e verified = PR #3122 head 7dff1ee5), on live mirror 999d092 (Sync 03:08). Its SupportSettle, SupportRun and SupportQueue are byte-equal to 936dd0c's, where I gated 5c2432a0 (move 2065). The CTO's 2057 is answered. decideBacklog is a standing catch-up with no once-only marker. decideCandidates reads LIMIT (60) past a kept cursor (run sq-decide-407d-backlog) that wraps, the same shape as 1706's. It excludes busy tickets at read time, so a ticket busy on one pass is read again once it is free. It excludes any ticket that has ever had a decide task (decidedEver counts a Withdrawn one too), so an Undo holds and there is one per stopped ticket, ever. Each ticket is backed up once (its backlog row checked first), before its task, in one transaction with stillFree's FOR UPDATE, re-checks and the Undo line. The alarm's re-ask: the watchdog's 'Question to' test no longer matches the alarm's own words, and an 'Alarm raised' Diagnostic is asked again after WAIT_HOURS, which makes its decide task then. Staff words (PM move 2078): SupportRun::staffWords only rewrites a string for display (the decide key hidden, a stopped task's question as one short question). app/admin/support-ticket-console.php uses it in 2 lines (it already requires SupportRun.php). The stored text is unchanged. MariaDB 10.11, fresh database each, both arguments: no_dead_ends 76 checks, 0 failed, including busy-then-free, 'an Undo holds', LIMIT past the cursor, and the alarm raised then re-asked after WAIT_HOURS with the task made then. On 5c2432a0 the new suite throws at line 271; on live at 174. run_cap 22, settle_work 54, settle_by_code 48, queue_turn 62, sweep_starve 10, task_contract 31, the same on live. Lint clean (4 PHP files), nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5kMjnMT1PfdhBgNDEt), with main's claims: clean. map_check Go. My 2065 note on run places during the drain still applies, a",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "220c052edfd461dc4b2e6852993be5d10fe80bcfd858cd3b3ced1ff5a63cb83a",
+   "at": "2027-01-01T03:20:43Z"
   }
  ]
 }
