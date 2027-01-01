@@ -56354,6 +56354,24 @@
    "evidence": "Not re-run. Checked: BATCH_API_KEY is not set in this job's environment, so tools/batch/batch.py cannot submit a Batch job (tools/batch/release_job.py only builds the job line). The packet also names only 2 files (tools/batch/release_job.py, decisions/0184-the-support-queue.md). It does not carry #1247's request text or the five files the job needs (SupportIntake.php, SupportQueue.php, support-intake-map.json, upload-targets.php, support-ticket-console.php), and the live app files aren't in the working folder. The Done-when (a release of files plus release.json, not CANNOT) is therefore unmet. A re-run with the same incomplete packet would return CANNOT again. Needed: a run that has BATCH_API_KEY and #1247's request text, with those files supplied one per job.",
    "actions": [],
    "session": "st-3271-270101175209"
+  },
+  {
+   "n": 4215,
+   "task": 3270,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet and thread. Tasks #819, #2197 and #2753 all failed with CANNOT because the job was not given the only file it edits (tools/release-gate-tests/test_markdelivery_migration.php); the file exists in the repo (strip list on line 12, line 14 is eval) and tools/batch/release_job.py takes its sources only from the caller's --files, so the gap is in what the site's ReleaseJob supplies (tools/ files not included), not in the wording. Ran php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\": FAIL mirrored + migration marked live, FAIL all three live:true, FAIL no migration still marked; ok mismatch stays pending, ok migrations only not marked (DocsRepo.php require_once not stripped, so it resolves to tools/release-gate-tests/). Re-running the build unchanged would fail again; a site-file fix is not needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided here: the repeated build failures come from the release job packet omitting the named tools/ test file, not from the task wording. Re-running unchanged will fail again. The packet fix is a machinery fix for the session manager (TRV-20270101-00181); after it, re-run the build with the line-12 wording. No site file changes.",
+     "cite": "tasks #819/#2197/#2753 results; tools/batch/release_job.py; test run of test_markdelivery_migration.php"
+    }
+   ],
+   "session": "st-3270-270101175100",
+   "to": "Session manager",
+   "question": "Machinery fix (expedited, TRV-20270101-00181): make the site's release job pass every repo file a build task names (here tools/release-gate-tests/test_markdelivery_migration.php, which exists in the repo) in its packet's files, not only live site files; then re-run the build task with the line-12 wording. Or, if that can't be done soon, apply the one-line fix by hand as a machinery fix."
   }
  ]
 }
