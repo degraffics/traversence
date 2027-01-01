@@ -65624,6 +65624,22 @@
    "run": "53203295389",
    "evidence": "Actions run 53203295389 started (call st-3605-270101213619)",
    "session": "st-3605-270101213619"
+  },
+  {
+   "n": 4839,
+   "task": 3624,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: fix is in main (e3fed4e3d, PR #3084, Release & QA Go on head e3fed4e3dbf4 2026-12-31 15:21). merge_reviewed.py no_ticket_note (line 104) and run() (line 149) tell a no-ticket PR once per head via session_tell.tell, naming what to add. Ran tools/workflow-tests/test_merge_reviewed_pr.py: OK. Build tasks #1689, #2796, #3306, #3610 stopped only because the release job builds site PHP, not Python gate code; nothing is left to build. Not a Founder ruling: no new setting, spend or policy; decided within the existing Done-when. Close on the existing fix.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The ticket is resolved by PR #3084 already in main: a PR naming no ticket gets one comment per head saying what to add, with test_no_ticket_is_told_once_per_head_and_names_what_to_add (test_merge_reviewed_pr.py OK). No rebuild; the stopped build tasks are obsolete. Nothing here needs Jason; move to Verifying and Resolved on the recorded Go.",
+     "cite": "thread: Release & QA Result 2026-12-31 15:21; git e3fed4e3d; tools/page-audit/merge_reviewed.py no_ticket_note"
+    }
+   ],
+   "session": "st-3624-270101213222"
   }
  ]
 }
