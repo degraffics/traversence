@@ -61079,6 +61079,16 @@
     }
    ],
    "session": "st-3455-270101194008"
+  },
+  {
+   "n": 4542,
+   "task": 2723,
+   "ticket": 558,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the build job for task #2703 (test tools/support-step5-tests/rolling.php for SupportIntake::runApproved's rolling batch) answered CANNOT by design (tools/batch/release_job.py SYSTEM prompt line 29: one line CANNOT when the given sources are not enough). Its packet gave only app/scripts/support_tick.php, which merely calls SupportIntake::runApproved($pdo); the function body was never in the job's inputs. Even with app/lib/SupportIntake.php added (as the ticket's Next says), a file is cut at a size cap: in this packet SupportIntake.php arrives cut at 25468 of 63766 bytes and 'function runApproved' is absent from it (string search: not found), so a size-capped input still cannot show the code under test. tools/support-step5-tests/rolling.php does not exist in the repo (git log empty). Not a defect in release_job.py's refusal: it is correct to refuse. Fix: build rolling.php by a session (or re-run the job with the runApproved region of SupportIntake.php supplied as its own excerpt file, not the truncated whole).",
+   "actions": [],
+   "session": "st-2723-270101194110"
   }
  ]
 }
