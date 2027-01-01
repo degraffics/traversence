@@ -59572,6 +59572,31 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4444,
+   "task": 3080,
+   "ticket": 543,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2621 traced the CANNOT to SupportRun::sendBuildJob's 150000-byte live-file cap (app/lib/TaskCall.php is 310232 bytes); the machinery is already fixed in main (SupportRun::onBuildAnswer stops a CANNOT at once with one question on the task's own ticket, no re-send, no System ticket; support #568). #2620's ADR check stopped only because the site could not tell which decision sets it: decisions/0184 (support queue) governs. Nothing new to decide; no code change needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Already set: decisions/0184 (the support queue) governs; the CANNOT handling is in main (SupportRun::onBuildAnswer, support #568). No machinery change is needed for this ticket. The remaining work (ticket 12 task #2610, a 310 KB whole-file target) belongs on ticket 12, which needs a smaller target, an excerpt packet or a session build. Tier I, decided by the Project Manager.",
+     "cite": "decisions/0184; task #2621 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2620,
+     "reason": "ADR answered: decisions/0184 sets it; the duplicate flag is for Related tickets, and the cause is already fixed in main."
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I): machinery already fixed in main; this alert needs no further build. Ticket 12 carries the remaining work (smaller target or excerpt packet)."
+    }
+   ],
+   "session": "st-3080-270101191726"
   }
  ]
 }
