@@ -28,3 +28,9 @@ map_check, then `release_send.py preflight --mirror <mirror>`.
   main's by merging main, not by committing the file: the handover rule refuses a PR that changes it.
 - An exemption from a guard (Undo) is a policy decision with its own authority, reason and evidence, not a data operation: ask the
   gate role before making Undo exempt.
+
+## Addition (session manager, 07:37 UTC, from the Guard)
+(3) The bulk rollback undoSource(WALK) needs the Guard's call recorded on the ticket, enforced in code. undoSource takes a ticket
+    and a role and refuses without them. When a page or endpoint calls it, it checks Access::can('data.nations'). Each row records
+    undone_by='rollback' with the ticket. A CLI run by a session still needs the ticket and a recorded Guard Go. It never
+    re-shows raw points in search. Add tests for these next to the two from 2769.
