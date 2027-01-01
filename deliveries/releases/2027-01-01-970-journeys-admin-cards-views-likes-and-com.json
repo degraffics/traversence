@@ -1,0 +1,39 @@
+{
+    "id": 970,
+    "title": "Journeys admin cards: views, likes and comments on one line (30px icon + count); Journeys::remove asks Access itself",
+    "why": "Support #564 (sm-journeys-card-390, move 3433): #555's render staffcontent-journeys-greyed-390 (PR #3152) showed each Journeys admin card's views, likes and comments as an icon on its own line followed by '0 ·' (the site's svg{display:block} overrides tv-ei's inline icon there), so each card ran tall. Now they are one row under the meta line, each a 30px round brand icon and its count (0058 §11, R17), labelled for screen readers; on the bench each card is 57 px shorter at 1280 and at 390 (161 to 104, 223 to 165), no sideways scroll at either. With it, move 3463 (the CTO's advisory from Go 3460, sm-staffcan-pages): Journeys::remove trusted a staffChecked flag from its caller; it now asks the permission itself (its writer or Traversence staff through canEdit, else a Traversence piece only for whoever the Journey workflow's Publish allows: Journeys::canMove, Workflow::canMove, Access::can) and takes no flag; the admin's Delete calls it bare, and its own page check stays. A journey that's gone now says so. The member's own Delete (/user/journeys/) is unchanged. No visitor-facing change, so no FAQ entry (R16). Undo: revert this release.",
+    "proposals": "",
+    "zip": "journeys-card-564.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/Journeys.php": {
+            "sha": "112d476ecf828659e69cb16d7e582beaade3083c2bc98d4f212e8b3942c81632",
+            "size": 57620,
+            "live_was": "daa649de47b082e95e963a35c6014eab8f7f76b7bcfef6cc70ada806149163c7"
+        },
+        "website/admin/journeys.php": {
+            "sha": "0ecb56ba6dfdaa3548eb2f59ab45c9f732e951a3b9fa98d9cd297deaf67f2343",
+            "size": 20612,
+            "live_was": "7925bb02e02aad169e78c814eb599b5020926375c4c381ca72a0f20f37f4a2a9"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T17:11:44+00:00",
+            "by": 0,
+            "msg": "Uploaded journeys-card-564.zip: 2 files."
+        }
+    ]
+}
