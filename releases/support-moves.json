@@ -28055,6 +28055,22 @@
    "evidence": "Confirmed from the packet: category Alert (0184 \u00a71: a failure the site found in itself; channel System, stable id build-job-st1631). Area config/releases: a live admin section (tools/control-board-tests/routes.php and backoff-gate.php cite /admin/config/releases, the Releases page where build jobs run); the request names release_job.py / ReleaseJob, which belong to it. Priority 3 (Due) and tier 1 kept: a failed build job for one ticket (#1631) harms no live page or money, and the fix is a machinery fix inside the Releases area, so no higher tier holds authority. Not confirmed here: the cause. Task #1645 reads it; task #1644's duplicate check (possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) is still open for the Project Manager.",
    "actions": [],
    "session": "st-1646-270101030001"
+  },
+  {
+   "n": 2113,
+   "task": 1760,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read the packet thread. Same open question as #1684: Verify sv-3-261231201805 (#1598) was No-go only on engine.php and a person's run not reading the live site. Re-ran here: ticket.php 27 checks 0 failed; ticket_layout.php 18 checks 0 failed; engine.php dies at line 39 because $SITE_APP has no migrations/ folder, so support_tickets does not exist (test-mirror gap, not page code). handoffs/support-step5-r1-engine-output.txt records engine.php 59 checks 0 failed with the migration laid out. Live reads of both pages at 1280 and 390 were Go (runs 50387372983, 50393010032). Tier I: Done-when unchanged, no Founder ruling needed, nothing built, no money.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, repeat of #1684: keep the Done-when unchanged. The engine.php gap is the test mirror missing app/migrations (machinery, session manager #2377), not a page defect; engine.php counts only where migrations are laid out. The next Verify by code reads it again. No Founder ruling needed.",
+     "cite": "decisions/0184; #1684 ruling; handoffs/support-step5-r1-engine-output.txt"
+    }
+   ],
+   "session": "st-1760-270101030034"
   }
  ]
 }
