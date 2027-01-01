@@ -25960,6 +25960,16 @@
    "run": "53073294933",
    "evidence": "Actions run 53073294933 started (call st-841-270101020430)",
    "session": "st-841-270101020430"
+  },
+  {
+   "n": 1942,
+   "task": 841,
+   "ticket": 205,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert: task #839 (ticket TRV-20261218-00006) asked for the one-line fix to tools/release-gate-tests/test_markdelivery_migration.php; its batch job rel-st839-261226002502 ended with no release twice (no answer/blank), so the fix was never applied. Confirmed the underlying fault is still live: running php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" gives 'FAIL no migration still marked' and a PHP warning: ReleaseWatch.php line 379 (markDelivery) does require_once __DIR__.'/DocsRepo.php', which the test's eval'd copy resolves to tools/release-gate-tests/DocsRepo.php (missing). Cause: line 14's str_replace strip list lacks the DocsRepo require_once line, so the test's stub DocsRepo class is never reached. Cause of the failed job itself (blank batch answer) is in the Batch lane/release_job; the test fix is the one-line addition of \"require_once __DIR__ . '/DocsRepo.php';\" to that strip list. Note: ticket #840 duplicate check flagged possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00017, -00051 (for the Project Manager to merge).",
+   "actions": [],
+   "session": "st-841-270101020430"
   }
  ]
 }
