@@ -64277,6 +64277,27 @@
    "evidence": "Amends #407 move 4747 \u00a76 and 9(h) (Alert lane: no place, outside the 6, per Jason's clarification); the rest is as recorded there.\nCTO ruling on Jason's direction (move 4735, R20; answers 4621, 3465, 3541): the 6 places are 6 TICKETS held start to finish. Read from live SupportRun.php (RUN_CAP, inFlight, inPlace, freed, startReady, sweep, alertMove) and SupportQueue.php. Two releases, in this order.\n\nRELEASE A (expedited machinery fix, first, small): alertMove (SupportRun.php ~3356) stops opening a 'system' intake ticket (failPayload 'support-move-<md5>') when the move's ticket exists. The thread line 'Alert: <key> was not applied' on that ticket and its ControlAlarm (raised once per move key) are the record: the ticket that owns the move is the failure's ticket (FAILURE-IS-A-TICKET kept, no second ticket). Today each distinct failed move key opens a new Alert ticket, which takes a place, runs moves of its own that can fail and opens more: a self-feeding loop that would also flood Release B's Alert lane. The no-ticket path (SupportIntake::noGo) is unchanged. Data fix (data_reason, backed up, Undo): each open system ticket whose intake_key starts 'support-move-' is merged into the ticket its detail names (merge, never delete). Tests: a failed move on ticket A writes one thread line and one alarm and opens 0 tickets; the same move again opens 0 and writes no second line; a failed move with no ticket still takes noGo. Ships before B.\n\nRELEASE B (the ticket-held place, one release):\n1. The place. New column support_tickets.run_place DATETIME NULL (migration guarded by information_schema, R34). A ticket holds a place while run_place IS NOT NULL. The cap counts tickets: placesHeld() = COUNT(tickets with run_place set, not Closed/merged). inFlight stays only as a report; inPlace tests placesHeld, not inFlight.\n2. Taking one. inPlace, under its existing cap lock: if the ticket already holds a place, its task starts (AI cap still checked, R36) with no cap test; if not and pl",
    "key": "sm-queue-six-tickets",
    "at": "2027-01-01T21:05:21Z"
+  },
+  {
+   "n": 4751,
+   "task": 3574,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: the release job failed 5 times (#2197,#3140,#3177,#3495) with CANNOT because its packet lacked the test file text (machinery TRV-20270101-00196, -00200). The strip list is on line 12 of tools/release-gate-tests/test_markdelivery_migration.php (not 14). I added require_once __DIR__ . '/DocsRepo.php'; to it by hand as an expedited machinery fix (R0) and committed it. Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: 5 ok lines, no FAIL, no warning. It still has to go live as a release.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No further build-job re-runs: the fix was made by hand (one-line strip-list change in tools/release-gate-tests/test_markdelivery_migration.php, line 12) and the test passes with only ok lines. Release & QA sends it as a release naming this ticket; the packet fix stays on TRV-20270101-00200. Tier III, decided here, not sent to Jason.",
+     "cite": "CLAUDE.md R0 (expedited machinery fixes); decisions/0184; tasks #3177, #3495"
+    },
+    {
+     "type": "task_done",
+     "task_id": 3574,
+     "evidence": "ruling recorded; fix committed and test passes"
+    }
+   ],
+   "session": "st-3574-270101210006"
   }
  ]
 }
