@@ -53427,6 +53427,16 @@
    "run": "53168028304",
    "evidence": "Actions run 53168028304 started (call st-2747-270101164502)",
    "session": "st-2747-270101164502"
+  },
+  {
+   "n": 3993,
+   "task": 2233,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (18 lines), earlier results and tools/batch/release_job.py. Cause: the alert is the Batch release job for task #2209 (ticket TRV-20261226-00089, 'crawler assigns only Open hubs') answering its designed refusal 'CANNOT: there is nothing to build on the live site for this ticket'. release_job.py's SYSTEM prompt orders a one-line CANNOT when the given sources are not enough, and it uses only the files passed in --files. The job got plans/Done-when text but no crawler-hub source files, so it could not build, and the automatic retry repeated the same packet and failed the same way. It is a missing-inputs failure, not a bug in release_job.py. Fix: re-run #2209 from its own ticket with the crawler hub-assignment source files (and the release.json/queue.py/release-send files its Done-when names) listed as the job's files, or build it as a session task. Side finding: the ticket's ADR/duplicate check (#2232) is No-go on a possible duplicate of TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017; the Project Manager should decide merge vs. keep in the queued escalation task #2747. Nothing was changed on the site.",
+   "actions": [],
+   "session": "st-2233-270101164116"
   }
  ]
 }
