@@ -39948,6 +39948,16 @@
    "evidence": "sm-system-key r4 live: release #952, byte-checked (a282625af); I checked its four files byte-equal on the live mirror at Sync 08:47 UTC (zip b48c0bc2). Verifying next: after the first support clock tick, how many Incoming System tickets folded.",
    "ticket": 516,
    "at": "2027-01-01T08:48:07Z"
+  },
+  {
+   "n": 3008,
+   "task": 2541,
+   "ticket": 415,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. No change to release_job.py or the Batch lane: its SYSTEM rule 'CANNOT: <why and what it needs>' worked as designed (task #1661; research/ai-results/site-build-rel-st1636-261231233519 and ...235012 both answer CANNOT because --files was empty). Checked: the title 'Fix the cause: the crawler assigns only Open hubs' is the generic Issue playbook step r0 (releases/support-queue-playbooks.json:590, claude-docs/support-queue-playbooks.md:51), and ten other jobs (st82, st83, st808, st1211, st1249, st1306, st1480, st1559, st1614) gave the same CANNOT for the same reason; no crawler hub code is the real subject of TRV-20261218-00010. That ticket's real work (route an unreadable page to the audit reader, read ticket records from the thread) is TeamRunner::auditReader (site/app/lib/TeamRunner.php:43) and TaskCall::auditRouteLine (site/app/lib/TaskCall.php:2433), live since release #757 (tools/pm-run-tests/audit-route-2162-test.py) and a CIO Prior Ruling Check in releases/support-moves.json. Plan for the re-run task: (1) do NOT send the r0 title; state the real change from TRV-20261218-00010's own Done-when and ask first whether anything is left undone; (2) if a change remains, re-run task #1636 as release_job.py --ticket 10 --files site/app/lib/TeamRunner.php site/app/lib/TaskCall.php tools/pm-run-tests/audit-route-2162-test.py (plus any crawler file only if the request really names one), test = that audit-route test, which must fail on old code; (3) if nothing remains, close task #1636 as already live (release #757) and move TRV-20261218-00010 on. Done-when on this ticket stays as set. Tests to prove: python3 tools/pm-run-tests/audit-route-2162-test.py (not run here; this step changes no code).",
+   "actions": [],
+   "session": "st-2541-270101084531"
   }
  ]
 }
