@@ -51064,6 +51064,16 @@
     }
    ],
    "session": "st-2094-270101154701"
+  },
+  {
+   "n": 3820,
+   "task": 3033,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked live app/lib/SupportRun.php, ReleaseJob.php and tools/support-step5-tests/build_job_retry.php. Cause: ReleaseJob::send already detects CANNOT and calls toSupport(... false, 'CANNOT: <need>'), but SupportRun::onBuildAnswer (line 1508) sends every not-sent line to buildFailed (1570): block() re-sends once unchanged, then opens the machinery ticket build-job-st<task>. PLAN: (1) app/lib/SupportRun.php onBuildAnswer: if !$sent and the line matches /\\A\\s*CANNOT:\\s*(.*)/, call self::handOff($pdo, $t, $ticket, 'the release job ' . $call . ' needs: ' . need, '') directly (one question naming the need; task No-go; no block() retry, no buildFailed, no machinery ticket), then self::freed($pdo); other failures keep buildFailed unchanged. (2) New tools/support-step5-tests/build_job_cannot.php, built on build_job_retry.php's harness (same BatchRun stand-in, MariaDB, args_guard): a Running rel-st task told 'CANNOT: <need>' ends No-go with tries unchanged, its question names the need, no new call_id/Batch submit, zero 'A support build job failed twice' tickets, no 'Retry 1 of 1' thread line; a non-CANNOT failure still retries once then opens ONE machinery ticket (regression). (3) Run build_job_cannot.php, build_job_retry.php and build_job_finish.php with $SITE_APP; all PASS. (4) Then re-run #1637 with app/lib/TaskCall.php and the two repeat-gate tests in its files. ReleaseJob.php needs no change (its CANNOT branch is right; TaskCall.php and release_job.py untouched). Files: app/lib/SupportRun.php, tools/support-step5-tests/build_job_cannot.php (new). Also the earlier #3018 failures were an empty files list in its packet; task #3031 names the files now.",
+   "actions": [],
+   "session": "st-3033-270101154731"
   }
  ]
 }
