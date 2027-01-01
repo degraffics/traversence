@@ -62603,6 +62603,22 @@
     }
    ],
    "session": "st-3524-270101201750"
+  },
+  {
+   "n": 4647,
+   "task": 3529,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: #3527 (the machinery fix to the build lane) got CANNOT because SupportRun.php, ReleaseJob.php, release_job.py and SupportQueue.php were not given and the lane takes whole files only. This is the same cause the CEO ruled on in #3511. A rerun would send the same inputs and fail the same way, so I escalate: a session has to do this as a machinery fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3527 is the fix for the build lane, and the lane cannot build it. It got CANNOT because the lane gives whole files only and none of SupportRun.php, ReleaseJob.php, release_job.py or SupportQueue.php were supplied. A rerun would fail the same way, so the machinery fix needs a session (0184 section 8)."
+    }
+   ],
+   "session": "st-3529-270101201604"
   }
  ]
 }
