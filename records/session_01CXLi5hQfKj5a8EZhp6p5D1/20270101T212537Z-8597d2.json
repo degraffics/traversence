@@ -1,0 +1,28 @@
+{
+ "id": "20270101T212537Z-8597d2",
+ "session": "session_01CXLi5hQfKj5a8EZhp6p5D1",
+ "at": "2027-01-01T21:25:37Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "build",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "9ac3a3ab5c741e2f2fc988b954e66db3d4f722c0",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5hQfKj5a8EZhp6p5D1",
+  "--note",
+  "Release & QA design review of PR #3185 (head 9ac3a3a; changes only handoffs/sm-queue-six-tickets-B.md, 1 file added). Read against CTO moves 4747/4750/4758 and Jason 4735, and live SupportRun.php/SupportQueue.php at Sync 2027-01-01 21:22 UTC. Matches the ruling on: run_place DATETIME NULL guarded (R34 addOnly pattern ~226); placesHeld counts tickets, inFlight report only; take in inPlace under tv-st-cap lock, one paid task at a time in id order; release() clears, writes a line, calls freed (R38) from after() on Resolved/Closed/Escalated/Pending, merge() after commit, block/waiting/noRunner via parkIfIdle, Batch-confirmed build parks (#574), sweep backstop HOLD_IDLE_MIN=LOST_CALL_MIN with line and count; coming back re-queues; freed grants in 0184 s1 order under the lock; Alerts (category Alert, channel System) take no place and are not counted, inside aiHeld, test (h) as amended; code 0-dollar work untouched; tests a-j. NO-GO, blocking gap: nextInLine's startable paid task has no concrete predicate, and freed pre-grants run_place before the task reaches the paid door. As written a builder grants places to (1) Diagnosing tickets whose only Queued task is the code-settled Diagnostic/Confirm (341 today): they settle at 0 dollars and then hold an idle place until the 90-min backstop, (2) tickets whose task is AI_HELD (aiHeld runs after the grant; holdAs is not a parkIfIdle caller), so a build held by Batch budget can fill all 6 while sessions could run, (3) restricted tickets (inPlace returns start() before any grant; their task blocks PRIVATE_HOLD), churning lines; and inPlace's first-in-line rule then defers every other ticket to such a head. Fix: grant only inside inPlace after the aiHeld check (freed calls startReady on the candidate, not an UPDATE), and give nextInLine an SQL predicate: visibility staff, not the code-settled names codeReady uses, next_step not AI_HELD or CODE_TRIED, not held for a person (name the column/words), plus pauseSql and is_test. Non-blocking: (a) stop_rule.php is listed but exists in neither repo: drop it or name the file; (b) release() on Escalated/Pending while a task is still Running lets real runs exceed 6 until it ends: say it is accepted per the ruling or release via parkIfIdle; (c) name the callers that run inside a transaction and must call freed after commit (block's retry path, apply inside a caller's transaction); (d) the s8 data step runs only when the column is first added: a failure after the ALTER (DDL auto-commits) skips it forever: key it on a marker, not column presence; (e) say how startReady still runs non-holders' code-settled tasks once it serves holders only; (f) line numbers are at 18:48, live is 21:22 (alertMove now ~3347)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hQfKj5a8EZhp6p5D1"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hQfKj5a8EZhp6p5D1)"
+}
