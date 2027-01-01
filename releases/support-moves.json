@@ -48280,6 +48280,27 @@
    "evidence": "Read support-packet.json and ADR 0164 (R4: never overwrite a person's words; code never merges). The packet and this job hold no text of place_guides town:198 or town:199, and the job has no way into the live admin at https://traversence.com/admin/explore/place_guides (live-read logs carry only pass/fail). I did not compare the guides or record a keep decision, because that would be invented. This needs a human Editor to open the admin, compare the two guides, and record which is kept and why on this ticket.",
    "actions": [],
    "session": "st-2905-270101142737"
+  },
+  {
+   "n": 3614,
+   "task": 2907,
+   "ticket": 363,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #2674 (Editor compares town:228 and town:225 by hand) stopped twice because agent sessions have no live guide text; PM escalated (rerun cannot succeed). Request states the merge is done, nothing waits, Undo of run 1 restores both towns. 0164 forbids code merging or editing a person's words, so no agent may pick a winner. Decision: both guides stay as they are; the comparison is a person Editor's by-hand task, not an agent's, and the ticket waits Pending on that person with no further agent reruns.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Both Tucson guides (town:228 kept, town:225 folded, words as they were) stay untouched. Only a person Editor compares them at /admin/explore/place_guides and keeps what is worth keeping; no agent or code picks, merges or edits. Decided at Tier IV (CEO); not sent to Jason. The ticket waits Pending on that Editor; agent reruns of task #2674 would fail and are not made. Nothing is live-harmful: the merge is done and Undo of run 1 restores both towns.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person words); R12"
+    },
+    {
+     "type": "move",
+     "event": "pending",
+     "reason": "Waiting on a person Editor to compare the two Tucson guides by hand; agents cannot do it"
+    }
+   ],
+   "session": "st-2907-270101142739"
   }
  ]
 }
