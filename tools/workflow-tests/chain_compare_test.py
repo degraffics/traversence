@@ -163,10 +163,10 @@ class Limit(unittest.TestCase):
             open(os.path.join(t, n), 'w').close()
         had = []
 
-        def slow(cmd, timeout=None, **k):
+        def slow(cmd, cwd, env, timeout, **k):   # sm-release-test-sandbox: a named test runs through sandbox.run, with its limit
             had.append(timeout)
             raise subprocess.TimeoutExpired(cmd, timeout)
-        with mock.patch.object(donewhen.subprocess, 'run', slow):
+        with mock.patch.object(donewhen.sandbox, 'run', slow):
             got = donewhen.run_tests([{'test': n, 'what': ''} for n in names], t, '', docs=t)
         self.assertEqual(had, [300, 120])
         self.assertEqual([r['why'] for r in got], ['timed out after 300 s', 'timed out after 120 s'])

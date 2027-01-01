@@ -8,6 +8,11 @@ name: Release send (a handed-over release, sent and merged by code)
 # record are built from reason codes and facts main's code has checked, refusal_reasons.py, #2397). Only main's code runs here; the PR's zip and json are read as data, and its own
 # tools/<area>-tests/ files and handoffs/<ticket>-map.json are laid over main's for send.py's named tests, which run with no secret
 # (donewhen.py test_env) and with the checkout's git credential taken out while they run (as beforeafter.yml does).
+# sm-release-test-sandbox (Release & QA, support move 2531): with TV_TEST_SANDBOX=require each named test runs in tools/page-audit/sandbox.py:
+# its own process group and PID namespace (nothing it starts outlives it, or reaches an upload step), no network egress (only the test
+# database relayed in), the mirror's checkout and the setup's copy covered (it reads the release's copy), no groups and no_new_privs.
+# Move 2573 (Release & QA's No-go): the database it reaches is tools/page-audit/test-db-lock.sh's, in its own network namespace with no
+# interface up, no plugins, no file access, tv without any global privilege or mysql.*, root locked; if it can't be made, the step fails.
 # Three jobs (Release & QA r1 should-fix (c)): pick (main's code, write: reads the gates, records refusals), send (read only: the PR's
 # tests run here, with no write token anywhere in the job), land (main's code, write: claims, the branch, the merge). The artifacts carry only
 # what reaches the public repo anyway (the handover zip, its delivery record), one day.
@@ -113,7 +118,15 @@ jobs:
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
           mirror-fetch-depth: '300'   # send.py's stale-base check reads the syncs since the zip's base (package_gate.py)
+      - name: The locked test database (move 2573; no network, plugins or files, tv with no global privilege, root locked; no tests run without it)
+        run: bash tools/page-audit/test-db-lock.sh
+      - name: The named tests' sandbox on this runner (sm-release-test-sandbox; a sandbox that can't be made refuses every test below)
+        continue-on-error: true
+        run: python3 tools/page-audit/sandbox.py --check
       - name: send.py's door (no secrets, no git credential)
+        env:
+          TV_TEST_SANDBOX: require   # sm-release-test-sandbox (support move 2531): each named test in its own process group, killed when
+                                     # it ends; no network but the test database; its own PID namespace; the mirror's checkout covered
         run: |
           rc=0; python3 tools/page-audit/release_send.py send --dir ho --mirror traverse-3way-sync || rc=$?
           echo "send exit $rc"

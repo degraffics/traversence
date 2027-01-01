@@ -6,13 +6,18 @@
 #          MariaDB answering. Reads only: nothing on the site or in the repo changes.
 #   db:    #2403's Done-when: tools/release-tests/test-db-start-test.py starts the test database again with every container registry
 #          unreachable (a fake docker), from apt, and runs the existing MariaDB tests on it; with apt skipped, the error names each registry.
+#   sandbox: sm-release-test-sandbox (support move 2531): the sandbox release-send's named tests run in (tools/page-audit/sandbox.py), on
+#          ubuntu-latest and ubuntu-26.04: a network call from a test fails, a leftover background process is killed, the mirror's checkout
+#          is covered, and PHP reaches the locked test MariaDB (test-db-lock.sh) through the relay, where INSTALL SONAME, FEDERATED
+#          and CONNECT tables, INTO OUTFILE, LOAD_FILE, mysql.* writes, SET GLOBAL, replication and root all fail, and the server has no
+#          network (tools/workflow-tests/test_named_test_sandbox.py, none skipped).
 name: Site test setup
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh', 'tools/page-audit/test-db-start.sh', 'tools/release-tests/test-db-start-test.py']
+    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh', 'tools/page-audit/test-db-start.sh', 'tools/release-tests/test-db-start-test.py', 'tools/page-audit/sandbox.py', 'tools/page-audit/test-db-lock.sh', 'tools/page-audit/donewhen.py', 'tools/workflow-tests/test_named_test_sandbox.py']
   pull_request:
-    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh', 'tools/page-audit/test-db-start.sh', 'tools/release-tests/test-db-start-test.py']
+    paths: ['.github/workflows/**', '.github/actions/**', 'tools/page-audit/workflow_setup.py', 'tools/page-audit/pw-install.sh', 'tools/page-audit/test-db-start.sh', 'tools/release-tests/test-db-start-test.py', 'tools/page-audit/sandbox.py', 'tools/page-audit/test-db-lock.sh', 'tools/page-audit/donewhen.py', 'tools/workflow-tests/test_named_test_sandbox.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,3 +62,28 @@ jobs:
           exit "$fails"
       - name: The test database with no container registry (#2403)
         run: python3 tools/release-tests/test-db-start-test.py
+  sandbox:
+    # site-tests: repo-only (its test builds its own mirror fixture; the test database comes from the setup)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/site-test-setup
+        with:
+          mirror: 'false'
+          chromium: 'false'
+      - name: The locked test database (move 2573)
+        run: bash tools/page-audit/test-db-lock.sh
+      - name: The named tests' sandbox on this runner
+        run: |
+          cat /etc/os-release | head -2
+          TV_TEST_SANDBOX=require python3 tools/page-audit/sandbox.py --check
+      - name: Its tests (none may skip here)
+        env:
+          TV_SANDBOX_MUST: '1'
+        run: python3 -W ignore tools/workflow-tests/test_named_test_sandbox.py

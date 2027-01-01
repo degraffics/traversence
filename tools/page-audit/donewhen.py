@@ -24,6 +24,7 @@ laid over it (run_tests): exit 0 is a pass.
 import glob, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import testdb  # noqa: E402  (#2383 item 2: the test database from tools/test-db.json when the environment names none)
+import sandbox  # noqa: E402  (sm-release-test-sandbox: a named test in its own process group, and with TV_TEST_SANDBOX no network)
 
 DOCS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SHOW = re.compile(r"\b(?:shows?|says|reads?|names?|lists?|displays?|labell?ed|titled|with)\b", re.I)
@@ -476,6 +477,7 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
     if not tests:
         return []
     root = tempfile.mkdtemp(prefix='dw-')
+    view = ''
     try:
         if strict_lay:   # ticket #2271: the tree live has (no app/migrations/), from the mirror and the zip only (layover.py)
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -494,6 +496,10 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                         d = os.path.join(root, n); os.makedirs(os.path.dirname(d), exist_ok=True)
                         with open(d, 'wb') as f:
                             f.write(z.read(n))
+        # sm-release-test-sandbox (support move 2531): each test in its own process group, killed when it ends; with TV_TEST_SANDBOX
+        # also with no network but the test database, its own PID namespace, and the mirror's checkout and the setup's copy covered (sandbox.py)
+        hidden = [mirror, os.environ.get('TV_MIRROR', ''), os.environ.get('SITE_ROOT', '')] if sandbox.wanted() else []
+        view = sandbox.mirror_view(root) if sandbox.wanted() else ''
         out = []
         for t in tests:
             f = os.path.join(docs, t['test'])
@@ -503,7 +509,10 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
             cmd = {'.php': ['php'], '.py': [sys.executable], '.mjs': ['node'], '.cjs': ['node']}[ext] + [f, os.path.join(root, 'app')]
             limit = max(timeout, LONGER.get(t['test'], 0))
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=limit, cwd=docs, env=test_env(testdb.fill(os.environ), os.path.join(root, 'app')))
+                env = test_env(testdb.fill(os.environ), os.path.join(root, 'app'))
+                if view:   # sm-release-test-sandbox: the mirror a test reads is the release's own copy; the checkout is covered
+                    env['TV_MIRROR'] = view
+                r = sandbox.run(cmd, docs, env, limit, hide=hidden, keep=(root, view))
                 text = (r.stdout + '\n' + r.stderr).strip()
                 tail = ' '.join(text.splitlines()[-3:])[-240:]
                 cant = cannot_run(text) if r.returncode else ''
@@ -514,9 +523,13 @@ def run_tests(tests, mirror, zip_path, docs=DOCS, timeout=120, strict_lay=False)
                     r.returncode, (err + ' … ' if err and err not in tail else '') + tail), 'output': text[-200000:]})   # #2263 B4: its PASS/FAIL lines, the evidence for the checks an item proves by it
             except subprocess.TimeoutExpired:
                 out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'timed out after %d s' % limit})
+            except sandbox.SandboxUnavailable as e:   # TV_TEST_SANDBOX=require (release-send.yml): never run open instead
+                out.append({'test': t['test'], 'what': t['what'], 'ok': False, 'why': 'not run: the release check could not sandbox it (%s)' % e})
         return out
     finally:
         shutil.rmtree(root, ignore_errors=True)
+        if view:
+            shutil.rmtree(view, ignore_errors=True)
 
 
 def ticket_done_when(ticket):
@@ -581,7 +594,8 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
                     os.makedirs(os.path.dirname(os.path.join(tmp, n)), exist_ok=True)
                     with open(os.path.join(tmp, n), 'wb') as f:
                         f.write(z.read(n))
-                p = subprocess.run(['php', e2e, os.path.join(tmp, 'app')], capture_output=True, text=True, env=test_env(env, os.path.join(tmp, 'app')))
+                p = sandbox.run(['php', e2e, os.path.join(tmp, 'app')], docs, test_env(env, os.path.join(tmp, 'app')), 600,   # sm-release-test-sandbox
+                                hide=[mirror, os.environ.get('TV_MIRROR', ''), os.environ.get('SITE_ROOT', '')] if sandbox.wanted() else [], keep=(tmp,))
                 return chain_read(p.returncode, p.stdout), p.stdout or p.stderr
             finally:
                 shutil.rmtree(tmp, ignore_errors=True)
@@ -614,6 +628,10 @@ def chain_compare(zpath, mirror, pipeline, e2e, docs=DOCS):
             elif mine['failed']:
                 res['say'].append('The chain test fails the same %d check(s) on the live copy without this zip (not this zip\'s): %s' % (len(mine['failed']), '; '.join(mine['failed'])[:400]))
             return res
+        except sandbox.SandboxUnavailable as e:   # sm-release-test-sandbox: TV_TEST_SANDBOX=require fails closed, never runs open
+            return dict(res, ok=False, why='it touches the pipeline and the end-to-end chain test was not run: it could not be sandboxed (%s)' % e)
+        except subprocess.TimeoutExpired:
+            return dict(res, ok=False, why='it touches the pipeline and the end-to-end chain test timed out after 600 s')
         except (OSError, ValueError) as e:   # no php, or a test database file that names another host
             return dict(res, ok=None, why=cannot + str(e)[:200])
 
@@ -628,7 +646,7 @@ def no_database(env):
 # ------------------------------------------------------------------ one refused test, run again by a session (#2397, plan change 5)
 
 RERUN_TEST = re.compile(r'tools/[\w-]+-tests/(?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:php|py|mjs|cjs)', re.A)
-SAME_AS_MAIN = ('donewhen.py', 'layover.py', 'testdb.py')
+SAME_AS_MAIN = ('donewhen.py', 'layover.py', 'testdb.py', 'sandbox.py')
 NEW_CHECK = 'New failing check: '   # the record's own words
 GONE = {'missing': 'Missing with this zip: ', 'skipped': 'Skipped with this zip: '}   # #2423: refusal_reasons.py's HOW holds the same words
 COULD_NOT = 'could not run here'
