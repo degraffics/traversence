@@ -1,0 +1,50 @@
+{
+ "ticket": 407,
+ "release": "sm-move-fail-no-ticket-407",
+ "checked_against": "degraffics/traverse-3way-sync main b7c1b7f (Sync: 2027-01-01 18:48 UTC), with release #972 live (its SupportRun.php sha 074f5d18… equals the mirror's)",
+ "path": [
+  {"kind": "manifest", "name": "dashboard/support"},
+  {"kind": "library", "name": "app/lib/SupportRun.php:fromGit"},
+  {"kind": "library", "name": "app/lib/SupportRun.php:alertMove"},
+  {"kind": "library", "name": "app/lib/SupportQueue.php:line"},
+  {"kind": "library", "name": "app/lib/ControlAlarms.php:raise"},
+  {"kind": "render", "name": "app/ui/faq/180-work-queue/0188-support-move-not-applied-own-ticket.md"},
+  {"kind": "table", "name": "support_thread"},
+  {"kind": "table", "name": "control_alarms"}
+ ],
+ "data": [
+  {"kind": "table", "name": "support_thread", "access": "write", "where": "live-code"},
+  {"kind": "table", "name": "control_alarms", "access": "write", "where": "live-code"},
+  {"kind": "table", "name": "support_tickets", "access": "read", "where": "live-code"}
+ ],
+ "data_note": "No new table or column. alertMove stops calling SupportIntake::receive('system', support-move-<md5>), so it writes no support_tickets row; it reads control_alarms (open 'support:move:%' alarms naming the ticket) before raising the same live alarm.",
+ "reuse": [
+  "app/lib/SupportRun.php:alertMove",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:outWords",
+  "app/lib/ControlAlarms.php:raise",
+  "app/lib/ControlAlarms.php:ensure"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support list after a refused support move",
+   "expected": "no new 'A support move was not applied' ticket in Incoming; the move's own ticket thread shows 'Alert: support move N (task #…) was not applied: … Question to Project Manager: …'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket's thread",
+   "expected": "the same Alert line, whole, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {"module": "dashboard", "aos_workspace": 1, "quote": "Real-time operational task queues, urgent platform alerts"}
+}
