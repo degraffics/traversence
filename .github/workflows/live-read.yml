@@ -56,9 +56,13 @@ on:
 permissions:
   contents: read
 
-# #2067 r5: a verify's own read runs in its call's group, so two verifies never cancel each other's pending read; by hand, one at a time
+# #2067 r5: a verify's own read runs in its call's group, so two verifies never cancel each other's pending read (the one shared group).
+# sm-liveread-concurrency (move 3533, the CTO's ruling): a read started by hand (support, rows, site-share, queue, meta, every kind; all
+# read-only, pressing nothing) runs in its own run's group, live-read-<run id>, so a second by-hand read runs beside it instead of
+# cancelling the pending one (12:49-12:52 UTC, 2027-01-01). Nothing else here must run one at a time. Tested by
+# tools/workflow-tests/test_live_read_concurrency.py.
 concurrency:
-  group: ${{ inputs.call != '' && format('live-read-{0}', inputs.call) || 'live-read' }}
+  group: ${{ inputs.call != '' && format('live-read-{0}', inputs.call) || format('live-read-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
