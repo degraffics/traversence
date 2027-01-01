@@ -42619,6 +42619,23 @@
    "run": "53121091703",
    "evidence": "Actions run 53121091703 started (call st-2659-270101094441)",
    "session": "st-2659-270101094441"
+  },
+  {
+   "n": 3203,
+   "task": 2646,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Checked tools/batch/release_job.py: job() only wraps the given prompt and files, and its system prompt (line 29) tells the model to answer one line 'CANNOT: <why>' when the packet is not enough. Task #1774 and #2428 found the cause: both batch answers were that CANNOT because the job packet was for release 6 (Create ticket for staff, support files) while task #1484 is the crawler hub-assignment fix. The resend repeated the same packet. So no files or tests change. The fix is to re-run task #1484 on TRV-20261225-00124 with a packet built from that ticket's own request and the crawler hub-assignment files, not a resend of rel-st1484's packet. That run's result (a release or a recorded CANNOT) meets the Done-when.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1484 of TRV-20261225-00124 (the crawler assigns only Open hubs) with a build-job packet built from that ticket own request and the crawler hub-assignment files; do not resend the rel-st1484 packet. Record the release or the CANNOT on this ticket.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2646-270101094412"
   }
  ]
 }
