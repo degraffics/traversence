@@ -34467,6 +34467,21 @@
    "evidence": "Move 2573's No-go fixed on PR #3130, head ac53ef4e5fe496d89a52cb63c8b4924cc203736a. tools/page-audit/test-db-lock.sh now runs in the send job and the sandbox check job. It replaces the setup's MariaDB with one that reaches no network: its own netns with no interface up, plus --skip-networking. It has an empty root-owned plugin_dir, an empty secure_file_priv and no local-infile, and runs as its own OS user. tv gets object privileges on every database name except mysql (320 LIKE patterns) and no global privilege. Root is locked, so there is no root over TCP or the socket. The lock checks each setting before it exits 0. Under require, sandbox.py relays only to that socket, as the runner, and relays none when it isn't up. From inside the sandbox these all fail: INSTALL SONAME/PLUGIN (federatedx, federated, connect), FEDERATED and CONNECT tables, OUTFILE/DUMPFILE, LOAD DATA [LOCAL], mysql.plugin/proc/global_priv writes, SET GLOBAL, CHANGE MASTER, CREATE USER, GRANT, SHUTDOWN and root login. LOAD_FILE returns NULL. A test's own database, table and routine still work. The server's namespace has lo only and no route. test_named_test_sandbox 15 OK with none skipped on ubuntu-latest and ubuntu-26.04 (MariaDB 10.11.20 own build, mode sudo). Locally 15 OK as root, as non-root with sudo, and in userns mode (apt 10.11.14). Local-only tests that sign in as root or SET GLOBAL (market-tests write-order*.php) now fail there: they fail closed.",
    "key": "sm-release-test-sandbox",
    "at": "2027-01-01T06:34:29Z"
+  },
+  {
+   "n": 2605,
+   "event": "record",
+   "kind": "result",
+   "note": "Privacy & 0066 Guard No-go (move 2596) fixed: a stored point is kept only when Nations::at says it is off every nation's land with nation_shapes loaded; else live's write. Test (f) flipped, (g) added for shapes not loaded; recrawl-point.php 16/16 (live 12/16), variants-db 99/99, variants 90/90. FAQ 2270 gains the nation's-land exception (words changed). New zip sha 78f5912ac0168e7fd2a47c44a7f1eec2291032f2ad8ecb8bffed00fb1880f9f3; FAQ 2270 claimed; zip check clean; preflight passed. Needed: gates on the new sha.",
+   "role": "Builder",
+   "session": "session_01CXLi5ipKeF1k45JH4zjsqe",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3132"
+   ],
+   "evidence": "Privacy & 0066 Guard No-go (move 2596) fixed: a stored point is kept only when Nations::at says it is off every nation's land with nation_shapes loaded; else live's write. Test (f) flipped, (g) added for shapes not loaded; recrawl-point.php 16/16 (live 12/16), variants-db 99/99, variants 90/90. FAQ 2270 gains the nation's-land exception (words changed). New zip sha 78f5912ac0168e7fd2a47c44a7f1eec2291032f2ad8ecb8bffed00fb1880f9f3; FAQ 2270 claimed; zip check clean; preflight passed. Needed: gates on the new sha.",
+   "key": "sm-recrawl-zip-overwrite",
+   "context_k": 125,
+   "at": "2027-01-01T06:35:29Z"
   }
  ]
 }
