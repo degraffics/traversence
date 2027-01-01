@@ -31,6 +31,7 @@ $t2 = $S::addTask($pdo, $id, 'Build the fix in one release, and make its test pa
 $t3 = $S::addTask($pdo, $id, 'An earlier hand-off', 'plan', 'Project Manager', 'Code');
 $pdo->prepare("UPDATE support_tasks SET status = 'Withdrawn' WHERE id = ?")->execute([$t3]);
 $pdo->prepare("UPDATE support_tasks SET status = 'Running' WHERE id = ?")->execute([$t2]);
+$pdo->exec("DELETE FROM support_tasks WHERE action = 'decide' AND task LIKE 'Decide the stopped task #%'");   // sm-stopped-question-runner: the tasks above stop here only because no runner is set in this test; their decide tasks' rows are not what it draws
 $t = $S::ticket($pdo, $id); $h = tv_support_ticket_page($pdo, $t); $one = $S::standing($pdo, $t, '');
 $ok('C4: the heading is the short title, the first sentence, in sentence case; the Subject stays the record', strpos($h, '<h1 id="st-h1">Releases with a migration are never marked live</h1>') !== false && strpos($h, 'ReleaseWatch::markDelivery returns early') !== false);
 $ok('C4: the phone shows the same title above the number (#2563: with its pencil and the title\'s form between)', preg_match('~<div class="st-mtt" role="heading" aria-level="1">Releases with a migration are never marked live</div>(<button [^>]*data-st="ttledit"[^>]*>.*?</button></div><div class="st-rf st-ttf"[^>]*>.*?</div></div>)?<div class="st-mh">~s', $h) === 1);

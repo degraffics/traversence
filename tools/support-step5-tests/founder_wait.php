@@ -15,6 +15,7 @@ $pdo = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'root', getenv('MYSQL_TEST_PAS
 if (!method_exists($S, 'founderWait')) { echo "FAIL a wait on Jason never passes the turn: SupportQueue::founderWait is missing\n"; exit(1); }
 $R::$staging = false; $R::$runnerState = fn (string $f): ?string => 'active';
 $sent = []; $R::$sender = function (string $ev, array $p) use (&$sent) { $sent[] = (int) ($p['task'] ?? 0); return ''; };
+if (property_exists('SupportRun', 'capSeam')) SupportRun::$capSeam = 1000;   // sm-stopped-question-runner: the stopped tasks' decide tasks, sent and never started here, would hold the six places; this test is about something else (run_cap.php is the cap's)
 /** Who is signed in: the real Access, given a staff row instead of a session. */
 require_once __DIR__ . '/founder_login.php';   // #2481: the Founder signs in on his own account, found by its id
 $as = function (string $level) use ($pdo) { foreach (['loaded' => true, 'staff' => ($level === 'founder' ? tv_founder_account($pdo, 900001) : []) + ['status' => 'active', 'level' => $level, 'department' => 'svc', 'email' => '', 'role' => $level]] as $k => $v) { $p = new ReflectionProperty('Access', $k); $p->setAccessible(true); $p->setValue(null, $v); } };

@@ -35,6 +35,7 @@ SupportQueue::reset(); $S::ensure($pdo); Releases::ensure($pdo);
 
 $sent = [];
 $R::$sender = function (string $ev, array $p) use (&$sent): string { $sent[] = [$ev, $p]; return ''; };
+if (property_exists('SupportRun', 'capSeam')) SupportRun::$capSeam = 1000;   // sm-stopped-question-runner: the stopped tasks' decide tasks, sent and never started here, would hold the six places; this test is about something else (run_cap.php is the cap's)
 $R::$runnerState = fn (string $file): ?string => 'active';
 SupportQueue::$adrSeam = fn (array $t) => ['answer' => 'open', 'line' => 'nothing set for this', 'by' => 'test', 'src' => []];
 ReleaseWatch::$fake = fn (string $m, string $u, ?array $j = null): array => [500, 'not in this test'];

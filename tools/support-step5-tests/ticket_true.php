@@ -37,6 +37,7 @@ $tw = $S::addTask($pdo, $id, 'Plan the fix (an earlier hand-off)', 'plan', 'Proj
 $ta = $S::addTask($pdo, $id, 'Answer the escalation: read the ticket\'s open question', 'decide', 'CEO', 'the system'); $S::taskDone($pdo, $ta, 'Decided within Tier IV: fix the page to the plan', 'CEO');
 $tr = $S::addTask($pdo, $id, 'Resolve task #' . $tw . ': run it again or withdraw it', 'decide', 'Project Manager', 'the system'); $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW(), evidence = 'withdrawn' WHERE id = $tr");
 $td = $S::addTask($pdo, $id, 'Verify each Done-when item', 'verify', 'Verifier', 'Code'); $S::taskDone($pdo, $td, 'a verify ran', 'Verifier');
+$pdo->exec("DELETE FROM support_tasks WHERE action = 'decide' AND task LIKE 'Decide the stopped task #%'");   // sm-stopped-question-runner: the tasks above stop here only because no runner is set in this test; their decide tasks' rows are not what it draws
 $h = $page($id); file_put_contents("$out/true.html", $shell($h));
 $main = explode('<details class="grp"', explode('id="st-tasks"', $h)[1])[0]; $fold = explode('</details>', explode('id="st-tdone"', $h)[1] ?? '')[0]; $wdf = explode('</details>', explode('id="st-twd"', $h)[1] ?? '')[0];   // #2527 r3b (#2487 B9, t6-running): open tasks as rows, then the Done and Withdrawn folds
 $ok('hand-offs: the open task stays in the list; the done work task is in the Done fold (#2487 t6-running)', substr_count($main, 'class="trow"') === 1 && strpos($main, 'Build r4') !== false && strpos($fold, 'Verify each Done-when item') !== false, $main);

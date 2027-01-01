@@ -1,0 +1,445 @@
+{
+ "ticket": 566,
+ "release": "stop-decide-566",
+ "checked_against": "degraffics/traverse-3way-sync main bcb5cf5 (Sync 2027-01-01 11:32 UTC)",
+ "path": [
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:block"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:handOff"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideStep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:makeDecide"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:escalateStop"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyResult"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:afterDecided"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:runCode"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideCodes"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideAnswerRefusal"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:decideRefusalWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:staffWords"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:watchdog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undoNext"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendSession"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:toBatch"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:derive"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:addTask"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php:tv_support_ticket_page"
+  },
+  {
+   "kind": "file",
+   "name": "app/ui/faq/180-work-queue/0181-support-stopped-task-question-answered.md"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "reuse": [
+  "app/lib/SupportQueue.php:addTask",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportRun.php:makeDecide",
+  "app/lib/SupportRun.php:escalateStop",
+  "app/lib/SupportRun.php:answerOf",
+  "app/lib/SupportRun.php:addedLine",
+  "app/lib/SupportRun.php:decideCite",
+  "app/lib/SupportRun.php:freed",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:undoNext"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:isStopDecide",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:decideOf",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:stopDecideWords",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:stopMoves",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:stopDecideFor",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:wantsStopDecide",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:runsHere",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:standDown",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:stopDecideBacklog",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:movedSince",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the count of support tasks whose words start 'Decide the stopped task' (numbers only, expect pattern on the data API's total)",
+   "expected": "0 before Live (run 53132952939); within an hour of Live it rises to about the ~59 non-Diagnostic No-gos with a question to the Project Manager, less the private, Escalated and already-answered ones, and the No-gos holding 'Question to Project Manager' with no runner fall by the same",
+   "stage": "Verify",
+   "tool": "live-read:rows"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a ticket with a stopped non-Diagnostic task, its Tasks and thread",
+   "expected": "one Project Manager task 'Decide the stopped task: … choose one: …' offering only its stage's moves, Queued in line or sent, and the catch-up's line 'The Project Manager's decision task was made for a stopped task whose question had no runner: the catch-up for stopped tasks. Undo withdraws it.' with its Undo",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "none",
+   "width": 1280,
+   "element": "§13 (q1-q15)",
+   "expected": "132 of 132, and session_door.php 124 of 124",
+   "stage": "Build",
+   "tool": "tools/support-step5-tests/no_dead_ends.php"
+  }
+ ]
+}
