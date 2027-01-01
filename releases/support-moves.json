@@ -43242,6 +43242,33 @@
    "run": "53122341357",
    "evidence": "Actions run 53122341357 started (call st-2444-270101095648)",
    "session": "st-2444-270101095648"
+  },
+  {
+   "n": 3250,
+   "task": 2444,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1992 stopped only on the duplicate check (ADR check was Go: already set, faq.md). Duplicates are now merged into this ticket by the intake rule (#516, TRV-00029/31/32/55/56/58/60/116/120), so the duplicate flag is resolved; #1993 found the cause (input-packing fault: SupportQueue.php/QueueTruth.php dropped from the Batch job's inputs) and #1994 confirmed category/area. Tier I, no Jason question.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1992,
+     "reason": "Its ADR check was Go (already set) and its duplicate flag is resolved by the merges under #516; #1993 and #1994 have done the diagnosis."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the fault is input packing, not design. Re-request the #2334 rolling-batch job split in two (SupportIntake::runRolling part; migration/test part), giving trimmed excerpts (SupportQueue ensure()/open()/status and merged_into columns, QueueTruth::closed, support_tick.php, control_gauge_tasks cleared_at/undone_at) instead of whole files. A plain re-request repeats the failure.",
+     "cite": "task #1993 result; decisions/0184 (support queue); CLAUDE.md R20 Tier I"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-request the #2334 rolling-batch Batch job split in two, with trimmed excerpts of SupportQueue.php, QueueTruth::closed, support_tick.php and control_gauge_tasks cleared_at/undone_at semantics",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2444-270101095648"
   }
  ]
 }
