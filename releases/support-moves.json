@@ -57262,6 +57262,33 @@
    "run": "53179687151",
    "evidence": "Actions run 53179687151 started (call st-3302-270101182035)",
    "session": "st-3302-270101182035"
+  },
+  {
+   "n": 4282,
+   "task": 3298,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet + decisions/0184 \u00a78. Open question: build task #2994 failed twice with the same CANNOT (release job cannot change app/lib/SupportRun.php and tools/page-audit/support_move.py); a rerun repeats it. Machinery ticket TRV-20270101-00178 already open. 0184 \u00a78 (move 22459, 2026-12-26 note) makes a machinery fix the one session work that bypasses the site, and a Builder's own records do not count against the site share. So the build goes to a machinery-fix Builder session, not the batch release job. Done-when is already set; no tier change needed (Tier II decides).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2994 answered: the batch release job cannot edit SupportRun.php or support_move.py, so it is withdrawn; the build is a machinery fix (0184 \u00a78, move 22459), given to a Builder session, tracked with machinery ticket TRV-20270101-00178. Done-when unchanged.",
+     "cite": "decisions/0184-the-support-queue.md \u00a78"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2994,
+     "reason": "Failed twice with the same CANNOT (files outside the release job reach); replaced by a machinery-fix Builder task."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix: make SupportRun::onStarted write the ticket start record once per call id; SiteShare::afterMoves must not flag a call-id start (session_ starts still flagged); support_move.py start becomes a no-op when the site already wrote it; add tests in tools/support-tests (start written once, call-id start unflagged, session_ start still flagged, no-op). Link machinery ticket TRV-20270101-00178.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3298-270101181652"
   }
  ]
 }
