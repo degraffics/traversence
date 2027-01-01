@@ -47574,6 +47574,21 @@
    "verdict": "notpage",
    "sha": "85a604da0cf43f25326aedf122a886c8f4d837e5608c7ddb4cb770271d4fd38a",
    "at": "2027-01-01T13:54:54Z"
+  },
+  {
+   "n": 3562,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Gate tier4 (expedited): Go on the queue-stall fix (#572, PR #3161; zip sha256 85a604da matches). Diffed against the live mirror: SupportRun.php (inFlight and BUILD_PLACE_MIN) and the FAQ; php -l is clean. This is my 3548 exactly. inFlight leaves out a rel-st build job whose call suffix (ymdHis UTC, the same 12 digits lostCalls and lostBuilds read, compared as strings) is older than BUILD_PLACE_MIN, which is LOST_CALL_MIN, 90 minutes. After that it waits at Batch without a place. BatchRun::finish still applies its answer when the batch ends, and its AI reservation (aiHeld) is untouched, so R36 holds. Nothing else changes: not RUN_CAP, the order, or session runs. Once it's live, the six builds (2725, 2732, 2709, 2753, 2748, 2805) stop counting on the next sweep, and queued session tasks start. Follow-up, not blocking: task 2675 is still Running since its done was refused at 09:58. lostCalls should have timed it out after 90 minutes, so make that its own machinery ticket and check it after this is live. Also owed: the 0184 \u00a75 note for 3548, in the docs PR with #571's.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go. Gate tier4 (expedited): Go on the queue-stall fix (#572, PR #3161; zip sha256 85a604da matches). Diffed against the live mirror: SupportRun.php (inFlight and BUILD_PLACE_MIN) and the FAQ; php -l is clean. This is my 3548 exactly. inFlight leaves out a rel-st build job whose call suffix (ymdHis UTC, the same 12 digits lostCalls and lostBuilds read, compared as strings) is older than BUILD_PLACE_MIN, which is LOST_CALL_MIN, 90 minutes. After that it waits at Batch without a place. BatchRun::finish still applies its answer when the batch ends, and its AI reservation (aiHeld) is untouched, so R36 holds. Nothing else changes: not RUN_CAP, the order, or session runs. Once it's live, the six builds (2725, 2732, 2709, 2753, 2748, 2805) stop counting on the next sweep, and queued session tasks start. Follow-up, not blocking: task 2675 is still Running since its done was refused at 09:58. lostCalls should have timed it out after 90 minutes, so make that its own machinery ticket and check it after this is live. Also owed: the 0184 \u00a75 note for 3548, in the docs PR with #571's.",
+   "ticket": 572,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "85a604da0cf43f25326aedf122a886c8f4d837e5608c7ddb4cb770271d4fd38a",
+   "at": "2027-01-01T13:56:48Z"
   }
  ]
 }
