@@ -57903,6 +57903,23 @@
    "verdict": "go",
    "sha": "4ed0207d86220874c33a3a9508fc840afbb4c34f29d9e4ccc758613aa6f80484",
    "at": "2027-01-01T18:37:31Z"
+  },
+  {
+   "n": 4328,
+   "task": 3324,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix, machinery, Tier I; cites #2562 cause, ruling of #3048, decisions/0184). Checked: site/app/lib/SupportRun.php sendBuildJob l.1466-1490: the file loop drops a whole file when total+strlen>150000 (l.1485); SupportQueue.php is 279101 bytes so it can never fit. The no-retry half is ALREADY live: SupportRun l.1520-1524 (BUILD_CANNOT -> buildCannot, 'not re-sent unchanged', sm-incoming-new-family #568), so no change there. CHANGE: app/lib/SupportRun.php, function sendBuildJob (plus a new private static helper SupportRun::excerptFile(string $txt, string $evidenceText, int $budget): string). (1) A file whose size fits the remaining budget is carried whole as now. (2) A file over the budget (or over 100000 bytes alone) is carried as an excerpt: the leading header comment/class line, plus every function whose name appears in the plans' evidence text (matches of Class::method, method( or 'function name'), each with its docblock, found by scanning for 'function <name>' and brace-matching to the end; each excerpt capped at 40000 bytes total, separated by '// ... (omitted) ...' lines, headed '--- live <path> (excerpt: N of M bytes; the functions the plans name) ---'. (3) If no function name matches, carry the first 30000 bytes as an excerpt and say so; the 'not given' line stays only when even that would pass the cap. (4) The prompt's CANNOT line tells the job an excerpt is given and to name the function it needs if short. Order: smaller files first so an excerpt of a big file never starves small named files. TESTS: add tools/support-step5-tests/build_job_excerpt.php (runs: php tools/support-step5-tests/build_job_excerpt.php \"$SITE_APP\"): a ticket whose Done evidence names app/lib/SupportQueue.php and a function in it, with the 279101-byte file: PASS the prompt carries that function's body and the excerpt heading, stays under 150000+slack bytes, does not contain the 'is not given' line for it; PASS a small file is still carried whole; PASS no-match case carries the head excerpt; PASS excerpt helper brace-matching on a function with braces in strings. Re-run existing tools/support-step5-tests/build_job_cannot.php, build_job_retry.php, build_job_finish.php and build-job-retry-test.php: all still PASS. RELEASE: one zip with SupportRun.php, the new test and an FAQ-free note (no visitor-facing change); then re-run task #2510 from TRV-20261219-00005 (its build task) so it gets the excerpt packet.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the fix set in the plan: SupportRun::sendBuildJob carries a file over the 150000-byte cap as an excerpt of the functions the plans name (new SupportRun::excerptFile), with tools/support-step5-tests/build_job_excerpt.php and the existing build_job_* tests re-run",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3324-270101183407"
   }
  ]
 }
