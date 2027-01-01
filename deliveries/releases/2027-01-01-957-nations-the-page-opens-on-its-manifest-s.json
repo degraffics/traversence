@@ -1,0 +1,44 @@
+{
+    "id": 957,
+    "title": "Nations: the page opens on its manifest section (Local > Nations) through Access, not the older Roles path",
+    "why": "Support #548 (sm-nations-page-access, move 3188), from #510's Verify (moves 3182, 3183): website/admin/nations.php gated the whole page on Journeys::staffCan($pdo, $uid, 'content') (Roles::can, the member roles), so the test Executive and the test Founder, who sign in with staff logins, saw 'Staff only'. R14 and decisions/0109: admin access goes through Access::can(). Now viewing is Nations::pageAllowed(): the page's manifest section, app/admin/manifests.php's Local > Nations (Nations::PAGE_SECTION), decided as the admin's router decides a section (Modules::canSection: the staff login's department opens Local, or the section's tool's own rule, local/nations.view: Staff or above in Operations or Content, else what Permissions saved; Executives and the Founder open everything). With no staff login only the tool's rule is asked (Modules::canTool, Access::can), so a member with no staff role is refused: canSection's module check alone reads no staff login as every module (Workspaces::opens(null)). No new permission name. The Undo keeps data.nations (Nations::undoAllowed, unchanged) and its greyed reasons; Save keeps its own permission (the page's publish, Journeys::staffCan 'publish', unchanged in this release). A refusal says why in plain words and the way forward (a staff login, or Staff logins; R26). FAQ 0500 says who opens the page.",
+    "proposals": "",
+    "zip": "nations-page-548.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md": {
+            "sha": "0dc031e34f01c00368c245a90b2324c07fa252da83bf6fef9de5316e6ba7354c",
+            "size": 1099,
+            "live_was": "fa0696c5596acdd15aba170a18d99f9dd141f5559160e97994c1e36e1b5ee555"
+        },
+        "app/lib/Nations.php": {
+            "sha": "a542d41946c04802e1b161b456ab46741f8085dd84826b8b9a5d14e93e5cc31f",
+            "size": 47739,
+            "live_was": "353370378e494e04eae090dd80b08ae39384f7d3b69c7f28a20304a4f13220c1"
+        },
+        "website/admin/nations.php": {
+            "sha": "fb628c42c1b645c1b49d20d302cfc35983ccf2b6a4ca3f30d85d1b14eed26c2c",
+            "size": 22056,
+            "live_was": "536a491964ff11b47c4fbcd3c58cb0b879b314ba78a4855c686413cec23a77dd"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T10:21:20+00:00",
+            "by": 0,
+            "msg": "Uploaded nations-page-548.zip: 3 files."
+        }
+    ]
+}
