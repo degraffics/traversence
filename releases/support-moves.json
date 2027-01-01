@@ -57450,6 +57450,22 @@
     }
    ],
    "session": "st-3295-270101182152"
+  },
+  {
+   "n": 4295,
+   "task": 3308,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #3305 stopped because the fix is in tools/page-audit/release_send.py, a Python tool, and is already in main (PR #3084, e3fed4e3d). The build job returned the same No-go twice for this kind of task (#1695, #2797), and its own No-go says the same packet gets the same answer. Running #3305 again would fail the same way, so it needs the tier owner to withdraw it or reconcile it.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3305 is stale: the fix is Python, already in main (PR #3084, e3fed4e3d) and tested. The build job cannot build it, and a rerun gets the same No-go. The tier owner should withdraw it and move the ticket to Verifying."
+    }
+   ],
+   "session": "st-3308-270101182219"
   }
  ]
 }
