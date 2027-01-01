@@ -134,6 +134,14 @@ the Project Manager with their cites (support moves 327 to 331).
 - *Restart it* sends the ticket back to the status it was in, by code.
 - *Waiting on* stays a column, left blank when it would repeat Assigned.
 
+**Note, 2026-12-31 (support #407, key sm-diagnosing-backlog, move 1655; a suggested change from the CTO's builder, decided at its ADR and Tier 4 gates (Tier IV Go, the CTO, support move 1765); the table above is kept):** code settles what a rule decides in Diagnosing (`app/lib/SupportSettle.php`, release sq-settle-407). The trigger was 339 tickets in Diagnosing at 23:10 UTC (Issue 242, Request 70, Alert 27; move 1664's thread).
+1. *A duplicate machine alert* is merged into the oldest open one (the existing merge, with its Undo): a System ticket whose subject and request match another open System ticket's word for word in the same area, category and visibility, apart from dates and times.
+2. *An alert whose condition has cleared* leaves Diagnosing for Closed by a new code-only event, `closed_cleared` ("Closed: the alert's condition has cleared"). Its reason names the record read. For now there is one condition: "A support task is stuck" (system:stuck-task-N) once task N is no longer No-go, is gone, or its ticket is closed or merged.
+3. *An already-set question* from System, Agent or Audit, where the Diagnostic's ADR check by code answered "set" with sources, is closed as already set (`closed_set`), citing those sources. A Founder's, staff member's or member's question is never closed this way.
+Each move writes "Settled by code" on the thread with an Undo on that line. A close's Undo is the code-only event `settle_undone` (Closed → Diagnosing); a merge's Undo is unmerge. No person or agent can make `closed_cleared` or `settle_undone`, and a ticket with a Running task is never settled. It runs at the Diagnostic task's event and in the clock's catch-up (R38).
+The catch-up reads only the tickets a rule can reach, past a kept cursor that wraps to the top, so tickets that stay never hold back an older one. Each move is one transaction: the ticket's tasks locked and re-read (none Running), the move and its Undo line together (Tier IV, the CTO, support moves 1706 and 1765).
+The Work-queue imports this doesn't reach are settled by §5's note of 2026-12-31 (Tier IV, the CTO, support move 1699), in its own release.
+
 ### 3. Stage checks (replaces 0183 §2's table; its tiers and gates' principle kept)
 
 Each check runs as early as it can; a release receives valid files and only applies them. Each item below is a go/no-go with
