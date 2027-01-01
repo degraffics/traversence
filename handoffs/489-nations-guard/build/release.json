@@ -1,0 +1,20 @@
+{
+  "ticket": 489,
+  "title": "Nations' land: crawler-written points held and shown only at a public place; search hides raw points; a ZIP's middle never clears a pair",
+  "why": "Support #489 (sm-ingest-nations-guard), found by the Privacy & 0066 Guard on #455 (move 2612); R33, decisions/0066. (1) api/ingest.php and IntakeStager wrote a find's raw point on a nation's land, and SearchIndex showed it. Now every crawler write of a listing's point (api/ingest.php's upsert, IntakeStager approve and merge) runs Nations::guardEntity in the same transaction: a machine's point on an unclaimed listing that lies on a nation's land is held in nation_held_points (kept, never deleted) and the listing keeps only Nations::pin's point (one of the nation's public places within half a mile, never its own row) or none. An owner's listing (claimed, verified) and a point a person set (geocode staff, owner, visitor) are left as they are. A hold that fails throws and the write rolls back. SearchIndex::indexListings applies the same rule to what search shows (the stored point is kept), and refresh() walks every listing once under it (1000 a run), counting what it moved and hid in search_index_state (nations_walk1_moved, nations_walk1_hidden): live's affected numbers. (2) ListingIdentity::publicPlace: a party at its ZIP's middle, or with a held nations point, holds the pair whatever point its twin has. CrawlerIngest.php is untouched (held by #455). Live, measured before (live-read, numbers only): 140 nation boundaries loaded, 15,695 listings in search; listings on the land can't be counted by a live read (no boundary test there), so the walk counts them. Not in this release: existing entities' stored raw points are kept as they are (search hides them); pages that read entities' points directly (the listing page's map, if it does) are not checked here: their own ticket.",
+  "high_risk": true,
+  "tier4_roles": [
+    "cto"
+  ],
+  "changes": [
+    {
+      "what": "A business found on a nation's land shows its pin only at one of the nation's public places nearby, or none, in search",
+      "where": "https://traversence.com/faq.php#how-do-tribal-lands-appear"
+    }
+  ],
+  "checks": {
+    "nations-guard-489-db": "tools/identity-tests/nations-guard-489-db.php 28/28 on MariaDB 10.11 with the mirror's sync-app and this zip's app/ laid over: held not deleted, moved onto a public place, none shown when none near, safe twice, a re-crawl's new point held in its place, off the land/owner/person/no point/no boundaries unchanged, the ingest's upsert+guard in one transaction (with and without its own point), a failed hold rolls back; search shows no raw point (never snapped onto its own row), the stored point kept, owner and off-land as stored, the walk done once with its counts; a ZIP's middle beside an own point holds, a held listing holds, two own points off the land still clear. On the live code it stops at the first guard (Nations::guardEntity missing).",
+    "nations-guard-489-paths": "tools/identity-tests/nations-guard-489-paths.py 10/10: api/ingest.php, IntakeStager approveNew and merge call the guard inside their transactions; SearchIndex's points only through Nations::pin; publicPlace's two holds. Fails on the live code.",
+    "variants-db": "tools/identity-tests/variants-db.php: the one test that asserted Guard 2612's hole (a ZIP's middle beside an own point cleared) now asserts held, and fails on live; every other result as live's (the same 6 bench-only failures on live and on the build: SupportIntake's tables aren't in the bench)."
+  }
+}
