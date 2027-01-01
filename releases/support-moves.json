@@ -26406,6 +26406,22 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: The session-alignment hook doesn't check heredocs, pipes into a shell, or ./script runs"
+  },
+  {
+   "n": 1980,
+   "event": "record",
+   "kind": "result",
+   "note": "sq-places-407c built (move 1960 fix B). Part 1, workflow: PR #3117 (support-task.yml's last step, always(), pings /api/queue-pull.php after the run's moves: two tries at most, 429 waited 25 s past the site's 20 s window, else 10 s; counts only in the log); test tools/workflow-tests/test_support_task_ping.py 9/9 (5 fail on main). Part 2, site: handover PR #3119, zip sq-places-407c sha256 8e6bc0920baba5fc7cf784c9a9a4c91cbd160d4f5aaff9a735fcb020c11372ab on Sync 2027-01-01 01:30 UTC: the root cause of 'none new' is size, not a cache flag: support-moves.json is 2.7 MB, over the contents API's 1 MB, so now() got encoding none and fell to raw.githubusercontent.com (~5 min CDN). now() reads it by main's blob sha (checked), kept by sha; tools/docsrepo-tests/now_big.php 13/13 (4/13 on live); zipcheck clean, preflight passed. DB suites record.php and watch.php not run here (no MariaDB). What the system learned: any DocsRepo::now() read of a file past 1 MB was silently the CDN copy; support-moves.json's growth (2.7 MB) will also slow every read: a later split or rotation of the file is a suggestion for the CTO.",
+   "role": "CTO",
+   "session": "session_01CXLi5iCfmg85a7m3YrxdvY",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3117",
+    "https://github.com/degraffics/traversence/pull/3119"
+   ],
+   "evidence": "sq-places-407c built (move 1960 fix B). Part 1, workflow: PR #3117 (support-task.yml's last step, always(), pings /api/queue-pull.php after the run's moves: two tries at most, 429 waited 25 s past the site's 20 s window, else 10 s; counts only in the log); test tools/workflow-tests/test_support_task_ping.py 9/9 (5 fail on main). Part 2, site: handover PR #3119, zip sq-places-407c sha256 8e6bc0920baba5fc7cf784c9a9a4c91cbd160d4f5aaff9a735fcb020c11372ab on Sync 2027-01-01 01:30 UTC: the root cause of 'none new' is size, not a cache flag: support-moves.json is 2.7 MB, over the contents API's 1 MB, so now() got encoding none and fell to raw.githubusercontent.com (~5 min CDN). now() reads it by main's blob sha (checked), kept by sha; tools/docsrepo-tests/now_big.php 13/13 (4/13 on live); zipcheck clean, preflight passed. DB suites record.php and watch.php not run here (no MariaDB). What the system learned: any DocsRepo::now() read of a file past 1 MB was silently the CDN copy; support-moves.json's growth (2.7 MB) will also slow every read: a later split or rotation of the file is a suggestion for the CTO.",
+   "ticket": 407,
+   "context_k": 95,
+   "at": "2027-01-01T02:30:29Z"
   }
  ]
 }
