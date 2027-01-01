@@ -68080,6 +68080,16 @@
    "run": "53217626609",
    "evidence": "Actions run 53217626609 started (call st-3409-270101233945)",
    "session": "st-3409-270101233945"
+  },
+  {
+   "n": 5017,
+   "task": 3708,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not done. The merge must run on the live site (SupportQueue::merge at site/app/lib/SupportQueue.php:1080 against the live ticket database). This job has only the test MariaDB (lv_main, user tv) and no live admin session or credential, so running it here would change only a test database and would not merge the live tickets. I checked tools/page-audit (support_move.py, queue.py, support_live.py): no typed action or tool merges other tickets, and the packet names no tool for it. The action is live-site and the rulings authorizing it (#3693, #3705) are agent rulings marked 'Not Jason's own answer', so R7 (live-site actions only on Jason's call) still applies. Nothing was merged and nothing closed; both Tucson guides stay, unedited.",
+   "actions": [],
+   "session": "st-3708-270101233140"
   }
  ]
 }
