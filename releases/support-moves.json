@@ -36881,6 +36881,22 @@
    "ticket": 489,
    "context_k": 30,
    "at": "2027-01-01T07:41:55Z"
+  },
+  {
+   "n": 2785,
+   "task": 1890,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1381 ran twice; ADR check Go (already set: 0184 \u00a78, machinery-only bypass); duplicate check only a text-similarity list (5 tickets with other statuses/keys in releases/support-numbers.json, none keyed site-share-support-record-start), no proof they are the same finding, so not closing as duplicate. This ticket has its own key and is the live collector of the finding: sessions keep recording a ticket's start by hand (moves 817, 818, 924... 2357) because the site does not record the start itself. Cause found: the site lacks the code that records a ticket's start; fix is a machinery fix per 0184 \u00a78.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: the site does not record a ticket start itself, so sessions do it by hand (0184 \u00a78, move 22459). Next: add the code step / machinery fix; duplicate list unverified, merge from Related tickets if a reviewer confirms."
+    }
+   ],
+   "session": "st-1890-270101073914"
   }
  ]
 }
