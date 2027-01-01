@@ -67125,6 +67125,22 @@
    "run": "53210696141",
    "evidence": "Actions run 53210696141 started (call st-3668-270101223915)",
    "session": "st-3668-270101223915"
+  },
+  {
+   "n": 4946,
+   "task": 3675,
+   "ticket": 644,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3674's No-go: job rel-st3674-270101223303 answered CANNOT; SupportRun.php (345253 B) exceeds the 150000 B cap, and the system does not re-send (same packet, same answer). A rerun would fail again. Release B (PR #3185) carries the fix in a session build; the split is the Tier 4 executive's call.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3674 cannot run in the size-capped job (SupportRun.php 345253 B > 150000 B); a rerun gets the same CANNOT. Escalating to the higher tier; Release B (session build, PR #3185) is the route."
+    }
+   ],
+   "session": "st-3675-270101223528"
   }
  ]
 }
