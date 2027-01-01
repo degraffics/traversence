@@ -1549,16 +1549,19 @@ def open_handovers(gh, cwd=DOCS):
     return out
 
 
-def return_claims(stem, builder='', names=(), cwd=DOCS):
+def return_claims(stem, builder='', names=(), cwd=DOCS, sent=''):
     """#2542: a release Live on the mirror gives its claims back on main at once: every claim naming it as its release, and its builder's
     claims with no release on its files. -> the claims returned ([] when none held), or None when main couldn't be written. Never raises.
     Test: tools/workflow-tests/claims-return-on-live-test.py."""
     import checkout
     mine = {stem, stem + '.zip'}
     names = set(names)
+    at = checkout._when(sent)   # move 3787: a builder's claim taken after the send is for its next work, and stays
 
     def held(c):
-        return c.get('release') in mine or (not c.get('release') and builder and c.get('session') == builder and c.get('path') in names)
+        since = checkout._when(c.get('since'))
+        return c.get('release') in mine or (not c.get('release') and builder and c.get('session') == builder and c.get('path') in names
+                                            and not (at and since and since > at))
 
     if not any(held(c) for c in _claims_at('origin/main', cwd)['claims']):
         return []
@@ -1578,6 +1581,23 @@ def return_claims(stem, builder='', names=(), cwd=DOCS):
     return gone
 
 
+def merged_zip(stem, zsha, cwd=DOCS):
+    """(zip bytes or None, builder session, its commit's time) of a release release-send merged, read from its own commit (sm-wake-nozip, move 2973; move
+    3787): main's inbox loses the zip once the site takes it (within minutes) and main never holds the handover json (put_outputs removes
+    it), so reading those left the builder '' and skipped the Live: #963's and #965's builder claims stayed held. Main's inbox and
+    handover are the fallback (a release sent before its commit said Handover)."""
+    import checkout
+    sha, builder = checkout.release_commit(stem, cwd, zsha)
+    zb = show(sha, INBOX + stem + '.zip', cwd) if sha else None
+    if zb is None:
+        zb = show('origin/main', INBOX + stem + '.zip', cwd)
+    if not builder:
+        builder = str(json.loads(show('origin/main', HANDOVER + stem + '.json', cwd) or b'{}').get('session') or '')
+    t = git('show', '-s', '--format=%ct', sha, cwd=cwd, check=False).strip() if sha else ''
+    sent = datetime.datetime.fromtimestamp(int(t), UTC).strftime('%Y-%m-%dT%H:%M:%SZ') if t.isdigit() else ''
+    return zb, builder, sent
+
+
 def cmd_wake(a, gh=None, cwd=DOCS):
     """Move 23040: each release this workflow merged (the queue's last 6 hours) whose files are now byte-equal on the live mirror is Live:
     recorded on its ticket once, told to its builder on its PR, and told to every release next in line (session_tell.next_in_line) on
@@ -1593,8 +1613,7 @@ def cmd_wake(a, gh=None, cwd=DOCS):
         key = 'release-send live %s' % rel['zsha'][:12]
         done = recorded(key, cwd)
         try:
-            zb = show('origin/main', INBOX + rel['stem'] + '.zip', cwd)
-            builder = str(json.loads(show('origin/main', HANDOVER + rel['stem'] + '.json', cwd) or b'{}').get('session') or '')
+            zb, builder, sent = merged_zip(rel['stem'], rel['zsha'], cwd)
             if zb is None:   # sm-wake-nozip: a merged release whose zip is no longer in the inbox is skipped, never the rest of the list
                 raise ValueError('no inbox zip')
         except (RuntimeError, ValueError):
@@ -1605,14 +1624,14 @@ def cmd_wake(a, gh=None, cwd=DOCS):
             continue
         blobs = session_tell.zip_blobs(zb)
         if done:   # #2542: Live already; a claim still held (a failed push, or taken before this) goes now
-            return_claims(rel['stem'], builder, list(blobs), cwd)
+            return_claims(rel['stem'], builder, list(blobs), cwd, sent)
             continue
         if not session_tell.is_live(blobs, session_tell.mirror_tree(mirror, {session_tell.mirror_path(n) for n in blobs})):
             continue
         if waiting is None:
             waiting = open_handovers(gh, cwd)
         nxt = session_tell.next_in_line(rel['stem'], list(blobs), waiting, _claims_at('origin/main', cwd)['claims'])
-        back = return_claims(rel['stem'], builder, list(blobs), cwd)   # #2542: after next_in_line read them, before the record says Live
+        back = return_claims(rel['stem'], builder, list(blobs), cwd, sent)   # #2542: after next_in_line read them, before the record says Live
         live = '%s.zip (#%s, PR #%d) is live: its %d synced files are byte-equal on the mirror at Sync %s (%s)' % (
             rel['stem'], rel['ticket'], rel['pr'], len(blobs), sync_at, sync_sha)
         told = '; '.join('%s (%s, %s)' % (n['session'] or '?', ('PR #%d' % n['pr']) if n['pr'] else 'no PR yet: its ticket #%s' % n['ticket'],
