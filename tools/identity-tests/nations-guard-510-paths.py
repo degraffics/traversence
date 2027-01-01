@@ -2,7 +2,7 @@
 """#510 (sm-nations-guard-2; R33, decisions/0066), after #489: the release's code paths, read from its files.
 (1) AddBusiness::create guards its ZIP-middle fallback inside the insert's transaction, the hold table made before it;
 (2) Nations::at decodes rings once per shape (a cache keyed by the rings' hash, bounded); guardNow makes the hold table first;
-(3) CrawlerIngest::upsertEntity guards the point it writes itself (Nations::guardNow), after both writes of the point;
+(3) CrawlerIngest::upsertEntity guards the point it writes itself, at both writes of the point (since #537 in pointAndHold's one transaction);
 (4) undoHold from the command line needs the Guard's recorded Go (goMove), as undoSource does;
 (5) the map card: api/locate.php passes 'nation' only with the shown point, and map-view.js's card says the pin was moved to
     the nation's public place, not the street address, when it's there;
@@ -46,8 +46,10 @@ gn = fn(na, 'public static function guardNow', 'private static function web')
 t('(2b) guardNow makes the hold table before its own transaction', 0 <= gn.find('self::holdReady($pdo)') < gn.find('beginTransaction'))
 
 ci = fn(read('app/lib/CrawlerIngest.php'), 'public static function upsertEntity', 'public static function upsertMetadataKey')
-t('(3) upsertEntity: guards the point it wrote (Nations::guardNow) before it returns', "Nations::guardNow($pdo, $entityId, 'crawler:upsertEntity')" in ci and ci.find('guardNow') < ci.rfind("return ['entity_id'"))
-t('(3) … for both writes: the insert and the update of an unclaimed listing', ci.count('$wrotePoint =') == 3 and "$action = 'created'; $wrotePoint" in ci and '$wrotePoint = !$keepPoint' in ci)
+# #537 (sm-nations-guard-3): the guard moved into pointAndHold, one transaction with each write of the point (537-paths checks it)
+pah = fn(read('app/lib/CrawlerIngest.php'), 'private static function pointAndHold', 'public static function upsertMetadataKey')
+t('(3) upsertEntity: guards the point it wrote (Nations::guardEntity in pointAndHold) before it returns', "Nations::guardEntity($pdo, $id, 'crawler:upsertEntity')" in pah and 0 <= ci.find('self::pointAndHold(') < ci.rfind("return ['entity_id'"))
+t('(3) … for both writes: the insert and the update of an unclaimed listing', ci.count('self::pointAndHold(') == 2 and ci.count('$wrotePoint =') == 3 and '$wrotePoint = !$keepPoint' in ci)
 
 uh = fn(na, 'public static function undoHold', 'public static function undoSource')
 us = fn(na, 'public static function undoSource', 'public static function heldList')

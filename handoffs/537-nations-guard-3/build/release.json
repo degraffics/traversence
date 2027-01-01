@@ -1,0 +1,49 @@
+{
+  "ticket": 537,
+  "title": "Nations' land follow-ups after #510: upsertEntity's point and its hold in one transaction; the Undo's Editor picked from accounts; the rollback for incident tickets only",
+  "why": "Support #537 (sm-nations-guard-3, move 3029), from the Privacy & 0066 Guard's advisories on #510 (move 3009 (a), (b), (c)) and the CTO's (3026, 3062); R33, decisions/0066. (1) CrawlerIngest::upsertEntity wrote the listing's point (its insert, or the unclaimed re-crawl's update) and then, after the metadata, guarded it with Nations::guardNow in a second transaction: called outside a transaction, a crash or a failed hold between the two left the raw point on a nation's land stored unheld (search still hid it). Now each write of the point goes through CrawlerIngest::pointAndHold: the write and Nations::guardEntity together, in the caller's transaction when there is one (api/ingest.php, IntakeStager), else in one of its own; any failure rolls the write back and is thrown. No DDL inside it (Nations::holdReady's rule, R&Q 3037): the hold table is made before the transaction opens. No point written: the write alone, as before. (2) /admin/nations.php?held=1's Undo took 'Editor who confirmed it' as free text. It is now a choice of the staff accounts data.nations allows (Nations::confirmers: active staff logins that Access::canAs allows with data.nations's saved rule, else an Editor in Content or above, and the Founder; never a test login, an ended one or an Assistant), each named with its level and staff ID, with who can be picked said under it in plain words (R25); none to pick greys Undo with why and where to set one up (R26). Nations::undoHold records the account (its name, level and staff ID), never a typed name: from a page a typed name or a disallowed account is refused in plain words; from the command line an account number is resolved the same, and a name still needs the Guard's recorded Go (unchanged since #510). (3) The rollback of the check over stored pins is for incident tickets only: the page says so ('For an incident only', the field is 'Incident ticket'), and Nations::undoSource, from a page or endpoint, reads the ticket's category in the support queue before anything is put back (Nations::rollbackTicket: Issue or Alert, SupportQueue::CATEGORIES' incidents); a Request, a Question or a number the queue hasn't got is refused with why and the way forward (use the listing's Undo; open an Issue). From the command line the Guard's recorded Go stays the check. FAQ 0500 says the confirming staff account is recorded.",
+  "high_risk": true,
+  "tier4_roles": [
+    "cto"
+  ],
+  "changes": [
+    {
+      "what": "Local > Nations > Points held on a nation's land: the Editor who confirmed an Undo is picked from the staff accounts allowed to, and recorded; the rollback takes an incident ticket only",
+      "where": "https://traversence.com/admin/nations.php?held=1"
+    },
+    {
+      "what": "How do tribal lands appear?: the staff account that confirmed a pin's return is recorded with it",
+      "where": "https://traversence.com/faq.php#how-do-tribal-lands-appear"
+    }
+  ],
+  "checks": {
+    "nations-guard-537-db": "tools/identity-tests/nations-guard-537-db.php 27/27 on MariaDB (mirror Sync 09:24 UTC 84ac987's sync-app with this zip's app/ over it): (1) upsertEntity outside a transaction on the land writes and holds together; with the hold's write failing, a new listing's insert and a re-crawl's update roll back with it and the error is thrown (on live code the listing is left with its raw point: 2 FAILs); in a caller's transaction it opens none of its own, and the caller's commit or rollback takes both; off the land or with no point, the write alone; (2) confirmers lists only the accounts data.nations allows, labelled with level and staff ID; from a page a typed name or a disallowed account is refused, an allowed one is recorded as the account; from the command line an account number is resolved the same; (3) from a page the rollback is refused for a Request, a Question, an unknown number or no support queue, allowed on an Issue; from the command line the Guard's Go stays the check. On the live code it stops at (1) and (2).",
+    "nations-guard-537-paths": "tools/identity-tests/nations-guard-537-paths.py 18/18 on the zip over the mirror (2/18 on the mirror alone).",
+    "nations-guard-510-db": "37/37 on build and live.",
+    "nations-guard-510-paths": "27/27 on the zip over the mirror ((3) now reads the guard in pointAndHold).",
+    "nations-guard-489-db": "85/85 on build (its page Undo now picks an account; the row records it) and on live.",
+    "nations-guard-489-paths": "46/46 on build and live alike (with #489's migration laid in, as live keeps none).",
+    "recrawl-point": "17/17 on build and live.",
+    "variants-db": "99/0 on build and live; variants 90/0; place-resolver 45/0.",
+    "renders": "handoffs/537-nations-guard-3/renders: the held list with Undo open (the account choice and its words) and greyed, at 1280 and 390, no sideways scroll; Undo pressed with an account (done, the account on the row) and the rollback pressed on a Request ticket (refused with why), at 1280."
+  },
+  "scope": [
+    "app/lib/CrawlerIngest.php",
+    "app/lib/Nations.php",
+    "website/admin/nations.php",
+    "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md"
+  ],
+  "tests": [
+    "tools/identity-tests/nations-guard-537-db.php",
+    "tools/identity-tests/nations-guard-537-paths.py",
+    "tools/identity-tests/nations-guard-510-db.php",
+    "tools/identity-tests/nations-guard-510-paths.py",
+    "tools/identity-tests/nations-guard-489-db.php",
+    "tools/identity-tests/nations-guard-489-paths.py",
+    "tools/crawler-ingest-tests/recrawl-point.php",
+    "tools/identity-tests/variants-db.php"
+  ],
+  "evidence": "nations-guard-537-db 27/27, 537-paths 18/18, 510-db 37/37, 510-paths 27/27, 489-db 85/85, 489-paths 46/46, recrawl-point 17/17, variants-db 99/0, variants 90/0, place-resolver 45/0; php -l clean on every PHP file. Pressed in a rendered page: Undo… (opened), Undo the hold with an account (done), Roll back the check on a Request ticket (refused with why); no browser dialog opened.",
+  "data_reason": "No data migration. New writes only, the same as #510's: a listing's point and its nation hold now commit or roll back together; an Undo records the confirming staff account's name, level and staff ID in nation_held_points.confirmed_by (the column #489 made) instead of a typed name.",
+  "map": "handoffs/537-map.json"
+}
