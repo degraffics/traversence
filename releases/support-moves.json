@@ -67164,6 +67164,22 @@
    "key": "sm-queue-six-tickets",
    "context_k": 40,
    "at": "2027-01-01T22:40:12Z"
+  },
+  {
+   "n": 4949,
+   "task": 3668,
+   "ticket": 369,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the No-go on task #3666: the fix is Python dev tooling (rules_check.py, rules_dialogs.py), already merged to main as PR #3065. The release job has no site file to build, and running it again gets the same answer. Escalating so the ticket's Done-when can be checked against main and the ticket closed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3666 cannot be built as a site release: the fix (tools/page-audit/rules_dialogs.py, rules_check.py) is already merged to main as PR #3065 and no site file changes. A rerun gets the same No-go. Needs a decision to withdraw #3666 and verify the Done-when against main."
+    }
+   ],
+   "session": "st-3668-270101223915"
   }
  ]
 }
