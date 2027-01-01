@@ -35621,6 +35621,19 @@
    "evidence": "CTO tier4 gate done: nations-guard-489 Go, move 2689, on zip 018164b3 (PR #3135), with 4 advisories for follow-up tickets. Nothing of my own changed.",
    "ticket": 489,
    "at": "2027-01-01T07:07:24Z"
+  },
+  {
+   "n": 2691,
+   "event": "new",
+   "key": "sm-nations-guard-2",
+   "subject": "Nations guard follow-ups after #489",
+   "request": "The CTO's four advisories on #489 (move 2689). (1) Put Nations::guardEntity in the point-writing functions themselves (Geocoder, CrawlerIngest; #455 is live, so it's free now), so no caller can skip it. (2) Don't let REPLACE in nation_held_points overwrite a held raw point; keep the first, and add rows for later ones. (3) Cache the decoded rings in Nations::at, for the search walk's performance. (4) Give the walk's rewritten points an Undo (R23). Also the builder's open item: check the pages that read entities.latitude directly. Tests for each. Wait until #489 is live.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Nations guard follow-ups after #489"
   }
  ]
 }
