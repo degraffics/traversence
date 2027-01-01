@@ -38899,6 +38899,22 @@
    "run": "53112491514",
    "evidence": "Actions run 53112491514 started (call st-2501-270101082157)",
    "session": "st-2501-270101082157"
+  },
+  {
+   "n": 2935,
+   "task": 2396,
+   "ticket": 412,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Task #1645 already found the cause: ReleaseJob::parse() treats the model's legitimate one-line CANNOT answer as 'no FILE or RELEASE blocks', and the retry re-sends the same files, so it fails the same way. Tasks #1644 and #2395 gave No-go only because the ADR check cannot tell which decision applies (0184 is named) and because five possible duplicates were flagged; I did not verify those five, so I do not close as a duplicate. The cause is known, so I choose cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1645: ReleaseJob::send/parse has no CANNOT branch, and sendBuildJob does not attach the files a CANNOT names, so the retry repeats the failure."
+    }
+   ],
+   "session": "st-2396-270101082135"
   }
  ]
 }
