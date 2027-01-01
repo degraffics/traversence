@@ -41757,6 +41757,21 @@
     }
    ],
    "session": "st-2617-270101092512"
+  },
+  {
+   "n": 3141,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. No-go on PR #3144 head 00856919. Tests pass (test_guard_required 8/8), but NATIONS_PATHS misses live nations'-land code, so the guard can be skipped. (1) 'app/lib/IntakeStager.php' matches nothing: the live file is app/lib/crawler/IntakeStager.php, and the test asserts the same wrong path. (2) Missing R33/0066 readers on the live mirror: app/lib/HeldNames.php (held sacred names), website/place/landmark.php, website/admin/landmarks.php, website/api/place.php, website/api/crawl/landmarks.php, website/api/ingest.php, app/lib/AddBusiness.php, app/lib/ListingLocation.php. (3) The tribal-land FAQ entries are also in app/ui/faq/030-the-directory-get-local/ (0140, 1590, 2340) and 060-posting-guidelines-and-safety/0020; the prefix 'app/ui/faq/020-' misses them and catches every 020 entry. Fix: correct the paths, add the readers (or derive the list from a grep of Nations::/Landmarks::visible* on the mirror, with a test that fails when a new caller is not listed), and list the FAQ entries by file. Advisory: exec_role puts a role such as 'CTO (0066 guard)' under the Guard.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: No-go. No-go on PR #3144 head 00856919. Tests pass (test_guard_required 8/8), but NATIONS_PATHS misses live nations'-land code, so the guard can be skipped. (1) 'app/lib/IntakeStager.php' matches nothing: the live file is app/lib/crawler/IntakeStager.php, and the test asserts the same wrong path. (2) Missing R33/0066 readers on the live mirror: app/lib/HeldNames.php (held sacred names), website/place/landmark.php, website/admin/landmarks.php, website/api/place.php, website/api/crawl/landmarks.php, website/api/ingest.php, app/lib/AddBusiness.php, app/lib/ListingLocation.php. (3) The tribal-land FAQ entries are also in app/ui/faq/030-the-directory-get-local/ (0140, 1590, 2340) and 060-posting-guidelines-and-safety/0020; the prefix 'app/ui/faq/020-' misses them and catches every 020 entry. Fix: correct the paths, add the readers (or derive the list from a grep of Nations::/Landmarks::visible* on the mirror, with a test that fails when a new caller is not listed), and list the FAQ entries by file. Advisory: exec_role puts a role such as 'CTO (0066 guard)' under the Guard.",
+   "key": "sm-guard-required",
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "00856919aa56870dbeecd77d8febd4b77a2b154f",
+   "at": "2027-01-01T09:29:51Z"
   }
  ]
 }
