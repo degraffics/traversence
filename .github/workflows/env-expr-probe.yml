@@ -1,0 +1,13 @@
+name: Probe (throwaway, sm-main-writer-apps #562) — an environment expression that evaluates to '' means no environment
+on:
+  push:
+    branches: [claude/env-expr-probe-562]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}
+    steps:
+      - run: echo "ran with no environment; app id var is '${{ vars.RECORDS_WRITER_APP_ID }}'"
