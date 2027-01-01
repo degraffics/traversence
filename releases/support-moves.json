@@ -34349,6 +34349,19 @@
    "verdict": "nogo",
    "sha": "3f9b5f86fd9f5f6b0be712764ae374d07b3ff3447d97fec8527b3af24a24835a",
    "at": "2027-01-01T06:31:14Z"
+  },
+  {
+   "n": 2597,
+   "event": "new",
+   "key": "sm-hook-subst-false",
+   "subject": "Session hook refuses a command substitution as if it were a script run",
+   "request": "Found by Release & QA (move 2596): since #3120, tools/session-hooks/align.py refuses F=$(cd $S/x && find \u2026) as a script run. A $( \u2026 ) command substitution is not running a file. Check its inner commands like any other segment (which #3121 unwrapping already supports), and don't refuse it as an unreadable script. Add a test: that form passes when its inner commands are allowed and is refused when they aren't, e.g. $(git push origin main).",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: Session hook refuses a command substitution as if it were a script run"
   }
  ]
 }
