@@ -33971,6 +33971,22 @@
    "run": "53099597240",
    "evidence": "Actions run 53099597240 started (call st-1804-270101061809)",
    "session": "st-1804-270101061809"
+  },
+  {
+   "n": 2571,
+   "task": 1872,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Task #820's two lines: the ADR check is only open (0184 is the queue's own decision; it sets no rule on this failure), and the duplicate check lists five tickets by similarity alone, none verified as the same fault, so I can't cite one to close. Task #821 already found the cause: both batch answers for #819 were end_turn 'CANNOT' replies because the job packet omitted tools/release-gate-tests/test_markdelivery_migration.php; the lane counted that as no release and re-sent it with the same result. Fix: re-run #819 with that test file in the job's files; no site file changes.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #819 failed twice because its job packet lacked tools/release-gate-tests/test_markdelivery_migration.php, so the model answered CANNOT (task #821 result). Re-run #819 with that file listed in its files."
+    }
+   ],
+   "session": "st-1872-270101061811"
   }
  ]
 }
