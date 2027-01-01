@@ -1,0 +1,26 @@
+{
+ "id": "20270101T174408Z-92be71",
+ "session": "session_01CXLi5iB4Hyo1KrvdccnX5j",
+ "at": "2027-01-01T17:44:08Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "--key",
+  "sm-incoming-new-family",
+  "end",
+  "--note",
+  "PR #3179 was merged by release-send; head 5ebbad1b is in main. The zip went to releases/inbox for staging. What the system learned: (1) a CANNOT from the build job is a hand-off, not a machinery failure; the stop rule's retry on it only repeats the answer (tested in build_job_cannot.php). (2) live-read runs started in parallel trip the test Executive's sign-in lockout, so run them one at a time. (3) a test run on a symlinked app dir writes into the mirror (cp -r copies the link); copy it with cp -rL, or copy the folder itself. Left for the PM: close the roughly 50 open build-job-st tickets already in Incoming. This release ends once it is Live and byte-checked.",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5iB4Hyo1KrvdccnX5j",
+  "--context",
+  "145",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3179"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5iB4Hyo1KrvdccnX5j"
+ },
+ "msg": "Support move: end record (session_01CXLi5iB4Hyo1KrvdccnX5j)"
+}
