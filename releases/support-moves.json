@@ -24291,6 +24291,16 @@
    "evidence": "Prior Ruling Check: no ADR or ruling forbids this wording change. decisions/0184 is the only decision naming release-send and it sets no wait-message text; the only rulings on the ticket are agent rulings (not Jason's) and say Tier I stays. Fix is in main: e3fed4e3d is an ancestor of HEAD. tools/page-audit/release_send.py:344 no_record_on() says 'no <gate> record on this zip's sha (...) yet; records on other shas ... do not count' and names no other zip's move. The 'latest record is No-go (move N)' text remains only at lines 367 and 417, for a record that is on this zip's sha (on_zip guard), so it is a true block. Ran python3 tools/workflow-tests/gates_test.py: Ran 21 tests, OK, including test_no_record_on_this_zip_names_no_other_zips_move. Plan: no further change. Files: tools/page-audit/release_send.py (no_record_on, gates, tier4_missing). Test: tools/workflow-tests/gates_test.py. Next step is Release & QA on PR #3084, then Verifying. Prior ruling check: pass.",
    "actions": [],
    "session": "st-1680-270101003416"
+  },
+  {
+   "n": 1819,
+   "task": 1679,
+   "ticket": 8,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Layout half: Playwright (Chromium) on design/support-queue-mockup.html measured now: scrollWidth 1280 at viewport 1280 and 390 at viewport 390, so no sideways scroll at either width. Approval half: Rulings holds no entry starting with \"[Jason's own\"; every entry is marked \"[Not Jason's own answer: never his approval]\". The 'Approve both' quotes in handoffs/support-step4-mockup.md and agent/CEO/PM rulings are typed text and approve nothing. The Done-when's 'Jason approves it' is therefore not met. Not a layout fault: needs Jason's own marked approval (Tier V Decision Brief through the CEO, ADR manager check first).",
+   "actions": [],
+   "session": "st-1679-270101003412"
   }
  ]
 }
