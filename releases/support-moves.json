@@ -26780,6 +26780,23 @@
    "run": "53076601568",
    "evidence": "Actions run 53076601568 started (call st-1257-270101023414)",
    "session": "st-1257-270101023414"
+  },
+  {
+   "n": 2011,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-hook-heredoc-gap, PR #3120 head be3c8ca2 (tools/session-hooks/align.py and its tests). split() records whether a segment's stdin is a pipe and keeps a heredoc's body as commands when the heredoc feeds a shell. words() drops <file and <<< from the arguments. check() reads a shell's stdin: a <<< string is checked as commands, '< file' as a script, and a pipe into a shell is refused. direct_script() reads a command run by its path: a shell or no-shebang script is checked, and a binary (ELF or NUL) or another interpreter's script is passed. tools/rules-tests: OK. My 25-command comparison, origin/main (which has #3118) against this head: all 25 SAME, with the gated tools, claude/ pushes, the PR-open call, read-only curl, heredoc python and loops still passing and main pushes and live POSTs still refused. 23 more probes: now refused, where main allowed them, are 'bash < bad.sh', 'cat bad.sh | bash', 'echo \"git push origin main\" | sh', 'bash <<E \u2026 E' holding a push, a script run by its path (absolute, ./bad.sh after cd, $S/bad.sh) and ./missing.sh. Unchanged and allowed: an ELF (/usr/bin/git), a python script by its path, 'echo | tee', 'git log | head', 'ls | bash -c \"cat\"'. Nothing went from refused to allowed. My advisory 1996 is NOT closed by this PR: 'timeout 30 git push origin main', 'timeout 30 curl -X POST https://traversence.com/api/\u2026' and 'timeout 300 bash bad.sh' still pass, and so does 'xargs \u2026 bash bad.sh', so the ticket stays open for the prefix unwrapping. New advisory, also a gap main already has: split()'s heredoc regex reads a here-string like heredoc syntax. In \"cat <<<'x'\" (newline) \"git push origin main\", '<<<'x'' is taken as a heredoc ending at a line 'x', so the following lines aren't checked (0 on main and on this head). Fix with the prefix work: don't match '<<' when the next character is '<'. Not run: nothing beyond the Python checks (the hook runs in sessions).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3120"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-hook-heredoc-gap, PR #3120 head be3c8ca2 (tools/session-hooks/align.py and its tests). split() records whether a segment's stdin is a pipe and keeps a heredoc's body as commands when the heredoc feeds a shell. words() drops <file and <<< from the arguments. check() reads a shell's stdin: a <<< string is checked as commands, '< file' as a script, and a pipe into a shell is refused. direct_script() reads a command run by its path: a shell or no-shebang script is checked, and a binary (ELF or NUL) or another interpreter's script is passed. tools/rules-tests: OK. My 25-command comparison, origin/main (which has #3118) against this head: all 25 SAME, with the gated tools, claude/ pushes, the PR-open call, read-only curl, heredoc python and loops still passing and main pushes and live POSTs still refused. 23 more probes: now refused, where main allowed them, are 'bash < bad.sh', 'cat bad.sh | bash', 'echo \"git push origin main\" | sh', 'bash <<E \u2026 E' holding a push, a script run by its path (absolute, ./bad.sh after cd, $S/bad.sh) and ./missing.sh. Unchanged and allowed: an ELF (/usr/bin/git), a python script by its path, 'echo | tee', 'git log | head', 'ls | bash -c \"cat\"'. Nothing went from refused to allowed. My advisory 1996 is NOT closed by this PR: 'timeout 30 git push origin main', 'timeout 30 curl -X POST https://traversence.com/api/\u2026' and 'timeout 300 bash bad.sh' still pass, and so does 'xargs \u2026 bash bad.sh', so the ticket stays open for the prefix unwrapping. New advisory, also a gap main already has: split()'s heredoc regex reads a here-string like heredoc syntax. In \"cat <<<'x'\" (newline) \"git push origin main\", '<<<'x'' is taken as a heredoc ending at a line 'x', so the following lines aren't checked (0 on main and on this head). Fix with the prefix work: don't match '<<' when the next character is '<'. Not run: nothing beyond the Python checks (the hook runs in sessions).",
+   "key": "sm-hook-heredoc-gap",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "be3c8ca2f8afa805e75ea70dac1f94495262646b",
+   "at": "2027-01-01T02:36:57Z"
   }
  ]
 }
