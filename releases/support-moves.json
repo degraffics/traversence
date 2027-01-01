@@ -24047,6 +24047,25 @@
    "evidence": "Prior Ruling Check: nothing is removed or replaced, so no --drops and no ADR citation are needed. The change only adds a once-per-head comment (no_ticket_note, session_tell key 'reviewed noticket <head12>') in tools/page-audit/merge_reviewed.py, and it is already in main as PR #3084 (Release & QA Go on head e3fed4e3dbf4). git grep of decisions/ for merge_reviewed finds no ADR that sets the silent skip. The only governing rule is CLAUDE.md R19: a gate-code PR is merged only after an independent Release & QA Go, never on the author's word. The change keeps that rule: it comments and does not merge, so it takes the Done-when's 'one comment saying what to add' branch. The rulings on the thread are agent rulings, marked 'Not Jason's own answer', and approve nothing. The separate start-session refusal fix needs its own ticket, as ruling #1657 says. Plan: no new change. Files: tools/page-audit/merge_reviewed.py (ticket_of, no_ticket_note, run). Test: tools/workflow-tests/test_merge_reviewed_pr.py, re-run just now, prints OK (PR #9 skipped: names no ticket, told once; test_no_ticket_is_told_once_per_head_and_names_what_to_add). Next: Verifying.",
    "actions": [],
    "session": "st-1671-270101001935"
+  },
+  {
+   "n": 1799,
+   "event": "verify_ticket",
+   "ticket": 8,
+   "task": 0,
+   "call": "sv-8-270101002512",
+   "run": "https://github.com/degraffics/traversence/actions/runs/53061918627",
+   "items": [
+    {
+     "n": 1,
+     "item": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it",
+     "verdict": "Unread",
+     "evidence": "design/support-queue-mockup.html renders the queue list and ticket page at 1280 and 390 with no sideways scroll, every field and button the design doc names, and Jason approves it: not read (no selector, quoted words or test in it for the code to read)"
+    }
+   ],
+   "evidence": "item 1 Unread",
+   "session": "support-live-read (workflow run 53061918627)",
+   "by": "the system"
   }
  ]
 }
