@@ -5,7 +5,7 @@
 // the invoice (never the raw error), and the team gets one Work queue ticket per order; with a working copy, the usual words.
 // Runs MarketCheckout, BusinessData, Scope and BizQuotes as built on a copy of <root>'s app/ in which the outside
 // libraries the branch passes through (MarketBiz, KindCheckout, Standing, policies, messages, mail) are stand-ins that
-// record what they're given. MariaDB: makes and drops wo_main and wo_list.
+// record what they're given. MariaDB: makes and drops wo_main and wo_list as tv/tv (wo-db.php).
 declare(strict_types=1);
 $src = rtrim($argv[1] ?? '', '/') . '/app';
 require_once dirname(__DIR__) . '/args_guard.php'; tv_args_guard('php write-order-place.php <root with app/>', ['app' => [$src, 'lib']]);   // ticket 405: refuse an empty or unsafe path before any copy
@@ -20,6 +20,7 @@ $stub = [
      static function entity($p, $e): array { return ["name" => "TEST · shop " . $e]; } }',
   'KindCheckout' => 'final class KindCheckout { const ALONE = []; static function ready($p): bool { return false; } static function buyable($p, $it): array { return [true, ""]; }
      static function seatsLeft(...$a) { return null; }
+     static function locked($p, $e, $fn) { return $fn(); }   // the seat lock (#252) place() now takes first: no second buyer here
      static function prepare($p, $lines, $kx, $b, $g): array { return ["lines" => $lines, "extra" => [], "mode" => "payment", "ships" => false, "balance" => 0, "hold" => false, "house_rules" => ""]; }
      static function getting($kp): string { return "Pick up"; } static function fulfil($p, $o): array { return []; } }',
   'Acceptance' => 'final class Acceptance { static function record(...$a): void {} static function ready($p): bool { return false; } }',
@@ -39,11 +40,9 @@ if (!preg_match('/const PROVIDERS = (\[[^;]*\]);/s', $mp, $m)) { fwrite(STDERR, 
 file_put_contents("$root/app/lib/MarketPay.php", "<?php\nfinal class MarketPay { const PROVIDERS = {$m[1]}; static function env(): string { return 'sandbox'; } }\n");
 
 $n = 0; $bad = 0; $t = function (string $w, bool $ok) use (&$n, &$bad) { $n++; if (!$ok) $bad++; echo ($ok ? '  ok  ' : 'FAIL  ') . $w . "\n"; };
-$sys = new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock', 'root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-foreach (['wo_main', 'wo_list'] as $d) { $sys->exec("DROP DATABASE IF EXISTS $d"); $sys->exec("CREATE DATABASE $d CHARACTER SET utf8mb4"); }
-$sys->exec("CREATE OR REPLACE USER 'wo'@'localhost' IDENTIFIED BY 'wo'"); $sys->exec("GRANT ALL ON wo_main.* TO 'wo'@'localhost'"); $sys->exec("GRANT ALL ON wo_list.* TO 'wo'@'localhost'");
-$sys->exec('SET GLOBAL log_bin_trust_function_creators = 1');
-file_put_contents($base . '/x/.env', "DB_HOST=localhost\nDB_DATABASE=wo_main\nDB_USERNAME=wo\nDB_PASSWORD=wo\nDB_LISTINGS_DATABASE=wo_list\nDB_LISTINGS_USERNAME=wo\nDB_LISTINGS_PASSWORD=wo\n");
+require_once __DIR__ . '/wo-db.php';   // tv/tv over TCP, its own databases: no root, no user made, no SET GLOBAL (support #490)
+[$sys, $env, $listDb] = wo_db();
+file_put_contents($base . '/x/.env', $env);
 require_once "$root/app/lib/Database.php"; require_once "$root/app/lib/Plan.php"; require_once "$root/app/lib/MarketCheckout.php"; require_once "$root/app/lib/BusinessData.php";
 $main = Database::connection();
 $main->exec("CREATE TABLE market_orders (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, token CHAR(32), entity_id INT UNSIGNED, buyer_id INT UNSIGNED, email VARCHAR(190), name VARCHAR(160), order_lines TEXT,
@@ -52,14 +51,14 @@ $main->exec("CREATE TABLE market_orders (id INT UNSIGNED AUTO_INCREMENT PRIMARY 
 $main->exec("CREATE TABLE market_checkout (entity_id INT UNSIGNED PRIMARY KEY, settings TEXT, live TINYINT DEFAULT 1)");
 $main->exec("CREATE TABLE market_cart (user_id INT, entity_id INT)");
 $main->exec("CREATE TABLE market_items (id INT UNSIGNED PRIMARY KEY, stock INT DEFAULT 0, track_stock TINYINT DEFAULT 0, taxable TINYINT DEFAULT 0)");
-register_shutdown_function(function () use ($sys, $base) { foreach (['wo_main', 'wo_list'] as $d) $sys->exec("DROP DATABASE IF EXISTS $d"); $sys->exec("DROP USER IF EXISTS 'wo'@'localhost'"); exec('rm -rf ' . escapeshellarg($base)); });   // also after a fatal
+register_shutdown_function(function () use ($sys, $base) { wo_db_drop($sys); exec('rm -rf ' . escapeshellarg($base)); });   // also after a fatal
 $main->exec("CREATE TABLE users (id INT UNSIGNED PRIMARY KEY, email VARCHAR(190), display_name VARCHAR(160))");
 $main->exec("CREATE TABLE market_gateways (entity_id INT, provider VARCHAR(20), status VARCHAR(20), account_id VARCHAR(80), env VARCHAR(20))");
 $ways = json_encode(['methods' => ['zelle' => ['label' => 'Zelle', 'text' => 'Send it to shop@example.test']], 'hold_days' => 3]);
 $main->prepare('INSERT INTO market_checkout (entity_id, settings, live) VALUES (101, ?, 1), (202, ?, 1)')->execute([$ways, $ways]);
 $main->exec("INSERT INTO users VALUES (9, 'buyer@example.test', 'Test Buyer'), (10, 'not an email', 'Test Bad')");
-BusinessData::ensure(new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=wo_list', 'wo', 'wo', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]));
-$list = new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=wo_list', 'root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+BusinessData::ensure($listDb());
+$list = $listDb();   // the checks read every business's rows on it (no tenant set), as tv, not root
 
 // a working copy: the usual words, its invoice written
 $o = MarketCheckout::place($main, 9, 101, ['item' => 1, 'qty' => 1, 'method' => 'zelle']);
@@ -111,6 +110,6 @@ $tick();
 $t('once its copy is linked, it expires at its hold like any other', (string) $main->query('SELECT status FROM market_orders WHERE id = ' . (int) $o2['id'])->fetchColumn() === 'expired');
 
 echo "\n$n checks, $bad failed\n";
-foreach (['wo_main', 'wo_list'] as $d) $sys->exec("DROP DATABASE IF EXISTS $d");
+wo_db_drop($sys);
 exec('rm -rf ' . escapeshellarg($base));
 exit($bad ? 1 : 0);

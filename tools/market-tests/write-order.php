@@ -2,7 +2,7 @@
 // tools/market-tests/write-order.php <root>: MarketCheckout's copy of a sale in the business's walled data (decisions/0110),
 // on a real MariaDB with the listings realm built by BusinessData::ensure (its tenant function, views and triggers).
 // <root> holds app/ (the live mirror's sync-app with the build laid over it) and ../.env one level up from root's parent's
-// parent, as Database::envPath() reads it. The test makes and drops its own databases (wo_main, wo_list).
+// parent, as Database::envPath() reads it. The test makes and drops its own databases (wo_main, wo_list) as tv/tv (wo-db.php).
 //   1. two orders for two businesses in one request (the tick, the webhook) are both written, each in its own business;
 //   2. after a write the request is ours again (owner 0, no business connection) and @tv_tenant is NULL on that connection;
 //   3. a write that throws midway leaves the scope at 0, the tenant NULL, and the next business still written;
@@ -17,19 +17,17 @@ if (!is_file($app . '/lib/MarketCheckout.php')) { fwrite(STDERR, "usage: write-o
 $n = 0; $bad = 0;
 $t = function (string $what, bool $ok) use (&$n, &$bad) { $n++; if (!$ok) $bad++; echo ($ok ? '  ok  ' : 'FAIL  ') . $what . "\n"; };
 
-$sys = new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock', 'root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-foreach (['wo_main', 'wo_list'] as $d) { $sys->exec("DROP DATABASE IF EXISTS $d"); $sys->exec("CREATE DATABASE $d CHARACTER SET utf8mb4"); }
-$sys->exec("CREATE OR REPLACE USER 'wo'@'localhost' IDENTIFIED BY 'wo'"); $sys->exec("GRANT ALL ON wo_main.* TO 'wo'@'localhost'"); $sys->exec("GRANT ALL ON wo_list.* TO 'wo'@'localhost'");
-$sys->exec('SET GLOBAL log_bin_trust_function_creators = 1');
-file_put_contents(dirname($root, 2) . '/.env', "DB_HOST=localhost\nDB_DATABASE=wo_main\nDB_USERNAME=wo\nDB_PASSWORD=wo\nDB_LISTINGS_DATABASE=wo_list\nDB_LISTINGS_USERNAME=wo\nDB_LISTINGS_PASSWORD=wo\n");
+require_once __DIR__ . '/wo-db.php';   // tv/tv over TCP, its own databases: no root, no user made, no SET GLOBAL (support #490)
+[$sys, $env, $listDb] = wo_db();
+file_put_contents(dirname($root, 2) . '/.env', $env);
 
 require_once $app . '/lib/Database.php';
 foreach (['Scope', 'BusinessData', 'BizQuotes', 'MarketCheckout'] as $c) require_once $app . '/lib/' . $c . '.php';
 $main = Database::connection();
 $main->exec("CREATE TABLE market_orders (id INT UNSIGNED PRIMARY KEY, entity_id INT UNSIGNED, biz_quote_id INT UNSIGNED DEFAULT NULL, note TEXT NOT NULL DEFAULT '')");
-register_shutdown_function(function () use ($sys) { foreach (['wo_main', 'wo_list'] as $d) $sys->exec("DROP DATABASE IF EXISTS $d"); $sys->exec("DROP USER IF EXISTS 'wo'@'localhost'"); });   // also after a fatal
+register_shutdown_function(fn () => wo_db_drop($sys));   // also after a fatal
 $main->exec("CREATE TABLE market_checkout (entity_id INT UNSIGNED PRIMARY KEY, settings TEXT, live TINYINT DEFAULT 1)");
-$list = new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=wo_list', 'wo', 'wo', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$list = $listDb();
 BusinessData::ensure($list);
 
 $order = function (int $id, int $e, string $email = 'buyer@example.test') use ($main) {
@@ -97,5 +95,5 @@ $t('7. a failed link after the copy is written doesn\'t throw', $why === '' && $
 $t('7. it raises one ticket to link it', (int) $main->query("SELECT COUNT(*) FROM control_gauge_tasks WHERE what LIKE 'Marketplace order #11: link it to its invoice%'")->fetchColumn() === 1);
 
 echo "\n$n checks, $bad failed\n";
-foreach (['wo_main', 'wo_list'] as $d) $sys->exec("DROP DATABASE IF EXISTS $d");
+wo_db_drop($sys);
 exit($bad ? 1 : 0);
