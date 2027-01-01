@@ -24792,6 +24792,19 @@
     }
    ],
    "session": "st-1696-270101005141"
+  },
+  {
+   "n": 1855,
+   "event": "new",
+   "key": "sm-htaccess-404-rule",
+   "subject": "The live .htaccess has lost its 404 page rule",
+   "request": "Found by the sm-dirslash-hop builder (moves 1846, 1851, 1852), and confirmed: a missing page on traversence.com returns Apache's plain 404. Rule 7 (the site's own 404 page, decisions/0112) is in the 2026-10-23 .htaccess backup but missing from both canonical and live, so visitors reach a dead end (R26). Restore rule 7 in the same staged .htaccess as sm-dirslash-hop, so there is one promotion, with a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: The live .htaccess has lost its 404 page rule"
   }
  ]
 }
