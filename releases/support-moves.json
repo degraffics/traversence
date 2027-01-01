@@ -56142,6 +56142,26 @@
    "run": "53175839593",
    "evidence": "Actions run 53175839593 started (call st-2999-270101174908)",
    "session": "st-2999-270101174908"
+  },
+  {
+   "n": 4198,
+   "task": 2998,
+   "ticket": 521,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and research/ai-results/site-build-rel-st2455-270101080106/rel-st2455-270101080106.md: the build job refused correctly, not a fault. Task #2455 (TRV-20261230-00054) names Python machinery (support_move.py add_record, release_send.py cmd_land) and a Python test; the site's release job writes PHP site files only and runs php tests, so it can never build it. Duplicate check listed 5 earlier tickets with the same failure kind. ADR check is open only because 0184 says tasks are run by code; nothing new is decided.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a job fault: the Batch release job builds PHP site files only. Machinery changes (tools/page-audit/*.py and Python tests) are built by a session as an expedited machinery fix (CLAUDE.md R0, 0184 section 8), not re-run through ReleaseJob. Re-running #2455 there would fail the same way.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); tools/batch/release_job.py output format"
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): TRV-20261230-00054 task #2455 needs a machinery session, not the site build job. Route it to the session manager as an expedited machinery fix. Its Python files and test are outside the release job, so a third run would fail. This ticket is a duplicate of the same failure kind as TRV-20261225-00139 and related tickets; close it once #2455 is routed."
+    }
+   ],
+   "session": "st-2998-270101174507"
   }
  ]
 }
