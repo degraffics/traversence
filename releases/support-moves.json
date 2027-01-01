@@ -58850,6 +58850,27 @@
    "run": "53185057827",
    "evidence": "Actions run 53185057827 started (call st-3372-270101190443)",
    "session": "st-3372-270101190443"
+  },
+  {
+   "n": 4396,
+   "task": 2596,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the build job for #2589 (TRV-20261225-00047) could not be given app/lib/GaugeTasks.php. SupportRun::sendBuildJob (app/lib/SupportRun.php ~L1546) skips any named file once the files total would pass 150000 bytes, and GaugeTasks.php is 171542 bytes on the mirror. The job therefore got the line '(app/lib/GaugeTasks.php is not given: the job is at its size limit)' and answered CANNOT, twice (the retry hits the same limit). A whole-file answer is also impossible by design: release_job/buildSystem require the WHOLE file after the change, and 171KB is about 45k tokens, over the job's 32000 max_tokens. The packet for this diagnose task also carried only ~30KB of the file (packet size limit), so it is the same limit, not a fault in the job's prompt. The underlying bug is real and still in main: GaugeTasks::supportClosed (app/lib/GaugeTasks.php L1800-1802) does require_once SupportRun.php and calls SupportRun::onWork without requiring SupportQueue.php (grep of SupportQueue in that file finds none), so it throws Class SupportQueue not found. Next: a machinery fix by a session (R0 machinery exception), not another batch retry.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Machinery fix: add require_once __DIR__.\"/SupportQueue.php\" before SupportRun::onWork in GaugeTasks::supportClosed (app/lib/GaugeTasks.php ~L1801), with a test that closes a Work ticket and reaches onWork; send through send.py (too big for the Batch build job: file 171KB > 150000-byte limit in SupportRun::sendBuildJob and > 32000 max_tokens).",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    },
+    {
+     "type": "reply",
+     "body": "Diagnosed (task #2596): build jobs cannot carry or rewrite files over 150000 bytes (GaugeTasks.php is 171542), so #2589 fails by design with CANNOT. A session does the one-line fix; a follow-up is to make sendBuildJob refuse or route oversized files to a session at once instead of failing twice."
+    }
+   ],
+   "session": "st-2596-270101190124"
   }
  ]
 }
