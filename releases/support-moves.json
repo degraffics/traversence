@@ -66220,6 +66220,28 @@
    "run": "53205219838",
    "evidence": "Actions run 53205219838 started (call st-3642-270101215245)",
    "session": "st-3642-270101215245"
+  },
+  {
+   "n": 4879,
+   "task": 3597,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #3513's release job answered CANNOT because app/lib/SupportRun.php (345253 bytes) is itself over the 150000-byte cap; a re-run gets the same answer (same packet). Only fix is the excerpt change to SupportRun::sendBuildJob, which the size-capped job can never be given the file for. CLAUDE.md R0 (0184 \u00a78): machinery fixes are the one work a session may do off the site's job lane. Tier III, decided here; nothing goes to Jason. tools/support-step5-tests/build_job_excerpt.php does not exist yet (not_found), so it is part of the fix.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (Tier III, CEO): #3513 is not re-run as a release job, since the file it must edit exceeds the cap. An expedited machinery fix by a session is authorized: in app/lib/SupportRun.php add SupportRun::excerptFile and make sendBuildJob carry any file over 150000 bytes as an excerpt of the functions the plans name (header says excerpt, never dropped whole; a CANNOT still not re-sent unchanged); add tools/support-step5-tests/build_job_excerpt.php (PASS) and keep build_job_cannot, build_job_finish, build_job_retry passing; release through send.py. Then re-run #2510 from TRV-20261219-00005.",
+     "cite": "CLAUDE.md R0 (0184 \u00a78: machinery fixes may bypass site functions); ticket Done-when"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (0184 \u00a78): edit app/lib/SupportRun.php directly to add SupportRun::excerptFile and make sendBuildJob carry any file over 150000 bytes as an excerpt (header says excerpt, never dropped whole); add tools/support-step5-tests/build_job_excerpt.php and run it plus build_job_cannot, build_job_finish, build_job_retry (cite PASS lines); release through send.py; then re-run task #2510 from TRV-20261219-00005.",
+     "action": "build",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3597-270101214913"
   }
  ]
 }
