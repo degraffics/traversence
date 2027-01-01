@@ -51532,6 +51532,29 @@
    "run": "53162494904",
    "evidence": "Actions run 53162494904 started (call st-3051-270101155940)",
    "session": "st-3051-270101155940"
+  },
+  {
+   "n": 3854,
+   "task": 3051,
+   "ticket": 461,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (data fix, no code change): cause is in the packet: move 2525 (task #1800 on TRV-20261225-00133) sent 2 typed actions; SupportRun::DECIDE_SHAPE allows one at most for a decide task (rule tested in tools/support-step5-tests/no_dead_ends.php). The guard is correct, so no file or function changes and no new test. Fix: (1) re-record task #1800 on TRV-20261225-00133 with python3 tools/page-audit/support_move.py result 1800 --ticket <TRV-20261225-00133's id> with one typed action; (2) merge this ticket into, or close it against, its duplicates (TRV-20261225-00137, 20261226-00099/00100, 20270101-00026/00027) as Diagnostic run 3 lists them. Proof: the re-recorded move is Applied on the thread, and this ticket shows merged or closed.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-record task #1800 on TRV-20261225-00133 with one typed action and confirm it is applied",
+     "action": "resolve",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Merge this ticket into, or close it against, its duplicates (TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100, TRV-20270101-00026, TRV-20270101-00027), citing the shared cause",
+     "action": "resolve",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3051-270101155940"
   }
  ]
 }
