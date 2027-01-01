@@ -31898,6 +31898,23 @@
     }
    ],
    "session": "st-1935-270101051419"
+  },
+  {
+   "n": 2409,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for zip-centre-point r2 (zip 11bcd91d verified = PR #3125 head b905a728), on live mirror 9fdb91c, whose ListingIdentity.php is unchanged since my 2398. The Guard's 2390 and my 2398 are answered. publicPlace now reads every point against Nations::at first, a ZIP's middle included, and returns true (held) on any hit. Only then does it set ZIP middles aside, returning true when no point of its own is left. So a ZIP centre on a nation's land holds the pair even when its twin's own point is off the land. Nothing that was held before is cleared now: the early return for no points, the read-against-the-shapes-first and the catch (a failed zip_coordinates read) all return true, and a ZIP middle can only remove a clearance, never add one. The probe of the Guard's exact case, variants-db with a fresh bench: 'Kykotsmovi Trading' at 86039's middle (35.85, -110.45, inside the Hopi test shape) with a twin at its own point off every land (35.60, -110.45). On this zip publicPlace is true and recheckTick gives merged 0, queued 1, both shown. On 2176ded5 both checks FAIL: it was cleared and merged 1. Totals: this zip 99 passed, 0 failed (zipcentre 12/12, nozip 1/1); 2176ded5 98/1; live 97/2. variants.php 90/0. load()'s nulling of a ZIP centre (for relate's nearness) is unchanged, and the containment check reads the stored points itself. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5gv5bmxqRcsPX2tdmS), with main's claims: clean. map_check Go. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3125"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for zip-centre-point r2 (zip 11bcd91d verified = PR #3125 head b905a728), on live mirror 9fdb91c, whose ListingIdentity.php is unchanged since my 2398. The Guard's 2390 and my 2398 are answered. publicPlace now reads every point against Nations::at first, a ZIP's middle included, and returns true (held) on any hit. Only then does it set ZIP middles aside, returning true when no point of its own is left. So a ZIP centre on a nation's land holds the pair even when its twin's own point is off the land. Nothing that was held before is cleared now: the early return for no points, the read-against-the-shapes-first and the catch (a failed zip_coordinates read) all return true, and a ZIP middle can only remove a clearance, never add one. The probe of the Guard's exact case, variants-db with a fresh bench: 'Kykotsmovi Trading' at 86039's middle (35.85, -110.45, inside the Hopi test shape) with a twin at its own point off every land (35.60, -110.45). On this zip publicPlace is true and recheckTick gives merged 0, queued 1, both shown. On 2176ded5 both checks FAIL: it was cleared and merged 1. Totals: this zip 99 passed, 0 failed (zipcentre 12/12, nozip 1/1); 2176ded5 98/1; live 97/2. variants.php 90/0. load()'s nulling of a ZIP centre (for relate's nearness) is unchanged, and the containment check reads the stored points itself. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5gv5bmxqRcsPX2tdmS), with main's claims: clean. map_check Go. Not run: send.py --check (refused by the session hook).",
+   "ticket": 393,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "11bcd91d2004b01538dfe6289a7dd51895de990f67849dbccae4165f03d7fbbe",
+   "at": "2027-01-01T05:18:00Z"
   }
  ]
 }
