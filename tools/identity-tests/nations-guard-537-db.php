@@ -7,6 +7,9 @@
 //     account; from a page a typed name or a disallowed account is refused in plain words;
 // (3) the rollback of the check over stored pins, from a page, takes an incident ticket only (Nations::rollbackTicket: a support
 //     ticket of category Issue or Alert), refused with why and the way forward; from the command line the Guard's Go stays the check.
+// (4) #548 (sm-nations-page-access, move 3188; R14, decisions/0109): opening /admin/nations.php is its manifest section's (Local →
+//     Nations, Nations::pageAllowed through Access), not Journeys::staffCan: the test Executive and the test Founder open it, an Editor
+//     in Content opens it and can Undo, Sales staff and a member with no staff login can't, each refusal in plain words.
 //   php nations-guard-537-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD on a loopback test database)
 declare(strict_types=1);
 $app = rtrim($argv[1] ?? '', '/');
@@ -144,6 +147,42 @@ Access::actAs(null); Nations::$webTest = null;
 Nations::guardNow($pdo, $w1, 'ingest');   // held again by the next machine write (never an exemption)
 [$n2] = Nations::undoSource($pdo, Nations::WALK, 'a session', '903', 'privacy-guard', 'move 3009');
 $t('from the command line the Guard\'s recorded Go on the ticket is the check (unchanged): put back', $n2 === 1 && $pt($w1) === [35.79, -110.36], $n2);
+
+echo "(4) #548: who opens the Nations page (its manifest section, Local → Nations, through Access)\n";
+// a staff session as StaffLogin::inSession gives it (asTest's marks for the test logins), set where Access reads it
+$as = function (?array $s) { $r = new ReflectionClass('Access'); foreach (['staff' => $s, 'loaded' => true, 'failed' => false, 'rules' => null] as $k => $v) { $p = $r->getProperty($k); $p->setAccessible(true); $p->setValue(null, $v); } };
+$row = function (int $id) use ($pdo): array { return $pdo->query("SELECT * FROM staff_accounts WHERE id = $id")->fetch(PDO::FETCH_ASSOC); };
+$tEx = $acct('Test Executive', 'executive', '', 'active', 'check+staff-executive@traversence.com');
+$tFo = $acct('Test Founder', 'founder', '', 'active', 'check+staff-founder@traversence.com'); $pdo->exec("UPDATE staff_accounts SET role = 'owner' WHERE id = $tFo");
+$pdo->exec("UPDATE staff_accounts SET role = 'owner' WHERE id = $fo");   // the Founder's own login: staff logins are enforced (decisions/0100)
+$sal = $acct('Sal Sales', 'staff', 'sal');
+Access::actAs(null); Access::$cliTest = false; Nations::$webTest = true; $_SERVER['REQUEST_URI'] = '/admin/nations.php?held=1';
+$as($row($tEx) + ['tv_test' => true]);
+$t('the test Executive opens it (moves 3182: it saw "Staff only")', Nations::pageAllowed() === [true, ''], Nations::pageAllowed());
+$t('… and Undo is open to it (data.nations)', Nations::undoAllowed('editor') === [true, ''], Nations::undoAllowed('editor'));
+$as(array_merge($row($tFo), ['tv_test' => true, 'tv_test_founder' => true, 'tv_founder_reads' => true]));
+$t('the test Founder on a read (a live read\'s GET) opens it (move 3183)', Nations::pageAllowed() === [true, ''], Nations::pageAllowed());
+$as(array_merge($row($tFo), ['tv_test' => true, 'tv_test_founder' => true, 'role' => 'general']));
+$t('… and off a read (an Executive with no owner\'s powers) still opens it', Nations::pageAllowed() === [true, ''], Nations::pageAllowed());
+$as($row($ed));
+$t('an Editor in Content opens it', Nations::pageAllowed() === [true, ''], Nations::pageAllowed());
+$t('… and may Undo (data.nations: an Editor in Content)', Nations::undoAllowed('editor') === [true, '']);
+$u3 = $mk('Walpi Kachina House', 35.82, -110.39); Nations::guardNow($pdo, $u3, 'api/ingest.php'); $h3 = (int) $held($u3)['id'];
+$line = Nations::undoHold($pdo, $h3, 'Ed Itor (staff #' . $ed . ')', 'editor', '#548', 'off-land', "staff:$ed", $src);
+$t('… and its Undo from the page puts the raw point back, the account recorded', $pt($u3) === [35.82, -110.39] && str_contains($line, '#548') && $pdo->query("SELECT confirmed_by FROM nation_held_points WHERE id = $h3")->fetchColumn() === $lab, [$pt($u3), $line]);
+$as($row($stf));
+[$okS] = Nations::pageAllowed(); [$okSU, $whyU] = Nations::undoAllowed('editor');
+$t('Staff in Content open it, and Undo stays greyed with its plain reason', $okS && !$okSU && str_contains($whyU, 'Needs a Manager or above in Content'), $whyU);
+$as($row($sal));
+[$ok, $why] = Nations::pageAllowed();
+$t('Staff in Sales can\'t open it: the reason in plain words (the section\'s tool\'s rule)', !$ok && $why === 'Needs Staff in Operations or Content', $why);
+$as(null);
+[$ok, $why] = Nations::pageAllowed();
+$t('a member with no staff login can\'t open it (never read as every module): sign in with a staff login', !$ok && $why === 'Sign in with your staff login first', $why);
+$as($row($ops));
+$t('a Manager in Operations (Local is Operations\' too) opens it, with no Undo (data.nations is Content\'s)', Nations::pageAllowed() === [true, ''] && !Nations::undoAllowed('editor')[0]);
+$as(null); Access::$cliTest = null; Nations::$webTest = null; unset($_SERVER['REQUEST_URI']);
+$r = new ReflectionClass('Access'); $p = $r->getProperty('loaded'); $p->setAccessible(true); $p->setValue(null, false);
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
