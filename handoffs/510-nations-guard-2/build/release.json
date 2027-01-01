@@ -1,0 +1,51 @@
+{
+  "ticket": 510,
+  "title": "Nations' land follow-ups after #489: AddBusiness's ZIP middle and CrawlerIngest's own writes guarded, rings cached, undoHold's command-line Go, the map card's words, and Undo buttons in the admin",
+  "why": "Support #510 (sm-nations-guard-2), from the CTO's advisories on #489 (moves 2689, 2745, 2823), the Privacy & 0066 Guard's Go 2748/2822, R&Q 2833 and move 2766; R33, decisions/0066. (1) AddBusiness::create: a business added with no map pin starts at its ZIP's middle (CrawlerIngest::fallbackCoordinates), a machine's point; on a nation's land it is now held in the insert's own transaction (Nations::guardEntity, source 'add-business:zip-middle') and shows only at a public place near, or none; a failed hold throws and the listing isn't made. A pin the person set is theirs (Geocoder::setPoint with 'owner' or 'staff', unchanged). (2) Nations::at caches decoded rings by the MD5 of their stored JSON (at most 400 shapes; live has 140), so the walk and search no longer decode a shape's rings for every point; a changed shape has a new hash and is read afresh. No DDL inside a transaction (R&Q 3037 block 1, sm-nations-ddl-tx, a live harm since #489): Nations::holdReady ran CREATE TABLE IF NOT EXISTS inside ingest's and intake's transactions, and MariaDB commits the open transaction on any CREATE, so the raw point was committed before its hold and the caller's commit or rollback threw 'no active transaction'. Now holdReady reads the table with a SELECT, creates it only outside a transaction and throws inside one when it's missing (the caller's write rolls back whole); guardNow and AddBusiness make it before opening theirs. (3) CrawlerIngest::upsertEntity guards the point it writes itself (Nations::guardNow, source 'crawler:upsertEntity'), on both the insert (the find's point, or its ZIP's middle from zip_coordinates: TrustScore's geocode-match path) and the unclaimed re-crawl update, so no caller can skip it; api/ingest.php's and IntakeStager's own guards after it are safe twice. (4) Nations::undoHold from the command line, where nothing checks the role string against a person's access, needs the Privacy & 0066 Guard's recorded Go move on the ticket (as undoSource does; goMove), kept on the row with who ran it. (5) Geocoder::write returns the nation when it held a point; locateOne, for a point held and moved onto one of the nation's public places, answers with 'nation', api/locate.php passes it (only with the shown point), and map-view.js's card says the pin was moved to the nation's public place near it, not 'Pin moved to the street address'. (6) /admin/nations.php?held=1 (Local > Nations, linked from its list): the held points, newest first, with the listing, the nation and what it shows, and Undo for each (Nations::undoHold: a ticket, a reason off-land or nation-opens, the Editor who confirmed it and a public https source) and the walk's rollback (Nations::undoSource('walk1') on a ticket); allowed by Nations::undoAllowed, i.e. Access::can('data.nations') for the person signed in; disallowed or a point changed since: greyed with the reason (R14, R23); confirmations through data-confirm (R24); CSRF-checked. FAQ 0500 says it. Not in this release: the owner exemption is a 'Suggest a change to decisions/0066' for the ADR manager (handoffs/510-nations-guard-2/README.md), not code.",
+  "high_risk": true,
+  "tier4_roles": [
+    "cto"
+  ],
+  "changes": [
+    {
+      "what": "A business added without a map pin on a nation's land shows its pin only at one of the nation's public places nearby, or none; an Editor can put a pin back on a ticket when a public source shows it is off the land or open to visitors",
+      "where": "https://traversence.com/faq.php#how-do-tribal-lands-appear"
+    },
+    {
+      "what": "Local > Nations > Points held on a nation's land: Undo for each held point and the walk's rollback, greyed with the reason for anyone without data.nations",
+      "where": "https://traversence.com/admin/nations.php?held=1"
+    }
+  ],
+  "checks": {
+    "nations-guard-510-db": "tools/identity-tests/nations-guard-510-db.php 37/37 on MariaDB (0) guardEntity inside an open transaction: with the table missing it throws in words and the rollback leaves nothing, with it made the write and its hold commit or roll back together with no throw (live code: the rollback throws \"There is no active transaction\"); (mirror e8448f6's sync-app with this zip's app/ over it): (1) AddBusiness with no pin on the land holds its ZIP middle, off the land unchanged, a person's pin not held; (2) at() decodes once and reads a changed shape afresh, 1000 reads one decode; (3) upsertEntity alone holds the find's point and the ZIP middle on create and on a re-crawl's update, off the land unchanged, the geocode bonus kept, safe twice with a caller's guard; (4) undoHold from the CLI refused without the Guard's Go or with a bad one, an unknown role still refused, with the Go undone and the Go kept on the row; (5) Geocoder::write names the nation when it holds; (6) heldList, stillShown, a page's refusal by Access::can. On the live code it fails at (1).",
+    "nations-guard-510-paths": "tools/identity-tests/nations-guard-510-paths.py 27/27 on the zip over the mirror (0/27 on the mirror alone).",
+    "nations-guard-489-db": "tools/identity-tests/nations-guard-489-db.php 85/85 on the build (its CLI undoHold cases now pass the Guard's Go) and 85/85 on live.",
+    "nations-guard-489-paths": "47/47 on the zip over the mirror.",
+    "recrawl-point": "tools/crawler-ingest-tests/recrawl-point.php 17/17 on the build ((f) now expects the point on the land held by upsertEntity itself; its bench's nations table has the columns Nations reads); 16/16 on live with the old (f).",
+    "variants-db": "99/0 on build and live.",
+    "census-backup": "14/15 on build and live alike (the endpoint case needs website/).",
+    "renders": "handoffs/510-nations-guard-2/renders: admin-held-allowed and -greyed at 1280 and 390, map-card at 1280 and 390; no sideways scroll at 390."
+  },
+  "scope": [
+    "app/lib/AddBusiness.php",
+    "app/lib/Nations.php",
+    "app/lib/CrawlerIngest.php",
+    "app/lib/Geocoder.php",
+    "website/api/locate.php",
+    "website/js/map-view.js",
+    "website/admin/nations.php",
+    "app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md"
+  ],
+  "tests": [
+    "tools/identity-tests/nations-guard-510-db.php",
+    "tools/identity-tests/nations-guard-510-paths.py",
+    "tools/identity-tests/nations-guard-489-db.php",
+    "tools/identity-tests/nations-guard-489-paths.py",
+    "tools/crawler-ingest-tests/recrawl-point.php",
+    "tools/identity-tests/variants-db.php",
+    "tools/place-tests/census-backup.php"
+  ],
+  "evidence": "nations-guard-510-db 37/37, nations-guard-510-paths 27/27, nations-guard-489-db 85/85, nations-guard-489-paths 47/47, recrawl-point 17/17, variants-db 99/0, census-backup 14/15 (same as live); php -l clean on every PHP file, node --check on map-view.js. Live before (live-read rows search_index_state, numbers only): no nations_walk1 row on live yet, the read itself fine (its total read), so the #489 walk hasn't recorded a run.",
+  "data_reason": "No data migration. New writes only: a point on a nation's land that AddBusiness (its ZIP middle) or CrawlerIngest::upsertEntity writes is held in nation_held_points first, in the write's transaction, as #489's guard does (never overwritten or deleted), and the listing keeps Nations::pin's point or none. Undo from the admin changes one listing's point back (undoHold) or the walk's (undoSource), each on a ticket, keeping the row.",
+  "map": "handoffs/510-map.json"
+}
