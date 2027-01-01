@@ -28173,6 +28173,33 @@
     }
    ],
    "session": "st-1645-270101025902"
+  },
+  {
+   "n": 2122,
+   "task": 1763,
+   "ticket": 350,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: question was task #1413 stopped on a duplicate-check No-go. Task #1414's result (PlaceCleanup.php ~l.942-950) shows hits TRV-20261230-00029..33 are sibling findings from the same Re-place run for other guide pairs, not this pair (town:93/town:164). ADR check was Go: 0164 (code never merges/edits a person's words; both guides kept). Nothing broken, nothing waits on code. Tier III, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate: TRV-20261230-00029..33 are sibling guide-dup findings from the same Re-place run 1 for other town pairs; relate, do not close. Both guides stay as they are; a human compares them at /admin/explore/place_guides, or Undo of run 1 at /admin/cluster-tools.php?view=places#replace.",
+     "cite": "decisions/0164; task #1414 result"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1413,
+     "reason": "Its No-go was a false duplicate match on sibling findings for other pairs (task #1414); the ADR check was Go (0164). Nothing left to run."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person has compared the two Albuquerque guides (town:93 and town:164) at /admin/explore/place_guides and kept what is worth keeping by hand, or Undone run 1 at /admin/cluster-tools.php?view=places#replace.",
+     "cite": "decisions/0164; task #1414 result"
+    }
+   ],
+   "session": "st-1763-270101030315"
   }
  ]
 }
