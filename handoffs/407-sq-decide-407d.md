@@ -29,3 +29,22 @@ ticket 1's decide task, first in the queue's order, takes the freed place, which
   that compete for places, so a cap test must count only its own tasks.
 - A decide task's answer that closes the ticket cannot be finished through `taskDone` (it refuses a closed ticket); `applyResult` finishes it
   directly, then withdraws the Diagnostic.
+
+## Hand-off, 2027-01-01 ~02:55 UTC (builder near its context limit; rework asked by the session manager)
+
+State: PR #3122 (branch `claude/sq-decide-407d-handover`, head d27f905), zip sha256 5c2432a0…f350a, not sent. Planning Go move 2052.
+The work copy the zip was built from is the live mirror (Sync 02:44 UTC, 936dd0c) plus the zip's four files; the build's three libraries
+are in the zip itself (`unzip` it over a fresh mirror copy). Claims are this session's (session_01CXLi5iEVeuFeGmqRkL2dSp, until ~06:28 UTC):
+the next builder claims the same functions under its own session.
+
+Open for the rework (the session manager's message of 02:54 UTC):
+- (A) the CTO's Tier IV No-go, move 2057, on condition 5: `SupportSettle::decideBacklog` writes its marker even when `decideOne` skipped a
+  busy ticket, so that ticket never gets its decide task. The ruling's options: a standing catch-up with a cursor (as `SupportSettle::sweep`'s
+  'settle'/'work' cursors), or the marker only once none was skipped; and the watchdog path the alarm in `SupportRun::decideStep` names made
+  real (today the watchdog skips a No-go whose next_step holds "Question to", and `alarm()` replaces it with "Alarm raised…", so the 24 h
+  re-ask reaches `handOff` → `decideStep`; a test should prove it). Test wanted: a busy ticket skipped on the first pass gets its decide task later.
+- (B) the design moves on #407 just after move 2065: plain choices in the decide task's words (`SupportRun::decideWords`), no release name in
+  the sweep's line (`SupportSettle::decideOne`), the Diagnostic's question line leading with one short question, no "?.", details behind ▾
+  (the `question` case in `SupportRun::applyActions` and `handOff`'s `then`), tasks named by their kind, not "#1"/"#4".
+- Renders: `tools/support-step5-tests/decide_shots.php` + `.mjs` rewrite `handoffs/407-decide/*.png` (14 checks; its text matchers follow the
+  words, so they change with (B)). Tests: `no_dead_ends.php` §11 (64/64 now; its line matchers also follow the words), `run_cap.php` 22/22.
