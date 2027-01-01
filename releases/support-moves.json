@@ -63149,6 +63149,16 @@
    "evidence": "PLAN (read: release_job.py SYSTEM 'CANNOT' rule; sync-app/lib/SupportRun.php onTask line 323 -> toBuildJob -> sendBuildJob ~1530; onBuildAnswer's BUILD_CANNOT branch; tools/support-step5-tests/build_job_retry.php). Cause: sendBuildJob collects only app|website|trvgo paths from the done tasks' evidence/plans, so a tools-only build task (#2798: tools/.../run_record.py, already on main 3385e26db, PR #3085) sends a packet with 'none named' and the job answers CANNOT: no site file. release_job.py is right to refuse; the fault is the routing. WHAT CHANGES: (1) app/lib/SupportRun.php, function sendBuildJob: right after the plans/paths loop, also scan the same evidence/plan text for tools|.github|workers paths; if $paths is empty AND such tools-only paths are found, do not claim a call or submit to BatchRun: return self::block($pdo,$t,$ticket,'this build is tools-only (no app/, website/ or trvgo/ file): the Batch release-job lane builds site files only','the Project Manager closes it by records if already on main, else a session builds it by the pm-task commit path (queue.py tools-only scope), the Project Manager, '.self::NEXT_TIME,$tz). No machinery ticket opens (nothing in machinery failed, as buildCannot). A task naming no path at all keeps today's behaviour. (2) No change to tools/batch/release_job.py (its CANNOT is intended). (3) Data: task #2798 on TRV-20261226-00096 closed by records as already on main (3385e26db; test_runs_to_support.py 15/15) via the already-added PM task on this ticket. TESTS: add to tools/support-step5-tests/build_job_retry.php a case: a build task whose Done-task evidence names only tools/page-audit/run_record.py -> onTask leaves it not Running, BatchRun::$sent stays empty, no 'A support build job failed twice' ticket; plus a control where evidence names app/lib/X.php still sends. It must FAIL on the old code (old code sends). Then run build_job_retry.php, build_job_cannot.php, test_release_job_cannot.php (and test_support_visibility.php, which invokes toBuildJob by reflection). DONE-WHEN matches the ticket's: #2798 closed by records; tools-only tasks not sent to the Batch lane. Tier 1 stays. I did not run the tests: this step is a plan only.",
    "actions": [],
    "session": "st-3545-270101202908"
+  },
+  {
+   "n": 4682,
+   "task": 3549,
+   "ticket": 434,
+   "event": "started",
+   "call": "st-3549-270101203523",
+   "run": "53196006266",
+   "evidence": "Actions run 53196006266 started (call st-3549-270101203523)",
+   "session": "st-3549-270101203523"
   }
  ]
 }
