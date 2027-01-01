@@ -41221,6 +41221,22 @@
    "run": "53117878313",
    "evidence": "Actions run 53117878313 started (call st-2602-270101091414)",
    "session": "st-2602-270101091414"
+  },
+  {
+   "n": 3102,
+   "task": 2602,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and Rulings. Cause was found at task #2598: task #1693's job packet lacked TaskCall.php, pm-task.yml and the test model, so the release job answered CANNOT, which the old ReleaseJob reported as 'no FILE or RELEASE blocks'. Handling is already in main (#2263, ReleaseJob::cannot). The Diagnostic's ADR check is open and its duplicate check names no confirmed match, so neither closing choice has a source. Choosing cause_found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found at Tier II (task #2598): job packet sources missing; the CANNOT handling is in main (#2263). Remaining: re-run #1693 with its files."
+    }
+   ],
+   "session": "st-2602-270101091414"
   }
  ]
 }
