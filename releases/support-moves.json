@@ -51336,6 +51336,23 @@
    "run": "53162138679",
    "evidence": "Actions run 53162138679 started (call st-3049-270101155625)",
    "session": "st-3049-270101155625"
+  },
+  {
+   "n": 3840,
+   "task": 3049,
+   "ticket": 459,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no change. Files changed: none. Verified on main: tools/workflow-tests/test_runs_to_support.py passes context=40 to support_move.add_record at Readers.rec (line 119) and the inline call (line 136); line 123 run_record too. The test file is the only proof needed: python3 -m unittest tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK. Cause: #2085's build job packet had no source files, so release_job.py answered CANNOT twice; not a defect. Done-when: test_runs_to_support.py passes context to add_record at both call sites and its 15 tests pass (already met). Close as already fixed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/workflow-tests/test_runs_to_support.py passes context to support_move.add_record at Readers.rec and the inline call, and python3 -m unittest tools/workflow-tests/test_runs_to_support.py passes (15 tests)",
+     "cite": "task #3047 result; decisions/0184"
+    }
+   ],
+   "session": "st-3049-270101155625"
   }
  ]
 }
