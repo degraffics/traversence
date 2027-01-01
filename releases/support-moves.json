@@ -67537,6 +67537,21 @@
    "evidence": "Queue measure after release #974 (live 21:56 UTC). Live read support, run 53213811461 (23:06 UTC, numbers only by expect; run kept; signed in on its first turn). (1) #974's effect: no new 'A support move was not applied' ticket opened after 21:57: the highest ticket was id 645 at 22:34 and is 646 now (TRV-20270101-00234, key sm-work-577, a session ticket), and ids 642-645 are session tickets or #644 itself, so everything below predates #974 (releases/support-numbers.json, written by the site after each move). But the open Alert tickets were NOT folded: TRV-20270101-00214..00218 (ids 626-630) are still Diagnosing with no merged_into (ticket 630's page still shows 'A support move was not applied'); the queue list still shows that title; ids 631-641 (00219-00229) are Diagnosing too and may be the 'similar' ones. merged_into is 51 both at 22:34 and now, all on older tickets (ids <=532, mostly Incoming), so foldAlertTickets merged none since 22:34 and none of 626-641. Before/after count of open system:support-move-* tickets: at least 5 then, at least 5 now (the numbers file carries no system keys, and the list's per-ticket checks matched no TRV numbers). (2) Diagnosing 186 (363 at 20:01, 361 at 19:11; the numbers file agrees: 193 at 22:34, 186 at 23:05), Incoming 2 (3 at 20:01). (3) Sign-in fix (PR #3178, 21:04): live-read runs since 21:04 are 53201331988 (21:20, rows), 53205870042 (21:58, support) and 53213811461 (23:06, support): all success, each sign-in step succeeded on its first turn, 'Too many tries' in none of the logs read (53201331988's log was already deleted; its sign-in step shows success). Next: why foldAlertTickets leaves 626-630 open (their detail's target ticket, or the 'Merge undone:' skip) goes to the CTO's Release A lane.",
    "key": "sm-queue-six-tickets",
    "at": "2027-01-01T23:09:36Z"
+  },
+  {
+   "n": 4977,
+   "event": "record",
+   "kind": "end",
+   "note": "Builder at a handoff point: Release B handed over on PR #3186 (zip sha256 03bf005f\u2026aac), session manager told. Claims kept for release-send (sm-queue-six-b-644). Hand-off: handoffs/sm-queue-six-tickets-B-build.md, builder 2's section, with What the system learned.",
+   "role": "Builder",
+   "session": "session_01CXLi5jxjSAwxtmy4CVDxmN",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3186"
+   ],
+   "evidence": "Builder at a handoff point: Release B handed over on PR #3186 (zip sha256 03bf005f\u2026aac), session manager told. Claims kept for release-send (sm-queue-six-b-644). Hand-off: handoffs/sm-queue-six-tickets-B-build.md, builder 2's section, with What the system learned.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 156,
+   "at": "2027-01-01T23:09:51Z"
   }
  ]
 }
