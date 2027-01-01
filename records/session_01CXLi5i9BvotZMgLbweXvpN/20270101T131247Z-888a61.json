@@ -1,0 +1,27 @@
+{
+ "id": "20270101T131247Z-888a61",
+ "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+ "at": "2027-01-01T13:12:47Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "new",
+  "--subject",
+  "The support queue stopped sending work at 11:11 UTC",
+  "--request",
+  "The CTO's read (move 3532): support-task.yml ran 45-70 times an hour until 10 UTC, 5 at 11, 0 at 12; last run 11:11:00. Live shows 7 tasks Running against a cap of 6 with no run alive, so every place is held and nothing is sent; the 90-minute lost-call sweep hasn't freed them. Changes around then: records fold ON 10:56 (#3151), #958 sm-system-key-2 10:45, #959 st2749-playbook-r0 11:10, #960 staffcan 11:30, #3153 queue switch via the fold 11:21. Find the cause (the 7 Running tasks, Control log and alarms around 11:10 for a SupportRun, lostCalls or startReady error; support-task.yml's dispatch), revert or fix what throws, free the held places by code, prove runs resume on live.",
+  "--category",
+  "bug",
+  "--area",
+  "config/workflows",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5i9BvotZMgLbweXvpN",
+  "--key",
+  "sm-queue-stalled-1111"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5i9BvotZMgLbweXvpN"
+ },
+ "msg": "Support move: new ticket (session_01CXLi5i9BvotZMgLbweXvpN)"
+}
