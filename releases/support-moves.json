@@ -36002,6 +36002,18 @@
    "at": "2027-01-01T07:15:14Z",
    "work": 2061,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 2719,
+   "task": 2335,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Plan so far: no code change to release_job.py/Batch lane (its SYSTEM rule answered CANNOT correctly; tasks #1287, #1884, #2331). Fix = on TRV-20261225-00120 correct #1242's plan/title to the crawler Open-hubs change, name the files, re-run with them in --files; test = the build job returns a release, not CANNOT, plus the named test from that plan. I searched the live mirror ($SITE_APP/lib/crawler, lib/CrawlerIngest.php, lib/HubOpening.php, workers/crawler/crawler.py) and could not pin the Open-hubs assignment with confidence: HubOpening::hubs() maps hub stage to planned/open (lib/HubOpening.php:62) and CrawlQueue::seed/CrawlerIngest::loadClusters (lib/CrawlerIngest.php:271) take a geo_hub_id with no status filter, but I found no code that assigns only Open hubs. Naming guessed files would repeat the CANNOT failure, so the file list must come from #1242's own request.",
+   "actions": [],
+   "session": "st-2335-270101071228",
+   "to": "Operations & Reconciliation Manager",
+   "question": "Which live-mirror files does task #1242's fix (the crawler assigns only Open hubs, TRV-20261225-00120) change? Its own plan and request are not in this ticket's packet; please post the request text and the files it names."
   }
  ]
 }
