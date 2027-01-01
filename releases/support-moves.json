@@ -52803,6 +52803,29 @@
    "verdict": "go",
    "sha": "72dbb76b1ddd00c232cbdb35921ce1a470f2365f",
    "at": "2027-01-01T16:30:03Z"
+  },
+  {
+   "n": 3948,
+   "task": 3091,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix; no data fix or setting). Cause checked: tools/batch/release_job.py:40 takes files only via --files (default []) and the job's max_tokens is 16000 (line 32), so (1) the packet for task #2199 carried no file bodies, and (2) releases/support-queue-playbooks.json (203 KB) and claude-docs/support-queue-playbooks.md (45 KB) cannot be returned whole in 16k tokens, so a retry fails the same way. The site's ReleaseJob (app/lib/ReleaseJob.php) is on the live mirror, not in this repo. Changes: (a) the site's job builder (ReleaseJob) passes every file the task names into the job's files; (b) tools/batch/release_job.py: a job whose named files exceed what max_tokens can return whole is not sent to Batch but refused at build time with a ticket event saying to split the change into releases that each fit (R6) or to edit by section; the system prompt's CANNOT line stays; (c) #2199 is re-planned as releases that each fit (json and md separately, or a section patch step) and re-run from TRV-20261225-00146. Tests: add tools/batch-tests/test_release_job_files.py (fails on old code: a job built for a task naming two files has them in files; a named set larger than max_tokens allows is refused with the split message) and run tools/batch-tests/test_batch_requests.php and tools/playbook-tests (playbook_check.py) to prove the playbook files are untouched. Not run here: no site root was needed for this plan step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A release job for a task that names files gets those files in its packet; a change too large to return whole is refused with a split-into-releases message; test_release_job_files.py passes and task #2199 is re-run as releases that fit.",
+     "cite": "tools/batch/release_job.py:32,40; decisions/0184"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the fix: pass named files into the release job packet, refuse over-size whole-file jobs, add test_release_job_files.py",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3091-270101162505"
   }
  ]
 }
