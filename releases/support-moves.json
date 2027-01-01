@@ -58730,6 +58730,28 @@
    "at": "2027-01-01T19:03:13Z",
    "work": 2061,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 4388,
+   "task": 3361,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #2748 failed twice at the Batch whole-file lane (no live SupportRun.php/GaugeTasks.php supplied; GaugeTasks.php is 171KB), so a third Batch run cannot succeed; machinery ticket TRV-20270101-00180 covers the job itself. Live mirror: SupportRun.php line 542 already guards class_exists('SupportQueue') before require_once; test_support_run_loads_queue.php PASS ('fromGit loads SupportQueue.php before it calls SupportQueue::ensure'). test_support_closed_loads_queue.php does not exist yet, so the GaugeTasks-only close path is untested. Tier II decision, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, Project Manager: the fix goes to a session with the live files (SupportRun.php, GaugeTasks.php), not the Batch whole-file job. That session checks whether onWork (closed) and wakeFollowers load SupportQueue.php (line 542 already does in one path), adds tools/support-tests/test_support_closed_loads_queue.php (close a Work ticket with only GaugeTasks loaded), and ships it with send.py. The Batch job is not re-run for this task.",
+     "cite": "tasks #2064, #2748, #2804, #3025; decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Build with the live files: confirm SupportRun::onWork (closed) and wakeFollowers load SupportQueue.php themselves, add test_support_closed_loads_queue.php (closes a Work ticket with only GaugeTasks loaded), run it and test_support_run_loads_queue.php, send with send.py (#2056, #2748).",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3361-270101185841"
   }
  ]
 }
