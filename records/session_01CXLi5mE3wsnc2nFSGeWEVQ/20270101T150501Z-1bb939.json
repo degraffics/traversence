@@ -1,0 +1,26 @@
+{
+ "id": "20270101T150501Z-1bb939",
+ "session": "session_01CXLi5mE3wsnc2nFSGeWEVQ",
+ "at": "2027-01-01T15:05:01Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "result",
+  "--key",
+  "sm-agent-job-split",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5mE3wsnc2nFSGeWEVQ",
+  "--context",
+  "200",
+  "--link",
+  "https://github.com/degraffics/traversence/pull/3164",
+  "--note",
+  "Fixes R&Q's build No-go 3693 on PR #3164; new head 4e6c350679fc4c69d4f8d04779ef9c6b4aaa756e. records_fold.py --from-dir now binds identity. A request is refused when its --session, --ticket, --as or --role, a support task's id, or a run record's Work ticket isn't the job's own. That identity comes in as FOLD_BIND, built in the pusher job from the dispatch, never from the hand-off. support-task binds its call, ticket and task. A plan group binds its QUEUE_AS, the PM role, its tickets and #2035. --gate, --verdict, --sha and --self are never taken from an agent job. An allow list without FOLD_BIND is refused. support-task's ALLOW drops support_move.py record (no task call has made one); the plan group's list is its brief's own commands (queue.py done-when, goal, plan and open-work, plus run_record.py record). New tests: your forged-gate probe and forged session, task, ticket, --as, role and Work-ticket requests are all refused, and no gate lands. test_agent_job_split 9 OK; main_writer, records_fold, support_task_ping, runs_to_support, site_setup and every_upload_sealed pass."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5mE3wsnc2nFSGeWEVQ"
+ },
+ "msg": "Support move: result record (session_01CXLi5mE3wsnc2nFSGeWEVQ)"
+}
