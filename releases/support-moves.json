@@ -29375,6 +29375,29 @@
    "evidence": "Read the packet and decisions/0184 \u00a71 (category/area confirmed in Diagnosing). Category Alert: the site's own code raised it (channel System), which 0184 \u00a71 maps to Alert. Area config/releases: the failing component is the release batch job (tools/batch/release_job.py / ReleaseJob), a single admin section. app/admin/manifests.php is not in this repo, so the section name is taken from intake's mapping and not re-checked against it. Priority 3 (Due) and tier 1 confirmed: a failed build job for one ticket's task (#1722) blocks no live visitor and no money, and the fix sits in machinery a Tier 1 role can resolve. Nothing was defaulted. Note: the duplicate check found possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017); that is task #1732's, not this step's.",
    "actions": [],
    "session": "st-1734-270101032811"
+  },
+  {
+   "n": 2217,
+   "task": 1775,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, decisions/0184 \u00a71 (fields) and 0183's 2026-12-12 note (priority definitions), tools/batch/release_job.py. Category Alert confirmed: a failure the site raised about itself (build job build-job-st1484, task #1484 of TRV-20261225-00124, failed twice). Area config/releases confirmed: the releases/Batch lane component that raised it. Priority 3 (Due) kept: no live harm, but it blocks TRV-20261225-00124's fix so it is not Routine; no Founder test. Tier I confirmed: a machinery fix inside the Project Manager/Operations lane, no money or high-risk area. Noted: duplicate check (task 1773) listed possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017, still to be resolved by the merge/close step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (badge: tier is the 0180 tier of whoever holds authority; confirmed in Diagnosing)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1484 of TRV-20261225-00124 is re-run and its build job returns a release (or a recorded CANNOT), with the cause of the two failed batch answers fixed or named on this ticket.",
+     "cite": "ticket request: fix what the error names, then re-run the task from its ticket"
+    }
+   ],
+   "session": "st-1775-270101032913"
   }
  ]
 }
