@@ -44913,6 +44913,21 @@
    "run": "53126300547",
    "evidence": "Actions run 53126300547 started (call st-2046-270101103411)",
    "session": "st-2046-270101103411"
+  },
+  {
+   "n": 3370,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key-2 r2 (PR #3149 head a031b8f; zip sha256 0f6ec78d matches). This replaces 3342 on 2390ad28. Diff against 2390ad28: SupportIntake.php only; php -l is clean. Only merge's own refusals back off now: an exact RuntimeException (get_class, so a PDOException, which extends RuntimeException, doesn't count) thrown before the $within callback ran ($ran). A deadlock, a lost connection, or any throw from the callback keeps its No-go and is retried on the next run, with no backoff line (R&Q 3346). The one-off deadlock test is per the builder (move 3365). 3342's reading otherwise stands.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key-2 r2 (PR #3149 head a031b8f; zip sha256 0f6ec78d matches). This replaces 3342 on 2390ad28. Diff against 2390ad28: SupportIntake.php only; php -l is clean. Only merge's own refusals back off now: an exact RuntimeException (get_class, so a PDOException, which extends RuntimeException, doesn't count) thrown before the $within callback ran ($ran). A deadlock, a lost connection, or any throw from the callback keeps its No-go and is retried on the next run, with no backoff line (R&Q 3346). The one-off deadlock test is per the builder (move 3365). 3342's reading otherwise stands.",
+   "ticket": 524,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "0f6ec78d4281c473db36aeb3789f01b94aaecc8eb4ce2a7a66dfd20265772ad3",
+   "at": "2027-01-01T10:37:08Z"
   }
  ]
 }
