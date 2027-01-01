@@ -63176,6 +63176,33 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4684,
+   "task": 3547,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: #2614 and #3339 (action build) both got CANNOT from the PHP-only Batch lane (SupportRun::toBuildJob routes every action 'build' there, SupportRun.php:299). tools/page-audit/json_gate.py, test_json_gate.py and queue-json-gate.yml do not exist in main. Another action 'build' task would repeat the no-go. Action 'task' is in SESSION_ACTIONS (SupportRun.php:13) and goes to support-task.yml, where a session has the repo, Python tools and support_move.py. Ruling: Tier III decides the build goes to a session via action 'task', not 'build'.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #180 plan build (json_gate.py, queue-json-gate.yml, test_json_gate.py, support-task.yml brief line) is run as a session task (action task), never action build: build always goes to the PHP-only Batch lane, which answers CANNOT. Decided at Tier III, not sent to Jason.",
+     "cite": "SupportRun.php:13,299; thread 09:15 cause found; #2614 and #3339 CANNOT; Done-when item 5"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3339,
+     "reason": "action build routes to the Batch lane, which cannot carry Python/CI work (CANNOT twice)"
+    },
+    {
+     "type": "task_add",
+     "task": "Build in a session (tooling/CI), per the task #180 plan: tools/page-audit/json_gate.py (non-zero on a conflict-marked or invalid queue JSON file, zero on clean), .github/workflows/queue-json-gate.yml (runs it on pushes/PRs touching queue JSON), tools/page-audit/test_json_gate.py (PASS for a clean file, FAIL for a marker-laden one), and one line in .github/workflows/support-task.yml brief that queue moves go only through support_move.py; merge to main and cite the test PASS/FAIL lines.",
+     "action": "task",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3547-270101203146"
   }
  ]
 }
