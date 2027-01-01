@@ -54106,6 +54106,27 @@
    "evidence": "Gate verdicts (Planning Go 4030, Design approve 4037) could not be sent to the session manager: session_01CXLi5iqgViD1CokVVAX3SF is inactive (send_message refused). The verdicts stand on this ticket for release-send.",
    "ticket": 564,
    "at": "2027-01-01T16:56:32Z"
+  },
+  {
+   "n": 4044,
+   "task": 2752,
+   "ticket": 493,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: task #2258 (ADR and duplicate check) stopped No-go twice; run again, change or withdraw? Read thread and task #2259's result: ADR check was 'Go: open' citing decisions/0184 (the queue, ticket = request); the only No-go is the duplicate check, whose hits (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) share this cause: SupportRun::sendBuildJob stops giving files past 150000 bytes, so SupportQueue.php is never given whole. Re-running would give the same No-go; the checks are answered. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2258,
+     "reason": "Answered: ADR check is open and cites decisions/0184; the duplicate hits are the same cause (sendBuildJob 150000-byte file budget, task #2259). A third run gives the same No-go."
+    },
+    {
+     "type": "ruling",
+     "text": "Task #2258 is closed by this ruling. The duplicates named in its check are one cause: SupportRun::sendBuildJob withholds files over its 150000-byte budget, so a job cannot get app/lib/SupportQueue.php. Fix sendBuildJob to give an outline or slice (path#Class::method) for an oversize file, as planned on TRV-20261226-00062 task #2247, then re-run task #1034. Merge the duplicates under that fix.",
+     "cite": "decisions/0184-the-support-queue.md; task #2259 result"
+    }
+   ],
+   "session": "st-2752-270101165345"
   }
  ]
 }
