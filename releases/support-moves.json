@@ -63305,6 +63305,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4693,
+   "task": 3549,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and rulings. #1484 failed twice on a mismatched packet; #2662 and #3349 then ended CANNOT because the Batch release job was never given app/lib/crawler/Frontier.php or HubOpening.php. The same packet gives the same answer, so a fourth Batch run is refused. The files exist in the mirror (app/lib/crawler/Frontier.php is present). The fault is in the packet builder, not the crawler code, data or settings. Tier III, decided here; nothing goes to Jason. I did not run the site tests: this decision changes no code.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Do not re-send the Batch release job for #1484: its packet lacks Frontier.php and HubOpening.php, so it fails the same way (#2662 x2, #3349). The fix is an expedited machinery fix built by a session with the whole mirror, under 0184 section 8. The session works from TRV-20261225-00124 own request and app/lib/crawler/CrawlQueue.php, Frontier.php and HubOpening.php, so that the crawler assigns only Open hubs. It returns a release or a CANNOT naming the missing file. The packet-builder gap (files named in a task not put in the job packet) is tracked on machinery ticket TRV-20270101-00138.",
+     "cite": "0184 section 8; R0; ticket thread 09:38, 09:52, 18:51 and 18:57"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session: read TRV-20261225-00124 request and the crawler files app/lib/crawler/CrawlQueue.php, Frontier.php and HubOpening.php, make the crawler assign only Open hubs with a test, and send the release. If it cannot, record a CANNOT naming the missing file on this ticket.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3549-270101203523"
   }
  ]
 }
