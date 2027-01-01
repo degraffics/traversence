@@ -34164,6 +34164,22 @@
    "run": "53100192957",
    "evidence": "Actions run 53100192957 started (call st-2198-270101062353)",
    "session": "st-2198-270101062353"
+  },
+  {
+   "n": 2585,
+   "task": 1874,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #889 read both failed batch answers: each was 'CANNOT: tools/release-gate-tests/test_markdelivery_migration.php is not among the sources given'. The job packet for TRV-20261218-00006 task #874 carried only app/lib/ReleaseWatch.php, so the model refused under release_job.py's CANNOT rule and the retry failed the same way. The duplicate candidates are listed as 'likely the same cause' but were not individually verified, so I am not closing as a duplicate. The ADR check found no ruling that sets this. Choice: cause found. Fix: re-run #874 with the test file in --files.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job packet for task #874 omitted tools/release-gate-tests/test_markdelivery_migration.php, so the model answered CANNOT twice (task #889). Re-run #874 with that file in the job files."
+    }
+   ],
+   "session": "st-1874-270101062329"
   }
  ]
 }
