@@ -39324,6 +39324,23 @@
    "run": "53113528008",
    "evidence": "Actions run 53113528008 started (call st-2513-270101083137)",
    "session": "st-2513-270101083137"
+  },
+  {
+   "n": 2964,
+   "task": 2503,
+   "ticket": 411,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, handoffs/support-step3-ticket1-plan.md (scope a-d, Done when 1-6, 'If it doesn't fit, split: pages() first') and ran tools/releases-tests/test_release_job_cannot.php: all ok lines PASS (the one 'fail' match is the test name 'not the parse failure'), so release_job.py's hand-off path works and needs no change. Plan: no code change to release_job.py or Releases.php here. Re-run task #1630 of TRV-20261218-00001 as three smaller build jobs, each packet carrying every file it edits. Job A: Releases::pages() no fallback to / and /faq.php (app/lib/Releases.php pages, checks); test in tools/support-step3-tests/gate.php. Job B: retry tick for checks_ok null (max 3, back-off 3s/9s/longer, AlertEscalate::envAlert, never selfWithdraw) in Releases.php plus website/api/releases_tick.php. Job C: ReleaseEnv::slots() used by AuditClock (skip under 10 free connections) plus the Permissions seed migration for releases.direct_upload (default founder, safe twice, R11/R34). Each job is one release, with the plan's tests, test_package_gate.py and page.php/page.mjs still passing.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket TRV-20261218-00001 task #1630 is re-run as three build jobs (A pages(); B retry tick + releases_tick.php; C slots + Permissions migration), each with all the files it edits in its packet, each ending in a release that is live and byte-checked. Their tests pass: gate.php (pages fallback, retry tick, slots skip, permission row), test_package_gate.py, page.php/page.mjs, tools/releases-tests/test_release_job_cannot.php. No further build job for it ends with no release.",
+     "cite": "handoffs/support-step3-ticket1-plan.md (Done when 1-6; Order and size)"
+    }
+   ],
+   "session": "st-2503-270101082429"
   }
  ]
 }
