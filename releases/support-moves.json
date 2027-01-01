@@ -44529,6 +44529,21 @@
    "evidence": "nations-page-548 live: release #957, byte-checked; I checked its three files byte-equal on the live mirror at Sync 10:23 UTC (zip 1f9e0a6b). The builder now runs #510's and #537's Verify.",
    "ticket": 548,
    "at": "2027-01-01T10:24:09Z"
+  },
+  {
+   "n": 3342,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key-2 (PR #3149; zip sha256 2390ad28 matches). Diffed against live mirror 3d59b5d: SupportIntake.php only (plus release.json); php -l is clean. (1) The re-check inside the merge's lock now selects SupportSettle::BUSY_SQL itself over every task row FOR UPDATE, the same test and the same lock as sq-settle-407, not a hand copy. (2) A refused merge backs off. It writes one line on the refused ticket (FOLD_REFUSED) saying why in plain words and the next step (R26), with the pair's state as evidence: a sha1 of both tickets' status and merge plus who is merged into the member. The clock skips the pair until that state changes, so there's no retry every tick and no line or ticket stream. The No-go stays, worded so. If the line can't be written, the refusal is kept in failed and tried next run. (3) The builder adds a test that keeps the old foldSystemOnce name out. Tests per the builder (system_ticket_key 29/29, 25/29 on live; session_door 124/124); not rerun here.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key-2 (PR #3149; zip sha256 2390ad28 matches). Diffed against live mirror 3d59b5d: SupportIntake.php only (plus release.json); php -l is clean. (1) The re-check inside the merge's lock now selects SupportSettle::BUSY_SQL itself over every task row FOR UPDATE, the same test and the same lock as sq-settle-407, not a hand copy. (2) A refused merge backs off. It writes one line on the refused ticket (FOLD_REFUSED) saying why in plain words and the next step (R26), with the pair's state as evidence: a sha1 of both tickets' status and merge plus who is merged into the member. The clock skips the pair until that state changes, so there's no retry every tick and no line or ticket stream. The No-go stays, worded so. If the line can't be written, the refusal is kept in failed and tried next run. (3) The builder adds a test that keeps the old foldSystemOnce name out. Tests per the builder (system_ticket_key 29/29, 25/29 on live; session_door 124/124); not rerun here.",
+   "ticket": 524,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "2390ad28c0570cefc2b4b3f4e1d8b64e2d10fbd77fdce51e23a6752444b9e013",
+   "at": "2027-01-01T10:24:13Z"
   }
  ]
 }
