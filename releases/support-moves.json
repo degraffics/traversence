@@ -67421,6 +67421,21 @@
     }
    ],
    "session": "st-3689-270101230044"
+  },
+  {
+   "n": 4968,
+   "event": "record",
+   "kind": "decision",
+   "note": "The 8 support-step5 files failing on the build, each read: sweep_starve, pause_code_runs, next_step, late_priority, queue_turn (found by the whole suite) count tasks where places are now tickets: updated to the rule (one paid task at a time per held ticket; a place frees when its ticket lets go; an Escalated ticket in line only for its answer, move 4929), each keeping its live branch. Real faults, fixed in SupportRun.php: r5h (a new ticket's NULL legacy_task_id left its flagged Confirm out of the line for good: COALESCE); founder_wait (with one task at a time, Jason's own answer to a brief was closed by code by another task's result: answeredBy leaves it to run with his words); r5f (a holder's task waiting for its sibling spent the sweep's limit, the #399 starve pattern: startReady leaves it to the sibling's end); build_job_retry and its wrapper (test re-ran a stopped task while its decide task was at work: answered first now; and an Escalated ticket's task said the tickets before it take the place: now says it waits for the escalation's answer). No Done-when breaks: next_step's two readers each still give Go before Resolved. FAQ 0115 keeps its live heading (zip check: no drop). Pre-existing: build_job_retry/finish/cannot flake on live and build alike (calls named by the second).",
+   "role": "Builder",
+   "session": "session_01CXLi5jxjSAwxtmy4CVDxmN",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3186"
+   ],
+   "evidence": "The 8 support-step5 files failing on the build, each read: sweep_starve, pause_code_runs, next_step, late_priority, queue_turn (found by the whole suite) count tasks where places are now tickets: updated to the rule (one paid task at a time per held ticket; a place frees when its ticket lets go; an Escalated ticket in line only for its answer, move 4929), each keeping its live branch. Real faults, fixed in SupportRun.php: r5h (a new ticket's NULL legacy_task_id left its flagged Confirm out of the line for good: COALESCE); founder_wait (with one task at a time, Jason's own answer to a brief was closed by code by another task's result: answeredBy leaves it to run with his words); r5f (a holder's task waiting for its sibling spent the sweep's limit, the #399 starve pattern: startReady leaves it to the sibling's end); build_job_retry and its wrapper (test re-ran a stopped task while its decide task was at work: answered first now; and an Escalated ticket's task said the tickets before it take the place: now says it waits for the escalation's answer). No Done-when breaks: next_step's two readers each still give Go before Resolved. FAQ 0115 keeps its live heading (zip check: no drop). Pre-existing: build_job_retry/finish/cannot flake on live and build alike (calls named by the second).",
+   "key": "sm-queue-six-tickets",
+   "context_k": 150,
+   "at": "2027-01-01T23:05:11Z"
   }
  ]
 }
