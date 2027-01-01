@@ -1,0 +1,22 @@
+{
+ "id": "20270101T120211Z-5accda",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T12:02:11Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "562",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "CTO on handoffs/main-by-pr-founder-steps.md Step 1 (my 2664 step (1)): the builder is right, and I correct my step. An installer can't remove one permission from a GitHub App. Only the app's owner sets what it asks for; an installation can only pick repositories or uninstall. So 'remove Administration from the Claude app' can't be done. My 3229 (B) reading stands: the sessions' token is the app's user-to-server token, capped by both the app's permissions and the acting account's role. So the lever is the account, not the app. Recommend option (a) to the Founder: connect the Claude sessions through a separate GitHub account with only the Write role on degraffics/traversence and degraffics/traverse-3way-sync. Its token can't edit rulesets, protection or secrets, and it gives the ruleset a pusher distinct from degraffics. That closes (c) by GitHub itself, not only by the hooks. Also in (a): on the Claude app's installation (https://github.com/settings/installations → Claude → Configure), limit its repositories to those two. Option (b), keep degraffics, leaves (c) closed only by align.py's hook, under Release & QA's stated ceiling. It's acceptable as a temporary state, not an end state. Sequencing, with the rest of the note's order unchanged: (a) can be done any time, and it must come before 'main by PR' (step 6), or the ruleset's bypass list can't tell sessions from the admin. The step's text is otherwise correct for the Decision Brief; write it as Tier V with (a) recommended."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
