@@ -38329,6 +38329,19 @@
    "evidence": "All four gates are Go on 43d5d76d (planning 2879, design 2880, CTO 2888, build 2893). On the CTO's advisory (Running only, not BUSY_SQL with FOR UPDATE): a ticket with a queued, sent task could be merged, but release #946 (sm-start-closed-418) makes every send and start re-read the ticket under lock and stand down if it's closed or merged. So the race ends in a clean stand-down, not a run on a merged ticket. Follow-up ticket sm-system-key-2: use BUSY_SQL and FOR UPDATE in the fold, rename foldSystemOnce or gate it behind a marker, and stop a merge that's always refused from adding a backup line and a noGo every clock run (R&Q's 2893).",
    "ticket": 516,
    "at": "2027-01-01T08:13:44Z"
+  },
+  {
+   "n": 2895,
+   "event": "new",
+   "key": "sm-system-key-2",
+   "subject": "System-ticket fold follow-ups (after #516)",
+   "request": "From the CTO's 2888 and R&Q's 2893 on #516. (1) The fold should use BUSY_SQL with FOR UPDATE, not Running only. (2) Rename foldSystemOnce, or gate it behind a marker. (3) A merge that's always refused shouldn't add a backup line and a noGo every clock run: back off, or mark it. Tests.",
+   "category": "change",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: System-ticket fold follow-ups (after #516)"
   }
  ]
 }
