@@ -62441,6 +62441,22 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4636,
+   "task": 3525,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and rulings: build jobs #999, #2283, #2938 and #3520 all ended CANNOT. #3520's No-go says SupportQueue.php, MailImap.php and Mailboxes.php exceed the packet size limit, and the site says the same packet gets the same answer. A re-run would fail again, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3520 ended CANNOT because SupportQueue.php, MailImap.php and Mailboxes.php do not fit the job packet. Tasks #999, #2283 and #2938 failed the same way. A re-run of the same packet fails again, so a higher tier must split the build or change how the files are supplied."
+    }
+   ],
+   "session": "st-3525-270101201202"
   }
  ]
 }
