@@ -52476,6 +52476,23 @@
    "key": "sm-claims-on-live",
    "context_k": 115,
    "at": "2027-01-01T16:23:42Z"
+  },
+  {
+   "n": 3925,
+   "task": 2215,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Category Alert and area config/releases were mapped by rule at intake (a failure the site found in itself is an Alert, decisions/0184 \u00a71); the raising component is the release/build-job lane, so the area holds. Tier I confirmed: a machinery fix inside the release job's packet, with nothing needing a Founder ruling. Priority 2 (Urgent) confirmed: the build job for task #2199 failed twice and blocks TRV-20261225-00146. The request names the cause as the job's packet not carrying the two files it must edit whole (releases/support-queue-playbooks.json, claude-docs/support-queue-playbooks.md). Fix: the job packet, tools/batch/release_job.py or ReleaseJob. The diagnose step 2 duplicate check also lists TRV-20261225-00146 (the parent of task #2199), so this ticket is a child of it. Not merged here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Alert, system-raised; machinery fix, Tier I)"
+    }
+   ],
+   "session": "st-2215-270101162005"
   }
  ]
 }
