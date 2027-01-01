@@ -29883,6 +29883,21 @@
    "run": "53083607335",
    "evidence": "Actions run 53083607335 started (call st-1984-270101034048)",
    "session": "st-1984-270101034048"
+  },
+  {
+   "n": 2253,
+   "task": 1942,
+   "ticket": 346,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix and no setting. The fix is a data fix that only a person makes. Re-place run 1 folded guide town Glendale (town:108) into the kept town's guide (town:78) and left both guides, each with its words as they were. ADR 0164 (curators not controllers; never overwrite a person's words) says code never merges or edits a person's words, so no file or function changes and there are no tests to write. The existing Done-when already fits (compare place_guides town:78 and town:108 in https://traversence.com/admin/explore/place_guides, keep what is worth keeping in one or mark them intentionally separate). Nothing waits on it, and Undo of run 1 remains available. I checked only the packet, the thread and 0164.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: a data fix by a person, with no code or setting change. An Editor compares the Glendale guides (place_guides town:78 and town:108) at https://traversence.com/admin/explore/place_guides and keeps what is worth keeping in one, or marks them intentionally separate. Code does not edit the words (0164)."
+    }
+   ],
+   "session": "st-1942-270101033955"
   }
  ]
 }
