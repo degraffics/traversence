@@ -35477,6 +35477,21 @@
    "evidence": "Plan (code fix; no data fix or setting), confirming task #2316. Checked $SITE_APP/lib/SiteShare.php: afterMoves (line ~239) skips only isBuild records (Builder role + start/result/release/end, BUILD_KINDS line 48); stepWords (line 315/323) names every other 'record' move 'recording the ticket's <kind> by hand', which raised this alert. R0 (#1136) makes a role session's start/decision/question/end records on its ticket the mandated route, so they are not a step the site should take. Files and functions: (1) app/lib/SiteShare.php: add SiteShare::isRoleRecord(role, kind, gate): true when role is non-empty, gate is empty and kind is decision or question (start/end for any non-empty role); call it beside isBuild in afterMoves for both the support path (event=record) and the queue path (m.record); gate-verdict records (r.gate set) and empty-role records stay flagged. (2) Matching SQL helpers buildLineSql/buildMoveSql: extend so the site-share counts agree with the exemption. (3) tools/support-step5-tests/test_site_share.php (keeps 7a isBuild at line 142): add 7b (Release & QA decision record and Project Manager question record not flagged), 7c (gate verdict record still flagged), 7d (empty-role decision still flagged); run php tools/support-step5-tests/test_site_share.php \"$SITE_APP\" and cite PASS lines. Gap that stays real (gate verdicts recorded by hand) is a separate ticket, not hidden. Nothing changed on the site by this step.",
    "actions": [],
    "session": "st-2323-270101070107"
+  },
+  {
+   "n": 2680,
+   "event": "record",
+   "kind": "result",
+   "note": "Handover on PR #3135, zip sha256 018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee (built on Sync 2027-01-01 06:49 UTC, d22095e). Live, numbers only: 140 nation_shapes, 15,695 listings in search_index; on-land listings can't be counted by live-read (no boundary test), so the release's walk records them (search_index_state nations_walk1_moved / nations_walk1_hidden). Fix: Nations::guardEntity (held in nation_held_points, never deleted; pin to a public place or none) in api/ingest.php and IntakeStager approve/merge transactions; SearchIndex pins machine points on the land + one-time walk; publicPlace holds a ZIP-middle or held party. Tests: nations-guard-489-db.php 28/28 (MariaDB), nations-guard-489-paths.py 10/10, variants-db.php (Guard 2612 test changed; other results as live). Preflight clean but gates (planning; tier4 CTO). Left open: existing entities' raw points kept (search hides them); pages reading entities.latitude directly (listing map) not checked. The live-read run records (7) couldn't be deleted by this session (refused); their logs were deleted when read.",
+   "role": "CTO",
+   "session": "session_01CXLi5hWMcbEnEB5Vqq2XrG",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "Handover on PR #3135, zip sha256 018164b36b80a745ff0299b0ac4ce20f4e0874be71d0be79f1cd6b541562a0ee (built on Sync 2027-01-01 06:49 UTC, d22095e). Live, numbers only: 140 nation_shapes, 15,695 listings in search_index; on-land listings can't be counted by live-read (no boundary test), so the release's walk records them (search_index_state nations_walk1_moved / nations_walk1_hidden). Fix: Nations::guardEntity (held in nation_held_points, never deleted; pin to a public place or none) in api/ingest.php and IntakeStager approve/merge transactions; SearchIndex pins machine points on the land + one-time walk; publicPlace holds a ZIP-middle or held party. Tests: nations-guard-489-db.php 28/28 (MariaDB), nations-guard-489-paths.py 10/10, variants-db.php (Guard 2612 test changed; other results as live). Preflight clean but gates (planning; tier4 CTO). Left open: existing entities' raw points kept (search hides them); pages reading entities.latitude directly (listing map) not checked. The live-read run records (7) couldn't be deleted by this session (refused); their logs were deleted when read.",
+   "key": "sm-ingest-nations-guard",
+   "context_k": 145,
+   "at": "2027-01-01T07:03:53Z"
   }
  ]
 }
