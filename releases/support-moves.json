@@ -39501,6 +39501,23 @@
    "evidence": "CTO tier4 re-gate done: sm-system-key r4 Go, move 2974, on zip b48c0bc2. Nothing of my own changed.",
    "ticket": 516,
    "at": "2027-01-01T08:35:50Z"
+  },
+  {
+   "n": 2976,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-system-key r4 (zip b48c0bc2 verified = PR #3138 head 6d9993bd). The only difference from r3 (e544001a, my Go 2941) is one line, 192 of SupportIntake.php: the repeat-failure alarm calls SupportIntake::receive('system', ['id' => 'support-intake-repeat', \u2026]) by name, not self::receive, so send.py's failure-no-ticket check reads it. It behaves the same (the same static method), and the guards are unchanged: the alarm's own key, and lockAlarm reset in finally. Lint clean. system_ticket_key 23 of 23 on the mirror with the zip laid over. My r3 probe (every count line refused, 6 repeats: one finding ticket and one support-intake-repeat ticket, no recursion) holds for this identical logic. Zip check as the handover's session, with main's claims: clean. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-system-key r4 (zip b48c0bc2 verified = PR #3138 head 6d9993bd). The only difference from r3 (e544001a, my Go 2941) is one line, 192 of SupportIntake.php: the repeat-failure alarm calls SupportIntake::receive('system', ['id' => 'support-intake-repeat', \u2026]) by name, not self::receive, so send.py's failure-no-ticket check reads it. It behaves the same (the same static method), and the guards are unchanged: the alarm's own key, and lockAlarm reset in finally. Lint clean. system_ticket_key 23 of 23 on the mirror with the zip laid over. My r3 probe (every count line refused, 6 repeats: one finding ticket and one support-intake-repeat ticket, no recursion) holds for this identical logic. Zip check as the handover's session, with main's claims: clean. Not run: send.py --check (refused by the session hook).",
+   "ticket": 516,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b48c0bc2b051a6ea2a2826ca6bd3cd5b9884edc63c05151f51cd83f6f8d71f1d",
+   "at": "2027-01-01T08:36:01Z"
   }
  ]
 }
