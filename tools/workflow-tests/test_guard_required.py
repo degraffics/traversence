@@ -3,10 +3,10 @@
 
 Found on #489: gates() took any executive's tier4 unless tier4_roles() named the roles, so a release touching nations' land code could
 go out on the CTO's Go alone, before the Privacy & 0066 Guard's rules (decisions/0066, CLAUDE.md R33). Now a zip touching
-release_send.NATIONS_PATHS needs a tier4 Go recorded with role 'Privacy & 0066 Guard' on its sha, in addition to the CTO's.
+release_send.NATIONS_PATHS, or with a file calling the guard (NATIONS_READERS), needs a tier4 Go recorded with role 'Privacy & 0066 Guard' on its sha, in addition to the CTO's.
   python3 tools/workflow-tests/test_guard_required.py   (exit 0: no check failed)
 """
-import os, sys, unittest
+import io, os, sys, unittest, zipfile
 
 DOCS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
@@ -20,9 +20,26 @@ Z, Z_OLD = 'a' * 64, 'b' * 64
 # a mirror whose territories name none of the nations' paths: the Guard is required by the paths alone
 TERR = {'money': ['lib:Billing'], 'data': ['lib:DataMove'], 'address': ['/.htaccess'], 'nations': ['lib:Landmarks'],
         'privacy': ['lib:Auth']}
+F = 'app/ui/faq/'
 NATIONS_ZIPS = (['app/lib/Nations.php'], ['app/lib/ListingIdentity.php'], ['app/lib/SearchIndex.php'], ['app/lib/Geocoder.php'],
-                ['app/lib/IntakeStager.php'], ['app/lib/CrawlerIngest.php'], ['website/admin/nations.php'],
-                ['app/ui/faq/020-tribal-land.md'], ['website/about.php', 'app/lib/Nations.php'])
+                ['app/lib/crawler/IntakeStager.php'], ['app/lib/CrawlerIngest.php'], ['app/lib/HeldNames.php'], ['app/lib/AddBusiness.php'],
+                ['app/lib/ListingLocation.php'], ['website/admin/nations.php'], ['website/admin/landmarks.php'],
+                ['website/place/landmark.php'], ['website/api/place.php'], ['website/api/crawl/landmarks.php'], ['website/api/ingest.php'],
+                [F + '020-exploring-places/0500-how-do-tribal-lands-appear.md'],
+                [F + '030-the-directory-get-local/0140-why-don-t-some-landmarks-on-tribal-land-show.md'],
+                [F + '030-the-directory-get-local/1590-where-do-the-visitor-rules-on-a-tribal-place-come-from.md'],
+                [F + '030-the-directory-get-local/2340-what-does-traversence-show-on-a-tribal-nation-s-land.md'],
+                [F + '060-posting-guidelines-and-safety/0020-what-about-private-property-and-tribal-lands.md'],
+                ['website/about.php', 'app/lib/Nations.php'])
+MIRROR = os.environ.get('TV_MIRROR') or os.path.join(os.path.dirname(DOCS), 'traverse-3way-sync')
+
+
+def zip_of(files):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        for n, t in files.items():
+            z.writestr(n, t)
+    return zipfile.ZipFile(io.BytesIO(b.getvalue()))
 
 
 def g(n, sess, gate, verdict, sha=None, role=None):
@@ -84,8 +101,49 @@ class GuardRequired(unittest.TestCase):
         ok, missing = ready(['app/lib/Nations.php'], base() + [g(4, CTO, 'tier4', 'go', Z, 'CTO'), g(5, CTO, 'tier4', 'go', Z, 'Privacy & 0066 Guard')])
         self.assertFalse(ok); self.assertIn('from its own session', missing[0])
 
+    def test_a_new_caller_of_the_guard_is_caught_by_its_text(self):
+        for call in (b'<?php $n = Nations::at($lat, $lng);', b'<?php $w = Landmarks::visibleSql("l");', b'<?php HeldNames::held($x);',
+                     b'<?php $p = ListingIdentity::publicPlace($a, $b);', b'<?php $db->query("SELECT 1 FROM nation_held_points");'):
+            z = zip_of({'release.json': '{}', 'app/lib/NewReader.php': call, 'website/new.php': b'<?php echo 1;'})
+            nations = rs.zip_nations(z, ['app/lib/NewReader.php', 'website/new.php'])
+            self.assertEqual(nations, ['app/lib/NewReader.php'], call)
+            names = ['app/lib/NewReader.php', 'website/new.php']
+            self.assertTrue(rs.high_risk(names, {}, {}, TERR, nations))
+            self.assertEqual(rs.tier4_roles(names, {}, {}, TERR, nations=nations), ('cto', 'guard'))
+        z = zip_of({'app/lib/Other.php': b'<?php // says Nations but calls nothing', 'app/ui/faq/x.md': b'Nations::at'})
+        self.assertEqual(rs.zip_nations(z, ['app/lib/Other.php', 'app/ui/faq/x.md']), [])
+
+    def test_the_handover_facts_carry_the_readers(self):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, 'w') as z:
+            z.writestr('release.json', '{"ticket": 510}'); z.writestr('app/lib/NewReader.php', '<?php Nations::at(1, 2);')
+        ho = b'{"ticket": 510, "note": "x built on Sync: 2027-01-01 09:00 UTC", "session": "%s"}' % B.encode()
+        files = [{'filename': 'releases/handover/x.zip', 'status': 'added'}, {'filename': 'releases/handover/x.json', 'status': 'added'}]
+        _, facts, _ = rs.handover_refusals({'number': 1, 'head': {'ref': 'claude/x', 'sha': 'h'}, 'base': {'ref': 'main'}}, files,
+                                           b.getvalue(), ho, lambda t, *k: [], read_head=lambda p: None)
+        self.assertEqual(facts['nations'], ['app/lib/NewReader.php'])
+
+    @unittest.skipUnless(os.path.isdir(os.path.join(MIRROR, 'sync-app', 'lib')), 'no live mirror here (TV_MIRROR)')
+    def test_every_live_caller_is_caught(self):
+        # the live mirror's own files, at their zip paths: each that calls the guard is nations'-land code by its text
+        for top, zp in (('sync-app', 'app'), ('sync-storage', 'website')):
+            for d, _, fs in os.walk(os.path.join(MIRROR, top)):
+                for f in fs:
+                    if not f.endswith('.php'):
+                        continue
+                    full = os.path.join(d, f)
+                    with open(full, 'rb') as fh:
+                        body = fh.read()
+                    if rs.NATIONS_READERS.search(body):
+                        name = zp + full[len(os.path.join(MIRROR, top)):]
+                        self.assertEqual(rs.nations_paths([name], lambda n: body), [name])
+        for n in rs.NATIONS_PATHS:   # every listed path is a live file (a wrong path matches nothing: R&Q move 3141)
+            live = n.replace('app/', 'sync-app/', 1) if n.startswith('app/') else n.replace('website/', 'sync-storage/', 1)
+            self.assertTrue(os.path.isfile(os.path.join(MIRROR, live)), n)
+
     def test_a_zip_touching_no_nations_path_needs_no_guard(self):
-        self.assertEqual(rs.nations_paths(['website/about.php', 'app/ui/faq/021-other.md', 'app/lib/NationsX.php']), [])
+        self.assertEqual(rs.nations_paths(['website/about.php', 'app/ui/faq/020-exploring-places/0100-other.md', 'app/lib/NationsX.php',
+                                           'app/lib/IntakeStager.php']), [])
         self.assertEqual(rs.tier4_roles(['app/lib/Auth.php'], {}, {}, TERR), ('cto',))
         self.assertEqual(rs.tier4_roles(['website/about.php'], {}, {}, TERR), ())
         ok, missing = ready(['app/lib/Auth.php'], base() + [g(4, CTO, 'tier4', 'go', Z, 'CTO')])
@@ -97,6 +155,7 @@ class GuardRequired(unittest.TestCase):
         for r in ('Privacy & 0066 Guard', 'Privacy & Decision 0066 Guards', 'privacy-0066-guard'):
             self.assertEqual(rs.exec_role(r), 'guard', r)
         self.assertEqual(rs.exec_role('CTO'), 'cto')
+        self.assertEqual(rs.exec_role('CTO (0066 guard)'), 'cto')   # R&Q move 3141's advisory: an executive is never read as the Guard
         self.assertEqual(rs.named_roles(['Privacy & 0066 Guard', 'cfo']), {'guard', 'cfo'})
 
 

@@ -38,7 +38,8 @@ gate wins (a later No-go undoes a Go):
 - tier4, #2578: every executive tier4_roles() derives waits for its own Go on this zip's sha (exec_role of the record's --role), each from
   its own session: a territory's owner (TIER4_OWNER: money the CFO; data, address, privacy the CTO), the CTO for any other high-risk
   reason, and any the handover json, release.json or the ticket's moves name in "tier4_roles". One executive's Go never stands for another's.
-- tier4, sm-guard-required (support move 2749; 0066, R33): a zip touching NATIONS_PATHS (nations' land code) is high-risk and waits for the
+- tier4, sm-guard-required (support moves 2749, 3141; 0066, R33): a zip touching NATIONS_PATHS, or with a file calling NATIONS_READERS
+  (nations' land code), is high-risk and waits for the
   Privacy & 0066 Guard's own Go on its sha (role 'Privacy & 0066 Guard') as well as the CTO's (tools/workflow-tests/test_guard_required.py).
 #2522: a refusal is also told on the PR (tell_pr, once per head and reason), and a builder's `release_send.py preflight` (and the git-push hook)
 runs the same pre-door refusals (handover_refusals) before the push. Its test: tools/release-tests/release-send-refusal-test.py.
@@ -235,8 +236,9 @@ def in_territory(name, terr):
     return ''
 
 
-def high_risk(names, plan, ho, terr=()):
-    """terr: parse_territories()'s dict; () when not read here (pick without a mirror), None when unreadable (fails closed)."""
+def high_risk(names, plan, ho, terr=(), nations=()):
+    """terr: parse_territories()'s dict; () when not read here (pick without a mirror), None when unreadable (fails closed).
+    nations: zip_nations()'s paths (the readers found in the zip's text; the listed paths are matched from names here)."""
     """Pure: why the release needs its Tier 4 record ('' when it doesn't)."""
     if plan.get('data_reason'):
         return 'it changes live data (data_reason: territory 2, 0180)'
@@ -249,7 +251,7 @@ def high_risk(names, plan, ho, terr=()):
             return 'it carries a migration (%s)' % n
         if n in PIPELINE:
             return 'it changes the release pipeline (%s)' % n
-        if nations_paths([n]):
+        if n in nations or nations_paths([n]):
             return 'it touches nations\' land code (%s: decisions/0066, R33)' % n
         if n.startswith('app/lib/') and n.count('/') == 2 and os.path.basename(n) in SERVICE_DEFS:
             return 'it changes the outside services\' lists (%s): their php check is not run on a handover' % n
@@ -266,20 +268,47 @@ def high_risk(names, plan, ho, terr=()):
 # services' lists, data_reason, drops, release.json's high_risk, unreadable territories), is the platform's: the CTO.
 TIER4_OWNER = {'money': 'cfo', 'data': 'cto', 'address': 'cto', 'privacy': 'cto'}
 
-# sm-guard-required (support move 2749; decisions/0066, CLAUDE.md R33): the nations'-land code. A zip touching any of these needs the
+# sm-guard-required (support moves 2749, 3141; decisions/0066, CLAUDE.md R33): the nations'-land code. A zip touching any of it needs the
 # Privacy & 0066 Guard's own Tier 4 Go on its sha as well as the CTO's, whatever TeamRunner::TERRITORIES says (#489, #510: releases #950,
-# #954 touched them). The one list: an entry ending '/' or '-' matches as a prefix (app/ui/faq/020-*: the FAQ's tribal-land entries),
-# any other as the exact path. Test: tools/workflow-tests/test_guard_required.py.
-NATIONS_PATHS = ('app/lib/Nations.php', 'app/lib/Landmarks.php', 'app/lib/ListingIdentity.php', 'app/lib/SearchIndex.php',
-                 'app/lib/Geocoder.php', 'app/lib/IntakeStager.php', 'app/lib/CrawlerIngest.php', 'website/admin/nations.php',
-                 'app/ui/faq/020-')
+# #954 touched it). Two rules, kept here and nowhere else: NATIONS_PATHS, exact zip paths (the guard's own code, the pages and endpoints
+# that show or take nations' places, and the FAQ's tribal-land entries, by file); and NATIONS_READERS, any PHP or JS file in the zip whose
+# text calls the guard (Nations::, HeldNames::, Landmarks::visible…, publicPlace(), nation_held_points), so a new caller is caught
+# without being listed. Test: tools/workflow-tests/test_guard_required.py.
+NATIONS_PATHS = ('app/lib/Nations.php', 'app/lib/Landmarks.php', 'app/lib/HeldNames.php', 'app/lib/ListingIdentity.php',
+                 'app/lib/SearchIndex.php', 'app/lib/Geocoder.php', 'app/lib/crawler/IntakeStager.php', 'app/lib/CrawlerIngest.php',
+                 'app/lib/AddBusiness.php', 'app/lib/ListingLocation.php',
+                 'website/admin/nations.php', 'website/admin/landmarks.php', 'website/place/landmark.php', 'website/api/place.php',
+                 'website/api/crawl/landmarks.php', 'website/api/ingest.php', 'website/api/held-hashes.php',
+                 'app/ui/faq/020-exploring-places/0400-why-does-a-landmark-s-page-have-no-map-or-directions.md',
+                 'app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md',
+                 'app/ui/faq/030-the-directory-get-local/0140-why-don-t-some-landmarks-on-tribal-land-show.md',
+                 'app/ui/faq/030-the-directory-get-local/1590-where-do-the-visitor-rules-on-a-tribal-place-come-from.md',
+                 'app/ui/faq/030-the-directory-get-local/2340-what-does-traversence-show-on-a-tribal-nation-s-land.md',
+                 'app/ui/faq/060-posting-guidelines-and-safety/0020-what-about-private-property-and-tribal-lands.md')
+NATIONS_READERS = re.compile(rb'\b(?:Nations|HeldNames)::|\bLandmarks::visible|\bpublicPlace\s*\(|\bnation_held_points\b')
 GUARD = 'guard'   # the role key tier4_roles() and tier4_missing() use for the Privacy & 0066 Guard
 ROLE_LABEL = {GUARD: 'Privacy & 0066 Guard'}
 
 
-def nations_paths(names):
-    """Pure: the zip's paths that are nations'-land code (NATIONS_PATHS), in order."""
-    return [n for n in names or () if any(n.startswith(e) if e.endswith(('/', '-')) else n == e for e in NATIONS_PATHS)]
+def nations_paths(names, read=None):
+    """Pure but for read: the zip's paths that are nations'-land code, in order: listed in NATIONS_PATHS, or (read(name) -> bytes or
+    None, the zip's copy) a .php or .js file whose text matches NATIONS_READERS."""
+    out = []
+    for n in names or ():
+        if n in NATIONS_PATHS:
+            out.append(n)
+        elif read and n.endswith(('.php', '.js')):
+            b = read(n)
+            if b and NATIONS_READERS.search(b):
+                out.append(n)
+    return out
+
+
+def zip_nations(z, names):
+    """The nations'-land paths of an open zip (nations_paths with its bytes)."""
+    return nations_paths(names, lambda n: z.read(n))
+
+
 EXECS = {'ceo': 'executive officer', 'coo': 'operating officer', 'cfo': 'financial officer', 'cto': 'technology officer',
          'cio': 'information officer', 'cmo': 'marketing officer'}
 
@@ -287,7 +316,7 @@ EXECS = {'ceo': 'executive officer', 'coo': 'operating officer', 'cfo': 'financi
 def exec_role(role):
     """Pure: 'cfo', 'cto', … from a recorded role ('CFO', 'Chief Financial Officer (4)'); '' when it names no executive."""
     r = str(role or '').strip().lower()
-    if re.search(r'\b0066\b.*\bguards?\b', r):   # 'Privacy & 0066 Guard', 'Privacy & Decision 0066 Guards' (sm-guard-required)
+    if re.match(r'privacy\b.*\b0066\b.*\bguards?\b', r):   # 'Privacy & 0066 Guard', 'Privacy & Decision 0066 Guards'; never 'CTO (0066 guard)'
         return GUARD
     for k, words in EXECS.items():
         if re.search(r'\b%s\b' % k, r) or words in r:
@@ -313,10 +342,10 @@ def ticket_roles(moves, ticket):
     return out
 
 
-def tier4_roles(names, plan, ho, terr=(), moves=(), ticket=None):
+def tier4_roles(names, plan, ho, terr=(), moves=(), ticket=None, nations=()):
     """Pure (#2578): every executive whose Tier 4 Go this release needs, sorted; () when it is not high-risk. Each territory the
     zip touches brings its owner; any other high-risk reason brings the CTO; the handover's and the ticket's tier4_roles add theirs."""
-    if not high_risk(names, plan, ho, terr):
+    if not high_risk(names, plan, ho, terr, nations):
         return ()
     roles = named_roles(ho.get('tier4_roles')) | named_roles(plan.get('tier4_roles')) | ticket_roles(moves, ticket)
     platform = bool(plan.get('data_reason') or (ho.get('drops') or '').strip() or plan.get('high_risk') or terr is None)
@@ -326,7 +355,7 @@ def tier4_roles(names, plan, ho, terr=(), moves=(), ticket=None):
             roles.add(TIER4_OWNER.get(t.split(':')[0], 'cto'))
         elif high_risk([n], {}, {}, ()):
             platform = True
-    if nations_paths(names):   # sm-guard-required: the Guard's Go, in addition to the CTO's (0066, R33)
+    if nations or nations_paths(names):   # sm-guard-required: the Guard's Go, in addition to the CTO's (0066, R33)
         roles |= {GUARD, 'cto'}
     if platform or not roles:
         roles.add('cto')
@@ -743,9 +772,10 @@ def handover_refusals(pr, files, zb, jb, moves_of, sent=False, read_head=lambda 
         with zipfile.ZipFile(io.BytesIO(zb or b'')) as z:
             plan = json.loads(z.read('release.json'))
             names = [x for x in z.namelist() if not x.endswith('/')]
+            nations = zip_nations(z, names)   # sm-guard-required: the Guard's code, by path or by what the zip's files call
     except (ValueError, KeyError, zipfile.BadZipFile) as e:
         return stem, None, ['the handover\'s zip or json can\'t be read (%s)' % type(e).__name__]
-    facts = {'ho': ho, 'plan': plan, 'names': names, 'zsha': hashlib.sha256(zb).hexdigest()}
+    facts = {'ho': ho, 'plan': plan, 'names': names, 'nations': nations, 'zsha': hashlib.sha256(zb).hexdigest()}
     probs = handover_problems(pr, ho, plan)
     if not probs and ho.get('records'):
         with zipfile.ZipFile(io.BytesIO(zb)) as z:
@@ -780,8 +810,8 @@ def candidate(pr, gh, cwd=DOCS, mirror=''):
                                **({'ticket': t} if t is not None else {}))
     ho, zsha = facts['ho'], facts['zsha']
     terr = territories(mirror) if mirror else ()
-    risky = high_risk(facts['names'], facts['plan'], ho, terr)   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
-    roles = tier4_roles(facts['names'], facts['plan'], ho, terr, moves[ho['ticket']], ho['ticket'])   # #2578: each executive's own Go
+    risky = high_risk(facts['names'], facts['plan'], ho, terr, facts.get('nations', ()))   # pick reads the mirror's TeamRunner.php too (CTO r9 M3): it waits, never loops
+    roles = tier4_roles(facts['names'], facts['plan'], ho, terr, moves[ho['ticket']], ho['ticket'], facts.get('nations', ()))   # #2578: each executive's own Go
     ok, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], zsha, bool(risky), bool((ho.get('drops') or '').strip()), roles)
     info.update(ticket=ho['ticket'], zsha=zsha, ho=ho, risky=risky, roles=list(roles), session=str(ho.get('session') or ''))
     if not ok:
@@ -1286,10 +1316,11 @@ def cmd_land(a, gh=None, cwd=DOCS, landing=None):
     with zipfile.ZipFile(zp) as z:
         plan = json.loads(z.read('release.json'))
         names = [x for x in z.namelist() if not x.endswith('/')]
+        nations = zip_nations(z, names)   # sm-guard-required
     terr = territories(a.mirror)
-    risky = high_risk(names, plan, h['ho'], terr)   # Tier 4 (2): recomputed here, with the mirror's territories
+    risky = high_risk(names, plan, h['ho'], terr, nations)   # Tier 4 (2): recomputed here, with the mirror's territories
     moves = moves_history(h['ticket'], cwd)   # CTO r2 S2: a No-go recorded while send.py ran stops it here
-    roles = tier4_roles(names, plan, h['ho'], terr, moves, h['ticket'])   # #2578: each executive's own Go on this zip
+    roles = tier4_roles(names, plan, h['ho'], terr, moves, h['ticket'], nations)   # #2578: each executive's own Go on this zip
     ok, missing = gates(moves, h['ticket'], h['ho']['session'], h['zsha'], bool(risky), bool((h['ho'].get('drops') or '').strip()), roles)
     if not ok:
         why = '%s%s' % (('it is high-risk (%s) and ' % risky) if risky else '', '; '.join(missing)[:600])
@@ -1464,8 +1495,8 @@ def preflight(cwd=DOCS, ref='HEAD', fetch=True, mirror='', door=True):
         if why:
             return why, []
     terr = territories(m) if door and m else ()
-    risky = high_risk(facts['names'], facts['plan'], ho, terr)
-    roles = tier4_roles(facts['names'], facts['plan'], ho, terr, moves[ho['ticket']], ho['ticket'])
+    risky = high_risk(facts['names'], facts['plan'], ho, terr, facts.get('nations', ()))
+    roles = tier4_roles(facts['names'], facts['plan'], ho, terr, moves[ho['ticket']], ho['ticket'], facts.get('nations', ()))
     _, missing = gates(moves[ho['ticket']], ho['ticket'], ho['session'], facts['zsha'], bool(risky), bool((ho.get('drops') or '').strip()), roles)
     return [], missing
 
