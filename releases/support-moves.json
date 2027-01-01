@@ -23907,6 +23907,19 @@
    "run": "53061260071",
    "evidence": "Actions run 53061260071 started (call st-1149-270101001935)",
    "session": "st-1149-270101001935"
+  },
+  {
+   "n": 1789,
+   "event": "new",
+   "key": "sm-start-closed-ticket",
+   "subject": "A task can start on a ticket closed milliseconds earlier",
+   "request": "From Release & QA's advisory on sq-settle-407 r2 (move 1787): settle now counts a sent or queued task as busy, but the send and start paths don't re-check whether the ticket was closed or merged in between. That leaves a window of milliseconds. Have the send and start paths re-read the ticket's status under the same row lock and stand down if it's closed or merged. Add a test.",
+   "category": "change",
+   "area": "app/lib",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: A task can start on a ticket closed milliseconds earlier"
   }
  ]
 }
