@@ -48612,6 +48612,16 @@
    "run": "53153218262",
    "evidence": "Actions run 53153218262 started (call st-2831-270101144006)",
    "session": "st-2831-270101144006"
+  },
+  {
+   "n": 3640,
+   "task": 2919,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix). Cause: app/lib/GaugeTasks.php supportClosed() (~line 1800) does require_once SupportRun.php then calls SupportRun::onWork('closed'); onWork uses SupportQueue (SupportQueue::ensure/ticket, SupportRun.php ~170-303) but SupportRun.php does not load SupportQueue.php, so a caller that loaded only GaugeTasks gets 'Class SupportQueue not found' (same class of fault as move 20598 fixed in SupportRun::fromGit). Change: in supportClosed(), right after the require_once of SupportRun.php, add require_once __DIR__ . '/SupportQueue.php' (guarded by is_file like the existing line); no other behaviour changes; the try/catch and intake fallback stay. Tests: new tools/support-tests/test_gauge_closed_loads_queue.php <root>/app, modelled on test_support_run_loads_queue.php: assert supportClosed's body requires SupportQueue.php before the SupportRun::onWork call (source check), plus a runtime check on the test DB: a fresh PHP process that loads only GaugeTasks.php, closes a Work ticket row (cleared_at set) with a follower support task, calls GaugeTasks::supportClosed, and asserts no support-closed-wake ticket is raised and the follower woke. Also re-run test_support_run_loads_queue.php to show it still passes. Earlier build-job runs (#1652, #2056, #2589) failed because the job was not given the whole current GaugeTasks.php (machinery tickets TRV-20270101-00042, -00130); the build step needs that file supplied as input, or the one-line edit made from the mirror. The watchdog (SupportRun::wakeFollowers) covers the wait meanwhile. No data fix or setting needed.",
+   "actions": [],
+   "session": "st-2919-270101144000"
   }
  ]
 }
