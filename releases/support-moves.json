@@ -39088,6 +39088,16 @@
    "verdict": "go",
    "sha": "8d7a6ea68cc44a9c78b61535223ef39552d8eff1ce45de0fdf56fa8837a8a8bd",
    "at": "2027-01-01T08:26:52Z"
+  },
+  {
+   "n": 2948,
+   "task": 2502,
+   "ticket": 412,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: a code fix (machinery, config/releases); no data fix or setting. Checked the live mirror: defect 1 from task #1645 is already fixed. ReleaseJob::cannot() and the CANNOT branch in ReleaseJob::send (app/lib/ReleaseJob.php:12-16, 68-82) hand a CANNOT off with its reason. Run as stated, tools/releases-tests/test_release_job_cannot.php passes (all ok), tools/release-tests/test_release_job.php passes (all passed) and tools/support-step5-tests/build_job_retry.php passes (30 checks, 0 failed). The two failed jobs for #1631 predate that branch. Defect 2 is still open in app/lib/SupportRun.php. (a) sendBuildJob (~1282-1310) attaches only the app/website/trvgo paths named in earlier Done evidence, so a CANNOT's named files (Releases.php, the releases tick script, the Permissions seed migration, tools/support-step3-tests/gate.php) never reach the retry. (b) onBuildAnswer -> buildFailed -> block re-sends the task once unchanged after a CANNOT, which repeats the same CANNOT. Changes: 1) SupportRun::onBuildAnswer: when the line starts 'CANNOT:', skip the unchanged re-send and stop the task with the need as its one question (buildFailed opens the machinery ticket at once). 2) SupportRun::sendBuildJob: before sending, read the need from the task's last CANNOT line (the task's stored result or thread) and add every app/..., website/... or trvgo/... path it names, and tools/<area>-tests/... paths, to  under the existing 150000-byte cap. 3) If a named file is over the cap, the ticket is split so Releases::pages() goes first. Tests: extend tools/support-step5-tests/build_job_retry.php with (i) a CANNOT answer is not re-sent and opens one machinery ticket with the need, and (ii) a retry after a CANNOT naming app/lib/Releases.php has that file in its prompt; keep tools/releases-tests/test_release_job_cannot.php and tools/release-tests/test_release_job.php green. Then re-run task #1631 from TRV-20261218-00001. Not run here: no code changed in this step; nothing on the live site touched. The five possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) were not verified, so none is closed as a duplicate.",
+   "actions": [],
+   "session": "st-2502-270101082406"
   }
  ]
 }
