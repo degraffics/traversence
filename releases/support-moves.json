@@ -50540,6 +50540,22 @@
    "run": "53159093150",
    "evidence": "Actions run 53159093150 started (call st-1795-270101153037)",
    "session": "st-1795-270101153037"
+  },
+  {
+   "n": 3781,
+   "task": 3011,
+   "ticket": 341,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #2994's No-go on the thread: the release job failed twice (rel-st2994-270101152142 and -152516) with the same CANNOT, the change needs app/lib/SupportRun.php and tools/page-audit/support_move.py, which the build job could not take. A third run would give the same answer, and the site already opened machinery ticket TRV-20270101-00178 for the failed build. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2994 failed twice with the same CANNOT (the build job cannot change app/lib/SupportRun.php and tools/page-audit/support_move.py); a rerun repeats it, so it goes up by tier. Machinery ticket TRV-20270101-00178 is already open."
+    }
+   ],
+   "session": "st-3011-270101153014"
   }
  ]
 }
