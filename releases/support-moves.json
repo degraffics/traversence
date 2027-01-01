@@ -34720,6 +34720,23 @@
    "evidence": "Could not re-run task #874: the batch lane needs BATCH_API_KEY, which is not set in this job (tools/batch/release_job.py is the only path; I did not hand-edit the test to bypass it, R0). Checked the current state: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" gives FAIL 'mirrored + migration marked live', FAIL 'all three live:true', FAIL 'no migration still marked' (ok on the other two). Cause: line 12's str_replace strip list only removes the Database.php and Releases.php requires; ReleaseWatch.php:379 does require_once __DIR__.'/DocsRepo.php', which resolves to tools/release-gate-tests/DocsRepo.php (missing). So the change #874 asked for (a third entry \"require_once __DIR__ . '/DocsRepo.php';\" on line 12) is still needed and the Done-when is not yet met. Next: re-run #874 from a session/site with the batch key, or give this task the key.",
    "actions": [],
    "session": "st-2235-270101063643"
+  },
+  {
+   "n": 2624,
+   "task": 2237,
+   "ticket": 264,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (a code/input fix, no site code change): the cause (task #1039, #1876) is an input gap, not a fault in tools/batch/release_job.py or the Batch lane: job() takes its sources only from --files, and both batches answered the one-line CANNOT the SYSTEM prompt prescribes for insufficient sources. Files and steps: (1) re-run task #1034 on TRV-20261218-00007 through tools/batch/release_job.py --ticket <N> --id <new id> --prompt <task 1034's text> --files with app/lib/SupportQueue.php, app/lib/Scheduler.php and the comms_mail/comms_route schema (its migration SQL, or the DDL in the file that creates them) added to the files the first two runs had; a new job id so it is not read as the retry already used. (2) If the packet is too big for one release, split the reader into releases that each fit (R6), the first taking inbound filing by ticket number and Message-ID idempotence, the second the Scheduler job for the support@ read. (3) No change to release_job.py, ReleaseJob or the Batch lane. Tests that prove it: tools/batch-tests/batch_feeder_test.php and tools/batch-tests/test_batch_requests.php (the packet builds and carries the added files; run as php tools/batch-tests/<t>.php $SITE_APP), then the re-run's own result: a release.json replaces the CANNOT line, and that release passes send.py's zip check. Done-when is already set on the ticket. Not run here: this step is a plan; the re-run is the next task.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #1034 on TRV-20261218-00007 with app/lib/SupportQueue.php, app/lib/Scheduler.php and the comms_mail/comms_route schema added to --files (new job id; split into releases if too big)",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-2237-270101063645"
   }
  ]
 }
