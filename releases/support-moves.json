@@ -43581,6 +43581,28 @@
     }
    ],
    "session": "st-2011-270101100306"
+  },
+  {
+   "n": 3275,
+   "task": 2458,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task #2010's result: the release job rel-st1990 answered CANNOT (release_job.py SYSTEM prompt, 'CANNOT: <why>' when sources are insufficient) because task #1990 was sent without app/scripts/support_tick.php, where runApproved's rolling batch lives (exists at site/app/scripts/support_tick.php; tools/support-step5-tests/rolling.php not yet present). The resend used the same files, so it failed the same way. Not a release_job.py fault: the job behaved as designed. Decided at Tier I: re-run #1990 with the missing sources.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the failure is task #1990 input list, not release_job.py. Re-run #1990 with --files including app/scripts/support_tick.php and the SupportIntake it calls; no change to the job or its CANNOT rule.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt (CANNOT rule); task #2010 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1990 (write tools/support-step5-tests/rolling.php) with files app/scripts/support_tick.php and app/lib/SupportIntake.php added to its inputs; or build it by a session if the job refuses again",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-2458-270101100342"
   }
  ]
 }
