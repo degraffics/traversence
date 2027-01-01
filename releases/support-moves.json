@@ -55187,6 +55187,29 @@
    "run": "53172830544",
    "evidence": "Actions run 53172830544 started (call st-2802-270101172418)",
    "session": "st-2802-270101172418"
+  },
+  {
+   "n": 4125,
+   "task": 3209,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read app/lib/SupportRun.php (live mirror, sendBuildJob l.1469-1512, buildSystem, onBuildAnswer l.1514, buildFailed l.1606), tools/batch/release_job.py, and BatchRun.php's job 'files' handling (l.180). Fix set: a CODE fix (no data fix, no setting). Cause (task #2292): sendBuildJob collects only app|website|trvgo paths in the done tasks' evidence/handoffs, and skips any whole file once the total passes 150000 bytes; SupportRun.php is 337 KB and SupportQueue.php 279 KB so neither can ever be given, and the re-send built the same packet. Plan: (1) app/lib/SupportRun.php sendBuildJob: (a) also scan the build task's own text ($t['task']) for paths, so a file named in the task is included; (b) for a file over 150000 bytes, give a slice instead of skipping: a path may carry a slice, 'app/lib/SupportRun.php::onBuildAnswer,buildFailed,sendBuildJob' (function names) or ':586-640' (line range), parsed from the task text/evidence; a new private static helper sliceFile(string $txt, string $spec): string cuts each named function (from its docblock/signature to its matching closing brace) with 60 lines of context, labelled '--- live <path> (slice: <spec>, lines a-b of N) ---'; an oversize file with no slice named is listed as 'not given: N bytes, name a slice (path::function or path:from-to)' instead of the current vague limit text; slices count against the 150000 total. (c) the prompt says a slice is not the whole file. (2) Output side: the builder must return WHOLE files, and a 337 KB file exceeds the job's 32000 max_tokens, so a slice job answers with 'SLICE <path> <spec>' blocks holding the changed functions whole, and the site's apply step (the code that writes FILE blocks) splices them over the same named functions/line range in the newest live copy, refusing if the function is missing or the live slice changed (byte check against the slice given). Put the SLICE rule in app/data/release-job-system.txt and in tools/batch/release_job.py SYSTEM (kept in step by tools/support-step5-tests/no_dead_ends.php). (3) tools/batch/release_job.py: --files accepts 'path::fn1,fn2' and 'path:from-to'; job() writes the sliced text to the job's files list (BatchRun takes whole-file paths, so the slice is sent as a prompt block or a temp file under the run folder, cached 1h when repeated). (4) Tests: new tools/support-step5-tests/build_job_slice.php (fails on old code): a 337 KB fixture file with a named function is given as a slice under the cap; a task naming 'app/lib/SupportRun.php::buildFailed' gets that path; an oversize path without a slice gets the 'name a slice' line; the slice splice replaces only the named function byte-identically elsewhere and refuses a changed live slice; plus tools/batch-tests for release_job.py --files parsing; rerun build_job_retry.php, build_job_finish.php, build_place.php, no_dead_ends.php unchanged. Then re-run task #2263 (TRV-20261226-00074) from its ticket with 'app/lib/SupportRun.php::onBuildAnswer,buildFailed' and 'app/lib/SupportQueue.php::inbound,ticket,apply' in its text. Tier 1, machinery only (R0: only machinery may bypass the site); no money, no person-facing page, so no design gate. Nothing changed in code here; no tests run (plan step).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the sliced-file packet: in app/lib/SupportRun.php sendBuildJob read paths from the build task text too and give oversize files as named slices (path::function or path:from-to) with a clear not-given line; splice SLICE answer blocks over the named functions in the apply step; add the SLICE rule to app/data/release-job-system.txt and tools/batch/release_job.py (--files path::fn, path:from-to); new tests tools/support-step5-tests/build_job_slice.php (fails on old code) and a release_job.py parse test; existing build_job_* and no_dead_ends tests still pass",
+     "action": "build",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "After the sliced-file build is live, re-run task #2263 (TRV-20261226-00074) from its ticket, naming app/lib/SupportRun.php::onBuildAnswer,buildFailed and app/lib/SupportQueue.php::inbound,ticket,apply in its text",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3209-270101172008"
   }
  ]
 }
