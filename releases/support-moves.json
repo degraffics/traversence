@@ -57741,6 +57741,31 @@
     }
    ],
    "session": "st-3315-270101182851"
+  },
+  {
+   "n": 4315,
+   "task": 3048,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2561's stop (ADR and duplicate check, No-go twice). ADR check returned 'Go: open': the queue and its Diagnose steps are set by decisions/0184, nothing new is being decided, so nothing awaits the ADR manager. Duplicate check only flagged five tickets by similarity; task #2562 found this ticket's specific cause (SupportRun::sendBuildJob 150000-byte cap vs SupportQueue.php 279101 bytes, so the file can never be given and a CANNOT retry repeats identically), and #2563 confirmed category, area, Tier I, Urgent. Decision (Tier I, machinery fix in Operations lane, R20): withdraw #2561 as answered, keep this ticket open, and the work goes on to Resolving: fix sendBuildJob to carry oversized files as named-function excerpts (or split the job) and not retry a size-cap CANNOT unchanged; the five possible duplicates are checked at merge from Related tickets when the fix is released.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2561,
+     "reason": "Answered: ADR check is Go (set by decisions/0184, nothing new); duplicate matches are similarity only and this ticket has its own found cause (#2562)."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the size-cap failure of build job rel-st2510-270101084707 is a machinery fix; SupportRun::sendBuildJob carries a file over the 150000-byte cap as an excerpt of the functions the plans name (or the build task is split), and a CANNOT caused by the size cap is not retried unchanged.",
+     "cite": "decisions/0184; task #2562 result; CLAUDE.md R20"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered (Tier I, not sent to Jason): task #2561 withdrawn, the ADR check found nothing new to decide (0184 sets it), the duplicate list is similarity only and this ticket has its own cause (#2562: SupportQueue.php at 279101 bytes exceeds the 150000-byte job cap). Next: fix SupportRun::sendBuildJob as in the ruling, then re-run task #2510 from its ticket."
+    }
+   ],
+   "session": "st-3048-270101182925"
   }
  ]
 }
