@@ -54193,6 +54193,23 @@
    "evidence": "Read the request and thread. Cause: support move 2644 (task #1878, a Diagnostic's decide task on TRV-20261226-00093) was refused by the site's move validator because a decide task answers with one typed action (closed_duplicate, with a cite naming the duplicated ticket or the decision that sets it), and the recorded result did not carry it. The refusal text is emitted by the site, not by code in this repo (grep of tools/page-audit found none). The move was never applied, so #1878 is still open. The duplicate check (tasks #2266, runs 1 and 2) found possible duplicates: TRV-20261225-00137, TRV-20261226-00099, TRV-20261226-00100, TRV-20270101-00026 and TRV-20270101-00027. The same refusal class has been raised before, so this ticket is likely a duplicate of those. Next step: the Project Manager (task #2760) should either record #1878's result again as closed_duplicate with a cite, or merge this ticket into the earliest of those. Tier 1 and priority 2 are consistent with the evidence. I changed no field.",
    "actions": [],
    "session": "st-2267-270101165617"
+  },
+  {
+   "n": 4050,
+   "task": 3173,
+   "ticket": 484,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Reproduced: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP fails ('FAIL no migration still marked'; require_once of DocsRepo.php inside eval'd ReleaseWatch::markDelivery resolves to tools/release-gate-tests/DocsRepo.php and is missing). Cause of the job failures: release job for task #3140 was given no job files, so it could not output the whole test. Plan = code fix, one line, file tools/release-gate-tests/test_markdelivery_migration.php line 14: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list (the test defines its own DocsRepo stub at line 16); no change to app/lib/ReleaseWatch.php. Proof: the same test run with $SITE_APP must print all 'ok' lines and no FAIL. Re-run task must list files: tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php. No data fix, no setting.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run the build: fix tools/release-gate-tests/test_markdelivery_migration.php line 14 (add require_once __DIR__ . /DocsRepo.php to the str_replace strip list); JOB FILES must list tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php so the whole test text is given; prove with php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP (all ok, no FAIL); send as a release naming this ticket.",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3173-270101165641"
   }
  ]
 }
