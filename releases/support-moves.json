@@ -42669,6 +42669,22 @@
    "evidence": "Plan (steps 2-7): Scope: pm-run, pm-task, run-failures write run records via tools/page-audit/run_record.py to support moves (releases/support-moves.json); Work-queue history kept (R3). Files: tools/page-audit/run_record.py; .github/workflows/pm-run.yml (:224,:511,:529,:623,:769 use run_record.py / --support-moves), run-failures.yml (:67 checks both files), pm-task.yml; tools/pm-run/triage.py, tools/pm-task/land.py, tools/batch/batch.py readers. Integration map: writers -> support-moves.json; readers (taken, plan-take, do-groups, call_zip) read both; Release & QA Go at bfa432f (PR #3085). Tests: python3 tools/workflow-tests/test_runs_to_support.py ran now on main: Ran 15 tests, OK (fixture fixed by 3385e26db). Claims: no file left to change, so nothing to claim; no new build task needed. Remaining step: verify the Done-when and close.",
    "actions": [],
    "session": "st-2659-270101094441"
+  },
+  {
+   "n": 3207,
+   "task": 2660,
+   "ticket": 361,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1930 (by-hand compare of place_guides town:228 and town:223) stopped twice because agent sessions have no admin sign-in; the words exist only in the live admin. Rerunning a session cannot succeed. decisions/0164 R2 forbids code merging or editing the words, so the compare must be a person Editor's by-hand work. Within Tier III; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1930 stays as the ticket's open work and is not rerun by an agent session (no admin sign-in, so it cannot read the guides). It waits for a person with the Editor role to compare town:228 and town:223 by hand at https://traversence.com/admin/explore/place_guides, keep what is worth keeping, and record kept and set-aside on the ticket. Nothing is merged or edited by code. The merge is done and nothing is harmed by waiting; Undo of run 1 remains available. Tier III, decided here, not sent to Jason.",
+     "cite": "decisions/0164 R2; CEO ruling task #1858"
+    }
+   ],
+   "session": "st-2660-270101094525"
   }
  ]
 }
