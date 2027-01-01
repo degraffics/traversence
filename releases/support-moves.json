@@ -34548,6 +34548,23 @@
     }
    ],
    "session": "st-1876-270101063406"
+  },
+  {
+   "n": 2611,
+   "task": 2236,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Cause (tasks #889, #1874): job packet for #874 lacked tools/release-gate-tests/test_markdelivery_migration.php, so the model correctly answered CANNOT twice; release_job.py is fine. Checked: the test file exists; line 12 is the str_replace strip list with two entries (Database.php, Releases.php); app/lib/ReleaseWatch.php line 28-31 has declare(strict_types=1) then require_once of Database.php and Releases.php. Change: one file, tools/release-gate-tests/test_markdelivery_migration.php, line 12 only (the strip list before eval), add a third entry of the require_once __DIR__ form per the #874 request; no function or other line changes; no code/data change elsewhere. Job files for the re-run (task #2235): tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php. Tests: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print only ok lines, no FAIL; the release must carry the test file whole (zip check). Follow-up not built under R5: record a CANNOT answer as a needs-files question.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #874 on TRV-20261218-00006 re-run with tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php in the job files; its release returns that test file whole with only line 12 changed (a third strip-list entry); php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints only ok lines.",
+     "cite": "tasks #889, #1874, #2202 on this ticket"
+    }
+   ],
+   "session": "st-2236-270101063411"
   }
  ]
 }
