@@ -64883,6 +64883,21 @@
    "verdict": "go",
    "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
    "at": "2027-01-01T21:15:49Z"
+  },
+  {
+   "n": 4787,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go. Zip sha matches; SupportRun.php differs from live mirror only in alertMove. SupportIntake::receive is gone, so a refused move opens no ticket and cannot cascade through support-move intake. Every refused move still gets its own thread line per key, with the PM's question (record again or withdraw), so nothing is lost and there's no dead end. The one-alarm-per-ticket dedupe can't hide a second distinct failure: its line is on the thread the open alarm names. A ticket with no number still raises per move. A missing ticket still goes to noGo. PHP 8.0 syntax, php -l clean. The test covers no ticket, no cascade, the line, one alarm and replay. Not a blocker, separate data step: merging the already-open Alert tickets TRV-20270101-00214..00218 and the like into their source tickets goes in a follow-up data release on #407 (backed up, data_reason, Undo, 0184 \u00a77), so this code fix isn't held up. Watch item: ControlAlarms::raise still goes to SystemTickets::onAlarm, which opens an alarm ticket once an alarm stays down past its minutes. That's bounded to one per source ticket and gated by time, but the PM should clear support:move alarms when it re-records.",
+   "role": "CTO",
+   "session": "session_01CXLi5hRa8nPtmBSLnYfN1g",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go. Zip sha matches; SupportRun.php differs from live mirror only in alertMove. SupportIntake::receive is gone, so a refused move opens no ticket and cannot cascade through support-move intake. Every refused move still gets its own thread line per key, with the PM's question (record again or withdraw), so nothing is lost and there's no dead end. The one-alarm-per-ticket dedupe can't hide a second distinct failure: its line is on the thread the open alarm names. A ticket with no number still raises per move. A missing ticket still goes to noGo. PHP 8.0 syntax, php -l clean. The test covers no ticket, no cascade, the line, one alarm and replay. Not a blocker, separate data step: merging the already-open Alert tickets TRV-20270101-00214..00218 and the like into their source tickets goes in a follow-up data release on #407 (backed up, data_reason, Undo, 0184 \u00a77), so this code fix isn't held up. Watch item: ControlAlarms::raise still goes to SystemTickets::onAlarm, which opens an alarm ticket once an alarm stays down past its minutes. That's bounded to one per source ticket and gated by time, but the PM should clear support:move alarms when it re-records.",
+   "ticket": 407,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "dd0781fec82e99b64d3bb202d63d017c77045514bed486b194e56a820b8b0144",
+   "at": "2027-01-01T21:15:57Z"
   }
  ]
 }
