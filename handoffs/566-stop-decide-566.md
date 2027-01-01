@@ -53,3 +53,32 @@ not escalated. A decide task whose stopped task is answered another way is withd
   (owner the session manager only), the Diagnostic's kind unchanged: advisory.
 - An "Answer the escalation" task that stops still asks the Project Manager with no runner (not in this ticket's ~59: it is a decide task).
 - build_job tests flake because a call id's digits pass the card mask's Luhn check at some times (SupportQueue::maskCards).
+
+## r2 (the CTO's No-go, move 3500): the catch-up never starves
+
+Builder: session_01CXLi5gzxo9i2hMHbnv2kbt (took over from the archived builder; start move 3502). Built on Sync 2027-01-01 12:12 UTC (0bcadb2);
+SupportRun.php, SupportQueue.php and SupportSettle.php are byte-equal there to bcb5cf5, so r1's changes stand as they were and r2 adds to them.
+
+| | Where | Test (no_dead_ends.php) |
+|---|---|---|
+| (a) Every exclusion in the SQL: no Diagnostic No-go (diagnose, ADR check, "the Diagnostic gave No-go"), no decide task of either prefix ever made for the task | `stopDecideCandidates` (new), read by `stopDecideBacklog` | q16 (its SQL never reads the 33 Diagnostic No-gos) |
+| (b) A kept cursor that wraps, as SupportSettle's sweeps do: task ids above it, then from the top; kept before the tasks are made, only when it moves | `STOP_DECIDE_RUN`, `SupportSettle::cursor` (reused) | q16 (a stop behind the cursor is reached when it wraps, within 3 runs; the cursor row is kept) |
+| (c) 31 and more older Diagnostic No-gos (33) and 31 and more older stops answered on the thread (32): every stop it is for still gets exactly one decide task within 3 runs of 30 | the test | q16; on r1's zip 4 of 5 fail (6 runs, none made) |
+| A refused answer names only its ticket's moves (the renders showed all four on a Resolving ticket) | `decideAnswerRefusal`, `decideRefusalWords` (`$moves`, from `stopMoves` in `applyResult`); the Diagnostic's unchanged | q5 |
+
+Tests: no_dead_ends 138/138, session_door 124/124, and task_states, next_step, lost_calls, no_session_verify, r5t, r5, live_rederive, founder_wait,
+ticket, ticket_layout, ticket_true, settle_by_code, run_cap, settle_work all pass. FAQ 0181: two sentences (the catch-up's batches, a refused answer).
+
+Renders for the design gate: `handoffs/566-renders/` at 1280 and 390, from `tools/support-step5-tests/stop_decide_shots.php` (the real code on
+MariaDB, decide_shots.php's bench) and `stop_decide_shots.mjs` (54 of 54): `sd-task` (Queued), `sd-task-done`, `sd-question`, `sd-answered-none`,
+`sd-answered-escalate`, `sd-refused`, `sd-sweep-undo`, `sd-undone`, `sd-standdown`, `faq-0181`.
+
+Claims: r1's claims are still in the archived builder's name until they lapse (15:36 and 15:55 UTC); this session's release of them was refused.
+
+### What the system learned (r2)
+
+- A catch-up that filters in PHP after its LIMIT starves whenever the skipped rows are the oldest (the third time: 1706, 1870, 3500): put every
+  exclusion that can be SQL in the SQL, and read past a kept cursor that wraps for the ones that can't (answerOf).
+- `SupportSettle::cursor` adds a row when set to the value it holds (MySQL's UPDATE counts changed rows, 0 when the same in the same second):
+  set it only when it moves. Advisory for SupportSettle's own sweeps (not changed here).
+- At 390 the ticket page's thread is a closed `<details>` whose summary isn't reached by clicking visible summaries; the renders open it.

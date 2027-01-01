@@ -1,7 +1,7 @@
 {
  "ticket": 566,
  "release": "stop-decide-566",
- "checked_against": "degraffics/traverse-3way-sync main bcb5cf5 (Sync 2027-01-01 11:32 UTC)",
+ "checked_against": "degraffics/traverse-3way-sync main 0bcadb2 (Sync 2027-01-01 12:12 UTC; SupportRun, SupportQueue, SupportSettle byte-equal to bcb5cf5)",
  "path": [
   {
    "kind": "manifest",
@@ -415,6 +415,74 @@
      "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)"
     ]
    }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:stopDecideCandidates",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog",
+     "cursor",
+     "candidates",
+     "wraps"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)",
+     "app/lib/SupportSettle.php:cursor (the kept cursor, rule 'cursor' in support_settle_backup; reused, not copied)",
+     "app/lib/SupportSettle.php:decideCandidates (the Diagnostic catch-up's wrapping read; the same shape on task ids)"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/SupportRun.php:STOP_DECIDE_RUN",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Decide the stopped task",
+     "stopDecide",
+     "standDown",
+     "decide task",
+     "Question to Project Manager",
+     "stood down",
+     "decideFor",
+     "decideBacklog",
+     "cursor",
+     "candidates",
+     "wraps"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:337 (the 2027-01-01 note: one decide task per stopped Diagnostic, the shape extended here)",
+     "app/lib/SupportRun.php:decideFor (the Diagnostic decide task; a stopped task has none on live)",
+     "app/lib/SupportSettle.php:decideBacklog (the Diagnostic catch-up; reads DECIDE_PREFIX only)",
+     "app/lib/SupportRun.php:watchdog (skips a No-go that asked its question: no runner for any other stopped task)",
+     "app/lib/SupportRun.php:STOOD_DOWN (#418: a send or start stood down on a closed ticket; not a decide task whose question was answered)",
+     "app/lib/SupportSettle.php:cursor (the kept cursor, rule 'cursor' in support_settle_backup; reused, not copied)",
+     "app/lib/SupportSettle.php:decideCandidates (the Diagnostic catch-up's wrapping read; the same shape on task ids)"
+    ]
+   }
   }
  ],
  "done_when": [
@@ -440,8 +508,8 @@
    "page": "/admin/dashboard/support",
    "account": "none",
    "width": 1280,
-   "element": "§13 (q1-q15)",
-   "expected": "132 of 132, and session_door.php 124 of 124",
+   "element": "§13 (q1-q16)",
+   "expected": "138 of 138 (q16: 33 older Diagnostic No-gos and 32 older answered stops never hold back the stops it is for; a stop behind the cursor is reached when it wraps), and session_door.php 124 of 124",
    "stage": "Build",
    "tool": "tools/support-step5-tests/no_dead_ends.php"
   }

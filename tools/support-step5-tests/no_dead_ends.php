@@ -433,6 +433,10 @@ $ok('q4: its second stop makes no second hand-off: no second decide task, the ti
 $s2 = $inStatus('Stopped verify', 'Verifying'); $ts2 = $S::addTask($pdo, $s2, 'Verify each Done-when item', 'task', 'Build & QA Sessions', 'test'); $stop($ts2); $stop($ts2); $sd2 = $sdec($ts2);
 $no13 = SupportRun::decideAnswerRefusal(SupportRun::decideCite([['type' => 'task_add', 'task' => 'x']]), 'the stopped task');
 $ok('q5: an answer that is not one typed action is refused, naming the stopped task', strpos($no13, 'or no action to run the stopped task again once') !== false, $no13);
+$cf13 = [['type' => 'move', 'event' => 'cause_found', 'reason' => 'x']];
+$ok('q5: a stopped task\'s refusal names only its ticket\'s moves (Verifying: escalate), in the check and in the words staff read; the Diagnostic\'s stay whole', SupportRun::decideAnswerRefusal($cf13, 'the stopped task', SupportRun::stopMoves('Verifying')) === 'a move with one of escalate, or no action to run the stopped task again once'
+    && SupportRun::decideRefusalWords($cf13, 'the stopped task', SupportRun::stopMoves('Verifying')) === 'it was not one of its choices (escalate, or run the stopped task again).' && SupportRun::decideAnswerRefusal($cf13) === ''
+    && SupportRun::decideRefusalWords([['type' => 'task_add']], 'the stopped task', []) === 'it was not one of its choices (its one choice is to run the stopped task again).' && strpos(SupportRun::decideRefusalWords([['type' => 'task_add']]), 'close as a duplicate, close as already set, cause found, escalate, or run the Diagnostic again') !== false);
 $w13 = $result((int) $sd2[0]['id'], [['type' => 'move', 'event' => 'escalate', 'reason' => 'needs its tier']]);
 $ok('q5: an escalate answer moves the ticket and withdraws the stopped task by it', count($sd2) === 1 && $task((int) $sd2[0]['id'])['status'] === 'Done' && $S::ticket($pdo, $s2)['status'] === 'Escalated' && $task($ts2)['status'] === 'Withdrawn'
     && (int) $pdo->query("SELECT COUNT(*) FROM support_thread WHERE ticket_id = $s2 AND body LIKE 'The stopped task is withdrawn: the Project Manager%'")->fetchColumn() === 1, [$w13, $task($ts2), $S::ticket($pdo, $s2)['status']]);
@@ -480,6 +484,27 @@ $w12 = $ref13->invoke(null, $pdo, $task((int) $sd12['id']), $S::ticket($pdo, $s1
 $ok('q14: a decide task stopped by the machinery (its question to the session manager) does not escalate the ticket and makes no task', $S::ticket($pdo, $s12)['status'] === 'Resolving' && count($sdec($ts12)) === 1 && strpos((string) $task((int) $sd12['id'])['next_step'], 'Question to session manager') !== false, [$w12, $S::ticket($pdo, $s12)['status'], $task((int) $sd12['id'])]);
 $s13 = $inStatus('Stopped while escalated', 'Escalated'); $to13 = $old($s13, 'Check the copy');
 $ok('q15: a task stopped on an Escalated ticket gets none (its "Answer the escalation" task is the ticket\'s runner)', SupportRun::stopDecideBacklog($pdo) === 0 && !$sdec($to13));
+// q16 (the CTO's No-go, move 3500): the catch-up never starves. 31 and more Diagnostic No-gos (their own decide task's kind) and 31 and more stops
+// already answered on the thread (skipped in PHP) are older than the stops it is for; each of those still gets its decide task within a bounded
+// number of runs, and one that starts waiting behind the cursor is reached when it wraps.
+if ($pdo->query("SHOW TABLES LIKE 'support_settle_backup'")->fetchColumn()) $pdo->prepare("DELETE FROM support_settle_backup WHERE rule = 'cursor' AND run = ?")->execute([SupportRun::STOP_DECIDE_RUN]);   // this test's own cursor, from its start
+$diag16 = []; for ($i = 0; $i < 33; $i++) { $k = $inStatus('Old Diagnostic No-go ' . $i, 'Diagnosing'); $diag16[] = $old($k, 'ADR check: is this set already?', 'diagnose', 'the Diagnostic gave No-go · Question to Project Manager: task #%d (ADR check, Project Manager) stopped: run it again with what it needs, change it, or withdraw it?'); }
+$ans16 = []; for ($i = 0; $i < 32; $i++) { $k = $inStatus('Old stop, answered ' . $i, 'Resolving'); $t = $old($k, 'Send it ' . $i, 'release'); $ans16[] = $t;
+    $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, action, agent, status, done_at, evidence) VALUES (?, UTC_TIMESTAMP(), 'Rule on it', 'decide', 'Project Manager', 'Done', UTC_TIMESTAMP(), ?)")->execute([$k, 'Ruled: task #' . $t . ' is not needed; withdraw it']);
+    $pdo->prepare("INSERT INTO support_thread (ticket_id, at, tz, kind, agent, body) VALUES (?, UTC_TIMESTAMP(), 'UTC', 'action', 'test', 'Task added: Rule on it')")->execute([$k]); }
+$late16 = $inStatus('Stop behind the cursor', 'Resolving'); $tl16 = $S::addTask($pdo, $late16, 'Plan the late one', 'plan', 'Build & QA Sessions', 'test');
+$pdo->exec("UPDATE support_tasks SET status = 'Running', call_id = 'x-16' WHERE id = $tl16");   // not stopped yet when the catch-up first reads past it
+$tgt16 = []; foreach (['Resolving', 'Evaluating', 'Verifying', 'Resolving'] as $i => $st) $tgt16[] = $old($inStatus('Old stop, no runner ' . $i, $st), 'Fix part ' . $i, 'build');
+$ref16 = new ReflectionMethod('SupportRun', 'stopDecideCandidates');
+$sql16 = $ref16->invoke(null, $pdo, 200, 0); $ids16 = array_map(fn ($r) => (int) $r['id'], $sql16);
+$ok('q16: the catch-up\'s SQL leaves out every Diagnostic No-go (the LIMIT never reads them)', !array_intersect($ids16, $diag16) && !array_diff($tgt16, $ids16), [count($ids16)]);
+$runs16 = 0; do { $runs16++; SupportRun::stopDecideBacklog($pdo); } while ($runs16 < 6 && array_filter($tgt16, fn ($t) => !$sdec($t)));
+$ok('q16: with 33 older Diagnostic No-gos and 32 older answered stops, every stop it is for gets its decide task within 3 runs of 30 (the cursor moves past what it read)', $runs16 <= 3 && !array_filter($tgt16, fn ($t) => count($sdec($t)) !== 1), [$runs16, array_map(fn ($t) => count($sdec($t)), $tgt16)]);
+$ok('q16: none for the Diagnostic No-gos or the answered stops', !array_filter($diag16, fn ($t) => $sdec($t)) && !array_filter($ans16, fn ($t) => $sdec($t)));
+$pdo->prepare("UPDATE support_tasks SET status = 'No-go', call_id = '', next_step = ? WHERE id = ?")->execute([sprintf('No-go: a late stop · Question to Project Manager: task #%d (Plan the late one, Project Manager) stopped: run it again with what it needs, change it, or withdraw it?', $tl16), $tl16]);
+$runs16b = 0; do { $runs16b++; SupportRun::stopDecideBacklog($pdo); } while ($runs16b < 6 && !$sdec($tl16));
+$ok('q16: a stop behind the cursor (read before it stopped) is reached when the cursor wraps, within 3 runs, and gets exactly one', $runs16b <= 3 && count($sdec($tl16)) === 1 && !array_filter($tgt16, fn ($t) => count($sdec($t)) !== 1), [$runs16b, $sdec($tl16)]);
+$ok('q16: the cursor is kept (support_settle_backup, rule cursor, its run)', (int) $pdo->query("SELECT COUNT(*) FROM support_settle_backup WHERE rule = 'cursor' AND run = " . $pdo->quote(SupportRun::STOP_DECIDE_RUN))->fetchColumn() === 1);
 $ok('q12: the catch-up runs inside the watchdog, after its No-go loop (so a question asked now is made once, by its event)', strpos($wd = substr((string) file_get_contents($app . '/lib/SupportRun.php'), strpos((string) file_get_contents($app . '/lib/SupportRun.php'), 'public static function watchdog('), 4000), 'self::stopDecideBacklog($pdo') > strpos($wd, 'self::handOff($pdo, $t, $ticket'));
 
 if ($keptNde !== null) file_put_contents($pfNde, $keptNde);
