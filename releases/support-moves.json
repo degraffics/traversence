@@ -62467,6 +62467,22 @@
    "run": "53193881154",
    "evidence": "Actions run 53193881154 started (call st-3524-270101201750)",
    "session": "st-3524-270101201750"
+  },
+  {
+   "n": 4638,
+   "task": 3509,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3507's No-go (20:04:06): the fix needs app/lib/SupportRun.php (345253 bytes, over the 150000 cap), release-job-system.txt and release_job.py, none of which the job packet carries. The cap is the bug being fixed, so the same packet gets the same CANNOT (the thread says 'Not re-sent: the same packet gets the same answer'). A rerun cannot succeed; it needs a session-managed machinery fix. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3507 cannot build: SupportRun.php (345253 bytes) is over the 150000-byte cap the fix removes, so the job is never given it. A rerun gets the same packet and the same CANNOT. Needs a session-managed machinery fix."
+    }
+   ],
+   "session": "st-3509-270101200712"
   }
  ]
 }
