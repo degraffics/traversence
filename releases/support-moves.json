@@ -61713,6 +61713,22 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4588,
+   "task": 3504,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3498's build job rel-st3498-270101195539 returned CANNOT: SupportRun.php, release_job.py and release-job-system.txt were not given because of the size limit. The site says it did not re-send it, since the same packet gets the same answer. Earlier attempts (#3210, #3211) failed the same way. Running it again would fail the same way, so I chose Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3498 needs the oversize files as slices, but the packet cannot give them (task #3210 and #3498 have both failed on the same limit). Re-running would repeat the result. The sliced-file packet must be built by hand, as a machinery fix, or the limit changed."
+    }
+   ],
+   "session": "st-3504-270101195709"
   }
  ]
 }
