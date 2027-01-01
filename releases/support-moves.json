@@ -59722,6 +59722,23 @@
    "run": "53187432488",
    "evidence": "Actions run 53187432488 started (call st-3400-270101192406)",
    "session": "st-3400-270101192406"
+  },
+  {
+   "n": 4455,
+   "task": 2626,
+   "ticket": 544,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: System channel, Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (ReleaseJob/Batch lane). Cause from the request: release job rel-st2614 answered CANNOT because the work on task #2614 is Python/CI (json_gate.py, queue-json-gate.yml, support-task.yml), not site PHP. tools/batch/release_job.py's system prompt only builds site releases and tells the job to answer CANNOT when it can't. So the CANNOT is the designed answer and the fix is to build #2614 in a session, not the batch lane. Tier 1 confirmed (no site harm, internal tooling; Tier 1-2 resolve in lane per R20). Priority 2 (Urgent) confirmed, since the clock raised it past the 240 min allowed and it blocks TRV-20270101-00016. Category Alert and area config/releases confirmed. Duplicate-check candidates from task 2624 are unresolved and belong to that task.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71 intake mapping; R20 Tier 1 resolves in lane"
+    }
+   ],
+   "session": "st-2626-270101192000"
   }
  ]
 }
