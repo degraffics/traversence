@@ -80,9 +80,16 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 tools/page-audit/release_send.py reviewed
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4   # sm-sealed-followups: the three files cmd_next writes, by name (never a folder)
         if: steps.next.outputs.pr != ''
-        with: { name: handover, path: ho/, retention-days: 1 }
+        with:
+          name: handover
+          path: |
+            ho/*.zip
+            ho/handover.json
+            ho/handover.env
+          if-no-files-found: error
+          retention-days: 1
 
   send:
     needs: pick
@@ -108,8 +115,14 @@ jobs:
         run: |
           rc=0; python3 tools/page-audit/release_send.py send --dir ho --mirror traverse-3way-sync || rc=$?
           echo "send exit $rc"
-      - uses: actions/upload-artifact@v4
-        with: { name: sent, path: ho/, retention-days: 1 }
+      - uses: actions/upload-artifact@v4   # sm-sealed-followups: only cmd_send's markers, by name: the PR's tests ran in this job and can write into ho/
+        with:
+          name: sent
+          path: |
+            ho/sent
+            ho/refused
+            ho/send.txt
+          retention-days: 1
 
   land:
     needs: [pick, send]

@@ -19,14 +19,25 @@ KEY = '${{ secrets.LIVE_READ_KEY }}'
 # (file, artifact name) -> why it holds nothing private. Add one only with a reason a reviewer can check.
 ALLOWED = {
     ('.github/workflows/release-send.yml', 'handover'):
-        "the release zip as committed in the PR's head (the public repository) and handover.json/.env, facts about that public PR "
-        "(number, head, branch, stem, ticket, zip sha); release_send.py pick writes nothing else into ho/",
+        "pick's three named files (NAMED below): the release zip as committed in the PR's head (the public repository) and "
+        "handover.json/.env, facts about that public PR (number, head, branch, stem, ticket, zip sha), written by release_send.py "
+        "cmd_next with main's code before any PR code runs",
     ('.github/workflows/release-send.yml', 'sent'):
-        "the send job's ho/: the handover above plus send.txt and the refused marker, which release_send.py cmd_send writes as public "
-        "lines only (#2397: facts looked up with main's code; send.py's own reasons file stays outside ho/, run_send). The send job runs "
-        "a PR's tests and holds no secret by design: sealing there would hand LIVE_READ_KEY to code no person reviewed",
+        "the send job's three named markers (NAMED below: sent, refused, send.txt), which release_send.py cmd_send writes as public "
+        "lines only (#2397: facts looked up with main's code; send.py's own reasons file stays outside ho/, run_send); never the whole "
+        "ho/ folder, which the PR's tests can write into. The job does hold a secret: MIRROR_READ_TOKEN, used only by its setup step's "
+        "mirror checkout (persist-credentials false, so never left in .git) and dropped from the tests' environment (cmd_send pops "
+        "every TOKEN/SECRET variable); it is not sealed because sealing there would hand LIVE_READ_KEY to code no person reviewed",
     ('.github/actions/sealed-upload/action.yml', '${{ inputs.name }}'):
         'the sealed-upload action itself: it uploads only the encrypted .tgz.enc it just wrote',
+}
+
+
+# (file, artifact name) -> the exact paths an allowlisted upload may take (sm-sealed-followups): a folder would carry whatever else
+# landed there, such as a file a PR's tests wrote. Every ALLOWED upload in a workflow is listed here.
+NAMED = {
+    ('.github/workflows/release-send.yml', 'handover'): ['ho/*.zip', 'ho/handover.json', 'ho/handover.env'],
+    ('.github/workflows/release-send.yml', 'sent'): ['ho/sent', 'ho/refused', 'ho/send.txt'],
 }
 
 
@@ -68,6 +79,39 @@ class EveryUpload(unittest.TestCase):
         self.assertEqual(sorted(set(ALLOWED) - seen), [], 'an allowlisted upload no longer exists: take it off ALLOWED')
         for k, why in ALLOWED.items():
             self.assertGreater(len(why), 40, k)
+
+    def test_an_allowed_upload_takes_named_files_only(self):   # sm-sealed-followups (2): never a folder
+        got = {}
+        for p in files():
+            for st in steps(p):
+                if str(st.get('uses') or '').startswith('actions/upload-artifact'):
+                    w = st.get('with') or {}
+                    got[(rel(p), str(w.get('name', '')))] = [x.strip() for x in str(w.get('path', '')).splitlines() if x.strip()]
+        for k in ALLOWED:
+            if k[0].startswith('.github/workflows/'):
+                self.assertIn(k, NAMED, '%s %r: an allowed upload names its files in NAMED' % k)
+        for k, want in NAMED.items():
+            self.assertEqual(got.get(k), want, '%s %r uploads other paths than its named files' % k)
+            for x in want:
+                self.assertFalse(x.endswith('/') or '**' in x, '%s %r: %s is a folder' % (k[0], k[1], x))
+
+    def test_release_send_land_reads_only_named_markers(self):   # the sent artifact carries every file land takes from it
+        y = yaml.safe_load(open(os.path.join(GH, 'workflows', 'release-send.yml'), encoding='utf-8'))
+        land = '\n'.join(str(st.get('run') or '') for st in y['jobs']['land']['steps'])
+        self.assertIn('for m in sent refused;', land)
+        for m in ('sent', 'refused'):
+            self.assertIn('ho/' + m, NAMED[('.github/workflows/release-send.yml', 'sent')])
+
+    def test_the_sent_reason_tells_the_truth_about_its_secret(self):   # sm-sealed-followups (1)
+        why = ALLOWED[('.github/workflows/release-send.yml', 'sent')]
+        self.assertNotIn('holds no secret', why)
+        self.assertIn('MIRROR_READ_TOKEN', why)
+        y = yaml.safe_load(open(os.path.join(GH, 'workflows', 'release-send.yml'), encoding='utf-8'))
+        send = yaml.safe_dump(y['jobs']['send'])
+        self.assertIn('secrets.MIRROR_READ_TOKEN', send)   # the reason's claim: the secret is in the job, at its setup step only
+        self.assertEqual(send.count('secrets.'), 1)
+        rs = open(os.path.join(DOCS, 'tools', 'page-audit', 'release_send.py'), encoding='utf-8').read()
+        self.assertIn("re.search(r'TOKEN|SECRET', k)", rs)   # and cmd_send drops it from the tests' environment
 
     def test_a_sealed_artifact_is_never_read_with_a_plain_download(self):
         bad = []
