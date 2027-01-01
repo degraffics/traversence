@@ -57,7 +57,6 @@ jobs:
     needs: gate
     if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
-    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: ${{ github.event.client_payload.minutes || 30 }}
     permissions:
       contents: write
@@ -91,10 +90,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
-        with:
-          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
-          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: Check the brief's payload
         run: python3 tools/pm-task/outcome.py check
       # #2377 (move 20815): the one test setup: the live mirror (traverse-3way-sync, laid out as site/app and site/website), the test

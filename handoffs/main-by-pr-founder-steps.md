@@ -26,18 +26,24 @@ permissions and lets you choose its repositories, or uninstall it. It has no con
 (B) still holds: the sessions' token is the app's user-to-server token, so what it can do is capped both by the app's permissions and
 by the role of the account it acts for. That account is **degraffics**, which is the repository's admin.
 
-**What would close it.** This is a Founder decision (Tier 5), and it is open:
-- **(a)** Connect the Claude sessions through a separate GitHub account that has only the **Write** role on
-  `degraffics/traversence` and `degraffics/traverse-3way-sync`. Add it at
-  https://github.com/degraffics/traversence/settings/access and https://github.com/degraffics/traverse-3way-sync/settings/access,
-  then connect it at https://claude.ai/connect-github. A Write-role token can't edit rulesets, protection or secrets, whatever the
-  app asks for. It would also let the ruleset name the sessions' pusher apart from degraffics.
-- **(b)** Keep degraffics. Then (c) stays closed only by the session hooks (`align.py pre` refuses a session's `gh api` writes to
-  rulesets, protection and secrets), as Release & QA's ceiling says.
+**The CTO's recommendation** (the Project Manager's relay of 3486, after the No-go 3485): **(a)**, done **before** step 6.
+- **(a) Recommended.** Connect the Claude sessions through a separate GitHub account that has only the **Write** role on
+  `degraffics/traversence` and `degraffics/traverse-3way-sync`.
+  - Create the account at https://github.com/signup. Invite it at https://github.com/degraffics/traversence/settings/access and
+    https://github.com/degraffics/traverse-3way-sync/settings/access, with role **Write**.
+  - Sign in to claude.ai's GitHub connection as that account at https://claude.ai/connect-github.
+  - Limit the Claude app's installation to those two repositories: https://github.com/settings/installations, then Claude, then
+    **Configure**, then **Only select repositories**.
+  - A Write-role token can't edit rulesets, protection or secrets, whatever the app asks for. The sessions' pushes then arrive as
+    that account, apart from degraffics, and the ruleset (step 6) refuses them on main.
+- **(b) Interim only.** Keep degraffics. Until (a) is done, (c) stays closed only by the session hooks (`align.py pre` refuses a
+  session's `gh api` writes to rulesets, protection and secrets), as Release & QA's ceiling says.
 
-- **Undo (a):** remove that account at the two `settings/access` pages above and reconnect degraffics at https://claude.ai/connect-github.
-- **Check after (a):** in a new session, `gh api repos/degraffics/traversence --jq .permissions` shows `"admin": false`. Also
-  `gh api repos/degraffics/traversence/rulesets/30449394 -X PUT` is refused with 403 or 404, but only run that if the hook allows it.
+- **Undo (a):** remove the account at the two `settings/access` pages above, reconnect degraffics at https://claude.ai/connect-github,
+  and set the installation's repositories back at https://github.com/settings/installations.
+- **Check after (a):** in a new session, `gh api repos/degraffics/traversence --jq .permissions` shows `"admin": false` and `"push": true`.
+  A session's record still lands through the records fold. https://github.com/degraffics/traversence/activity?ref=refs/heads/records
+  shows the new account as the pusher.
 
 ## Step 2. Cut the site's PAT (`GITHUB_DOCS_TOKEN`) to Contents only
 
@@ -109,17 +115,40 @@ the switch.
   commits on main from the workflows show "<app name>[bot]" as the pusher: https://github.com/degraffics/traversence/activity?ref=main.
   If a run's log shows the warning "the records-writer app gave no token", the key or the installation is wrong. That job still
   pushed with `GITHUB_TOKEN`.
-- **Note for the CTO:** pushes made with the app's token start workflows, which `GITHUB_TOKEN` pushes never did. So a push from
-  release-send or the fold to `releases/*-moves.json` or `deliveries/*.json` now starts release-send.yml, claims-on-live.yml and
-  support-live-read.yml by their `push:` triggers, as the site's pushes already do. Each of those workflows runs one at a time and
-  records a refused head once, so a chain stops when nothing is new. Watch the first hour's runs for a loop.
+- **Pushes start workflows** (the CTO's condition (2), 3485). A push made with the app's token starts workflows, which a
+  `GITHUB_TOKEN` push never did. release-send watches the move files it writes itself, so its `loop-guard` job
+  (`tools/page-audit/run_count.py`) does two things:
+  - It skips a push whose head commit release-send wrote itself, which is today's behaviour.
+  - It skips bots' push runs past 30 an hour. Its schedule and the next dispatch still rescan every open handover, so nothing is lost.
+  - A person's push is never counted.
+  - The one two-workflow loop, release-send (which writes `deliveries/`) and support-live-read (which records moves), goes through that
+    guard. Test: `tools/workflow-tests/test_main_writer.py` `LoopGuard`.
+- **Check after, for the first hour:** https://github.com/degraffics/traversence/actions/workflows/release-send.yml shows no runs
+  marked "loop guard" in a row. If it does, the variable's Undo above stops them.
 
-**The jobs that switch** (each has `environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}` and the
-`.github/actions/main-writer` step after its checkout): beforeafter `check`; claims-on-live `return`; gauge-requests `read`;
-heartbeat `beat`; lexicon-demonyms `build`; pm-run `read`, `triage`, `triage-batch`, `review`, `apply`, `deliver`, `plan`, `end`;
-pm-task `gate`, `task`, `report`; release-send `pick`, `land`; run-failures `record`; search-probe `probe`; site-audit `audit`;
-site-checks `checks`, `light`; support-live-read `start`, `ticket`; support-task `task`. records-fold keeps its own `fold`/`fold-app`.
-claude.yml (the Claude app's assistant on comments) doesn't switch. Under the ruleset it reaches main only through a PR.
+**The jobs that switch** (20 jobs in 12 workflows). Each has `environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}`
+and the `.github/actions/main-writer` step after its checkout:
+- beforeafter `check`
+- claims-on-live `return`
+- gauge-requests `read`
+- heartbeat `beat`
+- lexicon-demonyms `build`
+- pm-run `read`, `triage-batch`, `apply`, `end`
+- pm-task `gate`, `report`
+- release-send `pick`, `land`
+- run-failures `record`
+- search-probe `probe`
+- site-audit `audit`
+- site-checks `checks`, `light`
+- support-live-read `start`, `ticket`
+
+records-fold keeps its own `fold`/`fold-app`. claude.yml (the Claude app's assistant on comments) doesn't switch. Under the ruleset it
+reaches main only through a PR.
+
+**The jobs that never switch, because they run an agent** (the CTO's No-go (1), 3485: an agent reads ticket text, which is
+prompt-injectable, so it must never hold a key that bypasses the ruleset): pm-run `triage`, `review`, `deliver` and `plan`; pm-task
+`task`; support-task `task`. They keep `GITHUB_TOKEN`, as today. Their main writes go beyond the three record tools the fold takes
+(`triage.py`, `run_record.py`, and `pm-task/land.py`, which lands a release on main), so the records fold alone doesn't cover them.
 
 ## Step 5. Default workflow permissions: read
 
@@ -136,7 +165,14 @@ A workflow that asks for more still gets it: step 6 is what stops that reaching 
 
 ## Step 6. Add the "main by PR" ruleset
 
-Only after steps 3 and 4 have been checked (both apps seen as pushers on main). Open
+**Preconditions.** All three must hold first:
+- Step 1 (a) is done.
+- Steps 3 and 4 have been checked: both apps are seen as pushers on main.
+- The agent jobs above are off direct main writes. That is a separate ticket: each job is split into an agent job with `contents: read`
+  and a follow-on pusher job without the agent, which takes only its record output and pushes with main-writer inside
+  `records.LANDS`' limits (3485 (b)).
+
+Until then, the ruleset would refuse those jobs' records. Open
 https://github.com/degraffics/traversence/settings/rules/new?target=branch.
 - Name: `main by PR`. Enforcement: **Active**. Target branches: **Include default branch**.
 - **Bypass list:** add the two apps only, the site's app and the records writer, each set to **Always allow**. Don't add degraffics,
@@ -167,3 +203,8 @@ https://github.com/degraffics/traversence/settings/rules/new?target=branch.
   removes it at https://github.com/degraffics/traversence/branches). So one workflow file serves both sides of a settings switch,
   without a second job.
 - actions/checkout v4 keeps its credential in `.git/config`, and v6 in an included file. A later credential swap has to clear both.
+- A job that runs an agent must never hold a key that bypasses a ruleset. The agent reads ticket text, which is prompt-injectable,
+  and a credential kept in git config is there for every later step. Such jobs keep `GITHUB_TOKEN`, and their writes move to a
+  separate pusher job (3485).
+- An app's push starts workflows, and a workflow that watches what it writes needs a self and count guard (`run_count.py`), tested
+  as a trigger graph (`test_main_writer.py` `LoopGuard`).

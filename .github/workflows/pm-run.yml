@@ -274,7 +274,6 @@ jobs:
     needs: read
     if: needs.read.outputs.n != '0' && needs.read.outputs.n != '' && needs.read.outputs.lane != 'batch'
     runs-on: ubuntu-latest
-    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -289,10 +288,6 @@ jobs:
       BATCH_N: ${{ matrix.b }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
     steps:
       - uses: actions/checkout@v6
-      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
-        with:
-          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
-          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: actions/checkout@v6
         with:
           repository: degraffics/traverse-3way-sync
@@ -411,7 +406,6 @@ jobs:
     needs: [read, triage, triage-batch]
     if: always() && needs.read.outputs.n != '0' && needs.read.outputs.n != ''
     runs-on: ubuntu-latest
-    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 40
     permissions:
       contents: write          # #2067 r5b: the plan pool's state and the wait record
@@ -420,10 +414,6 @@ jobs:
       waits: ${{ steps.pool.outputs.out }}
     steps:
       - uses: actions/checkout@v6
-      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
-        with:
-          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
-          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: actions/checkout@v6
         with:
           repository: degraffics/traverse-3way-sync
@@ -558,7 +548,6 @@ jobs:
     needs: read
     if: needs.read.outputs.gn != '' && needs.read.outputs.gn != '0'
     runs-on: ubuntu-latest
-    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 75
     strategy:
       fail-fast: false
@@ -591,10 +580,6 @@ jobs:
           fetch-depth: 0
       # #2377 (move 20815): the one test setup for send.py's checks and the builder's tests: the live mirror (traverse-3way-sync, laid
       # out as site/app and site/website), the test MariaDB, Chromium and pytest
-      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
-        with:
-          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
-          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: ./.github/actions/site-test-setup
         with:
           mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
@@ -753,7 +738,6 @@ jobs:
     needs: read
     if: needs.read.outputs.pn != '' && needs.read.outputs.pn != '0'
     runs-on: ubuntu-latest
-    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -772,10 +756,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
-        with:
-          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
-          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: actions/checkout@v6
         with:
           repository: degraffics/traverse-3way-sync
