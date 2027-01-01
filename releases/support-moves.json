@@ -59766,6 +59766,22 @@
    "run": "53187519962",
    "evidence": "Actions run 53187519962 started (call st-3395-270101192451)",
    "session": "st-3395-270101192451"
+  },
+  {
+   "n": 4458,
+   "task": 3382,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: #3377's build job needs app/lib/GaugeTasks.php (171542 bytes), over the 150000-byte packet limit and 32000-token output of the Batch build job; a re-run gets the same CANNOT. Not a duplicate or already-set item; it needs a machinery fix by send.py, not a re-run.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3377 cannot be built by the Batch job: GaugeTasks.php is 171542 bytes, over the 150000-byte packet limit and 32000-token output limit. A re-run fails identically; it needs a send.py machinery fix."
+    }
+   ],
+   "session": "st-3382-270101192056"
   }
  ]
 }
