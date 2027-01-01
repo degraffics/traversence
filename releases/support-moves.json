@@ -42471,6 +42471,16 @@
    "run": "53120755815",
    "evidence": "Actions run 53120755815 started (call st-2650-270101094121)",
    "session": "st-2650-270101094121"
+  },
+  {
+   "n": 3192,
+   "task": 2650,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): the work is already set by decisions/0184 section 1 (support queue is the one lane; run records go to support moves) and support move 489/494 (sm-runs-to-support). Nothing is dropped (R3): queue-moves.json and queue.py are untouched, Work history is read after support moves; PR #3085 got Go from Release & QA at bfa432fae. Support move 1158 (Builder records need context) made the test fixture stale; main already carries the fix (commit 3385e26db, sm-main-tests, #3127: context=40 in Readers.rec and run_rec). I ran python3 tools/workflow-tests/test_runs_to_support.py on current main: Ran 15 tests, OK. So the plan is: no further file changes; the builder-session fixture task (context=30) is already satisfied by 3385e26db; the test that proves it is tools/workflow-tests/test_runs_to_support.py (15/15). No Founder ruling is needed; Tier I stays.",
+   "actions": [],
+   "session": "st-2650-270101094121"
   }
  ]
 }
