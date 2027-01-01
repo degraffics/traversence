@@ -53451,6 +53451,21 @@
    "at": "2027-01-01T16:46:17Z",
    "work": 2061,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 3995,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Independent review of PR #3171 at e1a305f9 vs main: release_commit() reads only path-limited, --no-renames --diff-filter=A commits adding releases/inbox/<stem>.zip whose whole first line anchors to release-send's exact subject (checked against put_outputs' format and real main history: 7d7fcd41e, 5ee17c980, 9c0797527 found), so a quoting or zip-less spoof can't name a builder (move 3940's No-go answered). builder_claims only for Live+byte-checked records, claims taken after the send stay (since<=sent; return_claims' sent cutoff likewise); shallow deepen once; negative results cached. Residual: a merged PR that itself adds an inbox zip with that subject would count, but main changes only via reviewed PRs. Tests run by me, all pass: release_send_test 54, test_claims_on_live 7, test_claims_on_live_builder 8, test_live_wakes_next 7, test_checkout 19, claims-return-on-live-test OK, refusal_reasons_test 61/61 (no hang, under 300s timeout).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5hw8dcW7fkwMQ16Qum",
+   "links": [],
+   "evidence": "Gate build: Go. Independent review of PR #3171 at e1a305f9 vs main: release_commit() reads only path-limited, --no-renames --diff-filter=A commits adding releases/inbox/<stem>.zip whose whole first line anchors to release-send's exact subject (checked against put_outputs' format and real main history: 7d7fcd41e, 5ee17c980, 9c0797527 found), so a quoting or zip-less spoof can't name a builder (move 3940's No-go answered). builder_claims only for Live+byte-checked records, claims taken after the send stay (since<=sent; return_claims' sent cutoff likewise); shallow deepen once; negative results cached. Residual: a merged PR that itself adds an inbox zip with that subject would count, but main changes only via reviewed PRs. Tests run by me, all pass: release_send_test 54, test_claims_on_live 7, test_claims_on_live_builder 8, test_live_wakes_next 7, test_checkout 19, claims-return-on-live-test OK, refusal_reasons_test 61/61 (no hang, under 300s timeout).",
+   "key": "sm-claims-on-live",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e1a305f96d222dfa5d70bc0d181c220de2577756",
+   "at": "2027-01-01T16:45:15Z"
   }
  ]
 }
