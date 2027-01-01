@@ -25876,6 +25876,21 @@
     }
    ],
    "session": "st-842-270101020432"
+  },
+  {
+   "n": 1936,
+   "task": 821,
+   "ticket": 200,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st819-261225213241 and -214501, msgbatch_01B1jeFH7Z3zfLpgwoFEoz9p / msgbatch_01V1DpqqwfmtyfCKKi2oNuFH) are stop_reason end_turn with a one-line 'CANNOT: ... needs the current text of tools/release-gate-tests/test_markdelivery_migration.php'. The job packet for #819 did not include that test file, so release_job.py's system prompt rule (CANNOT when the sources are not enough) fired, and the batch lane counted the CANNOT as no release, so it was re-sent and failed the same way. Not a model or batch fault. The change itself is real: ReleaseWatch.php:379 does require_once DocsRepo.php inside markDelivery, but the test (line 14) strips only Database.php and Releases.php and then defines its own DocsRepo stub, so the real require would conflict. Fix: re-run #819 with tools/release-gate-tests/test_markdelivery_migration.php listed in the job's files (it is in this packet, 1 file, intact); no site file needs changing.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: task #819 batch jobs answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php was not among the job files. Re-run #819 from TRV-20261218-00006 with that file attached; no change to release_job.py is needed."
+    }
+   ],
+   "session": "st-821-270101020428"
   }
  ]
 }
