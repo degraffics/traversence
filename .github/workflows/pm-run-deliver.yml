@@ -1,0 +1,320 @@
+name: PM run deliver group
+# sm-agent-job-split release 2 (support move 3493; the CTO's Go and condition, move 3609): pm-run.yml's deliver job, one group per call
+# (its matrix, max-parallel 1), split so the agent never holds a token that can write: deliver-start (our code: the build step's route
+# and the PM's plan on each ticket, stage Building), deliver (the agent: contents read only, no credential kept, claude-code-action on
+# the read-only token; its records go out as requests, records.py's 'out' way, and what it built as a git bundle and files in a sealed
+# hand-off), deliver-land (our code, GITHUB_TOKEN only: the bundle's claude/* and pm-task-* branches pushed and the release handed over
+# on a claude/ PR for release-send's gates, tools/pm-task/handoff_land.py; never main) and deliver-report (our code: the requests
+# folded into main by records_fold.py --from-dir, ALLOW and the group's own identity only; the claims given back; the result on each
+# ticket and on #2035). Called only by pm-run.yml. Tests: tools/workflow-tests/test_agent_job_split.py.
+on:
+  workflow_call:
+    inputs:
+      g:
+        description: The deliver group's number (pm-run.yml's gmatrix)
+        required: true
+        type: string
+permissions: {}
+env:
+  ALLOW: queue.py:release,run_record.py:record   # the deliver brief's own records (triage.py deliver_brief): never a gate, a claim or a stage
+  QUEUE_AS: Builder (pm-run ${{ github.run_id }}, group ${{ inputs.g }})
+  AS: Builder (pm-run ${{ github.run_id }}, group ${{ inputs.g }})
+  PM_AS: Project Manager (pm-run ${{ github.run_id }})
+  KIND: apply
+  CALL: pm-${{ github.run_id }}-${{ inputs.g }}
+  GROUP_N: ${{ inputs.g }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
+jobs:
+  deliver-start:
+    # site-tests: none (it records the PM's plan and the route; it runs no test; the agent job has the setup)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
+    permissions:
+      contents: write          # the PM's plan and stage records, before the agent
+      actions: write           # queue-ping at once (R38)
+    env:
+      GH_TOKEN: ${{ github.token }}
+    outputs:
+      ok: ${{ steps.cap.outputs.ok }}
+      why: ${{ steps.cap.outputs.why }}
+      ids: ${{ steps.plan.outputs.ids }}
+      text: ${{ steps.plan.outputs.text }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - uses: ./.github/actions/sealed-download
+        with:
+          key: ${{ secrets.LIVE_READ_KEY }}
+          name: groups
+          path: groups
+      - run: |
+          git config --global user.name "PM run"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: cap
+        name: The build step's route now (should use, because)
+        env:
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+        run: |
+          [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
+          code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
+          urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${GROUP_N}.json')).get('priority') == 'P1' else '')")
+          python3 tools/pm-run/triage.py route health.json build "$code" $urgent --plan-state releases/plan-pool.json | tee r.txt
+          r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
+          { echo "ok=$([ "$r" = agent ] || [ "$r" = session ] && echo 1 || echo 0)"; echo "why=route: $r, because $because"; echo "route=route: $r, because $because"; } >> "$GITHUB_OUTPUT"
+      - id: plan
+        name: The PM's plan on each ticket (DecidingPm::DELIVER), stage Building
+        if: steps.cap.outputs.ok == '1'
+        env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
+          BUILD_ROUTE: ${{ steps.cap.outputs.route }}
+        run: |
+          G=groups/g${GROUP_N}.json
+          # #2061 r2e: never plan or deliver a ticket a session or another run took since the read (49969130394 planned #2061 a minute after
+          # a session's take): main's moves now, each ticket checked; a taken one leaves the group, said on #2035
+          git pull -q --ff-only origin main || true
+          for i in $(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))"); do
+            if ! w=$(python3 tools/pm-run/triage.py taken "$i" --run "${{ github.run_id }}" --moves releases/queue-moves.json --support-moves releases/support-moves.json); then
+              python3 -c "import json,sys; g=json.load(open('$G')); g['tickets']=[t for t in g['tickets'] if int(t['id']) != $i]; json.dump(g, open('$G','w'), ensure_ascii=False)"
+              python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} leaves #$i alone: $w (#2061 r2e: a taken ticket is never planned or delivered by another)." || true
+            fi
+          done
+          ids=$(python3 -c "import json; print(' '.join(str(t['id']) for t in json.load(open('$G'))['tickets']))")
+          line=$(python3 -c "import json; g=json.load(open('$G')); print('group \"%s\", %s, team: %s%s' % (g['group'], g['priority'], ', '.join(g['team']), (' (Tier 4: ' + g['tier4_exec'] + ')') if g.get('tier4_exec') else ''))")
+          for i in $ids; do
+            # #2035 r3c: a ticket whose last delivery ended with no release is taken again; its earlier question is answered by this event
+            again=$(python3 -c "import json; print(next((t.get('retake') or '' for t in json.load(open('$G'))['tickets'] if int(t['id']) == $i), ''))")
+            # the earlier delivery's claims go with it: its zip lived only on its runner (#199 stopped on run 49863476884's FounderMail.php claim)
+            [ -z "$again" ] || python3 -c "import json; [print(b) for t in json.load(open('$G'))['tickets'] if int(t['id']) == $i for b in (t.get('retake_by') or [])]" | while read -r by; do python3 tools/page-audit/checkout.py release --session "$by" || true; done
+            [ -z "$again" ] || python3 tools/page-audit/run_record.py record "$i" answer --role project-manager --as "$PM_AS" --note "PM delivery (#2035) answer: $again, so pm-run ${{ github.run_id }} takes it again now; release-send checks the files again at send (a still-held file asks once more, and after 3 deliveries with no release the PM asks)." || true
+            python3 tools/page-audit/queue.py stage "$i" building --as "$PM_AS" || true
+            python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --as "$PM_AS" --note "PM delivery (#2035): pm-run ${{ github.run_id }} delivers it now, $line; with #${ids// /, #}. Build: $BUILD_ROUTE. The builder is called within the run; the reviews due on staging and the verifier after Live start on their own events, and the PM restarts either if its event is lost (DecidingPm::joins)."
+          done
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "lead=${ids%% *}" >> "$GITHUB_OUTPUT"
+          { echo 'text<<EOF_DELIVER_2035'; python3 tools/pm-run/triage.py deliver-brief "$G" --key "${{ github.run_id }}"; echo 'EOF_DELIVER_2035'; } >> "$GITHUB_OUTPUT"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+  deliver:
+    # Part 2: one group a call, one after another (one release at a time, R10; pm-run.yml's matrix, max-parallel 1)
+    needs: deliver-start
+    if: needs.deliver-start.outputs.ok == '1' && needs.deliver-start.outputs.ids != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read   # sm-agent-job-split: the agent never holds a token that can write (its records go out as requests, its work as a bundle)
+    env:
+      TV_RECORDS_OUT: /tmp/tv-records-out   # records.py 'out': queue.py and run_record.py write their requests here; deliver-report folds them
+      CHECKOUT_LOCAL: '1'   # claims are the job's own working copy only (send.py's zip check reads them); release-send claims on its land
+      BENCH_DB_HOST: 127.0.0.1
+      BENCH_DB_NAME: lv_main
+      BENCH_DB_USER: tv
+      BENCH_DB_PASS: tv
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: tv
+      DB_PASSWORD: tv
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false   # no credential in the checkout the agent works in
+      # #2377 (move 20815): the one test setup for send.py's checks and the builder's tests: the live mirror (traverse-3way-sync, laid
+      # out as site/app and site/website), the test MariaDB, Chromium and pytest
+      - uses: ./.github/actions/site-test-setup
+        with:
+          mirror-token: ${{ secrets.MIRROR_READ_TOKEN }}
+      - run: |
+          git config --global user.name "PM run"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # #2067 (the CEO, 14:40 UTC; #47's case: m1/m1b/collect-balance/complete-owed couldn't run on an empty database): the live tables'
+      # structure (no rows; config/verify_schema, as a verify's read, r2j) in the test databases a builder's tests use, lv_main and tvh.
+      # Never fatal: without it, tests make their own tables as before.
+      - name: The live schema in the test databases
+        continue-on-error: true
+        env:
+          SITE: https://traversence.com
+          CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
+          READ: schema
+          OUT: live-read
+        run: |
+          mkdir -p live-read
+          node tools/page-audit/live-read.mjs || echo "::warning::the live schema wasn't read"
+          if [ ! -s live-read/schema.sql ]; then echo "::warning::no live schema (live-read/schema.json says why); tests that need tables make their own"; exit 0; fi
+          for db in lv_main tvh; do
+            $TV_DB_ROOT -e "CREATE DATABASE IF NOT EXISTS $db CHARACTER SET utf8mb4" \
+              && $TV_DB_ROOT --force "$db" < live-read/schema.sql 2> "schema-$db.err" \
+              && echo "$db: $($TV_DB_ROOT -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$db'") tables" || echo "::warning::the live schema didn't load into $db"
+            [ -s "schema-$db.err" ] && head -5 "schema-$db.err"
+          done
+      - id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
+          prompt: ${{ needs.deliver-start.outputs.text }}
+          claude_args: --max-turns 120 --model sonnet --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
+        continue-on-error: true   # deliver-report reads how it ended
+      # sm-agent-job-split (the CTO's condition, move 3609): what the agent built leaves as data for deliver-land (our code): its local
+      # branches as a git bundle (main too when the agent committed on it: deliver-land then refuses the whole bundle), the zip send.py
+      # wrote and its delivery record when nobody committed them, and the tests under tools/*-tests/ it wrote or changed (#2067 r2h).
+      - id: bundle
+        name: The agent's work, as a bundle and files (nothing pushed)
+        if: always()
+        run: |
+          mkdir -p lander
+          refs=$(git for-each-ref --format='%(refname)' refs/heads | while read -r r; do
+            [ "$(git rev-list --count "$r" --not --remotes=origin)" != 0 ] && echo "$r"; done)
+          [ -z "$refs" ] || git bundle create lander/lander.bundle $refs --not --remotes=origin || true
+          git status --porcelain --untracked-files=all --no-renames -- releases/inbox deliveries tools | sed 's/^...//' | grep -E '^(releases/inbox/[^/]+\.zip|deliveries/[^/]+\.json|tools/[A-Za-z0-9_-]+-tests/.+)$' > lander/paths.txt || true
+          { echo 'paths<<EOF_LANDER_PATHS'; echo lander/lander.bundle; cat lander/paths.txt; echo 'EOF_LANDER_PATHS'; } >> "$GITHUB_OUTPUT"
+      - name: Keep the call's steps with the run for one day
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: ./.github/actions/sealed-upload   # a Claude call's transcript: live data, sealed
+        with:
+          key: ${{ secrets.LIVE_READ_KEY }}
+          name: pm-deliver-${{ inputs.g }}
+          path: ${{ steps.claude.outputs.execution_file }}
+          retention-days: '1'
+      - name: The hand-off to deliver-land and deliver-report (its record requests, the execution file, its work; sealed)
+        if: always()
+        uses: ./.github/actions/agent-handoff
+        with:
+          name: deliver-handoff-${{ inputs.g }}
+          key: ${{ secrets.LIVE_READ_KEY }}
+          exec-file: ${{ steps.claude.outputs.execution_file }}
+          paths: ${{ steps.bundle.outputs.paths }}
+  deliver-land:
+    # sm-agent-job-split (the CTO's condition, move 3609): our code only, never the agent, and never the records-writer app's token: the
+    # bundle's claude/* and pm-task-* branches are pushed (main or any other ref refuses the whole bundle) and the release is handed over
+    # on a claude/ PR (releases/handover/<stem>.zip and .json) for release-send's gates. Nothing here writes main.
+    needs: [deliver-start, deliver]
+    if: always() && needs.deliver.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write         # the agent's branches (claude/*, pm-task-*) and the handover branch, never main
+      pull-requests: write    # the handover's PR, and a tools-only branch's
+    outputs:
+      why: ${{ steps.land.outputs.why }}
+      line: ${{ steps.land.outputs.line }}
+      zip: ${{ steps.land.outputs.zip }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # the bundle's prerequisites are main's history
+      - uses: ./.github/actions/sealed-download
+        continue-on-error: true   # a deliver job that uploaded nothing hands over nothing
+        with:
+          name: deliver-handoff-${{ inputs.g }}
+          path: ${{ runner.temp }}/handoff
+          key: ${{ secrets.LIVE_READ_KEY }}
+      - id: land
+        name: Hand the group's work over the reviewed way (tools/pm-task/handoff_land.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TICKETS: ${{ needs.deliver-start.outputs.ids }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config --local core.hooksPath /dev/null
+          python3 tools/pm-task/handoff_land.py --dir "$RUNNER_TEMP/handoff" --tickets "$TICKETS" --call "$CALL" --run-url "$RUN_URL" || true
+  deliver-report:
+    needs: [deliver-start, deliver, deliver-land]
+    if: always() && needs.deliver-start.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
+    permissions:
+      contents: write          # the agent's folded records, the claims given back and the results, on main; our code only
+      actions: write           # queue-ping at once (R38)
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # the fold reads main's history for each request's trailer (safe twice)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
+      - uses: ./.github/actions/sealed-download
+        with:
+          key: ${{ secrets.LIVE_READ_KEY }}
+          name: groups
+          path: groups
+      - run: |
+          git config --global user.name "PM run"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - id: bind
+        name: The group's own identity (its QUEUE_AS, the PM's role, its tickets and #2035; R&Q, move 3693)
+        env:
+          IDS: ${{ needs.deliver-start.outputs.ids }}
+        run: |
+          python3 -c 'import json,os; e=os.environ; ids=e["IDS"].split(); print("json=" + json.dumps({"--as": [e["QUEUE_AS"]], "--session": [e["QUEUE_AS"]], "--role": ["project-manager", "Project Manager"], "--ticket": ids, "@work": ids + ["2035"]}))' >> "$GITHUB_OUTPUT"
+      - id: fold
+        name: The builder's records on main (schema-checked, ALLOW and its own identity only, main's code)
+        if: needs.deliver.result != 'skipped'
+        uses: ./.github/actions/agent-land
+        with:
+          name: deliver-handoff-${{ inputs.g }}
+          key: ${{ secrets.LIVE_READ_KEY }}
+          allow: ${{ env.ALLOW }}
+          bind: ${{ steps.bind.outputs.json }}
+      - name: The group's claims end with its run (#2061, Jason's move 14443)
+        if: always()
+        # a claim outliving its run blocked #160 twice
+        run: python3 tools/page-audit/checkout.py release --session "$AS" || true
+      - name: The result on each ticket and on #2035, with its cost
+        if: always()
+        env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
+          IDS: ${{ needs.deliver-start.outputs.ids }}
+          CAP_OK: ${{ needs.deliver-start.outputs.ok }}
+          CAP_WHY: ${{ needs.deliver-start.outputs.why }}
+          EXEC_FILE: ${{ steps.fold.outputs.exec-file }}
+          LAND_LANDED: ''   # sm-agent-job-split: a handover lands only when release-send merges it, never in this run
+          LAND_ZIP: ${{ needs.deliver-land.outputs.zip }}
+          LAND_WHY: ${{ needs.deliver-land.outputs.why }}
+          LAND_LINE: ${{ needs.deliver-land.outputs.line }}
+        run: |
+          ids="$IDS"
+          if [ "$CAP_OK" = "1" ] && [ -z "$ids" ]; then exit 0; fi   # every ticket was taken since the read: said on #2035 above
+          if [ "$CAP_OK" != "1" ]; then
+            python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} group ${GROUP_N}: $CAP_WHY. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            exit 0
+          fi
+          python3 tools/pm-run/triage.py result "$EXEC_FILE" > res.txt || echo "status=failed" > res.txt
+          st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
+          # #2067 r2e (the CEO's guard d): evidence beats a missing RESULT line: a zip the job landed on main was sent (#99's rework,
+          # run 49973846330, "Landed: guides-rings-99.zip is in main", was recorded failed and would have been re-taken)
+          if [ "$st" = failed ] && [ "$LAND_LANDED" = yes ] && [ -n "$LAND_ZIP" ]; then
+            st=done; line="$LAND_ZIP (landed on main by the job: $LAND_WHY; the call ended with no RESULT line)"
+          fi
+          # #2061 r2d: a tools-only branch the job landed (or couldn't) is said on each ticket: "landed on main with no site release (<sha>, …)"
+          # is the site's cue to check main and record the Landed on main evidence (DecidingPm), "not landed on main" re-takes it (triage)
+          landed="$LAND_LINE"; [ -z "$landed" ] || line="$line · $landed"
+          cost=$(python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//')
+          # #2061 r2e: each ticket its own verdict, from its own question in this run (main's moves by this builder) and its own words
+          git fetch -q origin main && git show origin/main:releases/queue-moves.json > moves-now.json || cp releases/queue-moves.json moves-now.json || true
+          # move 1210: the run records land on support moves now (run_record.py): main's copy read with the Work queue's history
+          git show origin/main:releases/support-moves.json > support-now.json || cp releases/support-moves.json support-now.json || true
+          per=""; sts=""
+          for i in $ids; do
+            # #2061 r2c: each ticket's own status: a claim of already done counts only with its evidence (the site sends it to the verifier),
+            # "likely" or an unproven claim is no claim (failed: delivered again), a partial delivery stays open with the rest in its Done when
+            python3 tools/pm-run/triage.py ticket-result "$st" "$line" "$i" --moves moves-now.json --support-moves support-now.json --as "$AS" --ids "$ids" --run "${{ github.run_id }}" > tr.txt || echo "status=$st" > tr.txt
+            ts=$(sed -n 's/^status=//p' tr.txt); tw=$(sed -n 's/^why=//p' tr.txt); rest=$(sed -n 's/^rest=//p' tr.txt)
+            ak=$(sed -n 's/^act_kind=//p' tr.txt); an=$(sed -n 's/^act_note=//p' tr.txt)
+            per="$per#$i $ts; "; sts="$sts $ts"
+            if [ "$ts" = "partial" ] && [ -n "$rest" ]; then
+              dw=$(python3 -c "import json,sys; print(next((t.get('done_when') or '' for t in json.load(open('groups/g${GROUP_N}.json'))['tickets'] if int(t['id']) == $i), ''))")
+              python3 tools/page-audit/queue.py done-when "$i" "$(printf '%s\n\nStill to do (a partial delivery, pm-run %s): %s' "$dw" "${{ github.run_id }}" "$rest")" --as "$PM_AS" --live-only "a partial delivery's rest added to its Done when as planned (#2067 r2g)" || true
+            fi
+            python3 tools/page-audit/run_record.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $ts · $([ "$ts" != "$st" ] && [ -n "$tw" ] && printf '%s · ' "$tw")$line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            # #2061 r2e: an event or umbrella ticket becomes its watched condition (#118), a review record goes to its reviewer lane (#637)
+            [ -z "$ak" ] || python3 tools/page-audit/run_record.py record "$i" "$ak" $([ "$ak" = decision ] && echo --role project-manager) --as "$PM_AS" --note "$an" || true
+          done
+          # #2061 r2e: the group's summary is its tickets' own verdicts ("done" said for #160 and #81, both partial)
+          gst=$(python3 tools/pm-run/triage.py group-status $sts)
+          python3 tools/page-audit/run_record.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${GROUP_N} (#${ids// /, #}): ${gst:-$st} (${per%; }) · $line; cost \$$cost"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true

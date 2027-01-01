@@ -47,13 +47,13 @@ ok('item 1: one setup lays out the mirror as <root>/app and <root>/website (real
 dbs = read('tools/page-audit/test-db-start.sh') if 'tools/page-audit/test-db-start.sh' in act else act   # #2403: the start moved to its script
 ok('item 1: it starts MariaDB and sets the test database for the steps after', 'mariadb-server' in dbs and 'mariadb:10.11' in dbs and 'MYSQL_TEST_DSN=' in dbs and 'DB_HOST=' in dbs)
 ok('item 1: it installs Chromium (Playwright)', 'pw-install.sh' in act and 'setup-node' in act)
-for wf, job in (('support-live-read.yml', 'ticket'), ('support-task.yml', None), ('live-read.yml', None), ('pm-run.yml', 'deliver')):
+for wf, job in (('support-live-read.yml', 'ticket'), ('support-task.yml', None), ('live-read.yml', None), ('pm-run-deliver.yml', 'deliver')):
     text = read('.github/workflows/' + wf)
     js = {name: body for name, _, body in ws.jobs(text)}
     body = js.get(job) if job else '\n'.join(js.values())
     ok('item 1: %s%s uses the one setup' % (wf, ' (%s)' % job if job else ''), bool(body) and ws.SETUP in ws.code(body), sorted(js))
 ok('item 1: send.py\'s CI (pm-run deliver) runs send.py in the setup, with the mirror on',
-   ws.has_setup({n_: b for n_, _, b in ws.jobs(read('.github/workflows/pm-run.yml'))}['deliver']) == (True, True))
+   ws.has_setup({n_: b for n_, _, b in ws.jobs(read('.github/workflows/pm-run-deliver.yml'))}['deliver']) == (True, True))   # sm-agent-job-split r2
 
 H = 'name: x\non: push\njobs:\n'
 J = lambda steps, extra='': '  a:\n%s    runs-on: ubuntu-latest\n    steps:\n%s' % (extra, steps)

@@ -10,8 +10,9 @@ WF = {w: os.path.join(ROOT, '.github', 'workflows', w + '.yml') for w in ('pm-ru
 
 
 def pm_run_text():
-    """pm-run.yml with the plan group it calls (sm-agent-job-split: its plan job is .github/workflows/pm-run-plan.yml)"""
-    return open(WF['pm-run']).read() + open(os.path.join(ROOT, '.github', 'workflows', 'pm-run-plan.yml')).read()
+    """pm-run.yml with the groups it calls (sm-agent-job-split: its plan and deliver jobs are pm-run-plan.yml and pm-run-deliver.yml)"""
+    return ''.join(open(f).read() for f in (WF['pm-run'], os.path.join(ROOT, '.github', 'workflows', 'pm-run-plan.yml'),
+                                            os.path.join(ROOT, '.github', 'workflows', 'pm-run-deliver.yml')))
 # each workflow's own record: (Work id, kind, who it acts as, as its env sets it)
 CASES = {'pm-run': ('2035', 'result', 'Project Manager (pm-run 51)'),
          'pm-task': ('43', 'outcome', 'Verifier (session_x)'),

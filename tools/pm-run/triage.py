@@ -558,6 +558,9 @@ PLAN_DRAWN = ('agent', 'session')                    # routes that draw on the p
 PLAN_STATE = 'releases/plan-pool.json'
 PLAN_OUT_MINUTES = 60   # ASSUMPTION: with no reset time in the call's rate-limit status, the pool is taken as out for an hour (a call that
                         # uses a model clears it sooner); measured on the next plan-out from its resetsAt when the call carries one
+# sm-agent-job-split release 2 (the CTO's note): plan-out reads an agent's execution file in the pusher job, so what it writes to main is
+# bounded whatever that file says: `until` at most PLAN_OUT_MAX_HOURS ahead, the why, run and step cut short, no other key.
+PLAN_OUT_MAX_HOURS = 8
 
 
 def plan_out_of(data):
@@ -573,8 +576,11 @@ def plan_out_of(data):
         if isinstance(info, dict) and str(info.get('status')) == 'rejected':
             rejected = True
             r = info.get('resetsAt', info.get('resets_at'))
-            if isinstance(r, (int, float)) and r > 0:
-                resets = datetime.datetime.fromtimestamp(r / 1000 if r > 1e11 else r, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            if isinstance(r, (int, float)) and not isinstance(r, bool) and 0 < r < 1e14:
+                try:
+                    resets = datetime.datetime.fromtimestamp(r / 1000 if r > 1e11 else r, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+                except (OverflowError, OSError, ValueError):
+                    resets = ''
     if res is None:
         return (True, 'its plan call was refused (rate limit rejected)', resets) if rejected else (False, 'no result', '')
     used = res.get('modelUsage') or res.get('model_usage') or {}
@@ -1504,9 +1510,9 @@ def deliver_brief(g, key):
           '- Claim before writing: python3 tools/page-audit/checkout.py claim <path>[::<fn>,…] --change|--add --ticket %d --why "<one line>".' % lead,
           '- Test the happy path, the failures and the recovery (php -l every PHP file; the area\'s tools/*-tests where they exist; a test database is running: MariaDB at 127.0.0.1, user tv, password tv; lv_main and tvh hold the live tables\' structure, no rows, when live-read/schema.json says it was read; a design-harness test (tools/order-tests) with DB_DATABASE=tvh).',
           '- release.json: {"ticket": %d, "team_ticket": %d, "title": …, "why": …}; the zip holds real paths (app/…, website/…) and an FAQ entry for what changed, as its own file under app/ui/faq/<topic>/ (tools/page-audit/faq_split.py new gives its path; never wait on another release for it).' % (lead, lead),
-          '- Send: python3 tools/page-audit/send.py <zip> --mirror traverse-3way-sync --team-ticket %d --note "<what>; built on Sync: <the mirror\'s last Sync commit time>". Then name it on the ticket: python3 tools/page-audit/queue.py release %d <zip name> --as "$QUEUE_AS". The job lands it on main (land.py).' % (lead, lead),
+          '- Send: python3 tools/page-audit/send.py <zip> --mirror traverse-3way-sync --team-ticket %d --note "<what>; built on Sync: <the mirror\'s last Sync commit time>". Then name it on the ticket: python3 tools/page-audit/queue.py release %d <zip name> --as "$QUEUE_AS". The job hands it over on a claude/ PR for release-send\'s gates (tools/pm-task/handoff_land.py); never push.' % (lead, lead),
           '- A re-take whose release was withdrawn by its checks (its "retake" says what they found): fix exactly that, and send it again under a new name (<zip>-2) with "replaces": ["<the withdrawn zip>"] in release.json; nothing else changes.',
-          '- A tools-only change (this repository only, no site file): no zip and no send.py; commit it on the branch pm-task-$CALL (git checkout -b pm-task-$CALL && git add <paths> && git commit) and stop; never push to main or merge: the job lands it (land.py).',
+          '- A tools-only change (this repository only, no site file): no zip and no send.py; commit it on the branch pm-task-$CALL (git checkout -b pm-task-$CALL && git add <paths> && git commit) and stop; never push or merge: the job opens its PR for review (tools/pm-task/handoff_land.py).',
           '- Never: a live-site action, a real payment, a file outside its claims, a drop (the zip check blocks drops).',
           '', '4. When you cannot',
           '- A real gap (a decision not set, a key, money): record one question on the ticket (python3 tools/page-audit/run_record.py record %d question --as "$QUEUE_AS" --note "<exactly what is missing and who decides it>") and end with RESULT: question — <it>.' % lead,
@@ -1732,12 +1738,15 @@ def plan_out_state(data, run, step, now=None, prev=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     out, why, resets = plan_out_of(data)
     stamp = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    run, step, why = str(run)[:40], str(step)[:40], ' '.join(str(why).split())[:200]
     if out:
+        cap = (now + datetime.timedelta(hours=PLAN_OUT_MAX_HOURS)).strftime('%Y-%m-%dT%H:%M:%SZ')
         until = resets if resets and resets > stamp else (now + datetime.timedelta(minutes=PLAN_OUT_MINUTES)).strftime('%Y-%m-%dT%H:%M:%SZ')
-        return {'out': True, 'since': stamp, 'until': until, 'why': why, 'run': str(run), 'step': step,
+        until = min(until, cap)
+        return {'out': True, 'since': stamp, 'until': until, 'why': why, 'run': run, 'step': step,
                 'source': 'tools/pm-run/triage.py plan-out (#2067 r5b; decisions/0183 note 8)'}, True, why
     if why == 'used' and isinstance(prev, dict) and prev.get('out'):
-        return {'out': False, 'since': stamp, 'why': 'run %s %s used a model: the plan pool answers again' % (run, step), 'run': str(run), 'step': step,
+        return {'out': False, 'since': stamp, 'why': 'run %s %s used a model: the plan pool answers again' % (run, step), 'run': run, 'step': step,
                 'source': 'tools/pm-run/triage.py plan-out (#2067 r5b)'}, False, 'used'
     return None, False, why
 
@@ -1769,7 +1778,7 @@ def plan_out_cli(a):
         r, because = two_pools('agent', '', a.step, plan_pool(st))
         print('route=' + r); print('because=' + because.replace('\n', ' ')[:500])
     else:
-        print('route='); print('because=' + why)
+        print('route='); print('because=' + ' '.join(str(why).split())[:200])
     return 0
 
 

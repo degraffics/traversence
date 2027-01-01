@@ -139,13 +139,16 @@ def test_dispatch_refused_is_unread(tmp_path):
 
 def test_workflows_wired():
     t = yaml.safe_load(open(os.path.join(DOCS, '.github/workflows/pm-task.yml')))
-    job = t['jobs']['task']
+    # sm-agent-job-split release 2: the verifier's own read runs in prep (our code, it dispatches and records) before the agent's task job
+    job = t['jobs']['prep']
     assert job['permissions']['actions'] == 'write'
     step = next(s for s in job['steps'] if s.get('id') == 'vread')
     assert 'verifier_read.py run' in step['run'] and '--record' in step['run'] and step['env']['GH_TOKEN'] == '${{ github.token }}'
-    assert "kind == 'verify'" in step['if']
-    names = [s.get('id') for s in job['steps']]
-    assert names.index('vread') < names.index('read') < names.index('claude')
+    assert "kind == 'verify'" in job['if']
+    task = t['jobs']['task']
+    assert 'prep' in task['needs'] and task['permissions'] == {'contents': 'read'}
+    names = [s.get('id') for s in task['steps']]
+    assert names.index('read') < names.index('claude')
     lr = yaml.safe_load(open(os.path.join(DOCS, '.github/workflows/live-read.yml')))
     assert lr['run-name'] == 'Live read ${{ inputs.read }} ${{ inputs.call }}'
     ins = lr[True]['workflow_dispatch']['inputs']   # yaml reads the key `on` as True

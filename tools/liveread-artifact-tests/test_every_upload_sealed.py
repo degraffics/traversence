@@ -133,7 +133,7 @@ class EveryUpload(unittest.TestCase):
         self.assertEqual(bad, [], '\n'.join(bad))
 
     def test_the_named_workflows_are_sealed(self):   # the No-go's list (moves 1239/1240)
-        want = {'pm-run.yml': ['batches', 'groups', 'plans', 'verdicts-', 'review', 'pm-deliver-'],
+        want = {'pm-run.yml': ['batches', 'groups', 'plans', 'verdicts-', 'review'], 'pm-run-deliver.yml': ['pm-deliver-'],   # sm-agent-job-split r2
                 'beforeafter.yml': ['ba-before-', 'ba-after-'], 'site-checks.yml': ['screenshots'], 'search-probe.yml': ['layout-shots'],
                 'live-read.yml': [], 'pm-task.yml': []}
         for wf, names in want.items():

@@ -74,7 +74,7 @@ def test_pm_run_wiring():
     assert '--plan-state' in cap['run']
     lane = next(s for s in w['jobs']['read']['steps'] if s.get('id') == 'lane')
     assert 'plan_state' in lane['run']
-    tri = w['jobs']['triage']
+    tri = w['jobs']['triage-land']   # sm-agent-job-split: the pool and the verdicts' check run in the pusher, with main's code
     po = next(s for s in tri['steps'] if s.get('id') == 'pool')
     assert 'triage.py plan-out' in po['run'] and '--commit' in po['run']
     chk = next(s for s in tri['steps'] if s.get('name', '').startswith("The verdicts' check"))

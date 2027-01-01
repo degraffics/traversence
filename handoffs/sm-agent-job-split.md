@@ -1,4 +1,4 @@
-# sm-agent-job-split: the agent jobs off main (release 1)
+# sm-agent-job-split: the agent jobs off main (releases 1 and 2)
 
 Support ticket `sm-agent-job-split` (move 3493, from #562's moves 3485, 3489 and 3494). Builder, session
 `session_01CXLi5mE3wsnc2nFSGeWEVQ`, 2027-01-01. Design move 3606; the CTO's Tier 4 Go, move 3609 (release 1 as designed; release
@@ -67,15 +67,50 @@ the Claude app's own installation token, which can write too. Once "main by PR" 
   plan pool and the result as a failed call.
 - GitHub's expression rules for a matrix over a reusable workflow (`plan`): checked by the YAML tests only, proven on the first pm-run.
 
-## Release 2 (a fresh session): the landers
+## Release 2: the landers (built)
 
-pm-task's task and pm-run's deliver, with a git bundle carrying the agent's branches and its unsent zip to the pusher. The CTO's
-condition (move 3609) applies:
-- The land job never writes `releases/inbox/`, `deliveries/` or `tools/*-tests/` to main with the writer token. Its branches are
-  pushed only as `claude/*` or `pm-task-*`, and its zip and record are handed over on a `claude/` PR (`releases/handover/<stem>.zip` and
-  `.json`) for release-send to gate. Its only main writes are the fold's `records.LANDS`.
-- The bundle is untrusted. Its ref names are checked. A bundle that moves main or any other prefix is refused. Nothing from it is run.
-  A test covers that refusal.
+Builder session `session_01CXLi5ktRkFHSgfu8RqxJ1Z`, 2027-01-01 (start move 3776), on `claude/sm-agent-job-split-2`, built on release 1's
+head 4e6c3506 (it needs release 1's fold and actions) and rebased onto main once #3164 merges. Under the CTO's condition (move 3609):
+
+- **pm-task.yml**: `gate` (unchanged), `prep` (new, our code, verify only: the Done when's pages and verifier_read.py's own live read,
+  which dispatches live-read.yml and records on the ticket, handed to the task job sealed), `task` (the agent: contents read only,
+  `persist-credentials: false`, the read-only `github_token`, `TV_RECORDS_OUT`, `CHECKOUT_LOCAL=1`), `land` (new) and `report` (the fold,
+  `ALLOW: queue.py:release, queue.py:record, run_record.py:record`, bound to the call's `as` and ticket; the verdict read here from the
+  execution file with main's code; the claims given back; the outcome). land.py's merge and checkout.py's release left the agent job.
+- **pm-run.yml's deliver** calls `.github/workflows/pm-run-deliver.yml` per group (`max-parallel: 1`, as plan): `deliver-start` (the
+  route and the PM's plan records), `deliver` (the agent, as above), `deliver-land`, `deliver-report` (the fold, `ALLOW: queue.py:release,
+  run_record.py:record`, bound to the group's QUEUE_AS, the PM's role, its tickets and #2035; the claims; the results on each ticket and #2035).
+- **The hand-off.** After the agent, the agent job puts its local branches with commits of their own in a git bundle (main too, when the
+  agent committed on it) and the zip send.py wrote, its delivery record and its tests under tools/*-tests/ when uncommitted, in the
+  sealed hand-off. Nothing in the agent job pushes.
+- **The landers** (`land`, `deliver-land`: our code, GITHUB_TOKEN, `contents: write` and `pull-requests: write`, no main-writer, no
+  environment) run `tools/pm-task/handoff_land.py`. The bundle's heads are read first: only `refs/heads/claude/*` and
+  `refs/heads/pm-task-*` (git check-ref-format), so a bundle that carries main, HEAD, a tag or any other ref is refused whole and nothing of
+  it is pushed. Its commits are fetched into `refs/agent/*` with hooks off and never checked out or run; files are read as blobs. A
+  tools-only branch (land.py's rule: tools/, workers/, .github/ but no workflow) is pushed under its own name, never forced, and a PR is
+  opened for it (never merged here: release-send's reviewed step merges it on R&Q's Go). A branch with a release (releases/inbox/,
+  releases/handover/ or deliveries/) is never pushed: its zip, or the uncommitted one, goes out on `claude/handover-<stem>` made from
+  main as `releases/handover/<stem>.zip` and `.json` (ticket from release.json, its `team_ticket` one of the call's own tickets, the
+  delivery record's note ending "built on Sync: … UTC", session `session_call<call id>`) with its tests, on a PR for release-send's
+  gates. `push()` refuses any destination outside the two prefixes, whoever asks. One zip a call.
+- **plan-out bounded** (the CTO's note): `until` at most 8 hours ahead (`PLAN_OUT_MAX_HOURS`), a `resetsAt` that overflows is ignored,
+  the why cut to 200 characters, run and step to 40, no other key.
+- **Tests.** test_agent_job_split.py 19 (release 2's list is empty: the generic rules now hold every agent job; the landers write no
+  main; the bundle refusals (main, tag, HEAD, another prefix, `..`, `.lock`, `@{`); push refusing other destinations; a tools branch
+  opened and never merged; a branch outside tooling or with a workflow refused; a release as a handover PR made from main; an uncommitted
+  zip; another ticket's zip or one with no sync time refused; plan-out's bound). test_main_writer (no writing agent job left; the landers
+  exempt with why), test_runs_to_support, test_every_upload_sealed, site_setup_test, test_verifier_read_2067 follow the new jobs;
+  test_two_pools_2067 and test_plan_slot_2067 (broken by release 1's move of the pool and plan) read triage-land and pm-run-plan.yml.
+  refusal_reasons_test.py hangs on main regardless (sm-refusal-test-hang, move 3767): not run.
+
+## Not proven here (release 2)
+
+- A handover names `session_call<call id>`, which recorded no start on its support ticket, so release-send's builder check refuses it
+  (told on the PR and the ticket) until a call's start is recorded under that session: a follow-up (the handover waits, never sends wrongly).
+- The outcome and DecidingPm read "handed over for review: PR #N" where they read "landed on main" before; until a merged handover is
+  read back as the ticket's release, an apply call's outcome says it is not landed yet.
+- The first pm-task apply and pm-run deliver runs prove the bundle's prerequisites (the land job's full history) and the reusable
+  deliver workflow's matrix, as release 1's plan.
 
 ## What the system learned
 
@@ -86,3 +121,7 @@ condition (move 3609) applies:
   job gives it the job's read-only token instead.
 - A matrix with `max-parallel: 1` can't be split into three matrix jobs without losing its order (GitHub runs every entry of one job
   before the next job). A reusable workflow called per entry keeps each entry's jobs together.
+- Release 2: a lander that merges is a way round review. Handing over is the pusher's whole job: branches under two prefixes, a
+  release on a PR, and the gates judge it. An agent's bundle is read as refs first, fetched into a namespace nobody runs, and pushed
+  only by a function that refuses every other destination.
+- Release 2: a workflow only ever called (workflow_call) has no run of its own for run-failures.yml to watch; its caller's run is watched.

@@ -23,13 +23,14 @@ EXEMPT = {
     ('claude.yml', 'claude'): 'the Claude app\'s own assistant on issue comments: it reaches main through a PR, never the writer\'s key',
 }
 # the CTO's No-go (1), move 3485: a job that runs an agent never holds the records-writer token (its ticket text is prompt-injectable).
-# sm-agent-job-split (move 3493; the CTO's Go 3609), release 1: support-task's task and pm-run's triage, review and plan hold contents:
-# read only now, their records landed by a pusher job of our code (tools/workflow-tests/test_agent_job_split.py). These two still hold
-# GITHUB_TOKEN with contents: write until release 2 (the landers, with the bundle transport): once "main by PR" is on, their writes to
-# main are refused until then (the note's step 6 precondition).
-AGENT_JOBS = {('pm-run.yml', 'deliver'), ('pm-task.yml', 'task')}
-for _k in AGENT_JOBS:
-    EXEMPT[_k] = 'runs an agent: never the writer\'s key (move 3485)'
+# sm-agent-job-split (move 3493; the CTO's Go 3609): release 1 put support-task's task and pm-run's triage, review and plan on contents:
+# read; release 2 did the same for pm-task's task and pm-run's deliver (pm-run-deliver.yml). No agent job writes now
+# (tools/workflow-tests/test_agent_job_split.py), so the set of writing agent jobs is empty and stays so.
+AGENT_JOBS = set()
+# the landers (the CTO's condition, move 3609): our code only, they push the agent's claude/* and pm-task-* branches and the handover
+# branch with GITHUB_TOKEN, never main and never the writer's token, so they take no main-writer step
+for _k in (('pm-task.yml', 'land'), ('pm-run-deliver.yml', 'deliver-land')):
+    EXEMPT[_k] = 'a lander: claude/* and pm-task-* branches only, with GITHUB_TOKEN, never main and never the writer\'s key (move 3609)'
 
 
 def workflows():
