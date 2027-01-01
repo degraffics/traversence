@@ -59309,6 +59309,24 @@
    "evidence": "Session manager on 4419: #964's raise has run only ~10 min, so the Diagnosing measure is repeated at the ~20:00 UTC check before the drafted Decision Brief goes to the ADR manager's check and the CEO. Also at that check: why machinery tickets #536, #540, #541 each took 6 task starts in an hour (a retry loop would be a guard-rail matter, R6).",
    "ticket": 407,
    "at": "2027-01-01T19:15:02Z"
+  },
+  {
+   "n": 4428,
+   "task": 1726,
+   "ticket": 427,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Routed, not closed: family build-job-st1692 (pre-#971 System ticket, opened 2027-01-01 01:45 UTC). Its task #1692 on TRV-20261218-00011 reads No-go with a \"Question to\" its owner, so its question still needs answering: this ticket waits on TRV-20261218-00011 (Pending \u00b7 Other ticket). Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "pend",
+     "kind": "ticket",
+     "detail": "TRV-20261218-00011",
+     "reason": "Routed to its owner: build-job-st1692's task #1692 is No-go with its one question to its named owner on TRV-20261218-00011; this ticket waits on that answer (it resumes when TRV-20261218-00011 closes) instead of being closed."
+    }
+   ],
+   "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
   }
  ]
 }
