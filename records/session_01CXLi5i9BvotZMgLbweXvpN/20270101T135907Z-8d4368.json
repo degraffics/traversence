@@ -1,0 +1,27 @@
+{
+ "id": "20270101T135907Z-8d4368",
+ "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+ "at": "2027-01-01T13:59:07Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "new",
+  "--subject",
+  "A task whose own action closes its ticket stays Running",
+  "--request",
+  "From #572's follow-up (move 3562): task 2675's one action was closed_set, which closed ticket 439, and the task_done after it was refused because the ticket is Closed; applyResult threw and left the task Running since 09:58 (it holds no place: inFlight and lostCalls skip Closed tickets). Fix: applyResult marks the task Done when its own action closes the ticket, for every task kind, not only where decideOf > 0; a test; then end task 2675 by code.",
+  "--category",
+  "bug",
+  "--area",
+  "config/workflows",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5i9BvotZMgLbweXvpN",
+  "--key",
+  "sm-close-then-done"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5i9BvotZMgLbweXvpN"
+ },
+ "msg": "Support move: new ticket (session_01CXLi5i9BvotZMgLbweXvpN)"
+}
