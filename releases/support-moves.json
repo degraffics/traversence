@@ -25379,6 +25379,16 @@
    "run": "53069324108",
    "evidence": "Actions run 53069324108 started (call st-687-270101012853)",
    "session": "st-687-270101012853"
+  },
+  {
+   "n": 1896,
+   "task": 692,
+   "ticket": 160,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and tools/batch/release_job.py. Cause: the Batch job's drafted answer named its test tools/release-gate-tests/markdelivery-migration.php; the door (send.py) requires tools/<area>-tests/test_<name>.php. release_job.py's SYSTEM prompt (line 17) already states that pattern, so the draft broke the rule and was refused as not sent. tools/release-gate-tests/test_markdelivery_migration.php exists in the repo with the correct name. No code fault in release_job.py. Fix: request the job again (or build in a session) with the test named test_markdelivery_migration.php. Task #691 flagged possible duplicates (00106, 00129, 00131, 00133, 00135); merge from Related tickets.",
+   "actions": [],
+   "session": "st-692-270101012900"
   }
  ]
 }
