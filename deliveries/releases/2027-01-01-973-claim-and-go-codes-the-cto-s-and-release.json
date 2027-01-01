@@ -1,0 +1,49 @@
+{
+    "id": 973,
+    "title": "Claim and GO Codes: the CTO's and Release & QA's follow-ups (Undo of an end date under its row lock, the reader's address and time checks)",
+    "why": "Support #322, release C6: the non-blocking follow-ups recorded for a later #322 release. Move 881 (the CTO's note, move 873): OwnCodes::unexpire should re-read the code's payload under its row lock inside its transaction, like takeBack. Move 950 (on moves 948 and 949): ListingExtractor's JSON-LD exclusion adds ContactPoint, PostalAddress and GeoCoordinates; SiteFetcher::publicIp also refuses 64:ff9b:1::/48, Teredo 2001::/32 and fec0::/10; a claim read's total time capped well under its ~40 s worst case, one deadline across hops.",
+    "proposals": "",
+    "zip": "trvgo-claim-c6.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/OwnCodes.php": {
+            "sha": "45ce0ad2ac929e38e14011137ee1780d0d6105f9f80e9f1234b653a837dc908c",
+            "size": 60947,
+            "live_was": "26adf299a93fc2332d4710048ac39b0cc295c1feb1b7d0e680486a2c286bc101"
+        },
+        "app/lib/crawler/ListingExtractor.php": {
+            "sha": "46d00d9c163796cfdb7bc17557c8073498c0152ca89adaa12d24b66f3924e8d5",
+            "size": 51368,
+            "live_was": "e1d58010c7fe6ae53a8bdb808abd01e9c3fe89d99dfd9a059f00b4af7790aae8"
+        },
+        "app/lib/crawler/SiteFetcher.php": {
+            "sha": "8b963f55bd2faeb563ff732143fde4fbc442f10934ecf82609776c21e66827eb",
+            "size": 25215,
+            "live_was": "242a814e60eaa4e47ca7ee1d255069762bf58224cad6084988bfea81c74b8bcd"
+        },
+        "app/lib/ClaimSite.php": {
+            "sha": "323dd8c949b43c2904165c4150f7e86d4033f273181be49eb2230c7580eac6d7",
+            "size": 18840,
+            "live_was": "90ae68bd44b422b2ff11333b88ed9dd047325b291f04b540e40c85628d11d64b"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T21:20:57+00:00",
+            "by": 0,
+            "msg": "Uploaded trvgo-claim-c6.zip: 4 files."
+        }
+    ]
+}
