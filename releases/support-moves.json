@@ -66870,6 +66870,22 @@
    "run": "53209261439",
    "evidence": "Actions run 53209261439 started (call st-3669-270101222654)",
    "session": "st-3669-270101222654"
+  },
+  {
+   "n": 4928,
+   "task": 3667,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: task #3665 (machinery fix for a session with live files) was sent to the Batch release job rel-st3665-270101221807, which answered CANNOT: TaskCall.php is ~310 KB, over the whole-file cap, and pm-task.yml is not in the packet. Same packet gives the same answer, so a re-run would fail again. It needs a session with the live files, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3665 is a machinery fix that needs a session with the live files; the Batch release job cannot carry TaskCall.php (over the size cap), so a re-run gives the same CANNOT."
+    }
+   ],
+   "session": "st-3667-270101222242"
   }
  ]
 }
