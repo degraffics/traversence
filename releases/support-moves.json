@@ -48934,6 +48934,16 @@
    "verdict": "notpage",
    "sha": "acbdbf71f7cd699255eb6fb733561e033d782593a13d30761075bcb7d0e9a530",
    "at": "2027-01-01T14:48:13Z"
+  },
+  {
+   "n": 3661,
+   "task": 2555,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix set: nothing needed (no data fix, setting or code fix). Cause (task #2338 ruling): task #1211 'Fix the cause: the crawler assigns only Open hubs' is the issue.r0 playbook worked example, not real work; its packet had no source files, so both batch answers were the one-line CANNOT that ReleaseJob already handles (research/ai-results/site-build-rel-st2199-270101062701/ shows the same CANNOT). The Batch lane is correct: php tools/releases-tests/test_release_job_cannot.php $SITE_APP printed ok on every check (cannot() reads the hand-off, is null for a normal answer, support task told as not sent with the need, one ticket event opened naming the need). The playbook cause is already fixed and live: deliveries/README.md lists st2749-playbook-r0.zip, release #959, byte-checked, 'issue.r0 generalised to Fix the cause'. Remaining step is only bookkeeping: withdraw task #1211 on TRV-20261225-00126 (do not re-run); it is a different ticket, so not done here.",
+   "actions": [],
+   "session": "st-2555-270101144643"
   }
  ]
 }
