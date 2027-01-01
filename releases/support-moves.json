@@ -48128,6 +48128,27 @@
    "run": "53150327355",
    "evidence": "Actions run 53150327355 started (call st-2832-270101141505)",
    "session": "st-2832-270101141505"
+  },
+  {
+   "n": 3602,
+   "task": 2832,
+   "ticket": 353,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 59-line thread, 7 results, rulings #1985/#2443, decisions/0164. The loop persists because task #1422 (duplicate check) still stands stopped in No-go after being overruled twice, so the ticket re-escalates. Not a duplicate: 00029..33 are sibling alerts from the same Re-place run 1, each another guide pair. Fix: withdraw #1422. Both guide rows stay; by-hand comparison is the only remaining work (0164).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): task #1422 is withdrawn; the duplicate No-go was overruled in #1985 and #2443 and is not re-run. This ticket is not a duplicate of TRV-20261230-00029..00033. Both guide rows (town:93, town:170) stay as they are; code never merges or edits them. A person compares them by hand at https://traversence.com/admin/explore/place_guides, or records that both stay.",
+     "cite": "decisions/0164 (never overwrite a person's words); CEO Tier IV authority"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1422,
+     "reason": "Duplicate No-go overruled by CEO rulings #1985 and #2443: sibling alerts from the same Re-place run, each a different guide pair; nothing to re-run."
+    }
+   ],
+   "session": "st-2832-270101141505"
   }
  ]
 }
