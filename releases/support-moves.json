@@ -58490,6 +58490,16 @@
    "evidence": "Read the packet and rulings #1928, #2694, #2906, #3346: both Tucson guides stay (meets the Done-when), siblings 00029-00033, 00050, 00052 are to close as duplicates via Related tickets merge. Checked tools/page-audit/support_move.py (typed actions and record kinds have no merge or sibling-close action) and git grep for SupportQueue::merge in tools/: it is only called by the site's PHP and the test suite (tools/support-step5-tests/related.php, against a test DB). A session cannot reach the live queue's merge, and running it on the live database is a live-site action (R7). Nothing was merged or closed; this ticket stays open so the siblings are not orphaned. Needed: the site's Related tickets panel (or a machinery route that calls SupportQueue::merge for those 7 ids into TRV-20261230-00051) run by someone with live queue access, then this ticket closes.",
    "actions": [],
    "session": "st-3354-270101185024"
+  },
+  {
+   "n": 4371,
+   "task": 3354,
+   "ticket": 365,
+   "event": "started",
+   "call": "st-3354-270101185553",
+   "run": "53183988697",
+   "evidence": "Actions run 53183988697 started (call st-3354-270101185553)",
+   "session": "st-3354-270101185553"
   }
  ]
 }
