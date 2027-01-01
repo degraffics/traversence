@@ -64023,6 +64023,33 @@
    "run": "53198906001",
    "evidence": "Actions run 53198906001 started (call st-3574-270101210006)",
    "session": "st-3574-270101210006"
+  },
+  {
+   "n": 4738,
+   "task": 3573,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. #3105 and #3488 (release job) both failed with the same CANNOT: release_job.py and SupportRun.php are not in the job packet, the bug being fixed; a third rerun cannot succeed. Ruling #3456 already set the fix as an expedited machinery fix by a session (R0) handed the files directly. The Escalation is answered by Tier III here: the release-job lane is the wrong lane for this task, so #3488 is withdrawn and the same work is re-added as a session task. tools/batch-tests/test_release_job_files.py does not exist yet; the session writes and runs it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: task #3488 is not re-run by the release job (its packet lacks release_job.py and SupportRun.php, so it returns the same CANNOT). It is withdrawn and the same fix is taken by a builder session with those files read directly, as ruling #3456 set. The session writes tools/batch-tests/test_release_job_files.py, runs it and cites PASS, then task #2199 is re-planned as releases that each fit (json and md separately). Nothing goes to Jason.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3488,
+     "reason": "The release job cannot build a fix to its own packet; it would return the same CANNOT. Replaced by a session task."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (files read directly): in tools/batch/release_job.py and app/lib/SupportRun.php (sendBuildJob) and ReleaseJob.php pass every file a task names into the job packet; refuse a job whose named files exceed what max_tokens returns whole, with a split-into-releases message; add tools/batch-tests/test_release_job_files.py, run it and cite PASS; then re-run task #2199 as releases that fit.",
+     "action": "build",
+     "agent": "session"
+    }
+   ],
+   "session": "st-3573-270101205651"
   }
  ]
 }
