@@ -170,3 +170,12 @@ by `releases/rules.json` (`session_hooks.records_fold`), so false sends the sess
 - A workflow's push trigger on a branch fires only if that branch's own tree holds the workflow file. A data-only branch
   needs its workflow dispatched on main. Putting the file on the branch would run the branch's code instead.
 - GitHub runs this repository's scheduled workflows hours apart, whatever their cron says. Nothing that waits may count on a schedule.
+
+## 5. queue.py switch joins the fold (sm-queue-switch-fold, move 3423)
+
+§4 left `queue.py switch` as a direct push to main, because it also wrote `proving-set.json`. Only `front-off` and
+`front-on` still run: `open` and `undo` have been refused since the proving set was retired (#2035), and neither live act
+writes `proving-set.json`. So `switch` is now on `records.SCHEMA` as `switch 1126 front-off|front-on` only (`records.WORDS`,
+with `--as` as its one flag). `commit_switch` writes only its queue move and lands it through `land()` like every record.
+`land(direct=…)` is gone. `records.LANDS`, the fold's path allowlist, is unchanged. Tests:
+`test_records_fold.py` `test_schema`, `test_switch_goes_through_the_fold` and `test_switch_off_and_actions_still_straight_to_main`.

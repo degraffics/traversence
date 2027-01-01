@@ -124,12 +124,12 @@ def commit_to_main(apply, msg, docs=DOCS, tries=5):
     return land(build, msg, docs, tries)
 
 
-def land(build, msg, docs=DOCS, tries=5, direct=False):
+def land(build, msg, docs=DOCS, tries=5):
     """`build(ref) -> (result, {path: text} or None)`, made on `ref`'s files, landed one of three ways (records.mode):
     straight to main, retried when someone else's push wins (Actions, and sessions while records_fold is off); a request
     on the records branch, folded into main by records-fold.yml (sessions, sm-records-off-main); or, inside that fold,
     a commit on the fold's own ref."""
-    how = 'main' if direct and not os.environ.get('TV_FOLD_HEAD') else records.mode(docs)   # direct: queue.py switch (R&Q, move 3297)
+    how = records.mode(docs)   # queue.py switch too, since sm-queue-switch-fold (move 3423): its one file is in records.LANDS
     if how == 'fold':
         return records.fold_commit(build, msg, docs)
     if how == 'records':

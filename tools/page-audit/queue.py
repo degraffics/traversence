@@ -581,46 +581,20 @@ def trim(d, now=None):
         d['moves'] = d['moves'][cut:]
 
 
-SET = 'releases/proving-set.json'
-
-
-def switch_files(d, act, me, now):
-    """Pure (#1126 r2 (g)): the proving set's file after the switch's act, from the file as it is ('' when it doesn't change)."""
-    if act == 'open':
-        if not d.get('tickets'):
-            raise SystemExit('The proving set is already empty: the switch is open (its Undo: queue.py switch 1126 undo).')
-        return {'why': 'Emptied by the switch (#1126; %s, %s): agent task calls run for every ticket. Undo: queue.py switch 1126 undo puts the list under "was" back.' % (me, now),
-                'tickets': [], 'was': {'why': d.get('why', ''), 'tickets': d.get('tickets', [])}}
-    if act == 'undo':
-        w = d.get('was')
-        if not isinstance(w, dict) or not w.get('tickets'):
-            raise SystemExit('The proving set holds no list to put back: the switch isn\'t open.')
-        return {'why': w.get('why', ''), 'tickets': w['tickets']}
-    return ''
-
-
 def commit_switch(act, me):
-    """One commit to main: releases/proving-set.json (open, undo) and the move on queue-moves.json, so pm-task.yml's gate and the site
-    change together. Landed as every record is (checkout.land: straight to main, retried, or through the records fold)."""
+    """The switch's move (front-off, front-on) on queue-moves.json, landed as every record is (checkout.land: straight to main,
+    retried, or through the records fold). It writes no other file: releases/proving-set.json was retired with open and undo
+    (#2035), so the switch's record lies inside the fold's paths (sm-queue-switch-fold, move 3423)."""
+    if act not in ('front-off', 'front-on'):
+        raise SystemExit('queue.py switch 1126 front-off|front-on')
     git, docs = checkout.git, checkout.DOCS
 
     def build(ref):
-        rc, out, _ = git('show', ref + ':' + SET, docs=docs)
-        cur = json.loads(out) if rc == 0 and out else {'tickets': []}
-        now = checkout.now().strftime('%Y-%m-%d %H:%M UTC')
-        new = switch_files(cur, act, me, now)
         rc, out, _ = git('show', ref + ':' + REL, docs=docs)
         d = json.loads(out) if rc == 0 and out else {'moves': []}
-        m = {'session': me, 'id': 1126, 'flow_switch': act}
-        if act == 'open':
-            m['set'] = [int(i) for i in cur.get('tickets', [])]
-        res = add(d, m)
-        files = {REL: json.dumps(d, indent=1, ensure_ascii=False) + '\n'}
-        if new != '':
-            files[SET] = json.dumps(new, indent=1) + '\n'
-        return res, files
-    # R&Q move 3297: switch also writes releases/proving-set.json, off the fold's paths, so it keeps the direct path to main
-    return checkout.land(build, 'Queue: %s switch 1126 %s' % (me, act), docs, direct=True)
+        res = add(d, {'session': me, 'id': 1126, 'flow_switch': act})
+        return res, {REL: json.dumps(d, indent=1, ensure_ascii=False) + '\n'}
+    return checkout.land(build, 'Queue: %s switch 1126 %s' % (me, act), docs)
 
 
 def commit(apply, msg, local):

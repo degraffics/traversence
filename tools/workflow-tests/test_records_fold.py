@@ -181,12 +181,55 @@ class Fold(unittest.TestCase):
         self.assertIn('command', sp('tools/page-audit/support_move.py', ['find', '--key', 'k']))          # read-only: not folded
         self.assertIn('command', sp('tools/page-audit/checkout.py', ['release-live', '--push', 'a', 'b']))  # Actions' own
         self.assertIn('command', sp('tools/page-audit/queue.py', ['batch', '/etc/passwd']))   # reads a runner file (R&Q, move 3287)
-        self.assertIn('command', sp('tools/page-audit/queue.py', ['switch', 'open']))         # writes proving-set.json, off LANDS
+        # sm-queue-switch-fold (move 3423): switch is folded, but only as switch 1126 front-off|front-on, with only --as
+        self.assertEqual(sp('tools/page-audit/queue.py', ['switch', '1126', 'front-off']), '')
+        self.assertEqual(sp('tools/page-audit/queue.py', ['switch', '#1126', 'front-on', '--as', 'CEO (%s)' % S1]), '')
+        self.assertIn('word', sp('tools/page-audit/queue.py', ['switch', '1126', 'open']))     # retired (#2035): wrote proving-set.json
+        self.assertIn('word', sp('tools/page-audit/queue.py', ['switch', '1126', 'undo']))
+        self.assertIn('word', sp('tools/page-audit/queue.py', ['switch', '12', 'front-off']))
+        self.assertIn('exactly', sp('tools/page-audit/queue.py', ['switch', '1126']))
+        self.assertIn('word', sp('tools/page-audit/queue.py', ['switch', '1126', 'front-off', 'x']))
+        self.assertIn('--note', sp('tools/page-audit/queue.py', ['switch', '1126', 'front-off', '--note', 'n']))
         self.assertIn('--local', sp('tools/page-audit/support_move.py', ['record', 'decision', '--local']))
         self.assertIn('--exec', sp('tools/page-audit/queue.py', ['record', '1', '--exec', 'x']))
         self.assertIn('no value', sp('tools/page-audit/support_move.py', ['record', 'decision', '--note']))
         self.assertIn('at most', sp('tools/page-audit/support_move.py', ['record', 'decision', 'extra']))
         self.assertIn('short flag', sp('tools/page-audit/queue.py', ['record', '1', '-x']))
+
+    def switch(self, act, fold_on='1', actions=None):
+        return subprocess.run([sys.executable, os.path.join(self.s, 'tools', 'page-audit', 'queue.py'), 'switch', '1126', act],
+                              cwd=self.s, capture_output=True, text=True,
+                              env=clean_env(CLAUDE_CODE_REMOTE_SESSION_ID=S1, TV_RECORDS_FOLD=fold_on, TV_RECORDS_WAIT='0', GITHUB_ACTIONS=actions))
+
+    def queue_moves(self):
+        sh('git', '-C', self.f, 'fetch', '-q', 'origin', 'main')
+        r = sh('git', '-C', self.f, 'show', 'origin/main:releases/queue-moves.json', check=False)
+        return json.loads(r.stdout)['moves'] if r.returncode == 0 else []
+
+    def test_switch_goes_through_the_fold(self):
+        # sm-queue-switch-fold (move 3423): with the fold on, a session's switch is a request, never a push to main
+        main0 = sh('git', 'ls-remote', self.bare, 'refs/heads/main').stdout.split()[0]
+        r = self.switch('front-off')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('queued ', r.stdout)
+        self.assertEqual(sh('git', 'ls-remote', self.bare, 'refs/heads/main').stdout.split()[0], main0)   # main untouched by the session
+        self.assertEqual(self.fold(), 1)
+        m = self.queue_moves()
+        self.assertEqual([(x['id'], x['flow_switch'], x['session']) for x in m], [(1126, 'front-off', 'Session (%s)' % S1)])
+        files = sh('git', '-C', self.f, 'show', '--name-only', '--format=', 'origin/main').stdout.split()
+        self.assertEqual(sorted(files), ['releases/queue-moves.json', 'releases/records-folded.json'])   # no proving-set.json
+        self.assertIn('Queue: Session (%s) switch 1126 front-off' % S1, self.main_log())               # the message kept
+        r = self.switch('open')   # retired: refused at once, nothing queued
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('retired', r.stderr)
+
+    def test_switch_off_and_actions_still_straight_to_main(self):
+        for fold_on, actions in ((None, None), ('1', 'true')):
+            r = self.switch('front-on', fold_on=fold_on, actions=actions)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('on main', r.stdout)
+        self.assertEqual([x['flow_switch'] for x in self.queue_moves()], ['front-on', 'front-on'])
+        self.assertNotIn('records', sh('git', 'ls-remote', '--heads', self.bare).stdout)
 
     def test_session_refuses_a_command_off_the_schema(self):
         tool = os.path.join(self.s, 'tools', 'page-audit', 'checkout.py')
