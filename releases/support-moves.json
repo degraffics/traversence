@@ -64985,6 +64985,26 @@
     }
    ],
    "session": "st-3594-270101211317"
+  },
+  {
+   "n": 4794,
+   "task": 3593,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, thread, 0184 \u00a78 and the live mirror (SupportQueue.php is 279101 bytes, over the 150000 cap). Task #3527 (the build-lane fix) got CANNOT because the lane sends whole files only and none of the four files were given, so the lane cannot build its own fix. Ruling (Tier IV, decided here): a machinery fix, the one work 0184 \u00a78 lets a session do and expedites. A Builder session takes #3527 with SupportRun.php, ReleaseJob.php, tools/batch/release_job.py and a test; Done-when stands; #1080 re-runs once the lane is live.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3527 is machinery work and goes to a Builder session, because the build lane cannot build its own fix (whole-file input only, over-cap SupportQueue.php). The session adds path#method slices and replace-block answers over the 150000-byte cap, with a CLI test that fails on the old code. Then task #1080 is re-run with SupportQueue.php slices. Tier IV, no Jason ruling needed.",
+     "cite": "decisions/0184 \u00a78 (machinery fixes expedited; the only session work); task #3529 escalation"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: answered. The build-lane fix (#3527) is a machinery fix and a Builder session takes it under 0184 \u00a78. Task #1080 re-runs once the lane carries slices."
+    }
+   ],
+   "session": "st-3593-270101211239"
   }
  ]
 }
