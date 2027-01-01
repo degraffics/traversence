@@ -80,6 +80,24 @@
    "expires": "2027-01-01T16:36:11Z",
    "release": "",
    "callers": {}
+  },
+  {
+   "path": "app/lib/SupportQueue.php",
+   "functions": [
+    "diagnose"
+   ],
+   "kind": "change",
+   "session": "session_01CXLi5k3xT11pe27JioNsbJ",
+   "why": "#571 \u00b7 #571 sm-dup-cross-family (CTO ruling 3508): a System ticket's duplicate check writes another intake family's match as Related (another finding), not a No-go",
+   "since": "2027-01-01T12:50:29Z",
+   "expires": "2027-01-01T16:50:29Z",
+   "release": "sm-dup-cross-family.zip",
+   "callers": {
+    "diagnose": [
+     "app/lib/SupportRun.php",
+     "website/api/support.php"
+    ]
+   }
   }
  ],
  "lapsed": [

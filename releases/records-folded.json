@@ -1,5 +1,5 @@
 {
- "last": "c19a58734559da5ce33c774287238a57ff7836eb",
+ "last": "05b30971743bdc72b85e322de4e5ca08dbadc91a",
  "folded": [
   {
    "id": "20270101T101616Z-e68804",
@@ -1348,6 +1348,39 @@
    "tool": "tools/page-audit/support_move.py",
    "results": [
     3527
+   ]
+  },
+  {
+   "id": "20270101T125029Z-5ab77a",
+   "session": "session_01CXLi5k3xT11pe27JioNsbJ",
+   "at": "2027-01-01T12:50:29Z",
+   "tool": "tools/page-audit/checkout.py",
+   "results": [
+    {
+     "taken": [
+      {
+       "path": "app/lib/SupportQueue.php",
+       "functions": [
+        "diagnose"
+       ],
+       "kind": "change",
+       "session": "session_01CXLi5k3xT11pe27JioNsbJ",
+       "why": "#571 · #571 sm-dup-cross-family (CTO ruling 3508): a System ticket's duplicate check writes another intake family's match as Related (another finding), not a No-go",
+       "since": "2027-01-01T12:50:29Z",
+       "expires": "2027-01-01T16:50:29Z",
+       "release": "sm-dup-cross-family.zip",
+       "callers": {
+        "diagnose": [
+         "app/lib/SupportRun.php",
+         "website/api/support.php"
+        ]
+       }
+      }
+     ],
+     "skipped": [],
+     "notes": [],
+     "freed": []
+    }
    ]
   }
  ],
