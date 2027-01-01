@@ -27029,6 +27029,16 @@
    "evidence": "Built: PR #3121 head 8aa931bc (align.py and its tests; no zip). These prefixes are now unwrapped: timeout, env -i/-u/-S, nice, nohup, sudo with options, stdbuf, command, exec, time, xargs and find -exec. Under xargs and find -exec, git push, gh, curl/ssh and shells are refused, because their arguments are added when they run. A -c string is checked under any prefix or flag (bash -ec, A=1 bash -c). A here-string and a quoted <<E no longer hide the lines after them. A heredoc-written script run in the same command is still refused. rules-tests: 138 OK. workflow-tests merge_reviewed_pr and support_only_gates: 34 passed. 25-command parity with the old hook matched. Of 46 probes, 31 went from allowed to refused and none from refused to allowed. Awaiting Release & QA review.",
    "key": "sm-hook-prefix-gap",
    "at": "2027-01-01T02:42:42Z"
+  },
+  {
+   "n": 2029,
+   "task": 1304,
+   "ticket": 316,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found, not a fault in tools/batch/release_job.py. Its SYSTEM prompt tells the model to answer one line 'CANNOT: <why>' when the sources can't build the release whole and safe. Both failed jobs (research/ai-results/site-build-rel-st1247-261228172106 and -261229231508, each one answer, 0 blank, stop_reason end_turn, about $0.042) returned exactly that. The first said the release needs app/lib/SupportIntake.php, app/lib/SupportQueue.php, app/config/support-intake-map.json, upload-targets.php and support-ticket-console.php, and none were in the packet. The second said release 6 (the staff 'Create ticket' form, 0184 \u00a71 note #2487 item 4) got only support-console.php and api/support.php, and also needs release 1's access code and the SupportIntake::receive contract. So the batch ended with no release because the job was under-supplied: its file list omitted the files the change edits, and the job was already at its size limit (40.7k input tokens). Re-sending the same packet can't work. Next: re-run task #1247 on TRV-20261225-00124 with SupportIntake.php, SupportQueue.php (create and visibility signatures), support-intake-map.json, upload-targets.php and support-ticket-console.php in its files, or split it into one file per job. The ticket's earlier duplicate check lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates, and Project Manager task #1305 confirms category and area.",
+   "actions": [],
+   "session": "st-1304-270101023922"
   }
  ]
 }
