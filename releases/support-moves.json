@@ -42557,6 +42557,21 @@
    "run": "53120926230",
    "evidence": "Actions run 53120926230 started (call st-2651-270101094305)",
    "session": "st-2651-270101094305"
+  },
+  {
+   "n": 3199,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on nations-guard-537, zip de8bedd9 (sha verified), PR #3145. Tests were run with the zip laid over mirror 84ac987 on MariaDB. nations-guard-537-db: 27/27 on the build; on live code it throws at (1), as the builder says. 510-db: 37/37 on build and live. 489-db: 85/85 on the build. On live it is 82/85, not 85/85 as release.json says: the 3 that fail are the intended change (live records a raw 'staff:1' as confirmed_by). 537-paths 18/18 and 510-paths 27/27 on the zip over the mirror. zipcheck (as the handover's session): clean. The things asked about: (1) pointAndHold makes the hold table (Nations::holdReady) before it opens its own transaction, and inside a caller's transaction it does no DDL: holdReady only SELECTs, and if the table is missing it throws, so the caller's write rolls back. No CREATE runs inside a transaction, which follows the #510 rule (3037). The point's write and guardEntity commit or roll back together, and the error is re-thrown. (2) Nations::confirmers lists only active, non-test staff accounts. It drops assistants and vendors, and keeps the Founder and accounts that Access::canAs(data.nations, level, dept, the saved rule or UNDO_RULE) allows. From a page, undoHold accepts only confirmer(); a typed name or a disallowed account is refused. (3) From a page, rollbackTicket allows the rollback only on an Issue or Alert ticket; from the command line the Guard's Go stays the check. The first release under #3144's rule: main's release_send finds all 4 files as nations'-land code (zip_nations), and tier4_roles is (cto, guard). The CTO's Go 3181 and the Guard's Go 3193 are both on this sha, from different sessions, and tier4_missing is empty.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on nations-guard-537, zip de8bedd9 (sha verified), PR #3145. Tests were run with the zip laid over mirror 84ac987 on MariaDB. nations-guard-537-db: 27/27 on the build; on live code it throws at (1), as the builder says. 510-db: 37/37 on build and live. 489-db: 85/85 on the build. On live it is 82/85, not 85/85 as release.json says: the 3 that fail are the intended change (live records a raw 'staff:1' as confirmed_by). 537-paths 18/18 and 510-paths 27/27 on the zip over the mirror. zipcheck (as the handover's session): clean. The things asked about: (1) pointAndHold makes the hold table (Nations::holdReady) before it opens its own transaction, and inside a caller's transaction it does no DDL: holdReady only SELECTs, and if the table is missing it throws, so the caller's write rolls back. No CREATE runs inside a transaction, which follows the #510 rule (3037). The point's write and guardEntity commit or roll back together, and the error is re-thrown. (2) Nations::confirmers lists only active, non-test staff accounts. It drops assistants and vendors, and keeps the Founder and accounts that Access::canAs(data.nations, level, dept, the saved rule or UNDO_RULE) allows. From a page, undoHold accepts only confirmer(); a typed name or a disallowed account is refused. (3) From a page, rollbackTicket allows the rollback only on an Issue or Alert ticket; from the command line the Guard's Go stays the check. The first release under #3144's rule: main's release_send finds all 4 files as nations'-land code (zip_nations), and tier4_roles is (cto, guard). The CTO's Go 3181 and the Guard's Go 3193 are both on this sha, from different sessions, and tier4_missing is empty.",
+   "ticket": 537,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "de8bedd993c7f40f96cbef9fad485e47f0e709012b2da7656b5d3539fda03507",
+   "at": "2027-01-01T09:46:30Z"
   }
  ]
 }
