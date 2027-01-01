@@ -1,0 +1,24 @@
+{
+ "id": "20270101T205443Z-8f9db5",
+ "session": "session_01CXLi5gm8LvfBH8sMM3q7XK",
+ "at": "2027-01-01T20:54:43Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "result",
+  "2940",
+  "--ticket",
+  "579",
+  "--outcome",
+  "done",
+  "--evidence",
+  "Closed as a duplicate of #568's fixed cause: family build-job-st2930 (\"A support build job failed twice\", SupportRun::buildFailed), opened 2027-01-01 14:53 UTC, before release #971 went live at 17:45 UTC (no family ticket opened since: newest is #621, 17:41 UTC, total 117 unchanged at ~18:57 UTC). Its task #2930 on TRV-20261226-00096 reads Withdrawn, so nothing waits on its CANNOT. Read through live-read runs 53178438841 (ticket rows), 53180836616/53181791057 (its tasks), 53182619910/53183558809 (source tasks), 53184303425 (escalated rows). Second pass: the first close was refused because the clock had escalated it before the move landed.",
+  "--actions",
+  "[{\"type\": \"move\", \"event\": \"higher_tier_acted\", \"reason\": \"Project Manager acts on the escalation (the clock raised it while it waited): this build-job-st ticket is answered by #568 (release #971 live 17:45 UTC), per the session manager's instruction on #568.\"}, {\"type\": \"move\", \"event\": \"picked_up\", \"owner\": \"Project Manager\", \"reason\": \"Picked up to close it as #568 directs (only when it resumes to Incoming).\"}, {\"type\": \"move\", \"event\": \"closed_duplicate\", \"cite\": \"#568\", \"reason\": \"build-job-st2930 is one of the ~50 System tickets opened by SupportRun::buildFailed before release #971 (live 17:45 UTC) made a build job's CANNOT stop its task with one question instead; its task #2930 on TRV-20261226-00096 is already Withdrawn, so no question waits. Undo: reopen_same.\"}]",
+  "--session",
+  "session_01CXLi5gm8LvfBH8sMM3q7XK"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5gm8LvfBH8sMM3q7XK"
+ },
+ "msg": "Support move: task 2940 done (session_01CXLi5gm8LvfBH8sMM3q7XK)"
+}
