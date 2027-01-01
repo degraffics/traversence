@@ -31,6 +31,9 @@ Your session is read from CLAUDE_CODE_REMOTE_SESSION_ID unless `--session` names
 """
 import argparse, datetime, glob, json, os, re, subprocess, sys, tempfile, time, zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import records  # noqa: E402  (sm-records-off-main: how a record lands on main)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, '..', '..'))
 REL = 'releases/checkouts.json'
@@ -48,7 +51,7 @@ LAPSED_KEPT = 50
 # ---------------------------------------------------------------- time, session
 
 def now():
-    return datetime.datetime.now(datetime.timezone.utc)
+    return records.now()   # the session's own moment inside a fold (TV_RECORD_AT), else now
 
 def iso(t):
     return t.strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -109,28 +112,39 @@ def load(docs=DOCS, fetch=True, a=None):
     return read_local(docs)
 
 def commit_to_main(apply, msg, docs=DOCS, tries=5):
-    """Apply `apply(d) -> result` to main's checkouts.json and push the commit to main, retrying when someone else's
-    push wins. Never touches the working tree. Returns apply's result from the run that landed."""
+    """Apply `apply(d) -> result` to main's copy of REL and land it (land(): straight to main, or through the records
+    branch's fold). Never touches the working tree. Returns apply's result from the run that landed."""
+    def build(ref):
+        rc, out, _ = git('show', ref + ':' + REL, docs=docs)
+        d = norm(json.loads(out)) if rc == 0 and out else norm(None)
+        res = apply(d)
+        if res is None or (isinstance(res, dict) and res.get('refused')):
+            return res, None
+        return res, {REL: json.dumps(d, indent=1) + '\n'}
+    return land(build, msg, docs, tries)
+
+
+def land(build, msg, docs=DOCS, tries=5, direct=False):
+    """`build(ref) -> (result, {path: text} or None)`, made on `ref`'s files, landed one of three ways (records.mode):
+    straight to main, retried when someone else's push wins (Actions, and sessions while records_fold is off); a request
+    on the records branch, folded into main by records-fold.yml (sessions, sm-records-off-main); or, inside that fold,
+    a commit on the fold's own ref."""
+    how = 'main' if direct and not os.environ.get('TV_FOLD_HEAD') else records.mode(docs)   # direct: queue.py switch (R&Q, move 3297)
+    if how == 'fold':
+        return records.fold_commit(build, msg, docs)
+    if how == 'records':
+        rc, _, err = git('fetch', '-q', 'origin', 'main', docs=docs)
+        if rc != 0:
+            raise SystemExit('Couldn\'t fetch main: ' + err)
+        return records.request(build, msg, docs)
     for n in range(tries):
         rc, _, err = git('fetch', '-q', 'origin', 'main', docs=docs)
         if rc != 0:
             raise SystemExit('Couldn\'t fetch main: ' + err)
-        rc, out, _ = git('show', 'origin/main:' + REL, docs=docs)
-        d = norm(json.loads(out)) if rc == 0 and out else norm(None)
-        res = apply(d)
-        if res is None or (isinstance(res, dict) and res.get('refused')):
+        res, files = build('origin/main')
+        if not files or res is None or (isinstance(res, dict) and res.get('refused')):
             return res
-        body = json.dumps(d, indent=1) + '\n'
-        _, blob, _ = git('hash-object', '-w', '--stdin', docs=docs, inp=body)
-        idx = tempfile.mktemp(prefix='checkout-index-')
-        env = dict(os.environ, GIT_INDEX_FILE=idx)
-        try:
-            git('read-tree', 'origin/main', docs=docs, env=env)
-            git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (blob, REL), docs=docs, env=env)
-            _, tree, _ = git('write-tree', docs=docs, env=env)
-        finally:
-            if os.path.exists(idx):
-                os.remove(idx)
+        tree = records.tree_with('origin/main', files, docs)
         _, base, _ = git('rev-parse', 'origin/main', docs=docs)
         _, ctree, _ = git('rev-parse', 'origin/main^{tree}', docs=docs)
         if tree == ctree:

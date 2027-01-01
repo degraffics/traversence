@@ -956,6 +956,16 @@ def recorded_since(moves_, sid, t):
     return [m for m in moves_ if tail and tail in str(m.get('session', '')) and iso_epoch(m.get('at', '')) >= t - 1]
 
 
+def pending_since(root, sid, t, fetch=True):
+    """sm-records-off-main: this session's record requests on the records branch made at or after t (folded into main or not yet)."""
+    try:
+        sys.path.insert(0, os.path.join(root, 'tools', 'page-audit'))
+        import records
+        return [x for x in records.pending_for(root, sid, fetch) if x >= t - 1]
+    except Exception:   # noqa: BLE001 - no branch, no git: nothing pending
+        return []
+
+
 def stop(event, env, root=ROOT, fetch=True):
     """(code, message): 2 refuses to let the turn end."""
     if not held(env):
@@ -970,6 +980,8 @@ def stop(event, env, root=ROOT, fetch=True):
         return 0, ''
     if recorded_since(moves(root, fetch), sid, t):
         return 0, ''
+    if pending_since(root, sid, t, fetch):
+        return 0, ''   # sm-records-off-main: a request on the records branch is a record made; the fold lands it on main
     tk = env.get('QUEUE_TICKET') or (re.search(r'-(\d{3,5})$', current_branch(root)) or [None, '<ticket>'])[1]
     rp = role_params(role_of(env), root)
     return 2, ('Refused by the session-alignment hook (#2276 move 20505): this session changed something (%s) and has not recorded it on its ticket since. '

@@ -47,6 +47,12 @@ PRIVATE_FILE = os.path.join(os.path.dirname(__file__), '..', '..', 'releases', '
 PRIVATE_WORDS = 'private ticket: its words are on its page'
 
 
+def _now():
+    """The record's moment: the session's own, also when the records fold lands it later (records.now, sm-records-off-main)."""
+    import records
+    return records.now()
+
+
 def private_list():
     """The private tickets' ids and keys: main's copy where git has it (the newest), else the working file; none when neither is there."""
     txt = None
@@ -418,7 +424,7 @@ def add_record(d, kind, note, role, session, ticket=0, key='', links=None, conte
     m.update(g)
     if hand:
         m['handoff_for'] = [b for b, _ in hand]
-    m['at'] = (now or datetime.datetime.now(datetime.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')   # the stop hook and release-send's retry read it
+    m['at'] = (now or _now()).strftime('%Y-%m-%dT%H:%M:%SZ')   # the stop hook and release-send's retry read it
     d['moves'].append(m)
     return n
 
@@ -481,7 +487,7 @@ def add_void(d, target, reason, session, role='', now=None):
     for f in ('ticket', 'key'):
         if start.get(f):
             m[f] = start[f]
-    m['at'] = (now or datetime.datetime.now(datetime.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    m['at'] = (now or _now()).strftime('%Y-%m-%dT%H:%M:%SZ')
     d['moves'].append(m)
     return n
 
