@@ -44051,6 +44051,21 @@
     }
    ],
    "session": "st-2711-270101101010"
+  },
+  {
+   "n": 3307,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3147 head 5269f676 (sm-records-off-main). The CTO's 3278 and my 3297 are fixed. records.LANDS holds the three record files plus the marker. fold_commit refuses any other path per request, and also a request that writes the marker itself. After each request, records_fold resets HEAD if that request's commits touched any other path, and records the refusal on its ticket (the refusal's own commits are checked the same way). The push is refused if base..HEAD writes any other path. switch and batch are off the schema. TV_RECORD_AT is read only when TV_FOLD_HEAD is set. test_records_fold passes 13/13, including test_path_limit_refuses_and_the_batch_goes_on, test_off_paths_catches_any_other_commit and test_record_at_only_in_a_fold. test_session_hooks passes. commit_to_main's switch-off path is unchanged since my byte-identical proof on 697f6b84 (3287). My 3287 findings (schema, --mirror, batch) stay fixed as checked on f73b57eb (3297). Advisory: off_paths lists each commit's diff against its parent, so a root commit or a ref moved off the fold's base would not be seen. Only main's code runs in the fold, so this is not reachable, but `git merge-base --is-ancestor base HEAD` plus `git diff --name-only base HEAD` would close it for certain.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3147 head 5269f676 (sm-records-off-main). The CTO's 3278 and my 3297 are fixed. records.LANDS holds the three record files plus the marker. fold_commit refuses any other path per request, and also a request that writes the marker itself. After each request, records_fold resets HEAD if that request's commits touched any other path, and records the refusal on its ticket (the refusal's own commits are checked the same way). The push is refused if base..HEAD writes any other path. switch and batch are off the schema. TV_RECORD_AT is read only when TV_FOLD_HEAD is set. test_records_fold passes 13/13, including test_path_limit_refuses_and_the_batch_goes_on, test_off_paths_catches_any_other_commit and test_record_at_only_in_a_fold. test_session_hooks passes. commit_to_main's switch-off path is unchanged since my byte-identical proof on 697f6b84 (3287). My 3287 findings (schema, --mirror, batch) stay fixed as checked on f73b57eb (3297). Advisory: off_paths lists each commit's diff against its parent, so a root commit or a ref moved off the fold's base would not be seen. Only main's code runs in the fold, so this is not reachable, but `git merge-base --is-ancestor base HEAD` plus `git diff --name-only base HEAD` would close it for certain.",
+   "key": "sm-records-off-main",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "5269f676af6981ea52d214ef0f4c11a616a07dba",
+   "at": "2027-01-01T10:13:24Z"
   }
  ]
 }
