@@ -55113,6 +55113,23 @@
    "evidence": "Effect shown: #3171's claim return ran on both Lives (commits 1045f558 and 8c4e511c, 'Check-in: claims of releases now live').",
    "key": "sm-claims-on-live",
    "at": "2027-01-01T17:20:56Z"
+  },
+  {
+   "n": 4119,
+   "task": 3207,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (checked: site/app/lib/SupportRun.php sendBuildJob lines 1469-1500: $paths come only from Done-task evidence; a file over the 150000 total is dropped with 'is not given' (line 1485); SupportRun.php is 337590 bytes; no app/lib/BuildFiles.php exists; tools/batch/release_job.py's system text (lines 16-29) allows only whole FILE blocks; ReleaseJob.php has cannot/parse/send, no PATCH.) CHANGES, as an expedited machinery fix (R0, 0184 s8; the Batch job cannot build its own fix): (1) NEW app/lib/BuildFiles.php::given(string $path, string $txt, int $room, array $slices): whole file if it fits $room; else an outline (class/function signatures with line numbers) plus each named slice (path#Class::method, cut by brace matching) and any slice the task text names, within $room; 'is not given' only when nothing fits. (2) app/lib/SupportRun.php sendBuildJob: read paths also from $t['task'] and the request; collect slices from path#Class::method; call BuildFiles::given instead of the drop branch; keep the 150000 total; note in the prompt which files are whole and which are outline+slice. (3) tools/batch/release_job.py system text + data/release-job-system.txt: FILE blocks only for files given whole; for outline/slice files return PATCH <path> blocks of exact old and new text. (4) app/lib/ReleaseJob.php::parse/send: apply PATCH blocks, the old text must occur exactly once in the live file, else CANNOT with the reason; never write a partial file. (5) Then re-run task #2254 from TRV-20261226-00062. TESTS: new tools/support-step5-tests/build_files_outline.php (a 337 KB SupportRun.php gives outline plus the named slice, total under 150000; a small file is given whole; an unknown slice says so; task-text paths are read), extend build_job_retry.php/build_job_finish.php for PATCH applied once, PATCH with 0 or 2 matches refused, whole FILE blocks unchanged; python3 test of release_job.py's prompt text; run as php tools/support-step5-tests/<t>.php \"$SITE_APP\". Done when: those tests PASS, the release is live and byte-checked, and #2254 re-runs and builds its change without CANNOT. Tier 1, config/releases.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "build_files_outline.php and the extended build_job tests PASS; the release carrying BuildFiles::given, the SupportRun::sendBuildJob change and PATCH blocks in ReleaseJob is live and byte-checked; task #2254 (TRV-20261226-00062) re-runs and returns a build, not CANNOT.",
+     "cite": "task #3199 plan; decisions/0184 s8"
+    }
+   ],
+   "session": "st-3207-270101171821"
   }
  ]
 }
