@@ -1,0 +1,28 @@
+{
+ "id": "20270101T232047Z-a1d572",
+ "session": "session_01CXLi5ivE6Ue4gJ49uXrCfP",
+ "at": "2027-01-01T23:20:47Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "03bf005ffe1b595a61ededb84a04000acadec2fd8effbcca91533bb542844aac",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5ivE6Ue4gJ49uXrCfP",
+  "--note",
+  "Tier 4 Go. Zip sha matches; diff vs live mirror ee76377 (Sync 2027-01-01 21:57, the build's base) is only SupportRun.php, SupportQueue.php, FAQ 0115; php -l clean, no 8.1+ syntax. State model holds: run_place granted only in inPlace after isAlert/aiHeld, under tv-st-cap lock with UPDATE WHERE run_place IS NULL (no double-grant; GET_LOCK is reentrant so freed->inPlace nesting is safe); release() on after() Resolved/Closed/Escalated/Pending, merge post-commit, parkIfIdle at waiting/block/noRunner/Batch-confirmed build/applyActions end, backstop idleHolders 90 min counted; freed = holders pass then nextInLine walk in 0184 order, never writes run_place, owed walk when released in a transaction. Alerts and code's $0 Diagnostic/Confirm take no place and are not counted; restricted never granted; AI cap unchanged (aiHeld before any grant). Escalated/Pending with a running task frees at once, run not killed, overshoot bounded (design 3 b). s8 migration guarded (info_schema add-only, marker, run_place IS NULL, next_step guards), rollback leaves no marker. The 4 fixes (COALESCE legacy_task_id, answeredBy own-ruling, startReady sibling skip, Escalated answer-only line move 4929) are correct and in scope. Tests on MariaDB 10.11, build vs live: run_place 49/49 (live 1/18), build_place 23/23, build_job_retry 30/30, founder_wait 158/158 (live 157), run_cap, no_dead_ends, sweep_starve, late_priority, next_step, pause_code_runs, queue_turn, r5h, settle_by_code all pass; every other step5 file fails identically on live and build (env), build-job-retry-test flakes on both (pre-existing). Non-blocking follow-ups: placeStep's Confirm filter lacks the COALESCE (only its PLACE label, not who runs); a freed() that times out on the 10 s lock leaves a place for the 5-minute sweep."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5ivE6Ue4gJ49uXrCfP"
+ },
+ "msg": "Support move: decision record (session_01CXLi5ivE6Ue4gJ49uXrCfP)"
+}
