@@ -2,7 +2,7 @@
 
 Builder: session_01CXLi5juopbqPwqBvJwhgXb (start move 3458). Support ticket #565 (move 3453), from the CTO's diagnosis (move 3451).
 Built on Sync 2027-01-01 12:12 UTC (0bcadb2; release #953 sq-dup-407f live, SupportSettle.php unchanged since, sha fd623964…).
-Handover: `releases/handover/sm-dup-answer-live.zip`, sha256 `ddee23ae5b755ba4619cacfb08378e9eaa51a39eb0a5543fac92955cdc100da8`.
+Handover: `releases/handover/sm-dup-answer-live.zip`, sha256 `60dea06f10e8e85e8576115dd6f83dbfc35502d35c923bfaa862859be257d1ea`.
 
 ## The live shape (live-read.yml, numbers and patterns only; runs kept)
 
