@@ -359,6 +359,13 @@ The diagnosis's part (B) (`support-task.yml` pings the site after each move it c
 5. *An Undo is final for the pair.* Once a person undoes such a merge, code never merges that pair again. The ticket goes back to Diagnosing with its decide task Queued, so it still has a runner (R26).
 6. *Counted and tested.* The tick reports how many it merged. `no_dead_ends.php` and `settle_by_code.php` cover the pure-duplicate merge, the mixed No-go that keeps its decide task, a person's or Founder's ticket left alone, and the Undo that stays undone.
 
+**Note, 2027-01-01, later still (Tier IV ruling, the CTO, #565's finding, support move 3508, built as #571 sm-dup-cross-family with its tier4 Go; the note above is kept):** a System ticket's duplicate check doesn't name a ticket of another intake family as a duplicate. The family is code's, never a text match (condition 2 above), and the intake map's "one ticket per finding" (#516, #524) makes two System findings of different families two findings, so a word match across families only fed decide tasks a session had to answer.
+1. *System channel only.* Both tickets' families are read by `SupportSettle::family` (the intake map's families, else the stable id itself; a ticket with no key is another family). A member's, staff member's, the Founder's, an Agent's or an Audit's ticket, a Work-queue import, and a System ticket with no key keep today's duplicate check.
+2. *Related, not dropped.* A cross-family match is written on the thread as "Related (another finding): TRV-…", so a person still sees it (and the Related tickets panel still lists it), and it doesn't make the duplicate half No-go.
+3. *Same family unchanged.* Same-family matches keep today's No-go, naming only them, and feed the pure-duplicate answer above.
+4. *Where.* `SupportQueue::diagnose`'s duplicate half, by code (`SupportSettle::crossFamily`). Tested in `no_dead_ends.php` for a cross-family match (Related, the Diagnostic Go, no decide task, the ticket moves on), a same-family match beside a cross-family one (today's merge path), and non-System channels unchanged.
+5. *Undo and count.* Undo is reverting the release. The tick reports `dup_related`, how many checks wrote Related instead of a No-go (`SupportSettle::relatedCount`).
+
 **Note, 2026-12-25 ~11:35 UTC (Jason's ruling, Tier V; the CEO's Suggest, queue move 21918; the text above is kept):** "A Tier 5 decision should not
 close by time out." So a Decision Brief to the Founder, and any Tier V question waiting on him, never closes by time. §2's 7-day close for
 *Requester reply* doesn't apply to a wait on Jason (*Requester reply (Jason)*): he is reminded at 2 days, then weekly, while it stays Pending
