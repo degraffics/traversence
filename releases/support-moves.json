@@ -55683,6 +55683,22 @@
    "run": "53174338387",
    "evidence": "Actions run 53174338387 started (call st-2366-270101173619)",
    "session": "st-2366-270101173619"
+  },
+  {
+   "n": 4161,
+   "task": 3236,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3210 (the build that adds sliced files to the job packet) failed twice with CANNOT: SupportRun.php and release_job.py are not given because of the size limit. Running it again sends the same packet, because the fix it builds is what would let the job see those files, so it would fail the same way. Machinery ticket TRV-20270101-00206 is already open for it.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3210 failed twice for the same reason. The build job cannot be given the oversize SupportRun.php and release_job.py, and the sliced-file packet it builds is what would fix that. Another run cannot succeed. It needs a machinery fix by the session manager (see TRV-20270101-00206)."
+    }
+   ],
+   "session": "st-3236-270101173231"
   }
  ]
 }
