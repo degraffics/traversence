@@ -44020,6 +44020,21 @@
    "evidence": "CTO tier4 re-gate done: Go at 5269f676 (PR #3147). Nothing of my own changed.",
    "key": "sm-records-off-main",
    "at": "2027-01-01T10:12:50Z"
+  },
+  {
+   "n": 3305,
+   "event": "record",
+   "kind": "result",
+   "note": "Result: PR #3147 head 9086ea92072c26bae205875d00edeb421773bf1a. It answers 3294 and 3297, both read on f73b57eb. The path allowlist was already in 5269f67; the per-request check is now literally git diff --name-only against the pre-apply tree (records_fold.off_paths). Any path other than the three record files and records-folded.json: that request is reset and becomes its refusal move, the rest of the batch kept. fold_commit refuses such a path before any commit, and the batch is checked again before the push. queue.py switch is off the schema and keeps the direct path (land(direct=True)); proving-set.json is not allowlisted. Test test_path_limit_refuses_and_the_batch_goes_on: 13/13 pass. Context about 195k: further rounds go to a fresh session.",
+   "role": "Builder",
+   "session": "session_01CXLi5m9cK7WazGm7KMwTRz",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3147"
+   ],
+   "evidence": "Result: PR #3147 head 9086ea92072c26bae205875d00edeb421773bf1a. It answers 3294 and 3297, both read on f73b57eb. The path allowlist was already in 5269f67; the per-request check is now literally git diff --name-only against the pre-apply tree (records_fold.off_paths). Any path other than the three record files and records-folded.json: that request is reset and becomes its refusal move, the rest of the batch kept. fold_commit refuses such a path before any commit, and the batch is checked again before the push. queue.py switch is off the schema and keeps the direct path (land(direct=True)); proving-set.json is not allowlisted. Test test_path_limit_refuses_and_the_batch_goes_on: 13/13 pass. Context about 195k: further rounds go to a fresh session.",
+   "key": "sm-records-off-main",
+   "context_k": 195,
+   "at": "2027-01-01T10:13:00Z"
   }
  ]
 }
