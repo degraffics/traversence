@@ -59408,6 +59408,35 @@
    "run": "53186689592",
    "evidence": "Actions run 53186689592 started (call st-3383-270101191800)",
    "session": "st-3383-270101191800"
+  },
+  {
+   "n": 4435,
+   "task": 3387,
+   "ticket": 542,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, Tier I, no data/setting change). Checked: GaugeTasks.php is 171542 B, SupportRun.php 345253 B, SupportQueue.php 279101 B; SupportRun::sendBuildJob (app/lib/SupportRun.php ~L1546) skips any named file past 150000 B total and asks for max_tokens 32000, so a release that must contain a whole >150KB file can only answer CANNOT (jobs rel-st3376/3377/2589). Not a packet-omission bug that --files can fix. Changes: (1) app/lib/GaugeTasks.php, supportClosed ~L1801: add 'require_once __DIR__ . \"/SupportQueue.php\";' beside the SupportRun require (SupportRun::onWork calls SupportQueue, class not found otherwise; SupportRun L542 only guards with class_exists inside one path). Whole file, shipped by a machinery-fix session via tools/page-audit/send.py, not the Batch lane. (2) app/lib/SupportRun.php sendBuildJob: before submitting, if a named changed file exceeds the limit, block the task for a session (existing block()/PRIVATE_HOLD style) instead of sending a job that must answer CANNOT; also ship by send.py. Tests: new tools/support-tests/test_gauge_supportclosed_loads_queue.php (modelled on test_support_run_loads_queue.php): in a fresh process with only GaugeTasks loaded, close a Work fix (cleared_at set) and assert supportClosed reaches onWork with no 'Class SupportQueue not found' and no support-closed-wake ticket; plus a test_support_batch_lane.php case that an over-limit file is held for a session and no Batch job is submitted. Run these plus the existing test_support_run_loads_queue.php and tools/support-step5-tests/settle_work.php. Not run yet: this step only plans.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "GaugeTasks::supportClosed loads SupportQueue before SupportRun::onWork (test closing a Work ticket passes), and sendBuildJob holds a task naming a file over the Batch size limit for a session instead of sending a job that must answer CANNOT; both live via send.py.",
+     "cite": "app/lib/GaugeTasks.php L1801; app/lib/SupportRun.php L1546"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by send.py: add require_once SupportQueue.php in GaugeTasks::supportClosed (whole file), with test_gauge_supportclosed_loads_queue.php; do not use the Batch build job (file 171KB)",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by send.py: SupportRun::sendBuildJob holds a task whose named file exceeds the Batch limit for a session, with a test in test_support_batch_lane.php",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3387-270101191442"
   }
  ]
 }
