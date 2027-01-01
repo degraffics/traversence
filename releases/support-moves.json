@@ -44620,6 +44620,22 @@
    "ticket": 524,
    "context_k": 140,
    "at": "2027-01-01T10:25:48Z"
+  },
+  {
+   "n": 3349,
+   "task": 2041,
+   "ticket": 450,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Job rel-st2033 (research/ai-results/site-build-rel-st2033-270101041541 and -041707; stop_reason end_turn, not blank) answered CANNOT twice, the answer release_job.py's SYSTEM prompt (line 29) tells the model to give when its sources are not enough. It was given only app/admin/manifests.php, no crawler hub-assignment code. Task #2033 ('the crawler assigns only Open hubs') is the same stray task as #1614/#1722 (worked example of playbook step issue.r0; support moves 2094, 2209, 2914, 2922): not a real fault, so the Batch lane and ReleaseJob work as designed. Its parent TRV-20261226-00089's Done-when is met on main (PR #3034); re-ran tools/workflow-tests/test_support_only_gates.py: 14 tests OK. Not confirmed: releases/support-numbers.json lists TRV-20261226-00089 (id 291) as Resolving, not Closed, and the crawler code is not in this repo. Recommend: do not re-run #2033; withdraw it; resolve this alert as a duplicate of the #1614/#1722 alerts (tickets 408, 429).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Release job for task #2033 answered CANNOT twice (sources held only manifests.php); the lane works as designed. Do not re-run #2033; it is the same stray example task as #1614/#1722 (tickets 408, 429)."
+    }
+   ],
+   "session": "st-2041-270101102252"
   }
  ]
 }
