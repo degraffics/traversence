@@ -40563,6 +40563,16 @@
    "verdict": "approve",
    "sha": "84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3",
    "at": "2027-01-01T09:02:48Z"
+  },
+  {
+   "n": 3055,
+   "task": 2569,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked current origin/main after pull: tools/batch/test_release_job_files.py does not exist; tools/batch/release_job.py line 40 still has --files nargs='*' default=[] (no refusal of an empty list). Task #2568 (the fix) is still being built by the release job (rel-st2568-270101085906), so the fix has not shipped. Re-running #1652 now would repeat the failure. Re-run this task after #2568's release is live and test_release_job_files.py passes.",
+   "actions": [],
+   "session": "st-2569-270101090013"
   }
  ]
 }
