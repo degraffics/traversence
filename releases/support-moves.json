@@ -53893,6 +53893,23 @@
    "evidence": "Handed off at ~222k context (R6) to session_01CXLi5hSqHTUdMV2hLqXXwx; state in handoffs/session-manager-handoff-2027-01-01-1655.md (PR #3177, merged e9890a1a). Open first: the live-read sign-in lockout incident.",
    "ticket": 407,
    "at": "2027-01-01T16:53:09Z"
+  },
+  {
+   "n": 4028,
+   "task": 2260,
+   "ticket": 493,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Category Alert (a failure the site found in itself; 0184 \u00a71), channel System, area config/releases (section exists in app/admin/manifests.php: 'releases' under 'config') all confirmed. Tier I confirmed: a failed batch build job is routine machinery (decisions/0180 tiers; no money, no high-risk area), stays I. Priority: rule-mapped provisional 3 (Due) was already raised to 2 (Urgent) by the clock's time_exceeded (Incoming 240 min, thread 10:45); a job failed twice blocking a re-run ticket justifies keeping Urgent. Cause lead from the request: release job rel-st2246 lacked app/lib/SupportQueue.php in its --files; task #2246's job packet/tools/batch/release_job.py must pass the needed files.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Diagnosing confirms tier); decisions/0180 tiers"
+    }
+   ],
+   "session": "st-2260-270101164900"
   }
  ]
 }
