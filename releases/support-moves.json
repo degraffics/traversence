@@ -41456,6 +41456,23 @@
    "run": "53118434967",
    "evidence": "Actions run 53118434967 started (call st-2424-270101091923)",
    "session": "st-2424-270101091923"
+  },
+  {
+   "n": 3120,
+   "task": 2604,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Cause (tasks #1730, #2422): the Batch builder answered CANNOT twice because task #1715's files (json_gate.py, queue-json-gate.yml, support-task.yml, support_move.py, checkout.py) were not given, and release_job.py's prompt covers PHP only. Code fix needed: none. The lane already treats CANNOT as a hand-off: app/lib/ReleaseJob.php::cannot()/send() (line ~70, not re-sent unchanged) and it is live. Ran php tools/releases-tests/test_release_job_cannot.php $SITE_APP: 6 ok lines, 0 FAIL. Data fix, setting: none. Still undone: tools/page-audit/json_gate.py and .github/workflows/queue-json-gate.yml do not exist. Fix: build #1715 in a session, not the PHP-only Batch lane (Python tool plus workflow, plus the support-task.yml brief line). Its tests: a json_gate conflict-marked-file test under tools/page-audit/, and the existing test_release_job_cannot.php stays green.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build per task #180 plan in a session: tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml, its conflict-marked-file test, and the support-task.yml brief line (moves only through support_move.py); not via the PHP-only Batch lane",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2604-270101091850"
   }
  ]
 }
