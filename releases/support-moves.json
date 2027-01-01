@@ -37102,6 +37102,21 @@
    "run": "53108936689",
    "evidence": "Actions run 53108936689 started (call st-2437-270101074734)",
    "session": "st-2437-270101074734"
+  },
+  {
+   "n": 2802,
+   "task": 1938,
+   "ticket": 439,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read releases/support-moves.json: move 2239 (task #1867, ticket 343 = TRV-20261230-00029) and its repeat move 2393 both sent {type:move,event:closed_set,reason:...} with the citation only inside free-text reason and no cite field. The engine (tools/support-step5-tests/engine.php:132) applies closed_set with a cite (+reason), and the refusal says the decide task must name its cite. Cause: the Diagnostic's decide task omitted the cite field. The cite it needs is already in the evidence: decisions/0164 (curators not controllers; code never merges or edits a person's words), with the CEO ruling on task #1746. Fix: task #1867 re-records its result with closed_set naming cite decisions/0164-the-knowledge-engine-rule-book-phases-workflows-and-sources.md. The other listed tickets are not duplicates of this one.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause found: moves 2239 and 2393 (task #1867) gave closed_set with the citation only in the free-text reason, no cite field. Re-record task #1867 with closed_set naming cite decisions/0164-the-knowledge-engine-rule-book-phases-workflows-and-sources.md (CEO ruling on task #1746 agrees), applied on TRV-20261230-00029."
+    }
+   ],
+   "session": "st-1938-270101074430"
   }
  ]
 }
