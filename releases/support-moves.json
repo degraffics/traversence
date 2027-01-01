@@ -31877,6 +31877,27 @@
    "evidence": "Not done: the comparison needs the guides' words, and I can't read them. The packet holds only the ticket thread and ADR 0164. The test MariaDB (lv_main) has no place_guides table, and no file in the repo holds town:198 or town:199 text (only releases/support-moves.json mentions the keys). So I compared nothing and kept nothing. Per 0164, code and a session must not merge or edit a person's words, and I won't guess a verdict. Needs an Editor with admin access to open https://traversence.com/admin/explore/place_guides, compare town:198 and town:199, and record which is kept (one, or both with a reason). The merge is done, nothing waits on it, and Undo of run 1 exists.",
    "actions": [],
    "session": "st-2071-270101051510"
+  },
+  {
+   "n": 2408,
+   "task": 1935,
+   "ticket": 360,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Fix kind: neither a code fix nor a setting; a by-hand content comparison. Re-place run 1 already folded guide town:222 under kept town:228 (task #1444); decisions/0164 (never overwrite a person's words) forbids code merging them. Done-when already set on the ticket (rulings from #1857/#1862). Remaining work: the Explore content owner compares the two guides at https://traversence.com/admin/explore/place_guides and keeps what is worth keeping, or records that both stand.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Compare the two Tucson place_guides by hand (town:228 kept, town:222 folded) at https://traversence.com/admin/explore/place_guides; keep what is worth keeping, or close with the reason both stand",
+     "action": "Hand comparison of the two guides; no code edits to a person's words (0164). Undo of run 1: https://traversence.com/admin/cluster-tools.php?view=places#replace",
+     "agent": "Explore content owner"
+    },
+    {
+     "type": "reply",
+     "body": "Fix set: a by-hand content comparison (no data fix, setting or code fix); task added for the Explore content owner. Cite: decisions/0164."
+    }
+   ],
+   "session": "st-1935-270101051419"
   }
  ]
 }
