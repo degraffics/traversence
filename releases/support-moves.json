@@ -36332,6 +36332,16 @@
    "verdict": "approve",
    "sha": "1fe10aa4e50b59f0295f179cc2d588df9f31cb8c48e9ee7e1e70a84da560c886",
    "at": "2027-01-01T07:28:40Z"
+  },
+  {
+   "n": 2743,
+   "task": 1786,
+   "ticket": 435,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the batch job rel-st\u2026 (ticket #2525, who can see a support ticket) answered CANNOT because it was given the wrong inputs, not because 2525 is unbuilt. (1) Its task text 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part issue.r0 (releases/support-queue-playbooks.json, ref 'Crawler change and its named tests'), which matches nothing in #2525 (handoffs/2525-plan.md, 2525-build.md: SupportQueue visibility, access, masking). The same mismatch was already found on tickets 1 and 9 (releases/support-moves.json, 'title does not match ticket 9'; decision: REPLACE the task, do not rerun as is). (2) The files it names (app/lib/SupportQueue.php, UniversalSearch.php, app/admin/support-ticket-console.php) exist on the live mirror ($SITE_APP) but were not put in the job's files. (3) Per handoffs/2525-build.md, #2525 release 1a is mid-build and not live; the job's claim that release 1 is live (#866) is not supported by what I read. Fix: do not rerun the job as is; the owner of #2525's build replaces it with a task that names its real files and plan (handoffs/2525-plan.md), and the generic issue.r0 text is corrected in the playbook so it stops generating this mismatch. Not run: tests (the task named none).",
+   "actions": [],
+   "session": "st-1786-270101072631"
   }
  ]
 }
