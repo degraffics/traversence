@@ -21,6 +21,15 @@ its delivery record when nobody committed them (files/releases/inbox/, files/del
   "built on Sync: YYYY-MM-DD HH:MM UTC"); its session is the call's (call_session()).
 - Nothing is written to main: every push's destination is checked against REF_OK right before it (push()).
 
+The call's start, before the agent (the PM's and Release & QA's condition on PR #3167, so an agent-built handover passes release-send's
+builder check exactly as a session's does): a job of our code with the writer's token runs
+
+    python3 tools/pm-task/handoff_land.py start --tickets "<the call's Work tickets>" --call <call id>
+
+It finds the support ticket linked to the call's first Work ticket that has one (support_move.find, main's moves), records the build's
+start there as the call's session (role "Builder (agent call <call>)", session call_session(call), from the dispatch, never the agent's
+words) and outputs support=<n>. The lander is given that number (--support) and hands over only a zip whose release.json names it.
+
 Outputs (GITHUB_OUTPUT): zip, landed ('' always: a handover lands only when release-send merges it), why, line, branch, pr.
 Exit 0 handed over or nothing to hand over, 1 refused. Tests: tools/workflow-tests/test_agent_job_split.py (Lander).
 """
@@ -107,8 +116,9 @@ def delivery_note(raw):
     return ' '.join(note[:m[-1].end()].split())[-600:] if m else ''
 
 
-def handover_json(zb, note, tickets, call):
-    """Pure: (the handover json, '') or (None, why). The zip is read as data: its release.json only."""
+def handover_json(zb, note, tickets, call, support=''):
+    """Pure: (the handover json, '') or (None, why). The zip is read as data: its release.json only. support: the call's support ticket,
+    where its start is recorded (start()); the handover names it, or it is refused."""
     try:
         with zipfile.ZipFile(io.BytesIO(zb)) as z:
             plan = json.loads(z.read('release.json'))
@@ -121,6 +131,10 @@ def handover_json(zb, note, tickets, call):
         return None, 'its release.json names team_ticket %r, not one of this call\'s tickets (%s)' % (str(tt)[:20], ', '.join(map(str, tickets)) or 'none')
     if not isinstance(t, int) or isinstance(t, bool) or t <= 0:
         return None, 'its release.json names no ticket number'
+    if not str(support or '').isdigit():
+        return None, 'no support ticket links this call\'s tickets, so no start was recorded for it (release-send would refuse its builder)'
+    if t != int(support):
+        return None, 'its release.json names ticket %d, not this call\'s support ticket #%s (where its start is recorded)' % (t, support)
     if not note:
         return None, 'its delivery record\'s note does not end "built on Sync: YYYY-MM-DD HH:MM UTC" (send.py --note)'
     return {'ticket': t, 'note': note, 'session': call_session(call), 'team_ticket': int(tt)}, ''
@@ -171,7 +185,40 @@ def collect(folder):
     return zips, recs, tests
 
 
-def run(folder, tickets, call, gh, cwd='.', run_url=''):
+def support_ticket(moves, tickets):
+    """Pure: the support ticket linked to the first of the call's Work tickets that has one (support_move.find), as a string; '' when none."""
+    sys.path.insert(0, os.path.join(HERE, '..', 'page-audit'))
+    import support_move
+    for w in tickets:
+        for n, _ in support_move.find({'moves': moves}, '', int(w)):
+            if n:
+                return str(n)
+    return ''
+
+
+def start_argv(support, call, run_url=''):
+    """Pure: the start record of an agent call, on its support ticket, as its own session (from the dispatch)."""
+    sess = call_session(call)
+    return [sys.executable, os.path.join(HERE, '..', 'page-audit', 'support_move.py'), 'record', 'start', '--ticket', str(support),
+            '--role', 'Builder (agent call)', '--session', sess, '--self', sess, '--context', '0',
+            '--note', 'Agent call %s starts the build (sm-agent-job-split: its handover names this session). %s' % (call or '?', run_url)]
+
+
+def start(tickets, call, cwd='.', run_url=''):
+    """Records the call's start on its support ticket (main's moves read first). -> (support ticket or '', why)."""
+    sys.path.insert(0, os.path.join(HERE, '..', 'page-audit'))
+    import support_gates
+    git('fetch', '-q', 'origin', 'main', cwd=cwd, check=False)
+    t = support_ticket(support_gates.read_main(cwd), tickets)
+    if not t:
+        return '', 'no support ticket links Work ticket(s) %s: no start recorded, and a handover will be refused' % (', '.join(tickets) or 'none')
+    p = subprocess.run(start_argv(t, call, run_url), cwd=cwd, capture_output=True, text=True, env=dict(os.environ, CLAUDE_CODE_REMOTE_SESSION_ID=''))
+    if p.returncode != 0:
+        return '', 'the start on #%s was refused: %s' % (t, (p.stderr or p.stdout).strip()[-300:])
+    return t, ''
+
+
+def run(folder, tickets, call, gh, cwd='.', run_url='', support=''):
     """-> (ok, facts): facts {zip, why, line, branch, pr}."""
     facts = {'zip': '', 'why': '', 'line': '', 'branch': '', 'pr': ''}
     git('fetch', '-q', 'origin', 'main', cwd=cwd)
@@ -216,7 +263,7 @@ def run(folder, tickets, call, gh, cwd='.', run_url=''):
         (zname, zb), = zips.items()
         stem = zname[:-4]
         facts['zip'] = zname
-        ho, why = handover_json(zb, delivery_note(recs.get(stem)), tickets, call)
+        ho, why = handover_json(zb, delivery_note(recs.get(stem)), tickets, call, support)
         if why:
             return False, dict(facts, why=why, line='not landed on main: %s: %s' % (zname, why))
         b = 'claude/handover-' + stem
@@ -247,8 +294,19 @@ def run(folder, tickets, call, gh, cwd='.', run_url=''):
 
 
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ['start']:
+        b = argparse.ArgumentParser(prog='handoff_land.py start')
+        b.add_argument('--tickets', default=''); b.add_argument('--call', default=''); b.add_argument('--run-url', default='')
+        b = b.parse_args(argv[1:])
+        t, why = start(re.findall(r'\d{1,9}', b.tickets), b.call, run_url=b.run_url)
+        print(('Started on #%s' % t) if t else ('::warning::' + why))
+        land.out(support=t, why=why)
+        return 0
     a = argparse.ArgumentParser(description='Hand an agent call\'s output over the reviewed way.')
     a.add_argument('--dir', required=True)
+    a.add_argument('--support', default='', help='the call\'s support ticket, from start (its output support)')
     a.add_argument('--tickets', default='')
     a.add_argument('--call', default='')
     a.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY', 'degraffics/traversence'))
@@ -256,7 +314,7 @@ def main(argv=None):
     a = a.parse_args(argv)
     tickets = re.findall(r'\d{1,9}', a.tickets)
     try:
-        ok, facts = run(a.dir, tickets, a.call, land.GH(a.repo), run_url=a.run_url)
+        ok, facts = run(a.dir, tickets, a.call, land.GH(a.repo), run_url=a.run_url, support=a.support)
     except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
         ok, facts = False, {'zip': '', 'why': str(e)[:300], 'line': 'not landed on main: ' + str(e)[:300], 'branch': '', 'pr': ''}
     print(('Handed over: ' if ok else 'Refused: ') + (facts['why'] or ''))

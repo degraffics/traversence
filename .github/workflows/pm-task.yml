@@ -29,6 +29,7 @@ jobs:
       contents: write   # r6g: a skipped call's outcome is a queue record
     outputs:
       ok: ${{ steps.g.outputs.ok }}
+      support: ${{ steps.start.outputs.support }}
     steps:
       # #2067 r6g (the CEO/PM's throughput finding, move 18748): a call that only repeats itself isn't run: a verify whose ticket was typed
       # verify-unread twice on the same page (#139, #2144), a scope/collect/approve call whose question already has its answer (#99, #151).
@@ -62,6 +63,18 @@ jobs:
             python3 tools/page-audit/run_record.py record "$TICKET" outcome --as "$AS" --note "Task call $CALL: asked · $line" || true
             echo "::notice::call $CALL isn't run: $line"
           fi
+      # sm-agent-job-split r2 (the PM, on PR #3167): an apply call's build starts on its support ticket as the call's own session, from the
+      # dispatch and before the agent, so its handover passes release-send's builder check as a session's does (handoff_land.py start)
+      - id: start
+        name: The apply call's start on its support ticket
+        if: steps.g.outputs.ok == 'true' && github.event.client_payload.kind == 'apply'
+        env:
+          TICKET: ${{ github.event.client_payload.ticket }}
+          CALL: ${{ github.event.client_payload.call }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "pm-task"; git config user.email "pm-task@users.noreply.github.com"
+          python3 tools/pm-task/handoff_land.py start --tickets "$TICKET" --call "$CALL" --run-url "$RUN_URL"
   prep:
     # sm-agent-job-split: a verify's own live read runs here, in our code, before the agent: it dispatches live-read.yml and records its
     # reads on the ticket, which the agent job (contents read only) can't. Its files go to the task job sealed.
@@ -234,6 +247,7 @@ jobs:
           github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
           prompt: |
             ${{ github.event.client_payload.brief }}
+            ${{ needs.gate.outputs.support != '' && format('- release.json''s "ticket" is support ticket {0}: the job hands your zip over for release-send''s gates, read on that ticket (sm-agent-job-split).', needs.gate.outputs.support) || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- A test database is running in this job (MariaDB 10.11 at 127.0.0.1, user tv, password tv, database lv_main; BENCH_DB_* and DB_USERNAME/DB_PASSWORD are set): a Done when that asks for a test or bench case under tools/*-tests runs it here against the live mirror''s files laid out as a site root ($SITE_APP is its app/, beside website/: php tools/<x>-tests/<t>.php "$SITE_APP"). It is a test database, never the live one.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/donewhen.json (#2067 r2j): every page this ticket''s Done when names, read before you (admin pages as the test Executive, public pages signed out, at 1280 and 390): for each, read true/false (and why), its file in live-read/ (dw-<page>-<width>.txt: the page''s text, then its buttons and links by name, so an icon button''s title such as Undo is there) and whether the Done when''s quoted words are on it. A page the read couldn''t open is never the ticket''s failure: when a part can''t be judged because its page or test couldn''t be read or run here, end RESULT: unread — <the pages by path, comma-separated, and why>, never RESULT: fail; the job reads them again once and asks you again. RESULT: fail is for a part you saw, on a page that was read, that isn''t true. A part that shows only after a form that reads (method get) is read by that form''s address with its query (e.g. /admin/promotions.php?kit=1&listing=<a test listing''s number from the live mirror or queue.json>): name it in RESULT: unread and the re-read opens it; a part that needs a press that changes something (a POST) or a live event that hasn''t happened is said as such. The test databases lv_main and tvh hold the live tables'' structure (live-read/schema.json says how many; no rows): run a test that uses the design harness (tools/order-tests: its seeds name tvh) with DB_DATABASE=tvh.' || '' }}
             ${{ github.event.client_payload.kind == 'verify' && '- live-read/verifier.json (#2067 r5): the verifier''s own live read, dispatched by this job (live-read.yml): each read (the Done when''s pages, the Report, the expected times) with pass, fail or unread, its line and its run''s link, already recorded on the ticket; its files are in live-read/verifier/<read>/ (the live Report''s text: live-read/verifier/report/report.txt; the expected-time summary: live-read/verifier/expected/queue.json). Judge on them and cite the run''s link in your verdict.' || '' }}
@@ -326,7 +340,7 @@ jobs:
     # sm-agent-job-split (the CTO's condition, move 3609): our code only, never the agent, and never the records-writer app's token: the
     # bundle's claude/* and pm-task-* branches are pushed (main or any other ref refuses the whole bundle) and a release is handed over
     # on a claude/ PR (releases/handover/<stem>.zip and .json) for release-send's gates. Nothing here writes main.
-    needs: task
+    needs: [gate, task]
     if: always() && needs.task.result != 'skipped' && github.event.client_payload.kind == 'apply'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -353,10 +367,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TICKET: ${{ github.event.client_payload.ticket }}
           CALL: ${{ github.event.client_payload.call }}
+          SUPPORT: ${{ needs.gate.outputs.support }}   # where the gate job recorded the call's start
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git config --local core.hooksPath /dev/null
-          python3 tools/pm-task/handoff_land.py --dir "$RUNNER_TEMP/handoff" --tickets "$TICKET" --call "$CALL" --run-url "$RUN_URL" || true
+          python3 tools/pm-task/handoff_land.py --dir "$RUNNER_TEMP/handoff" --tickets "$TICKET" --call "$CALL" --support "$SUPPORT" --run-url "$RUN_URL" || true
   report:
     needs: [task, land]
     if: always()

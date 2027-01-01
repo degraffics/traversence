@@ -392,8 +392,8 @@ class Lander(unittest.TestCase):
     def record(self, stem):
         return json.dumps({'zip': stem + '.zip', 'note': 'X fixed; built on Sync: 2027-01-01 12:00 UTC. Sent through git (releases/inbox).'})
 
-    def run_it(self, tickets=('43',)):
-        return self.hl.run(self.hand, list(tickets), '43-270101120000', self.gh, cwd=self.lander, run_url='https://run')
+    def run_it(self, tickets=('43',), support='3776'):
+        return self.hl.run(self.hand, list(tickets), '43-270101120000', self.gh, cwd=self.lander, run_url='https://run', support=support)
 
     def heads(self):
         return dict(reversed(l.split('\t')) for l in self.g(self.origin, 'for-each-ref', '--format=%(objectname)\t%(refname)').splitlines())
@@ -487,6 +487,53 @@ class Lander(unittest.TestCase):
             self.assertIn('not landed on main', f['line'])
         self.assertEqual(set(self.heads()), {'refs/heads/main'})
         self.assertEqual(self.gh.opened, [])
+
+    def test_the_zip_names_the_calls_support_ticket_or_is_refused(self):
+        for p, data in (('releases/inbox/fix-43.zip', self.zipfile_bytes()), ('deliveries/fix-43.json', self.record('fix-43'))):
+            full = os.path.join(self.hand, 'files', p); os.makedirs(os.path.dirname(full), exist_ok=True)
+            open(full, 'wb').write(data if isinstance(data, bytes) else data.encode())
+        for support in ('9999', ''):   # another ticket, or none found (no start recorded)
+            ok, f = self.run_it(support=support)
+            self.assertFalse(ok, support)
+        self.assertEqual(set(self.heads()), {'refs/heads/main'})
+
+    def test_an_agent_handover_passes_release_sends_gates_as_a_sessions_does(self):
+        # the PM's condition on PR #3167: the call's start, recorded from the dispatch on its support ticket before the agent, makes
+        # release-send's builder check pass; planning and build from other sessions then send it, exactly as for a session's handover
+        sys.path.insert(0, os.path.join(DOCS, 'tools', 'page-audit'))
+        import release_send, support_move, support_gates
+        zb = self.zipfile_bytes()
+        call = '43-270101120000'
+        d = {'moves': [{'n': 1, 'event': 'new', 'key': 'fix-43', 'work': 43, 'subject': 'x', 'ticket': 3776}]}
+        self.assertEqual(self.hl.support_ticket(d['moves'], ['12', '43']), '3776', 'the support ticket linked to the call\'s Work ticket')
+        self.assertEqual(self.hl.support_ticket(d['moves'], ['12']), '', 'none linked: no start, and its handover is refused')
+        argv = self.hl.start_argv('3776', call)
+        self.assertEqual(argv[argv.index('--session') + 1], self.hl.call_session(call))
+        self.assertEqual(argv[argv.index('--self') + 1], self.hl.call_session(call))
+        self.assertEqual(argv[argv.index('--ticket') + 1], '3776')
+        ho, why = self.hl.handover_json(zb, 'X; built on Sync: 2027-01-01 12:00 UTC.', ['43'], call, '3776')
+        self.assertEqual(why, '')
+        jb = json.dumps(ho).encode()
+        files = [{'filename': 'releases/handover/fix-43.zip', 'status': 'added'}, {'filename': 'releases/handover/fix-43.json', 'status': 'added'}]
+        pr = {'head': {'ref': 'claude/handover-fix-43', 'repo': {'full_name': 'degraffics/traversence'}},
+              'base': {'ref': 'main', 'repo': {'full_name': 'degraffics/traversence'}}}
+        # the records as support_move.py writes them: the call's start (start_argv's fields), then two reviewers' Gos on the zip's sha
+        import hashlib
+        zsha = hashlib.sha256(zb).hexdigest()
+        support_move.add_record(d, 'start', 'Agent call starts the build', 'Builder (agent call)', ho['session'], ticket=3776, context=0)
+        moves = lambda t, *k: support_gates.combine([], support_gates.thread(d['moves'], t, *k))
+        stem, facts, why = release_send.handover_refusals(pr, files, zb, jb, moves)
+        self.assertEqual(why, [], 'the builder check passes on the call\'s own start')
+        d_no = {'moves': [m for m in d['moves'] if m.get('kind') != 'start']}
+        _, _, why_no = release_send.handover_refusals(pr, files, zb, jb, lambda t, *k: support_gates.combine([], support_gates.thread(d_no['moves'], t, *k)))
+        self.assertTrue(why_no and 'recorded no start' in why_no[0], 'without it the handover is refused (the gap this closes)')
+        ok, missing = release_send.gates(moves(3776), 3776, ho['session'], zsha, False)
+        self.assertFalse(ok, 'no gate yet')
+        support_move.add_record(d, 'decision', 'Planning Go', 'Project Manager', 'session_01CXLi5i9BvotZMgLbweXvpN', ticket=3776, gate='planning', verdict='go')
+        support_move.add_record(d, 'decision', 'Not a page', 'Designer', 'session_01CXLi5jmUGSCgTQAoBy1ToE', ticket=3776, gate='design', verdict='notpage')
+        support_move.add_record(d, 'decision', 'Build Go', 'Release & QA', 'session_01CXLi5kGXkuVLqVuTKoSUNE', ticket=3776, gate='build', verdict='go', sha=zsha)
+        ok, missing = release_send.gates(moves(3776), 3776, ho['session'], zsha, False)
+        self.assertTrue(ok, missing)
 
     def test_nothing_handed_over_is_no_failure(self):
         ok, f = self.run_it()

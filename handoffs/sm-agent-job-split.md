@@ -93,9 +93,16 @@ head 4e6c3506 (it needs release 1's fold and actions) and rebased onto main once
   main as `releases/handover/<stem>.zip` and `.json` (ticket from release.json, its `team_ticket` one of the call's own tickets, the
   delivery record's note ending "built on Sync: … UTC", session `session_call<call id>`) with its tests, on a PR for release-send's
   gates. `push()` refuses any destination outside the two prefixes, whoever asks. One zip a call.
+- **The call's start** (the PM's condition on #3167, so an agent-built handover passes release-send exactly as a session's): before the
+  agent, a job of our code with the writer's token (pm-task's `gate`, deliver's `deliver-start`) runs `handoff_land.py start`. It finds
+  the support ticket linked to the call's first Work ticket that has one (support_move.find on main's moves), records the build's start
+  there as the call's session (`session_call<call id>`, role "Builder (agent call)", from the dispatch, never the agent's words) and
+  outputs its number. The agent's prompt names it as release.json's ticket; the lander hands over only a zip whose release.json names
+  it (and whose team_ticket is one of the call's own), with that session in its json. No support ticket linked: no start, and the
+  handover is refused, said on the ticket.
 - **plan-out bounded** (the CTO's note): `until` at most 8 hours ahead (`PLAN_OUT_MAX_HOURS`), a `resetsAt` that overflows is ignored,
   the why cut to 200 characters, run and step to 40, no other key.
-- **Tests.** test_agent_job_split.py 19 (release 2's list is empty: the generic rules now hold every agent job; the landers write no
+- **Tests.** test_agent_job_split.py 21 (an agent-built handover through release_send's handover_refusals and gates() as a session's, refused without its start; a zip naming another support ticket refused; release 2's list is empty: the generic rules now hold every agent job; the landers write no
   main; the bundle refusals (main, tag, HEAD, another prefix, `..`, `.lock`, `@{`); push refusing other destinations; a tools branch
   opened and never merged; a branch outside tooling or with a workflow refused; a release as a handover PR made from main; an uncommitted
   zip; another ticket's zip or one with no sync time refused; plan-out's bound). test_main_writer (no writing agent job left; the landers
@@ -105,8 +112,6 @@ head 4e6c3506 (it needs release 1's fold and actions) and rebased onto main once
 
 ## Not proven here (release 2)
 
-- A handover names `session_call<call id>`, which recorded no start on its support ticket, so release-send's builder check refuses it
-  (told on the PR and the ticket) until a call's start is recorded under that session: a follow-up (the handover waits, never sends wrongly).
 - The outcome and DecidingPm read "handed over for review: PR #N" where they read "landed on main" before; until a merged handover is
   read back as the ticket's release, an apply call's outcome says it is not landed yet.
 - The first pm-task apply and pm-run deliver runs prove the bundle's prerequisites (the land job's full history) and the reusable

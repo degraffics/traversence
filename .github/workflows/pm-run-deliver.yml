@@ -39,6 +39,7 @@ jobs:
       why: ${{ steps.cap.outputs.why }}
       ids: ${{ steps.plan.outputs.ids }}
       text: ${{ steps.plan.outputs.text }}
+      support: ${{ steps.start.outputs.support }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -97,6 +98,15 @@ jobs:
           echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "lead=${ids%% *}" >> "$GITHUB_OUTPUT"
           { echo 'text<<EOF_DELIVER_2035'; python3 tools/pm-run/triage.py deliver-brief "$G" --key "${{ github.run_id }}"; echo 'EOF_DELIVER_2035'; } >> "$GITHUB_OUTPUT"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
+      # sm-agent-job-split r2 (the PM, on PR #3167): the group's build starts on its support ticket as the call's own session, from the
+      # dispatch and before the agent, so its handover passes release-send's builder check as a session's does (handoff_land.py start)
+      - id: start
+        name: The group's start on its support ticket
+        if: steps.plan.outputs.ids != ''
+        env:
+          IDS: ${{ steps.plan.outputs.ids }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/pm-task/handoff_land.py start --tickets "$IDS" --call "$CALL" --run-url "$RUN_URL"
   deliver:
     # Part 2: one group a call, one after another (one release at a time, R10; pm-run.yml's matrix, max-parallel 1)
     needs: deliver-start
@@ -153,7 +163,9 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}   # the job's read-only token: the action mints no Claude-app token (sm-agent-job-split)
-          prompt: ${{ needs.deliver-start.outputs.text }}
+          prompt: |
+            ${{ needs.deliver-start.outputs.text }}
+            ${{ needs.deliver-start.outputs.support != '' && format('- release.json''s "ticket" is support ticket {0}: the job hands your zip over for release-send''s gates, read on that ticket (sm-agent-job-split).', needs.deliver-start.outputs.support) || '' }}
           claude_args: --max-turns 120 --model sonnet --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
         continue-on-error: true   # deliver-report reads how it ended
       # sm-agent-job-split (the CTO's condition, move 3609): what the agent built leaves as data for deliver-land (our code): its local
@@ -215,10 +227,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TICKETS: ${{ needs.deliver-start.outputs.ids }}
+          SUPPORT: ${{ needs.deliver-start.outputs.support }}   # where deliver-start recorded the group's start
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git config --local core.hooksPath /dev/null
-          python3 tools/pm-task/handoff_land.py --dir "$RUNNER_TEMP/handoff" --tickets "$TICKETS" --call "$CALL" --run-url "$RUN_URL" || true
+          python3 tools/pm-task/handoff_land.py --dir "$RUNNER_TEMP/handoff" --tickets "$TICKETS" --call "$CALL" --support "$SUPPORT" --run-url "$RUN_URL" || true
   deliver-report:
     needs: [deliver-start, deliver, deliver-land]
     if: always() && needs.deliver-start.result == 'success'
