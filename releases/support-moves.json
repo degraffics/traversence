@@ -56083,6 +56083,16 @@
    "evidence": "Cause: release job rel-st2455-270101080106 answered CANNOT by design, not by fault. tools/batch/release_job.py SYSTEM prompt makes the job write only site files (app/, website/) plus one tools/*-tests/ test, and says 'list only site files in scope'. Task #2455 names support_move.py (add_record), release_send.py (cmd_land) and SupportIntake.php: two are tools/page-audit machinery, not site files, and the SupportIntake.php change can't stand alone without them. The retry sent the same packet and got the same answer, so it failed twice. Fix is not in release_job.py: re-scope task #2455 as a machinery fix done by a session (CLAUDE.md R0: only machinery bypasses the site), or split it so the site-file part (SupportIntake.php) is its own release job after the tools part lands. Sources read: tools/batch/release_job.py lines 14-29 (SYSTEM prompt), tools/page-audit/support_move.py, the ticket thread (duplicate check flags TRV-20261225-00139/00146/00148, TRV-20261226-00017/00051 as possible duplicates, for Project Manager to merge).",
    "actions": [],
    "session": "st-2466-270101174256"
+  },
+  {
+   "n": 4193,
+   "task": 3267,
+   "ticket": 515,
+   "event": "started",
+   "call": "st-3267-270101174646",
+   "run": "53175561601",
+   "evidence": "Actions run 53175561601 started (call st-3267-270101174646)",
+   "session": "st-3267-270101174646"
   }
  ]
 }
