@@ -35363,6 +35363,22 @@
     }
    ],
    "session": "st-1881-270101065716"
+  },
+  {
+   "n": 2671,
+   "task": 1880,
+   "ticket": 299,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, 0184 and task #1163's result. ADR check was Go (already set: 0184 \u00a78, move 22459). The duplicate check's five tickets (TRV-20261226-00093/00094, TRV-20261230-00010/00018/00021) are the same per-step System-alert family: earlier results in releases/support-moves.json call them sibling alerts for other hand-made step kinds, not the same finding, so this is not closed as a duplicate. This ticket's own finding is distinct: non-Builder sessions recorded a ticket's end by hand (moves 498, 927, 1401, 2025, 2083). Task #1163 read the alert and found the cause: the site has no code path that records a ticket's end itself (Done-when checks, reply, Resolved). The alert is genuine, not a false positive.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: the site has no code path that records a ticket end itself, so sessions do it by hand (moves 498, 927, 1401, 2025, 2083); per 0184 \u00a78 (move 22459) this counts against the site share. Not a duplicate: sibling alerts cover other step kinds. Fix: the site records the ticket end from the step output."
+    }
+   ],
+   "session": "st-1880-270101065705"
   }
  ]
 }
