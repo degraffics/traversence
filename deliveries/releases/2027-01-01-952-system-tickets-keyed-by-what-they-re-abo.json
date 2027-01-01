@@ -1,0 +1,49 @@
+{
+    "id": 952,
+    "title": "System tickets keyed by what they're about: one ticket per finding, repeats counted",
+    "why": "Support #516 (sm-system-ticket-key, support move 2781; the CTO's diagnosis 2779 (3)): ReleaseJob and BatchRun keyed their System tickets by the Batch call (release-job-<ticket>-<call>, release-job-cannot-<ticket>-<call>, build-job-end-<call>), so every failed job opened its own ticket: all 64 Incoming tickets (ids 448-511) were such a stream. Now they are keyed by the ticket the job is about (release-job-<ticket>, release-job-cannot-<ticket>, build-job-end-<ticket>), the call carried apart; a System record seen again while its ticket is open folds into it with a count and the latest call (one counter line per hour, as the run-failures watcher counts since #3131). The support clock's sweep (SupportIntake::foldSystemDuplicates) folds today's open per-call tickets into the oldest of each family through SupportQueue::merge (its Undo: Restore), each merge backed up on the kept ticket's thread inside its own transaction, safe twice; a busy ticket (SupportSettle::BUSY_SQL: Running, or sent and not started) is never folded, checked again inside the merge's transaction with its tasks locked (FOR UPDATE), so a task that starts meanwhile rolls it back; a ticket whose merge was undone is never folded again (Release & QA's No-go, support move 2897).",
+    "proposals": "",
+    "zip": "sm-system-key.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/scripts/support_tick.php": {
+            "sha": "33608d819ac15cc31633e37bf3d022c6d38fb55d8a07f501c562d40f4b27dc53",
+            "size": 4532,
+            "live_was": "c5c26c9cef8ecbe3a8d724943998933728232117ad294a9d0ff509c3be94dde5"
+        },
+        "app/lib/SupportIntake.php": {
+            "sha": "1c5ac7e9abc7420f9ef3cbfa6a620a7043216e18f5520dd47f4447d5ba50a9fa",
+            "size": 60259,
+            "live_was": "7c155efa878fcf3d6fa883368c6c594853920e08936e032d28bd9dbfedbe3b3c"
+        },
+        "app/lib/BatchRun.php": {
+            "sha": "1ee7880f895c09dba595794d31a40e6d1dd836d22fd21aedf708d2ba591c6966",
+            "size": 73440,
+            "live_was": "19289b311fecb8b7f5564967737c0caab3841374033218fe69a20df7632bb676"
+        },
+        "app/lib/ReleaseJob.php": {
+            "sha": "27ab6ceb14fd56f1581d0b9f5f7aaf139f6a5ddaa4b451e8b35536d21d949291",
+            "size": 10173,
+            "live_was": "f5c6c3aead1f714c416f459778ec0d13bcb7157ee1980576be5bbc27c4964214"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T08:45:29+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-system-key.zip: 4 files."
+        }
+    ]
+}
