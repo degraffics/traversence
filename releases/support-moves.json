@@ -52692,6 +52692,21 @@
    "key": "sm-refusal-test-hang",
    "context_k": 100,
    "at": "2027-01-01T16:26:53Z"
+  },
+  {
+   "n": 3940,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go at 8f8ba44 (tests pass: new 6, test_claims_on_live 7, claims-return-on-live 3). The builder source is spoofable and can be shadowed: checkout.release_commit() takes the NEWEST origin/main commit whose message contains the subject text anywhere (git log --grep -F, body included), with no check that it is release-send's commit, then trusts its first Handover line. (1) Spoof: any commit reaching main (a merged claude/ PR's commit, a records-fold record whose note quotes a subject plus a Handover line naming another session) becomes the builder, and builder_claims/return_claims then release that session's no-release claims on the live release's files. (2) Shadow: a later commit merely quoting the subject (a record or handoff note) wins, has no Handover line and no parent handover json, so who='' and the claims stay held again: the #963/#965 bug returns. Fix required: accept only a commit that actually adds the zip, i.e. git log origin/main -n1 --format=%H%x00%s%x00%B -- releases/inbox/<stem>.zip (path-limited; the inbox is written only by release-send/send.py, which sessions' hooks refuse), require %s to start with the exact subject (and the handover sha256 when zsha is given), and only then read its Handover line / parent handover json; add a test with a later spoof/quote commit (with and without a Handover line) that must be ignored. Rest is sound: since<=sent guard in both paths, release_live still requires a live byte-checked delivery record, merged_zip falls back to main's inbox/handover, never raises.",
+   "role": "CTO",
+   "session": "session_01CXLi5gVr4iDn1fUJxwZ2Vr",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go at 8f8ba44 (tests pass: new 6, test_claims_on_live 7, claims-return-on-live 3). The builder source is spoofable and can be shadowed: checkout.release_commit() takes the NEWEST origin/main commit whose message contains the subject text anywhere (git log --grep -F, body included), with no check that it is release-send's commit, then trusts its first Handover line. (1) Spoof: any commit reaching main (a merged claude/ PR's commit, a records-fold record whose note quotes a subject plus a Handover line naming another session) becomes the builder, and builder_claims/return_claims then release that session's no-release claims on the live release's files. (2) Shadow: a later commit merely quoting the subject (a record or handoff note) wins, has no Handover line and no parent handover json, so who='' and the claims stay held again: the #963/#965 bug returns. Fix required: accept only a commit that actually adds the zip, i.e. git log origin/main -n1 --format=%H%x00%s%x00%B -- releases/inbox/<stem>.zip (path-limited; the inbox is written only by release-send/send.py, which sessions' hooks refuse), require %s to start with the exact subject (and the handover sha256 when zsha is given), and only then read its Handover line / parent handover json; add a test with a later spoof/quote commit (with and without a Handover line) that must be ignored. Rest is sound: since<=sent guard in both paths, release_live still requires a live byte-checked delivery record, merged_zip falls back to main's inbox/handover, never raises.",
+   "key": "sm-claims-on-live",
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "8f8ba44c55897af46899cb85d41a77b195fbf0b1",
+   "at": "2027-01-01T16:27:19Z"
   }
  ]
 }
