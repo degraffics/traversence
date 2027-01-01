@@ -32784,6 +32784,22 @@
     }
    ],
    "session": "st-2106-270101054848"
+  },
+  {
+   "n": 2480,
+   "task": 1798,
+   "ticket": 181,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and task #759/#760 results. Task #758's ADR check was Go (already set in faq). Its duplicate No-go only lists same-titled tickets (00106,00108,00131,00133,00135); each 'Batch release job was not sent' ticket names its own job and source ticket, and I could not confirm these share job rel-st754-261225144914 / ticket #2266, so closing as duplicate is not supported. Cause already found in task #759: the batch answer was the one-line CANNOT allowed by release_job.py's SYSTEM prompt, because the test file to edit was not in --files (input gap; ReleaseWatch::markDelivery may already have the fix). Choosing cause found; resubmit with the test file or build in a session.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job rel-st754-261225144914 answered CANNOT: test_markdelivery_migration.php was not in its --files, so no FILE/RELEASE blocks (task #759). Next: check ReleaseWatch for the fix, then resubmit with the test file and failing output or build in a session."
+    }
+   ],
+   "session": "st-1798-270101054931"
   }
  ]
 }
