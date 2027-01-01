@@ -39815,6 +39815,32 @@
    "run": "53114444618",
    "evidence": "Actions run 53114444618 started (call st-2529-270101084030)",
    "session": "st-2529-270101084030"
+  },
+  {
+   "n": 2999,
+   "task": 2529,
+   "ticket": 291,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Done-when is met on main by PR #3034 (support_gates.py, release_send.py, queue.py support_only(), support_move.py record --gate; test_support_only_gates 14/14 per the Release & QA review at move 495 thread). This ticket was closed as a duplicate of sm-work-2334 (move 495). The build task 'the crawler assigns only Open hubs' (#1614, #1722, #2033, #2209) is a stale playbook task unrelated to this ticket; the build job refuses it every time with 'nothing to build'. Withdrawing #2209; the remaining pm-run/pm-task/run-failures gap is a follow-up under Work #2334.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2209,
+     "reason": "Not this ticket: the crawler/Open hubs task does not match the Done-when, already met on main by PR #3034; build failed twice with nothing to build. Do not re-add."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: Done-when met on main (PR #3034). Task #2209 withdrawn as unrelated (same as #1614, #1722, #2033). Ticket closed as duplicate of sm-work-2334 (move 495); pm-run/pm-task/run-failures is a follow-up under Work #2334; nothing more to build here, so no new build task is to be added.",
+     "cite": "decisions/0184 s1; support move 495; tools/workflow-tests/test_support_only_gates.py"
+    },
+    {
+     "type": "move",
+     "event": "closed_by_ruling",
+     "reason": "Done-when met on main by PR #3034; duplicate of sm-work-2334 (move 495); nothing left to build here."
+    }
+   ],
+   "session": "st-2529-270101084030"
   }
  ]
 }
