@@ -53280,6 +53280,22 @@
    "run": "53167583746",
    "evidence": "Actions run 53167583746 started (call st-2233-270101164116)",
    "session": "st-2233-270101164116"
+  },
+  {
+   "n": 3983,
+   "task": 3128,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3125's question and both No-gos: the build job failed twice (rel-st3125-270101163512) because the test needs table support_intake_batch and the code from #2805, which is not Done. The one retry is used, so running it again would fail the same way. Machinery ticket TRV-20270101-00192 is open for the job failure.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3125 stopped twice with CANNOT: it depends on #2805 (creates support_intake_batch), which is not Done; a rerun fails the same way."
+    }
+   ],
+   "session": "st-3128-270101163718"
   }
  ]
 }
