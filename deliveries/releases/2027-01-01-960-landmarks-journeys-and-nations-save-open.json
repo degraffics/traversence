@@ -6,62 +6,77 @@
     "zip": "staffcan-pages-555.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 11:30:38",
     "staged_at": "2027-01-01 11:30:40",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 11:30:44",
+    "live_at": "2027-01-01 11:30:44",
     "files": {
         "app/admin/Workflow.php": {
             "sha": "07399978c2609482ea02d4ceda5599a0b067717254688b36151fb64764839a65",
             "size": 24757,
-            "live_was": "ab20e8da3701881160b6283edae6f749f0843db23974eec91c8c0635c001a741"
+            "live_was": "ab20e8da3701881160b6283edae6f749f0843db23974eec91c8c0635c001a741",
+            "existed": true,
+            "old_sha": "ab20e8da3701881160b6283edae6f749f0843db23974eec91c8c0635c001a741"
         },
         "app/admin/AdminModules.php": {
             "sha": "84738adabb6126ee7465525062a8fd636caf1ccd25c6e78fbbd2586b5cf6c989",
             "size": 8128,
-            "live_was": "41887b40c62a6064cc95bd1f0bae98234c226af5cf4be55e84a414b4414ba40b"
+            "live_was": "41887b40c62a6064cc95bd1f0bae98234c226af5cf4be55e84a414b4414ba40b",
+            "existed": true,
+            "old_sha": "41887b40c62a6064cc95bd1f0bae98234c226af5cf4be55e84a414b4414ba40b"
         },
         "app/ui/faq/030-the-directory-get-local/3090-i-m-on-the-traversence-team-who-opens-landmarks-journeys-and-nations.md": {
             "sha": "65cb220f77d8f69f49eb5f07a1669d3a5cf6665841a487e2dec9e5ea936ebe22",
             "size": 1003,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         },
         "app/lib/Journeys.php": {
             "sha": "daa649de47b082e95e963a35c6014eab8f7f76b7bcfef6cc70ada806149163c7",
             "size": 57422,
-            "live_was": "67978f079188bd9cfe57bd18d77b1cfb5663bcedb01c046d12ae472d598cfb30"
+            "live_was": "67978f079188bd9cfe57bd18d77b1cfb5663bcedb01c046d12ae472d598cfb30",
+            "existed": true,
+            "old_sha": "67978f079188bd9cfe57bd18d77b1cfb5663bcedb01c046d12ae472d598cfb30"
         },
         "website/admin/suggestion.php": {
             "sha": "2c98e55ecdf261c5938e63a54e29bab07716fefb781da1611803eb44c185bfee",
             "size": 13730,
-            "live_was": "35a6464a8dc90cfdf8cc5b7aed90fe9c8e16cb35a90c38685a0c0d30faa961cd"
+            "live_was": "35a6464a8dc90cfdf8cc5b7aed90fe9c8e16cb35a90c38685a0c0d30faa961cd",
+            "existed": true,
+            "old_sha": "35a6464a8dc90cfdf8cc5b7aed90fe9c8e16cb35a90c38685a0c0d30faa961cd"
         },
         "website/admin/landmarks.php": {
             "sha": "950bfbeb08fe4c93d7daf105d4bdaee41a707b383a5afb7007a50a64a1811387",
             "size": 19232,
-            "live_was": "c7724debd18e7cb85697c0170454706e9d438934f4b51d877750791d2e954531"
+            "live_was": "c7724debd18e7cb85697c0170454706e9d438934f4b51d877750791d2e954531",
+            "existed": true,
+            "old_sha": "c7724debd18e7cb85697c0170454706e9d438934f4b51d877750791d2e954531"
         },
         "website/admin/nations.php": {
             "sha": "1311e606c1e32ddd0d7f8ff47c0b8da30dbc2dd823a722d0b04e16ac01d2b580",
             "size": 22727,
-            "live_was": "fb628c42c1b645c1b49d20d302cfc35983ccf2b6a4ca3f30d85d1b14eed26c2c"
+            "live_was": "fb628c42c1b645c1b49d20d302cfc35983ccf2b6a4ca3f30d85d1b14eed26c2c",
+            "existed": true,
+            "old_sha": "fb628c42c1b645c1b49d20d302cfc35983ccf2b6a4ca3f30d85d1b14eed26c2c"
         },
         "website/admin/journeys.php": {
             "sha": "7925bb02e02aad169e78c814eb599b5020926375c4c381ca72a0f20f37f4a2a9",
             "size": 19810,
-            "live_was": "fb0ba255b6e7ed896169ca0060c18bab29a04de1614a44cb5755fed118093eab"
+            "live_was": "fb0ba255b6e7ed896169ca0060c18bab29a04de1614a44cb5755fed118093eab",
+            "existed": true,
+            "old_sha": "fb0ba255b6e7ed896169ca0060c18bab29a04de1614a44cb5755fed118093eab"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T11:30:43+00:00",
+        "where": "live",
+        "at": "2027-01-01T11:30:49+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -77,21 +92,6 @@
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "6 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "8 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                null,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -116,6 +116,21 @@
             "at": "2027-01-01T11:30:43+00:00",
             "by": 0,
             "msg": "Put on staging (8 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T11:30:44+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T11:30:44+00:00",
+            "by": 0,
+            "msg": "Published: 8 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T11:30:47+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
