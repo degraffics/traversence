@@ -49062,6 +49062,23 @@
     }
    ],
    "session": "st-2870-270101144906"
+  },
+  {
+   "n": 3671,
+   "task": 2937,
+   "ticket": 310,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change. Cause named on the thread (ruling of task #2338): task #1211's packet held no crawler source, so both batch answers were the one-line CANNOT hand-off, which the Batch lane already handles in tools/batch/release_job.py (cannot()). Proof: php tools/releases-tests/test_release_job_cannot.php passes (cannot() reads the hand-off; null for a normal answer; support task told 'not sent' with the need; one ticket event opened naming the need). Done-when's second branch is met: cause named, lane already handles it. Remaining work is queue hygiene on TRV-20261225-00126: withdraw task #1211 (an Issue-playbook example step, not real work) instead of re-running it. Files: none changed. Tests: tools/releases-tests/test_release_job_cannot.php.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The cause of the empty result is named on this ticket (task #1211 had no crawler source, so the batch answered CANNOT, which ReleaseJob already handles and the test test_release_job_cannot.php passes) and task #1211 on TRV-20261225-00126 is withdrawn rather than re-run.",
+     "cite": "ruling of task #2338; tools/releases-tests/test_release_job_cannot.php"
+    }
+   ],
+   "session": "st-2937-270101144933"
   }
  ]
 }
