@@ -42874,6 +42874,21 @@
     }
    ],
    "session": "st-2665-270101095018"
+  },
+  {
+   "n": 3223,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. No-go on PR #3146 head da946d37. What passes: test_session_hooks passes, eval and trap strings are checked, and the two false refusals are fixed (case-arm patterns, do mod=${a%/*}). 26 probes, including quoting tricks ($'', '' joins, \\eval, command -p, X=1 eval, a $( ) in the case word or as a pattern, a case arm hidden in quotes): each is refused or is a bash syntax error. The gap: an alias is a prefix, and the words after its name are appended when it runs. The hook checks only the alias's value, and a bare 'git push' passes. So `shopt -s expand_aliases; alias p=\"git push\"` followed by `p origin main` on the next line passes the hook (0). Bash 5.2 really runs it as git push origin main (shown with a stub git). The same holds for alias p=\"curl -X POST\" and alias g=git. Fix: refuse an alias whose value's first command is one that takes added arguments (ADDED_REFUSED, SCRIPT_SHELLS, eval/trap/alias), as sm-hook-prefix-gap does for xargs; or keep the line's aliases and expand them where they are used. Add tests for both forms. Cosmetic: arm_end accepts `a|(b))` and `b c)`, which bash rejects as syntax errors (harmless).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: No-go. No-go on PR #3146 head da946d37. What passes: test_session_hooks passes, eval and trap strings are checked, and the two false refusals are fixed (case-arm patterns, do mod=${a%/*}). 26 probes, including quoting tricks ($'', '' joins, \\eval, command -p, X=1 eval, a $( ) in the case word or as a pattern, a case arm hidden in quotes): each is refused or is a bash syntax error. The gap: an alias is a prefix, and the words after its name are appended when it runs. The hook checks only the alias's value, and a bare 'git push' passes. So `shopt -s expand_aliases; alias p=\"git push\"` followed by `p origin main` on the next line passes the hook (0). Bash 5.2 really runs it as git push origin main (shown with a stub git). The same holds for alias p=\"curl -X POST\" and alias g=git. Fix: refuse an alias whose value's first command is one that takes added arguments (ADDED_REFUSED, SCRIPT_SHELLS, eval/trap/alias), as sm-hook-prefix-gap does for xargs; or keep the line's aliases and expand them where they are used. Add tests for both forms. Cosmetic: arm_end accepts `a|(b))` and `b c)`, which bash rejects as syntax errors (harmless).",
+   "key": "sm-hook-eval-ceiling",
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "da946d37da4f0eaa44241bd59089511091deb4fa",
+   "at": "2027-01-01T09:53:45Z"
   }
  ]
 }
