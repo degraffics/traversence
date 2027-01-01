@@ -32706,6 +32706,16 @@
    "evidence": "Plan: no file changes. tools/batch/release_job.py (SYSTEM prompt, line ~17) already states the door rule FILE tools/<area>-tests/test_<name>.php; verified tools/release-gate-tests/test_markdelivery_migration.php exists and tools/release-gate-tests/markdelivery-migration.php does not. The draft broke the rule; no code, data or setting fault. Steps: (1) re-request job #2266 with python3 tools/batch/release_job.py --ticket 2266 --id <id> --prompt ... --files ..., naming the test tools/release-gate-tests/test_markdelivery_migration.php; (2) run that test as php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" and cite PASS/FAIL; (3) send.py accepts it. Alternative: merge into its duplicate from Related tickets if one of 00106/00129/00131/00133/00135 is confirmed. Done-when already set on the ticket and unchanged.",
    "actions": [],
    "session": "st-2105-270101054647"
+  },
+  {
+   "n": 2474,
+   "task": 2104,
+   "ticket": 158,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes, so no new test. Checked: tools/batch/release_job.py line 17 SYSTEM prompt already requires FILE tools/<area>-tests/test_<name>.php, so the template is right and rel-st581 was a one-off model misnaming. The delivered rel-st725 (fe408ad07, in git log) added tools/release-gate-tests/test_markdelivery_migration.php, which is in the tree (ls). The misnamed path named in the request is absent by design. Scope: none to build. Done-when (refused job superseded by a delivered release with a correctly named test) is met. The next step is closing as resolved, or merging with the possible duplicates #00108/#00129/#00131/#00133/#00135, through the ticket's own close or merge control. The move event 'resolved' was refused earlier, so none is sent here.",
+   "actions": [],
+   "session": "st-2104-270101054646"
   }
  ]
 }
