@@ -63557,6 +63557,22 @@
    "run": "53197611435",
    "evidence": "Actions run 53197611435 started (call st-3561-270101204859)",
    "session": "st-3561-270101204859"
+  },
+  {
+   "n": 4712,
+   "task": 3564,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: task #3558 ran as Batch release job rel-st3558-270101204055 and ended CANNOT (HubOpening.php not in packet); system says the same packet gets the same answer. Prior rulings (#3549) say a session with the whole mirror must do it, and the packet-builder gap is on TRV-20270101-00138. A rerun would fail the same way, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3558 stopped twice on the same missing file (HubOpening.php) because the job packet lacks the crawler files; a rerun gives the same No-go, so it needs the higher tier."
+    }
+   ],
+   "session": "st-3564-270101204544"
   }
  ]
 }
