@@ -61435,6 +61435,22 @@
    "run": "53190872305",
    "evidence": "Actions run 53190872305 started (call st-3497-270101195256)",
    "session": "st-3497-270101195256"
+  },
+  {
+   "n": 4568,
+   "task": 3492,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3488 was sent to the site's release job, which got only ReleaseJob.php and returned CANNOT (release_job.py and SupportRun.php not given). The PM ruling #3456 says this fix must be built by a session handed those files directly, because the release job cannot build the fix for its own packet bug. A rerun gets the same packet and the same No-go, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3488 needs release_job.py and SupportRun.php given directly (machinery fix by a session, per ruling #3456); the release job rerun gets the same packet and same CANNOT."
+    }
+   ],
+   "session": "st-3492-270101194956"
   }
  ]
 }
