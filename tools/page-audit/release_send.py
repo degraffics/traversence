@@ -57,6 +57,7 @@ DOCS = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DOCS, 'tools', 'pm-task'))
 import refusal_reasons  # noqa: E402
+import mirror_view  # noqa: E402   sm-preflight-send-drift: the mirror at HEAD, as release-send's fresh checkout
 import gate_roles  # noqa: E402
 import session_tell  # noqa: E402   #2558, move 23040: the builder's session told on its PR
 import map_check  # noqa: E402   #2624: the map path rule send.py refuses by
@@ -205,10 +206,8 @@ def parse_territories(src):
 def territories(mirror):
     """TeamRunner::TERRITORIES from the live mirror (Tier 4, move 21224 (2)), or None when it can't be read (high_risk then fails
     closed: CTO r9 M1)."""
-    try:
-        return parse_territories(open(os.path.join(mirror, 'sync-app', 'lib', 'TeamRunner.php'), encoding='utf-8', errors='replace').read())
-    except OSError:
-        return None
+    src = mirror_view.read(mirror, 'sync-app/lib/TeamRunner.php')   # HEAD, never a builder's edit in the mirror (sm-preflight-send-drift)
+    return parse_territories(src) if src is not None else None
 
 
 def in_territory(name, terr):

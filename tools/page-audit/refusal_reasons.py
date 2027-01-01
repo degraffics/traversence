@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from donewhen import LONGER  # noqa: E402
 import next_step  # noqa: E402
+import mirror_view  # noqa: E402  (sm-preflight-send-drift)
 from next_step import BUILDER, BY_CODE, TIME, WAITS, time_line  # noqa: E402
 
 ENV = 'TV_REFUSALS'
@@ -265,11 +266,8 @@ class Facts:
         return ''
 
     def live(self, path):
-        f = self._mirror_file(path)
-        if f and os.path.isfile(f):
-            with open(f, encoding='utf-8', errors='replace') as fh:
-                return fh.read()
-        return ''
+        rel = next((b + path[len(a):] for a, b in MIRROR_DIRS.items() if path.startswith(a)), '')   # the mirror's HEAD, never its working tree (sm-preflight-send-drift, move 2972 (a))
+        return (mirror_view.read(self.mirror, rel) or '') if rel and self.mirror else ''
 
     def in_repo(self, path):
         return path in self.tree(self.head) or path in self.tree('origin/main')

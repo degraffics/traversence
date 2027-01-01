@@ -23,6 +23,7 @@ import rules_registry as rr  # noqa: E402
 import next_step  # noqa: E402
 import refusal_reasons  # noqa: E402  (#2397)
 import rules_dialogs  # noqa: E402  (R24's scan: real dialog calls, not prose)
+import mirror_view  # noqa: E402  (sm-preflight-send-drift: the mirror at HEAD)
 
 DOCS = rr.ROOT
 PAGES = ('admin_section', 'public_page')
@@ -235,13 +236,26 @@ def failure_cfg(docs=DOCS):
         return {}   # a working tree with no registry (a test's copy of the tools): nothing to check against
 
 
+SELF_FILE = 'app/lib/SupportIntake.php'
+
+
+def ticket_events(path, cfg):
+    """The ticket-event patterns for one file. Inside SupportIntake itself its own doors are called as self::/static:: (#516 r3's
+    self::receive('system', … at line 192 was refused by send.py: sm-preflight-send-drift, move 2972 (b)), so there every
+    SupportIntake:: pattern also matches self:: and static::."""
+    evs = list(cfg['ticket_events'])
+    if path == SELF_FILE:
+        evs += [e.replace('SupportIntake::', '(?:self|static)::') for e in cfg['ticket_events'] if 'SupportIntake::' in e]
+    return evs
+
+
 def failure_hits(path, src, live_src, cfg):
     """[(line, call text, message expr, pdo expr)] for the log-only failure paths in one PHP file: a log call whose innermost block holds no ticket
     event. A call whose text is already in live's copy of the file is never returned (live code isn't refused retroactively)."""
     nocom, code = _masks(src)
     live = re.sub(r'\s+', '', live_src) if live_src is not None else None
     log_re = re.compile('|'.join(cfg['log_only']))
-    ev_re = re.compile('|'.join(cfg['ticket_events']))
+    ev_re = re.compile('|'.join(ticket_events(path, cfg)))
     fail_words = re.compile(cfg['log_failure_words'], re.I)
     blocks, stack = [], []
     for k, c in enumerate(code):
@@ -279,9 +293,8 @@ def failure_problems(zip_files, mirror=None, docs=DOCS):
     if not cfg or not zip_files:
         return []
     msgs = []
-    si = os.path.join(mirror, 'sync-app', 'lib', 'SupportIntake.php') if mirror else ''
-    has_failure = not si or not os.path.isfile(si) or 'function failure(' in open(si, encoding='utf-8', errors='replace').read() \
-        or 'function failure(' in zip_files.get('app/lib/SupportIntake.php', '')
+    si = mirror_view.read(mirror, 'sync-app/lib/SupportIntake.php') if mirror else None   # HEAD, never the working tree (move 2972 (a))
+    has_failure = si is None or 'function failure(' in si or 'function failure(' in zip_files.get('app/lib/SupportIntake.php', '')
     for n, t in sorted(zip_files.items()):
         if not n.endswith('.php') or n.startswith('app/migrations/') or n == 'release.json':
             continue
@@ -289,8 +302,7 @@ def failure_problems(zip_files, mirror=None, docs=DOCS):
         if mirror:
             for k, v in (('app/', 'sync-app/'), ('website/', 'sync-storage/'), ('trvgo/', 'sync-trvgo/')):
                 if n.startswith(k):
-                    f = os.path.join(mirror, v + n[len(k):])
-                    live = open(f, encoding='utf-8', errors='replace').read() if os.path.isfile(f) else None
+                    live = mirror_view.read(mirror, v + n[len(k):])   # the mirror's HEAD: a builder's edit in its mirror is not live (move 2972 (a))
         for line, call, what, pdo in failure_hits(n, t, live, cfg):
             refusal_reasons.add('failure-no-ticket', path=n, line=line)
             if not has_failure:   # SupportIntake::failure arrives with r5e; until it is live, name the door that exists (2026-12-19, #2308 hit this)

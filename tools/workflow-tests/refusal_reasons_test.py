@@ -516,7 +516,7 @@ class Source(Case):
             out.append(code.value if isinstance(code, ast.Constant) else getattr(code, 'id', None))
         self.assertGreater(len(out), 20)
         self.assertEqual([c for c in out if c not in rr.FIELDS and c not in ('CODED', 'SESSION_ONLY')], [])
-        self.assertEqual(out.count('SESSION_ONLY'), 3)   # --door-only outside the workflow, and --check-only or --check with --door-only (#2540, sm-send-check)
+        self.assertEqual(out.count('SESSION_ONLY'), 4)   # --door-only outside the workflow, and --check-only or --check with --door-only (#2540, sm-send-check); a dirty mirror with no worktree at HEAD (sm-preflight-send-drift)
         exits = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and ast.unparse(n.func) == 'sys.exit']
         self.assertEqual(len(exits), 3)   # refuse()'s own, take_claims' (its reasons added just above it), and --check's report (sm-send-check: its reasons added by each refuse it kept)
 
