@@ -46624,6 +46624,21 @@
    "evidence": "Sent and merged by code (release-send): PR #3154 site-app-token-562.zip (sha256 10fd41e73000bbbbf54651d3346a8724fe6be210b7de3d79462fd1ae9e3672b4): site-app-token-562.zip is in main (3106925ad, PR #3154), run https://github.com/degraffics/traversence/actions/runs/53135601952.",
    "ticket": 562,
    "at": "2027-01-01T12:10:31Z"
+  },
+  {
+   "n": 3492,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3155 head c70d8b9d (sm-main-writer-apps r2, for the CTO's No-go 3485). This replaces my Go 3486 on d112071f.\n- The six agent jobs are reverted to plain GITHUB_TOKEN (pm-run, pm-task, support-task).\n- Parsed again: 20 jobs in 13 workflow files carry main-writer. The message said 12, because it counted release-send's jobs apart. Each has one root checkout before the step, none after it, and the environment expression. None runs on pull_request.\n- With RECORDS_WRITER_APP_ID unset, nothing changes, as checked in 3486. The new loop-guard job is read-only (contents:read, actions:read, no credential kept) and fails open: pick runs unless it answers ok=false.\n- Today it can only say yes. GITHUB_TOKEN pushes start no run, so no push run has a [bot] actor. A person's push is never counted. Schedule and dispatch are not pushes.\n- Once the app pushes, release-send's own commits start nothing, and bot push runs stop at 30 an hour. The schedule still rescans, so nothing is lost.\n- The diff against the current main touches no releases/ file. An earlier merge of main brought in a fold commit that is already on main.\n- test_main_writer passes, including LoopGuard/RunCount.\n- Advisory: the Founder's step that limits records-writer to main is still a GitHub setting I can't read from here.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3155 head c70d8b9d (sm-main-writer-apps r2, for the CTO's No-go 3485). This replaces my Go 3486 on d112071f.\n- The six agent jobs are reverted to plain GITHUB_TOKEN (pm-run, pm-task, support-task).\n- Parsed again: 20 jobs in 13 workflow files carry main-writer. The message said 12, because it counted release-send's jobs apart. Each has one root checkout before the step, none after it, and the environment expression. None runs on pull_request.\n- With RECORDS_WRITER_APP_ID unset, nothing changes, as checked in 3486. The new loop-guard job is read-only (contents:read, actions:read, no credential kept) and fails open: pick runs unless it answers ok=false.\n- Today it can only say yes. GITHUB_TOKEN pushes start no run, so no push run has a [bot] actor. A person's push is never counted. Schedule and dispatch are not pushes.\n- Once the app pushes, release-send's own commits start nothing, and bot push runs stop at 30 an hour. The schedule still rescans, so nothing is lost.\n- The diff against the current main touches no releases/ file. An earlier merge of main brought in a fold commit that is already on main.\n- test_main_writer passes, including LoopGuard/RunCount.\n- Advisory: the Founder's step that limits records-writer to main is still a GitHub setting I can't read from here.",
+   "key": "sm-main-writer-apps",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "c70d8b9d27120c30bed84a3d63daf04602902548",
+   "at": "2027-01-01T12:10:58Z"
   }
  ]
 }
