@@ -55398,6 +55398,16 @@
     }
    ],
    "session": "st-3212-270101172458"
+  },
+  {
+   "n": 4139,
+   "task": 3211,
+   "ticket": 501,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Precondition not met: the sliced-file build (the task before this one) was only sent to the Batch build job at 17:25 UTC and is not live. In the live mirror (site/app), SupportRun::sendBuildJob (line 1469) and tools/batch/release_job.py have no slice support (no path::function or path:from-to, no SLICE rule); grep finds none. Re-running #2263 now would fail the same way (CANNOT: SupportRun.php not given). Plan once live: re-run #2263 (TRV-20261226-00074) from its ticket with text naming app/lib/SupportRun.php::onBuildAnswer,buildFailed and app/lib/SupportQueue.php::inbound,ticket,apply. Tests that prove it: tools/batch release_job tests (test_release_job.php, test_release_job_cannot.php) plus the #2263 job's release reaching Live byte-checked.",
+   "actions": [],
+   "session": "st-3211-270101172541"
   }
  ]
 }
