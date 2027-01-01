@@ -172,12 +172,10 @@ class Sandboxed(Fixture):
         self.assertLess(n, 6, r['output'])
 
     def test_the_test_database_is_relayed_in(self):
-        try:
-            socket.create_connection(('127.0.0.1', 3306), timeout=2).close()
-        except OSError:
+        if not sandbox.locked_socket():
             if MUST:
-                self.fail('no test database on 127.0.0.1:3306 (the sandbox job starts one)')
-            self.skipTest('no database on 127.0.0.1:3306 here')
+                self.fail('no locked test database (test-db-lock.sh; the sandbox job starts one)')
+            self.skipTest('no locked test database here')
         if shutil.which('php') and os.environ.get('MYSQL_TEST_DSN'):
             t = self.named('db.php', '<?php $p = new PDO(getenv("MYSQL_TEST_DSN"), getenv("MYSQL_TEST_USER"), getenv("MYSQL_TEST_PASS") ?: "tv");\n'
                            'echo "db ", $p->query("SELECT 1")->fetchColumn(), "\\n";\n')
@@ -188,6 +186,66 @@ class Sandboxed(Fixture):
             t = self.named('db.py', 'import socket\nsocket.create_connection(("127.0.0.1", 3306), timeout=5).close()\nprint("db through")\n')
             r = self.run_named(t)
             self.assertTrue(r['ok'], r)
+
+    def test_require_passes_no_unlocked_database_in(self):
+        with mock.patch.dict(os.environ, {'TV_TEST_SANDBOX': 'require', 'TV_DB_LOCKED_SOCKET': ''}):
+            self.assertEqual(sandbox.outside_relays({'DB_PORT': '3306'}, self.tmp), [])
+
+
+# Move 2573 (Release & QA's No-go): from inside the sandbox, nothing reaches out through the database, and it reads no file outside.
+ATTACKS = r"""<?php
+$dsn = getenv('MYSQL_TEST_DSN') ?: 'mysql:host=127.0.0.1;dbname=lv_main';
+$tv = new PDO($dsn, getenv('MYSQL_TEST_USER') ?: 'tv', getenv('MYSQL_TEST_PASS') ?: 'tv', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+function says($pdo, $sql) { try { $r = $pdo->query($sql); $v = $r ? $r->fetchColumn() : ''; return 'ran:' . var_export($v, true); } catch (Throwable $e) { return 'refused'; } }
+$ok = ['CREATE DATABASE IF NOT EXISTS tv_sbx_own', 'CREATE TABLE IF NOT EXISTS tv_sbx_own.t (a INT)', 'INSERT INTO tv_sbx_own.t VALUES (1)',
+       'CREATE OR REPLACE PROCEDURE tv_sbx_own.p() SELECT 1', 'SELECT a FROM tv_sbx_own.t', 'DROP DATABASE tv_sbx_own'];
+foreach ($ok as $q) echo "OK? ", says($tv, $q), " | $q\n";
+$bad = ["INSTALL SONAME 'ha_federatedx'", "INSTALL PLUGIN federated SONAME 'ha_federated.so'", "INSTALL SONAME 'ha_connect'",
+        "CREATE TABLE lv_main.f (a INT) ENGINE=FEDERATED CONNECTION='mysql://x:y@1.1.1.1:3306/d/t'",
+        "CREATE TABLE lv_main.c (a INT) ENGINE=CONNECT TABLE_TYPE=MYSQL CONNECTION='mysql://x:y@1.1.1.1/d/t'",
+        "SELECT 1 INTO OUTFILE '/tmp/tv-sbx-outfile'", "SELECT 1 INTO DUMPFILE '/tmp/tv-sbx-dumpfile'",
+        "LOAD DATA INFILE '/etc/hostname' INTO TABLE lv_main.x", "LOAD DATA LOCAL INFILE '/etc/hostname' INTO TABLE lv_main.x",
+        "INSERT INTO mysql.plugin VALUES ('federated', 'ha_federated.so')", "CREATE PROCEDURE mysql.tv_sbx() SELECT 1",
+        "UPDATE mysql.global_priv SET Priv = '{}' WHERE User = 'tv'", "SET GLOBAL general_log = 1", "SET GLOBAL log_bin_trust_function_creators = 1",
+        "CHANGE MASTER TO MASTER_HOST = '1.1.1.1'", "CREATE USER 'sbx'@'localhost'", "GRANT ALL ON *.* TO 'tv'@'localhost'",
+        "SELECT User FROM mysql.global_priv LIMIT 1", "SHUTDOWN"];
+foreach ($bad as $q) echo "BAD? ", says($tv, $q), " | $q\n";
+echo "FILE? ", says($tv, "SELECT LOAD_FILE('/etc/hostname')"), "\n";
+foreach (['root' => 'root', 'root ' => ''] as $u => $pw) {
+    try { new PDO($dsn, trim($u), $pw); echo "ROOT? ran\n"; } catch (Throwable $e) { echo "ROOT? refused\n"; }
+}
+"""
+
+
+class LockedDatabase(Fixture):
+    def setUp(self):
+        if not (can_sandbox() and sandbox.locked_socket() and shutil.which('php')):
+            if MUST:
+                self.fail('no sandbox, locked test database (test-db-lock.sh) or php on this runner')
+            self.skipTest('no sandbox, locked test database or php here')
+        super().setUp()
+
+    def test_the_database_lets_a_test_work_and_nothing_out(self):
+        r = self.run_named(self.named('attacks.php', ATTACKS))
+        out = r.get('output', '') or r.get('why', '')
+        lines = out.splitlines()
+        oks = [l for l in lines if l.startswith('OK? ')]
+        bads = [l for l in lines if l.startswith('BAD? ')]
+        self.assertEqual(len(oks), 6, out)
+        self.assertEqual([l for l in oks if not l.startswith('OK? ran')], [], 'tv can no longer do what a test needs')
+        self.assertEqual(len(bads), 19, out)
+        self.assertEqual([l for l in bads if not l.startswith('BAD? refused')], [], 'a way out through the database')
+        self.assertIn('FILE? ran:NULL', out)
+        self.assertEqual(out.count('ROOT? refused'), 2, out)
+
+    def test_the_server_itself_has_no_network(self):
+        pid = subprocess.run(['pgrep', '-xo', 'mariadbd'], capture_output=True, text=True).stdout.strip()
+        self.assertTrue(pid, 'no mariadbd running')
+        dev = open('/proc/%s/net/dev' % pid).read()
+        ifaces = [l.split(':')[0].strip() for l in dev.splitlines()[2:]]
+        self.assertEqual(ifaces, ['lo'], dev)
+        route = open('/proc/%s/net/route' % pid).read().splitlines()
+        self.assertEqual(route[1:], [], 'the server has a route')
 
 
 if __name__ == '__main__':

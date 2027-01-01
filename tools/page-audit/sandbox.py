@@ -112,21 +112,59 @@ def _tcp(port):
     return socket.create_connection(('127.0.0.1', port), timeout=10)
 
 
+def locked_socket():
+    """The locked test database's socket (tools/page-audit/test-db-lock.sh): TV_DB_LOCKED_SOCKET, '' when none is up."""
+    p = os.environ.get('TV_DB_LOCKED_SOCKET', '')
+    try:
+        import stat
+        return p if p and stat.S_ISSOCK(os.stat(p).st_mode) else ''
+    except OSError:
+        return ''
+
+
+def _unix(path):
+    u = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    u.settimeout(10)
+    u.connect(path)
+    u.settimeout(None)
+    return u
+
+
 def outside_relays(env, folder):
-    """Outside the namespace: a unix socket per database port that answers on 127.0.0.1, each relayed to that port. [(port, path)]"""
+    """Outside the namespace: a unix socket per database port, each relayed to the test database. [(port, path)]
+    Move 2573 (Release & QA): a server that runs with the runner's network can be made to connect out (a FEDERATED table, replication),
+    so under 'require' only the locked database is passed in (test-db-lock.sh: its own network namespace with no interface up,
+    --skip-networking, an empty plugin_dir and secure_file_priv, root by the OS's root only, tv with no global privilege); with none up,
+    no database at all. This relay connects as the calling user, never as root, so the socket's root (unix_socket) is never reached."""
+    locked = locked_socket()
+    if wanted() == 'require' and not locked:
+        return []
     out = []
     for port in db_ports(env):
-        try:
-            _tcp(port).close()
-        except OSError:
-            continue
+        if locked:
+            target = lambda: _unix(locked)
+        else:
+            try:
+                _tcp(port).close()
+            except OSError:
+                continue
+            target = lambda p=port: _tcp(p)
         path = os.path.join(folder, 'db-%d.sock' % port)
         s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         s.bind(path)
         s.listen(64)
-        threading.Thread(target=_serve, args=(s, lambda p=port: _tcp(p)), daemon=True).start()
+        threading.Thread(target=_serve, args=(s, target), daemon=True).start()
         out.append((port, path))
     return out
+
+
+def db_relay(port, path):
+    """test-db-lock.sh's relay for the job's own steps (send.py's checks): 127.0.0.1:<port> on the runner to the locked socket."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s.bind(('127.0.0.1', port))
+    s.listen(64)
+    _serve(s, lambda: _unix(path))
 
 
 def _inside_relays(relays):
@@ -240,7 +278,8 @@ def run(cmd, cwd, env, timeout, hide=(), keep=()):
             if name:
                 os.chmod(tmp, 0o711)
                 holds = [os.path.abspath(cwd)] + [os.path.abspath(k) for k in keep]
-                covered = [os.path.abspath(h) for h in hide if h and os.path.isdir(h)]
+                locked = locked_socket()   # the test reaches the database through the relay only, never its socket's folder
+                covered = [os.path.abspath(h) for h in list(hide) + ([os.path.dirname(locked)] if locked else []) if h and os.path.isdir(h)]
                 covered = [h for h in dict.fromkeys(covered) if not any(x == h or x.startswith(h.rstrip('/') + '/') for x in holds)]
                 spec = {'cmd': list(cmd), 'cwd': cwd, 'env': dict(env), 'timeout': timeout, 'hide': covered,
                         'relays': outside_relays(env, tmp), 'status': os.path.join(tmp, 'status'),
@@ -313,11 +352,14 @@ def check():
         db = True
     except OSError:
         db = False
+    if wanted() == 'require' and not locked_socket():
+        db = False
+        print('no locked test database (TV_DB_LOCKED_SOCKET): none is passed in')
     if db:
         r = run([sys.executable, '-c', "import socket; socket.create_connection(('127.0.0.1', 3306), timeout=5).recv(4); print('db through')"],
                 os.getcwd(), dict(os.environ), 30)
         print(r.stdout.strip() or r.stderr.strip()[-200:]); fails += r.returncode != 0
-    else:
+    elif not db and locked_socket() == '' and wanted() != 'require':
         print('no database on 127.0.0.1:3306 here: the relay not checked')
     return 1 if fails else 0
 
@@ -331,6 +373,8 @@ if __name__ == '__main__':
             print('sandboxed' if _no_route() else 'open')
         except Exception as e:
             print('failed: %s' % e)
+    elif sys.argv[1:2] == ['--db-relay']:
+        db_relay(int(sys.argv[2]), sys.argv[3])
     elif sys.argv[1:2] == ['--check']:
         sys.exit(check())
     else:
