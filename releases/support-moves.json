@@ -39301,6 +39301,19 @@
    "run": "53112756442",
    "evidence": "Actions run 53112756442 started (call st-2503-270101082429)",
    "session": "st-2503-270101082429"
+  },
+  {
+   "n": 2962,
+   "event": "new",
+   "key": "sm-preflight-send-drift",
+   "subject": "Preflight passes a zip that send.py then refuses (failure-no-ticket)",
+   "request": "PR #3138's zip e544001a passed the builder's preflight, then release-send's send.py refused it (run 53112759421: failure-no-ticket at app/lib/SupportIntake.php line 192). The check the workflow's send door runs must be the same one preflight runs, so a builder finds the refusal before handing over. Find where preflight skips send.py's failure-no-ticket scan and make them one function, with a test on this zip's pattern.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: Preflight passes a zip that send.py then refuses (failure-no-ticket)"
   }
  ]
 }
