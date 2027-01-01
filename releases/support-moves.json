@@ -55091,6 +55091,16 @@
    "evidence": "Cause read from the ticket's own detail and app/lib/SupportRun.php (sendBuildJob ~l.1470-1492, onBuildAnswer l.1514, buildFailed l.1606): the build job (rel-st2264-270101065408) is given only the live files whose paths (app|website|trvgo/...php|js|css|json|html) appear in the EVIDENCE of earlier Done tasks on the ticket or in the handoffs/*.md plans they name; it never scans the build task's own text. Task #2264's text names no file, so no plan named app/lib/SupportRun.php, the job got 'The live files the plans name: (none named)' and answered CANNOT (as the prompt tells it to). onBuildAnswer(sent=false) -> buildFailed -> block: one code retry sent the same prompt (nothing changed), got the same CANNOT, then opened this machinery ticket. So two defects: (1) packet: sendBuildJob should also scan $t['task'] and next_step for paths, and (2) the task #2264 itself (no CANNOT skip yet, which is the fix it asks for). Not a release_job.py or ReleaseJob fault: ReleaseJob::cannot handles the answer correctly (tools/releases-tests/test_release_job_cannot.php covers it). Next: re-run #2264 after a plan/Done task on TRV-20261226-00074 names app/lib/SupportRun.php and tools/releases-tests (or fix sendBuildJob's path scan first). I did not run tests; read only.",
    "actions": [],
    "session": "st-2308-270101171518"
+  },
+  {
+   "n": 4117,
+   "task": 2314,
+   "ticket": 508,
+   "event": "started",
+   "call": "st-2314-270101172125",
+   "run": "53172476394",
+   "evidence": "Actions run 53172476394 started (call st-2314-270101172125)",
+   "session": "st-2314-270101172125"
   }
  ]
 }
