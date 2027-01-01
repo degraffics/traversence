@@ -52,6 +52,19 @@ def claim(session, path, fns, release, since=60):
             'release': release, 'callers': {}}
 
 
+def world_rules():
+    """This repo's releases/rules.json with records_fold off: the world's origin is a bare folder, not GitHub, so no records-fold.yml
+    can fold a request there, and each record would wait records.WAIT (120 s) for a marker that never comes (sm-refusal-test-hang,
+    move 3767). Off, every record lands straight on the world's main, as release-send's own records do in Actions."""
+    d = json.load(open(os.path.join(DOCS, 'releases', 'rules.json'), encoding='utf-8'))
+    d.setdefault('session_hooks', {})['records_fold'] = False
+    return json.dumps(d, indent=1) + '\n'
+
+
+STEP_LIMIT = 240   # seconds for one release_send.py step; past it the test fails, naming the step, instead of hanging
+PART_LIMIT = 800   # seconds for one part of in_parts; past it the part is stopped and every clause fails, with the reason
+
+
 class World:
     """A repo on main with this repo's tools, its origin, a mirror with one Sync, and one handed-over release on a PR's head."""
 
@@ -65,7 +78,7 @@ class World:
         self.id(self.docs)
         for d in ('page-audit', 'pm-task'):
             shutil.copytree(os.path.join(DOCS, 'tools', d), os.path.join(self.docs, 'tools', d), ignore=shutil.ignore_patterns('__pycache__', 'node_modules', 'test_*'))
-        put(self.docs, {'tools/test-db.json': open(os.path.join(DOCS, 'tools', 'test-db.json'), encoding='utf-8').read(), 'releases/rules.json': open(os.path.join(DOCS, 'releases', 'rules.json'), encoding='utf-8').read(), 'deliveries/README.md': 'log\n',
+        put(self.docs, {'tools/test-db.json': open(os.path.join(DOCS, 'tools', 'test-db.json'), encoding='utf-8').read(), 'releases/rules.json': world_rules(), 'deliveries/README.md': 'log\n',
                         'releases/inbox/.gitkeep': '', 'releases/queue-moves.json': {'moves': []}, 'releases/support-moves.json': {'moves': []}, 'releases/checkouts.json': self.claims_file(claims),
                         'site-audit/results/build-requests.json': {'requests': [{'id': 2393, 'what': 'The Reply step', 'stage': 'building', 'ticket': 'work', 'done_when': ''}]},
                         'site-audit/pages.md': '', 'site-audit/services-ignore.txt': '', 'decisions/0001-x.md': '# 0001. X\n', 'architecture.md': '', 'README.md': '',
@@ -120,8 +133,11 @@ class World:
 
     def step(self, cmd, **env):
         e = {k: v for k, v in os.environ.items() if not re.match(r'GITHUB_|TV_REFUSALS|TICKET|KIND|CLAUDE|QUEUE_AS|DB_|SITE_|TV_APP', k)}
-        p = subprocess.run([sys.executable, os.path.join(self.docs, 'tools', 'page-audit', 'release_send.py'), cmd, '--dir', self.dir, '--mirror', self.mirror],
-                           cwd=self.docs, env=dict(e, GIT_TERMINAL_PROMPT='0', **env), capture_output=True, text=True)
+        try:
+            p = subprocess.run([sys.executable, os.path.join(self.docs, 'tools', 'page-audit', 'release_send.py'), cmd, '--dir', self.dir, '--mirror', self.mirror],
+                               cwd=self.docs, env=dict(e, GIT_TERMINAL_PROMPT='0', **env), capture_output=True, text=True, timeout=STEP_LIMIT, stdin=subprocess.DEVNULL)
+        except subprocess.TimeoutExpired:
+            raise AssertionError('release_send.py %s ran past %d s (a wait on a fold, the network or stdin?)' % (cmd, STEP_LIMIT))
         return p.returncode, p.stdout + p.stderr
 
     def send(self, **env):
@@ -989,7 +1005,13 @@ def in_parts(every):
     """The suite in PARTS processes at once, so the release check's 120 seconds hold on a slower machine: (exit code, clauses run, clauses failed)."""
     ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, RR_ONLY=' '.join(every[i::PARTS])), stdout=subprocess.PIPE,
                            stderr=subprocess.STDOUT, text=True) for i in range(PARTS)]
-    said = [p.communicate()[0] for p in ps]
+    said, end = [], time.time() + PART_LIMIT
+    for i, p in enumerate(ps):
+        try:
+            said.append(p.communicate(timeout=max(1, end - time.time()))[0])
+        except subprocess.TimeoutExpired:
+            p.kill()
+            said.append((p.communicate()[0] or '') + '\nPart %d of %d stopped: it ran past %d s' % (i + 1, PARTS, PART_LIMIT))
     for p, text in zip(ps, said):
         print(re.sub(r'^(?:PASS|FAIL)  refusal_reasons_test: .*\n?', '', text, flags=re.M).strip())
     ran = sum(int(n) for text in said for n in re.findall(r'^Ran (\d+) tests?', text, re.M))
