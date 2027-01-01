@@ -1,0 +1,102 @@
+{
+    "id": 940,
+    "title": "place-funnel-r3f",
+    "why": "Zone follow-ups after #326 r3e (release #938): (1) every single-row read in the zone code closes its cursor (sm-zone-open-cursors, move 1666); (2) a later Done task with no '<address> = <name>' line keeps the earlier refusals (the CTO's 1722 advisory, move 1742); (3) sm-zone-nation-slug (#413, move 1746): the live read found no zone in use on live, so the fail-closed message is pinned by a test, no code change.",
+    "proposals": "",
+    "zip": "place-funnel-r3f.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "live",
+    "step": 3,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": "2027-01-01 00:42:11",
+    "staged_at": "2027-01-01 00:42:13",
+    "vetted_at": "2027-01-01 00:42:16",
+    "live_at": "2027-01-01 00:42:16",
+    "files": {
+        "app/lib/ZoneSuggester.php": {
+            "sha": "fc948ba27ad2210845ff6e8aba40ecfaf67ce975ef906dc6fe54eeb3f7bb2c3d",
+            "size": 154560,
+            "live_was": "f5156880ba454d1a665449dc1fb878c26ab4cc4385edd9cc28ea4ecf97c65934",
+            "existed": true,
+            "old_sha": "f5156880ba454d1a665449dc1fb878c26ab4cc4385edd9cc28ea4ecf97c65934"
+        },
+        "app/lib/PlaceCleanup.php": {
+            "sha": "aeac95b9e12788b043ad4a2a6d74db85877c65f2fd0219c905aba4e210cd7a85",
+            "size": 93005,
+            "live_was": "fb2fa9bb0ac31444b242c47b44c01936d18d390922823d912a804b09b04a8eab",
+            "existed": true,
+            "old_sha": "fb2fa9bb0ac31444b242c47b44c01936d18d390922823d912a804b09b04a8eab"
+        },
+        "app/lib/PlaceResolver.php": {
+            "sha": "ad75e88c8d927f47567421e9bde9ea094fe2fc87d645afc5d51fdac916fd68f1",
+            "size": 28064,
+            "live_was": "547ff92e0fb3f349e66516f65a81c4094cea793d5b90d443cf47332c1695ddf8",
+            "existed": true,
+            "old_sha": "547ff92e0fb3f349e66516f65a81c4094cea793d5b90d443cf47332c1695ddf8"
+        }
+    },
+    "migrations": [],
+    "checks": {
+        "ok": true,
+        "where": "live",
+        "at": "2027-01-01T00:42:19+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "3 checked"
+            ],
+            [
+                "Pages answer",
+                true,
+                "2 pages answered on traversence.com"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "3 logs read"
+            ]
+        ],
+        "first_fail": ""
+    },
+    "log": [
+        {
+            "at": "2027-01-01T00:42:07+00:00",
+            "by": 0,
+            "msg": "Uploaded place-funnel-r3f.zip: 3 files."
+        },
+        {
+            "at": "2027-01-01T00:42:11+00:00",
+            "by": 0,
+            "msg": "Came from git: releases/inbox/place-funnel-r3f.zip (git a8a0fb3a9e)."
+        },
+        {
+            "at": "2027-01-01T00:42:11+00:00",
+            "by": 0,
+            "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-01T00:42:14+00:00",
+            "by": 0,
+            "msg": "Put on staging (3 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T00:42:16+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T00:42:16+00:00",
+            "by": 0,
+            "msg": "Published: 3 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T00:42:19+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
+        }
+    ]
+}

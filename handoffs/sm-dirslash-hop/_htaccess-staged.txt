@@ -1,0 +1,63 @@
+# php -- BEGIN cPanel-generated handler, do not edit
+# This domain inherits the "PHP" package.
+# php -- END cPanel-generated handler, do not edit
+
+RewriteEngine On
+
+# 0. Security (2026-10-09): app/ is the backend (code, data, migrations, settings), next to website/ and never
+# served to anyone, on any host -- including this folder's path under the hosting account's main domain.
+RewriteRule ^app(/|$) - [F,L]
+
+# 1. If a visitor requests /website/... directly, send them to the clean
+# root URL instead -- the subfolder name should never appear publicly or
+# get indexed as a separate path from the real one.
+RewriteCond %{THE_REQUEST} \s/website/ [NC]
+RewriteRule ^website/(.*)$ /$1 [R=301,L]
+
+# 1b. A folder's address without its slash (/claim, /experiences): add the slash here, on the public path, before
+# rule 2 (2027-01-01, support ticket sm-dirslash-hop). Otherwise the server's own slash-adding (mod_dir) answers
+# after rule 2 and sends the visitor to the internal /website/claim/ first. The query string is kept.
+RewriteCond %{HTTP_HOST} ^(www\.)?traversence\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/website/
+RewriteCond %{DOCUMENT_ROOT}/website/$1 -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+
+# 2. Internally serve every request to this domain from inside website/,
+# without changing what's shown in the address bar.
+RewriteCond %{HTTP_HOST} ^(www\.)?traversence\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/website/
+RewriteRule ^(.*)$ /website/$1 [L]
+
+# 3. Security: never serve dotfiles (.env, .git, .ste, this file itself).
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# 3a. Security (2026-10-09): file types that are never pages -- database dumps and migrations, notes and docs,
+# logs, backups, archives, scripts -- and PHP's own error log.
+<FilesMatch "\.(sql|md|log|bak|zip|ini|sh|py|tsv)$">
+  Require all denied
+</FilesMatch>
+<Files "error_log">
+  Require all denied
+</Files>
+
+# 4. Security: block direct web access to internal-only folders that live
+# inside website/ but were never meant to be public (governance docs,
+# Dreamweaver sync metadata, GoodSync's internal state, staging areas).
+# 2026-10-09: also the backend's old places inside website/ (until they're gone after the move to app/), and
+# the same paths reached through the hosting account's main domain (/traversence/website/...).
+RewriteCond %{REQUEST_URI} ^(/traversence)?/website/(_SUPPORT|_notes|_gsdata_|_pending|_concepts|includes|scripts|api/(lib|migrations|scripts|middleware))(/|$) [NC]
+RewriteRule ^ - [F,L]
+
+# 5. Prevent directory listing for any folder with no index file.
+Options -Indexes
+
+# 6. Branded 403 page instead of the server's default error page, for
+# anyone who lands on a blocked internal path (rule 4). Status code stays
+# 403 -- this only changes what's shown, not the actual access decision.
+ErrorDocument 403 /website/_errors/403.html
+
+# 7. The site's own "page not found" (2026-10-23, decisions/0112): the site's header, search and the main places to
+# go, for any address that isn't there. Status code stays 404, so search engines don't list it.
+ErrorDocument 404 /website/_errors/404.php
