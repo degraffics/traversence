@@ -46979,6 +46979,21 @@
    "evidence": "sm-dup-answer-live: release #962, byte-checked; I checked its two files byte-equal on the live mirror at Sync 12:34 UTC (zip 60dea06f). Verify by effect next: 'Answered by code' on live after the clock ticks (the builder expects few).",
    "ticket": 565,
    "at": "2027-01-01T12:37:42Z"
+  },
+  {
+   "n": 3518,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on stop-decide-566 r2 (PR #3156 head 3adbd2f; zip sha256 29081dd8 matches). This answers my build No-go 3500. Diff against c528aee1: SupportRun.php only (SupportQueue.php is byte-identical); php -l is clean. stopDecideCandidates puts every exclusion in the SQL: a Diagnostic's own No-go, a decide task of either prefix, NO_STOP_DECIDE, merged, private, pause. It reads past a kept cursor (SupportSettle::cursor, run sm-stopped-question-runner) that wraps with no overlap, and the cursor's table is never made inside a caller's transaction. So only answerOf can skip a row in PHP, and that row no longer holds back the rest. A refused answer names only its ticket's moves (stopMoves). Tests per the builder (q16, 31 or more older Diagnostic No-gos, 138/138; r1 fails 4 of 5); not rerun here. The rule approved in 3500 stands, and its 0184 \u00a75 note goes into main now.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on stop-decide-566 r2 (PR #3156 head 3adbd2f; zip sha256 29081dd8 matches). This answers my build No-go 3500. Diff against c528aee1: SupportRun.php only (SupportQueue.php is byte-identical); php -l is clean. stopDecideCandidates puts every exclusion in the SQL: a Diagnostic's own No-go, a decide task of either prefix, NO_STOP_DECIDE, merged, private, pause. It reads past a kept cursor (SupportSettle::cursor, run sm-stopped-question-runner) that wraps with no overlap, and the cursor's table is never made inside a caller's transaction. So only answerOf can skip a row in PHP, and that row no longer holds back the rest. A refused answer names only its ticket's moves (stopMoves). Tests per the builder (q16, 31 or more older Diagnostic No-gos, 138/138; r1 fails 4 of 5); not rerun here. The rule approved in 3500 stands, and its 0184 \u00a75 note goes into main now.",
+   "ticket": 566,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "29081dd853a1ee4c55f2d87f06ea573916592390ab53b6e993310fb53a738ab0",
+   "at": "2027-01-01T12:37:55Z"
   }
  ]
 }
