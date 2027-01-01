@@ -60557,6 +60557,16 @@
     }
    ],
    "session": "st-3144-270101193333"
+  },
+  {
+   "n": 4509,
+   "task": 2631,
+   "ticket": 545,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (ticket 545, from build-job-st2618), tools/batch/release_job.py, releases/support-intake-map.json (system source), ReleaseJob.php line 79 and the support-moves records. Cause: release job rel-st2618-270101092906 is a Batch job built by release_job.job(ticket, id, prompt, files): its SYSTEM prompt says to answer 'CANNOT: <why and what it needs>' when the attached files don't carry the change. The job for task #2618 (re-run of #1703 on TRV-20261219-00005) was sent with only app/admin/manifests.php attached, not the files the task names (SupportIntake.php, SupportQueue.php, support-intake-map.json, GaugeTasks.php, scripts/support_tick.php, the support-step5 test). The model correctly answered CANNOT, and the by-code re-send repeated the same packet, so it failed twice. release_job.py itself is behaving as designed (its --files are passed through unchanged); the fault is in the packet's file selection for #2618, not in the job runner. Fix: re-run task #1703 from its ticket (TRV-20261219-00005) with the named files in its files list. Also, the duplicate check on this ticket lists TRV-20261225-00139/-00146/-00148 and TRV-20261226-00017/-00051 as possible duplicates; the PM should merge or close with that citation. Not run: no test applies to a diagnosis; I could not read the live thread of TRV-20270101-00014 beyond its records here.",
+   "actions": [],
+   "session": "st-2631-270101193128"
   }
  ]
 }
