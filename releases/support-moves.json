@@ -52732,6 +52732,22 @@
    "run": "53165985314",
    "evidence": "Actions run 53165985314 started (call st-3092-270101162807)",
    "session": "st-3092-270101162807"
+  },
+  {
+   "n": 3943,
+   "task": 3084,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3069's release job failed twice (rel-st3069-...161433, ...161952) with CANNOT: tools/release-gate-tests/test_markdelivery_migration.php was not given to the job. A third run has the same inputs and the same result; earlier rulings (#2719, #3058) already found the files list omits the test. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3069 failed twice because the job was never given the test file; a rerun cannot fix the packet."
+    }
+   ],
+   "session": "st-3084-270101162441"
   }
  ]
 }
