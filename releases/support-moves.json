@@ -37637,6 +37637,23 @@
    "ticket": 407,
    "context_k": 75,
    "at": "2027-01-01T07:59:07Z"
+  },
+  {
+   "n": 2842,
+   "task": 2452,
+   "ticket": 368,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read: thread, decisions/0184 \u00a78 note move 22459, tools/page-audit/support_move.py, release_send.py, session_tell.py, handoffs/2534-release/files/SiteShare.php). Finding: the site already writes the release line on a handover's land: release_send.py cmd_land (about line 1312) calls record(ticket,'release',...) as role release-send, session WORKFLOW 'release-send (workflow)', with PR, zip stem, sha256 and the gate line. What is missing is the refusal of a session doing the same by hand (moves 937, 942, 1393 were builder sessions), and a guard so a second land adds none. CHANGES: (1) tools/page-audit/support_move.py add_record(): a record of kind 'release' is refused unless the session is release_send.WORKFLOW (refusal says the site records the release when the handover PR lands; nothing to run). Mirror the same rule in the site's SupportIntake::RECORD_KINDS intake (app/lib/SupportIntake.php) so a hand record through the site is refused too. (2) tools/page-audit/release_send.py cmd_land(): before record(...,'release',...), read the ticket's moves; if a release record from WORKFLOW already carries this zsha and PR, write nothing (idempotent second land). (3) SiteShare.php stepKind/isMachinery: no change to the flag logic; the flag stops because no session writes the move; add a case where a record by WORKFLOW never counts as a session move (it has no session_ id, so check it holds). TESTS: new tools/workflow-tests/test_release_record_by_code.py: (a) cmd_land on a merged handover writes exactly one release record with PR, sha256, head, gates, session WORKFLOW; (b) a second cmd_land with the same zsha adds none; (c) support_move.py add_record(kind='release', session='session_...') raises refused; (d) the same call with session WORKFLOW passes; (e) SiteShare counts no support-record-release move for (a). Existing tests that must still pass: tools/workflow-tests/release_send_test.py, test_handover_records.py, test_refusal_reaches_builder.py, test_live_wakes_next.py, tools/release-tests/release-send-refusal-test.py. Tier 1 stays (tooling and site code, no visible page; R7 design gate not needed). Done-when is already set and stands.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: refuse a session's hand-written release record and make cmd_land write it once (support_move.py add_record, release_send.py cmd_land, SupportIntake.php) with tools/workflow-tests/test_release_record_by_code.py",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2452-270101075616"
   }
  ]
 }
