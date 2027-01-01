@@ -29634,6 +29634,22 @@
    "run": "53082901830",
    "evidence": "Actions run 53082901830 started (call st-1862-270101033406)",
    "session": "st-1862-270101033406"
+  },
+  {
+   "n": 2233,
+   "task": 1797,
+   "ticket": 160,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: Diagnostic runs 1 and 2 both gave ADR Go and duplicate No-go (possible duplicates TRV-20261225-00106, 00129, 00131, 00133, 00135). Ticket 00106 (#158) already has the recorded cause (move 1890): job rel-st581 (ticket #2266) misnamed its test tools/release-gate-tests/markdelivery-migration.php; release_job.py's SYSTEM prompt already requires tools/<area>-tests/test_<name>.php; superseded by job rel-st725 delivering tools/release-gate-tests/test_markdelivery_migration.php (present in the tree). Same alert, same cause, so this is a duplicate of TRV-20261225-00106.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "reason": "Duplicate of TRV-20261225-00106 (ticket #158): same Batch release job alert for ticket #2266; cause recorded there in move 1890 (misnamed test path, superseded by test_markdelivery_migration.php)."
+    }
+   ],
+   "session": "st-1797-270101033327"
   }
  ]
 }
