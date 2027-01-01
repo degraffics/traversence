@@ -50278,6 +50278,22 @@
    "run": "53158202037",
    "evidence": "Actions run 53158202037 started (call st-2866-270101152304)",
    "session": "st-2866-270101152304"
+  },
+  {
+   "n": 3760,
+   "task": 2866,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2568 failed twice with the same CANNOT: the fix is in tools/batch/release_job.py, which the site's release job is not given and cannot carry (it is not a site file). A third run would fail the same way, and #2569 waits on it. origin/main still has --files default=[] at line 40 and no test_release_job_files.py. It needs a session build or a higher tier.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2568 cannot be built by the site release job: the fix is in tools/batch/release_job.py, which the job is not given and cannot ship. It failed twice with the same CANNOT, so a rerun would fail again. It needs a session build of tools/batch, and #2569 waits on it."
+    }
+   ],
+   "session": "st-2866-270101152304"
   }
  ]
 }
