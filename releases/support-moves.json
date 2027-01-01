@@ -59362,6 +59362,16 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4431,
+   "task": 3383,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not re-run: it would fail a third time the same way. Checked: (1) php tools/deciding-pm-tests/r6h_2067_db.php $SITE_APP today prints '1 of 13 failed' (FAIL live: and counts as no failure, incident or help request), so the work #1694 carries is still undone. (2) The packet cannot carry the files: live SupportRun::sendBuildJob (site/app/lib/SupportRun.php:1540-1541) collects paths only with #\\b(?:app|website|trvgo)/...# over done-task evidence and handoffs, so .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php are never attached and the task text is never scanned. Only app/lib/TaskCall.php could reach it. This is the same defect PM ruled on ticket 466 (move 4412, task 3374: machinery fix to sendBuildJob, 'do not re-run until that is live'). It is not live in the mirror yet. A re-run as two releases goes ahead once that fix is live; then release 1 (evidence step, pm-task.yml, r6h_2067_db.php) and release 2 (judge kind, TaskCall.php), each with release.json ticket 11 and the r6h test passing.",
+   "actions": [],
+   "session": "st-3383-270101191224"
   }
  ]
 }
