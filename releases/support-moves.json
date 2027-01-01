@@ -60810,6 +60810,32 @@
    "run": "53189426423",
    "evidence": "Actions run 53189426423 started (call st-3456-270101194043)",
    "session": "st-3456-270101194043"
+  },
+  {
+   "n": 4527,
+   "task": 3191,
+   "ticket": 552,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2681 stopped only because its duplicate check returned No-go (possible duplicates TRV-20261225-00137, 20261226-00099/-00100, 20270101-00035/-00039); ADR check was Go (open, nothing set). The alert itself: move 3247 for task #2675 on TRV-20270101-00027 was refused because that ticket is already closed, so there is nothing left to apply. Decided at Tier I: the check did its job; withdraw #2681 and let the remaining diagnose tasks (#2682, #2683) carry on.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2681,
+     "reason": "Its duplicate check found the same alert class already ticketed; the ADR check was Go. The ticket goes on through the read-the-alert and category tasks."
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The alert is explained (move 3247 refused because TRV-20270101-00027 was already closed) and the ticket is closed as a duplicate of the earlier same-kind tickets, or resolved with that note.",
+     "cite": "ticket thread: duplicate check runs 1-2 and the alert detail"
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): the refused move targeted a closed ticket, so nothing is left to apply. Task #2681 is withdrawn; its duplicate check only flagged earlier same-kind tickets. Tasks #2682 and #2683 continue; close as duplicate once #2682 confirms."
+    }
+   ],
+   "session": "st-3191-270101193636"
   }
  ]
 }
