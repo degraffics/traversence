@@ -31699,6 +31699,23 @@
    "run": "53092808056",
    "evidence": "Actions run 53092808056 started (call st-2073-270101051114)",
    "session": "st-2073-270101051114"
+  },
+  {
+   "n": 2395,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for zip-centre-point (zip 2176ded5 verified = PR #3125 head 1ef525e2), on live mirror 9fdb91c (Sync 04:27). One code file, app/lib/ListingIdentity.php (+39 -3), and FAQ 2600. zipCentre(): true when a point is within 0.0002 degrees of any zip_coordinates row for its ZIP (Geocoder::APPROX's rule), cached per ZIP for the call and capped at 2000; a failed read throws. It only tightens the R33 check: publicPlace() drops ZIP-centre points before Nations::at, and with no point left it returns true (held, Guard move 1278). A failed zip_coordinates read goes to its catch, which returns true (held) with its system ticket. So a ZIP's middle can never clear containment on a nation's land, and no path returns false where it returned true before. load() nulls lat and lng on a ZIP centre and marks it 'approx', so relate() never reads two ZIP centres as near. If its check fails, the points stay as stored (as before) and it files ticket identity-zip-centre. publicPlace's callers (IdentityLedger, IdentityOwner) are unchanged and read the same boolean. MariaDB 10.11 with the test's own fresh bench: variants-db 99 passed, 0 failed with the zip, and the same on a second run; on live 97 passed, 2 failed, the new zipcentre and nozip cases. variants.php 90 passed, 0 failed on both. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5gv5bmxqRcsPX2tdmS), with main's claims: clean. map_check Go. The R33 side is the Privacy & 0066 Guard's gate. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3125"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for zip-centre-point (zip 2176ded5 verified = PR #3125 head 1ef525e2), on live mirror 9fdb91c (Sync 04:27). One code file, app/lib/ListingIdentity.php (+39 -3), and FAQ 2600. zipCentre(): true when a point is within 0.0002 degrees of any zip_coordinates row for its ZIP (Geocoder::APPROX's rule), cached per ZIP for the call and capped at 2000; a failed read throws. It only tightens the R33 check: publicPlace() drops ZIP-centre points before Nations::at, and with no point left it returns true (held, Guard move 1278). A failed zip_coordinates read goes to its catch, which returns true (held) with its system ticket. So a ZIP's middle can never clear containment on a nation's land, and no path returns false where it returned true before. load() nulls lat and lng on a ZIP centre and marks it 'approx', so relate() never reads two ZIP centres as near. If its check fails, the points stay as stored (as before) and it files ticket identity-zip-centre. publicPlace's callers (IdentityLedger, IdentityOwner) are unchanged and read the same boolean. MariaDB 10.11 with the test's own fresh bench: variants-db 99 passed, 0 failed with the zip, and the same on a second run; on live 97 passed, 2 failed, the new zipcentre and nozip cases. variants.php 90 passed, 0 failed on both. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5gv5bmxqRcsPX2tdmS), with main's claims: clean. map_check Go. The R33 side is the Privacy & 0066 Guard's gate. Not run: send.py --check (refused by the session hook).",
+   "ticket": 393,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "2176ded513a1e65359d3d2169a1f09294ec3c95a9c7199717c0ecc53cb4adac9",
+   "at": "2027-01-01T05:13:47Z"
   }
  ]
 }
