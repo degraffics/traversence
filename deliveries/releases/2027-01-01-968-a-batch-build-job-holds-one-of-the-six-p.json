@@ -1,0 +1,39 @@
+{
+    "id": 968,
+    "title": "A Batch build job holds one of the six places only until Batch confirms its call (sm-batch-no-place)",
+    "why": "Support #574 (sm-batch-no-place, ticket move 3550), carrying out the CTO's ruling (support move 3548): Jason's #399 cap of six (move 1398) counts session runs; a Batch build job holds no session while it waits at the Batch service (up to 24 hours), and its money is bounded by the AI cap (R36). #572 (release #965) let a build job hold a place for BUILD_PLACE_MIN (90 minutes) after its call. This cuts it to the moment until the Batch service confirms it has the call, its create response with a batch id (BatchRun::send returns '' only on a 200 with an id, and sendBuildJob then moves the task to Running). SupportRun::inFlight now counts a build job (call rel-st...) only while it is Queued on its call: claimed by claimCall and being sent, under inPlace's lock, so two starts never both take the last place. A confirmed build job of any age holds no place; BatchRun::finish still applies its answer when the batch ends (onBuildAnswer), and its cost was reserved when it was sent, so aiHeld is unchanged. An unconfirmed call's place ends when its send fails (sendBuildJob clears the call and runs buildFailed) or, if the send never came back (the process stopped between claimCall and Batch's answer), when lostBuilds' new lostSends step settles it BUILD_PLACE_MIN after its call. Before, nothing settled such a call: lostCalls reads only st- calls and lostBuilds only Running ones. The ledger decides: a batch the service took (ai_batches sent or done) goes on Running at Batch with no place, and any other goes to buildFailed (one re-send, then its question). RUN_CAP, the queue's order, session calls and the AI hold are unchanged. Live before (numbers only, runs kept, nothing deleted): 8 Running at 15:22 UTC (run 53158138170); confirmed build jobs at Batch held 2, 2 and 1 places at 15:25, 15:26 and 15:28 UTC (2994 and 2969, sent within 90 minutes; 2805, 2753, 2732 and 2725 past it; runs 53158439633, 53158640553, 53158836878; support move 3777). After: 0 outside submission. Undo: revert this release (inFlight counts confirmed build jobs for 90 minutes again, as #572).",
+    "proposals": "",
+    "zip": "sm-batch-no-place.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md": {
+            "sha": "cb45796bcbc1fd04e73b73945d3a043ea5ba10aa9e55edab84b77a914f9aae3c",
+            "size": 1983,
+            "live_was": "0c0087fbcb7c92a71dde3f1cbea5ca202ecc5ffab592745ce72473b164559165"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "b065f995519aafe2aca9a66180b1ac47536e7df774779bf446f8dd84660eebff",
+            "size": 337590,
+            "live_was": "c66af46a9079dabdc1fbec87bea2a284ff798e8951a6933c43f2d47d04e5c5d0"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T16:10:51+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-batch-no-place.zip: 2 files."
+        }
+    ]
+}
