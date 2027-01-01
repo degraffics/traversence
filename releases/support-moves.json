@@ -63647,6 +63647,28 @@
    "evidence": "Action plan written: handoffs/rolling-batch-plan.md (about 9.6k chars, under 12000), read from the live mirror (site/app): app/lib/SupportIntake.php, app/scripts/support_tick.php, app/lib/SupportQueue.php, app/lib/ControlLog.php, app/lib/GaugeTasks.php, app/data/support-intake-map.json, decisions/0184. It holds: the verbatim runApproved body; signatures of SupportQueue open/addTask/line/merge/ensure and ControlLog ensure/add; the support_tickets and control_gauge_tasks columns; the map's first_batch shape (rolling_ids does not exist yet, so the plan proposes it and rolling_cap); the rolling rule (rollingOpen counts non-Closed tickets); the four Done-when checks with setup. The build task should name handoffs/rolling-batch-plan.md so the packer inlines it. No site test run: this is a plan, and tools/support-step5-tests/rolling.php does not exist yet.",
    "actions": [],
    "session": "st-3568-270101204743"
+  },
+  {
+   "n": 4718,
+   "task": 3561,
+   "ticket": 454,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked the live mirror ($SITE_APP): SupportRun::wakeFollowers (line 1803) and onWork (line 1827) have no SupportQueue require; only line 542 loads it (class_exists guard), and GaugeTasks::supportClosed (1796) loads only SupportRun.php. So the bug is real and the fix is a one-line guard in each method. test_support_run_loads_queue.php PASSes today (covers fromGit only); test_support_closed_loads_queue.php does not exist. Tasks #2748 and #3368 each failed at the Batch whole-file lane because the live files were not supplied; a third run of the same packet cannot succeed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, CEO: the Batch whole-file lane is not re-run for this fix (failed at #2748 and #3368, cause: live SupportRun.php not in its packet). It is a machinery fix, the one work R0/0184 s8 lets a session do off the site: a session with the live files adds `if (!class_exists(\"SupportQueue\")) require_once __DIR__ . \"/SupportQueue.php\";` at the top of SupportRun::wakeFollowers and of the closed branch of SupportRun::onWork, adds tools/support-tests/test_support_closed_loads_queue.php (closes a Work ticket with only GaugeTasks loaded), runs it and test_support_run_loads_queue.php, and ships with send.py. Separately the release-job packet (tools/batch/release_job.py) must include the live text of every file a task changes; that is a second machinery fix, ticketed by the session manager. Nothing here goes to Jason.",
+     "cite": "decisions/0184-the-support-queue.md s8; CLAUDE.md R0; tasks #2064, #2748, #3368; app/lib/SupportRun.php lines 542, 1803, 1827"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix with the live files: add the class_exists/require_once SupportQueue.php guard to SupportRun::wakeFollowers and SupportRun::onWork (closed), add tools/support-tests/test_support_closed_loads_queue.php, run it and test_support_run_loads_queue.php (PASS), send with send.py; then ticket the release_job.py packet gap (live text of changed files) for the session manager (#2056).",
+     "action": "build",
+     "agent": "Session Manager"
+    }
+   ],
+   "session": "st-3561-270101204859"
   }
  ]
 }
