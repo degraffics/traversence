@@ -90,9 +90,10 @@ jobs:
         env:
           EXEC_FILE: ${{ steps.plan.outputs.execution_file }}
           GH_TOKEN: ${{ github.token }}
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}   # through env, never pasted into the script (#2067; sm-workflow-env-inject)
         run: |
           python3 tools/pm-run/triage.py plan-out "$EXEC_FILE" --run "${{ github.run_id }}" --step support-task --commit | tee pool.txt
-          if [ "${{ steps.plan.outcome }}" = failure ] && ! grep -q '^out=1' pool.txt; then echo "::error::The task call failed for another reason than the plan's limit."; exit 1; fi
+          if [ "$PLAN_OUTCOME" = failure ] && ! grep -q '^out=1' pool.txt; then echo "::error::The task call failed for another reason than the plan's limit."; exit 1; fi
       - name: A failed call with no execution file is a failure
         if: steps.plan.outcome == 'failure' && steps.plan.outputs.execution_file == ''
         run: |

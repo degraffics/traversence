@@ -33556,6 +33556,104 @@
    "verdict": "go",
    "sha": "dcc3becb7063ef9566e1ac4ba6d39a8bd7426039",
    "at": "2027-01-01T06:06:18Z"
+  },
+  {
+   "n": 2539,
+   "event": "record",
+   "kind": "decision",
+   "note": "PR #3128 merged at the reviewed head dcc3becb (R&Q Go 2538). R&Q's advisory: test_workflow_env_2067 also passed on main, so it isn't a real guard. Make it fail on any ${{ }} inside a run: script unless the value is on an allowlist (github.run_id, the numeric matrix and the like). This is added to sm-main-tests-2's builder.",
+   "role": "pm",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "PR #3128 merged at the reviewed head dcc3becb (R&Q Go 2538). R&Q's advisory: test_workflow_env_2067 also passed on main, so it isn't a real guard. Make it fail on any ${{ }} inside a run: script unless the value is on an allowlist (github.run_id, the numeric matrix and the like). This is added to sm-main-tests-2's builder.",
+   "key": "sm-workflow-env-inject",
+   "at": "2027-01-01T06:06:53Z"
+  },
+  {
+   "n": 2540,
+   "task": 1801,
+   "ticket": 187,
+   "event": "started",
+   "call": "st-1801-270101060440",
+   "run": "53098199279",
+   "evidence": "Actions run 53098199279 started (call st-1801-270101060440)",
+   "session": "st-1801-270101060440"
+  },
+  {
+   "n": 2541,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder (CTO) starts: sandbox for release-send's named tests (own PID/net/mount namespaces, process group killed, no egress, only the test DB relayed, mirror hidden), with workflow tests.",
+   "role": "CTO",
+   "session": "session_01CXLi5hv96mH8XnymowEPZs",
+   "links": [],
+   "evidence": "Builder (CTO) starts: sandbox for release-send's named tests (own PID/net/mount namespaces, process group killed, no egress, only the test DB relayed, mirror hidden), with workflow tests.",
+   "key": "sm-release-test-sandbox",
+   "at": "2027-01-01T06:07:47Z"
+  },
+  {
+   "n": 2542,
+   "task": 1801,
+   "ticket": 187,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #777's two lines are ADR check Go (already set, faq.md) and duplicate check No-go (five possible duplicates, -00106/108/129/131/133). I could not open those five tickets' bodies here (only their numbers are in releases/support-numbers.json), so I can't confirm they are the same job and won't close this as a duplicate on a guess. Task #778 already found the cause: job rel-st764-261225145406 (batch msgbatch_016knby3xbUZvUgxxmvTM8cM) answered with the allowed one-line CANNOT, not FILE/RELEASE blocks, because tools/release-gate-tests/test_markdelivery_migration.php (needs a require_once DocsRepo.php at line 14) was not in its file list. That is a job-input gap, not a site failure. Choice: Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job input gap: the release job was not given tools/release-gate-tests/test_markdelivery_migration.php, so it answered CANNOT (no FILE/RELEASE blocks). Fix: re-request with that file in --files, or make the one-line test repair (add require_once DocsRepo.php to its strip list, line 14) in a session. Possible duplicates -00106/108/129/131/133 to be merged from Related tickets once confirmed."
+    }
+   ],
+   "session": "st-1801-270101060440"
+  },
+  {
+   "n": 2543,
+   "task": 2148,
+   "ticket": 183,
+   "event": "started",
+   "call": "st-2148-270101060612",
+   "run": "53098362579",
+   "evidence": "Actions run 53098362579 started (call st-2148-270101060612)",
+   "session": "st-2148-270101060612"
+  },
+  {
+   "n": 2544,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder started on two failing main tests: test_support_verify_ticket (Go vs Unread) and test_session_hooks (switched_root NameError).",
+   "role": "builder",
+   "session": "session_01CXLi5hnv2MhsnCK5Q6XKCK",
+   "links": [],
+   "evidence": "Builder started on two failing main tests: test_support_verify_ticket (Go vs Unread) and test_session_hooks (switched_root NameError).",
+   "key": "sm-main-tests-2",
+   "context_k": 50,
+   "at": "2027-01-01T06:08:24Z"
+  },
+  {
+   "n": 2545,
+   "task": 2148,
+   "ticket": 183,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change; confirmed tools/release-gate-tests/test_markdelivery_migration.php exists in repo). Change: re-request the job with python3 tools/batch/release_job.py --ticket 2266 --id rel-st754-261225145106 --prompt '<repair test_markdelivery_migration.php against live ReleaseWatch::markDelivery>' --files tools/release-gate-tests/test_markdelivery_migration.php <live app/lib/ReleaseWatch.php> >> jobs.jsonl, then submit via batch.py (ticket named, --max-usd). Files touched: none in site code; tools/batch/release_job.py and ReleaseJob.php unchanged (CANNOT is by design; optional hardening to report CANNOT as needs-more-sources is out of scope, R5). Tests proving it: the new answer holds FILE/RELEASE blocks (no 'no FILE or RELEASE blocks' failure), and php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" prints ok. Done-when unchanged.",
+   "actions": [],
+   "session": "st-2148-270101060612"
+  },
+  {
+   "n": 2546,
+   "event": "record",
+   "kind": "result",
+   "note": "PR #3129 (head 7f6d35d7ffaf41e3b0d7e211383e12c7cdba2874). (1) test_support_verify_ticket and test_donewhen_whole were stale: their fakes served an unsealed artifact that verifier_read correctly refuses (sm-liveread-artifact); they now seal it with a test key, no assertions changed, 19/19 and 9 passed plus 1 skipped. (2) test_session_hooks had its unittest main block mid-file, so a script run defined only 38 tests and two raised NameError on switched_root; the block now ends the file, 43/43 as a script and under pytest.",
+   "role": "builder",
+   "session": "session_01CXLi5hnv2MhsnCK5Q6XKCK",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3129"
+   ],
+   "evidence": "PR #3129 (head 7f6d35d7ffaf41e3b0d7e211383e12c7cdba2874). (1) test_support_verify_ticket and test_donewhen_whole were stale: their fakes served an unsealed artifact that verifier_read correctly refuses (sm-liveread-artifact); they now seal it with a test key, no assertions changed, 19/19 and 9 passed plus 1 skipped. (2) test_session_hooks had its unittest main block mid-file, so a script run defined only 38 tests and two raised NameError on switched_root; the block now ends the file, 43/43 as a script and under pytest.",
+   "key": "sm-main-tests-2",
+   "context_k": 60,
+   "at": "2027-01-01T06:09:08Z"
   }
  ]
 }

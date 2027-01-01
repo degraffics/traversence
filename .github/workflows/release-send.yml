@@ -102,7 +102,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 0, persist-credentials: false }
       - name: The PR's head, as data (its handover and its tests)
-        run: git fetch -q "https://github.com/${{ github.repository }}" "+refs/pull/${{ needs.pick.outputs.pr }}/head:refs/remotes/origin/pr-${{ needs.pick.outputs.pr }}"
+        env:   # pick's output through env, never pasted into the script (#2067; sm-workflow-env-inject)
+          PR: ${{ needs.pick.outputs.pr }}
+        run: git fetch -q "https://github.com/${{ github.repository }}" "+refs/pull/$PR/head:refs/remotes/origin/pr-$PR"
       - uses: actions/download-artifact@v4
         with: { name: handover, path: ho }
       - name: The live mirror and the test database (the one setup)
@@ -142,7 +144,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 0 }
       - name: The PR's head
-        run: git fetch -q origin "+refs/pull/${{ needs.pick.outputs.pr }}/head:refs/remotes/origin/pr-${{ needs.pick.outputs.pr }}"
+        env:   # pick's output through env, never pasted into the script (#2067; sm-workflow-env-inject)
+          PR: ${{ needs.pick.outputs.pr }}
+        run: git fetch -q origin "+refs/pull/$PR/head:refs/remotes/origin/pr-$PR"
       - uses: actions/download-artifact@v4   # the handover's facts as pick read them (never the send job's copy)
         with: { name: handover, path: ho }
       - uses: actions/download-artifact@v4

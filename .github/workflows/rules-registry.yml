@@ -16,6 +16,8 @@ jobs:
         with:
           fetch-depth: 0
       - name: The registry and the files this PR changes
-        run: python3 tools/page-audit/rules_drift.py --base origin/${{ github.base_ref }}
+        env:   # the PR's base through env, never pasted into the script (#2067; sm-workflow-env-inject)
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tools/page-audit/rules_drift.py --base "origin/$BASE_REF"
       - name: The registry's tests
         run: pip install pytest -q && python3 -m pytest -q tools/rules-tests

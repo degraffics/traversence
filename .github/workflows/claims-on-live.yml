@@ -27,6 +27,9 @@ jobs:
         with:
           fetch-depth: 50
       - name: Return the claims of the releases this push marks Live
+        env:   # event values through env, never pasted into the script (#2067; sm-workflow-env-inject)
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
           git config user.name "claims-on-live"; git config user.email "claims-on-live@users.noreply.github.com"
-          python3 tools/page-audit/checkout.py release-live --push "${{ github.event.before }}" "${{ github.sha }}"
+          python3 tools/page-audit/checkout.py release-live --push "$BEFORE" "$AFTER"
