@@ -400,6 +400,17 @@ class EvalTrapAliasAndFalseRefusals(unittest.TestCase):
         for cmd in ('eval echo hi', 'eval "echo $X"', "trap 'rm -f \"$tmp\"' EXIT", 'trap - EXIT', 'trap -p', "trap '' INT", 'alias ll="ls -l"', 'alias', 'eval true'):
             self.assertEqual(pre(cmd)[0], 0, cmd)
 
+    def test_an_alias_is_a_prefix_so_one_that_runs_a_push_api_network_shell_or_prefix_command_is_refused(self):
+        # R&Q move 3223: `alias p="git push"` then `p origin main` is a push the line's words don't show
+        for cmd in ('shopt -s expand_aliases; alias p="git push"\np origin main', 'shopt -s expand_aliases\nalias p="curl -X POST"\np https://traversence.com/api/x',
+                    'alias g=git', "alias g='git '", 'alias t="timeout 5"', 'alias s=sudo', 'alias b=bash', "alias e='eval'", 'alias x="echo; gh api"',
+                    "alias d='$CMD'", 'alias ok=ls g=git', 'builtin alias g=git', "alias src='source'"):
+            code, msg = pre(cmd)
+            self.assertEqual(code, 2, cmd); self.assertIn('(sm-hook-eval-ceiling)', msg)
+        self.assertIn('the alias `git push` runs `git`', pre('alias p="git push"')[1])
+        for cmd in ('alias ll="ls -l"', "alias gs='grep -n'", 'alias', 'alias ll'):
+            self.assertEqual(pre(cmd), (0, ''), cmd)
+
     def test_a_case_arm_s_pattern_is_not_a_command(self):
         # move 2700 (R&Q, move 2696): `website/*)` was read as a command run by its path
         for cmd in ('for f in a b; do case $f in app/*) echo a;; website/*) echo w;; esac; done', 'case $f in\n  app/*)\n    echo a\n    ;;\n  website/*|trvgo/*) echo w ;;\nesac',

@@ -485,6 +485,21 @@ def dynamic_problem(tk):
     return ''
 
 
+def alias_problem(tk):
+    """sm-hook-eval-ceiling (R&Q move 3223): an alias is a prefix: `alias p="git push"` then `p origin main` pushes with words the hook reads as
+    another command's. An alias whose value runs a push, API, network, shell or prefix command (or one named by $) is refused."""
+    if not tk or os.path.basename(tk[0]) != 'alias':
+        return ''
+    refused = ADDED_REFUSED + SCRIPT_SHELLS + ('eval', 'trap', 'alias', 'builtin', 'find') + tuple(PREFIX_OPTS)
+    for v in eval_strings(tk):
+        for seg in segments(v):
+            for t, _a, _w in commands(seg):
+                name = os.path.basename(t[0])
+                if name in refused or '$' in t[0] or '`' in t[0]:
+                    return 'the alias `%s` runs `%s`, and the words it is used with are added to it only when it runs' % (v[:60], name)
+    return ''
+
+
 def added_args(tk):
     """sm-hook-prefix-gap: True when tk's command gets arguments the hook can't see: xargs appends stdin's words, find -exec puts in {}."""
     if not tk:
@@ -783,6 +798,10 @@ def check(command, c, rp, where, env, rel, depth=0, via='', dyn=False):
             if dp:
                 return 2, ('Refused by the session-alignment hook (sm-hook-eval-ceiling): in `%s`, %s, so what it pushes, writes or runs cannot be checked. '
                            'Next: write the command out in full without eval, trap or alias, or with its words fixed; owner this session, now.' % (via or shown, dp))
+            ap = alias_problem(tk)
+            if ap:
+                return 2, ('Refused by the session-alignment hook (sm-hook-eval-ceiling): in `%s`, %s, so what it pushes, writes or runs cannot be checked. '
+                           'Next: write the command out in full where it is used, not as an alias; owner this session, now.' % (via or shown, ap))
             sub = shell_string(tk)
             if sub is not None and not (n == 0 and split_reads(seg)):
                 code, msg = check(sub, c, rp, where, env, rel, depth, via or seg[:60], dyn)   # `timeout 5 bash -c "…"`, `bash -ec "…"`
