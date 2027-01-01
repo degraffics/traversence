@@ -1,0 +1,228 @@
+{
+ "ticket": 407,
+ "release": "sq-settle-407b",
+ "checked_against": "degraffics/traverse-3way-sync main e5a6a10 (Sync: 2027-01-01 01:09 UTC; the six libraries are byte-equal to fafb766's and dfd663a's, where the suites ran), with release 1 (sq-settle-407, #939) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:one"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:close"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:workDone"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:settleWork"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:workCandidates"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:backlog"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:workClosed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:workReopened"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:apply"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:onWork"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/TaskCall.php:reopenSweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Corrections.php:reopenIfReturned"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QueueReview.php:unconsolidate"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QueueReview.php:unretire"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_ticket_links",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_settle_backup",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "control_gauge_tasks",
+   "access": "read",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration and no new column or table: support_settle_backup is release 1's (ensureBackup, CREATE TABLE IF NOT EXISTS, in staging-tables OWN); rule 4 writes each ticket's row and tasks there before it changes them (rule 'work', 'work-wait', 'backlog'), its catch-up cursor (run 'work', release 1's cursor()) and the one-time sweep's marker row (run sq-settle-407b-backlog). Tickets move only through the status engine (SupportQueue::apply: closed_work, pend, settle_undone, action_done), each in release 1's close(): one transaction with the tasks locked and re-read (none busy, BUSY_SQL) and the Undo line (support_thread.undo_data); open tasks are withdrawn in that transaction and kept in the Undo data. control_gauge_tasks is only read. Nothing is deleted.",
+ "reuse": [
+  "app/lib/SupportSettle.php:close",
+  "app/lib/SupportSettle.php:stillFree",
+  "app/lib/SupportSettle.php:undoLineIn",
+  "app/lib/SupportSettle.php:cursor",
+  "app/lib/SupportSettle.php:ensureBackup",
+  "app/lib/SupportSettle.php:BUSY_SQL",
+  "app/lib/SupportSettle.php:failed",
+  "app/lib/SupportQueue.php:apply",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:after",
+  "app/lib/SupportQueue.php:resumeWaiters",
+  "app/lib/SupportRun.php:wakeFollowers"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportSettle.php:workDone",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "closed_work",
+     "Closed: Work done",
+     "Imported from Work-queue ticket",
+     "fromWorkQueue",
+     "onWork"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "decisions/0184-the-support-queue.md:198 the §5 note of 2026-12-31 (Tier IV, move 1699): the rule and its seven conditions",
+     "app/lib/SupportIntake.php:210 the work_queue door's import line ('Imported from ' . label . ' as received')",
+     "app/lib/SupportIntake.php:476 fromWorkQueue: the door's own import of a Work ticket",
+     "app/lib/SupportRun.php:1263 onWork: linkWork tickets follow their Work ticket; imports had no exit (extended: settle first)"
+    ],
+    "none": "closed_work and Closed: Work done: nothing in decisions/, tools/ or .github/ besides the 0184 note, nothing on the live mirror"
+   }
+  },
+  {
+   "ref": "app/lib/SupportQueue.php:CODE_ONLY",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "closed_work",
+     "CODE_ONLY"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportQueue.php:76 CODE_ONLY (release 1: closed_cleared, settle_undone): extended in place with closed_work"
+    ]
+   }
+  },
+  {
+   "ref": "app/ui/faq/180-work-queue/0175-support-closed-work-done.md",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "Closed: Work done",
+     "Work done",
+     "settled by code"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/ui/faq/180-work-queue/0170-support-settled-by-code.md:1 release 1's entry (rules 1 to 3); this one answers rule 4's close, no entry on it yet"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Diagnosing count on the list's top row and a closed import's thread",
+   "expected": "within an hour of Live, Diagnosing is lower by the Work-queue imports whose Work ticket was cleared or withdrawn; each reads Closed: Work done (Work #N: <done_how>) with an Undo on its Settled by code line",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the Diagnosing count on the list's top row and a closed import's thread",
+   "expected": "within an hour of Live, Diagnosing is lower by the Work-queue imports whose Work ticket was cleared or withdrawn; each reads Closed: Work done (Work #N: <done_how>) with an Undo on its Settled by code line",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
