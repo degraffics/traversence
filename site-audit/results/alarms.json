@@ -1,17 +1,6 @@
 {
- "at": "2026-12-31T10:55:40.814Z",
+ "at": "2027-01-01T10:54:09.667Z",
  "open": [
-  {
-   "key": "ops:cap:anthropic",
-   "level": "trip",
-   "process": "svc:anthropic",
-   "title": "Anthropic (Claude) is out of budget",
-   "reading": "100%",
-   "means": "Claude (AI): $40.01 of $40.00 (100%). Work that needs it waits until the cap is raised or the month turns.",
-   "since": "2026-12-11T03:00:04+00:00",
-   "tripped": "2026-12-18T07:15:02+00:00",
-   "stopped": "Its automatic calls (out of budget)"
-  },
   {
    "key": "job:staging_night_tick",
    "level": "trip",
@@ -40,32 +29,10 @@
    "process": "wk:w0-indexer",
    "title": "W0 Indexer has gone quiet",
    "reading": "last check-in Dec 17 22:41 UTC",
-   "means": "It hasn't checked in for 19453 minutes while it's switched on: no addresses are being logged.",
+   "means": "It hasn't checked in for 20888 minutes while it's switched on: no addresses are being logged.",
    "since": "2026-12-17T23:15:48+00:00",
    "tripped": "2026-12-18T00:30:47+00:00",
    "stopped": "W0 (its tasks wait with it)"
-  },
-  {
-   "key": "pf:site:sched",
-   "level": "trip",
-   "process": "site:sched",
-   "title": "The scheduler: every automatic job is set up in cPanel: 54 of 61 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_ti",
-   "reading": "54 of 61 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_tick, earned_storage_tick, guide_ondemand_tick, journeys_tick, landmark_photos_tick, like_watch_tick, guest_tick,",
-   "means": "Part of the site itself isn't ready; what depends on it waits.",
-   "since": "2026-12-13T09:15:21+00:00",
-   "tripped": "2026-12-13T09:15:21+00:00",
-   "stopped": ""
-  },
-  {
-   "key": "pf:nd:nonprofits",
-   "level": "trip",
-   "process": "wf:W1",
-   "title": "Nonprofits (W1): No source works, so the last load is kept.",
-   "reading": "No source works, so the last load is kept. 1. Ours (our IRS copy): about 42,041 rows, newest 62 days old (stale: over 45 days); 2. IRS (exempt organizations): not ready.",
-   "means": "Nothing gives \"Nonprofits\", so the last load is kept.",
-   "since": "2026-12-15T10:45:42+00:00",
-   "tripped": "2026-12-31T09:50:04+00:00",
-   "stopped": "irs_bulk (W1)"
   },
   {
    "key": "pf:rw:beat",
@@ -87,6 +54,17 @@
    "means": "Nothing gives \"Read pages\", so waits; nothing lost.",
    "since": "2026-12-18T10:00:41+00:00",
    "tripped": "2026-12-18T11:00:04+00:00",
+   "stopped": ""
+  },
+  {
+   "key": "pf:site:sched",
+   "level": "trip",
+   "process": "site:sched",
+   "title": "The scheduler: every automatic job is set up in cPanel: 54 of 62 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_ti",
+   "reading": "54 of 62 automatic jobs have no cron line: control_tick, batch_tick, founder_mail_tick, queue_drain_tick, team_tick, team_audit_tick, moments_tick, earned_storage_tick, guide_ondemand_tick, journeys_tick, landmark_photos_tick, like_watch_tick, guest_tick,",
+   "means": "Part of the site itself isn't ready; what depends on it waits.",
+   "since": "2026-12-13T09:15:21+00:00",
+   "tripped": "2026-12-13T09:15:21+00:00",
    "stopped": ""
   },
   {
@@ -112,61 +90,6 @@
    "stopped": "W1 (its tasks wait with it)"
   },
   {
-   "key": "ops:cap:google",
-   "level": "warning",
-   "process": "svc:google",
-   "title": "Google Cloud at 87%: 875 of 1,000 checks",
-   "reading": "87%",
-   "means": "Google Places check: 875 of 1,000 checks (87%).",
-   "since": "2026-12-18T11:46:14+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "job:team_tick",
-   "level": "warning",
-   "process": "job:team_tick",
-   "title": "The Team's runner (job) failed",
-   "reading": "Stopped: ran past its 45 s limit, stopped by the dispatcher",
-   "means": "Its last run ended with a problem (1 in a row); what it does waits until it runs well again.",
-   "since": "2026-12-31T10:55:03+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/refresh:count",
-   "level": "warning",
-   "process": "wf:W2",
-   "title": "/api/crawl/refresh: received 25, accounted for 1",
-   "reading": "received 25, counted 1",
-   "means": "Its numbers can't be trusted until this is fixed: 24 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-31T10:25:39+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "scheduler_call_pace",
-   "level": "warning",
-   "process": "job:scheduler_call",
-   "title": "The one scheduler call had drifted from every minute",
-   "reading": "",
-   "means": "Its cron line was */22 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
-   "since": "2026-12-18T19:26:42+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "ep:crawl/landmarks:count",
-   "level": "warning",
-   "process": "wf:W9",
-   "title": "/api/crawl/landmarks: received 436, accounted for 413",
-   "reading": "received 436, counted 413",
-   "means": "Its numbers can't be trusted until this is fixed: 23 record(s) it received weren't stored, updated, sent to Review or refused.",
-   "since": "2026-12-01T09:47:12+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "w3:offregion",
    "level": "warning",
    "process": "wf:W3",
@@ -178,6 +101,17 @@
    "stopped": ""
   },
   {
+   "key": "scheduler_call_pace",
+   "level": "warning",
+   "process": "job:scheduler_call",
+   "title": "The one scheduler call had drifted from every minute",
+   "reading": "",
+   "means": "Its cron line was */16 * * * * (cron), so the fast jobs ran at that pace until it was put back.",
+   "since": "2026-12-18T19:26:42+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "ep:crawl/places:count",
    "level": "warning",
    "process": "wf:W2",
@@ -185,6 +119,17 @@
    "reading": "received 1, counted 0",
    "means": "Its numbers can't be trusted until this is fixed: 1 record(s) it received weren't stored, updated, sent to Review or refused.",
    "since": "2026-11-23T00:40:17+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 3247 (task #2675)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20270101-00027",
+   "means": "support move 3247 (task #2675): refused: task #2675 not done: Refused (agent, st-2675-270101095508): task_done: TRV-20270101-00027 is closed.",
+   "since": "2027-01-01T09:58:20+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -211,32 +156,10 @@
    "stopped": ""
   },
   {
-   "key": "pf:so:anthropic-anthropic-clau-a33d599c",
-   "level": "warning",
-   "process": "so:anthropic-anthropic-clau-a33d599c",
-   "title": "Anthropic (Claude) (W1, W3, W4, W5, W6, W8, W9, W10): Out of budget: Claude (AI) is at its cap: until January 1..",
-   "reading": "Out of budget: Claude (AI) is at its cap: until January 1.. It holds only what it's for (anthropic); the rest can start.",
-   "means": "Its check didn't pass; what depends on it waits.",
-   "since": "2026-12-18T10:00:59+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
-   "key": "pf:svc:irs",
-   "level": "warning",
-   "process": "svc:irs",
-   "title": "IRS (exempt organizations): This line stopped the pre-flight run twice (its test ran past its time, or the server ended it), so the run passed over it to test the rest.",
-   "reading": "This line stopped the pre-flight run twice (its test ran past its time, or the server ended it), so the run passed over it to test the rest. Test it on its own to see what it says.",
-   "means": "What needs this company waits; everything else runs.",
-   "since": "2026-12-31T09:30:51+00:00",
-   "tripped": null,
-   "stopped": ""
-  },
-  {
    "key": "dispatch:staging_night_tick",
    "level": "warning",
    "process": "job:staging_night_tick",
-   "title": "Staging: the nightly full pass set aside by the scheduler (19 failures in a row)",
+   "title": "Staging: the nightly full pass set aside by the scheduler (20 failures in a row)",
    "reading": "crash",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: its process ended with code -1.",
    "since": "2026-12-14T09:38:01+00:00",
@@ -244,13 +167,35 @@
    "stopped": ""
   },
   {
+   "key": "pf:svc:loc",
+   "level": "warning",
+   "process": "svc:loc",
+   "title": "Library of Congress isn't answering",
+   "reading": "No answer: Operation timed out after 15004 milliseconds with 0 bytes received.",
+   "means": "What needs this company waits; everything else runs.",
+   "since": "2027-01-01T09:30:48+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "pf:site:jobs",
    "level": "warning",
    "process": "site:jobs",
-   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The Work queue's drain (4), The Team's runner (10), Pre-flight (2).",
-   "reading": "Stopped in the last day: The Work queue's drain (4), The Team's runner (10), Pre-flight (2).",
+   "title": "Scheduled jobs: none stopped in the last day: Stopped in the last day: The System Control Board's watch (1), The batches' look (1), The Work queue's drain (4), The Team's runner (4), Guides on demand ",
+   "reading": "Stopped in the last day: The System Control Board's watch (1), The batches' look (1), The Work queue's drain (4), The Team's runner (4), Guides on demand (9), Pre-flight (2).",
    "means": "Part of the site itself isn't ready; what depends on it waits.",
    "since": "2026-12-13T09:15:22+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2883 (task #2388)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261231-00007",
+   "means": "support move 2883 (task #2388): refused: task #2388 (a Diagnostic's decide task) answers with one typed action: closed_duplicate names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T08:11:31+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -258,7 +203,7 @@
    "key": "dispatch:staging_push_tick",
    "level": "warning",
    "process": "job:staging_push_tick",
-   "title": "Staging: live's changes pushed set aside by the scheduler (73 overruns in a row)",
+   "title": "Staging: live's changes pushed set aside by the scheduler (77 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-14T10:00:02+00:00",
@@ -266,13 +211,123 @@
    "stopped": ""
   },
   {
+   "key": "support:move:support move 2724 (task #2340)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261228-00004",
+   "means": "support move 2724 (task #2340): refused: task #2340 (a Diagnostic's decide task) answers with one typed action: a move with one of closed_duplicate, closed_set, cause_found, escalate, or no action to run the Diagnostic again once",
+   "since": "2027-01-01T07:18:25+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2644 (task #1878)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261226-00093",
+   "means": "support move 2644 (task #1878): refused: task #1878 (a Diagnostic's decide task) answers with one typed action: closed_duplicate names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T06:47:29+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2576 (task #1873)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261226-00003",
+   "means": "support move 2576 (task #1873): refused: task #1873 (a Diagnostic's decide task) answers with one typed action: closed_duplicate names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T06:23:08+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2525 (task #1800)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261225-00133",
+   "means": "support move 2525 (task #1800): refused: task #1800 (a Diagnostic's decide task) answers with one typed action: one action at most (it sent 2)",
+   "since": "2027-01-01T06:02:54+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
    "key": "dispatch:queue_drain_tick",
    "level": "warning",
    "process": "job:queue_drain_tick",
-   "title": "The Work queue's drain set aside by the scheduler (59 overruns in a row)",
+   "title": "The Work queue's drain set aside by the scheduler (63 overruns in a row)",
    "reading": "overrun",
    "means": "The dispatcher tries it again in 360 minutes, the wait doubling to 6 hours while it keeps failing. Last: ran past its 45 s limit, stopped by the dispatcher.",
    "since": "2026-12-17T23:00:02+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2393 (task #1867)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261230-00029",
+   "means": "support move 2393 (task #1867): refused: task #1867 (a Diagnostic's decide task) answers with one typed action: closed_set names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T05:13:27+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2327 (task #1950)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261230-00041",
+   "means": "support move 2327 (task #1950): refused: task #1950 (a Diagnostic's decide task) answers with one typed action: one action at most (it sent 2)",
+   "since": "2027-01-01T04:22:36+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2303 (task #1946)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261230-00037",
+   "means": "support move 2303 (task #1946): refused: task #1946 (a Diagnostic's decide task) answers with one typed action: closed_set names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T04:08:21+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2239 (task #1867)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261230-00029",
+   "means": "support move 2239 (task #1867): refused: task #1867 (a Diagnostic's decide task) answers with one typed action: closed_set names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T03:37:52+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "support:move:support move 2233 (task #1797)",
+   "level": "warning",
+   "process": "support queue",
+   "title": "A support move was not applied",
+   "reading": "TRV-20261225-00108",
+   "means": "support move 2233 (task #1797): refused: task #1797 (a Diagnostic's decide task) answers with one typed action: closed_duplicate names its cite (the ticket it duplicates, or the decision that already sets it)",
+   "since": "2027-01-01T03:36:28+00:00",
+   "tripped": null,
+   "stopped": ""
+  },
+  {
+   "key": "ep:crawl/landmarks:count",
+   "level": "warning",
+   "process": "wf:W9",
+   "title": "/api/crawl/landmarks: received 436, accounted for 413",
+   "reading": "received 436, counted 413",
+   "means": "Its numbers can't be trusted until this is fixed: 23 record(s) it received weren't stored, updated, sent to Review or refused.",
+   "since": "2026-12-01T09:47:12+00:00",
    "tripped": null,
    "stopped": ""
   },
@@ -476,20 +531,20 @@
   }
  ],
  "summary": [
-  "The whole system, the last 24 hours: uptime 92.9%.",
-  "1 trip raised; 71 alarms open now.",
+  "The whole system, the last 24 hours: uptime 93.6%.",
+  "1 trip raised; 77 alarms open now.",
   "Records: 0 in, 0 stored, 0 refused.",
-  "Nearest a cap: Claude (AI) at 100%."
+  "Nearest a cap: Claude (AI) at 2%."
  ],
  "releases_looked": [
   {
    "who": "the 10-minute job",
-   "at": "2026-12-31T10:50:02+00:00",
+   "at": "2027-01-01T10:50:02+00:00",
    "found": 0
   },
   {
    "who": "the ping from git",
-   "at": "2026-12-31T05:21:39+00:00",
+   "at": "2027-01-01T10:48:29+00:00",
    "found": 0
   },
   {
