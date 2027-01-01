@@ -65245,6 +65245,21 @@
    "verdict": "nogo",
    "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
    "at": "2027-01-01T21:23:37Z"
+  },
+  {
+   "n": 4813,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. sha 04472030 verified. Diff vs live mirror b7c1b7f (Sync 18:48 UTC; SupportRun.php sha 074f5d18 = #972 live): only alertMove (no SupportIntake::receive, one open support:move alarm per ticket, owner's question line) + new foldAlertTickets + its one call after the moves loop in fromGit; 3 lines removed, all replaced; FAQ 0188 new; no drops, #972 base intact. PHP 8.0 syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 10/17 FAIL on live, 17/17 with the zip. Unchanged live vs fix: related.php 35/0, queue_turn 62/0, system_ticket_key 31/0, task_states 33/0, next_step, no_session_verify, verify_by_code_paths all pass; support-create 76/4, r4a, r4b, task_contract 28/3, session_door, test_site_share fail the same names on live and fix (pre-existing). Fold: safe twice (merged_into IS NULL and status<>Closed filter; merge returns early if already merged), bounded (LIMIT 200 per ping), no self-merge (seen-set plus merge() throws on old==new, caught), chain cycle stops via seen-set and skips. Merge only, no deletes, Undo via unmerge, data_reason present. Note (not blocking): an Alert ticket whose chain parent sits beyond the 200-row window merges into that Alert, which merge() then refuses to fold on later pings (has tickets merged into it); only if more than 200 are open.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5k89E1KJnfHK5qKh2w",
+   "links": [],
+   "evidence": "Gate build: Go. sha 04472030 verified. Diff vs live mirror b7c1b7f (Sync 18:48 UTC; SupportRun.php sha 074f5d18 = #972 live): only alertMove (no SupportIntake::receive, one open support:move alarm per ticket, owner's question line) + new foldAlertTickets + its one call after the moves loop in fromGit; 3 lines removed, all replaced; FAQ 0188 new; no drops, #972 base intact. PHP 8.0 syntax, php -l clean. MariaDB: test_move_fail_no_ticket.php 10/17 FAIL on live, 17/17 with the zip. Unchanged live vs fix: related.php 35/0, queue_turn 62/0, system_ticket_key 31/0, task_states 33/0, next_step, no_session_verify, verify_by_code_paths all pass; support-create 76/4, r4a, r4b, task_contract 28/3, session_door, test_site_share fail the same names on live and fix (pre-existing). Fold: safe twice (merged_into IS NULL and status<>Closed filter; merge returns early if already merged), bounded (LIMIT 200 per ping), no self-merge (seen-set plus merge() throws on old==new, caught), chain cycle stops via seen-set and skips. Merge only, no deletes, Undo via unmerge, data_reason present. Note (not blocking): an Alert ticket whose chain parent sits beyond the 200-row window merges into that Alert, which merge() then refuses to fold on later pings (has tickets merged into it); only if more than 200 are open.",
+   "ticket": 644,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
+   "at": "2027-01-01T21:24:14Z"
   }
  ]
 }
