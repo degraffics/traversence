@@ -28348,6 +28348,32 @@
     }
    ],
    "session": "st-1767-270101030605"
+  },
+  {
+   "n": 2133,
+   "task": 1770,
+   "ticket": 354,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 24-line thread, 3 earlier results, ADR 0164 (R4: code never merges or edits a person's words). The merge of town #182 into #111 is done and nothing waits on it; the two place_guides rows (town:93 kept, town:172 folded, words unchanged) are by design 'one town, many guides'. The duplicate check's 00029-00033 are other merged towns' guide pairs, separate records, not duplicates of this one.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Keep the merge (no Undo of run 1). Both guides stay as they are; code does not merge or edit them. An Editor compares town:93 and town:172 at /admin/explore/place_guides and keeps what is worth keeping by hand. Tickets 00029-00033 are separate guide pairs and are not duplicates of this one.",
+     "cite": "decisions/0164 R4 (never overwrite a person's words); Tier III decided by the CEO"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An Editor has compared the Albuquerque guides (town:93 and town:172) at /admin/explore/place_guides and kept what is worth keeping by hand, or recorded that both stay.",
+     "cite": "decisions/0164 R4"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III): the merge stands, no Undo. Both guides stay untouched until an Editor compares them by hand at https://traversence.com/admin/explore/place_guides; code never merges a person's words (0164 R4). Tickets 00029-00033 are other towns' guide pairs, not duplicates of this one."
+    }
+   ],
+   "session": "st-1770-270101030717"
   }
  ]
 }
