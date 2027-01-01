@@ -47429,6 +47429,19 @@
    "evidence": "~13:47 UTC queue, from the Founder's screenshot of the support queue page: All open 476; Incoming 12, Diagnosing 323, Evaluating 23, Resolving 62, Escalated 56, Pending 0, Verifying 0, Resolved 1. Site share not read this hour: it measures the queue's own work, which has been stopped since 11:11 (sm-queue-stalled-1111).",
    "ticket": 407,
    "at": "2027-01-01T13:49:42Z"
+  },
+  {
+   "n": 3552,
+   "event": "record",
+   "kind": "decision",
+   "note": "Cause (numbers-only live reads, runs kept): six build jobs on the Batch lane (tasks 2725, 2732, 2709, 2753, 2748, 2805; ai_batches 795-805 still 'sent' after 16-21 looks) hold all six RUN_CAP places. SupportRun::inFlight counts a build job for as long as it waits at Batch (up to 24 h), and lostBuilds never judges a batch in progress, so inPlace holds every session task in line. support-task.yml and the records fold are not involved: every run to 11:11 succeeded and its moves reached main. The 7th Running task (2675) is on Closed ticket 439, so it takes no place. Fix: a build job holds a place for BUILD_PLACE_MIN (= LOST_CALL_MIN, 90) after its call, then waits without one (its answer is still applied, the aiHeld budget is unchanged). Code frees the places through the clock's sweep; Undo is reverting the release.",
+   "role": "Builder",
+   "session": "session_01CXLi5hC7mHXSQX8NKN9ra8",
+   "links": [],
+   "evidence": "Cause (numbers-only live reads, runs kept): six build jobs on the Batch lane (tasks 2725, 2732, 2709, 2753, 2748, 2805; ai_batches 795-805 still 'sent' after 16-21 looks) hold all six RUN_CAP places. SupportRun::inFlight counts a build job for as long as it waits at Batch (up to 24 h), and lostBuilds never judges a batch in progress, so inPlace holds every session task in line. support-task.yml and the records fold are not involved: every run to 11:11 succeeded and its moves reached main. The 7th Running task (2675) is on Closed ticket 439, so it takes no place. Fix: a build job holds a place for BUILD_PLACE_MIN (= LOST_CALL_MIN, 90) after its call, then waits without one (its answer is still applied, the aiHeld budget is unchanged). Code frees the places through the clock's sweep; Undo is reverting the release.",
+   "key": "sm-queue-stalled-1111",
+   "context_k": 130,
+   "at": "2027-01-01T13:50:41Z"
   }
  ]
 }
