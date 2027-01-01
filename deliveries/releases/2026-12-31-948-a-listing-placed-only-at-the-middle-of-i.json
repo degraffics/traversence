@@ -1,0 +1,39 @@
+{
+    "id": 948,
+    "title": "A listing placed only at the middle of its ZIP area no longer counts as a map point when the site checks for listings listed twice",
+    "why": "Support #393 (sm-zip-centre-point, move 1303; CTO, found by #339 r2's builder, move 1300): CrawlerIngest::upsertEntity stores fallbackCoordinates (the ZIP's middle) as a new listing's point when a find has none, and ListingIdentity read stored points as the listing's own, so a ZIP centre off every nation's land could clear containment (publicPlace read it as 'a point off the land') and two listings at one ZIP's middle read as within branch_m (relate's near, so a squashed name at one phone became same and exact). Fix in place (R3), the ticket's first option ('mark fallback points as approximate'), using the site's existing rule for it: Geocoder::APPROX (a point within 0.0002 degrees of its ZIP's zip_coordinates row is 'no point of its own', decisions/0053's follow-up). (1) ListingIdentity::zipCentre reads that rule (any zip_coordinates row for the ZIP, kept per ZIP for the process). (2) load() reads such a point as no point (lat/lng null, 'approx' true), so relate() never calls two ZIP centres near, the recheck's and the ledger's candidate carries none, IntakeStager's relate() reads the same, and writeKeys no longer writes a ZIP's middle as ident_geo. A zip_coordinates read that fails keeps the points as live read them, with one ticket (identity-zip-centre). (3) publicPlace() reads every point against the nations' shapes first, a ZIP's middle included, so one on a nation's land still holds the pair (Privacy & 0066 Guard No-go, move 2390); only then are ZIP-centre points (the listings' and the find's, each against its own ZIP) set aside, and with no point of its own left the pair holds (Guard move 1278); a read that fails holds with its ticket (identity-public-place), as live. So containment, the recheck's and beforeShow's merges by code, the ledger's preview and the owner's question (IdentityOwner) all hold a pair whose only point is a ZIP's middle, never clear it. CrawlerIngest still stores the ZIP's middle (the map and the Geocoder's work list read it; the ticket's second option, not storing it, would take listings off the map), so no data changes. FAQ 2600 says a ZIP's middle isn't a map point of its own. Not in this release (a follow-up to ticket): upsertEntity's update path writes the ZIP's middle over a stored point when a re-crawl has none, unless geocode's source is a person or the Census.",
+    "proposals": "",
+    "zip": "zip-centre-point.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/030-the-directory-get-local/2600-how-do-you-keep-a-business-from-being-listed-twice.md": {
+            "sha": "ca052b3c0305c48b55b492dbbf54f14dc812f3ec2e3983af99bcb43d837897e3",
+            "size": 3025,
+            "live_was": "3b3146b97e74344d27fae00aeeed49e81c082ff1962cc16e3c0a213636b9bb62"
+        },
+        "app/lib/ListingIdentity.php": {
+            "sha": "2451165ec59b4c265c9daa2c6e3e1f54b536aa8e69345a3fab6ced1ba8e43ad2",
+            "size": 98615,
+            "live_was": "7360deba541fda0d41028aa117216091b541fe83a80bb7947d96d9b904f529a3"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T05:30:45+00:00",
+            "by": 0,
+            "msg": "Uploaded zip-centre-point.zip: 2 files."
+        }
+    ]
+}
