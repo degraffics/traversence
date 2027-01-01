@@ -65871,6 +65871,21 @@
     }
    ],
    "session": "st-3632-270101213940"
+  },
+  {
+   "n": 4856,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. 4812 fixed: foldAlertTickets skips tickets with an action line 'Merge undone:' (SupportQueue::unmerge's own line), test (6) unmerge then ping stays unmerged. Not spoofable by a person: the match needs kind='action' and the body to start with 'Merge undone:'; replies are kind 'reply', notes kind 'note' prefixed 'Kept a note:'; same check already live in SupportIntake's release-job fold. Diff vs live mirror: only alertMove (no SupportIntake::receive, one open alarm per ticket, PM question) and the new fold (200/page by id, max 50 pages, chain followed with a seen-set, merge-only, skips Closed/merged targets) plus its call after moves; FAQ 0188 new, cites #644. PHP 8.0 syntax, php -l clean. MariaDB: test_move_fail_no_ticket 19/19 pass on fix, 12 FAIL on live; task_contract same single FAIL (support-task.yml packet) on live and fix, none from this change.",
+   "role": "CTO",
+   "session": "session_01CXLi5hHbuXm55D1icAmvQx",
+   "links": [],
+   "evidence": "Gate tier4: Go. 4812 fixed: foldAlertTickets skips tickets with an action line 'Merge undone:' (SupportQueue::unmerge's own line), test (6) unmerge then ping stays unmerged. Not spoofable by a person: the match needs kind='action' and the body to start with 'Merge undone:'; replies are kind 'reply', notes kind 'note' prefixed 'Kept a note:'; same check already live in SupportIntake's release-job fold. Diff vs live mirror: only alertMove (no SupportIntake::receive, one open alarm per ticket, PM question) and the new fold (200/page by id, max 50 pages, chain followed with a seen-set, merge-only, skips Closed/merged targets) plus its call after moves; FAQ 0188 new, cites #644. PHP 8.0 syntax, php -l clean. MariaDB: test_move_fail_no_ticket 19/19 pass on fix, 12 FAIL on live; task_contract same single FAIL (support-task.yml packet) on live and fix, none from this change.",
+   "ticket": 644,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "fe5bafc944e4c8d2a4e2ec373e008d5e244a79046152983c8f3f026aafab6091",
+   "at": "2027-01-01T21:44:53Z"
   }
  ]
 }
