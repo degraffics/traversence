@@ -66824,6 +66824,16 @@
    "run": "53208776922",
    "evidence": "Actions run 53208776922 started (call st-3667-270101222242)",
    "session": "st-3667-270101222242"
+  },
+  {
+   "n": 4924,
+   "task": 3664,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Built and tested, but not released: send.py refused the check-out. app/lib/SupportRun.php sendBuildJob is claimed by session_01CXLi5k18JXK3PKq2fRSvuT for '#644 sm-queue-six-tickets Release B' until 2027-01-02T02:06Z, and I did not route around it. Done: SupportRun::excerptFile added and sendBuildJob now carries any file over 150000 bytes as an excerpt (header '[EXCERPT of <path>...]', named functions whole, other functions listed, never dropped; the CANNOT path is untouched). Tests on $SITE_APP: build_job_excerpt.php 10 checks 0 failed (new; it runs the real 279101-byte SupportQueue.php through sendBuildJob), build_job_cannot 13/0, build_job_retry 30/0. build_job_finish passed on 3 of 4 runs; its case 9 failed once with no code change and passed again, so it looks flaky, and it passes on the unpatched file. Kept in the repo: handoffs/3664-supportrun-excerpt.patch (a diff against the mirror) and tools/support-step5-tests/build_job_excerpt.php. Next: when #644's claim lapses or its release is live, rebuild the zip from that patch (release.json ticket 536, scope app/lib/SupportRun.php), run send.py, then re-run task #2510. My push was refused (403), so the commit is only in support_move's commit to main.",
+   "actions": [],
+   "session": "st-3664-270101221800"
   }
  ]
 }
