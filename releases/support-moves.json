@@ -33342,6 +33342,26 @@
    "key": "sm-sealed-followups",
    "context_k": 75,
    "at": "2027-01-01T06:02:37Z"
+  },
+  {
+   "n": 2525,
+   "task": 1800,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st764-261225145128/rel-st764-261225145128.md: the batch answer was a CANNOT, not a malformed answer (0 FILE/RELEASE blocks, stop_reason end_turn, 393 tokens out). Reason given: ReleaseWatch.php as supplied already has the fix (markDelivery skips app/migrations/, counts sha256 matches, returns when matched<1), so a release could not fail on old code; and the named test tools/release-gate-tests/test_markdelivery_migration.php was not supplied. So release_job.py worked as designed; the job's inputs were stale/incomplete. The possible duplicates (00106/108/129/131/135) are separate job ids, not confirmed same job, so not closed as duplicate. ADR check already Go (faq.md). Next: verify against live ReleaseWatch whether the defect is already fixed; if so close #2266 as already fixed, else build in a session.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch answer was a CANNOT: the supplied ReleaseWatch.php already contains the fix and the test file named by the task was not given to the job; the job tool behaved correctly, its inputs were stale."
+    },
+    {
+     "type": "reply",
+     "body": "Cause: the Batch answer for rel-st764-261225145128 was a CANNOT (source already fixed; test file not supplied), shown in research/ai-results/site-build-rel-st764-261225145128/rel-st764-261225145128.md. Next: confirm live ReleaseWatch has the fix and close #2266 as already fixed, or build in a session."
+    }
+   ],
+   "session": "st-1800-270101055950"
   }
  ]
 }
