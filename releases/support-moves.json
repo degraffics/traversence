@@ -34790,6 +34790,18 @@
    "run": "53101871075",
    "evidence": "Actions run 53101871075 started (call st-2235-270101063938)",
    "session": "st-2235-270101063938"
+  },
+  {
+   "n": 2629,
+   "task": 2235,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Retried: BATCH_API_KEY is still unset in this job, so tools/batch/release_job.py/batch.py can't submit (R0: I did not hand-edit the test to bypass it). Cause unchanged (tasks #889/#1874): #874's packet omitted the test file, so the model answered CANNOT twice. Line 12 of tools/release-gate-tests/test_markdelivery_migration.php has two strip-list entries; the change is to add a third. The Done-when test was not run: the file is unchanged until the batch release returns.",
+   "actions": [],
+   "session": "st-2235-270101063938",
+   "to": "Operations & Reconciliation Manager",
+   "question": "Can the site's Batch lane (which holds BATCH_API_KEY) re-submit task #874 on TRV-20261218-00006 with --files tools/release-gate-tests/test_markdelivery_migration.php app/lib/ReleaseWatch.php?"
   }
  ]
 }
