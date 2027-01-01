@@ -54719,6 +54719,21 @@
    "verdict": "go",
    "sha": "4c9408c92f422362036ac54d6a43f66f4dc03bb9",
    "at": "2027-01-01T17:12:18Z"
+  },
+  {
+   "n": 4090,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. GO. Turn order by run id is acyclic (waits only on smaller ids); cancelled/failed/skipped earlier runs read as completed and release the turn; turn wait bounded 900 s, throttle back-off bounded (3 tries, 1080 s) then one numbers-only CHECK FAIL line; API error fails open to the back-off. Browser state in runner.temp, never in live-read/ sealed upload; GITHUB_TOKEN only in the sign-in step. Permission delta: actions: read only (read-only, public-repo run data; accepted). By-hand reads stay parallel (concurrency group unchanged, move 3533 kept). Tests: test_live_read_concurrency 14 passed, liveread-words 6, site-share 6; node --check ok. Non-blocking: job timeout 40 min < worst case turn+throttle+read (~48 min) could end a run by timeout instead of the CHECK FAIL line; sign-in ::error:: echoes up to 160 chars of the login page alert (pre-existing).",
+   "role": "CTO",
+   "session": "session_01CXLi5hKbDawwqhDbk9YPzr",
+   "links": [],
+   "evidence": "Gate tier4: Go. GO. Turn order by run id is acyclic (waits only on smaller ids); cancelled/failed/skipped earlier runs read as completed and release the turn; turn wait bounded 900 s, throttle back-off bounded (3 tries, 1080 s) then one numbers-only CHECK FAIL line; API error fails open to the back-off. Browser state in runner.temp, never in live-read/ sealed upload; GITHUB_TOKEN only in the sign-in step. Permission delta: actions: read only (read-only, public-repo run data; accepted). By-hand reads stay parallel (concurrency group unchanged, move 3533 kept). Tests: test_live_read_concurrency 14 passed, liveread-words 6, site-share 6; node --check ok. Non-blocking: job timeout 40 min < worst case turn+throttle+read (~48 min) could end a run by timeout instead of the CHECK FAIL line; sign-in ::error:: echoes up to 160 chars of the login page alert (pre-existing).",
+   "ticket": 573,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "4c9408c92f422362036ac54d6a43f66f4dc03bb9",
+   "at": "2027-01-01T17:12:40Z"
   }
  ]
 }
