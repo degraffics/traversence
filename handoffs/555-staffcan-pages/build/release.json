@@ -1,0 +1,66 @@
+{
+  "ticket": 555,
+  "title": "Landmarks, Journeys and Nations' Save open through Access (their manifest sections and each step's own permission), not the older Roles path",
+  "why": "Support #555 (sm-staffcan-pages, move 3284), after #548: four admin places still gated on Journeys::staffCan (Roles::can, the member roles), so staff logins with no member admin role were refused. A numbers-only live read (runs 53126710064 as the test Executive, 53126711981 as the test Founder) confirmed all four today: Staff only on /admin/landmarks.php and /admin/journeys.php at 1280 and 390, and Saving needs an Editor on /admin/nations.php?id=1 and ?id=2 (the same staffCan publish suggestion.php asks at :39 and :152; runs 53127410711 and 53127412913: suggestion.php itself opens for both, its page gate being IntakeStager, unchanged). R14 and decisions/0109: admin access goes through Access::can(). Now: Modules::pageAllowed(mod, sec) (#548's Nations::pageAllowed made general: canSection with a staff login, the section's tool's rule alone with none) opens landmarks.php on Local > Landmarks (local/places.view) and journeys.php on Journeys & Exploration > Journeys (explore/journeys.view). Each step keeps its own permission, the workflow's move, through Workflow::canMove (the move's permission, its default the published version's 'who', else the built-in's; reads only): Landmarks' Approve and suggestion.php's shown at once are landmark.move.approve; Journeys' Publish, Unpublish, Hide and Restore are journey.move.* (Journeys::setEditorial also takes the move, so the pipeline's Publish works for staff logins; the admin's Delete passes its own check, journey.move.publish, to Journeys::remove for Traversence pieces only). Writing and editing as Traversence open the member's composer, which the member roles still decide: they show greyed with that reason. nations.php's Save is data.nations (Nations::UNDO_RULE) through Access, as the Undo. No new permission name. Every step a person can't take shows greyed with Access's reason (R14); a refusal says who opens the page and the way forward, a staff login or Staff logins (R26). FAQ 3090 says who opens each.",
+  "high_risk": true,
+  "tier4_roles": [
+    "cto",
+    "guard"
+  ],
+  "changes": [
+    {
+      "what": "Admin > Landmarks opens for staff who work in Get Local (Operations or Content), Executives and the Founder; Approve is the Place review's own step, greyed with why",
+      "where": "https://traversence.com/admin/landmarks.php"
+    },
+    {
+      "what": "Admin > Journeys opens for staff in Content or Operations, Executives and the Founder; Publish, Unpublish, Hide, Restore and Delete follow the Journey workflow's steps, each greyed with why",
+      "where": "https://traversence.com/admin/journeys.php"
+    },
+    {
+      "what": "A nation's Save is data.nations, greyed with why",
+      "where": "https://traversence.com/admin/nations.php"
+    },
+    {
+      "what": "A place created from a visitor's suggestion shows at once for whoever may approve a landmark",
+      "where": "https://traversence.com/admin/crawler-review.php?type=suggest"
+    },
+    {
+      "what": "FAQ: who opens Landmarks, Journeys and Nations in the admin",
+      "where": "https://traversence.com/faq.php#i-m-on-the-traversence-team-who-opens-landmarks-journeys-and-nations-in-the-admin"
+    }
+  ],
+  "checks": {
+    "staffcan-pages-555-db": "tools/identity-tests/staffcan-pages-555-db.php 38/38 on MariaDB (mirror Sync 10:23 UTC 3d59b5d's sync-app with this zip's app/ over it); on the live code it stops at (1) (no Modules::pageAllowed).",
+    "staffcan-pages-555-paths": "17/17 on the zip over the mirror.",
+    "nations-guard-537-db": "38/38 on build.",
+    "nations-guard-537-paths": "23/23 on build (its (4) now pins Save to data.nations through Access).",
+    "nations-guard-510-db": "37/37 on build.",
+    "nations-guard-510-paths": "28/28 on build.",
+    "nations-guard-489-db": "85/85 on build.",
+    "nations-guard-489-paths": "46/46 on build (with #489's migration laid in).",
+    "bench": "The real bootstrap and StaffLogin (staff logins enforced) over a seeded MariaDB, a session per account: the build's landmarks.php, journeys.php, nations.php?id=1 and suggestion.php 200 for the test Executive and the test Founder, landmarks/journeys/nations 200 for an Editor in Content and Staff in Content (Save greyed with data.nations' reason), 403 with why for Staff in Sales, the staff-login redirect for a member; suggestion.php?id=7 says Shown at once for the test Executive. Live's code on the same bench: 403 Staff only on landmarks and journeys for all, Saving needs an Editor on nations, and once an Editor approves it on suggestion.",
+    "renders": "handoffs/555-staffcan-pages/renders: as the test Executive landmarks, journeys, a nation's Save and a suggestion; Staff in Content's greyed journeys and Save; Sales' refusal; at 1280 and 390, no sideways scroll."
+  },
+  "scope": [
+    "app/admin/AdminModules.php",
+    "app/admin/Workflow.php",
+    "app/lib/Journeys.php",
+    "website/admin/landmarks.php",
+    "website/admin/journeys.php",
+    "website/admin/suggestion.php",
+    "website/admin/nations.php",
+    "app/ui/faq/030-the-directory-get-local/3090-i-m-on-the-traversence-team-who-opens-landmarks-journeys-and-nations.md"
+  ],
+  "tests": [
+    "tools/identity-tests/staffcan-pages-555-db.php",
+    "tools/identity-tests/staffcan-pages-555-paths.py",
+    "tools/identity-tests/nations-guard-537-db.php",
+    "tools/identity-tests/nations-guard-537-paths.py",
+    "tools/identity-tests/nations-guard-510-db.php",
+    "tools/identity-tests/nations-guard-510-paths.py",
+    "tools/identity-tests/nations-guard-489-db.php",
+    "tools/identity-tests/nations-guard-489-paths.py"
+  ],
+  "evidence": "staffcan-pages-555-db 38/38, 555-paths 17/17, 537-db 38/38, 537-paths 23/23, 510-db 37/37, 510-paths 28/28, 489-db 85/85, 489-paths 46/46; php -l clean; the bench: 200 for the test Executive and the test Founder on all four (live: Staff only, Saving needs an Editor).",
+  "map": "handoffs/555-map.json"
+}

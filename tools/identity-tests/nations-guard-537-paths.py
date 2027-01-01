@@ -73,8 +73,8 @@ t('(4) pageAllowed: canSection with a staff login, the tool\'s own rule (canTool
 t('(4) the page gates viewing on pageAllowed, not Journeys::staffCan(\'content\')', '[$viewOk, $viewNo] = $uid ? Nations::pageAllowed() : [false, \'\'];' in ad
   and "staffCan($pdo, $uid, 'content')" not in ad and 'if (!$viewOk || !$ready) {' in ad)
 t('(4) … the refusal says why and the way forward: a staff login, or Staff logins (R26)', 'tv_e(rtrim($viewNo, \'.\'))' in ad and '/admin/login.php?next=/admin/nations.php' in ad and '/admin/people.php?sec=logins' in ad)
-t('(4) the Undo keeps data.nations (undoAllowed), Save its own permission (publish)', "[$undoOk, $undoNo] = Nations::undoAllowed('editor');" in ad
-  and "$can = ['publish' => $uid && Journeys::staffCan($pdo, $uid, 'publish')];" in ad and "if (!$can['publish'])" in ad)
+t('(4) the Undo keeps data.nations (undoAllowed), Save its own permission (#555: data.nations through Access, not Journeys::staffCan)', "[$undoOk, $undoNo] = Nations::undoAllowed('editor');" in ad
+  and "Access::can(Nations::UNDO_ACCESS, Nations::UNDO_RULE)" in ad and "$can = ['publish' => $saveOk];" in ad and "if (!$can['publish'])" in ad and 'Journeys::staffCan($pdo' not in ad)
 faq = read('app/ui/faq/020-exploring-places/0500-how-do-tribal-lands-appear.md')
 t('FAQ 0500: the anchor heading kept; it says the confirming staff account is recorded', faq.startswith('### How do tribal lands appear?') and 'the staff account that confirmed it is recorded' in faq and 'opens for staff who work in Get Local (Operations or Content) and for Executives' in faq)
 
