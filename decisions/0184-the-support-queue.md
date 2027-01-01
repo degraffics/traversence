@@ -343,6 +343,14 @@ priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 no
 6. *Tests.* `no_dead_ends.php` gains the case: a Diagnostic No-go is answered by its decide task, a second No-go makes no second hand-off, and the sweep makes one task per stopped ticket, once.
 The diagnosis's part (B) (`support-task.yml` pings the site after each move it commits, and `fromGit` reads the pushed sha uncached) needs no rule change: R38 already says events.
 
+**Note, 2027-01-01, later (Tier IV ruling, the CTO, #407, on the suggested change in the CTO's diagnosis, support move 2779; the note above is kept):** code answers a pure duplicate No-go itself, with no session. When a Diagnostic's No-go comes only from its duplicate check, and that check names an open ticket of the same intake family, code gives the decide task's typed answer. It is the same answer condition 2 allows, given by code at $0 under R0. Conditions:
+1. *Only a pure duplicate.* The ADR half of the Diagnostic found nothing set or open to ask, and the duplicate half is the only No-go. Anything else gets the decide task as above.
+2. *The family is code's, not a text match.* Both tickets came through the same intake source, with the same stable key family as the intake map defines it (for example `release-job-<ticket>`, or a System finding's id without its call). The named ticket is open, not merged and older.
+3. *No person waits on it.* Channel System, Agent or Audit only, never a Founder's, staff member's or member's ticket. Nothing a person wrote on it after intake, no reply sent, no busy task (`BUSY_SQL`).
+4. *The one merge, with its Undo.* It goes through the existing merge into the oldest named ticket (`SupportQueue::merge`, as §2's note of 2026-12-31 rule 1), in one transaction with the ticket's tasks locked and re-read. The decide task and the Diagnostic are closed by that answer in the same transaction, and the Undo line sits on the kept ticket.
+5. *An Undo is final for the pair.* Once a person undoes such a merge, code never merges that pair again. The ticket goes back to Diagnosing with its decide task Queued, so it still has a runner (R26).
+6. *Counted and tested.* The tick reports how many it merged. `no_dead_ends.php` and `settle_by_code.php` cover the pure-duplicate merge, the mixed No-go that keeps its decide task, a person's or Founder's ticket left alone, and the Undo that stays undone.
+
 **Note, 2026-12-25 ~11:35 UTC (Jason's ruling, Tier V; the CEO's Suggest, queue move 21918; the text above is kept):** "A Tier 5 decision should not
 close by time out." So a Decision Brief to the Founder, and any Tier V question waiting on him, never closes by time. §2's 7-day close for
 *Requester reply* doesn't apply to a wait on Jason (*Requester reply (Jason)*): he is reminded at 2 days, then weekly, while it stays Pending
