@@ -24975,6 +24975,21 @@
    "evidence": "PR #3113 merged at the reviewed head e56e5b42 (build Go 1865). The staged .htaccess (sha a6b0ef69) is in main as handoffs/sm-dirslash-hop/_htaccess-staged.txt and also carries sm-htaccess-404-rule (1855). It goes live only through the sync's staged promotion: a copy saved as website/_htaccess-staged.txt in OneDrive. That's a live-site action, so it waits on the Founder's call (R7), and the Founder has been asked. Once the next sync promotes it, check /claim, a missing page and the canonical sha.",
    "key": "sm-dirslash-hop",
    "at": "2027-01-01T00:59:38Z"
+  },
+  {
+   "n": 1867,
+   "event": "record",
+   "kind": "result",
+   "note": "sq-settle-407b handed over on PR #3115, zip sha256 fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b, on mirror fafb766 (Sync 00:43). Rebased on release 1 as live (#939), reusing close() (gains a $during step), stillFree, undoLineIn, cursor(run 'work'), ensureBackup, BUSY_SQL; no copies kept. The earlier patch applied except SupportSettle rule 4, which was redone by hand. Also: rule 4 reads and re-checks use BUSY_SQL, reopenOne never runs inside a caller's transaction, and the reopen, Work-event and undoReopen failures each open a system ticket (FAILURE-IS-A-TICKET; preflight's finding). Claims: whole-file --change on SupportSettle, SupportQueue, SupportRun, TaskCall, Corrections, QueueReview, and --add on FAQ 0175, under this session. Tests on MariaDB 10.11 with a fresh DB each: settle_work 50/50 (5 new: sent-not-started, sent between the read and the move, event path in-transaction and its rollback), settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. support-step5 before and after differ only in settle_work and the flaky build_job_retry pair; queue_review_db, e2e_chain, support-tests, step3, create and numbers are the same. zipcheck --session clean, map_check Go, release_send preflight passed (waits on tier4 and build for this sha). No gates recorded by the builder.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3115"
+   ],
+   "evidence": "sq-settle-407b handed over on PR #3115, zip sha256 fa50076182ffe4cdf299ada48c82b8f5b621ca459ee40e6e7e34edeb2703b58b, on mirror fafb766 (Sync 00:43). Rebased on release 1 as live (#939), reusing close() (gains a $during step), stillFree, undoLineIn, cursor(run 'work'), ensureBackup, BUSY_SQL; no copies kept. The earlier patch applied except SupportSettle rule 4, which was redone by hand. Also: rule 4 reads and re-checks use BUSY_SQL, reopenOne never runs inside a caller's transaction, and the reopen, Work-event and undoReopen failures each open a system ticket (FAILURE-IS-A-TICKET; preflight's finding). Claims: whole-file --change on SupportSettle, SupportQueue, SupportRun, TaskCall, Corrections, QueueReview, and --add on FAQ 0175, under this session. Tests on MariaDB 10.11 with a fresh DB each: settle_work 50/50 (5 new: sent-not-started, sent between the read and the move, event path in-transaction and its rollback), settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31. support-step5 before and after differ only in settle_work and the flaky build_job_retry pair; queue_review_db, e2e_chain, support-tests, step3, create and numbers are the same. zipcheck --session clean, map_check Go, release_send preflight passed (waits on tier4 and build for this sha). No gates recorded by the builder.",
+   "ticket": 407,
+   "context_k": 150,
+   "at": "2027-01-01T01:00:50Z"
   }
  ]
 }
