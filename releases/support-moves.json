@@ -58669,6 +58669,43 @@
    "run": "53184651957",
    "evidence": "Actions run 53184651957 started (call st-2596-270101190124)",
    "session": "st-2596-270101190124"
+  },
+  {
+   "n": 4385,
+   "task": 3360,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread: the Batch job failed 5 times across #2703, #2725, #2732 (CANNOT each time). Causes differ, but the root is the same: SupportIntake::runApproved has no rolling batch (grep 'rolling' in app/lib/SupportIntake.php finds only comments about #2334's migration), so there is nothing for rolling.php to cover. The Batch job's packet also lacks SupportQueue.php, ControlLog.php, the schemas and the map's shape, so it can't build code and test together. tools/support-step5-tests/rolling.php does not exist. Re-sending to the job has failed each time. Decision: stop re-running through the Batch lane; one session builds the code and the test together from the live mirror.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided here: the Batch job is not the lane for this. Build the rolling batch (cap 10, none while any is open, next 10 once all Closed, a second run adds nothing) in SupportIntake::runApproved together with tools/support-step5-tests/rolling.php by one Release & QA session with the whole mirror; release_job.py is unchanged (its CANNOT rule is correct). Tasks #2703, #2725 and #2732 are withdrawn as superseded.",
+     "cite": "tools/batch/release_job.py CANNOT rule; tasks #2703, #2725, #2732 results; app/lib/SupportIntake.php (no rolling batch)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2703,
+     "reason": "Superseded: the Batch job cannot build a test for code that does not exist; one session builds both."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2725,
+     "reason": "Superseded: same cause; built with the code by one session."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2732,
+     "reason": "Superseded: the Batch job lacks SupportQueue.php, ControlLog.php and the schemas; a session reads the whole mirror."
+    },
+    {
+     "type": "task_add",
+     "task": "By a session, read the whole mirror (SupportIntake.php, SupportQueue.php, ControlLog.php, support_tick.php, app/data/support-intake-map.json, decisions/0184) and build the rolling batch in SupportIntake::runApproved (cap 10; none while any is open; next 10 once all Closed; a second run adds nothing) plus tools/support-step5-tests/rolling.php with those four checks; run php tools/support-step5-tests/rolling.php \"$SITE_APP\" and cite the PASS lines; add the dated 0184 note; release.json names ticket 445",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3360-270101185736"
   }
  ]
 }
