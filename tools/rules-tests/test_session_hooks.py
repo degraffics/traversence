@@ -208,6 +208,80 @@ class RoleParameters(unittest.TestCase):
         self.assertIn('Your role: generic', align.start({}, CLOUD, ROOT)[1])
 
 
+class ScriptFiles(unittest.TestCase):
+    """sm-hook-script-gap (move 1945): a script run through bash, sh, source or . is read and each of its lines checked like the command line,
+    one level of nesting deep; a script that can't be read is refused."""
+    def script(self, body, name='s.sh', d=None):
+        d = d or tempfile.mkdtemp(); f = os.path.join(d, name)
+        open(f, 'w').write(body)
+        return f
+
+    def test_a_script_that_pushes_to_main_is_refused_in_every_form(self):
+        f = self.script('#!/bin/bash\nset -e\necho hi\ngit push origin main\n')
+        for cmd in ('bash %s' % f, 'sh %s' % f, 'source %s' % f, '. %s' % f, 'bash -e -x %s arg' % f, 'bash -o pipefail %s' % f, 'cd /tmp && bash %s' % f,
+                    'echo x; bash %s 2>&1 | tail -1' % f, 'bash -c "bash %s"' % f, 'sudo bash -- %s' % f):
+            code, msg = pre(cmd)
+            self.assertEqual(code, 2, cmd)
+            self.assertIn('git push to main, in `git push origin main, in `%s`' % f, msg)
+        rel = self.script('git push origin HEAD:main\n', 'rel.sh', REPO)
+        self.assertEqual(pre('bash rel.sh')[0], 2)
+        self.assertEqual(pre('bash ./rel.sh', cwd=os.path.dirname(REPO))[0], 2)   # not found there: refused as unreadable
+        os.remove(rel)
+
+    def test_a_script_with_a_github_api_write_or_a_live_site_write_is_refused(self):
+        code, msg = pre('bash %s' % self.script('gh api -X PUT repos/degraffics/traversence/contents/x.md -f message=m -f content=Zg==\n'))
+        self.assertEqual(code, 2); self.assertIn('gh api PUT repos/degraffics/traversence/contents/x.md writes to the repository outside a claude/ PR', msg)
+        self.assertEqual(pre('sh %s' % self.script('curl -X POST https://traversence.com/api/queue-pull.php\n'))[0], 2)
+        self.assertEqual(pre('bash %s' % self.script('x=1 && bash -c "git push origin main"\n'))[0], 2)   # bash -c inside a script
+
+    def test_a_script_of_allowed_commands_passes(self):
+        f = self.script('#!/bin/bash\n# git push origin main (a comment)\nset -euo pipefail\ngit fetch -q origin main\n'
+                        'python3 tools/page-audit/queue.py record 2276 result --note "done"\npython3 tools/page-audit/support_move.py list\n'
+                        'git push -u origin claude/x\ngit push --force-with-lease origin claude/x\ngh api repos/degraffics/traversence/pulls/5 --jq .state\n'
+                        'gh api -X POST repos/degraffics/traversence/pulls -f title=t -f head=claude/x -f base=main\ncurl -sS https://traversence.com/faq.php\n'
+                        "python3 - <<'P'\nprint('git push origin main')\nP\necho done\n")
+        for cmd in ('bash %s' % f, 'sh %s' % f, 'source %s' % f, '. %s' % f):
+            self.assertEqual(pre(cmd), (0, ''), cmd)
+        for cmd in ('bash -c "echo hi"', 'bash', 'bash -s < x', 'echo bash x.sh', 'git commit -m "bash missing.sh"'):
+            self.assertEqual(pre(cmd)[0], 0, cmd)   # no file run (a command string, stdin, or words that only mention one)
+
+    def test_a_missing_or_unreadable_script_is_refused_with_its_reason(self):
+        code, msg = pre('bash /nonexistent/x.sh')
+        self.assertEqual(code, 2)
+        self.assertIn('Refused by the session-alignment hook (sm-hook-script-gap): `bash /nonexistent/x.sh` runs the script /nonexistent/x.sh, and it cannot be read', msg)
+        self.assertIn('cannot be checked', msg)
+        for cmd in ('source missing.sh', '. ./missing.sh', 'bash $NOPE_UNSET_VAR/x.sh', 'bash /tmp/*.sh', 'sh %s' % tempfile.mkdtemp()):
+            self.assertEqual(pre(cmd)[0], 2, cmd)
+        d = tempfile.mkdtemp(); f = self.script('echo ok\n', 'v.sh', d)
+        self.assertEqual(pre('bash $SCRIPT_DIR/v.sh', env={**CLOUD, 'SCRIPT_DIR': d})[0], 0)   # a variable the session has is read
+
+    def test_one_level_of_nesting_is_checked_and_deeper_is_refused(self):
+        d = tempfile.mkdtemp()
+        inner = self.script('echo a\ngit push origin main\n', 'inner.sh', d)
+        outer = self.script('echo start\nbash %s\n' % inner, 'outer.sh', d)
+        code, msg = pre('bash %s' % outer)
+        self.assertEqual(code, 2); self.assertIn('%s (run by `%s`)' % (inner, outer), msg)
+        ok_inner = self.script('echo a\ngit push -u origin claude/x\n', 'ok_inner.sh', d)
+        ok_outer = self.script('source %s\n' % ok_inner, 'ok_outer.sh', d)
+        self.assertEqual(pre('bash %s' % ok_outer)[0], 0)
+        self.assertEqual(pre('bash %s' % self.script('bash %s\n' % os.path.join(d, 'gone.sh'), 'o2.sh', d))[0], 2)   # nested and missing
+        third = self.script('bash %s\n' % ok_outer, 'third.sh', d)   # third.sh -> ok_outer.sh -> ok_inner.sh: past one nested level
+        code, msg = pre('bash %s' % third)
+        self.assertEqual(code, 2); self.assertIn('more than 2 levels deep', msg)
+
+    def test_the_role_s_tools_apply_to_a_script_s_lines(self):
+        root = RoleParameters.roles_root(None, {'Builder': {'tools': ['python3', 'bash', 'echo']}})
+        env = {**CLOUD, 'QUEUE_ROLE': 'Builder'}
+        code, msg = align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'bash %s' % self.script('echo a\ncurl https://example.org\n')}, 'cwd': REPO}, env, root)
+        self.assertEqual(code, 2); self.assertIn("`curl` is not one of the Builder role's tools", msg)
+        self.assertEqual(align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'bash %s' % self.script('echo a\npython3 x.py\n')}, 'cwd': REPO}, env, root)[0], 0)
+
+    def test_a_script_run_by_send_py_is_refused_behind_release_send_only(self):
+        on = switched_root(True)
+        code, msg = align.pre({'tool_name': 'Bash', 'tool_input': {'command': 'bash %s' % self.script('python3 tools/page-audit/send.py x.zip --note n\n')}, 'cwd': REPO}, CLOUD, on)
+        self.assertEqual(code, 2); self.assertIn('send.py run by a session', msg)
+
+
 class Settings(unittest.TestCase):
     def test_the_three_hooks_are_registered_and_keep_the_existing_permissions(self):
         s = json.load(open(os.path.join(ROOT, '.claude', 'settings.json')))
