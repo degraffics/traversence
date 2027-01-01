@@ -9,7 +9,8 @@ Run by .claude/settings.json for every cloud session on this repo:
                      (and the other tools/page-audit scripts), and `git push` of a claude/ branch for a PR. Refused: a push to main or any
                      other branch, a write to main through the GitHub API (contents, git refs, merges), a mutating request to the live site.
                      A script run through bash, sh, source or . is read and its lines checked the same way, one level of nesting deep; a script
-                     that can't be read is refused (sm-hook-script-gap).
+                     that can't be read is refused (sm-hook-script-gap). So are a heredoc or here-string into a shell, `bash < file` and a
+                     script run by its path (./x.sh, by its shebang); commands piped into a shell are refused (sm-hook-heredoc-gap).
     align.py stop    Stop: refuses to end a turn that changed something (a dirty tree, or commits not in origin/main) unless this session recorded
                      on its ticket (releases/support-moves.json by support_move.py record, or queue-moves.json, on origin/main) after the change.
 
@@ -76,20 +77,28 @@ def role_params(role, root=ROOT):
 
 # --------------------------------------------------------------------------------------------------------------- PreToolUse
 def segments(command):
-    """The simple commands in a shell line: heredoc bodies dropped, split on ; && || | & and newlines outside quotes, $( ), backticks and
-    bash -c "..." bodies read as commands of their own."""
+    """The simple commands in a shell line: heredoc bodies dropped (a body fed to a shell is kept as commands: sm-hook-heredoc-gap), split on
+    ; && || | & and newlines outside quotes, $( ), backticks and bash -c "..." bodies read as commands of their own."""
+    return [s for s, _ in split(command)]
+
+
+def split(command):
+    """segments() with, for each, whether its stdin is a pipe (it follows a single `|`)."""
     lines, skip, out = command.split('\n'), None, []
     for ln in lines:
         if skip is not None:
-            if ln.strip() == skip:
+            if ln.strip() == skip[0]:
                 skip = None
+            elif skip[1]:
+                out.append(ln)   # a heredoc into a shell: its body is the shell's commands
             continue
         m = re.search(r"<<-?\s*(['\"]?)([A-Za-z_][\w]*)\1", ln)
         if m:
-            skip = m.group(2)
-            ln = ln[:m.start()]
+            rest = ln[:m.start()] + ' ' + ln[m.end():]
+            skip = (m.group(2), any(reads_stdin(words(x)) for x, _ in split(rest)))
+            ln = rest   # what follows the heredoc's word (`| bash`, `2>&1`) is still part of the line
         out.append(ln)
-    text, segs, cur, q, i = '\n'.join(out), [], [], '', 0
+    text, segs, cur, q, i, piped = '\n'.join(out), [], [], '', 0, False
     while i < len(text):
         c = text[i]
         if q:
@@ -101,27 +110,30 @@ def segments(command):
         elif c == '&' and (text[i - 1:i] == '>' or text[i + 1:i + 2] == '>'):
             cur.append(c)   # 2>&1, &>file: a redirection, not a command separator
         elif c in ';\n' or (c in '&|' and text[i:i + 2] in ('&&', '||')) or c in '|&':
-            segs.append(''.join(cur)); cur = []
+            segs.append((''.join(cur), piped)); cur = []
+            piped = c == '|' and text[i:i + 2] != '||'
             if text[i:i + 2] in ('&&', '||'):
                 i += 1
+            elif text[i:i + 2] == '|&':
+                i += 1   # |& pipes stderr too
         else:
             cur.append(c)
         i += 1
-    segs.append(''.join(cur))
+    segs.append((''.join(cur), piped))
     more = []
-    for s in segs:
-        more += re.findall(r'\$\(([^()]*)\)', s) + re.findall(r'`([^`]*)`', s)
+    for s, _ in segs:
+        more += [(x, False) for x in re.findall(r'\$\(([^()]*)\)', s) + re.findall(r'`([^`]*)`', s)]
     res = []
-    for s in segs + more:
+    for s, pp in segs + more:
         s = s.strip().lstrip('(').rstrip(')').strip()
         if s:
-            res.append(s)
+            res.append((s, pp))
             try:
                 tk = shlex.split(s)
             except ValueError:
                 continue
             if len(tk) >= 3 and os.path.basename(tk[0]) in ('bash', 'sh', 'zsh') and tk[1] in ('-c', '-lc'):
-                res += segments(tk[2])
+                res += split(tk[2])
     return res
 
 
@@ -134,8 +146,10 @@ def words(seg):
     while k < len(tk):   # redirections (2>&1, > file, >> file, &>x) are not arguments
         if re.match(r'^(\d*|&)>>?(&\d+|\S*)$', tk[k]) and tk[k] not in ('>', '>>'):
             pass
-        elif tk[k] in ('>', '>>', '<', '2>', '&>') and k + 1 < len(tk):
+        elif tk[k] in ('>', '>>', '<', '0<', '<<<', '2>', '&>') and k + 1 < len(tk):
             k += 1
+        elif re.match(r'^0?<(?!\()', tk[k]):   # <file, <<<word: stdin, not an argument (stdin_feed reads it)
+            pass
         else:
             clean.append(tk[k])
         k += 1
@@ -319,25 +333,85 @@ def script_of(tk):
         return None
     cmd = os.path.basename(tk[0])
     if cmd in ('source', '.'):
-        return tk[1] if len(tk) > 1 else None
+        f = tk[1] if len(tk) > 1 else None
+        return None if f in STDIN_PATHS else f
     if cmd not in SCRIPT_SHELLS:
         return None
+    f = shell_file(tk)
+    return None if not f or f in STDIN_PATHS else f
+
+
+STDIN_PATHS = ('-', '/dev/stdin', '/dev/fd/0', '/proc/self/fd/0')
+
+
+def shell_file(tk):
+    """A shell's first operand (its script file), '' for a command string (-c) or no file, '-' for -s (stdin)."""
     k = 1
     while k < len(tk):
         a = tk[k]
-        if a in ('-c', '-lc', '-s') or (a.startswith('-') and not a.startswith('--') and ('c' in a[1:] or 's' in a[1:])):
-            return None   # a command string (read by segments) or stdin
+        if a.startswith('-') and not a.startswith('--') and 'c' in a[1:]:
+            return ''   # a command string (read by segments)
+        if a.startswith('-') and not a.startswith('--') and 's' in a[1:]:
+            return '-'  # -s: the commands come from stdin
         if a in ('-o', '+o', '-O', '+O', '--rcfile', '--init-file') and k + 1 < len(tk):
             k += 2; continue
         if a == '--':
-            return tk[k + 1] if k + 1 < len(tk) else None
+            return tk[k + 1] if k + 1 < len(tk) else '-'
         if a.startswith(('-', '+')):
             k += 1; continue
         return a
+    return '-'   # no file: stdin
+
+
+def reads_stdin(tk):
+    """sm-hook-heredoc-gap: the segment is a shell (or source/.) whose commands come from its stdin: a heredoc, a pipe, `< file`, `<<<`."""
+    if not tk:
+        return False
+    cmd = os.path.basename(tk[0])
+    if cmd in ('source', '.'):
+        return len(tk) > 1 and tk[1] in STDIN_PATHS
+    return cmd in SCRIPT_SHELLS and shell_file(tk) in STDIN_PATHS
+
+
+def stdin_feed(seg):
+    """('file', path) for `< path`, ('text', string) for `<<< string`, or None: what a segment's stdin is redirected from."""
+    try:
+        raw = shlex.split(seg)
+    except ValueError:
+        return None
+    for k, t in enumerate(raw):
+        if t == '<<<' and k + 1 < len(raw):
+            return 'text', raw[k + 1]
+        if t.startswith('<<<') and len(t) > 3:
+            return 'text', t[3:]
+        if t in ('<', '0<') and k + 1 < len(raw):
+            return 'file', raw[k + 1]
+        if re.match(r'^0?<[^<&(]', t):
+            return 'file', t.lstrip('0')[1:]
     return None
 
 
-def read_script(path, where, env):
+def direct_script(tk, where, env):
+    """sm-hook-heredoc-gap: a command run by its path (./x.sh, tools/x.sh, /abs/x) that a shell runs: its shebang names a shell, or it has
+    none and is text. (path, '') for one to check; (None, '') for a binary or another interpreter's script; (path, why) when it can't be read."""
+    if not tk or '/' not in tk[0] or os.path.basename(tk[0]) in SCRIPT_SHELLS + ('source', '.'):
+        return None, ''
+    text, why = read_script(tk[0], where, env, 2048)
+    if text is None:
+        return tk[0], why
+    if text.startswith('\x7fELF') or '\x00' in text:
+        return None, ''   # a program, not a script
+    if not text.startswith('#!'):
+        return tk[0], ''   # no shebang: the shell runs it
+    w = text[2:].split('\n', 1)[0].split()
+    interp = os.path.basename(w[0]) if w else ''
+    if interp == 'env':
+        w = [x for x in w[1:] if not x.startswith('-') and '=' not in x]
+        interp = os.path.basename(w[0]) if w else ''
+    return (tk[0], '') if interp in SCRIPT_SHELLS else (None, '')
+
+
+def read_script(path, where, env, limit=None):
     """(text, '') or (None, why): the script a segment runs, resolved against the folder the command runs in."""
     env = env or {}
     p = os.path.expanduser(re.sub(r'\$\{?([A-Za-z_]\w*)\}?', lambda m: env.get(m.group(1), os.environ.get(m.group(1), m.group(0))), path))
@@ -346,9 +420,11 @@ def read_script(path, where, env):
     full = p if os.path.isabs(p) else os.path.join(where, p)
     try:
         with open(full, 'rb') as f:
-            data = f.read(SCRIPT_BYTES + 1)
+            data = f.read((limit or SCRIPT_BYTES) + 1)
     except OSError as e:
         return None, 'it cannot be read (%s)' % (e.strerror or type(e).__name__)
+    if limit:
+        return data[:limit].decode('latin-1'), ''
     if len(data) > SCRIPT_BYTES:
         return None, 'it is larger than %d KB, too large to check' % (SCRIPT_BYTES // 1024)
     return data.decode('utf-8', 'replace'), ''
@@ -357,7 +433,7 @@ def read_script(path, where, env):
 def check(command, c, rp, where, env, rel, depth=0, via=''):
     """(code, message) for one command line: each simple command checked, and each script it runs through a shell read and checked
     line by line the same way (sm-hook-script-gap), one level of nesting deep."""
-    for seg in segments(command):
+    for seg, piped in split(command):
         tk = words(seg)
         if not tk:
             continue
@@ -395,6 +471,26 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
                        '(%s, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (
                            why, shown, 'the release handover' if c.get('release_send_only') else 'send.py', nxt))
         script = script_of(tk)
+        if script is None and reads_stdin(tk):
+            feed = stdin_feed(seg)
+            if feed and feed[0] == 'text':
+                code, msg = check(feed[1], c, rp, where, env, rel, depth + 1, '<<< in %s' % (via or seg[:60]))
+                if code:
+                    return code, msg
+                continue
+            if feed and feed[0] == 'file':
+                script = feed[1]
+            elif piped:
+                return 2, ('Refused by the session-alignment hook (sm-hook-heredoc-gap): `%s` runs commands piped into a shell%s, which can\'t be read before they run, '
+                           'so their pushes, GitHub API writes and live-site writes cannot be checked. Next: write them to a file and run `bash <file>`, '
+                           'or use `bash <<\'E\'` with the commands in the command itself; owner this session, now.' % (seg[:120], (' in `%s`' % via) if via else ''))
+            else:
+                continue   # a heredoc (its body is checked as commands) or no input
+        if script is None:
+            script, why = direct_script(tk, where, env)
+            if script and why:
+                return 2, ('Refused by the session-alignment hook (sm-hook-heredoc-gap): `%s` runs %s by its path, and %s, so what it runs cannot be checked. '
+                           'Next: give a path that exists and can be read, or run its commands directly; owner this session, now.' % (seg[:120], script, why))
         if script is None:
             continue
         here = '%s (run by `%s`)' % (script, via) if via else script
