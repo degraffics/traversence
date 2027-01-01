@@ -27548,6 +27548,33 @@
    "ticket": 407,
    "context_k": 140,
    "at": "2027-01-01T02:52:38Z"
+  },
+  {
+   "n": 2073,
+   "task": 1755,
+   "ticket": 347,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, 24-line thread, results of tasks 1404/1405/1406, decisions/0164. 1405 confirmed the alert comes from PlaceCleanup (id guide-dup-place_guides-town:228-town:89), a distinct pair key from siblings 00029-00032/00034, so the PM duplicate No-go (matched by area/subject only) is a false positive. 0164 sets that code never merges or edits a person's words; the merge is done and nothing waits.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of 00029-00032/00034: each has its own guide pair key, so the duplicate No-go on task 1404 is overruled and the ticket stays open. The merge stands. Code does not merge or edit the two guides (town:228 kept, town:89 folded). A content editor compares them and keeps what is worth keeping, or Undoes Re-place run 1. Tier III, decided here, nothing goes to Jason.",
+     "cite": "decisions/0164 (curators not controllers; never overwrite a person words)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "An editor has compared the place_guides rows town:228 and town:89 for Tucson and kept what is worth keeping by hand, or Re-place run 1 is Undone; the guide-dup alert is then closed.",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1404,
+     "reason": "Duplicate No-go overruled by CEO: distinct pair key per ticket; ADR check already set: 0164."
+    }
+   ],
+   "session": "st-1755-270101025040"
   }
  ]
 }
