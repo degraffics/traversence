@@ -35095,6 +35095,23 @@
    "run": "53102803237",
    "evidence": "Actions run 53102803237 started (call st-2276-270101064832)",
    "session": "st-2276-270101064832"
+  },
+  {
+   "n": 2651,
+   "task": 2276,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code, data or setting change to this repo. tools/batch/release_job.py behaves as designed: its SYSTEM prompt lets the model answer 'CANNOT: <needs>' when sources are insufficient, and task #1001 showed both runs of rel-st999 did that (packet lacked app/lib/SupportQueue.php, Scheduler.php, MailImap.php/Mailboxes.php, support-ticket-console.php). Fix is in the job's input: re-run task #999 on TRV-20261218-00007 with those files in --files, or split gap 1 and gap 2 into two releases each with its own files. No tests to change; the proof is the re-run returning a release (FILE blocks + release.json) instead of CANNOT. Duplicate candidates stay unverified and unmerged.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run build job for task #999 (ticket TRV-20261218-00007) with app/lib/SupportQueue.php, app/lib/Scheduler.php, app/lib/MailImap.php, app/lib/Mailboxes.php and support-ticket-console.php added to --files, or split gaps 1 and 2 into separate releases that each fit; done when the batch returns a release, not CANNOT",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2276-270101064832"
   }
  ]
 }
