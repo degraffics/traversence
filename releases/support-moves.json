@@ -66476,6 +66476,22 @@
    "run": "53206404727",
    "evidence": "Actions run 53206404727 started (call st-1471-270101220304)",
    "session": "st-1471-270101220304"
+  },
+  {
+   "n": 4897,
+   "task": 3650,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3647 is the session machinery fix (SupportRun.php, 345253 bytes, over the 150000-byte cap) but was sent to the release build job, which answered CANNOT; a re-run gets the same packet and the same answer (its own No-go says so; rulings of #3501/#3597 already say this cannot go through the build job). Running it again once would waste a run, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3647 is a machinery fix for a session; the release build job cannot pack SupportRun.php (345253 bytes > 150000-byte cap), so a re-run repeats the same CANNOT. Needs the higher tier to assign it to a session as an expedited machinery fix (0184 s8)."
+    }
+   ],
+   "session": "st-3650-270101215823"
   }
  ]
 }
