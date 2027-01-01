@@ -49149,6 +49149,22 @@
    "run": "53154650956",
    "evidence": "Actions run 53154650956 started (call st-2872-270101145247)",
    "session": "st-2872-270101145247"
+  },
+  {
+   "n": 3678,
+   "task": 2882,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2761 stopped twice (st-2761-270101105711, st-2761-270101105959) for the same structural cause: sessions have no BATCH_API_KEY; release_job.py only writes the job line and submitting needs batch.py with the key (R0). A third run would fail identically, so escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2761 failed twice because this job has no BATCH_API_KEY, which only the site Batch lane holds. A rerun cannot succeed. The site lane needs to submit task #874 (TRV-20261218-00006) with test_markdelivery_migration.php and ReleaseWatch.php."
+    }
+   ],
+   "session": "st-2882-270101145306"
   }
  ]
 }
