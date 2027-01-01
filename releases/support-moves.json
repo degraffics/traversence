@@ -58526,6 +58526,33 @@
    "run": "53184188533",
    "evidence": "Actions run 53184188533 started (call st-3360-270101185736)",
    "session": "st-3360-270101185736"
+  },
+  {
+   "n": 4374,
+   "task": 3056,
+   "ticket": 540,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, thread, results of #2586-#2588 and tools/batch/release_job.py (--files nargs='*' default=[]). The open question is task #2586 (stopped: ADR check open for the ADR manager; duplicate check flagged five older tickets by similarity only). Decision (Tier I, machinery, no live harm or money): 0184 only defines the queue and does not set this, so nothing is new to rule; #2586 withdrawn as its two checks can't change the route. The cause is a wrong route: #2568 asked the site build job to change a repo-only tool a release zip can't carry. Fix is a session machinery fix (R0): make release_job.py refuse an empty --files, add tools/batch/test_release_job_files.py, check SupportRun::toBuildJob routes such a task to a session build; then re-run #2568. No test run (test file doesn't exist yet).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2586,
+     "reason": "Its ADR and duplicate checks cannot change the route; 0184 sets no rule on this and the duplicate hits are similarity only. The cause is a repo-only file sent to the site build job."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: task #2568 is a wrong route, not a job fault. Repo-only tools (tools/batch/release_job.py) go to a session machinery fix, never the site build job. Fix: release_job.py refuses an empty --files list, add tools/batch/test_release_job_files.py, and confirm app/lib/SupportRun.php toBuildJob sends such tasks to a session build; then re-run #2568 from TRV-20270101-00007.",
+     "cite": "R0 (sessions make expedited machinery fixes); decisions/0184 (support queue, no dead ends); tools/batch/release_job.py lines 32 and 40"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix: make tools/batch/release_job.py refuse an empty --files list, add tools/batch/test_release_job_files.py (fails on old code), check app/lib/SupportRun.php toBuildJob routes an empty or repo-only list to a session build, then re-run #2568 from TRV-20270101-00007",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3056-270101185354"
   }
  ]
 }
