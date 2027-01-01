@@ -45030,6 +45030,16 @@
    "evidence": "Proof stopped at check 2 (3374/3375): the records push was accepted, but records-fold.yml never ran, because a push to an orphan branch runs workflows from that branch's tree, which has no .github/. Next: finish the proof by dispatching the fold on main by hand; fix as its own PR (the tool dispatches records-fold.yml on main after its push), gated by the CTO and R&Q; switch-on held until then.",
    "key": "sm-records-off-main",
    "at": "2027-01-01T10:40:15Z"
+  },
+  {
+   "n": 3379,
+   "task": 2045,
+   "ticket": 451,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Cause: support move 2327 (task #1950, a Diagnostic's decide task on TRV-20261230-00041) was refused because a decide task answers with ONE typed action at most and it sent 2 (rule exercised in tools/support-step5-tests/no_dead_ends.php:295-297; SupportRun::DECIDE_SHAPE). Machinery fault, Tier 1, category Alert / dashboard/support confirmed. Fix: the Project Manager re-records the result of #1950 with one action. The duplicate check (#2044) listed possible duplicates TRV-20261225-00137, 20261226-00099/00100, 20270101-00026/00027 to merge or close against.",
+   "actions": [],
+   "session": "st-2045-270101103205"
   }
  ]
 }
