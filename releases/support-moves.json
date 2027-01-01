@@ -55210,6 +55210,32 @@
     }
    ],
    "session": "st-3209-270101172008"
+  },
+  {
+   "n": 4126,
+   "task": 2801,
+   "ticket": 506,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ticket TRV-20270101-00094 is the alert that build job rel-st2264-270101065408 (ticket TRV-20261226-00074, task #2264) answered CANNOT twice because app/lib/SupportRun.php (onBuildAnswer, buildFailed, block) was not in the job's files. Same cause as the earlier ruling on ticket 276 (move 3688, task #2800): an input gap, not a design question; SupportRun.php and tools/batch/release_job.py are in this packet and show the defect (onBuildAnswer -> buildFailed -> block retries once, RETRIES=1, with identical input). Tier I, decided here. Its duplicate check also lists five earlier tickets, so this alert is merged into the build's own ticket rather than opened as new work.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A batch release job cannot build the resend-once fix: SupportRun.php is too large to send whole and its slice was not given twice. Task #2264 on TRV-20261226-00074 is built by a session Builder that reads the repo (not the Batch lane), with SupportRun.php onBuildAnswer, buildFailed and block in view: a CANNOT answer is not resent, it opens a ticket event naming the missing file, and a CLI test fails on the old code. Send.py refusals are fixed at the cause (R8).",
+     "cite": "task #2264 CANNOT lines; move 3688 (ticket 276); decisions/0184 (no dead ends); CLAUDE.md R0, R8"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix (session build, not the Batch lane): the resend-once step must not resend an identical CANNOT answer. In app/lib/SupportRun.php give buildFailed/block a no-retry option that onBuildAnswer sets for an answer starting CANNOT: , so the task goes straight to its hand-off naming the missing file. Add a CLI test in tools/support-tests/ that fails on the old code (a Running rel-st task gets CANNOT: ...; asserts not Queued, tries unchanged, nothing resent, hand-off names the file; a non-CANNOT failure still retries once).",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): the batch job failed because SupportRun.php was never in its files. The fix is built by a session Builder with the repo in view, not by another batch job. This alert is tracked with TRV-20261226-00074 task #2264; once the fix lands that task is re-run from its ticket."
+    }
+   ],
+   "session": "st-2801-270101171952"
   }
  ]
 }
