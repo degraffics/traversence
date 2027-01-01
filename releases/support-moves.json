@@ -50342,6 +50342,22 @@
    "run": "53158380062",
    "evidence": "Actions run 53158380062 started (call st-2868-270101152433)",
    "session": "st-2868-270101152433"
+  },
+  {
+   "n": 3765,
+   "task": 2868,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #2584's release job failed twice (rel-st2584-270101090306, ...090508) with the same CANNOT: TaskCall.php, pm-task.yml and r6h_2067_db.php are not in the job's sources (TaskCall.php withheld) and the task is too big for one release. A third run would fail the same way; a machinery ticket TRV-20270101-00129 is already open. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2584 failed twice with the same CANNOT: the job packet lacks TaskCall.php, pm-task.yml and r6h_2067_db.php and the scope is too big for one release. A rerun cannot succeed; the packet or scope needs a fix by the machinery owner."
+    }
+   ],
+   "session": "st-2868-270101152433"
   }
  ]
 }
