@@ -189,16 +189,30 @@ class SendMapRule(unittest.TestCase):
             self.assertEqual(len(r), 1, files); self.assertIn('no integration map', r[0])
         self.assertEqual(send.map_problems({}, ['app/lib/X.php', 'tools/x'], None, MIRROR), [])   # a library alone needs none
 
+    def docs_with_handoffs(self):
+        """sm-main-tests (support #392): the map fixture goes in a scratch copy of the docs tree, never this checkout's handoffs/, which a
+        sparse checkout may not hold (FileNotFoundError) and which two runs at once would race on (one's cleanup removing the other's map).
+        Every other top-level entry is a link to this checkout, so the rules registry and master-aos.md are read as they are."""
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__('shutil').rmtree, d, True)
+        for e in os.listdir(ROOT):
+            if e not in ('handoffs', '.git'):
+                os.symlink(os.path.join(ROOT, e), os.path.join(d, e))
+        os.makedirs(os.path.join(d, 'handoffs'))
+        self.addCleanup(setattr, send, 'DOCS', send.DOCS)
+        send.DOCS = d
+        return d
+
     def test_a_named_map_is_checked_and_a_no_go_refuses(self):
-        f = os.path.join(ROOT, 'handoffs', '999999-zz-test-map.json')
-        try:
-            json.dump(with_(reuse=['app/lib/SupportQueue.php:gone']), open(f, 'w'))
-            r = send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR)
-            self.assertEqual(len(r), 1); self.assertIn('No-go', r[0]); self.assertIn('gone', r[0])
-            json.dump(dict(MAP, placement=PLACEMENT), open(f, 'w'))   # the rules registry (#2276) asks an admin map for its AOS §8 placement
-            self.assertEqual(send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR), [])
-        finally:
-            if os.path.exists(f): os.remove(f)
+        f = os.path.join(self.docs_with_handoffs(), 'handoffs', '999999-zz-test-map.json')
+        with open(f, 'w') as o:
+            json.dump(with_(reuse=['app/lib/SupportQueue.php:gone']), o)
+        r = send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR)
+        self.assertEqual(len(r), 1); self.assertIn('No-go', r[0]); self.assertIn('gone', r[0])
+        with open(f, 'w') as o:
+            json.dump(dict(MAP, placement=PLACEMENT), o)   # the rules registry (#2276) asks an admin map for its AOS §8 placement
+        self.assertEqual(send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-zz-test-map.json'}, self.PAGE, mkzip({'app/lib/X.php': '<?php'}), MIRROR), [])
+        os.remove(f)
         self.assertIn('isn\'t a file', send.map_problems({'ticket': 999999, 'map': 'handoffs/999999-none-map.json'}, self.PAGE, None, MIRROR)[0])
         # #2624: a name outside map_check.MAP_RULE is refused (release-send would never lay it over), whatever the working tree holds
         self.assertIn(send.map_check.MAP_RULE, send.map_problems({'ticket': 999999, 'map': 'handoffs/none.json'}, self.PAGE, None, MIRROR)[0])

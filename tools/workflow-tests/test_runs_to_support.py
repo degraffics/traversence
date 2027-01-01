@@ -116,11 +116,11 @@ class Readers(unittest.TestCase):
 
     def rec(self, kind, note, key='sm-work-43', session='session_abc', role='Builder'):
         import support_move
-        support_move.add_record(self.sd, kind, note, role, session, key=key)
+        support_move.add_record(self.sd, kind, note, role, session, key=key, context=40)   # support move 1158: a builder passes its context
         self.save()
 
     def run_rec(self, work, kind, note, as_):
-        run_record.add_run_record(self.sd, work, kind, note, as_=as_)
+        run_record.add_run_record(self.sd, work, kind, note, as_=as_, context=40)   # support move 1158: a builder passes its context
         self.save()
 
     def test_a_session_take_on_the_support_queue_reads_as_taken(self):
@@ -133,7 +133,7 @@ class Readers(unittest.TestCase):
     def test_a_take_by_its_support_ticket_number_counts_too(self):
         self.sd['moves'].append({'n': 8, 'event': 'result', 'ticket': 31, 'key': 'sm-work-43'})   # the site's number carried with the key
         import support_move
-        support_move.add_record(self.sd, 'start', 'build', 'Builder', 'session_n', ticket=31); self.save()
+        support_move.add_record(self.sd, 'start', 'build', 'Builder', 'session_n', ticket=31, context=40); self.save()
         self.assertEqual(triage.taken(triage.load_moves(self.q), 43), 'taken by session_n')
 
     def test_another_runs_plan_record_holds_the_ticket_until_it_ends(self):
