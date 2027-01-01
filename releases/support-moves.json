@@ -64509,6 +64509,21 @@
     }
    ],
    "session": "st-3589-270101210529"
+  },
+  {
+   "n": 4766,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Independent CTO review of C6 (PR #3183 head 40722728; zip sha matches). Diff vs live mirror b7c1b7f: only the 4 scoped files change. OwnCodes::unexpire now re-reads SELECT * FOR UPDATE (forUpdate(), as takeBack) inside the transaction, rechecks lastExpired under the lock and requires the same expired row id, builds the payload from the locked row: race closed. SiteFetcher::publicIp refuses 2001::/32 (bytes 20010000), 64:ff9b:1::/48 (0064ff9b0001), fec0::/10; 64:ff9b::/96 and IPv4-mapped still decided by the inner IPv4; every redirect hop re-checked (assertPublicHost+assertPort) and DNS pinned: no way round found. One deadline started before robots.txt, each request capped to what is left via CURLOPT_*_MS, refused under 0.2 s; callers without deadline_seconds unchanged; ClaimSite READER 10 s. ListingExtractor excludes contactpoint|postaladdress|geocoordinates; nested nodes in a business still read. PHP 8.0 syntax, php -l clean. c6-followups 21/21 ok here; c5-site's 13 fails are only files outside my sparse lib/ checkout (website/, ui/faq); unexpire-lock needs MariaDB, not run here (builder 10 ok). Non-blocking: DNS resolve time sits outside the deadline; entity/plan checks stay before the lock (unchanged). No blocking findings.",
+   "role": "CTO",
+   "session": "session_01CXLi5jcZErJSHqvTfiZneu",
+   "links": [],
+   "evidence": "Gate tier4: Go. Independent CTO review of C6 (PR #3183 head 40722728; zip sha matches). Diff vs live mirror b7c1b7f: only the 4 scoped files change. OwnCodes::unexpire now re-reads SELECT * FOR UPDATE (forUpdate(), as takeBack) inside the transaction, rechecks lastExpired under the lock and requires the same expired row id, builds the payload from the locked row: race closed. SiteFetcher::publicIp refuses 2001::/32 (bytes 20010000), 64:ff9b:1::/48 (0064ff9b0001), fec0::/10; 64:ff9b::/96 and IPv4-mapped still decided by the inner IPv4; every redirect hop re-checked (assertPublicHost+assertPort) and DNS pinned: no way round found. One deadline started before robots.txt, each request capped to what is left via CURLOPT_*_MS, refused under 0.2 s; callers without deadline_seconds unchanged; ClaimSite READER 10 s. ListingExtractor excludes contactpoint|postaladdress|geocoordinates; nested nodes in a business still read. PHP 8.0 syntax, php -l clean. c6-followups 21/21 ok here; c5-site's 13 fails are only files outside my sparse lib/ checkout (website/, ui/faq); unexpire-lock needs MariaDB, not run here (builder 10 ok). Non-blocking: DNS resolve time sits outside the deadline; entity/plan checks stay before the lock (unchanged). No blocking findings.",
+   "ticket": 322,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b551344024ddf8013e798ed5961bfb61f06621d2db2c941ed638fbc1354a9eb7",
+   "at": "2027-01-01T21:10:14Z"
   }
  ]
 }
