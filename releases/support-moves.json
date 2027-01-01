@@ -37142,6 +37142,21 @@
    "run": "53108936404",
    "evidence": "Actions run 53108936404 started (call st-2432-270101074733)",
    "session": "st-2432-270101074733"
+  },
+  {
+   "n": 2805,
+   "task": 2437,
+   "ticket": 324,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN. Cause: SiteShare::afterMoves (site/app/lib/SiteShare.php:227) flags every session 'record' move (kind action) on a non-machinery ticket via stepKind 'support-record-action'; 35+ flags on this ticket are sessions (e.g. moves 581..1930) hand-recording ticket actions the site should record itself (0184 \u00a78, move 22459). Fix stays out of SiteShare and its alert (Done-when): remove the need for a session to record an action. Changes: (1) tools/page-audit/support_move.py add_record (line ~379): for kind 'action' on a ticket, refuse with a pointer to the typed result actions (reply/move/task_done/set_field), which the site applies and threads itself as 'Applied (agent, call)'; keep the void path (line ~457, kind action voids N) and machinery-ticket records allowed. (2) The site's intake of an agent's result (SupportQueue/support result applier) to write the thread line for each typed action, which it already does ('Applied (agent...)'); verify no gap needing a hand record. (3) Playbook handoffs/builder-playbook.md: say actions go in the result, not a record. Tests: extend tools/support-step5-tests/test_site_share.php with a case: a session's record kind=action through add_record is refused and a result with typed actions is threaded and not flagged; run php tools/support-step5-tests/test_site_share.php $SITE_APP (currently PASS all 40; note a pre-existing 'Unknown column source' log line in its 6a broken-table case is expected), plus python tools/support tests for support_move refusals. Done-when check: after release, SiteShare flags with step 'recording the ticket's action by hand' = 0 for 7 days.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan set: stop sessions hand-recording actions (support_move.py add_record refuses kind action, points to typed result actions the site threads itself), playbook updated, test added to test_site_share.php; SiteShare and its alert unchanged."
+    }
+   ],
+   "session": "st-2437-270101074734"
   }
  ]
 }
