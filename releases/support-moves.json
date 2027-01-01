@@ -35568,6 +35568,16 @@
    "run": "53104380558",
    "evidence": "Actions run 53104380558 started (call st-1882-270101070348)",
    "session": "st-1882-270101070348"
+  },
+  {
+   "n": 2687,
+   "task": 2325,
+   "ticket": 299,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix; checked site/app/lib: SiteShare::isBuild (l.51) exempts only Builder-role start/result/release/end; SiteShare::afterMoves (l.227) flags any other session's 'end'; QueueDispatch::record($pdo,$id,$session,$kind,$body,$role,$x) (l.457) and QueueDispatch::BY exist and already write system 'end' lines (l.572/601/618); SupportSettle::close (l.158) calls SupportQueue::apply inside its transaction then SupportQueue::after; ReleaseWatch::supportOnLive (l.236) calls SupportQueue::onReleaseLive. tools/support-step5-tests/test_site_share.php exists; test_end_by_code.php does NOT yet exist and must be created). FILES/FUNCTIONS: 1) site/app/lib/SupportQueue.php apply(): for events close, merge, pend (and resolve-to-Closed), write the 'end' record by code via QueueDispatch::record($pdo,$id,QueueDispatch::BY,'end',<closing event, status, duplicate link or ADR cite>,<owning task role>), inside apply's transaction so it is atomic with the close and idempotent (skip if an 'end' by BY already exists for that event). 2) site/app/lib/SupportSettle.php close(): no separate write needed (goes through apply); add the settle rule name to the ctx so the end line cites it. 3) site/app/lib/ReleaseWatch.php supportOnLive(): after the byte-check and onReleaseLive, record 'end' by code per support ticket of the release (release id, sync sha, claims returned), idempotent per release. 4) site/app/lib/SiteShare.php: no change to isBuild; add a guard in afterMoves so a session's 'end' on a ticket whose end the site already wrote by code is not flagged (stepKind key site-share-support-record-end stays for true hand-made ends). 5) tools/page-audit/support_move.py: a non-Builder 'end' record is answered 'the site records the end itself' instead of accepted. TESTS: create tools/support-step5-tests/test_end_by_code.php (close, merge, pend and release Live each yield exactly one system 'end' line, none twice on replay, rolled back with a failed close); extend test_site_share.php (a site-written end raises no site-share-support-record-end flag; a hand-typed non-Builder end still does). Done when: php tools/support-step5-tests/test_end_by_code.php \"$SITE_APP\" and test_site_share.php PASS, and no new site-share-support-record-end flag for those cases. Existing moves 498/927/1401/2025/2083 stay as history. Tier 1, no money, no live-data change; R3 build-in-place, no drops. Next: Builder release from this plan.",
+   "actions": [],
+   "session": "st-2325-270101070311"
   }
  ]
 }
