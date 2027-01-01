@@ -50954,6 +50954,23 @@
    "run": "53160829368",
    "evidence": "Actions run 53160829368 started (call st-2612-270101154522)",
    "session": "st-2612-270101154522"
+  },
+  {
+   "n": 3812,
+   "task": 3031,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix; read app/lib/SupportRun.php: sendBuildJob ~1458, onBuildAnswer 1508, buildFailed 1570, block 592; app/lib/ReleaseJob.php:62 calls onBuildAnswer; app/lib/TaskCall.php read). Cause: onBuildAnswer treats every unsent answer, a CANNOT too, as buildFailed -> block() re-sends the same packet once (RETRIES=1), then opens a machinery ticket. Also sendBuildJob collects the job's live files only from app|website|trvgo paths found in DONE tasks' evidence, so a task whose plans name no such path gets an empty file list and CANNOT (#3018 twice). Files the build must name: app/lib/SupportRun.php (change), app/lib/ReleaseJob.php (read, it already hands off CANNOT at 68-83), app/lib/TaskCall.php (read). CHANGE 1, app/lib/SupportRun.php::onBuildAnswer: when not sent and $line matches /^\\**CANNOT\\**:\\s*(.+)/ (same pattern as line 561), do not call buildFailed or block's retry: call self::handOff($pdo, $t, $ticket, 'the release job ' . $call . ' needs: ' . need, '') so the task stops at once with its one question naming the need, no re-send, no buildKey machinery ticket; then self::freed($pdo). Non-CANNOT failures (refused, lost, batch failed) keep buildFailed unchanged. CHANGE 2 (test): new tools/support-step5-tests/build_job_cannot.php, modelled on build_job_retry.php: a Running rel-st task, onBuildAnswer(call,false,'CANNOT: needs app/lib/X.php') -> assert task No-go with question containing 'needs app/lib/X.php', tries unchanged (no new call_id / no Queued retry), no support ticket with intake id build-job-st<task>, and a non-CANNOT line still retries once then opens the machinery ticket; also run build_job_retry.php, build_job_finish.php and build-job-retry-test.php unchanged. CHANGE 3 (re-run): after it is live, re-add the #1637 task with app/lib/TaskCall.php and the two repeat-gate tests named in its files (build, Builder); names must appear as app/... paths in the plan's evidence so sendBuildJob attaches them. Tests not run here (plan only).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: in app/lib/SupportRun.php onBuildAnswer, a line starting CANNOT: hands the task off at once (handOff with the need named, no buildFailed, no re-send, no machinery ticket); other failures keep buildFailed. Add tools/support-step5-tests/build_job_cannot.php and run it with build_job_retry.php and build_job_finish.php. Files: app/lib/SupportRun.php, app/lib/ReleaseJob.php, app/lib/TaskCall.php",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3031-270101154443"
   }
  ]
 }
