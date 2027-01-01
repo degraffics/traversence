@@ -40819,6 +40819,22 @@
     }
    ],
    "session": "st-2590-270101090623"
+  },
+  {
+   "n": 3073,
+   "task": 2414,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: the Diagnostic's ADR check is open (it can't tell which decision sets this; 0184 is only the queue's own rules) and its duplicate check flags five possible duplicates without naming one match. The alert is a build job (rel-st1693) whose answer had no FILE or RELEASE blocks, twice. No cited source settles it, no single duplicate is confirmed, and the cause isn't found. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "ADR check open and no confirmed duplicate among five candidates; the release job failure (no FILE or RELEASE blocks, twice) needs the next tier."
+    }
+   ],
+   "session": "st-2414-270101090646"
   }
  ]
 }
