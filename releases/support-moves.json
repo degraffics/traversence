@@ -27832,6 +27832,16 @@
    "evidence": "Confirmed from the thread and app/admin/manifests.php: channel System (raised by the site's own code), category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (module 'config', section 'releases' exists in manifests.php line ~212). Priority 3 (Due) and tier 1 kept: no live harm, a failed batch build job, and task #1585's result shows the cause is a mis-scoped task #1391 (wrong sources, work already live as release 4 #872), not the Batch lane or release_job.py. Nothing raised or lowered. Note: duplicate check lists TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as likely duplicates; merge for the Resolving owner.",
    "actions": [],
    "session": "st-1586-270101025446"
+  },
+  {
+   "n": 2094,
+   "task": 1622,
+   "ticket": 408,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Both batch answers (research/ai-results/site-build-rel-st1614-261231223443 and ...225007, stop_reason end_turn, 239 and 182 tokens, blank=[]) are one-line 'CANNOT:' replies, which release_job.py's SYSTEM prompt tells the model to give when it lacks enough to build the release. Each says the work already landed in main as PR #3034 and the ticket was closed as a duplicate of sm-work-2334, so nothing is left to release. Each also says the title ('the crawler assigns only Open hubs') doesn't match the body, and the only source it was given was app/admin/manifests.php. The batch lane treats a CANNOT as 'no release', so it was re-sent once and failed the same way. The failure is not in the Batch lane or a blank answer. The packet for #1614 was built for a ticket whose work was already done or merged, and it carried the wrong files. Next: check whether TRV-20261226-00089 is closed or merged as a duplicate. If it is, close this ticket with that citation. If it isn't, re-run #1614 with the crawler hub-assignment source in its files. Not checked: the live state of TRV-20261226-00089, which the packet doesn't include. I ran no site tests, since the task names none.",
+   "actions": [],
+   "session": "st-1622-270101025447"
   }
  ]
 }
