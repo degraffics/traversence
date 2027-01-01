@@ -370,13 +370,18 @@ PMRUN = re.compile(r'\bpm-run \d{6,}\b|\bpm-\d{6,}(?:-\d{3})?\b')   # pm-run.yml
 
 
 def sess_of(move):
-    m = SESSION.search(str(move.get('session') or ''))
-    return m.group(0) if m else ''
+    """Pure (sm-sess-of-cse, move 2881): the move's session_ id; a cse_ id is the same session (cse_X is session_X), so it reads as
+    session_X. Normalised here, on read, not in support_move.py at record time: records already stored under cse_ ids must count, and
+    support_gates.sess_id is the one normaliser the support gates read by. A different session's id never matches."""
+    return sg.sess_id(move.get('session'))
 
 
 def ident(move):
-    """The move's maker as an identity: its session_ id, or a pm-run run id; '' for free text (Tier 4, move 21224 (4))."""
-    m = SESSION.search(str(move.get('session') or '')) or PMRUN.search(str(move.get('session') or ''))
+    """The move's maker as an identity: its session_ id (cse_ read as session_), or a pm-run run id; '' for free text (Tier 4, move 21224 (4))."""
+    s = sess_of(move)
+    if s:
+        return s
+    m = PMRUN.search(str(move.get('session') or ''))
     return m.group(0) if m else ''
 
 
@@ -491,7 +496,7 @@ def builder_problem(moves, ticket, builder):
     """Pure (CTO M3; Release & QA r1 must-fix 1): the handover's session is the ticket's builder: it recorded the build's start on the
     support ticket (support_move.py record start --ticket <id>). '' when it did. The rule that Planning, Build and Tier 4 come from another session rests on it."""
     starts = [m for m in moves if str(m.get('id')) == str(ticket) and (m.get('record') or {}).get('kind') == 'start']
-    if any(sess_of(m) == builder for m in starts):
+    if any(sess_of(m) == (sg.sess_id(builder) or builder) for m in starts):
         return ''
     ptr = [m['pointer'] for m in moves if m.get('pointer') and str(m.get('id')) == str(ticket)]
     return ('the handover names %s as its builder, but that session recorded no start on #%s, its support ticket (support_move.py record start '
