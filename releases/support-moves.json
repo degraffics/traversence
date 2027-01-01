@@ -52174,6 +52174,16 @@
    "run": "53164347685",
    "evidence": "Actions run 53164347685 started (call st-2738-270101161440)",
    "session": "st-2738-270101161440"
+  },
+  {
+   "n": 3903,
+   "task": 3070,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Reproduced: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" gives 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' (eval'd ReleaseWatch.php line 379, markDelivery) and 'FAIL no migration still marked'. Change: one file, tools/release-gate-tests/test_markdelivery_migration.php, line 12: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list beside the Database.php and Releases.php requires; the inline DocsRepo class already in the test is then used. app/lib/ReleaseWatch.php is unchanged. Proof test: the same command must print no FAIL line (all ok). Delivery: task #3069 (release job rel-st3069-270101161433, running); if it CANNOTs again because the packet lacks the test file, the packet builder is tracked on machinery ticket TRV-20270101-00183 and a session machinery-fix release (R0) delivers it. Done-when on the ticket already states this and stands.",
+   "actions": [],
+   "session": "st-3070-270101161346"
   }
  ]
 }
