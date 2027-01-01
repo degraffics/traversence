@@ -50468,6 +50468,22 @@
    "run": "53158905704",
    "evidence": "Actions run 53158905704 started (call st-1794-270101152905)",
    "session": "st-1794-270101152905"
+  },
+  {
+   "n": 3775,
+   "task": 2875,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #2662 ran twice (rel-st2662-270101094818, rel-st2662-270101095009) and both ended CANNOT (no packet files for the crawler hub-assignment fix); a third identical run would fail the same way. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2662 failed twice with CANNOT (the job lacks the crawler hub-assignment files and a packet built from TRV-20261225-00124); a third run would repeat it, so it needs a higher tier."
+    }
+   ],
+   "session": "st-2875-270101152903"
   }
  ]
 }
