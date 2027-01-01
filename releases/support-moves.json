@@ -34315,6 +34315,23 @@
     }
    ],
    "session": "st-2201-270101062637"
+  },
+  {
+   "n": 2595,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go, on the claims only. Build gate No-go for recrawl-zip-overwrite (zip 3f9b5f86 verified = PR #3132 head f60be260), on live mirror 3dca22e (Sync 05:32). The code holds. On upsertEntity's update path (unclaimed, not matched), keepPoint is true when the geocode source is staff, owner, visitor, site, match or exact (a person's or the Census's point, as before), or when the stored point is its own (NOT Geocoder::APPROX) and the find brings no point of its own (missing, or within 0.0002 degrees of a zip_coordinates row for its ZIP). Only then is lat/lon left out of the UPDATE. A find's own point still replaces a stored one ('a better source wins'), and a ZIP middle never replaces an own point. A read that fails keeps what is stored and files one ticket (ingest-point-read). A real move can't leave a kept point wrong: this update path is reached only by the composite_hash match, computeCompositeHash(name, address, zip). My probes: the same listing at a new ZIP, and at a new address in the same ZIP, each created a new listing. The old one kept its own point and ZIP, the same as on live, and no stored point was kept beside a new address. An identity match (matched) patches nothing, as before. MariaDB 10.11 with a fresh bench: recrawl-point 14 passed, 0 failed (live 9/5); variants-db 99/0; variants 90/0. Lint clean, nothing past PHP 8.0; no migrations; map_check Go. BLOCK: the zip check as the handover's session (session_01CXLi5ipKeF1k45JH4zjsqe), with main's claims, refuses 'app/ui/faq/030-the-directory-get-local/2270-why-is-a-pin-marked-approximate.md: changes (top) with no change claim'. Fix, with no rebuild: checkout.py claim app/ui/faq/030-the-directory-get-local/2270-why-is-a-pin-marked-approximate.md:: --change under that session; then I re-gate the same sha. Also a finding for the session manager, machinery: the new session hook (sm-hook-heredoc-gap, #3120) refused my read-only 'F=$(cd $S/zh && find \u2026)' as 'runs $S/zh by its path', so a cd inside $( ) is read as a script run.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3132"
+   ],
+   "evidence": "Gate build: No-go, on the claims only. Build gate No-go for recrawl-zip-overwrite (zip 3f9b5f86 verified = PR #3132 head f60be260), on live mirror 3dca22e (Sync 05:32). The code holds. On upsertEntity's update path (unclaimed, not matched), keepPoint is true when the geocode source is staff, owner, visitor, site, match or exact (a person's or the Census's point, as before), or when the stored point is its own (NOT Geocoder::APPROX) and the find brings no point of its own (missing, or within 0.0002 degrees of a zip_coordinates row for its ZIP). Only then is lat/lon left out of the UPDATE. A find's own point still replaces a stored one ('a better source wins'), and a ZIP middle never replaces an own point. A read that fails keeps what is stored and files one ticket (ingest-point-read). A real move can't leave a kept point wrong: this update path is reached only by the composite_hash match, computeCompositeHash(name, address, zip). My probes: the same listing at a new ZIP, and at a new address in the same ZIP, each created a new listing. The old one kept its own point and ZIP, the same as on live, and no stored point was kept beside a new address. An identity match (matched) patches nothing, as before. MariaDB 10.11 with a fresh bench: recrawl-point 14 passed, 0 failed (live 9/5); variants-db 99/0; variants 90/0. Lint clean, nothing past PHP 8.0; no migrations; map_check Go. BLOCK: the zip check as the handover's session (session_01CXLi5ipKeF1k45JH4zjsqe), with main's claims, refuses 'app/ui/faq/030-the-directory-get-local/2270-why-is-a-pin-marked-approximate.md: changes (top) with no change claim'. Fix, with no rebuild: checkout.py claim app/ui/faq/030-the-directory-get-local/2270-why-is-a-pin-marked-approximate.md:: --change under that session; then I re-gate the same sha. Also a finding for the session manager, machinery: the new session hook (sm-hook-heredoc-gap, #3120) refused my read-only 'F=$(cd $S/zh && find \u2026)' as 'runs $S/zh by its path', so a cd inside $( ) ",
+   "ticket": 455,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "3f9b5f86fd9f5f6b0be712764ae374d07b3ff3447d97fec8527b3af24a24835a",
+   "at": "2027-01-01T06:30:59Z"
   }
  ]
 }
