@@ -34942,6 +34942,23 @@
    "run": "53102337591",
    "evidence": "Actions run 53102337591 started (call st-2250-270101064406)",
    "session": "st-2250-270101064406"
+  },
+  {
+   "n": 2640,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-hook-subst-false, PR #3133 head ae58ebe8 (align.py +34 -2, tests +20). subst_end() takes a $( ) outside single quotes (not $(( arithmetic, not escaped, with nested parens and quotes counted) out of its segment, checks its text as commands of its own, and leaves one $__SUBST__ word in its place. A script's leading #! line is skipped before its lines are checked. My two false refusals are gone: 'F=$(cd $S/x && find . -name \"*.php\")' and 'F=$(cd $S/x && find . -name x)' are allowed (main refused both). 'bash ok.sh' with '#!/usr/bin/env bash' is allowed (main refused it). The same script with a push-to-main line is still refused. Still refused, as on main: a push to main inside $( ), inside \"$( )\", nested two deep, behind timeout inside $( ), a script run inside $( ), a live-site POST inside $( ), a backtick push, and cd $(...) followed by a push to main. The newly refused command I found: a push to main in a subshell inside the substitution, y=$( ( ...push... ) ), which main let through. I couldn't reproduce the builder's second in my probes; its note doesn't name the two. Parity: my 25-command run, the 23- and 25-command prefix and heredoc sets, and 35 more: nothing went from refused to allowed except the three false refusals above. tools/rules-tests: OK.\n\nAdvisory, URGENT, a separate ticket, a gap main has had all along: a compound command's keyword in front hides what follows from the hook. A push to main written as a brace group { ...; }, after if-then, inside a for-do loop, after !, in a function body f() { ...; }; f, after true && { ...; }, or in a case arm, and a live-site POST after if-then, are all allowed on main and on this head (8 forms, probed). Fix: in words() or commands(), strip a leading {, !, then, do, else, elif, if, while, until, time, or a name() or name() { head, and read case arms; add each of those eight as a refused test. Also: this very note was refused when passed inline, because the hook reads a quoted --note's words as commands; passed through a file here.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3133"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-hook-subst-false, PR #3133 head ae58ebe8 (align.py +34 -2, tests +20). subst_end() takes a $( ) outside single quotes (not $(( arithmetic, not escaped, with nested parens and quotes counted) out of its segment, checks its text as commands of its own, and leaves one $__SUBST__ word in its place. A script's leading #! line is skipped before its lines are checked. My two false refusals are gone: 'F=$(cd $S/x && find . -name \"*.php\")' and 'F=$(cd $S/x && find . -name x)' are allowed (main refused both). 'bash ok.sh' with '#!/usr/bin/env bash' is allowed (main refused it). The same script with a push-to-main line is still refused. Still refused, as on main: a push to main inside $( ), inside \"$( )\", nested two deep, behind timeout inside $( ), a script run inside $( ), a live-site POST inside $( ), a backtick push, and cd $(...) followed by a push to main. The newly refused command I found: a push to main in a subshell inside the substitution, y=$( ( ...push... ) ), which main let through. I couldn't reproduce the builder's second in my probes; its note doesn't name the two. Parity: my 25-command run, the 23- and 25-command prefix and heredoc sets, and 35 more: nothing went from refused to allowed except the three false refusals above. tools/rules-tests: OK.\n\nAdvisory, URGENT, a separate ticket, a gap main has had all along: a compound command's keyword in front hides what follows from the hook. A push to main written as a brace group { ...; }, after if-then, inside a for-do loop, after !, in a function body f() { ...; }; f, after true && { ...; }, or in a case arm, and a live-site POST after if-then, are all allowed on main and on this head (8 forms, probed). Fix: in words() or commands(), strip a leading {, !, then, do, else, elif, if, while, until, time, or a name() or name() { head, and read case arms; add each of those eight as a refused test. Also: this very note was refused when passed inline, because the hook reads a quoted --",
+   "key": "sm-hook-subst-false",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "ae58ebe8eaf8e268a45ef55cda87fd8b48d3efc5",
+   "at": "2027-01-01T06:46:45Z"
   }
  ]
 }
