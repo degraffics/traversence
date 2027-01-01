@@ -43125,6 +43125,21 @@
    "key": "sm-nations-page-access",
    "context_k": 60,
    "at": "2027-01-01T09:56:58Z"
+  },
+  {
+   "n": 3241,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on PR #3146 head e81ecf96. No-go 3223 is fixed: alias_problem refuses an alias whose value runs git, gh, a network command, a shell, eval, trap, alias, a prefix, or a command named by $. 29 alias probes: the shopt + p origin main form, curl, g=git, command/\\git, /usr/bin/git, GIT_DIR=x git, xargs, nice, exec, { and !, time, echo; git, several at once, --, $'', quoted, and gh and ssh. All are refused. ll=\"ls -l\" passes. test_session_hooks passes. Advisory, not a regression: an alias for python3 -c, node -e, perl -e, php -r or npx passes. So does the same code called directly (python3 -c \"...subprocess git push...\" passes on main), so it is the hook's existing limit on interpreter strings, not something this PR adds. Left to the ticket's owner to decide whether to close it in a later release.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on PR #3146 head e81ecf96. No-go 3223 is fixed: alias_problem refuses an alias whose value runs git, gh, a network command, a shell, eval, trap, alias, a prefix, or a command named by $. 29 alias probes: the shopt + p origin main form, curl, g=git, command/\\git, /usr/bin/git, GIT_DIR=x git, xargs, nice, exec, { and !, time, echo; git, several at once, --, $'', quoted, and gh and ssh. All are refused. ll=\"ls -l\" passes. test_session_hooks passes. Advisory, not a regression: an alias for python3 -c, node -e, perl -e, php -r or npx passes. So does the same code called directly (python3 -c \"...subprocess git push...\" passes on main), so it is the hook's existing limit on interpreter strings, not something this PR adds. Left to the ticket's owner to decide whether to close it in a later release.",
+   "key": "sm-hook-eval-ceiling",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "e81ecf96d0ff461a0470acf3d20a73f22c58022f",
+   "at": "2027-01-01T09:57:02Z"
   }
  ]
 }
