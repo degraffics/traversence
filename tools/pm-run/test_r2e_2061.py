@@ -162,13 +162,13 @@ def test_failed_runs_no_flood_no_loop_3131():
           'note': F.note('PM task call', 'pm-task #502', 'failure', '5', 'https://x/5') + ' (its ticket #502 refused the record)'}
     assert F.due([fb], 'PM task call', 'failure', now, ticket=502)[0] == 'held', 'a fallback record on #2061 still holds its own ticket'
     assert F.due([fb], 'PM task call', 'failure', now, ticket=503)[0] == 'new'
-    assert "named=\"$t\"" in wf and 'test(\\"#$named' in wf, "a repeat's count is its own ticket's runs"
     assert F.where('Support task call', 'support-task #500 t1')[0] == 500 and F.where('Support task call', 'support-task #501 t1')[0] == 501
     wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.github', 'workflows', 'run-failures.yml')).read()
     assert "github.event.workflow_run.event != 'pull_request'" in wf, "a PR's run is left to the PR's own checks"
     assert 'run_failure.py due "$NAME" "$CONCLUSION" "$t"' in wf and '[ "$st" = held ]' in wf and 'if [ "$ping" = yes ]' in wf, 'the workflow obeys due and ping'
     held = wf.index('[ "$st" = held ]')
     assert held < wf.index('run_record.py record') and held < wf.index('queue-ping.yml/dispatches'), 'held: no record, no ping'
+    assert "named=\"$t\"" in wf and 'test(\\"#$named' in wf, "a repeat's count is its own ticket's runs"
 
 
 def test_send_refuses_a_more_the_site_would_drop_2067():
