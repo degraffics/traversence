@@ -66,4 +66,12 @@ hb.step(d, {'page': (True, {})}, 'a', 'https://x.test', mailer, T(3))
 t('closed records older than 90 days are dropped (Q19)', d['records'] == [], d)
 
 print(f'\n{P} passed, {F} failed')
-sys.exit(1 if F else 0)
+
+
+def test_all_checks_pass():
+    """pytest's view of the checks above, run as the module loads (sm-main-tests-2: no sys.exit at collection)."""
+    assert F == 0, '%d failed' % F
+
+
+if __name__ == '__main__':
+    sys.exit(1 if F else 0)

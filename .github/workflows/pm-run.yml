@@ -279,6 +279,8 @@ jobs:
       contents: write          # #2067 r5b: the plan pool's state on main and the route record
       id-token: write
       actions: write           # #2067 r5b: the batch taken again on the Batch lane (pm-run, lane batch)
+    env:
+      BATCH_N: ${{ matrix.b }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
     steps:
       - uses: actions/checkout@v6
       - uses: actions/checkout@v6
@@ -297,7 +299,7 @@ jobs:
       - id: brief
         run: |
           mkdir -p verdicts
-          { echo 'text<<EOF_BRIEF_2035'; python3 tools/pm-run/triage.py brief batches/b${{ matrix.b }}.json verdicts/b${{ matrix.b }}.json; echo 'EOF_BRIEF_2035'; } >> "$GITHUB_OUTPUT"
+          { echo 'text<<EOF_BRIEF_2035'; python3 tools/pm-run/triage.py brief batches/b${BATCH_N}.json verdicts/b${BATCH_N}.json; echo 'EOF_BRIEF_2035'; } >> "$GITHUB_OUTPUT"
       - id: claude
         uses: anthropics/claude-code-action@v1
         continue-on-error: true   # #2067 r5b: the next step reads why it ended; a batch with no checked verdicts still fails the job below
@@ -321,7 +323,7 @@ jobs:
           out=$(sed -n 's/^out=//p' pool.txt); because=$(sed -n 's/^because=//p' pool.txt)
           echo "out=$out" >> "$GITHUB_OUTPUT"
           if [ "$out" = 1 ]; then
-            python3 tools/page-audit/run_record.py record 2035 decision --note "PM triage run ${{ github.run_id }} batch ${{ matrix.b }}: route: batch, because $because. The run is asked again on the Batch lane (pm-run, mode triage, lane batch)." || true
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM triage run ${{ github.run_id }} batch ${BATCH_N}: route: batch, because $because. The run is asked again on the Batch lane (pm-run, mode triage, lane batch)." || true
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/pm-run.yml/dispatches" -f ref=main -f 'inputs[mode]=triage' -f 'inputs[lane]=batch' || echo "::warning::the Batch-lane run wasn't asked; the next run takes the Batch lane from the pool's state"
             echo "::notice::route: batch, because $because"
           fi
@@ -330,8 +332,8 @@ jobs:
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
-          python3 tools/pm-run/triage.py check batches/b${{ matrix.b }}.json verdicts/b${{ matrix.b }}.json
-          python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//' > verdicts/b${{ matrix.b }}.cost
+          python3 tools/pm-run/triage.py check batches/b${BATCH_N}.json verdicts/b${BATCH_N}.json
+          python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//' > verdicts/b${BATCH_N}.cost
       - uses: ./.github/actions/sealed-upload
         if: always()
         with:
@@ -548,6 +550,7 @@ jobs:
       PM_AS: Project Manager (pm-run ${{ github.run_id }})
       KIND: apply
       CALL: pm-${{ github.run_id }}-${{ matrix.g }}
+      GROUP_N: ${{ matrix.g }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
       GH_TOKEN: ${{ github.token }}
       BENCH_DB_HOST: 127.0.0.1
       BENCH_DB_NAME: lv_main
@@ -602,7 +605,7 @@ jobs:
         run: |
           [ -n "$HEALTH_TOKEN" ] || HEALTH_TOKEN=$(printf '%s' "$CHECK_ACCOUNTS" | python3 -c "import json,sys;print(json.load(sys.stdin).get('health_token',''))" 2>/dev/null || true); [ -z "$HEALTH_TOKEN" ] || echo "::add-mask::$HEALTH_TOKEN"
           code=$(curl -sS --max-time 60 -A 'traversence-pm-run' -H "Authorization: Bearer $HEALTH_TOKEN" 'https://traversence.com/api/health.php?part=claude_capacity' -o health.json -w '%{http_code}' || true)
-          urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${{ matrix.g }}.json')).get('priority') == 'P1' else '')")
+          urgent=$(python3 -c "import json; print('--urgent' if json.load(open('groups/g${GROUP_N}.json')).get('priority') == 'P1' else '')")
           python3 tools/pm-run/triage.py route health.json build "$code" $urgent --plan-state releases/plan-pool.json | tee r.txt
           r=$(sed -n 's/^route=//p' r.txt); because=$(sed -n 's/^because=//p' r.txt)
           { echo "ok=$([ "$r" = agent ] || [ "$r" = session ] && echo 1 || echo 0)"; echo "why=route: $r, because $because"; echo "route=route: $r, because $because"; } >> "$GITHUB_OUTPUT"
@@ -612,7 +615,7 @@ jobs:
         env:   # #2067: step outputs reach the script as text through env, never pasted into it (a backtick ran as a command)
           BUILD_ROUTE: ${{ steps.cap.outputs.route }}
         run: |
-          G=groups/g${{ matrix.g }}.json
+          G=groups/g${GROUP_N}.json
           # #2061 r2e: never plan or deliver a ticket a session or another run took since the read (49969130394 planned #2061 a minute after
           # a session's take): main's moves now, each ticket checked; a taken one leaves the group, said on #2035
           git pull -q --ff-only origin main || true
@@ -668,7 +671,7 @@ jobs:
           ids="$IDS"
           if [ "$CAP_OK" = "1" ] && [ -z "$ids" ]; then exit 0; fi   # every ticket was taken since the read: said on #2035 above
           if [ "$CAP_OK" != "1" ]; then
-            python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} group ${{ matrix.g }}: $CAP_WHY. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            python3 tools/page-audit/run_record.py record 2035 decision --as "$PM_AS" --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} group ${GROUP_N}: $CAP_WHY. The site starts it again on the event that frees capacity (DecidingPm::resume)."
             exit 0
           fi
           python3 tools/pm-run/triage.py result "$EXEC_FILE" > res.txt || echo "status=failed" > res.txt
@@ -695,7 +698,7 @@ jobs:
             ak=$(sed -n 's/^act_kind=//p' tr.txt); an=$(sed -n 's/^act_note=//p' tr.txt)
             per="$per#$i $ts; "; sts="$sts $ts"
             if [ "$ts" = "partial" ] && [ -n "$rest" ]; then
-              dw=$(python3 -c "import json,sys; print(next((t.get('done_when') or '' for t in json.load(open('groups/g${{ matrix.g }}.json'))['tickets'] if int(t['id']) == $i), ''))")
+              dw=$(python3 -c "import json,sys; print(next((t.get('done_when') or '' for t in json.load(open('groups/g${GROUP_N}.json'))['tickets'] if int(t['id']) == $i), ''))")
               python3 tools/page-audit/queue.py done-when "$i" "$(printf '%s\n\nStill to do (a partial delivery, pm-run %s): %s' "$dw" "${{ github.run_id }}" "$rest")" --as "$PM_AS" --live-only "a partial delivery's rest added to its Done when as planned (#2067 r2g)" || true
             fi
             python3 tools/page-audit/run_record.py record "$i" result --as "$AS" --note "PM delivery run ${{ github.run_id }}: $ts · $([ "$ts" != "$st" ] && [ -n "$tw" ] && printf '%s · ' "$tw")$line · cost \$$cost (the builder's call, for the group #${ids// /, #}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -704,7 +707,7 @@ jobs:
           done
           # #2061 r2e: the group's summary is its tickets' own verdicts ("done" said for #160 and #81, both partial)
           gst=$(python3 tools/pm-run/triage.py group-status $sts)
-          python3 tools/page-audit/run_record.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${{ matrix.g }} (#${ids// /, #}): ${gst:-$st} (${per%; }) · $line; cost \$$cost"
+          python3 tools/page-audit/run_record.py record 2035 result --as "$PM_AS" --note "PM delivery run ${{ github.run_id }} group ${GROUP_N} (#${ids// /, #}): ${gst:-$st} (${per%; }) · $line; cost \$$cost"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
       - name: Keep the call's steps with the run for one day
         if: always() && steps.claude.outputs.execution_file != ''
@@ -732,6 +735,7 @@ jobs:
       actions: write          # queue-ping at once (R38)
     env:
       QUEUE_AS: Project Manager (pm-run ${{ github.run_id }}, plan ${{ matrix.p }})
+      PLAN_N: ${{ matrix.p }}   # a matrix value from read's output: through env, never pasted into a script (#2067; sm-main-tests-2)
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
@@ -757,7 +761,7 @@ jobs:
           CHECK_ACCOUNTS: ${{ secrets.CHECK_ACCOUNTS }}
         run: |
           git config --global user.name "PM run"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          P=plans/p${{ matrix.p }}.json
+          P=plans/p${PLAN_N}.json
           # #2061 r2e: never plan a ticket a session or another run took since the read (pm-run 49969130394 planned #2061, taken at move 14521)
           # #2067 r6 (move 17277): with none of its tickets left, the run takes the first of its next candidates nobody took (lock.py spare_next),
           # so its one plan slot is used (pm-run 50109067020 dropped #2090 and planned nothing while the expedited #2109 waited)
@@ -784,7 +788,7 @@ jobs:
           [ -n "$ids" ] || r=none   # every ticket was taken since the read: no plan call
           echo "route=$r" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
           if [ "$r" = wait ]; then
-            python3 tools/page-audit/run_record.py record 2035 decision --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): route: wait, because $because. The site starts it again on the event that frees capacity (DecidingPm::resume)."
+            python3 tools/page-audit/run_record.py record 2035 decision --note "PM run waits for capacity (#2035): mode deliver, run ${{ github.run_id }} plan ${PLAN_N} (#${ids// /, #}): route: wait, because $because. The site starts it again on the event that frees capacity (DecidingPm::resume)."
           else
             for i in $ids; do
               python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --note "PM plan (#2035): route: $r, because $because. pm-run ${{ github.run_id }} plans its scope and Done when (with #${ids// /, #})$([ "$r" = batch ] && echo '; the site'"'"'s scope call does it by the Batch API (DecidingPm::plans)')."
@@ -812,7 +816,7 @@ jobs:
           if [ "$(sed -n 's/^out=//p' pool.txt)" = 1 ]; then
             because=$(sed -n 's/^because=//p' pool.txt)
             for i in $IDS; do python3 tools/page-audit/run_record.py record "$i" decision --role project-manager --note "PM plan (#2035): route: batch, because $because. pm-run ${{ github.run_id }}'s plan call found the plan pool out; the site's scope call does it by the Batch API (DecidingPm::plans)." || true; done
-            python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${IDS// /, #}): route: batch, because $because" || true
+            python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${PLAN_N} (#${IDS// /, #}): route: batch, because $because" || true
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
             exit 0
           fi
@@ -820,7 +824,7 @@ jobs:
           st=$(sed -n 's/^status=//p' res.txt); line=$(sed -n 's/^line=//p' res.txt)
           cost=$(python3 tools/pm-run/triage.py cost "$EXEC_FILE" | sed 's/usd=//')
           ids="$IDS"
-          python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${{ matrix.p }} (#${ids// /, #}): $st · $line · cost \$$cost"
+          python3 tools/page-audit/run_record.py record 2035 result --note "PM plan run ${{ github.run_id }} plan ${PLAN_N} (#${ids// /, #}): $st · $line · cost \$$cost"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/queue-ping.yml/dispatches" -f ref=main || true
   end:
     # #2035 r3g (item 0): the run's one end record. A plan or group result is posted while other jobs still run (plan 000 of 49940076198

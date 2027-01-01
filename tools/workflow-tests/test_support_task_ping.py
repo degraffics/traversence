@@ -30,4 +30,12 @@ ok(any('start' in n.lower() and 'running' in n.lower() for n in names[:-1]) and 
    'it comes after the run\'s start and its session (the moves are on main by then)')
 ok('GITHUB_TOKEN' not in run and 'secrets.' not in run, 'it carries no secret (nothing in the request decides anything)')
 print('%d failed' % fails)
-sys.exit(1 if fails else 0)
+
+
+def test_all_checks_pass():
+    """pytest's view of the checks above, run as the module loads (sm-main-tests-2: no sys.exit at collection)."""
+    assert fails == 0, '%d failed' % fails
+
+
+if __name__ == '__main__':
+    sys.exit(1 if fails else 0)

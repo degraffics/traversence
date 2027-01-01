@@ -49,4 +49,12 @@ ok('started: the next n, the move names its task, ticket, call and run, with evi
 ok('refused: a start with no call or no run', 'call' in refused(lambda: sm.add_started(d2, 1, 1, '', '1')) and 'run' in refused(lambda: sm.add_started(d2, 1, 1, 'st-1', ' ')))
 ok('a question is an action type the applier takes', 'question' in sm.ACTION_TYPES and refused(lambda: sm.check_actions([{'type': 'question', 'task_id': 1, 'to': 'PM', 'question': 'Which?'}])) == '')
 print('%d failed' % fails)
-sys.exit(1 if fails else 0)
+
+
+def test_all_checks_pass():
+    """pytest's view of the checks above, run as the module loads (sm-main-tests-2: no sys.exit at collection)."""
+    assert fails == 0, '%d failed' % fails
+
+
+if __name__ == '__main__':
+    sys.exit(1 if fails else 0)

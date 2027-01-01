@@ -91,4 +91,12 @@ else:
 if item[4]:
     print("PASS ticket 2's page.php, page.mjs and gate.php run and pass in support-task.yml's setup")
 print('%d checks, %d failed' % (n, fails))
-sys.exit(1 if fails else 0)
+
+
+def test_all_checks_pass():
+    """pytest's view of the checks above, run as the module loads (sm-main-tests-2: no sys.exit at collection)."""
+    assert fails == 0, '%d failed' % fails
+
+
+if __name__ == '__main__':
+    sys.exit(1 if fails else 0)
