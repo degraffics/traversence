@@ -39618,6 +39618,23 @@
    "run": "53114101676",
    "evidence": "Actions run 53114101676 started (call st-2523-270101083708)",
    "session": "st-2523-270101083708"
+  },
+  {
+   "n": 2985,
+   "task": 2524,
+   "ticket": 414,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file changes. tools/batch/release_job.py (job(), SYSTEM 'CANNOT:' rule) and the Batch lane behaved correctly: task #1476's packet named no live source files, so the job could only answer CANNOT, and the task was withdrawn (task #1654 result; #2398 cause found). Done-when set in #2508 stands. Tests: none needed as no code changes; proof is the unchanged release_job.py and thread lines. Remaining: one task telling the owner of TRV-20261225-00120 to re-plan with real source files if still wanted.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Tell the owner of TRV-20261225-00120 that task #1476 was not re-run: its packet named no live source files; re-plan it with real source files if the fix (the crawler assigns only Open hubs) is still wanted",
+     "action": "reply",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2524-270101083641"
   }
  ]
 }
