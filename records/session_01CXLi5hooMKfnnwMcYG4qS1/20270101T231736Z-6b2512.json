@@ -1,0 +1,22 @@
+{
+ "id": "20270101T231736Z-6b2512",
+ "session": "session_01CXLi5hooMKfnnwMcYG4qS1",
+ "at": "2027-01-01T23:17:36Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "result",
+  "--key",
+  "sm-queue-six-tickets",
+  "--role",
+  "Builder",
+  "--session",
+  "session_01CXLi5hooMKfnnwMcYG4qS1",
+  "--note",
+  "Diagnosis (no code changed): why foldAlertTickets left TRV-20270101-00214..00218 (ids 626-630) open. (1) Reached: yes. queue-pull.php:30 calls SupportRun::fromGit, the only move applier, and fromGit calls foldAlertTickets after every ping's moves (SupportRun.php:3499, live mirror ee76377). (2) Query shape matches: old alertMove (b7c1b7f, SupportRun.php:3356) opened them through receive('system') with id 'support-move-'+md5(key)[:12] (intake_key system:support-move-...), and the system map joins detail into request as 'Detail: support move N (task #T) on TRV-...', which the fold's regex reads; status Diagnosing passes its filter (it excludes only Closed, merged, Merge undone). (3) Cause: every target is Closed, and the fold skips a Closed target by design (SupportRun.php:3400, and SupportQueue::merge:1094 refuses one). From releases/support-moves.json: session ...fBH8sMM3q7XK closed tickets 578-595 as duplicates of #568 (moves 4550-4617), then re-sent the same results for the same tasks (4721 task 2933 on 578 TRV-20270101-00166, 4724/579, 4729/580, 4731/581, 4734/582, then 4739-4784 on 583-595). Each re-send was refused (the task was already Done) and, before #974, opened an Alert ticket naming that Closed ticket: 4721-4734 are 626-630 (214-218, top rows by 4735 at 20:58), 4739-4784 are 631-641 (219-229). The fold merged none after #974 went live: the 51 merged_into are all older, pre-#974 merges. Confirm with one live read of ticket 626's page: its request names TRV-20270101-00166. (4) Proposed fix: an Alert ticket whose source ticket is Closed is folded into it anyway. SupportQueue::merge gains a code-only flag (no page or move can pass it) to merge into a Closed ticket, and foldAlertTickets passes it only when the target is Closed. The kept ticket stays Closed, its thread gets 'TRV-x merged into this ticket: a move re-sent after it closed (#644)', and Undo of merge still brings the alert back (merge only, never a delete: CTO 4747/4750). Alternative: close the alert as moot, with Reopen as its Undo. Test: test_move_fail_no_ticket.php (6) gets a Closed-source case (an alert on a Closed ticket is merged and its Undo sticks). (5) Release: it touches SupportRun.php (the fold) and SupportQueue.php (merge); Release B (PR #3186) holds the SupportRun.php claim and is under gate, so adding it would void B's zip sha and gates. It goes as its own small release (A3) right after B is live, starting from B's live copy."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hooMKfnnwMcYG4qS1"
+ },
+ "msg": "Support move: result record (session_01CXLi5hooMKfnnwMcYG4qS1)"
+}
