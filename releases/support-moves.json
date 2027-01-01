@@ -55955,6 +55955,16 @@
    "at": "2027-01-01T17:44:15Z",
    "work": 2061,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 4183,
+   "task": 2367,
+   "ticket": 515,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert confirmed: raised by the site's own code (build-job-st2348), 0184 \u00a71 makes a self-found failure an Alert. Area config/releases confirmed: the 'releases' section exists in the admin manifests (app/admin/manifests.php:189, Releases module, config group) and the failing component is the release job (tools/batch/release_job.py). Tier I confirmed: a machinery fix inside the Project Manager's lane, nothing for Jason. Priority confirmed as Urgent (2), the level the clock set when the 240-minute Incoming allowance passed; the provisional 3 no longer stands. Cause seen: the job's SYSTEM prompt answers 'CANNOT: ...' when the files aren't enough, and the ticket's wording ('split into ') shows the file list was cut off. The release job was told to re-run #1247 with its files, and it failed twice on that. The fix is for the ticket's resolving task to check the packet and files handed to the job. Task #2365's ADR check (0184 sets the support queue) and the duplicate check (possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are still open, and the ticket's own escalation task #2997 covers them.",
+   "actions": [],
+   "session": "st-2367-270101173945"
   }
  ]
 }
