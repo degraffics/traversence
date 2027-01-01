@@ -45760,6 +45760,19 @@
    "verdict": "go",
    "sha": "bea1ffc054f2d5acd0a34788e702dfdff31b0b916af304c5628cfe47800041ee",
    "at": "2027-01-01T11:02:19Z"
+  },
+  {
+   "n": 3431,
+   "event": "record",
+   "kind": "decision",
+   "note": "Decision: (b), with no path added. queue.py switch's only live acts are front-off and front-on (open and undo are refused at the CLI since #2035), and switch_files returns '' for both, so no live switch writes releases/proving-set.json: each writes one move on queue-moves.json, already in records.LANDS. So: add switch to records.SCHEMA (queue.py, only '1126' and front-off|front-on, only --as), drop land(direct=True) from commit_switch, and commit_switch never writes proving-set.json (open/undo dead code removed). The fold's allowlist stays the 4 files it is today (smaller than (b) as written; (a) adds a workflow with contents: write); behaviour the same: one queue move, same message, landed like every record.",
+   "role": "Builder",
+   "session": "session_01CXLi5j9BDKopYjFyS6t3gB",
+   "links": [],
+   "evidence": "Decision: (b), with no path added. queue.py switch's only live acts are front-off and front-on (open and undo are refused at the CLI since #2035), and switch_files returns '' for both, so no live switch writes releases/proving-set.json: each writes one move on queue-moves.json, already in records.LANDS. So: add switch to records.SCHEMA (queue.py, only '1126' and front-off|front-on, only --as), drop land(direct=True) from commit_switch, and commit_switch never writes proving-set.json (open/undo dead code removed). The fold's allowlist stays the 4 files it is today (smaller than (b) as written; (a) adds a workflow with contents: write); behaviour the same: one queue move, same message, landed like every record.",
+   "key": "sm-queue-switch-fold",
+   "context_k": 45,
+   "at": "2027-01-01T11:02:42Z"
   }
  ]
 }
