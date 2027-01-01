@@ -49854,6 +49854,28 @@
     }
    ],
    "session": "st-2986-270101151246"
+  },
+  {
+   "n": 3730,
+   "task": 2815,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question (task #2335): which live-mirror files does #1242's crawler Open-hubs fix change? Answer: none. 'Fix the cause: the crawler assigns only Open hubs' is the Issue playbook's leftover worked example (claude-docs/support-queue-playbooks.md:67; design/mockups/2487/audit.md B13 and findings/release-qa-lead.md:25 record that two tickets got it by mistake). deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json generalised the step to 'Fix the cause' (ticket TRV-20261218-00005 task #808). So there is no crawler change to build; the CANNOT answers (tasks #1287, #1884, #2331) were correct. Re-running #1242 with invented files would be wrong (R3: never invent what is set).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #1242 on TRV-20261225-00120 (the leftover playbook example, crawler assigns only Open hubs) is a stray step, not a real change: no crawler files exist to name. Do not re-run it with --files. Its ticket gets a real plan from its own request (TRV-20261225-00120 is release-path fixes per the 2487 audit), or the stray task is withdrawn there. Tier I, decided by the Project Manager.",
+     "cite": "claude-docs/support-queue-playbooks.md:67; design/mockups/2487/audit.md B13; deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1242 on TRV-20261225-00120 is withdrawn as a stray playbook-example step (or re-planned from that ticket own request with real files in --files), and no build job for it ends with CANNOT.",
+     "cite": "tasks #1287, #1884, #2335; design/mockups/2487/audit.md B13"
+    }
+   ],
+   "session": "st-2815-270101151307"
   }
  ]
 }
