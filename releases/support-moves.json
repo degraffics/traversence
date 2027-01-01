@@ -26514,6 +26514,16 @@
    "verdict": "notpage",
    "sha": "8e6bc0920baba5fc7cf784c9a9a4c91cbd160d4f5aaff9a735fcb020c11372ab",
    "at": "2027-01-01T02:31:08Z"
+  },
+  {
+   "n": 1989,
+   "task": 1184,
+   "ticket": 302,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and git log. Support move 512 (task #1177, TRV-20261218-00005) was refused because task #1177 was Queued on call st-1177-261226231502 while the result came from the older call st-1177-261226214501. Commits: 2cae2c3ef (21:47 UTC) started the 214501 call. 8eb230b6b (23:17 UTC) started a second call, 231502, for the same task. So the task was re-queued onto a new call while the first was still running, and the first call's result arrived stale. The refusal is the queue correctly rejecting a superseded call's result, not lost work. Cause: a re-dispatch of #1177 overlapped its earlier call. Fix: the PM reads TRV-20261218-00005 and records #1177's result from the current call (231502). This looks like a duplicate of TRV-20261225-00137 or TRV-20261226-00099, per the duplicate check; merge it there. I did not read those tickets.",
+   "actions": [],
+   "session": "st-1184-270101022854"
   }
  ]
 }
