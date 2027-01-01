@@ -23880,6 +23880,23 @@
    "evidence": "Cause located in tools/page-audit/release_send.py: latest_on() falls back to (on or ms)[-1], so gates()/tier4_missing() reported 'its latest record is No-go (move N)' for a record on another sha. Already fixed in main by PR #3084 (e3fed4e3d): no_record_on() (release_send.py:344) says 'no <gate> record on this zip's sha (...) yet; records on other shas ... do not count' and names no other move, used at lines 365 and 415 guarded by on_zip(). Test tools/workflow-tests/gates_test.py: 21 tests OK, including test_no_record_on_this_zip_names_no_other_zips_move. Remaining: Release & QA on PR #3084 per the builder's result.",
    "actions": [],
    "session": "st-1148-270101001933"
+  },
+  {
+   "n": 1787,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sq-settle-407 r2 (zip 0843c50a verified = PR #3108 head 7a708756), on live mirror aacfe3a (Sync 00:02). My No-go 1770 is answered. (1) A busy task is now Running, or Queued with a call id (BUSY_SQL), in running(), candidates() and the FOR UPDATE re-check in stillFree(). My probe from 1770 on this zip: a duplicate alert whose task was sent and not started is left alone (one() returns '', not merged), and its start then runs on an open ticket. 4 new tests cover the sweep, one(), the event path and a send between the read and the move. (2) The zip check as the handover's session (session_01CXLi5k2mmMREVb19shekwF), with main's claims, is clean: 5 files, nothing dropped, no unclaimed change. The advisory is taken too: the event path's task Done is written inside the move's transaction (one()'s $inside). 1706 and 1717's other fixes stand unchanged. MariaDB 10.11, fresh database each, both arguments: settle_by_code 48/48 (live 1 of 1 failed: no SupportSettle.php); queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. map_check Go; lint clean, nothing past PHP 8.0; no migrations (support_settle_backup is made by code, safe twice, in OWN). Advisory, not blocking: startTask writes the task's call_id in autocommit just before its send and never re-reads the ticket, so a send already under way (a ticket read before a settle commits) still goes out for the now-closed ticket. That window is milliseconds, and any close by a person has it too. A later fix could refuse a send or a start (startTask, onStarted, packetFor) when the ticket is Closed or merged. Not run: send.py --check (refused by the session hook); api, b2_verify, done_when_whole (this container's DB setup).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3108"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sq-settle-407 r2 (zip 0843c50a verified = PR #3108 head 7a708756), on live mirror aacfe3a (Sync 00:02). My No-go 1770 is answered. (1) A busy task is now Running, or Queued with a call id (BUSY_SQL), in running(), candidates() and the FOR UPDATE re-check in stillFree(). My probe from 1770 on this zip: a duplicate alert whose task was sent and not started is left alone (one() returns '', not merged), and its start then runs on an open ticket. 4 new tests cover the sweep, one(), the event path and a send between the read and the move. (2) The zip check as the handover's session (session_01CXLi5k2mmMREVb19shekwF), with main's claims, is clean: 5 files, nothing dropped, no unclaimed change. The advisory is taken too: the event path's task Done is written inside the move's transaction (one()'s $inside). 1706 and 1717's other fixes stand unchanged. MariaDB 10.11, fresh database each, both arguments: settle_by_code 48/48 (live 1 of 1 failed: no SupportSettle.php); queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31, the same on live. map_check Go; lint clean, nothing past PHP 8.0; no migrations (support_settle_backup is made by code, safe twice, in OWN). Advisory, not blocking: startTask writes the task's call_id in autocommit just before its send and never re-reads the ticket, so a send already under way (a ticket read before a settle commits) still goes out for the now-closed ticket. That window is milliseconds, and any close by a person has it too. A later fix could refuse a send or a start (startTask, onStarted, packetFor) when the ticket is Closed or merged. Not run: send.py --check (refused by the session hook); api, b2_verify, done_when_whole (this container's DB setup).",
+   "ticket": 407,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "0843c50a197f9a7a71adbe0ffaa5a443f1233f6ad428a89afac4757611788bb8",
+   "at": "2027-01-01T00:21:56Z"
   }
  ]
 }
