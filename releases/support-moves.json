@@ -53851,6 +53851,19 @@
    "run": "53168890624",
    "evidence": "Actions run 53168890624 started (call st-3155-270101165210)",
    "session": "st-3155-270101165210"
+  },
+  {
+   "n": 4025,
+   "event": "record",
+   "kind": "decision",
+   "note": "Incident 16:50 UTC: every live-read since ~16:41 fails at 'Read the pages': the test staff sign-in is locked (the site's too-many-tries throttle, until 16:57 UTC). Cause likely #3166's effect: by-hand reads now run in parallel, each signs in afresh, so a burst (5 reads at 16:40-16:41, more at 16:46) trips the sign-in throttle. Runs 53168594961, 53168613418, 53168707058. Dispatches stopped; a fix builder (reuse one sign-in per burst or serialize the sign-in step, and back off on 'Too many tries') takes the next free slot.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5iqgViD1CokVVAX3SF",
+   "links": [],
+   "evidence": "Incident 16:50 UTC: every live-read since ~16:41 fails at 'Read the pages': the test staff sign-in is locked (the site's too-many-tries throttle, until 16:57 UTC). Cause likely #3166's effect: by-hand reads now run in parallel, each signs in afresh, so a burst (5 reads at 16:40-16:41, more at 16:46) trips the sign-in throttle. Runs 53168594961, 53168613418, 53168707058. Dispatches stopped; a fix builder (reuse one sign-in per burst or serialize the sign-in step, and back off on 'Too many tries') takes the next free slot.",
+   "key": "sm-liveread-concurrency",
+   "context_k": 175,
+   "at": "2027-01-01T16:52:00Z"
   }
  ]
 }
