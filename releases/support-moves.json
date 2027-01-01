@@ -58184,6 +58184,28 @@
    "evidence": "Decided stopped task #3322: Escalate. The ticket is Escalated, so no action runs the task again once; answering with no action ([]).",
    "actions": [],
    "session": "st-3329-270101184222"
+  },
+  {
+   "n": 4349,
+   "task": 3333,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked site/app/lib/SupportRun.php: onBuildAnswer (line 1524) already sends a line starting CANNOT to buildCannot (1615), which writes the No-go line and hands the task off with the need named, with no re-send and no machinery ticket (support #568). php tools/support-step5-tests/build_job_cannot.php $SITE_APP: 13 checks, 0 failed (PASS 2: five CANNOTs stopped with their question, none re-sent; PASS 3: a refused answer is still re-sent once). build_job_retry.php and build_job_finish.php pass except check 9 'table unreadable', which fails here only because the test DB has no support_tasks table (SQLSTATE 42S02), not for the CANNOT path. Tasks #3018 and #3032 failed because SupportRun.php (340 KB) is over the build job's size limit and it was not in the packet, so a second build of the same fix is not needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II decision: the CANNOT hand-off fix is already live (SupportRun::onBuildAnswer and buildCannot, support #568) and covered by tools/support-step5-tests/build_job_cannot.php (13 checks pass). No further build on SupportRun.php: it is over the build job size limit and re-running the same task fails the same way. Any later change to that file goes in a new small class the job can write whole, with a bounded hook. The one open piece is to re-run task #1765 on TRV-20261231-00040 with app/lib/TaskCall.php and the two repeat-gate tests.",
+     "cite": "app/lib/SupportRun.php:1524,1615; tools/support-step5-tests/build_job_cannot.php; decisions/0184"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1765 on TRV-20261231-00040 (the repeat-gate fix) with app/lib/TaskCall.php and the two repeat-gate tests in its files; the CANNOT hand-off is already live, so no SupportRun.php change is in it.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3333-270101184144"
   }
  ]
 }
