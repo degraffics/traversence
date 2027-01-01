@@ -28495,6 +28495,21 @@
    "run": "53080489658",
    "evidence": "Actions run 53080489658 started (call st-1667-270101031118)",
    "session": "st-1667-270101031118"
+  },
+  {
+   "n": 2145,
+   "task": 1667,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found, not a code fault in the Batch lane: both batch answers for task #1633 (rel-st1633-261231234718, rel-st1633-270101000031; research/ai-results/site-build-*/) ended end_turn with a one-line 'CANNOT:' reply, which tools/batch/release_job.py's system prompt (line 29) tells the model to give when it lacks input. The packet held only UsageMeter, BatchFeeder and BatchRun. The plan handoffs/2067-r6i-plan-ticket9.md also puts the change in .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/DecidingPm.php and app/lib/TaskCall.php, plus the r6h test harness tools/deciding-pm-tests/r6h_2067_db.php. The plan says TaskCall.php is ticket 11's, so it can only be touched after ticket 11's release is live. The retry resent the same file list, so it failed the same way. Fix: re-run #1633 with those files in the packet, and build it after ticket 11. Cost was about $0.06 per batch.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the build jobs for #1633 were sent without the files the plan names (pm-run.yml, triage.py, DecidingPm.php, TaskCall.php, and the r6h test harness), so the model answered CANNOT twice. It was not a Batch lane fault. Next: re-run #1633 with the full file list, after ticket 11 releases TaskCall.php."
+    }
+   ],
+   "session": "st-1667-270101031118"
   }
  ]
 }
