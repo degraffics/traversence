@@ -135,6 +135,20 @@ $ok('6 (3): three more clock runs with nothing changed: no merge tried, no line 
 SupportQueue::unmerge($pdo, $child, 'Release & QA', '', 'it belongs on its own');   // something changes: the ticket merged into the member is restored
 $r8 = SupportIntake::foldSystemDuplicates($pdo);
 $ok('6 (3): once something changes, the next run tries again and the merge goes through', (int) $row($m1)['merged_into'] === $k1 && $r8['merged'] === 1 && $tries === $t0 + 1 && count($said($m1)) === 1, $r8);
+// a one-off database fault (R&Q's 3346): a deadlock inside the merge is not merge's refusal: no back-off line, and the next run merges it
+$k2 = $old('release-job-22-rel-f1', 'A Batch release job was not sent (ticket #22)');
+$m2 = $old('release-job-22-rel-f2', 'A Batch release job was not sent (ticket #22)');
+$pdo->exec("UPDATE support_tasks SET status = 'Done'");
+$pdo->exec('DROP TABLE IF EXISTS fold_fault'); $pdo->exec('CREATE TABLE fold_fault (id INT)'); $pdo->exec('INSERT INTO fold_fault VALUES (1)');
+$pdo->exec('DROP TRIGGER IF EXISTS fold_fault_t');
+$pdo->exec("CREATE TRIGGER fold_fault_t BEFORE UPDATE ON support_tickets FOR EACH ROW BEGIN IF NEW.merged_into IS NOT NULL AND OLD.merged_into IS NULL AND (SELECT COUNT(*) FROM fold_fault) > 0 THEN SIGNAL SQLSTATE '40001' SET MESSAGE_TEXT = 'Deadlock found when trying to get lock'; END IF; END");
+$tries = 0; $g9 = $logs();
+$r9 = SupportIntake::foldSystemDuplicates($pdo);
+$pdo->exec('DELETE FROM fold_fault');   // the fault was once
+$ok('6 (3): a one-off database fault in the merge is reported failed with its No-go, but with no back-off line', $row($m2)['merged_into'] === null && isset($r9['failed'][$row($m2)['ticket_no']]) && count($said($m2)) === 0 && $logs() === $g9 + 1, [$r9, $said($m2)]);
+$r10 = SupportIntake::foldSystemDuplicates($pdo);
+$ok('6 (3): the next run tries it again and merges it', (int) $row($m2)['merged_into'] === $k2 && $r10['merged'] === 1 && $tries === 2, [$r10, $tries]);
+$pdo->exec('DROP TRIGGER IF EXISTS fold_fault_t'); $pdo->exec('DROP TABLE IF EXISTS fold_fault');
 SupportIntake::$foldHook = null;
 
 echo "\n" . ($n - $fails) . ' of ' . $n . " pass\n";

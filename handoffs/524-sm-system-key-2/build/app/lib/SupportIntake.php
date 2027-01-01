@@ -603,6 +603,7 @@ final class SupportIntake
      * number, key and status, and the kept ticket's key before; a merge that does not happen writes nothing. A merge SupportQueue::merge refuses (for
      * one, a ticket others are merged into) backs off (sm-system-key-2, R&Q's 2893): the refused ticket gets one line saying why, in plain words, with
      * the pair's state as its evidence, and one No-go; the clock tries that pair again only once that state changes (refusalState), never each tick.
+     * Only merge's own refusals back off: a database fault (a PDOException, a deadlock) or a throw from the callback is tried again on the next run.
      */
     public const FOLD_WHO = 'the system (one ticket per finding, #516)';
     public static ?Closure $foldHook = null;   // TV_TEST only: runs before each merge (a test starts a task there)
@@ -637,7 +638,9 @@ final class SupportIntake
                 $refused->execute([(int) $r['id'], self::FOLD_REFUSED . '%']); $was = json_decode((string) $refused->fetchColumn(), true);
                 if (is_array($was) && ($was['state'] ?? '') === $state) { $out['skipped'][(string) $r['ticket_no']] = 'refused before, nothing changed since'; continue; }   // backed off
                 if (self::$foldHook !== null && PHP_SAPI === 'cli' && getenv('TV_TEST')) (self::$foldHook)($pdo, $r);
-                $within = function (PDO $pdo, array $o, array $k) use ($f, $short, $keep, $tz, $busySql): bool {   // inside the merge's transaction: re-read, back up, re-key
+                $ran = false;   // set once merge's own checks passed: a throw after that is no refusal of merge's (R&Q's 3346)
+                $within = function (PDO $pdo, array $o, array $k) use ($f, $short, $keep, $tz, $busySql, &$ran): bool {   // inside the merge's transaction: re-read, back up, re-key
+                    $ran = true;
                     $q = $pdo->prepare('SELECT ' . $busySql . ' AS busy FROM support_tasks t WHERE t.ticket_id = ? FOR UPDATE'); $q->execute([(int) $o['id']]);   // every task row locked, each read by BUSY_SQL itself
                     foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $isBusy) if ((int) $isBusy) return false;
                     $cur = $pdo->prepare('SELECT intake_key FROM support_tickets WHERE id = ?'); $cur->execute([(int) $k['id']]); $before = (string) $cur->fetchColumn();
@@ -656,7 +659,8 @@ final class SupportIntake
                 } catch (Throwable $x) {
                     $why = mb_substr($x->getMessage(), 0, 300);
                     $out['failed'][(string) $r['ticket_no']] = mb_substr($why, 0, 160);
-                    try {   // said once, on the refused ticket; the pair waits until its state changes (sm-system-key-2)
+                    $rule = !$ran && get_class($x) === RuntimeException::class;   // merge's own refusal (its rules, before the callback); a PDOException (a deadlock, a lost connection) or any other fault is tried again next run, with its No-go
+                    if ($rule) try {   // said once, on the refused ticket; the pair waits until its state changes (sm-system-key-2)
                         SupportQueue::line($pdo, (int) $r['id'], 'action', self::FOLD_WHO, self::FOLD_REFUSED . $keep['ticket_no'] . ': ' . rtrim($why, '.') . '. This is the same finding (' . $short . ') as '
                             . $keep['ticket_no'] . ', so it should be one ticket, but the merge was refused. The clock won\'t try again until this ticket or ' . $keep['ticket_no'] . ' changes (its status, its merge, or the tickets merged into it); do what the reason says, and the next clock run folds it.',
                             '', '', $tz, null, '', (string) json_encode(['state' => $state, 'into' => (int) $keep['id'], 'family' => $f, 'why' => $why], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
