@@ -25123,6 +25123,21 @@
     }
    ],
    "session": "st-428-270101011005"
+  },
+  {
+   "n": 1877,
+   "event": "record",
+   "kind": "result",
+   "note": "Rework r2 of sq-settle-407b after the CTO's tier4 No-go (move 1870), on PR #3115, zip sha256 02ad51042543aac79c59a385c2bc7cbaecfb48d2c5928984ed69f0afa7603aaf, built on mirror e5a6a10 (Sync 01:09; the six libraries are byte-equal to fafb766). (a) reopenCandidates reads only tickets with a rule-4 line that hasn't been undone (EXISTS on support_thread undo_data rule work, not undone), so a person-set Pending, Other ticket wait is never read, and it reads past a kept cursor that wraps (cursor run 'reopen'). (b) New settle_work case: LIMIT+1 person-set waits ahead of an older rule-4 close whose Work ticket is reopened with no event; the catch-up reopens it and leaves the waits alone (2 checks fail on fa500761). The not-blocking note is taken: the FAQ says a Founder's import closes too. settle_work 54/54, settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31; support-step5 before and after differ only in settle_work, the flaky build_job_retry pair, and reply_shots (it only needs lv_main to exist locally). zipcheck --session clean, map_check Go, preflight passed (waits on tier4 and build for this sha). No gates recorded by the builder. Context is at ~185k, so a further round needs a fresh builder from handoffs/407-sq-settle-407b.md.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5jqa5UsF1RGKVtPs2f",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3115"
+   ],
+   "evidence": "Rework r2 of sq-settle-407b after the CTO's tier4 No-go (move 1870), on PR #3115, zip sha256 02ad51042543aac79c59a385c2bc7cbaecfb48d2c5928984ed69f0afa7603aaf, built on mirror e5a6a10 (Sync 01:09; the six libraries are byte-equal to fafb766). (a) reopenCandidates reads only tickets with a rule-4 line that hasn't been undone (EXISTS on support_thread undo_data rule work, not undone), so a person-set Pending, Other ticket wait is never read, and it reads past a kept cursor that wraps (cursor run 'reopen'). (b) New settle_work case: LIMIT+1 person-set waits ahead of an older rule-4 close whose Work ticket is reopened with no event; the catch-up reopens it and leaves the waits alone (2 checks fail on fa500761). The not-blocking note is taken: the FAQ says a Founder's import closes too. settle_work 54/54, settle_by_code 48, queue_turn 62, run_cap 22, sweep_starve 10, no_dead_ends 40, task_contract 31; support-step5 before and after differ only in settle_work, the flaky build_job_retry pair, and reply_shots (it only needs lv_main to exist locally). zipcheck --session clean, map_check Go, preflight passed (waits on tier4 and build for this sha). No gates recorded by the builder. Context is at ~185k, so a further round needs a fresh builder from handoffs/407-sq-settle-407b.md.",
+   "ticket": 407,
+   "context_k": 185,
+   "at": "2027-01-01T01:16:16Z"
   }
  ]
 }
