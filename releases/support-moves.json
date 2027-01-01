@@ -26138,6 +26138,16 @@
    "evidence": "Builder started: align.py pre() reads scripts run by bash/sh/source/. and checks each line (one nested level), refuses unreadable scripts; tests added.",
    "key": "sm-hook-script-gap",
    "at": "2027-01-01T02:16:41Z"
+  },
+  {
+   "n": 1957,
+   "task": 1001,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a Batch fault. Both runs of build job rel-st999 (research/ai-results/site-build-rel-st999-261226081202 and ...082502; stop_reason end_turn, 252 and 393 output tokens, none blank, ~$0.07 each) answered with the one-line 'CANNOT:' that tools/batch/release_job.py SYSTEM prompt allows when the sources are insufficient. Both say the packet lacked app/lib/SupportQueue.php (inbound(), reply(), Pending prior-status storage, escalate/tier+1), app/lib/Scheduler.php (to register the support@ reader job), MailImap.php/Mailboxes.php context and support-ticket-console.php, so gaps 1 and 2 of task 65 can't be built whole and safely. The identical input was re-sent, so it failed identically. Fix: re-run task #999 with those files added to the job's --files (or split gap 1 and gap 2 into separate releases that each fit); resending the same packet will fail again. Also the duplicate check lists TRV-20261225-00139/-00146/-00148, TRV-20261226-00003/-00017 as possible duplicates: the Project Manager's task 1000 must settle that.",
+   "actions": [],
+   "session": "st-1001-270101021340"
   }
  ]
 }
