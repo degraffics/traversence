@@ -49652,6 +49652,22 @@
    "run": "53156397129",
    "evidence": "Actions run 53156397129 started (call st-2964-270101150753)",
    "session": "st-2964-270101150753"
+  },
+  {
+   "n": 3714,
+   "task": 2964,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #2954 was built twice by the release job (rel-st2954-270101145850 and the retry) and both answers were CANNOT: app/lib/SupportRun.php is not given. The retry already ran once with the same inputs, so running it again repeats the same input gap; machinery ticket TRV-20270101-00171 is open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2954 failed twice with the same CANNOT (app/lib/SupportRun.php not given); a third identical run cannot succeed. It needs its --files changed (sliced SupportRun.php onBuildAnswer/buildFailed/block, BatchRun retry path, tools/batch/release_job.py)."
+    }
+   ],
+   "session": "st-2964-270101150753"
   }
  ]
 }
