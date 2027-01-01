@@ -61018,6 +61018,28 @@
    "evidence": "Cause found (read: the ticket thread, handoffs/plan-2334-rolling-batch.md, the live app/lib/SupportIntake.php in the packet, tools/support-tests/). Job B (task #2701, tools/support-tests/rolling_batch.php) answered CANNOT because its test must call SupportIntake::runRolling, which job A adds; the live SupportIntake.php does not have runRolling (no match in the packet's copy or in this repo; only the plan mentions it) and tools/support-tests/rolling_batch.php does not exist. So job B was built before job A was live, and it was not given SupportIntake.php or the runRolling signature (the plan's Job A line gives the signature, but the job needs the file or a stated contract). The fault is job ordering and input packing, not release_job.py: a plain re-send repeats it (same as earlier #1989/#1990, #2136/#2137, #2687). Fix: run job A (runRolling) to Live first, then re-request job B with SupportIntake.php named by full path (app/lib/SupportIntake.php) in a Done task's evidence, or state runRolling(PDO $pdo, int $limit = 10): int in B's task text and plan. The duplicate check's matches (TRV-20261225-00139/-00146/-00148, TRV-20261226-00017/-00051) carry the same cause; this ticket can merge into them. Tier 1 stays. (packet's release_job.py was only 71 chars, so it was not read for more.)",
    "actions": [],
    "session": "st-2717-270101193923"
+  },
+  {
+   "n": 4539,
+   "task": 3456,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. #3105 (the fix) failed twice with CANNOT because its packet omitted the files it must edit (tools/batch/release_job.py:32,40 --files default empty, max_tokens 16000; SupportRun::sendBuildJob/ReleaseJob are on the live mirror): the bug blocks its own fix, so a third release-job run cannot succeed. Checked: no tools/*/test_release_job_files.py exists yet. Decision: this is a machinery fix, done by a session that is given the files (R0 exception, decisions/0184 \u00a78), not re-run through the release job.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II decision: the fix to the release job packet (named files passed in; whole-file jobs over max_tokens refused with a split-into-releases message) is an expedited machinery fix, built by a session handed release_job.py, SupportRun.php and ReleaseJob.php directly, because the release job cannot build the fix for its own packet bug. Nothing goes to Jason. Task #2199 is then re-planned as releases that each fit (json and md separately) from TRV-20261225-00146. Machinery ticket TRV-20270101-00193 is the same cause and follows this fix.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session with the files given: in tools/batch/release_job.py and the site ReleaseJob/SupportRun::sendBuildJob pass every file a task names into the job packet; refuse a job whose named files exceed what max_tokens returns whole, with a split-into-releases message; add tools/batch-tests/test_release_job_files.py; run it and cite PASS; then re-run task #2199 as releases that fit",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3456-270101194043"
   }
  ]
 }
