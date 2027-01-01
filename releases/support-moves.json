@@ -53068,6 +53068,22 @@
    "run": "53166860845",
    "evidence": "Actions run 53166860845 started (call st-3126-270101163513)",
    "session": "st-3126-270101163513"
+  },
+  {
+   "n": 3967,
+   "task": 3106,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix, machinery, Tier I). Cause read in live mirror app/lib/SupportRun.php sendBuildJob (~l.1478-1492): the files given to a build job come only from a regex over the done tasks' evidence, #\\b(?:app|website|trvgo)/...\\.(php|js|css|json|html)#, so releases/support-queue-playbooks.json, claude-docs/support-queue-playbooks.md, tools/... and .md paths are never found; the prompt then says '(none named)' and the job answers CANNOT. Second cause: those two files (203 KB + 45 KB) cannot be returned whole in the job's max_tokens 32000; the 150000-byte total already skips files silently. tools/batch/release_job.py:40 --files is the same gap for the CLI form. No test_release_job_files.py exists yet. CHANGES: (1) app/lib/SupportRun.php sendBuildJob: widen the path regex to releases/, claude-docs/, tools/, decisions/, handoffs/ and .md/.py/.txt (still skipping paths that are not real files under the root); put the named files into the job as before. (2) Same function: before sending, if any named file that the task says to edit whole is over a per-file whole-return limit (about 40000 bytes, about 12k tokens; the sum of such files must fit max_tokens), do not send; call buildFailed-style hand-off with the message 'too large to return whole: split into releases that each fit (name the sections), or edit by section' so no job is spent. (3) Read-only files stay allowed in context up to the 150000 total. (4) tools/batch/release_job.py: add the same size refusal in job() for --files bodies over the limit, exit nonzero with the split message. (5) Task #2199 then re-run as several releases, each editing a slice (a few playbooks) of support-queue-playbooks.json/.md, each under the limit. TESTS: new tools/batch/test_release_job_files.py (python, no framework, ok/FAIL lines, exit 1 on failure): a task naming releases/x.json and claude-docs/x.md gets both in its packet; a named file over the limit is refused with 'split into releases'; a small file passes; must fail on old code. Plus php tools/support-step5-tests/no_dead_ends.php \"$SITE_APP\" (keeps release_job.py SYSTEM and SupportRun::buildSystem in step) and python3 tools/batch/test_batch_maxtokens.py must still pass. Not run here: this step is a plan only.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 3106,
+     "evidence": "Plan recorded: widen named-file paths in SupportRun::sendBuildJob, refuse over-size whole-file jobs with a split-into-releases message (also in release_job.py), add tools/batch/test_release_job_files.py, then re-run #2199 as releases that fit."
+    }
+   ],
+   "session": "st-3106-270101163051"
   }
  ]
 }
