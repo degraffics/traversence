@@ -1,0 +1,64 @@
+{
+    "id": 942,
+    "title": "Code closes Work-queue imports in Diagnosing whose Work ticket is already cleared or withdrawn: Closed: Work done, with its reason and Undo (support #407, relea",
+    "why": "Support #407 release 2, under the CTO's Tier IV Go with seven conditions (support move 1699; 0184 §5's note of 2026-12-31, PR #3109). Built on release 1 as live (#939, sq-settle-407 r2) and reusing its helpers in place: close() (one transaction: tasks locked and re-read FOR UPDATE, none busy by BUSY_SQL, the engine's move, the Undo line inside it, one()'s $inside step; it gains a $during step for rule 4's task withdrawals and Undo data), stillFree, undoLineIn, cursor($run) (rule 4 keeps its own run 'work'), ensureBackup, failed. SupportSettle rule 4 (workDone, settleWork): (1) only a ticket whose first thread line is the work_queue door's import naming its legacy_task_id, never a title match; (2) its Work ticket cleared (cleared_at set, undone_at empty) or withdrawn (undone_at set); 'Consolidated into #N' with an open root waits on the root's support ticket (pend, Other ticket, link waits_on; resumes by resumeWaiters); (3) Diagnosing, no busy task, no reply or note, nothing a person wrote after the import, a staff or system channel only; (4) the new code-only event closed_work through SupportQueue::apply, closed_reason 'Work done: Work #N: <done_how>: its Work-queue ticket was cleared/withdrawn at <t> UTC', each ticket's row and tasks backed up first in support_settle_backup, a one-time backlog sweep (marker row sq-settle-407b-backlog) in the tick, then the event (SupportRun::onWork('closed') settles before waking followers) and the catch-up (sweep, past its cursor); (5) Undo (settle_close rule work, settle_wait) puts back status, status_at, due_at, capacity_wait and each task; reopening (TaskCall::reopenSweep, Corrections::reopenIfReturned, QueueReview::unconsolidate/unretire call workReopened; the catch-up's reopenCandidates for the rest) reopens it in Diagnosing; (6) closedKind()/workDoneCount(): counted 'closed: Work done', never a fix; the tick reports work_done. FAQ 0175-support-closed-work-done. No spend (R36), no migration, nothing deleted. A failure to reach the settle from a reopen path (Corrections, QueueReview, TaskCall) or in the Work event (workClosed, workReopened) opens its own system ticket (support-settle-reopen-call, -reopen, -work), the log line beside it (FAILURE-IS-A-TICKET). Rework r2 after the CTO's tier4 No-go (support move 1870): the catch-up's reopen read (reopenCandidates) takes only tickets with a rule-4 line not yet undone, so a Pending, Other ticket wait a person set is never read, and it moves past a kept cursor that wraps (run 'reopen'), so tickets that stay never hold back an older rule-4 close whose Work ticket was reopened by a path with no event. The FAQ says a Founder's import closes this way too.",
+    "proposals": "",
+    "zip": "sq-settle-407b.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0175-support-closed-work-done.md": {
+            "sha": "da315e5323ad1291900f3d1b85db6e6198eb1a5f46aa76d32ff47795dddf4ff8",
+            "size": 1667,
+            "live_was": null
+        },
+        "app/lib/Corrections.php": {
+            "sha": "a52738c1cafd2cf458c7f4c531a25fe98032b619d079a8a95f05e9a32007f81d",
+            "size": 29449,
+            "live_was": "5d280eb4adfb8c2806ff65f5a654fceb3514dc86ea91d3e36f1b0e0f91f35632"
+        },
+        "app/lib/TaskCall.php": {
+            "sha": "7db6a375e99e75715d9b522a47cabb8ac02213d7534f14357f0bea37bdf3243d",
+            "size": 310232,
+            "live_was": "276ce1a8424481b68b719599f09ac952a3494b91b124cf4808ebd4a9bf521517"
+        },
+        "app/lib/SupportSettle.php": {
+            "sha": "06c0d99dc4287d71a7c89922efadd0f9aca7c55db6e813b65fc0daf28970f4eb",
+            "size": 50017,
+            "live_was": "d3859a93065a4e31324fab8f153d41380350cde6a75e0461c7bfd3ef69a3d37c"
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "cb9b1d4157d4d42f07fb8c1609da946b2a1fbe3860ec9007c7585898110c8bbc",
+            "size": 278618,
+            "live_was": "48c000c3db0d10e097a80647034da355ea71bd1e6e325f8433d1c75d46d28197"
+        },
+        "app/lib/QueueReview.php": {
+            "sha": "56da47c7c7226d48da3c425aa01f08dc47bfac29e9b95b2e6674dd294b81dc0e",
+            "size": 137733,
+            "live_was": "7ca39459fa8ad60bf52bfd170c87261acdbf525606a44edff4fed495109d8422"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "cd7cb9f6bb64536f87038e0f15fd71684099a05ac195ce876844aafd2bd83f79",
+            "size": 273475,
+            "live_was": "68ea928beca7884bc4ac430d3610f187fa350bc16eb87ab603c70126475497a1"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T01:28:51+00:00",
+            "by": 0,
+            "msg": "Uploaded sq-settle-407b.zip: 7 files."
+        }
+    ]
+}
