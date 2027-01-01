@@ -39264,6 +39264,19 @@
     }
    ],
    "session": "st-2493-270101081849"
+  },
+  {
+   "n": 2959,
+   "event": "new",
+   "key": "sm-wake-nozip",
+   "subject": "release_send wake stops at a merged release with no inbox zip",
+   "request": "Release-send run 53112759421's wake step crashed: TypeError at release_send.py cmd_wake (hashlib.sha256(None)), because show() returns None when a merged release's zip is not in releases/inbox/ on main. The step is continue-on-error, so the run goes on, but every merged release after that one in the 6-hour list is never recorded Live nor told to its builder or the next in line. Fix: treat a missing zip or json like the RuntimeError/ValueError branch (return a Live one's claims, skip), with a test.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: release_send wake stops at a merged release with no inbox zip"
   }
  ]
 }
