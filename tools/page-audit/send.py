@@ -27,6 +27,7 @@ import map_check  # noqa: E402
 import rules_check  # noqa: E402
 import next_step  # noqa: E402
 import refusal_reasons  # noqa: E402
+import mirror_view  # noqa: E402  (sm-preflight-send-drift: the mirror at its HEAD)
 import ticket as ticket_rule  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -219,6 +220,15 @@ def map_problems(plan, files, zpath, mirror):
 def failure_problems(contents, mirror):
     """FAILURE-IS-A-TICKET (#2276): a failure path the release adds that only logs is refused, map or no map (code live already has is never refused)."""
     return rules_check.failure_problems(contents, mirror, DOCS)
+
+
+def door_problems(plan, files, contents, note, zpath, mirror):
+    """The door's refusals (package gate, map, failure-is-a-ticket): the one function release-send's send job and a builder's preflight
+    reach, both through run() on the mirror at its HEAD (sm-preflight-send-drift, move 2972), so the two can't drift."""
+    door = package_gate.problems(plan, [n for n in files if n != 'release.json'], note, mirror, tree_tests(DOCS), contents=contents)
+    door += map_problems(plan, files, zpath, mirror)
+    door += failure_problems(contents, mirror)
+    return door
 
 
 def tree_tests(docs):
@@ -516,11 +526,32 @@ def cli():
         CHECK = []
         a.check_only = True   # every step below that claims, writes or changes the mirror is skipped as for --check-only
         try:
-            main(a)
+            run(a)
         except Stop:
             pass
         sys.exit(check_report(CHECK))
-    main(a)
+    run(a)
+
+
+def run(a):
+    """main() on the mirror as it is live: its committed HEAD (mirror_view.committed), never a builder's edits in its working tree
+    (sm-preflight-send-drift, move 2972 (a)). A clean mirror (release-send's fresh checkout) is read in place; a dirty one through a
+    worktree at HEAD, so preflight's --check and release-send's send read the same bytes. mirror_in_place still puts back the real
+    mirror's copies of the zip's files on a send."""
+    try:
+        view = mirror_view.committed(a.mirror)
+        path = view.__enter__()
+    except RuntimeError as e:
+        refuse('Refused (nothing was claimed, nothing sent): ' + str(e) + '.', SESSION_ONLY, fatal=True)   # only a builder's own mirror can be dirty
+        return
+    a.live_mirror, a.mirror = a.mirror, path
+    if path != a.live_mirror:
+        print('The mirror has edits in its working tree: every check reads it at its commit (HEAD), as release-send does.')
+    try:
+        main(a)
+    finally:
+        a.mirror = a.live_mirror
+        view.__exit__(None, None, None)
 
 
 def main(a):
@@ -554,15 +585,13 @@ def main(a):
         # the package check at the door (the support queue, step 3, 2026-12-18): out of scope, removals, missing tests, missing evidence, a stale
         # base: each refused here, before anything is claimed or staged, with its reason (package_gate.py; test_package_gate.py)
         contents = {n: z.read(n).decode('utf-8', 'replace') for n in files if n != 'release.json' and n.endswith(package_gate.CODE_EXT)}
-        door = package_gate.problems(plan, [n for n in files if n != 'release.json'], a.note, a.mirror, tree_tests(DOCS), contents=contents)
-        door += map_problems(plan, files, a.zip, a.mirror)
-        door += failure_problems(contents, a.mirror)
+        door = door_problems(plan, files, contents, a.note, a.zip, a.mirror)
         if door:
             refuse('Refused at the door (nothing was claimed, nothing sent), %d reason%s:\n - ' % (len(door), '' if len(door) == 1 else 's') + '\n - '.join(door), CODED)
         if not plan.get('changes'):   # the review email, Pulse case and site manager list these (Jason, 2026-11-15: legible on a phone)
             print('Warning: release.json has no "changes" list ([{"what": "a few words", "where": "where to look"}]): the review email falls back to "why" split into its numbered parts.')
         guard(a, name, plan, z)
-    back = [] if a.check_only else mirror_in_place(a.mirror, a.zip)   # #2540: a check-only run never changes the mirror
+    back = [] if a.check_only else mirror_in_place(getattr(a, 'live_mirror', '') or a.mirror, a.zip)   # #2540: a check-only run never changes the mirror
     if back:
         print('The mirror had been edited in place: put back from its own commit (the zip carries the change): ' + ', '.join(back))
     why = '' if a.door_only else pipeline_check(a.zip, a.mirror)   # door-only (#2383): no zip code runs; PIPELINE files need Tier 4

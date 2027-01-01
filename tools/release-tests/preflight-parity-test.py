@@ -49,8 +49,12 @@ class Source(unittest.TestCase):
         claims = next(n.lineno for n in ast.walk(main) if isinstance(n, ast.Call) and ast.unparse(n.func) == 'take_claims')
         self.assertLess(stop, claims, 'check-only stops before the claims')
         calls = [(n.lineno, ast.unparse(n.func)) for n in ast.walk(main) if isinstance(n, ast.Call)]
-        for must in ('guard', 'pipeline_check', 'package_gate.problems', 'map_problems', 'failure_problems', 'ticket_rule.check', 'more_refused'):
+        for must in ('guard', 'pipeline_check', 'door_problems', 'ticket_rule.check', 'more_refused'):
             self.assertTrue([ln for ln, f in calls if f == must and ln < stop], '%s runs before the check-only stop' % must)
+        door = next(f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == 'door_problems')   # sm-preflight-send-drift: the one door
+        inner = {ast.unparse(n.func) for n in ast.walk(door) if isinstance(n, ast.Call)}
+        for must in ('package_gate.problems', 'map_problems', 'failure_problems'):
+            self.assertIn(must, inner, '%s is in the door both paths reach' % must)
         after = sorted({f for ln, f in calls if ln > stop and f in ('take_claims', 'fence_check', 'refuse', 'subprocess.call')})
         self.assertEqual(after, ['fence_check', 'refuse', 'subprocess.call', 'take_claims'])
         late = [ast.unparse(n.args[1]) for n in ast.walk(main) if isinstance(n, ast.Call) and ast.unparse(n.func) == 'refuse' and n.lineno > stop]
