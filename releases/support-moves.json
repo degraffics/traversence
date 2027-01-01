@@ -53709,6 +53709,26 @@
    "evidence": "release-send live 9d5733c85278: sm-batch-no-place.zip (#574, PR #3168) is live: its 2 synced files are byte-equal on the mirror at Sync 2027-01-01 16:12 UTC (d92b391). Claims returned: 0. Told: its builder session_01CXLi5gh6WFSgaQ4AFzxAwu on PR #3168; next in line: none.",
    "ticket": 574,
    "at": "2027-01-01T16:50:11Z"
+  },
+  {
+   "n": 4015,
+   "task": 2747,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2232 (ADR and duplicate check) stopped at No-go twice. The ADR half returned 'Go: open, for the ADR manager' (a hand-off, not a fault), and the duplicate half lists five possible duplicates of the same failure class. The alert itself (release job rel-st2209 answered CANNOT: the job was given too little source; tools/batch/release_job.py SYSTEM says to answer CANNOT then) is being read by task #2233, so the fix goes there. Tier I: decided here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2232,
+     "reason": "Its ADR result was Go: open (for the ADR manager), not a fault; the duplicate list is carried by the next steps (#2233 reads the alert, #2234 confirms category/area). Re-running would repeat the same No-go."
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): task #2232 is withdrawn, not re-run. The ADR check only said open for the ADR manager; the possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017) are compared by task #2233 when it reads what raised the alert. If the same CANNOT (too little source given to the Batch job) shows in those, merge this into the earliest and fix the cause once: the job for TRV-20261226-00089 task #2209 needs its source files named, or it is built by a session."
+    }
+   ],
+   "session": "st-2747-270101164502"
   }
  ]
 }
