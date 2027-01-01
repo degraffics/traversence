@@ -60240,6 +60240,28 @@
    "run": "53188562894",
    "evidence": "Actions run 53188562894 started (call st-3144-270101193333)",
    "session": "st-3144-270101193333"
+  },
+  {
+   "n": 4488,
+   "task": 3405,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause unchanged (task #501): GaugeTasks::supportClosed requires only SupportRun.php; SupportRun::wakeFollowers needs SupportQueue. Build-job lane failed on this fix 9 times (#1652,#2056,#2589,#2928,#3392) on one cause: whole files GaugeTasks.php (171542 B) and SupportRun.php exceed the 150000-byte packet limit. No reruns can work. Tier III decision: the fix is a session machinery fix (0184 \u00a78, R0), shipped via send.py with zip check. Watchdog (support_tick.php loads SupportQueue) covers the wait. Read-only; no site test run; test_gauge_closed_loads_queue.php does not exist yet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO: no more build-job reruns of the GaugeTasks/SupportRun fix (whole files over the 150000-byte packet limit, same No-go nine times). It goes to a session as an expedited machinery fix (0184 s8): the session reads app/lib/GaugeTasks.php, SupportRun.php, SupportQueue.php from the live mirror, adds require_once SupportQueue.php in GaugeTasks::supportClosed and a class_exists-guarded load in SupportRun::onWork and wakeFollowers, adds tools/support-tests/test_gauge_closed_loads_queue.php, and ships by send.py with the whole-file zip check. Nothing goes to Jason. The build-job size fault stays with the machinery tickets (TRV-20270101-00166 and 00130).",
+     "cite": "decisions/0184 s8; CLAUDE.md R0, R20; task #501 and #3394 results"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session with the whole mirror (not the Batch build job): in app/lib/GaugeTasks.php supportClosed add require_once SupportQueue.php before SupportRun; in app/lib/SupportRun.php add a class_exists-guarded SupportQueue load at the top of onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php (static order check, plus a process with only GaugeTasks loaded closing a Work ticket raises no Class SupportQueue not found); ship with send.py and the zip check",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3405-270101193006"
   }
  ]
 }
