@@ -156,8 +156,39 @@ $t('… a point changed since the hold is never overwritten by Undo', $no && $pt
 $pdo->prepare('UPDATE entities SET latitude = NULL, longitude = NULL WHERE id = ?')->execute([$v]);
 [$un, $left] = Nations::undoSource($pdo, Nations::WALK, 'test');
 $t('Undo the walk (undoSource): every walk hold still as the walk left it is put back', $un >= 2 && $pt($s1) === [35.75, -110.35] && $pt($v) === [35.73, -110.33], [$un, $left, $pt($s1)]);
-Nations::guardNow($pdo, $s1, Nations::WALK); Nations::guardNow($pdo, $s2, Nations::WALK); Nations::guardNow($pdo, $v, Nations::WALK); Nations::guardNow($pdo, $u, Nations::WALK);   // held again for what follows
-$t('… and held again by the guard: the same row, not undone, no new row', $pt($s1) === [null, null] && $held($s1)['undone_at'] === null && $heldN($s1) === 1);
+$t('an undone hold is the person\'s call: the guard doesn\'t hold it again', Nations::guardNow($pdo, $s1, Nations::WALK) === null && $pt($s1) === [35.75, -110.35] && $heldN($s1) === 1);
+SearchIndex::indexListings($pdo, [$s1]);
+$t('… and search shows it as stored (Undo reaches search too)', $si($s1) === [35.75, -110.35], $si($s1));
+$pdo->exec('UPDATE nation_held_points SET undone_at = NULL, undone_by = NULL');   // the test's own reset: held again for what follows
+foreach ([$s1, $s2, $v, $u] as $hid) Nations::guardNow($pdo, $hid, Nations::WALK);
+SearchIndex::indexListings($pdo, [$s1, $s2]);
+$t('… (reset for the test: held again, the same row, no new row)', $pt($s1) === [null, null] && $held($s1)['undone_at'] === null && $heldN($s1) === 1);
+
+echo "(5b) a walk that fails keeps what it couldn't hold and isn't done\n";
+$walkAgain = function () use ($pdo) { $pdo->exec("DELETE FROM search_index_state WHERE k LIKE 'nations_walk1%' OR k = 'refreshed_at'"); };
+$f1 = $mk('Fail One', 35.72, -110.31); $f2 = $mk('Fail Two', 35.72, -110.32); $f3 = $mk('Fail Three', 35.72, -110.33); $ok4 = $mk('Walk Fine', 35.72, -110.34);
+$pdo->exec("CREATE TRIGGER nhp_fail BEFORE INSERT ON nation_held_points FOR EACH ROW IF NEW.entity_id IN ($f1, $f2, $f3) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'test: the hold fails'; END IF");
+$walkAgain(); SearchIndex::refresh($pdo, true);
+$fids = array_map('intval', array_filter(explode(',', $st('nations_walk1_failed_ids'))));
+$t('3 listings fail: the walk isn\'t done, the 3 are kept for the next run, the rest held', $st('nations_walk1') !== 'done' && $fids === [$f1, $f2, $f3] && (int) $st('nations_walk1_failed') === 3 && $pt($ok4) === [null, null], [$st('nations_walk1'), $fids, $pt($ok4)]);
+$t('… the failed ones keep their point as it was (rolled back), nothing held for them', $pt($f1) === [35.72, -110.31] && $heldN($f1) === 0);
+SearchIndex::refresh($pdo, true);
+$t('… still failing: still not done, still kept (never passed over)', $st('nations_walk1') !== 'done' && count(array_filter(explode(',', $st('nations_walk1_failed_ids')))) === 3);
+$pdo->exec('DROP TRIGGER nhp_fail');
+SearchIndex::refresh($pdo, true);
+$t('once fixed, the next run holds them and the walk is done', $st('nations_walk1') === 'done' && $st('nations_walk1_failed_ids') === '' && $pt($f1) === [null, null] && $pt($f3) === [null, null] && $heldN($f2) === 1, [$st('nations_walk1'), $st('nations_walk1_failed_ids'), $pt($f1)]);
+$g7 = $mk('Systematic One', 35.71, -110.31); $g8 = $mk('Systematic Two', 35.71, -110.32);
+$pdo->exec('RENAME TABLE nation_held_points TO nhp_away'); $pdo->exec('CREATE TABLE nation_held_points (entity_id INT PRIMARY KEY)');   // a systematic error: no hold can be written
+$many = []; for ($k = 0; $k < 55; $k++) $many[] = $mk('Systematic ' . $k, 35.70, -110.30 - $k / 1000);
+$walkAgain(); $w = Nations::walk($pdo, 0, 500);
+$kept = $w['failed_ids'];
+$t('a systematic error (every hold fails): stops at ' . Nations::WALK_MAX_FAILED . ' kept, the cursor at the last one kept, nothing after it passed over, nothing changed', count($kept) === Nations::WALK_MAX_FAILED && $w['last'] === end($kept) && !in_array(end($many), $kept, true) && $w['last'] < end($many) && $pt($g7) === [35.71, -110.31] && $pt(end($many)) === [35.70, round(-110.30 - 54 / 1000, 5)], [count($kept), $w['last'], end($many)]);
+SearchIndex::refresh($pdo, true);
+$t('… and the walk isn\'t done', $st('nations_walk1') !== 'done', $st('nations_walk1'));
+$pdo->exec('DROP TABLE nation_held_points'); $pdo->exec('RENAME TABLE nhp_away TO nation_held_points');
+SearchIndex::refresh($pdo, true);
+for ($k = 0; $k < 3 && $st('nations_walk1') !== 'done'; $k++) SearchIndex::refresh($pdo, true);
+$t('… once fixed: every one held (the kept first, then the rest), done', $st('nations_walk1') === 'done' && $pt($g7) === [null, null] && $pt($g8) === [null, null] && $pt(end($many)) === [null, null] && $st('nations_walk1_failed_ids') === '', [$st('nations_walk1'), $pt($g7), $pt(end($many))]);
 
 echo "(4) the Geocoder's writers hold a raw point on the land\n";
 $addr = function (int $id, string $a) use ($pdo) { foreach (['address' => $a, 'city' => 'Kykotsmovi', 'state' => 'AZ'] as $k => $v) $pdo->prepare('INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, ?, ?, NOW(), NOW())')->execute([$id, $k, json_encode($v)]); };

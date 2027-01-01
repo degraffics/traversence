@@ -424,6 +424,7 @@ final class SearchIndex
         if (!class_exists('Nations')) require_once __DIR__ . '/Nations.php';
         if (!Nations::ready($pdo) || !Nations::machinePoint((string) $e['status'], $geocodeSource)) return [$lat, $lon];
         [$la, $lo] = Nations::pin($pdo, $lat, $lon, $id);
+        if (($la === null || abs((float) $la - $lat) > 0.0000002 || abs((float) $lo - $lon) > 0.0000002) && Nations::undone($pdo, $id, $lat, $lon)) return [$lat, $lon];   // a person undid its hold (Nations::undoHold): as stored
         if ($la === null) { self::$nations['hidden']++; return [null, null]; }
         if (abs((float) $la - $lat) > 0.0000002 || abs((float) $lo - $lon) > 0.0000002) self::$nations['moved']++;
         return [(float) $la, (float) $lo];
@@ -435,7 +436,7 @@ final class SearchIndex
      * the listing moved onto a public place near or emptied, one transaction each; Undo: Nations::undoSource(Nations::WALK)),
      * 500 a run from refresh(), and the listings it changed are indexed again. So every page that reads a listing's point
      * (its map, VCard, directions, trips…) reads the guarded one. Counts in search_index_state (nations_walk1_moved,
-     * _hidden, _failed): live's numbers. A listing that failed is left as it was, counted, and a ticket (Nations::walk).
+     * _hidden, _failed): live's numbers. A listing that fails is left as it was and tried again each run (nations_walk1_failed_ids), so 'done' means every one is held; one ticket a run with failures (Nations::walk).
      */
     private static function nationsWalk(PDO $pdo): void
     {
@@ -443,10 +444,14 @@ final class SearchIndex
         if (!Nations::ready($pdo)) return;
         $at = self::state($pdo, 'nations_walk1');
         if ($at === 'done') return;
-        $r = Nations::walk($pdo, (int) $at, 500);
+        $retry = array_filter(array_map('intval', explode(',', self::state($pdo, 'nations_walk1_failed_ids'))));
+        $r = Nations::walk($pdo, (int) $at, 500, $retry);
         if ($r['ids']) self::indexListings($pdo, $r['ids']);
-        foreach (['moved', 'hidden', 'failed'] as $k) self::setState($pdo, 'nations_walk1_' . $k, (string) ((int) self::state($pdo, 'nations_walk1_' . $k) + $r[$k]));
-        self::setState($pdo, 'nations_walk1', $r['scanned'] < 500 ? 'done' : (string) $r['last']);
+        foreach (['moved', 'hidden'] as $k) self::setState($pdo, 'nations_walk1_' . $k, (string) ((int) self::state($pdo, 'nations_walk1_' . $k) + $r[$k]));
+        self::setState($pdo, 'nations_walk1_failed', (string) count($r['failed_ids']));   // still to hold: tried again next run
+        self::setState($pdo, 'nations_walk1_failed_ids', implode(',', $r['failed_ids']));
+        // done only when the last page came back short, nothing failed this run and none is left to try again
+        self::setState($pdo, 'nations_walk1', $r['scanned'] < 500 && $r['failed'] === 0 && !$r['failed_ids'] ? 'done' : (string) $r['last']);
     }
 
     /**

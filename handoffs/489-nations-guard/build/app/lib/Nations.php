@@ -166,6 +166,8 @@ final class Nations
     public const PERSON_SOURCES = ['staff', 'owner', 'visitor'];
     /** The walk that held the raw points already stored on a nation's land (#489 r2, SearchIndex::refresh): its source and state key. */
     public const WALK = 'walk1';
+    /** The most failures the walk keeps to try again; past it, it stops where it is (a systematic error) rather than pass listings by. */
+    public const WALK_MAX_FAILED = 50;
 
     /**
      * Whether a listing's stored point follows the pin rule. Only a verified owner's listing is the owner's (#489 r2, Guard
@@ -227,13 +229,27 @@ final class Nations
         $same = fn ($a, $b): bool => $a !== null && $b !== null && abs((float) $a - (float) $b) < 0.0000002;
         if ($la !== null && $same($la, $lat) && $same($lo, $lon)) return null;   // already at the public place pin() shows: safe twice
         self::holdReady($pdo);
+        if (self::undone($pdo, $id, $lat, $lon)) return null;   // a person undid this point's hold (undoHold): their call stays, never held again by code
         $now = date('Y-m-d H:i:s');
         // the raw point first (the backup): a row of its own; the same point again only refreshes what's shown
         $pdo->prepare('INSERT INTO ' . self::HOLD_TABLE . ' (entity_id, lat, lon, nation, shown_lat, shown_lon, source, held_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                       ON DUPLICATE KEY UPDATE shown_lat = VALUES(shown_lat), shown_lon = VALUES(shown_lon), updated_at = VALUES(updated_at), undone_at = NULL, undone_by = NULL')
+                       ON DUPLICATE KEY UPDATE shown_lat = VALUES(shown_lat), shown_lon = VALUES(shown_lon), updated_at = VALUES(updated_at)')
             ->execute([$id, $lat, $lon, mb_substr($shape, 0, 160), $la, $lo, mb_substr($source, 0, 40), $now, $now]);
         $pdo->prepare('UPDATE entities SET latitude = ?, longitude = ?, updated_at = NOW() WHERE id = ?')->execute([$la, $lo, $id]);
         return ['nation' => self::label($pdo, $shape), 'lat' => $la, 'lon' => $lo];
+    }
+
+    /** Whether a person undid the hold of this raw point (undoHold): then it is theirs, shown as stored and never held again by code. */
+    public static function undone(PDO $pdo, int $id, float $lat, float $lon): bool
+    {
+        try {
+            $st = $pdo->prepare('SELECT 1 FROM ' . self::HOLD_TABLE . ' WHERE entity_id = ? AND ABS(lat - ?) < 0.0000002 AND ABS(lon - ?) < 0.0000002 AND undone_at IS NOT NULL LIMIT 1');
+            $st->execute([$id, round($lat, 7), round($lon, 7)]);
+        } catch (PDOException $x) {
+            if ((string) $x->getCode() === '42S02') return false;   // the table isn't made yet: nothing undone
+            throw $x;
+        }
+        return (bool) $st->fetchColumn();
     }
 
     /** guardEntity in a transaction of its own when the caller has none (the Geocoder, the walk): the hold and the listing's point together. */
@@ -268,7 +284,7 @@ final class Nations
             $pdo->prepare('UPDATE ' . self::HOLD_TABLE . ' SET undone_at = ?, undone_by = ? WHERE id = ?')->execute([date('Y-m-d H:i:s'), mb_substr($by, 0, 80), $holdId]);
             if ($own) $pdo->commit();
         } catch (Throwable $x) { if ($own) $pdo->rollBack(); throw $x; }
-        return 'The listing\'s point is back where it was before the hold. The held row is kept, marked undone.';
+        return 'The listing\'s point is back where it was before the hold, on every page and in search, and code won\'t hold it again. The held row is kept, marked undone.';
     }
 
     /** Undo every hold one source made that isn't undone yet (the walk: Nations::WALK). Returns [undone, left as they are]. */
@@ -285,30 +301,43 @@ final class Nations
     }
 
     /**
-     * The walk over points already stored (#489 r2, Guard move 2699 (b)): up to $limit listings after $after with a point
-     * inside a nation's box and no verified owner, each through guardNow (held first, then moved or emptied; one
-     * transaction each). Pages that read entities' points (the listing page's map, VCard, directions, trips…) then read
-     * the guarded point. Returns ['scanned', 'last', 'moved', 'hidden', 'failed', 'ids' => changed ids].
+     * The walk over points already stored (#489 r2, Guard move 2699 (b); R&QA 2752): first the listings an earlier run
+     * couldn't guard ($retry), then up to $limit listings after $after with a point inside a nation's box and no verified
+     * owner, each through guardNow (held first, then moved or emptied; one transaction each). Pages that read entities'
+     * points (the listing page's map, VCard, directions, trips…) then read the guarded point. A listing that fails is left
+     * as it was (rolled back) and kept in 'failed_ids' for the next run, so the walk is done only once every one is guarded;
+     * past WALK_MAX_FAILED kept (a systematic error) it stops, so the cursor never passes a listing neither held nor kept. One ticket per run with failures
+     * ('nations-walk', the count and the first ids), never one per listing.
+     * Returns ['scanned', 'last', 'moved', 'hidden', 'failed', 'failed_ids', 'ids' => changed ids].
      */
-    public static function walk(PDO $pdo, int $after, int $limit = 500): array
+    public static function walk(PDO $pdo, int $after, int $limit = 500, array $retry = []): array
     {
-        $out = ['scanned' => 0, 'last' => $after, 'moved' => 0, 'hidden' => 0, 'failed' => 0, 'ids' => []];
+        $out = ['scanned' => 0, 'last' => $after, 'moved' => 0, 'hidden' => 0, 'failed' => 0, 'failed_ids' => [], 'ids' => []];
         if (!self::ready($pdo)) return $out;
+        $retry = array_values(array_unique(array_filter(array_map('intval', $retry), fn ($i) => $i > 0)));
         $st = $pdo->prepare("SELECT e.id FROM entities e WHERE e.id > ? AND e.latitude IS NOT NULL AND e.longitude IS NOT NULL AND e.status <> 'verified'
                                AND EXISTS (SELECT 1 FROM nation_shapes s WHERE e.latitude BETWEEN s.min_lat AND s.max_lat AND e.longitude BETWEEN s.min_lon AND s.max_lon)
                              ORDER BY e.id LIMIT " . max(1, min(5000, $limit)));
         $st->execute([$after]);
-        foreach (array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)) as $id) {
+        $page = array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
+        $err = '';
+        foreach ($retry as $id) {   // an earlier run's failures first: kept until each is held
+            try { $r = self::guardNow($pdo, $id, self::WALK); }
+            catch (Throwable $x) { $out['failed']++; $out['failed_ids'][] = $id; if ($err === '') $err = $x->getMessage(); continue; }
+            if ($r !== null) { $out[$r['lat'] === null ? 'hidden' : 'moved']++; $out['ids'][] = $id; }
+        }
+        foreach ($page as $id) {
+            if (count($out['failed_ids']) >= self::WALK_MAX_FAILED) break;   // a systematic error: stop here, the cursor never passes a listing not held or kept
             $out['scanned']++; $out['last'] = $id;
             try { $r = self::guardNow($pdo, $id, self::WALK); }
-            catch (Throwable $x) {   // nothing changed for it (rolled back): counted, and a ticket (FAILURE-IS-A-TICKET: one id, one ticket)
-                $out['failed']++; error_log('Nations::walk ' . $id . ': ' . $x->getMessage());
-                try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'nations-walk-' . $id, 'what' => 'The nations\' land walk could not hold listing #' . $id . '\'s point', 'component' => 'data/nations',
-                    'detail' => mb_substr($x->getMessage(), 0, 240) . '. Next: the CTO reads the error (Nations::walk, guardEntity) and runs Nations::guardNow for it once fixed; until then search shows no raw point for it (SearchIndex::nationsPoint), and the walk carries on.'], $pdo); } catch (Throwable $y) {}
-                continue;
-            }
-            if ($r === null) continue;
-            $out[$r['lat'] === null ? 'hidden' : 'moved']++; $out['ids'][] = $id;
+            catch (Throwable $x) { $out['failed']++; $out['failed_ids'][] = $id; if ($err === '') $err = $x->getMessage(); continue; }   // rolled back: kept for the next run
+            if ($r !== null) { $out[$r['lat'] === null ? 'hidden' : 'moved']++; $out['ids'][] = $id; }
+        }
+        $out['failed_ids'] = array_values(array_unique($out['failed_ids']));
+        if ($out['failed']) {
+            error_log('Nations::walk: ' . $out['failed'] . ' failed, first #' . implode(', #', array_slice($out['failed_ids'], 0, 5)) . ': ' . $err);
+            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'nations-walk', 'what' => 'The nations\' land walk could not hold ' . $out['failed'] . ' listing(s)\' points this run', 'component' => 'data/nations',
+                'detail' => 'First: #' . implode(', #', array_slice($out['failed_ids'], 0, 5)) . '. ' . mb_substr($err, 0, 200) . '. Next: the CTO fixes the cause (Nations::walk, guardEntity); the walk tries them again on every search refresh and isn\'t done until each is held; search shows none of them at a raw point meanwhile (SearchIndex::nationsPoint).'], $pdo); } catch (Throwable $y) {}   /* FAILURE-IS-A-TICKET: one ticket for the walk */
         }
         return $out;
     }

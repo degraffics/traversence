@@ -60,6 +60,14 @@ t('Nations: a held point is never overwritten (no REPLACE; one row per raw point
   'REPLACE' not in na and 'UNIQUE KEY entity_point (entity_id, lat, lon)' in na and re.search(r'ON DUPLICATE KEY UPDATE[^;]*\blat\s*=', na) is None)
 wk = Sec(na[na.index('public static function walk'):])
 t('Nations::walk runs guardNow (the hold first, one transaction) on each stored point in a nation\'s box', 'self::guardNow($pdo, $id, self::WALK)' in wk)
+t('Nations::walk: a failure is kept (failed_ids) and tried again first; it stops at WALK_MAX_FAILED rather than pass listings by',
+  "$out['failed_ids'][] = $id" in wk and 'foreach ($retry as $id)' in wk and 'self::WALK_MAX_FAILED) break;' in wk)
+t("Nations::walk: one ticket a run ('nations-walk', after the loop), never one per listing",
+  wk.count('SupportIntake::receive(') == 1 and "'id' => 'nations-walk'," in wk and wk.find('SupportIntake::receive(') > wk[:wk.find('return $out;')].rfind('foreach ('))
+t("SearchIndex::nationsWalk: done only when nothing failed and none is left to try again",
+  "$r['failed'] === 0 && !$r['failed_ids'] ? 'done'" in nw and "'nations_walk1_failed_ids'" in nw)
+t('an undone hold is the person\'s call: guardEntity never holds it again, search shows it as stored',
+  'if (self::undone($pdo, $id, $lat, $lon)) return null;' in na and 'undone_at = NULL' not in na and 'Nations::undone($pdo, $id, $lat, $lon)) return [$lat, $lon];' in si)
 ge = na[na.index('public static function guardEntity'):na.index('public static function guardNow')]
 t('Nations::guardEntity writes the hold row before the listing\'s point', ge.find('INSERT INTO') < ge.find('UPDATE entities'))
 t('Nations: an Undo that restores the held point (undoHold, undoSource)', 'public static function undoHold' in na and 'public static function undoSource' in na)
