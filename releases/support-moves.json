@@ -60670,6 +60670,21 @@
    "evidence": "Cause read: release job rel-st2664-270101095150 (TRV-20261226-00096, task #2664) returned 'CANNOT: no site files or source are given' (tools/batch/release_job.py's SYSTEM prompt says answer only CANNOT when the packet is not enough). The job was sent with no --files, so the model had nothing to build from and it also saw the plans say the work is already on main. Retried once by code, same answer: a packet defect, not a site fault. Checked: commit 3385e26db is on main (sm-main-tests, fixed the test fixture); python3 tools/workflow-tests/test_runs_to_support.py runs 15 tests, OK. No hub-assignment code change is pending in this repo. Next: re-run #2664 from its ticket with its source files named (or close #2664 with 3385e26db as its evidence); the ticket's duplicate check also lists TRV-20261225-00139/00146/00148, TRV-20261226-00017/00051 as possible duplicates.",
    "actions": [],
    "session": "st-2677-270101193516"
+  },
+  {
+   "n": 4517,
+   "task": 2672,
+   "ticket": 550,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert, the packet, tools/batch/release_job.py and research/ai-results/site-build-rel-st2662-270101094818 and -095009 (answers + cost.json). Cause: both build jobs for task #2662 answered CANNOT because the batch packet held neither the crawler hub-assignment files nor TRV-20261225-00124's request text (it carried the wrong ticket's sources: a staff-ticket form). release_job.py did its designed job: its SYSTEM prompt says answer CANNOT when inputs are not enough. The resend by code repeated the same packet, so it failed identically. No site code, data or setting is at fault; no release is needed for this ticket. Fix: re-run task #2662 from TRV-20270101-00022 with a packet built from TRV-20261225-00124's own request plus the crawler hub-assignment source files; do not reuse the rel-st1484 packet. Separately the duplicate check flagged TRV-20261225-00139/00146/00148 and TRV-20261226-00017/00051 as possible duplicates: the Project Manager's tasks (#2673, #3164) decide that.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause found (task #2672): the rel-st2662 build jobs got a packet without the crawler hub-assignment files or the text of TRV-20261225-00124, so the Batch job correctly answered CANNOT; the code resend repeated the same packet. release_job.py and the site are not at fault. Next: re-run #2662 from TRV-20270101-00022 with a packet from that ticket own request plus the crawler hub-assignment files."
+    }
+   ],
+   "session": "st-2672-270101193437"
   }
  ]
 }
