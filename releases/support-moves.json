@@ -46833,6 +46833,21 @@
    "verdict": "go",
    "sha": "60dea06f10e8e85e8576115dd6f83dbfc35502d35c923bfaa862859be257d1ea",
    "at": "2027-01-01T12:23:24Z"
+  },
+  {
+   "n": 3507,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on sm-dup-answer-live, zip 60dea06f (sha verified), PR #3157. The only code change is SupportSettle::pureDup. Its ADR regex now also takes \"ADR check (Go: open, for the ADR manager at Planning)\" (ADR_OPEN_ASK, preg_quote'd). Each mark is paired with its own answer: Go needs open, the Planning mark needs ask. The same run number is still required on both lines. None of the CTO's six conditions in 2787 widened. (1) The duplicate half is still the only No-go, because both ADR marks are Go, and \"already set\", \"couldn't check\" and crossed pairs still return null (the new test pins all four). (2)\u2013(6) live in code this zip doesn't touch: the family match, the System/Agent/Audit-only rule with nothing a person wrote or busy, the locked merge with its Undo, an Undo being final, and the tick count. no_dead_ends passes 113/113 on the zip over mirror 0bcadb2, with live failing the 3 new live-shape checks. settle_by_code passes 71/71 on build and live. zipcheck (as the handover's session) and php -l are clean. Note: an 'ask' answer means a possible ruling for the ADR manager at Planning. On a folded duplicate that look now happens once, on the kept ticket of the same family, which is what it's for.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on sm-dup-answer-live, zip 60dea06f (sha verified), PR #3157. The only code change is SupportSettle::pureDup. Its ADR regex now also takes \"ADR check (Go: open, for the ADR manager at Planning)\" (ADR_OPEN_ASK, preg_quote'd). Each mark is paired with its own answer: Go needs open, the Planning mark needs ask. The same run number is still required on both lines. None of the CTO's six conditions in 2787 widened. (1) The duplicate half is still the only No-go, because both ADR marks are Go, and \"already set\", \"couldn't check\" and crossed pairs still return null (the new test pins all four). (2)\u2013(6) live in code this zip doesn't touch: the family match, the System/Agent/Audit-only rule with nothing a person wrote or busy, the locked merge with its Undo, an Undo being final, and the tick count. no_dead_ends passes 113/113 on the zip over mirror 0bcadb2, with live failing the 3 new live-shape checks. settle_by_code passes 71/71 on build and live. zipcheck (as the handover's session) and php -l are clean. Note: an 'ask' answer means a possible ruling for the ADR manager at Planning. On a folded duplicate that look now happens once, on the kept ticket of the same family, which is what it's for.",
+   "ticket": 565,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "60dea06f10e8e85e8576115dd6f83dbfc35502d35c923bfaa862859be257d1ea",
+   "at": "2027-01-01T12:24:06Z"
   }
  ]
 }
