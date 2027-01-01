@@ -47659,6 +47659,19 @@
    "ticket": 571,
    "context_k": 170,
    "at": "2027-01-01T13:58:46Z"
+  },
+  {
+   "n": 3568,
+   "event": "new",
+   "key": "sm-close-then-done",
+   "subject": "A task whose own action closes its ticket stays Running",
+   "request": "From #572's follow-up (move 3562): task 2675's one action was closed_set, which closed ticket 439, and the task_done after it was refused because the ticket is Closed; applyResult threw and left the task Running since 09:58 (it holds no place: inFlight and lostCalls skip Closed tickets). Fix: applyResult marks the task Done when its own action closes the ticket, for every task kind, not only where decideOf > 0; a test; then end task 2675 by code.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: A task whose own action closes its ticket stays Running"
   }
  ]
 }
