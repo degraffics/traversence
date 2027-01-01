@@ -37117,6 +37117,21 @@
     }
    ],
    "session": "st-1938-270101074430"
+  },
+  {
+   "n": 2803,
+   "event": "record",
+   "kind": "result",
+   "note": "r2c built on PR #3135 head 21f763b7 (zip sha256 36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6, mirror d22095e). Only the Undo policy changed (Nations.php, SearchIndex.php comment, the migration's columns), r2b's walk fixes kept. (1) Nations::undoHold(hold, by, role, ticket, why, confirmedBy, publicSource): refused unless role is privacy-guard or editor (Nations::undoAllowed; from a page or endpoint Access::can('data.nations'), its reason for the greyed button), a ticket, why 'off-land' or 'nation-opens', the Editor and an https public source; the row keeps undo_ticket, undo_role, undo_why, confirmed_by, undo_source; Nations::undone counts only such rows. (2) Nations::undoSource(WALK, by, ticket, role, guardGo) is the rollback: refused without a ticket or role or for another role; Access::can from a page; from the CLI it needs the Guard's recorded Go (its move), kept on each row; rows undone_by 'rollback' with the ticket, never exempt: search shows none raw and the next machine write holds each again (ON DUPLICATE clears undone_at only where no Editor confirmed). Messages reworded to match. Tests: nations-guard-489-db 85/85 (15 new: refusals for an unauthorised role, missing ticket/reason/Editor/source/Go, Access::can refusals, a confirmed undo stays, the rollback re-held by search and the next write), paths 47/47, variants-db 99/0, recrawl-point 16/16, census-backup 14/15 on a fresh bench as on live. map_check Go; preflight passed with the zip check as this session. Needs tier4 (cto and the Guard) and build on 36dff46a.",
+   "role": "CTO",
+   "session": "session_01CXLi5j8TJNqucSf5Gtnf3g",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3135"
+   ],
+   "evidence": "r2c built on PR #3135 head 21f763b7 (zip sha256 36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6, mirror d22095e). Only the Undo policy changed (Nations.php, SearchIndex.php comment, the migration's columns), r2b's walk fixes kept. (1) Nations::undoHold(hold, by, role, ticket, why, confirmedBy, publicSource): refused unless role is privacy-guard or editor (Nations::undoAllowed; from a page or endpoint Access::can('data.nations'), its reason for the greyed button), a ticket, why 'off-land' or 'nation-opens', the Editor and an https public source; the row keeps undo_ticket, undo_role, undo_why, confirmed_by, undo_source; Nations::undone counts only such rows. (2) Nations::undoSource(WALK, by, ticket, role, guardGo) is the rollback: refused without a ticket or role or for another role; Access::can from a page; from the CLI it needs the Guard's recorded Go (its move), kept on each row; rows undone_by 'rollback' with the ticket, never exempt: search shows none raw and the next machine write holds each again (ON DUPLICATE clears undone_at only where no Editor confirmed). Messages reworded to match. Tests: nations-guard-489-db 85/85 (15 new: refusals for an unauthorised role, missing ticket/reason/Editor/source/Go, Access::can refusals, a confirmed undo stays, the rollback re-held by search and the next write), paths 47/47, variants-db 99/0, recrawl-point 16/16, census-backup 14/15 on a fresh bench as on live. map_check Go; preflight passed with the zip check as this session. Needs tier4 (cto and the Guard) and build on 36dff46a.",
+   "ticket": 489,
+   "context_k": 95,
+   "at": "2027-01-01T07:49:54Z"
   }
  ]
 }
