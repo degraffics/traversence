@@ -59157,6 +59157,22 @@
    "evidence": "Cause read from source. Ticket 12's task #2610 (build job rel-st2610-270101092308) answered CANNOT because SupportRun::sendBuildJob (app/lib/SupportRun.php ~1546) gives the Batch job live files only up to 150000 bytes in total. The task names app/lib/TaskCall.php, which is 310232 bytes, so it was left out as 'not given: the job is at its size limit; say CANNOT if you need it'. The job obeyed and answered CANNOT. Before the fix, onBuildAnswer treated that as a failure: buildFailed re-sent the same packet once, got the same CANNOT, and opened this System ticket (build-job-st2610). The cause is the packet (file over the size cap), not the release job, ReleaseJob::cannot or tools/batch/release_job.py, which state the CANNOT rule correctly. The machinery side is already fixed in main: SupportRun::onBuildAnswer now stops a CANNOT at once with its one question on the task's own ticket (sm-incoming-new-family, support #568), with no re-send and no System ticket. What is left is ticket 12's own task: it cannot be built from a 310 KB whole file. It needs a smaller target (split the change or name only the functions), a session build, or an excerpt packet (DraftCheck excerpts). Limits of this read: pm-task.yml, r6h_2067_db.php, release_job.py and decision 0184 were not carried in the packet, so I read release_job.py and the app files from the repo and mirror, and did not run r6h_2067_db.php. Nothing on the site was changed.",
    "actions": [],
    "session": "st-2621-270101190838"
+  },
+  {
+   "n": 4417,
+   "task": 2622,
+   "ticket": 543,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the request, the 20-line thread and 3 earlier results. Category Alert is confirmed: the site's own code raised it (channel System, a build job failed twice; 0184 \u00a71 says a failure the site finds in itself is an Alert). Area config/releases is confirmed: the failing job is the release build (rel-st2610, ReleaseJob/Batch lane), one admin section. Tier 1 is confirmed: a tooling failure with no money, no visitor-facing page and no Tier 5 matter. Priority 2 (Urgent) is confirmed: it is a blocked build job, and the clock already raised it to Urgent after 244 of 240 minutes in Incoming. Nothing was defaulted. Open items: the duplicate check (task #2620) found possible duplicates TRV-20261225-00139, -00146, -00148, TRV-20261226-00017 and -00051. I did not merge them, because that needs a look at each one's cause. The ADR check is still open for the ADR manager.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 2622,
+     "evidence": "Category Alert, area config/releases, tier 1 and priority 2 confirmed from the request and the thread; source: decisions/0184 \u00a71 (a failure the site finds in itself is an Alert)."
+    }
+   ],
+   "session": "st-2622-270101190908"
   }
  ]
 }
