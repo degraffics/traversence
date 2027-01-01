@@ -37538,6 +37538,16 @@
    "evidence": "One more, from R&Q on #489 r2c: from the command line, undoHold trusts its role string. No caller exists yet, but when one is added it must check the role against the session's real access (or require the Guard's recorded Go move, as the rollback does).",
    "key": "sm-nations-guard-2",
    "at": "2027-01-01T07:56:31Z"
+  },
+  {
+   "n": 2834,
+   "task": 2441,
+   "ticket": 371,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (nothing run; site PHP not in this repo, so files named from support_move.py and decisions/0184 \u00a78). Cause (task #1478/#2380): move 1023 was a session's 'answer' record (kind answer, role Builder r3c, ticket 326, to the PM about PR #3070) made by hand, which the site's own check flagged as non-machinery work under 0184 \u00a78 / move 22459. Fix = CODE FIX, Tier 1, no data fix or setting. Changes: (1) SupportIntake (site app/lib, the RECORD_KINDS mirror at tools/page-audit/support_move.py:275): when a session's answer record names a ticket's open question, the site applies the answer itself as the ticket's 'reply' action (the answer lands on the thread by code, as the asked owner), so no session records it by hand; (2) the alert rule site-share-support-record-answer should stop raising when that answer is recorded through the site step (test: it still raises for a by-hand record). Tests: a support-tests case (tools/support-tests) that an answer to an open question is applied by the site and raises no alert, and that a hand-recorded answer with no open question still raises one; run php tools/support-tests/*.php $SITE_APP and cite PASS/FAIL. Duplicates TRV-20261226-00093/94/97, 20261230-00010/18 are unread similarity hits; merge stays on Related tickets. Build ticket needed from the queue per R5/R3 ADR check: 0184 \u00a78 already sets this.",
+   "actions": [],
+   "session": "st-2441-270101075331"
   }
  ]
 }
