@@ -34110,6 +34110,23 @@
     }
    ],
    "session": "st-2192-270101062058"
+  },
+  {
+   "n": 2581,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for sm-run-failures-list, PR #3131 head a629f22d. What holds: run_failure.py sync writes run-failures.yml's workflows: list from every name: under .github/workflows, minus itself and EXCLUDE (empty; an entry needs a reason), and test_r2e_2061 fails on drift. sync --check exits 0 on this head. test_r2e_2061 9 passed, test_runs_to_support 15 passed, the YAML parses. It can't loop on its own failure: run-failures.yml is never listed, and its record is pushed with GITHUB_TOKEN, whose pushes start no workflow, so release-send, claims-on-live and the others aren't started by it. BLOCK (1), a flood from one of the new entries. Site test setup ran 11 times since 2026-12-31 and failed 10. It runs on every pull_request and main push that touches .github/**, and each failure would now be a result record on #2061 (no '#N' in its title), once per run attempt, with no dedupe per workflow. Rules registry and Release send kick are also pull_request checks, so a PR's red check while it's being worked becomes a queue record. Release send runs on a 7,22,37,52 schedule, so a persistent failure there records 4 an hour. Fix: (a) skip runs whose event is pull_request, or record them on the PR, since the PR shows them; (b) record one open failure per workflow: while the last failure record for that workflow on its ticket has no later success, add a count, not a new record; or exclude Site test setup with its reason until it passes on main. BLOCK (2), a loop through queue-ping that already exists, within 'can't loop': after each record the job dispatches queue-ping.yml, and Queue ping is watched. If queue-ping fails, run-failures records it and dispatches queue-ping again, which fails again, and so on, one cycle per failure with no end while it keeps failing. Fix: don't dispatch queue-ping when the failed workflow is Queue ping, or dispatch at most once per failed workflow per hour. Add a test for each.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3131"
+   ],
+   "evidence": "Gate build: No-go. Build gate No-go for sm-run-failures-list, PR #3131 head a629f22d. What holds: run_failure.py sync writes run-failures.yml's workflows: list from every name: under .github/workflows, minus itself and EXCLUDE (empty; an entry needs a reason), and test_r2e_2061 fails on drift. sync --check exits 0 on this head. test_r2e_2061 9 passed, test_runs_to_support 15 passed, the YAML parses. It can't loop on its own failure: run-failures.yml is never listed, and its record is pushed with GITHUB_TOKEN, whose pushes start no workflow, so release-send, claims-on-live and the others aren't started by it. BLOCK (1), a flood from one of the new entries. Site test setup ran 11 times since 2026-12-31 and failed 10. It runs on every pull_request and main push that touches .github/**, and each failure would now be a result record on #2061 (no '#N' in its title), once per run attempt, with no dedupe per workflow. Rules registry and Release send kick are also pull_request checks, so a PR's red check while it's being worked becomes a queue record. Release send runs on a 7,22,37,52 schedule, so a persistent failure there records 4 an hour. Fix: (a) skip runs whose event is pull_request, or record them on the PR, since the PR shows them; (b) record one open failure per workflow: while the last failure record for that workflow on its ticket has no later success, add a count, not a new record; or exclude Site test setup with its reason until it passes on main. BLOCK (2), a loop through queue-ping that already exists, within 'can't loop': after each record the job dispatches queue-ping.yml, and Queue ping is watched. If queue-ping fails, run-failures records it and dispatches queue-ping again, which fails again, and so on, one cycle per failure with no end while it keeps failing. Fix: don't dispatch queue-ping when the failed workflow is Queue ping, or dispatch at most once per failed workflow per hour. Add a test for each.",
+   "key": "sm-run-failures-list",
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "a629f22d245aa70d97c8074e76a97863d26471df",
+   "at": "2027-01-01T06:23:54Z"
   }
  ]
 }
