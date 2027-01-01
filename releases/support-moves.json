@@ -25995,6 +25995,19 @@
    "key": "sm-scrub-ba-history",
    "context_k": 125,
    "at": "2027-01-01T02:15:17Z"
+  },
+  {
+   "n": 1945,
+   "event": "new",
+   "key": "sm-hook-script-gap",
+   "subject": "The session-alignment hook doesn't look inside scripts",
+   "request": "Found by the scrub session (sm-scrub-ba-history), and not used. The hook (tools/session-hooks/align.py, #2276 move 20505) checks only the command line it's given, so 'bash <file>' whose file does a git push to main, or a live-site write, passes unchecked. pre() should read a script run as bash, sh or source <file> (and, where it can, one-level python -c or here-docs) and apply the same push, gh and live-site checks to its lines. Refuse a script it can't read. Add tests.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "CTO",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (CTO) opens a support ticket: The session-alignment hook doesn't look inside scripts"
   }
  ]
 }
