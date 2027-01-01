@@ -59825,6 +59825,22 @@
     }
    ],
    "session": "st-3399-270101192206"
+  },
+  {
+   "n": 4462,
+   "task": 3394,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #3392's release job rel-st3392-270101191945 returned No-go (CANNOT): it needs the whole text of app/lib/GaugeTasks.php and SupportRun.php, which are over the job's size limit. The site says the same packet is not re-sent and gets the same answer, so running #3392 again would fail the same way. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3392 (machinery fix: load SupportQueue.php in GaugeTasks::supportClosed and SupportRun) got a No-go because the build job cannot take files over its size limit. A rerun gets the same answer, so it goes up to the next tier to route the fix as a session machinery fix."
+    }
+   ],
+   "session": "st-3394-270101192259"
   }
  ]
 }
