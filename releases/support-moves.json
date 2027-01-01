@@ -38484,6 +38484,23 @@
    "run": "53111852989",
    "evidence": "Actions run 53111852989 started (call st-2489-270101081553)",
    "session": "st-2489-270101081553"
+  },
+  {
+   "n": 2906,
+   "task": 2491,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read packet, tools/batch/release_job.py, decisions/0184). Files changed: none; tests: none apply (no file changes). release_job.py's SYSTEM prompt allows a one-line 'CANNOT: <why>' when the sources are not enough. Both batches for #1391 returned exactly that, because the job was sent with another ticket's sources (support-console.php, api/support.php) and release 4 (#872) is already live (tasks #1585, #2390). The Batch lane worked as designed. Scope: the one remaining step is on TRV-20261225-00122. Re-scope #1391 with the crawler files named, or close it as already live (release 4 #872), and do not re-send the identical job. The ticket's Done-when already says this, so it is unchanged. Close this ticket once that is recorded on 00122. The duplicate check's five related tickets concern other tasks.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Record on TRV-20261225-00122 that task #1391 is re-scoped with the crawler files named, or closed as already live (release 4 #872); send no identical job",
+     "action": "Act on TRV-20261225-00122, then close this ticket",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2491-270101081524"
   }
  ]
 }
