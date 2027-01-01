@@ -62841,6 +62841,29 @@
    "run": "53195113506",
    "evidence": "Actions run 53195113506 started (call st-3540-270101202804)",
    "session": "st-3540-270101202804"
+  },
+  {
+   "n": 4663,
+   "task": 3539,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Checked: 3385e26db is an ancestor of HEAD (git merge-base --is-ancestor: yes); tools/batch/release_job.py's SYSTEM prompt answers 'CANNOT: <why>' when no site file is given, which is intended, so it needs no change. Tasks #2925/#2926: test_runs_to_support.py Ran 15, OK. Cause: SupportRun::toBuildJob (live app/lib, not in this repo's tree) sent tools-only task #2798 (tools/ and .github/ only, no site file) to the Batch lane, and the retry path re-sent it. Fix 1 (data, no code): close TRV-20261226-00096 task #2798 by records as already on main (3385e26db, PR #3085). Fix 2 (code, one small release): in SupportRun::toBuildJob/sendBuildJob, a task whose scope has no app/ or website/ file is not sent to the Batch lane; it takes the tools-only pm-task commit path (queue.py). ReleaseJob's CANNOT refusal then closes the task by records, not a re-send. Test: extend tools/support-step5-tests/build_job_retry.php with a tools-only task that is not sent (BatchRun::$sent empty) and must fail on the old code. Regression: tools/releases-tests/test_release_job_cannot.php, tools/support-step5-tests/build_job_cannot.php. Files: app/lib/SupportRun.php (live mirror), tools/support-step5-tests/build_job_retry.php. Tier I, no money or member data.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Close TRV-20261226-00096 task #2798 by records as already on main (3385e26db, PR #3085; test_runs_to_support.py 15/15)",
+     "action": "data fix",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix: SupportRun::toBuildJob/sendBuildJob must not send a task with no app/ or website/ file to the Batch release-job lane (tools-only tasks take the pm-task commit path); add the case to tools/support-step5-tests/build_job_retry.php, it must fail on the old code; run build_job_retry.php, build_job_cannot.php and test_release_job_cannot.php",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3539-270101202454"
   }
  ]
 }
