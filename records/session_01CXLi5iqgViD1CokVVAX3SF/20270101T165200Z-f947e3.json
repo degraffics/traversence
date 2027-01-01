@@ -1,0 +1,24 @@
+{
+ "id": "20270101T165200Z-f947e3",
+ "session": "session_01CXLi5iqgViD1CokVVAX3SF",
+ "at": "2027-01-01T16:52:00Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "--key",
+  "sm-liveread-concurrency",
+  "decision",
+  "--note",
+  "Incident 16:50 UTC: every live-read since ~16:41 fails at 'Read the pages': the test staff sign-in is locked (the site's too-many-tries throttle, until 16:57 UTC). Cause likely #3166's effect: by-hand reads now run in parallel, each signs in afresh, so a burst (5 reads at 16:40-16:41, more at 16:46) trips the sign-in throttle. Runs 53168594961, 53168613418, 53168707058. Dispatches stopped; a fix builder (reuse one sign-in per burst or serialize the sign-in step, and back off on 'Too many tries') takes the next free slot.",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5iqgViD1CokVVAX3SF",
+  "--context",
+  "175"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5iqgViD1CokVVAX3SF"
+ },
+ "msg": "Support move: decision record (session_01CXLi5iqgViD1CokVVAX3SF)"
+}
