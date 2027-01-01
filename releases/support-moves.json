@@ -50214,6 +50214,22 @@
    "run": "53158091224",
    "evidence": "Actions run 53158091224 started (call st-3000-270101152207)",
    "session": "st-3000-270101152207"
+  },
+  {
+   "n": 3756,
+   "task": 2881,
+   "ticket": 417,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2736 (build job) failed twice with the same CANNOT: the packet lacks app/lib/TaskCall.php and app/lib/DecidingPm.php. A third run sends the same packet and fails the same way; the fix needs the packet changed, so it goes up. Machinery ticket TRV-20270101-00148 is already open.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2736 failed twice with the same CANNOT (packet lacks TaskCall.php and DecidingPm.php); a rerun changes nothing, so the packet must be fixed first."
+    }
+   ],
+   "session": "st-2881-270101152003"
   }
  ]
 }
