@@ -50843,6 +50843,22 @@
    "run": "53160443895",
    "evidence": "Actions run 53160443895 started (call st-2080-270101154206)",
    "session": "st-2080-270101154206"
+  },
+  {
+   "n": 3804,
+   "task": 3020,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3018's No-go twice: the build job answered CANNOT because 'The live files the plans name:' was empty, so app/lib/SupportRun.php was never sent to it. The task names no files in its packet (the files line has only 'build, Builder'). Running it again would send the same empty list. Not a duplicate: the ticket's duplicate list holds only earlier build-job tickets. Not already set: no decision covers the empty files list. Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #3018 fails because its packet names no live files (app/lib/SupportRun.php, tools/support-step5-tests/), so the release job has nothing to edit and answers CANNOT; a re-run sends the same empty list. Fix: re-add the task with SupportRun.php and the test folder named in its files."
+    }
+   ],
+   "session": "st-3020-270101154149"
   }
  ]
 }
