@@ -47329,6 +47329,21 @@
    "evidence": "CTO tier4 gate done: sm-diagnosing-late-priority Go on zip c43ef3ef (PR #3159). Nothing of my own changed.",
    "ticket": 567,
    "at": "2027-01-01T13:28:25Z"
+  },
+  {
+   "n": 3544,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Go on sm-diagnosing-late-priority, zip c43ef3ef (sha verified), PR #3159.\nWhat changes: only SupportQueue::stoppedClocks, plus one line in tick() that calls it in its own try before the ticket loop. It sets capacity_wait 1 to 0 for open, unmerged tickets that have a Diagnostic (ADR check / ADR and duplicate check) at No-go. The UPDATE is guarded by `AND capacity_wait = 1`, so it is safe twice, and it writes one line by the clock per flip.\nNo wider effect: capacity_wait is set only at intake (SupportIntake:228) and cleared by the first runner (SupportRun:337). A stopped Diagnostic means the first task ran or was blocked through ran(). So a 1 beside a No-go Diagnostic is only the stale state this fixes; no ticket really waiting on capacity is touched. RUN_CAP, queue order and the raise (tick's, priority only) are unchanged.\nTests on the zip over mirror 7d2ce0b with MariaDB: late_priority 28/28 (live fails 11), no_dead_ends 143/143, settle_by_code 71/71, task_states 33/33. zipcheck (as the handover's session) and php -l are clean.\nNote: it changes live rows each run as code (like ran()). It is not a data migration, so it needs no data_reason. The Undo is a revert, and started clocks stay started, as the release says.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [],
+   "evidence": "Gate build: Go. Go on sm-diagnosing-late-priority, zip c43ef3ef (sha verified), PR #3159.\nWhat changes: only SupportQueue::stoppedClocks, plus one line in tick() that calls it in its own try before the ticket loop. It sets capacity_wait 1 to 0 for open, unmerged tickets that have a Diagnostic (ADR check / ADR and duplicate check) at No-go. The UPDATE is guarded by `AND capacity_wait = 1`, so it is safe twice, and it writes one line by the clock per flip.\nNo wider effect: capacity_wait is set only at intake (SupportIntake:228) and cleared by the first runner (SupportRun:337). A stopped Diagnostic means the first task ran or was blocked through ran(). So a 1 beside a No-go Diagnostic is only the stale state this fixes; no ticket really waiting on capacity is touched. RUN_CAP, queue order and the raise (tick's, priority only) are unchanged.\nTests on the zip over mirror 7d2ce0b with MariaDB: late_priority 28/28 (live fails 11), no_dead_ends 143/143, settle_by_code 71/71, task_states 33/33. zipcheck (as the handover's session) and php -l are clean.\nNote: it changes live rows each run as code (like ran()). It is not a data migration, so it needs no data_reason. The Undo is a revert, and started clocks stay started, as the release says.",
+   "ticket": 567,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "c43ef3ef6442a0c6e688d69ef993cb0994d4c6f8a8285d008bc3cb76af44be5e",
+   "at": "2027-01-01T13:30:21Z"
   }
  ]
 }
