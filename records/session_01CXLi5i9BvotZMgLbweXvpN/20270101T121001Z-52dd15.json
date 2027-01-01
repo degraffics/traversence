@@ -1,0 +1,27 @@
+{
+ "id": "20270101T121001Z-52dd15",
+ "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+ "at": "2027-01-01T12:10:01Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "new",
+  "--subject",
+  "Agent jobs write main directly; split them before 'main by PR'",
+  "--request",
+  "From #562 (moves 3485, 3489): the six agent jobs (pm-run triage/review/deliver/plan, pm-task task, support-task task) keep GITHUB_TOKEN and write main through triage.py, run_record.py, pm-task/land.py and support_move.py's done form, which is off records.SCHEMA. A prompt-injected agent must never hold a token that can pass the ruleset. Split each into a contents:read agent job and a pusher job that takes only the agent's schema-checked record output (or fold them, adding the done form to the schema). A precondition of the ruleset step in handoffs/main-by-pr-founder-steps.md. Tests.",
+  "--category",
+  "change",
+  "--area",
+  "config/workflows",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5i9BvotZMgLbweXvpN",
+  "--key",
+  "sm-agent-job-split"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5i9BvotZMgLbweXvpN"
+ },
+ "msg": "Support move: new ticket (session_01CXLi5i9BvotZMgLbweXvpN)"
+}
