@@ -43404,6 +43404,26 @@
    "run": "53122726348",
    "evidence": "Actions run 53122726348 started (call st-2446-270101100036)",
    "session": "st-2446-270101100036"
+  },
+  {
+   "n": 3263,
+   "task": 2446,
+   "ticket": 442,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task 1999 found the build job rel-st1989-270101034609 answered CANNOT because its packed inputs lacked SupportIntake.php and the schema. That is an input-packing fault in the release job, not a design fault, so re-sending the same packet repeats it. The duplicate check (tasks 1998 and 2000) names TRV-20261225-00139 as owning this fault, and releases/support-moves.json records the same cause family (00139, 00148, 20261226-00003 and 00017). The ADR check found nothing new set: decisions/0184 covers tickets and tiers only. Tier I stays, decided in lane, nothing to Jason. I ran no tests; none was named.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Duplicate of TRV-20261225-00139, which owns the release-job input-packing fault (the job answers CANNOT when its packet lacks the full live app/ sources). Merge this ticket into it rather than re-sending. The fix, carried on that ticket, is to re-issue task #1989 (the rolling batch in SupportIntake::runApproved) with the full live paths app/lib/SupportIntake.php, SupportQueue.php, QueueTruth.php, app/scripts/support_tick.php and app/data/support-intake-map.json (or trimmed excerpts), or to split out the marker-storage release first. Tier I, decided here.",
+     "cite": "decisions/0184 section 1; tools/batch/release_job.py SYSTEM prompt; thread of this ticket, tasks 1998, 1999 and 2000; releases/support-moves.json"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I): this is a duplicate of TRV-20261225-00139. Merge it from Related tickets. The rolling-batch build (task #1989) is re-issued there with the full live sources, not re-sent with the same packet."
+    }
+   ],
+   "session": "st-2446-270101100036"
   }
  ]
 }
