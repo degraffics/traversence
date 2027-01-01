@@ -57299,6 +57299,22 @@
    "run": "53179770293",
    "evidence": "Actions run 53179770293 started (call st-3304-270101182111)",
    "session": "st-3304-270101182111"
+  },
+  {
+   "n": 4284,
+   "task": 3301,
+   "ticket": 276,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3299 and #3300 both ended in release_job.py's designed CANNOT (app/lib/SupportRun.php and SupportQueue.php not given in --files), and the site says 'Not re-sent: the same packet gets the same answer'. Running #3299 again once would repeat the same CANNOT, as #1080, #2263, #2264 and #2954 did. The slices have to be supplied by the packet builder, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build tasks #3299 and #3300 again got CANNOT because the named source slices (SupportRun.php, SupportQueue.php) never reached the job. A plain re-run gets the same answer, so the input gap needs a higher tier to fix."
+    }
+   ],
+   "session": "st-3301-270101181730"
   }
  ]
 }
