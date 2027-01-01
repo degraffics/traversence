@@ -38166,6 +38166,22 @@
    "evidence": "release-send pushed 64c2e40c0bbbb5563087369191510dd436b21a79 for PR #3137 sq-refused-407e.zip (sha256 a8e1f7d3fac49ed90c5e50ccedaaffddcec58a3d652a832f9fcd8aa41a5a0325): send.py passed; merging.",
    "ticket": 407,
    "at": "2027-01-01T08:11:15Z"
+  },
+  {
+   "n": 2883,
+   "task": 2388,
+   "ticket": 377,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: Diagnostic runs 1-4 all give duplicate-check No-go naming TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017; the ADR check is only 'open' (0184 is the support queue, not a rule on build jobs). releases/support-moves.json records TRV-20261226-00017 (status Evaluating in support-numbers.json) as the machinery ticket for 'build job failed twice' (tasks 819/839/874), the same failure class as this one (build job rel-st1306 failed twice). This ticket adds no new cause, so the one open machinery ticket carries the fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_duplicate",
+     "reason": "Duplicate of TRV-20261226-00017, the open machinery ticket for build jobs that fail twice (ReleaseJob / Batch lane); re-send task #1306 once that is fixed. cite: TRV-20261226-00017"
+    }
+   ],
+   "session": "st-2388-270101080851"
   }
  ]
 }
