@@ -66450,6 +66450,22 @@
    "run": "53206260091",
    "evidence": "Actions run 53206260091 started (call st-3543-270101220151)",
    "session": "st-3543-270101220151"
+  },
+  {
+   "n": 4895,
+   "task": 3538,
+   "ticket": 541,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: task #3518's release job (rel-st3518-270101201845) stopped with No-go CANNOT: TaskCall.php, pm-task.yml and r6h_2067_db.php were not in its packet (TaskCall.php omitted at the size limit), and the system says the same packet gets the same answer. A plain re-run would repeat the No-go, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3518 No-go: the release job lacks TaskCall.php, pm-task.yml and r6h_2067_db.php (TaskCall.php omitted at the packet size limit); re-running the same packet gives the same No-go. It needs a higher tier to change the packet or scope."
+    }
+   ],
+   "session": "st-3538-270101215757"
   }
  ]
 }
