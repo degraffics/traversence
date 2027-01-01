@@ -430,17 +430,27 @@ final class SearchIndex
     }
 
     /**
-     * #489: every listing indexed again once under the nations' pin rule (points indexed before it were raw), 1000 a run,
-     * from refresh(). Its counts stay in search_index_state (nations_walk1_moved, nations_walk1_hidden): live's numbers.
+     * #489 r2 (Guard move 2699 (b)): the raw points already stored on a nation's land, held once: Nations::walk runs
+     * Nations::guardEntity on each listing with a machine's point inside a nation's box (the raw point held first, then
+     * the listing moved onto a public place near or emptied, one transaction each; Undo: Nations::undoSource(Nations::WALK)),
+     * 500 a run from refresh(), and the listings it changed are indexed again. So every page that reads a listing's point
+     * (its map, VCard, directions, trips…) reads the guarded one. Counts in search_index_state (nations_walk1_moved,
+     * _hidden, _failed): live's numbers. A listing that failed is left as it was and counted; a failure opens a ticket once.
      */
     private static function nationsWalk(PDO $pdo): void
     {
+        if (!class_exists('Nations')) require_once __DIR__ . '/Nations.php';
+        if (!Nations::ready($pdo)) return;
         $at = self::state($pdo, 'nations_walk1');
         if ($at === 'done') return;
-        self::$nations = ['moved' => 0, 'hidden' => 0];
-        [$n, $last] = self::listingsAfter($pdo, (int) $at, 1000);
-        foreach (['moved', 'hidden'] as $k) self::setState($pdo, 'nations_walk1_' . $k, (string) ((int) self::state($pdo, 'nations_walk1_' . $k) + self::$nations[$k]));
-        self::setState($pdo, 'nations_walk1', $n < 1000 ? 'done' : (string) $last);
+        $r = Nations::walk($pdo, (int) $at, 500);
+        if ($r['ids']) self::indexListings($pdo, $r['ids']);
+        foreach (['moved', 'hidden', 'failed'] as $k) self::setState($pdo, 'nations_walk1_' . $k, (string) ((int) self::state($pdo, 'nations_walk1_' . $k) + $r[$k]));
+        self::setState($pdo, 'nations_walk1', $r['scanned'] < 500 ? 'done' : (string) $r['last']);
+        if ($r['failed'] > 0) {
+            try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'nations-walk-failed', 'what' => 'The nations\' land walk could not hold some listings\' points', 'component' => 'data/nations',
+                'detail' => $r['failed'] . ' listing(s) up to #' . $r['last'] . ' kept their stored point (rolled back; the error is in the log). Next: the CTO reads the error (Nations::walk); search still shows none of them at a raw point on the land.'], $pdo); } catch (Throwable $y) {}   /* FAILURE-IS-A-TICKET */
+        }
     }
 
     /**

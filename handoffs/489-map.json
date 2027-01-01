@@ -1,159 +1,294 @@
 {
- "ticket": 489,
- "path": [
-  {
-   "kind": "endpoint",
-   "name": "website/api/ingest.php"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/Nations.php"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/crawler/IntakeStager.php"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/SearchIndex.php"
-  },
-  {
-   "kind": "library",
-   "name": "app/lib/ListingIdentity.php"
-  },
-  {
-   "kind": "table",
-   "name": "nation_held_points"
-  }
- ],
- "data": [
-  {
-   "kind": "table",
-   "name": "entities",
-   "access": "write",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "nation_held_points",
-   "access": "write",
-   "where": "zip"
-  },
-  {
-   "kind": "table",
-   "name": "nation_shapes",
-   "access": "read",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "search_index",
-   "access": "write",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "search_index_state",
-   "access": "write",
-   "where": "live-db"
-  },
-  {
-   "kind": "table",
-   "name": "entity_metadata",
-   "access": "read",
-   "where": "live-db"
-  }
- ],
- "reuse": [
-  "app/lib/Nations.php:pin",
-  "app/lib/Nations.php:at",
-  "app/lib/Nations.php:label",
-  "app/lib/ListingIdentity.php:zipCentre",
-  "app/lib/SearchIndex.php:listingsAfter",
-  "app/lib/SearchIndex.php:state"
- ],
- "new": [
-  {
-   "ref": "app/lib/Nations.php:guardEntity",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "Nations::pin",
-     "Nations::at(",
-     "nation_held",
-     "guardEntity"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/crawler/SourceIndex.php:635",
-     "app/lib/ListingIdentity.php:200",
-     "app/lib/DataCleanup.php:494",
-     "app/lib/Claims.php:410",
-     "app/lib/crawler/SecondTier.php:224"
-    ]
-   }
-  },
-  {
-   "ref": "app/lib/Nations.php:heldAny",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "nation_held",
-     "heldAny"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": []
-   }
-  },
-  {
-   "ref": "app/lib/SearchIndex.php:nationsPoint",
-   "kind": "other",
-   "search": {
-    "terms": [
-     "Nations::pin",
-     "private_location"
-    ],
-    "over": [
-     "decisions/",
-     "tools/",
-     ".github/",
-     "live mirror"
-    ],
-    "found": [
-     "app/lib/Nations.php:139",
-     "app/lib/SearchIndex.php:838"
-    ]
-   }
-  }
- ],
- "done_when": [
-  {
-   "page": "/admin/api/data.php?action=rows&table=search_index_state&q=nations_walk1",
-   "account": "executive",
-   "width": 1280,
-   "element": "nations_walk1",
-   "expected": "done, with nations_walk1_moved and nations_walk1_hidden counts",
-   "stage": "Verify",
-   "tool": "live-read:rows"
-  },
-  {
-   "page": "/faq.php#how-do-tribal-lands-appear",
-   "account": "none",
-   "width": 390,
-   "element": "How do tribal lands appear?",
-   "expected": "the pins line for businesses on a nation's land",
-   "stage": "Verify",
-   "tool": "live-read:verify"
-  }
- ]
+  "ticket": 489,
+  "path": [
+    {
+      "kind": "endpoint",
+      "name": "website/api/ingest.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Nations.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/crawler/IntakeStager.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/SearchIndex.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/ListingIdentity.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Geocoder.php"
+    },
+    {
+      "kind": "endpoint",
+      "name": "website/api/locate.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/ListingLocation.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/crawler/Refresh.php"
+    },
+    {
+      "kind": "table",
+      "name": "nation_held_points"
+    }
+  ],
+  "data": [
+    {
+      "kind": "table",
+      "name": "entities",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "nation_held_points",
+      "access": "write",
+      "where": "zip"
+    },
+    {
+      "kind": "table",
+      "name": "nation_shapes",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "search_index",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "search_index_state",
+      "access": "write",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "entity_metadata",
+      "access": "read",
+      "where": "live-db"
+    }
+  ],
+  "reuse": [
+    "app/lib/Geocoder.php:locateOne",
+    "app/lib/Geocoder.php:record",
+    "app/lib/Geocoder.php:setPoint",
+    "app/lib/ListingIdentity.php:zipCentre",
+    "app/lib/Nations.php:at",
+    "app/lib/Nations.php:guardEntity",
+    "app/lib/Nations.php:label",
+    "app/lib/Nations.php:pin",
+    "app/lib/SearchIndex.php:indexListings",
+    "app/lib/SearchIndex.php:listingsAfter",
+    "app/lib/SearchIndex.php:setState",
+    "app/lib/SearchIndex.php:state"
+  ],
+  "new": [
+    {
+      "ref": "app/lib/Nations.php:guardEntity",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "Nations::pin",
+          "Nations::at(",
+          "nation_held",
+          "guardEntity"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/crawler/SourceIndex.php:635",
+          "app/lib/ListingIdentity.php:200",
+          "app/lib/DataCleanup.php:494",
+          "app/lib/Claims.php:410",
+          "app/lib/crawler/SecondTier.php:224"
+        ]
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:heldAny",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "nation_held",
+          "heldAny"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/SearchIndex.php:nationsPoint",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "Nations::pin",
+          "private_location"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/Nations.php:139",
+          "app/lib/SearchIndex.php:838"
+        ]
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:guardNow",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "guardNow",
+          "beginTransaction",
+          "Nations::guardEntity"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:walk",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "Nations::walk",
+          "nations_walk",
+          "function walk"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/MailMime.php:375",
+          "app/lib/AccountBoundary.php:69",
+          "app/lib/StagingIds.php:95"
+        ]
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:undoHold",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "undoHold",
+          "restorePoint",
+          "undoPoint",
+          "held point"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:undoSource",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "undoSource",
+          "undoRun"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/IdentityLedger.php:80",
+          "app/lib/PlaceCleanup.php:971"
+        ]
+      }
+    },
+    {
+      "ref": "app/lib/Geocoder.php:write",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "UPDATE entities SET latitude",
+          "Geocoder::setPoint"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/Geocoder.php:164",
+          "app/lib/Geocoder.php:262",
+          "app/lib/Geocoder.php:283",
+          "app/lib/ListingLocation.php:100",
+          "app/lib/crawler/Refresh.php:177",
+          "app/lib/AddBusiness.php:231",
+          "website/admin/crawler-review.php:103"
+        ]
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "page": "/admin/api/data.php?action=rows&table=search_index_state&q=nations_walk1",
+      "account": "executive",
+      "width": 1280,
+      "element": "nations_walk1",
+      "expected": "done, with nations_walk1_moved, nations_walk1_hidden and nations_walk1_failed (0) counts",
+      "stage": "Verify",
+      "tool": "live-read:rows"
+    },
+    {
+      "page": "/admin/api/data.php?action=rows&table=nation_held_points",
+      "account": "executive",
+      "width": 1280,
+      "element": "nation_held_points",
+      "expected": "one row per held raw point (numbers only: the count equals moved + hidden, source walk1)",
+      "stage": "Verify",
+      "tool": "live-read:rows"
+    },
+    {
+      "page": "/faq.php#how-do-tribal-lands-appear",
+      "account": "none",
+      "width": 390,
+      "element": "How do tribal lands appear?",
+      "expected": "A pin our team or the business's verified owner sets isn't moved by code. A place the nation has closed stays closed.",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    }
+  ]
 }

@@ -164,14 +164,17 @@ final class Nations
     public const HOLD_TABLE = 'nation_held_points';
     /** A point a person set (decisions/0058 §15's geocode sources): a person's call stays, never moved by code. */
     public const PERSON_SOURCES = ['staff', 'owner', 'visitor'];
+    /** The walk that held the raw points already stored on a nation's land (#489 r2, SearchIndex::refresh): its source and state key. */
+    public const WALK = 'walk1';
 
     /**
-     * Whether a listing's stored point follows the pin rule: a machine's point on an unclaimed listing does; an owner's
-     * listing (claimed or verified: the owner decides what shows) and a point a person set don't (R33: a person's call stays).
+     * Whether a listing's stored point follows the pin rule. Only a verified owner's listing is the owner's (#489 r2, Guard
+     * move 2699 (c): a bare claim sets 'claimed-unverified' at once, Claims.php, and isn't an owner); a point a person set
+     * (staff, owner, visitor) stays (R33: a person's call stays). Every other point is a machine's and follows the rule.
      */
     public static function machinePoint(string $status, string $geocodeSource): bool
     {
-        return $status === 'unclaimed' && !in_array($geocodeSource, self::PERSON_SOURCES, true);
+        return $status !== 'verified' && !in_array($geocodeSource, self::PERSON_SOURCES, true);
     }
 
     /** The geocode source of a listing's stored point ('' when none is recorded). */
@@ -182,52 +185,127 @@ final class Nations
         return (string) ((json_decode((string) $g->fetchColumn(), true) ?: [])['s'] ?? '');
     }
 
-    /** The hold table, made when missing (safe twice; app/migrations/2027-01-01_nation_held_points.sql makes it too). */
+    /**
+     * The hold table, made when missing (safe twice; app/migrations/2027-01-01_nation_held_points.sql makes it too). One row
+     * per raw point a listing had on the land (UNIQUE entity_id + lat + lon): a held point is never overwritten or deleted,
+     * and a re-crawl's different point is a row of its own (#489 r2, Guard move 2699 (2)).
+     */
     public static function holdReady(PDO $pdo): void
     {
         static $made = false;
         if ($made) return;
-        $pdo->exec('CREATE TABLE IF NOT EXISTS nation_held_points (entity_id INT UNSIGNED NOT NULL PRIMARY KEY, lat DECIMAL(10,7) NOT NULL, lon DECIMAL(10,7) NOT NULL,
-            nation VARCHAR(160) NOT NULL, shown_lat DECIMAL(10,7) NULL, shown_lon DECIMAL(10,7) NULL, source VARCHAR(40) NOT NULL, held_at DATETIME NOT NULL, updated_at DATETIME NOT NULL)');
+        $pdo->exec('CREATE TABLE IF NOT EXISTS nation_held_points (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, entity_id INT UNSIGNED NOT NULL,
+            lat DECIMAL(10,7) NOT NULL, lon DECIMAL(10,7) NOT NULL, nation VARCHAR(160) NOT NULL, shown_lat DECIMAL(10,7) NULL, shown_lon DECIMAL(10,7) NULL,
+            source VARCHAR(40) NOT NULL, held_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, undone_at DATETIME NULL, undone_by VARCHAR(80) NULL,
+            UNIQUE KEY entity_point (entity_id, lat, lon), KEY by_source (source))');
         $made = true;
     }
 
     /**
-     * Every write of a listing's point by the crawler and its intake goes through here, in the write's own transaction: a
-     * machine's point on a nation's land is held (kept in HOLD_TABLE, never deleted) and the listing keeps only pin()'s
-     * point: one of the nation's public places within PIN_MILES, or none. Off the land, with no boundaries loaded, with no
-     * point, or an owner's or a person's point: unchanged. Safe twice: a point already shown where pin() put it stays, and
-     * the held point isn't replaced by it. A failed hold throws (the write rolls back: nothing shown, nothing lost).
+     * Every machine write of a listing's point goes through here, in the write's own transaction: the crawler's ingest and
+     * intake (api/ingest.php, IntakeStager), the Geocoder's writers (the Census batch, locateOne, setPoint for a site's
+     * map) and the walk over points already stored. A machine's point on a nation's land is held (a row in HOLD_TABLE,
+     * written before the listing changes; never overwritten or deleted) and the listing keeps only pin()'s point: one of
+     * the nation's public places within PIN_MILES, or none. Off the land, with no boundaries loaded, with no point, a
+     * verified owner's listing or a person's point: unchanged. Safe twice: a point already where pin() puts it stays. A
+     * failed hold throws (the write rolls back: nothing shown, nothing lost). $pointSource: the geocode source of the point
+     * just written, when the caller knows it (the Geocoder marks it after the write); else the one recorded.
      * Returns null when unchanged, else ['nation' => label, 'lat' => shown lat|null, 'lon' => shown lon|null].
      */
-    public static function guardEntity(PDO $pdo, int $id, string $source): ?array
+    public static function guardEntity(PDO $pdo, int $id, string $source, ?string $pointSource = null): ?array
     {
         if ($id <= 0 || !self::ready($pdo)) return null;
         $st = $pdo->prepare('SELECT status, latitude, longitude FROM entities WHERE id = ?');
         $st->execute([$id]);
         $e = $st->fetch(PDO::FETCH_ASSOC);
         if (!$e || $e['latitude'] === null || $e['longitude'] === null) return null;
-        if (!self::machinePoint((string) $e['status'], self::geocodeSource($pdo, $id))) return null;
-        $lat = (float) $e['latitude']; $lon = (float) $e['longitude'];
+        if (!self::machinePoint((string) $e['status'], $pointSource ?? self::geocodeSource($pdo, $id))) return null;
+        $lat = round((float) $e['latitude'], 7); $lon = round((float) $e['longitude'], 7);
         $shape = self::at($pdo, $lat, $lon);
         if ($shape === null) return null;
         [$la, $lo] = self::pin($pdo, $lat, $lon, $id);
-        self::holdReady($pdo);
-        $h = $pdo->prepare('SELECT shown_lat, shown_lon FROM ' . self::HOLD_TABLE . ' WHERE entity_id = ?');
-        $h->execute([$id]);
-        $was = $h->fetch(PDO::FETCH_ASSOC);
         $same = fn ($a, $b): bool => $a !== null && $b !== null && abs((float) $a - (float) $b) < 0.0000002;
+        if ($la !== null && $same($la, $lat) && $same($lo, $lon)) return null;   // already at the public place pin() shows: safe twice
+        self::holdReady($pdo);
         $now = date('Y-m-d H:i:s');
-        if ($was && $same($was['shown_lat'], $lat) && $same($was['shown_lon'], $lon)) {
-            // the point stored is the one pin() showed last time: the held point stays as it is
-            if ($la !== null && $same($la, $lat) && $same($lo, $lon)) return null;
-        } else {
-            $pdo->prepare('REPLACE INTO ' . self::HOLD_TABLE . ' (entity_id, lat, lon, nation, shown_lat, shown_lon, source, held_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-                ->execute([$id, $lat, $lon, mb_substr($shape, 0, 160), $la, $lo, mb_substr($source, 0, 40), $now, $now]);
-        }
-        $pdo->prepare('UPDATE ' . self::HOLD_TABLE . ' SET shown_lat = ?, shown_lon = ?, updated_at = ? WHERE entity_id = ?')->execute([$la, $lo, $now, $id]);
+        // the raw point first (the backup): a row of its own; the same point again only refreshes what's shown
+        $pdo->prepare('INSERT INTO ' . self::HOLD_TABLE . ' (entity_id, lat, lon, nation, shown_lat, shown_lon, source, held_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                       ON DUPLICATE KEY UPDATE shown_lat = VALUES(shown_lat), shown_lon = VALUES(shown_lon), updated_at = VALUES(updated_at), undone_at = NULL, undone_by = NULL')
+            ->execute([$id, $lat, $lon, mb_substr($shape, 0, 160), $la, $lo, mb_substr($source, 0, 40), $now, $now]);
         $pdo->prepare('UPDATE entities SET latitude = ?, longitude = ?, updated_at = NOW() WHERE id = ?')->execute([$la, $lo, $id]);
         return ['nation' => self::label($pdo, $shape), 'lat' => $la, 'lon' => $lo];
+    }
+
+    /** guardEntity in a transaction of its own when the caller has none (the Geocoder, the walk): the hold and the listing's point together. */
+    public static function guardNow(PDO $pdo, int $id, string $source, ?string $pointSource = null): ?array
+    {
+        if ($pdo->inTransaction()) return self::guardEntity($pdo, $id, $source, $pointSource);
+        $pdo->beginTransaction();
+        try { $r = self::guardEntity($pdo, $id, $source, $pointSource); $pdo->commit(); return $r; }
+        catch (Throwable $x) { $pdo->rollBack(); throw $x; }
+    }
+
+    /**
+     * Undo one hold (R23; Guard move 2699 (b): the hold table is the Undo): the listing's point goes back to the raw point
+     * held, as if the guard never ran, and the row is marked undone (kept, never deleted). Only while the listing still
+     * shows the point the guard gave it: a point changed since (a person's, a newer crawl's) is never overwritten. $by:
+     * who undid it. Returns the line to show; throws InvalidArgumentException when it can't.
+     */
+    public static function undoHold(PDO $pdo, int $holdId, string $by): string
+    {
+        self::holdReady($pdo);
+        $own = !$pdo->inTransaction();
+        if ($own) $pdo->beginTransaction();
+        try {
+            $h = $pdo->prepare('SELECT h.*, e.latitude AS now_lat, e.longitude AS now_lon FROM ' . self::HOLD_TABLE . ' h LEFT JOIN entities e ON e.id = h.entity_id WHERE h.id = ? FOR UPDATE');
+            $h->execute([$holdId]);
+            $r = $h->fetch(PDO::FETCH_ASSOC);
+            if (!$r) throw new InvalidArgumentException('That held point isn\'t there.');
+            if ($r['undone_at'] !== null) throw new InvalidArgumentException('That hold is undone already.');
+            $eq = fn ($a, $b): bool => ($a === null && $b === null) || ($a !== null && $b !== null && abs((float) $a - (float) $b) < 0.0000002);
+            if (!$eq($r['now_lat'], $r['shown_lat']) || !$eq($r['now_lon'], $r['shown_lon'])) throw new InvalidArgumentException('The listing\'s point changed after it was held, so Undo would overwrite a newer point. Set the pin with Edit listing instead.');
+            $pdo->prepare('UPDATE entities SET latitude = ?, longitude = ?, updated_at = NOW() WHERE id = ?')->execute([$r['lat'], $r['lon'], (int) $r['entity_id']]);
+            $pdo->prepare('UPDATE ' . self::HOLD_TABLE . ' SET undone_at = ?, undone_by = ? WHERE id = ?')->execute([date('Y-m-d H:i:s'), mb_substr($by, 0, 80), $holdId]);
+            if ($own) $pdo->commit();
+        } catch (Throwable $x) { if ($own) $pdo->rollBack(); throw $x; }
+        return 'The listing\'s point is back where it was before the hold. The held row is kept, marked undone.';
+    }
+
+    /** Undo every hold one source made that isn't undone yet (the walk: Nations::WALK). Returns [undone, left as they are]. */
+    public static function undoSource(PDO $pdo, string $source, string $by): array
+    {
+        self::holdReady($pdo);
+        $st = $pdo->prepare('SELECT id FROM ' . self::HOLD_TABLE . ' WHERE source = ? AND undone_at IS NULL ORDER BY id DESC');
+        $st->execute([$source]);
+        $u = 0; $left = 0;
+        foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $hid) {
+            try { self::undoHold($pdo, (int) $hid, $by); $u++; } catch (InvalidArgumentException) { $left++; }
+        }
+        return [$u, $left];
+    }
+
+    /**
+     * The walk over points already stored (#489 r2, Guard move 2699 (b)): up to $limit listings after $after with a point
+     * inside a nation's box and no verified owner, each through guardNow (held first, then moved or emptied; one
+     * transaction each). Pages that read entities' points (the listing page's map, VCard, directions, trips…) then read
+     * the guarded point. Returns ['scanned', 'last', 'moved', 'hidden', 'failed', 'ids' => changed ids].
+     */
+    public static function walk(PDO $pdo, int $after, int $limit = 500): array
+    {
+        $out = ['scanned' => 0, 'last' => $after, 'moved' => 0, 'hidden' => 0, 'failed' => 0, 'ids' => []];
+        if (!self::ready($pdo)) return $out;
+        $st = $pdo->prepare("SELECT e.id FROM entities e WHERE e.id > ? AND e.latitude IS NOT NULL AND e.longitude IS NOT NULL AND e.status <> 'verified'
+                               AND EXISTS (SELECT 1 FROM nation_shapes s WHERE e.latitude BETWEEN s.min_lat AND s.max_lat AND e.longitude BETWEEN s.min_lon AND s.max_lon)
+                             ORDER BY e.id LIMIT " . max(1, min(5000, $limit)));
+        $st->execute([$after]);
+        foreach (array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)) as $id) {
+            $out['scanned']++; $out['last'] = $id;
+            try { $r = self::guardNow($pdo, $id, self::WALK); }
+            catch (Throwable $x) { $out['failed']++; error_log('Nations::walk ' . $id . ': ' . $x->getMessage()); continue; }   // nothing changed for it (rolled back); counted
+            if ($r === null) continue;
+            $out[$r['lat'] === null ? 'hidden' : 'moved']++; $out['ids'][] = $id;
+        }
+        return $out;
     }
 
     /** Whether any of these listings has a point held on a nation's land (none when the hold table isn't made yet). */

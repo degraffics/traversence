@@ -8,6 +8,11 @@
 //     listing's own row), and its one-time walk counts what it moved and hid;
 // (3) ListingIdentity::publicPlace holds a pair when a party's point was held on a nation's land, or is only its ZIP's middle,
 //     whatever point its twin has.
+// r2 (Guard move 2699): (4) the Geocoder's writers (the Census batch through takeAnswers/apply, setPoint for a site's map
+//     as crawler/Refresh.php calls it) hold a raw point on the land, a person's point stays; (5) the walk holds the raw
+//     points already stored (held first, safe twice, counted) and Undo puts one back; only 'verified' is the owner's; a
+//     held point is never overwritten; (6) the pages' own reads (VCard, ListingLocation::get, and the entities read every
+//     page makes) get only the guarded point.
 //   php nations-guard-489-db.php <app dir>   (DB_HOST, DB_DATABASE=lv_main, DB_USERNAME, DB_PASSWORD on a loopback test database):
 //   it lays its own bench (tools/release-b-tests/schema.sql, handoffs/339-r2/bench.sql, and the tables below), a fresh one each run.
 declare(strict_types=1);
@@ -15,7 +20,7 @@ $app = rtrim($argv[1] ?? '', '/');
 if (!is_file("$app/lib/Nations.php")) { fwrite(STDERR, "usage: php nations-guard-489-db.php <app dir>\n"); exit(2); }
 if ((getenv('DB_DATABASE') ?: 'lv_main') !== 'lv_main' || !in_array((string) (getenv('DB_HOST') ?: 'localhost'), ['127.0.0.1', 'localhost', '::1'], true)) { fwrite(STDERR, "a loopback lv_main test database only\n"); exit(2); }
 require "$app/lib/Database.php";
-foreach (['Nations', 'ListingIdentity', 'CrawlerIngest', 'SearchIndex', 'TrustScore'] as $c) require_once "$app/lib/$c.php";
+foreach (['Nations', 'ListingIdentity', 'CrawlerIngest', 'SearchIndex', 'TrustScore', 'Geocoder', 'VCard', 'ListingLocation'] as $c) require_once "$app/lib/$c.php";
 $pdo = Database::connection(); $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 foreach ([dirname(__DIR__) . '/release-b-tests/schema.sql', dirname(__DIR__, 2) . '/handoffs/339-r2/bench.sql'] as $sql) {
     if (!is_file($sql)) { fwrite(STDERR, "the bench's $sql is missing\n"); exit(2); }
@@ -47,7 +52,8 @@ $mk = function (string $n, ?float $lat, ?float $lng, string $status = 'unclaimed
     return $id;
 };
 $pt = function (int $id) use ($pdo): array { $s = $pdo->prepare('SELECT latitude, longitude FROM entities WHERE id = ?'); $s->execute([$id]); $r = $s->fetch(PDO::FETCH_NUM); return [$r[0] === null ? null : round((float) $r[0], 5), $r[1] === null ? null : round((float) $r[1], 5)]; };
-$held = function (int $id) use ($pdo): ?array { try { $s = $pdo->prepare('SELECT lat, lon, nation, shown_lat, shown_lon, source FROM nation_held_points WHERE entity_id = ?'); $s->execute([$id]); return $s->fetch(PDO::FETCH_ASSOC) ?: null; } catch (PDOException $x) { return null; } };
+$heldN = function (int $id) use ($pdo): int { try { $s = $pdo->prepare('SELECT COUNT(*) FROM nation_held_points WHERE entity_id = ?'); $s->execute([$id]); return (int) $s->fetchColumn(); } catch (PDOException $x) { return 0; } };
+$held = function (int $id) use ($pdo): ?array { try { $s = $pdo->prepare('SELECT id, lat, lon, nation, shown_lat, shown_lon, source, undone_at FROM nation_held_points WHERE entity_id = ? ORDER BY id LIMIT 1'); $s->execute([$id]); return $s->fetch(PDO::FETCH_ASSOC) ?: null; } catch (PDOException $x) { return null; } };
 $si = function (int $id) use ($pdo): ?array { $s = $pdo->prepare("SELECT lat, lon FROM search_index WHERE kind = 'listing' AND item_id = ?"); $s->execute([(string) $id]); $r = $s->fetch(PDO::FETCH_NUM); return $r ? [$r[0] === null ? null : round((float) $r[0], 5), $r[1] === null ? null : round((float) $r[1], 5)] : null; };
 
 echo "(1) ingest writes through Nations::pin\n";
@@ -68,11 +74,18 @@ $t('… its own point held, with where it shows', ($h = $held($b)) && round((flo
 $t('safe twice: the point shown where pin() put it stays, the held point isn\'t replaced by it', Nations::guardEntity($pdo, $b, 'intake approve') === null && round((float) $held($b)['lat'], 3) == 35.832);
 $pdo->prepare('UPDATE entities SET latitude = 35.81, longitude = -110.55 WHERE id = ?')->execute([$b]);   // a re-crawl writes a new raw point
 Nations::guardEntity($pdo, $b, 'api/ingest.php');
-$t('a re-crawl\'s new point on the land is held in its place (the newest machine point), the listing shows none', $pt($b) === [null, null] && round((float) $held($b)['lat'], 2) == 35.81, [$pt($b), $held($b)]);
+$t('a re-crawl\'s new point on the land is held too, the first never overwritten (a row each), the listing shows none', $pt($b) === [null, null] && round((float) $held($b)['lat'], 3) == 35.832 && $heldN($b) === 2, [$pt($b), $held($b), $heldN($b)]);
+$pdo->prepare('UPDATE entities SET latitude = 35.81, longitude = -110.55 WHERE id = ?')->execute([$b]);   // the same raw point again
+Nations::guardEntity($pdo, $b, 'api/ingest.php');
+$t('… the same raw point again: no new row, nothing overwritten', $heldN($b) === 2 && round((float) $held($b)['lat'], 3) == 35.832 && $pt($b) === [null, null]);
 $c = $mk('Winslow Feed', 34.60, -110.40, 'unclaimed', '86047');
 $t('off every nation\'s land: unchanged, nothing held', Nations::guardEntity($pdo, $c, 'api/ingest.php') === null && $pt($c) === [34.6, -110.4] && $held($c) === null);
-$d = $mk('Owner Shop', 35.80, -110.51, 'claimed-unverified');
-$t('an owner\'s listing (claimed): unchanged (the owner decides)', Nations::guardEntity($pdo, $d, 'api/ingest.php') === null && $pt($d) === [35.8, -110.51] && $held($d) === null);
+$d = $mk('Claimed Shop', 35.80, -110.51, 'claimed-unverified');
+$t('a bare claim (claimed-unverified) isn\'t an owner: its machine point on the land is held', Nations::guardEntity($pdo, $d, 'api/ingest.php') !== null && $pt($d) === [null, null] && $held($d) !== null);
+$d2 = $mk('Pending Shop', 35.80, -110.515, 'pending-verification');
+$t('… nor pending verification: held', Nations::guardEntity($pdo, $d2, 'api/ingest.php') !== null && $pt($d2) === [null, null]);
+$d3 = $mk('Verified Shop', 35.80, -110.512, 'verified');
+$t('a verified owner\'s listing: unchanged', Nations::guardEntity($pdo, $d3, 'api/ingest.php') === null && $pt($d3) === [35.8, -110.512] && $held($d3) === null);
 $e = $mk('Staff Point', 35.80, -110.52, 'unclaimed', '86039', 'staff');
 $t('a point a person set (geocode staff): unchanged (a person\'s call stays)', Nations::guardEntity($pdo, $e, 'api/ingest.php') === null && $pt($e) === [35.8, -110.52]);
 $f = $mk('Pointless', null, null);
@@ -104,7 +117,7 @@ $s4 = $mk('Off Land', 34.61, -110.41, 'unclaimed', '86047');
 $pdo->exec("INSERT INTO search_index (kind, item_id, label, lat, lon, private_location, indexed_at) VALUES ('listing', '$s1', 'Raw On Land', 35.75, -110.35, 0, NOW())");   // its own raw row
 SearchIndex::indexListings($pdo, [$s1, $s2, $s3, $s4]);
 $t('a machine\'s point on the land, no public place near: search shows no point (never snapped onto its own row)', $si($s1) === [null, null], $si($s1));
-$t('… the listing\'s stored point kept (never deleted)', $pt($s1) === [35.75, -110.35]);
+$t('… indexing alone leaves the stored point to the walk', $pt($s1) === [35.75, -110.35]);
 $t('beside one of the nation\'s public places: search shows it there', $si($s2) === [35.83, -110.5], $si($s2));
 $t('an owner\'s listing on the land: as stored', $si($s3) === [35.76, -110.36], $si($s3));
 $t('off the land: as stored', $si($s4) === [34.61, -110.41], $si($s4));
@@ -113,10 +126,75 @@ $pdo->exec("DELETE FROM search_index_state WHERE k = 'refreshed_at'");
 $ids = array_map('intval', $pdo->query('SELECT id FROM entities ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));
 SearchIndex::refresh($pdo, true);
 $st = fn (string $k) => SearchIndex::state($pdo, $k);
-$t('the walk: every listing indexed again once under the rule, done, its numbers kept', $st('nations_walk1') === 'done' && (int) $st('nations_walk1_hidden') >= 1 && (int) $st('nations_walk1_moved') >= 1, [$st('nations_walk1'), $st('nations_walk1_moved'), $st('nations_walk1_hidden')]);
-$m = (int) $st('nations_walk1_moved'); $hd = (int) $st('nations_walk1_hidden');
+$t('the walk: done, its numbers kept (moved, hidden, no failures)', $st('nations_walk1') === 'done' && (int) $st('nations_walk1_hidden') >= 1 && (int) $st('nations_walk1_moved') >= 1 && (int) $st('nations_walk1_failed') === 0, [$st('nations_walk1'), $st('nations_walk1_moved'), $st('nations_walk1_hidden'), $st('nations_walk1_failed')]);
+$h1 = $held($s1);
+$t('the walk held a raw point already stored on the land (the backup row first, source walk1), the listing shows none', $pt($s1) === [null, null] && $h1 && round((float) $h1['lat'], 2) == 35.75 && $h1['source'] === Nations::WALK, [$pt($s1), $h1]);
+$t('… one beside a public place moved onto it', $pt($s2) === [35.83, -110.5] && $held($s2) !== null, $pt($s2));
+$t('… a verified owner\'s and an off-land point untouched, nothing held', $pt($s3) === [35.76, -110.36] && $pt($s4) === [34.61, -110.41] && $held($s3) === null && $held($s4) === null);
+$t('… and search reindexed from the guarded point', $si($s1) === [null, null] && $si($s2) === [35.83, -110.5]);
+$m = (int) $st('nations_walk1_moved'); $hd = (int) $st('nations_walk1_hidden'); $rows = (int) $pdo->query('SELECT COUNT(*) FROM nation_held_points')->fetchColumn();
 SearchIndex::refresh($pdo, true);
 $t('… and once only (a second refresh adds nothing)', (int) $st('nations_walk1_moved') === $m && (int) $st('nations_walk1_hidden') === $hd);
+$w2 = Nations::walk($pdo, 0, 500);
+$t('safe twice: the walk run again changes nothing and holds nothing new', $w2['moved'] === 0 && $w2['hidden'] === 0 && (int) $pdo->query('SELECT COUNT(*) FROM nation_held_points')->fetchColumn() === $rows, $w2);
+
+echo "(5) Undo puts a held point back\n";
+$u = $mk('Undo Me', 35.74, -110.34);
+$pdo->exec("DELETE FROM search_index_state WHERE k LIKE 'nations_walk1%'"); $pdo->exec("DELETE FROM search_index_state WHERE k = 'refreshed_at'");
+SearchIndex::refresh($pdo, true);
+$hu = $held($u);
+$t('(walked again for the test: held)', $pt($u) === [null, null] && $hu !== null);
+$line = Nations::undoHold($pdo, (int) $hu['id'], 'test');
+$t('Undo: the listing\'s point is back where it was, the row kept and marked undone', $pt($u) === [35.74, -110.34] && ($hu2 = $held($u)) && $hu2['undone_at'] !== null && round((float) $hu2['lat'], 2) == 35.74, [$pt($u), $held($u)]);
+$again = false; try { Nations::undoHold($pdo, (int) $hu['id'], 'test'); } catch (InvalidArgumentException $x) { $again = true; }
+$t('… twice: refused (undone already), nothing changes', $again && $pt($u) === [35.74, -110.34]);
+$v = $mk('Changed Since', 35.73, -110.33);
+Nations::guardNow($pdo, $v, Nations::WALK);
+$pdo->prepare('UPDATE entities SET latitude = 34.7, longitude = -110.6 WHERE id = ?')->execute([$v]);   // a person moved it since
+$no = false; try { Nations::undoHold($pdo, (int) $held($v)['id'], 'test'); } catch (InvalidArgumentException $x) { $no = true; }
+$t('… a point changed since the hold is never overwritten by Undo', $no && $pt($v) === [34.7, -110.6]);
+$pdo->prepare('UPDATE entities SET latitude = NULL, longitude = NULL WHERE id = ?')->execute([$v]);
+[$un, $left] = Nations::undoSource($pdo, Nations::WALK, 'test');
+$t('Undo the walk (undoSource): every walk hold still as the walk left it is put back', $un >= 2 && $pt($s1) === [35.75, -110.35] && $pt($v) === [35.73, -110.33], [$un, $left, $pt($s1)]);
+Nations::guardNow($pdo, $s1, Nations::WALK); Nations::guardNow($pdo, $s2, Nations::WALK); Nations::guardNow($pdo, $v, Nations::WALK); Nations::guardNow($pdo, $u, Nations::WALK);   // held again for what follows
+$t('… and held again by the guard: the same row, not undone, no new row', $pt($s1) === [null, null] && $held($s1)['undone_at'] === null && $heldN($s1) === 1);
+
+echo "(4) the Geocoder's writers hold a raw point on the land\n";
+$addr = function (int $id, string $a) use ($pdo) { foreach (['address' => $a, 'city' => 'Kykotsmovi', 'state' => 'AZ'] as $k => $v) $pdo->prepare('INSERT INTO entity_metadata (entity_id, meta_key, meta_value, created_at, updated_at) VALUES (?, ?, ?, NOW(), NOW())')->execute([$id, $k, json_encode($v)]); };
+$g1 = $mk('Site Map Store', null, null);
+$ok1 = Geocoder::setPoint($pdo, $g1, 35.78, -110.40, 'site');   // crawler/Refresh.php's call for a site's own map
+$t("setPoint('site') on the land (Refresh.php's path): held, the listing shows none, not counted as filled", !$ok1 && $pt($g1) === [null, null] && $held($g1) !== null && str_starts_with((string) $held($g1)['source'], 'geocoder:site'), [$ok1, $pt($g1), $held($g1)]);
+$g2 = $mk('Site Near Center', null, null);
+$t("setPoint('site') beside a public place: moved onto it", Geocoder::setPoint($pdo, $g2, 35.8315, -110.5015, 'site') && $pt($g2) === [35.83, -110.5], $pt($g2));
+$g3 = $mk('Staff Pick', null, null);
+$t("setPoint('staff') on the land: a person's point, as set", Geocoder::setPoint($pdo, $g3, 35.79, -110.41, 'staff') && $pt($g3) === [35.79, -110.41] && $held($g3) === null);
+$g4 = $mk('Census Store', null, null); $addr($g4, '12 Mesa Rd');
+$res = Geocoder::takeAnswers($pdo, [$g4], '"' . $g4 . '","12 Mesa Rd, Kykotsmovi, AZ, 86039","Match","Exact","12 MESA RD, KYKOTSMOVI, AZ, 86039","-110.42,35.77","1","L"');
+$t('the Census batch (takeAnswers and apply, as run and the backup): held, the listing shows none', $res['found'] === 1 && $pt($g4) === [null, null] && $held($g4) !== null && round((float) $held($g4)['lat'], 2) == 35.77, [$res, $pt($g4), $held($g4)]);
+$g5 = $mk('Census Off Land', null, null, 'unclaimed', '86047'); $addr($g5, '14 Second St');
+Geocoder::takeAnswers($pdo, [$g5], '"' . $g5 . '","x","Match","Exact","14 SECOND ST","-110.61,34.52","1","L"');
+$t('the Census batch off the land: as found', $pt($g5) === [34.52, -110.61] && $held($g5) === null, $pt($g5));
+$pdo->exec('RENAME TABLE nation_held_points TO nhp_away'); $pdo->exec('CREATE TABLE nation_held_points (entity_id INT PRIMARY KEY)');
+$g6 = $mk('Geocoder Rollback', null, null); $boom = false;
+try { Geocoder::setPoint($pdo, $g6, 35.76, -110.39, 'site'); } catch (Throwable $y) { $boom = true; }
+$t('a hold that fails rolls the Geocoder\'s write back: no raw point stored', $boom && $pt($g6) === [null, null], [$boom, $pt($g6)]);
+$pdo->exec('DROP TABLE nation_held_points'); $pdo->exec('RENAME TABLE nhp_away TO nation_held_points');
+
+echo "(6) the pages read only the guarded point\n";
+$card = VCard::listingCard($pdo, $s1);
+$t('VCard: no geo for a held listing with no public place', is_array($card) && !isset($card['geo']), $card);
+$card2 = VCard::listingCard($pdo, $s2);
+$t('VCard: a moved listing\'s geo is the public place', is_array($card2) && (isset($card2['geo']) && round($card2['geo'][0], 2) == 35.83), $card2);
+$ll = ListingLocation::get($pdo, $s1);
+$t('ListingLocation::get (the map card and Edit pin): no point for a held listing', is_array($ll) && ($ll['lat'] === null && $ll['lon'] === null), $ll);
+// the read every other page makes (listing/view.php, UniversalSearch, api/search_listings.php, discovery, api/place.php,
+// Trips, JourneyPlan, Nexus, Experiences): e.latitude, e.longitude FROM entities e WHERE e.id: the guarded column
+foreach (['listing/view.php', 'UniversalSearch (directions)', 'api/search_listings.php', 'discovery', 'api/place.php', 'Trips', 'JourneyPlan', 'Nexus', 'Experiences'] as $page) {
+    $q = $pdo->prepare('SELECT e.latitude, e.longitude FROM entities e WHERE e.id IN (?, ?, ?, ?)'); $q->execute([$s1, $g1, $g4, $a]);
+    $raw = array_filter($q->fetchAll(PDO::FETCH_NUM), fn ($r) => $r[0] !== null && Nations::at($pdo, (float) $r[0], (float) $r[1]) !== null);
+    $t("$page: its entities read gives no raw point on the land for the held listings", !$raw, $raw);
+}
+$t('nowhere: any machine point on the land outside a public place', (function () use ($pdo, $e) { foreach ($pdo->query("SELECT id, latitude, longitude, status FROM entities WHERE latitude IS NOT NULL AND status <> 'verified'")->fetchAll(PDO::FETCH_ASSOC) as $r) { if (Nations::machinePoint((string) $r['status'], Nations::geocodeSource($pdo, (int) $r['id'])) && Nations::at($pdo, (float) $r['latitude'], (float) $r['longitude']) !== null) { [$la, $lo] = Nations::pin($pdo, (float) $r['latitude'], (float) $r['longitude'], (int) $r['id']); if (($la === null || abs($la - (float) $r['latitude']) > 1e-6) && (int) $r['id'] !== $e) { echo '      left raw: #' . $r['id'] . "\n"; return false; } } } return true; })());   // $e: the staff point above (geocode staff)
 
 echo "(3) a pair never clears on its twin's point\n";
 $tw = $mk('Winslow Feed Store', 34.5, -110.3, 'unclaimed', '86047');        // its ZIP's middle, off the land
