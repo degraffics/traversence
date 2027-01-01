@@ -35866,6 +35866,27 @@
     }
    ],
    "session": "st-2332-270101070903"
+  },
+  {
+   "n": 2710,
+   "task": 2331,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix. Checked tools/batch/release_job.py: its SYSTEM rule answers one-line CANNOT when given too little, which is correct; the two #1242 jobs (rel-st1242-261229231502, -261228171637) got no --files and a plan for another change, so CANNOT was the right answer (tasks #1287, #1884). The Batch lane and release_job.py need no change, so no test is added. The crawler's Open-hubs code is not in this repo (grep of workers/crawler finds nothing), so the real files come from the live mirror (degraffics/traverse-3way-sync). The fix is on TRV-20261225-00120: correct task #1242's plan and title to the crawler Open-hubs change, name the live-mirror files it touches, then re-run it with those passed in --files. Done when: a #1242 build job returns a release, not CANNOT.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #1242 on TRV-20261225-00120 is re-run with a plan that names the crawler Open-hubs files, and those files in --files; its build job returns a release (not CANNOT).",
+     "cite": "tasks #1287 and #1884 on this ticket; tools/batch/release_job.py SYSTEM rule"
+    },
+    {
+     "type": "reply",
+     "body": "Fix: nothing needed in release_job.py or the Batch lane. Correct the plan and title of task #1242 on TRV-20261225-00120 (crawler assigns only Open hubs), name its real files from the live mirror, and re-run it with them in --files."
+    }
+   ],
+   "session": "st-2331-270101070901"
   }
  ]
 }
