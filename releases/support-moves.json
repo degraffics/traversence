@@ -44845,6 +44845,21 @@
    "ticket": 548,
    "context_k": 150,
    "at": "2027-01-01T10:35:07Z"
+  },
+  {
+   "n": 3365,
+   "event": "record",
+   "kind": "result",
+   "note": "r2 after R&Q's build No-go 3346, built on Sync 2027-01-01 10:23 UTC (mirror 3d59b5d). PR #3149, zip sha256 0f6ec78d4281c473db36aeb3789f01b94aaecc8eb4ce2a7a66dfd20265772ad3. Only merge's own refusals back off: a plain RuntimeException thrown before the merge's callback ran. A PDOException (a deadlock, a lost connection) or a throw from the callback gets its No-go and no back-off line, and the next clock run tries it again. New test: a one-off SQLSTATE 40001 from a trigger inside the merge is reported with its No-go and no line, and the next run merges it. system_ticket_key passes 31/31 (27/31 on live, 29/31 on r1). session_door 124/124, no_dead_ends 108, settle_by_code 71, settle_work 54, and the rest of support-step5 match live. Preflight passed against the clean mirror at its HEAD. All gates needed again on 0f6ec78d: planning, design (notpage), CTO tier4, R&Q build.",
+   "role": "Builder",
+   "session": "session_01CXLi5iZGkz9wv3xct6sU2v",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3149"
+   ],
+   "evidence": "r2 after R&Q's build No-go 3346, built on Sync 2027-01-01 10:23 UTC (mirror 3d59b5d). PR #3149, zip sha256 0f6ec78d4281c473db36aeb3789f01b94aaecc8eb4ce2a7a66dfd20265772ad3. Only merge's own refusals back off: a plain RuntimeException thrown before the merge's callback ran. A PDOException (a deadlock, a lost connection) or a throw from the callback gets its No-go and no back-off line, and the next clock run tries it again. New test: a one-off SQLSTATE 40001 from a trigger inside the merge is reported with its No-go and no line, and the next run merges it. system_ticket_key passes 31/31 (27/31 on live, 29/31 on r1). session_door 124/124, no_dead_ends 108, settle_by_code 71, settle_work 54, and the rest of support-step5 match live. Preflight passed against the clean mirror at its HEAD. All gates needed again on 0f6ec78d: planning, design (notpage), CTO tier4, R&Q build.",
+   "ticket": 524,
+   "context_k": 150,
+   "at": "2027-01-01T10:36:03Z"
   }
  ]
 }
