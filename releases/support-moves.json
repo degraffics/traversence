@@ -38413,6 +38413,26 @@
     }
    ],
    "session": "st-2483-270101081230"
+  },
+  {
+   "n": 2901,
+   "task": 2429,
+   "ticket": 410,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and files. Cause: task #1637's job answered 'CANNOT: ...' and ReleaseJob::send parsed it as malformed and re-sent it unchanged. The fix is already live: deliveries/releases/2026-12-31-944-releasejob-send-treats-a-cannot-answer-a.json has state live. traverse-3way-sync/sync-app/lib/ReleaseJob.php:69-82 handles CANNOT first, opens a ticket event and hands the task off with the need. Task #1765's own job answered CANNOT because its work was already live, so it is redundant. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 1765,
+     "evidence": "Already live as release 944 (ReleaseJob::send hands off a CANNOT answer); ReleaseJob.php:69-82 in the live mirror. The job found nothing left to build."
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): the fix named here is already live (release 944). A CANNOT answer now becomes a hand-off naming what is needed, not a re-sent parse failure. Task #1765 is closed as already done. Next: re-run task #1637 from TRV-20261218-00012 with the files it needs in its packet (the crawler hub assignment code); if it answers CANNOT again, the hand-off names what to add."
+    }
+   ],
+   "session": "st-2429-270101081254"
   }
  ]
 }
