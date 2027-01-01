@@ -38085,6 +38085,22 @@
    "evidence": "Plan: no file or function changes on this ticket. Cause (tasks #1482, #2382): batch job rel-st1293 got no files and #1293 is a Python docs-repo test, so it answered CANNOT twice; not a Batch-lane bug. I re-ran python3 tools/release-tests/release-send-refusal-test.py on current main; its Ran/OK lines are in this run's log. Task #2470 recorded 'Ran 17 tests, OK' on the same file. The Done-when already holds: the test passes on main. Named file: tools/release-tests/release-send-refusal-test.py (test: the same file). Next: TRV-20261225-00116's Verify re-runs the test and cites the run. If its fixture still lacks a recorded builder start and Go gates, build it in a session with the named files, never batched.",
    "actions": [],
    "session": "st-2474-270101080715"
+  },
+  {
+   "n": 2877,
+   "event": "record",
+   "kind": "result",
+   "note": "Handover sm-system-key on PR #3138, zip sha256 43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5 (built on Sync: 2027-01-01 08:07 UTC). ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>), the call carried apart; SupportIntake::repeat counts a repeat on the open ticket with the latest call (one line an hour); SupportIntake::foldSystemOnce (support clock) merges today's per-call tickets into the oldest of each family via SupportQueue::merge, backed up first, safe twice, Undo final; SupportQueue/Run/Settle untouched. Tests: system_ticket_key.php 21/21 (0/8 on old code), test_release_job.php, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; waits on planning, design (notpage), build and tier4 (CTO, data_reason). Tooling gap: release_send.sess_of reads only session_ ids, so a start recorded from CLAUDE_CODE_REMOTE_SESSION_ID (cse_) is not found as the builder's (moves 2819, 2854); worked around with move 2858.",
+   "role": "Builder (CTO's builder)",
+   "session": "session_01CXLi5kY1vKy2SNxJcXczW8",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3138"
+   ],
+   "evidence": "Handover sm-system-key on PR #3138, zip sha256 43d5d76de61af26f5d34609092550c844899127e44ed6aea5b1ccc710210a7f5 (built on Sync: 2027-01-01 08:07 UTC). ReleaseJob and BatchRun key System tickets by the job's ticket (release-job-<t>, release-job-cannot-<t>, build-job-end-<t>), the call carried apart; SupportIntake::repeat counts a repeat on the open ticket with the latest call (one line an hour); SupportIntake::foldSystemOnce (support clock) merges today's per-call tickets into the oldest of each family via SupportQueue::merge, backed up first, safe twice, Undo final; SupportQueue/Run/Settle untouched. Tests: system_ticket_key.php 21/21 (0/8 on old code), test_release_job.php, settle_by_code, no_dead_ends, settle_work pass. Preflight passed; waits on planning, design (notpage), build and tier4 (CTO, data_reason). Tooling gap: release_send.sess_of reads only session_ ids, so a start recorded from CLAUDE_CODE_REMOTE_SESSION_ID (cse_) is not found as the builder's (moves 2819, 2854); worked around with move 2858.",
+   "ticket": 516,
+   "key": "sm-system-ticket-key",
+   "context_k": 110,
+   "at": "2027-01-01T08:10:39Z"
   }
  ]
 }
