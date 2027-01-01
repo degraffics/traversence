@@ -27493,6 +27493,23 @@
    "evidence": "Confirmed from the packet and decisions/0184 \u00a71: category Alert (a failure the site found in itself; Intake mapped it by rule), area config/releases (component releases raised it; one admin section), channel System. Priority 3 (Due) and tier 1 kept: an automated build-job failure of a non-live batch, no live harm or money named, and 0184 says tier follows the real condition, time alone never changes it; tier 1-4 is set by code at intake. Fields confirmed, nothing changed. Note for #1481: duplicate check flagged possible duplicates TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017; that is the ADR/duplicate task's to settle, not this step's.",
    "actions": [],
    "session": "st-1483-270101024905"
+  },
+  {
+   "n": 2069,
+   "task": 1487,
+   "ticket": 373,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 16-line thread, results of #1485/#1486) and decisions/0184 \u00a71 and intake notes. Category Alert: a failure the site raised in itself (0184 \u00a71; intake mapped by rule). Area config/releases: the release-job/Batch lane named in the request (tools/batch/release_job.py, ReleaseJob). Priority 3 (Due) confirmed: a build job failed twice and blocks ticket TRV-20261225-00119 task #1302, but no live harm or outage is shown, so not Critical/Urgent. Tier 1 confirmed: 0184 sets tier 1-4 by code at intake, time never changes a tier, and nothing here needs a higher tier's authority yet. Note: the duplicate check listed TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as possible duplicates; that is for task #1485 to settle, not this mapping.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier set by code at intake; time never changes a tier)"
+    }
+   ],
+   "session": "st-1487-270101024945"
   }
  ]
 }
