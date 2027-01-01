@@ -26095,6 +26095,27 @@
     }
    ],
    "session": "st-889-270101021338"
+  },
+  {
+   "n": 1954,
+   "task": 1294,
+   "ticket": 168,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran python3 tools/release-tests/release-send-refusal-test.py today: 'Ran 17 tests ... OK' (no failures). It covers a refusal posted on the PR once per head and reason, the reason with its exact fix (e.g. 'recorded no start on #2379' + 'support_move.py record start --ticket 2379'), and the 'Next: on ticket ...' line naming where to act. The build is in main (handoffs/2522-build.md: release-send posts refusals on the PR; hook/preflight refuses the push early; placeholder note named). Scope: no further code; the earlier failing fixture (3 of 17) now passes, so #1293 (fixture fix) is moot. Done-when met. Integration map: release_send.py (pick, record_refusal, land, handover_refusals, preflight), align.py handover_preflight, release-send.yml/release-send-kick.yml, test tools/release-tests/release-send-refusal-test.py. The playbook start-record note: handoffs/2522-build.md says the start record is named with its fix in the refusal text.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1293,
+     "reason": "The release-send-refusal-test fixture already passes 17 of 17 in main; nothing left to fix."
+    },
+    {
+     "type": "ruling",
+     "text": "Done-when (release-send-refusal-test passes: a refusal names its next owner and is shown on the PR) is met: 17 of 17 pass on main. Tier I; no Jason approval implied.",
+     "cite": "tools/release-tests/release-send-refusal-test.py run 2027-01-01; handoffs/2522-build.md"
+    }
+   ],
+   "session": "st-1294-270101021336"
   }
  ]
 }
