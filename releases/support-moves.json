@@ -58101,6 +58101,28 @@
    "run": "53182673577",
    "evidence": "Actions run 53182673577 started (call st-2588-270101184458)",
    "session": "st-2588-270101184458"
+  },
+  {
+   "n": 4343,
+   "task": 3326,
+   "ticket": 434,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #1484 failed twice because its packet did not match the ticket (cause found, move 09:38); the re-run #2662 then failed twice with CANNOT because the job was given no crawler hub-assignment files, so it is a packet problem, not a code, data or settings fault. Machinery ticket TRV-20270101-00138 already tracks the second failure. A third identical run would repeat it. Candidate files exist in the mirror (app/lib/crawler/CrawlQueue.php, Frontier.php, HubOpening.php). Tier II, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause of the two failed batch answers is named: the release job was sent a packet that did not match task #1484, then no crawler hub-assignment files. Do not resend the same packet. Re-run #1484 only with a packet that carries TRV-20261225-00124 own request and the files that choose which hubs the crawler assigns (app/lib/crawler/CrawlQueue.php, Frontier.php, HubOpening.php), as a machinery fix under 0184 section 8.",
+     "cite": "0184 section 8; R0; ticket thread 09:38 cause found, 09:52 No-go"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the packet for task #1484 of TRV-20261225-00124 from its own request plus app/lib/crawler/CrawlQueue.php, Frontier.php and HubOpening.php, re-run it once, and record the release or a CANNOT naming the missing file on this ticket.",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3326-270101184101"
   }
  ]
 }
