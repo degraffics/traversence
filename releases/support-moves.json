@@ -53978,6 +53978,23 @@
     }
    ],
    "session": "st-3150-270101165004"
+  },
+  {
+   "n": 4034,
+   "task": 3161,
+   "ticket": 488,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change to tools/batch/release_job.py. Its SYSTEM prompt orders a one-line 'CANNOT: ...' when the sources given are not enough. Task #2233 found the #2209 job got plans and Done-when text but no crawler hub-assignment source files, and the automatic retry sent the same packet. That is a missing-inputs failure, not a defect in the job code, so the fix is data/process: re-run ticket TRV-20261226-00089's task #2209 with the crawler hub-assignment source files and the release.json, queue.py and release-send files its Done-when names passed as the job's --files, or build it as a session task. Tests: none to add; the proof is that the re-run returns FILE/RELEASE blocks and not CANNOT. Duplicate list (00139, 00146, 00148, 20261226-00003, -00017) is from another intake family (Diagnostic run 3), so it is not merged.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run #2209 (ticket TRV-20261226-00089) with its source files: list the crawler hub-assignment files plus the release.json, queue.py and release-send files its Done-when names as the job files (or build it as a session task). Done when the job answers FILE/RELEASE blocks, not CANNOT.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3161-270101165048"
   }
  ]
 }
