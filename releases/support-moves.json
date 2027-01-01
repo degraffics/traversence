@@ -64156,6 +64156,22 @@
    "ticket": 407,
    "context_k": 48,
    "at": "2027-01-01T21:02:24Z"
+  },
+  {
+   "n": 4745,
+   "task": 3578,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3577 (Batch release job) got the same CANNOT as #3067 and #3489: SupportRun.php is 345253 bytes, over the 150000-byte cap, so a rerun gets the same packet and the same No-go. The CEO ruling (task #3566) sent this to a session as a machinery fix, which the Batch lane cannot do. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3577 fails identically on a rerun (SupportRun.php is over the release job cap; same packet, same No-go). Needs the expedited machinery session route, not the Batch lane."
+    }
+   ],
+   "session": "st-3578-270101205850"
   }
  ]
 }
