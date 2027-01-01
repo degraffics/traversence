@@ -343,6 +343,14 @@ priority, never tier (#2328). Supersedes the hand-off chain of the 2026-12-23 no
 6. *Tests.* `no_dead_ends.php` gains the case: a Diagnostic No-go is answered by its decide task, a second No-go makes no second hand-off, and the sweep makes one task per stopped ticket, once.
 The diagnosis's part (B) (`support-task.yml` pings the site after each move it commits, and `fromGit` reads the pushed sha uncached) needs no rule change: R38 already says events.
 
+**Note, 2027-01-01, after (Tier IV ruling, the CTO, #566 sm-stopped-question-runner, support moves 3500 and the release's Go; from the CTO's diagnosis, move 3451 (3); the notes above are kept):** 1961's one decide task extends to any stopped task's one question to the Project Manager, not only a Diagnostic's. The same conditions hold:
+- *One runner per question.* One decide task per stopped task, never made again after an Undo.
+- *The same typed answers,* narrowed to the moves the ticket's status takes.
+- *No re-handing.* A decide task's own stop, or a second stop after it, escalates the ticket by §2's table. A stop of the machinery's own (its run couldn't be sent) goes back to the machinery's route, never to an escalation.
+- *Not for:* an Escalated ticket (its "Answer the escalation" task is the one runner), Closed or Resolved, a private ticket (its tasks stay on its page), or a question to any other owner.
+- *Withdrawn when answered another way.* A decide task whose stopped task was answered another way (run again, changed, withdrawn) is withdrawn at once.
+- *The backlog* is a standing catch-up: every exclusion in its read, and a kept cursor that wraps, so no skipped task holds back the rest (the class of the CTO's No-gos 1706, 1870 and 3500).
+
 **Note, 2027-01-01, later (Tier IV ruling, the CTO, #407, on the suggested change in the CTO's diagnosis, support move 2779; the note above is kept):** code answers a pure duplicate No-go itself, with no session. When a Diagnostic's No-go comes only from its duplicate check, and that check names an open ticket of the same intake family, code gives the decide task's typed answer. It is the same answer condition 2 allows, given by code at $0 under R0. Conditions:
 1. *Only a pure duplicate.* The ADR half of the Diagnostic found nothing set or open to ask, and the duplicate half is the only No-go. Anything else gets the decide task as above.
 2. *The family is code's, not a text match.* Both tickets came through the same intake source, with the same stable key family as the intake map defines it (for example `release-job-<ticket>`, or a System finding's id without its call). The named ticket is open, not merged and older.
