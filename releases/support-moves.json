@@ -63013,6 +63013,33 @@
    "run": "53195563042",
    "evidence": "Actions run 53195563042 started (call st-3547-270101203146)",
    "session": "st-3547-270101203146"
+  },
+  {
+   "n": 4674,
+   "task": 3540,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and packet. Task #1693's Batch answers were the release job's CANNOT line (packet lacked TaskCall.php, pm-task.yml, r6h_2067_db.php), so no FILE/RELEASE blocks. ReleaseJob::cannot already handles that (ticket #2263); php tools/releases-tests/test_release_job_cannot.php: 6 of 6 ok. Task #2610 (a build job to 're-run' #1693) asked the release job for a code change none is needed, so it answers CANNOT every time (rel-st2610-270101092115, -092308) and cannot succeed. Re-running #1693 is a re-run of that task on ticket 11, not a build. Ticket id: 11 (per the Done-when set by the PM, tasks #1717/#2598).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III: task #2610 is withdrawn, because a build job cannot build a re-run and answers CANNOT each time. No code change is needed (ReleaseJob::cannot is in main, #2263; test_release_job_cannot 6 of 6). The fix is to re-run task #1693 on ticket 11 (TRV-20261218-00011) with app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php in its packet. Ticket id 11 is the one to use. Nothing goes to Jason.",
+     "cite": "tasks #1717, #2598, #2610; decisions/0184; tools/releases-tests/test_release_job_cannot.php"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2610,
+     "reason": "A build job cannot do a re-run; it answered CANNOT twice. Replaced by the re-run of #1693 on ticket 11."
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #1693 on ticket 11 (TRV-20261218-00011) as its own task, not as a build job, with app/lib/TaskCall.php, .github/workflows/pm-task.yml and tools/deciding-pm-tests/r6h_2067_db.php in its packet; check its answer has FILE and RELEASE blocks and reaches send.py",
+     "action": "fix",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3540-270101202804"
   }
  ]
 }
