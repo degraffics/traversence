@@ -65819,6 +65819,22 @@
    "run": "53203918072",
    "evidence": "Actions run 53203918072 started (call st-3637-270101214138)",
    "session": "st-3637-270101214138"
+  },
+  {
+   "n": 4852,
+   "task": 3585,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #3579's No-go on the thread. The release job can't build the fix: SupportRun.php is 345253 bytes and wasn't given to it. Its earlier ruling (Tier III, CEO, 0184 \u00a78) already routes this as an expedited machinery fix by a session. Re-sending the same packet gets the same answer, so a rerun is pointless. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3579 (sendBuildJob path fix in SupportRun.php, 345253 bytes) cannot be built by the release job and a rerun gets the same CANNOT. It needs an expedited machinery session (R0, 0184 \u00a78), so it goes to the session manager and CEO."
+    }
+   ],
+   "session": "st-3585-270101213732"
   }
  ]
 }
