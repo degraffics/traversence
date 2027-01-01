@@ -35802,6 +35802,22 @@
    "run": "53104862503",
    "evidence": "Actions run 53104862503 started (call st-1885-270101070823)",
    "session": "st-1885-270101070823"
+  },
+  {
+   "n": 2705,
+   "task": 1885,
+   "ticket": 315,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #1296's two lines (ADR check: open, nothing cited to close on; duplicate check: possible duplicates 00139/00146/00148/26-00003/00017, 'possible' only, not confirmed same ticket) and #1297's result: both batch answers were designed CANNOT: exits because the packet for release 7 omitted SupportQueue.php and support-ticket-console.php and did not match the task's crawler cause; release_job.py and the Batch lane are not defective. The cause is found, so it is not closed as duplicate or already set, and no Founder ruling is needed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Batch job packet lacked the files its scope named (and mismatched #1249 crawler cause), so both answers were CANNOT:; not a defect in release_job.py. Fix: re-run #1249 from TRV-20261225-00125 with the crawler hub-assignment files, or split release 7 to fit. Source: task #1297 result."
+    }
+   ],
+   "session": "st-1885-270101070823"
   }
  ]
 }
