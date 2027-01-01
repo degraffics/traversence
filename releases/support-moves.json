@@ -67086,6 +67086,22 @@
    "run": "53210597755",
    "evidence": "Actions run 53210597755 started (call st-3677-270101223825)",
    "session": "st-3677-270101223825"
+  },
+  {
+   "n": 4943,
+   "task": 3673,
+   "ticket": 536,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3664's thread: two runs built and tested the excerptFile fix but neither released it. Run 1 was refused at check-out because another session holds the claim on SupportRun.php. Run 2 ended No-go 'built and tested, not released'. The one automatic retry is used. Another run would hit the same release block, which needs the session manager or CEO to clear, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3664 built and tested the excerptFile fix twice but could not release it: send.py refused the check-out because another session claims SupportRun.php. The retry is used. The session manager must clear the claim and release the built work."
+    }
+   ],
+   "session": "st-3673-270101223312"
   }
  ]
 }
