@@ -42,7 +42,7 @@ $ok('2: ticket #6\'s job is its own ticket, and #5\'s CANNOT its own: three tick
 $bat = (string) file_get_contents($app . '/lib/BatchRun.php'); $rj = (string) file_get_contents($app . '/lib/ReleaseJob.php');
 $ok('3: BatchRun keys a build job\'s end by its ticket, the call carried apart', str_contains($bat, "'id' => 'build-job-end-' . \$ticket, 'call' => \$call") && !str_contains($bat, "'build-job-end-' . \$call"));
 $ok('3: ReleaseJob keys both its events by the ticket, the call carried apart', str_contains($rj, "'id' => 'release-job-' . \$ticket, 'call' => \$cid") && str_contains($rj, "'id' => 'release-job-cannot-' . \$ticket, 'call' => \$cid") && !str_contains($rj, "\$ticket . '-' . \$cid"));
-if (!method_exists('SupportIntake', 'familyKey') || !method_exists('SupportIntake', 'foldSystemOnce')) { $ok('3-5: SupportIntake has familyKey and foldSystemOnce', false); echo "\n" . ($n - $fails) . ' of ' . $n . " pass\n"; exit(1); }
+if (!method_exists('SupportIntake', 'familyKey') || !method_exists('SupportIntake', 'foldSystemDuplicates')) { $ok('3-5: SupportIntake has familyKey and foldSystemDuplicates', false); echo "\n" . ($n - $fails) . ' of ' . $n . " pass\n"; exit(1); }
 $fk = fn (string $k, string $s = '') => SupportIntake::familyKey($k, $s);
 $ok('3: familyKey: per-call keys name their family, a new key is itself, anything else none',
     $fk('system:release-job-7-rel-st12-a') === 'system:release-job-7' && $fk('system:release-job-cannot-7-rel-x') === 'system:release-job-cannot-7'
@@ -58,38 +58,50 @@ foreach (['rel-a1', 'rel-a2', 'rel-a3', 'rel-a4'] as $c) $a[] = $old('release-jo
 $b = [$old('build-job-end-rel-st1-x', 'A build job\'s end could not be told to its task (#12)'), $old('build-job-end-rel-st2-y', 'A build job\'s end could not be told to its task (#12)')];
 $c1 = $old('release-job-10-rel-b1', 'A Batch release job was not sent (ticket #10)');
 $other = $old('support-batch', 'Another alarm'); $other2 = $old('support-batch-2', 'Another alarm');
+$pdo->exec("UPDATE support_tasks SET call_id = '', next_step = 'in line for a free place' WHERE status = 'Queued'");   // as live holds them: in line, not sent (the test's sender would have sent each)
 $pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, status) VALUES (?, ?, 'busy', 'Running')")->execute([$a[3], gmdate('Y-m-d H:i:s')]);   // a Running task: never folded
-$r = SupportIntake::foldSystemOnce($pdo);
+$sentNotStarted = $old('release-job-9-rel-a5', 'A Batch release job was not sent (ticket #9)');
+$pdo->prepare("INSERT INTO support_tasks (ticket_id, at, task, status, call_id) VALUES (?, ?, 'sent', 'Queued', 'st-1-x')")->execute([$sentNotStarted, gmdate('Y-m-d H:i:s')]);   // sent, not yet started: busy too
+$midway = $old('release-job-9-rel-a6', 'A Batch release job was not sent (ticket #9)');
+$pdo->prepare("UPDATE support_tasks SET call_id = '', next_step = 'in line for a free place' WHERE ticket_id = ? AND status = 'Queued'")->execute([$midway]);   // free when read
+SupportIntake::$foldHook = function (PDO $pdo, array $r) use ($midway) { if ((int) $r['id'] === $midway) $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = 'st-2-y' WHERE ticket_id = ?")->execute([$midway]); };   // it starts after the read, before the merge
+$r = SupportIntake::foldSystemDuplicates($pdo);
 $row = function (int $id) use ($pdo): array { $q = $pdo->prepare('SELECT * FROM support_tickets WHERE id = ?'); $q->execute([$id]); return $q->fetch(PDO::FETCH_ASSOC); };
 $ok('4: the fold merges 3 (two of #9\'s, one of #12\'s) into the oldest of each family', $r['merged'] === 3 && (int) $row($a[1])['merged_into'] === $a[0] && (int) $row($a[2])['merged_into'] === $a[0] && (int) $row($b[1])['merged_into'] === $b[0], $r);
 $ok('4: the kept ones take the family key', $row($a[0])['intake_key'] === 'system:release-job-9' && $row($b[0])['intake_key'] === 'system:build-job-end-12' && $row($c1)['intake_key'] === 'system:release-job-10');
+$ok('4: a sent-but-not-started task (Queued with its call) keeps its ticket out of the fold', $row($sentNotStarted)['merged_into'] === null && ($r['skipped'][$row($sentNotStarted)['ticket_no']] ?? '') === 'busy', $r);
+$q = $pdo->prepare("SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND body LIKE ?"); $q->execute([$a[0], '%' . $row($midway)['ticket_no'] . '%']);
+$ok('4: a task that starts between the read and the merge rolls the merge back: not merged, no backup or merge line on the kept ticket', $row($midway)['merged_into'] === null && (int) $q->fetchColumn() === 0 && ($r['skipped'][$row($midway)['ticket_no']] ?? '') === 'busy (a task started)', $r);
+SupportIntake::$foldHook = null;
 $ok('4: a ticket with a Running task is not folded; other alarms are untouched', $row($a[3])['merged_into'] === null && $row($other)['merged_into'] === null && $row($other2)['merged_into'] === null && $row($other)['intake_key'] === 'system:support-batch');
-$q = $pdo->prepare("SELECT evidence FROM support_thread WHERE ticket_id = ? AND body LIKE 'One ticket per finding:%' ORDER BY id"); $q->execute([$a[0]]); $bk = json_decode((string) $q->fetchColumn(), true);
-$ok('4: backed up first: the kept ticket\'s line holds each member\'s id, key and status before the change', ($bk['kept']['intake_key'] ?? '') === 'system:release-job-9-rel-a1' && count($bk['members'] ?? []) === 2 && ($bk['members'][0]['intake_key'] ?? '') === 'system:release-job-9-rel-a2', $bk);
+$q = $pdo->prepare("SELECT evidence FROM support_thread WHERE ticket_id = ? AND body LIKE 'One ticket per finding:%' ORDER BY id"); $q->execute([$a[0]]); $bks = array_map(fn ($e) => json_decode((string) $e, true), $q->fetchAll(PDO::FETCH_COLUMN));
+$ok('4: backed up with each merge: one line per merged member, its id, key and status, and the kept ticket\'s key before', count($bks) === 2 && ($bks[0]['kept']['intake_key'] ?? '') === 'system:release-job-9-rel-a1' && ($bks[0]['member']['intake_key'] ?? '') === 'system:release-job-9-rel-a2' && ($bks[0]['member']['status'] ?? '') !== '' && ($bks[1]['kept']['intake_key'] ?? '') === 'system:release-job-9', $bks);
 $s = $seen($a[0]); $ev = $s ? json_decode((string) $s[0]['evidence'], true) : [];
 $ok('4: the kept ticket counts the folded ones, the latest call named', ($ev['repeat'] ?? 0) === 2 && ($ev['call'] ?? '') === 'rel-a3', $s);
 $q = $pdo->prepare("SELECT body FROM support_thread WHERE ticket_id = ? AND body LIKE 'Merged into %'"); $q->execute([$a[1]]);
 $ok('4: each merged one has its reason on its thread', str_contains((string) $q->fetchColumn(), 'one ticket per finding'));
-$r2 = SupportIntake::foldSystemOnce($pdo);
-$ok('4: safe twice: a second fold merges nothing and adds no line', $r2['merged'] === 0 && $r2['kept'] === [], $r2);
+$q = $pdo->prepare('SELECT COUNT(*) FROM support_thread WHERE ticket_id = ?'); $q->execute([$a[0]]); $lines = (int) $q->fetchColumn();
+$r2 = SupportIntake::foldSystemDuplicates($pdo); $q->execute([$a[0]]);
+$ok('4: safe twice: another fold merges nothing and adds no line', $r2['merged'] === 0 && $r2['kept'] === [] && (int) $q->fetchColumn() === $lines, $r2);
 $id = SupportIntake::receive('system', ['id' => 'release-job-9', 'call' => 'rel-a9', 'what' => 'A Batch release job was not sent (ticket #9)', 'detail' => 'y', 'component' => 'releases'], $pdo)['id'];
 $ok('4: after the fold, the next failure of #9\'s job finds the kept ticket and counts 3', $id === $a[0] && (json_decode((string) ($seen($a[0])[0]['evidence'] ?? ''), true)['repeat'] ?? 0) === 3);
 // Undo
 $w = SupportQueue::unmerge($pdo, $a[1], 'Release & QA', '', 'not the same finding after all');
 $ok('4: Undo (unmerge) restores a folded ticket to the queue', $w === 'Restored.' && $row($a[1])['merged_into'] === null);
-$r3 = SupportIntake::foldSystemOnce($pdo);
+$r3 = SupportIntake::foldSystemDuplicates($pdo);
 $ok('4: an Undo is final for it: the next fold leaves it restored', $row($a[1])['merged_into'] === null && $r3['merged'] === 0, $r3);
-$pdo->prepare("UPDATE support_tasks SET status = 'Done' WHERE ticket_id = ?")->execute([$a[3]]);
-$r4 = SupportIntake::foldSystemOnce($pdo);
-$ok('4: once its task is done, the busy one folds on the next clock', (int) $row($a[3])['merged_into'] === $a[0] && $r4['merged'] === 1, $r4);
+foreach ([$a[3], $sentNotStarted, $midway] as $x) $pdo->prepare("UPDATE support_tasks SET status = 'Done' WHERE ticket_id = ?")->execute([$x]);
+$r4 = SupportIntake::foldSystemDuplicates($pdo);
+$ok('4: once their tasks are done, the busy ones fold on the next clock', (int) $row($a[3])['merged_into'] === $a[0] && (int) $row($sentNotStarted)['merged_into'] === $a[0] && (int) $row($midway)['merged_into'] === $a[0] && $r4['merged'] === 3, $r4);
 
 // ---- 5. the count line is one per window, then a new one ----------------------------------------------------------------------------------
+$was = (int) (json_decode((string) ($seen($a[0])[0]['evidence'] ?? ''), true)['repeat'] ?? 0);
 $pdo->prepare("UPDATE support_thread SET at = ? WHERE ticket_id = ? AND body LIKE 'Seen again: %'")->execute([gmdate('Y-m-d H:i:s', time() - 2 * 3600), $a[0]]);
 SupportIntake::repeat($pdo, $a[0], ['call' => 'rel-late'], '');
 $s = $seen($a[0]);
-$ok('5: past the window a new count line carries the running count', count($s) === 2 && (json_decode((string) $s[1]['evidence'], true)['repeat'] ?? 0) === 5, $s);
+$ok('5: past the window a new count line carries the running count', count($s) === 2 && (json_decode((string) $s[1]['evidence'], true)['repeat'] ?? 0) === $was + 1 && $was > 0, $s);
 $tick = (string) file_get_contents($app . '/scripts/support_tick.php');
-$ok('5: the support clock runs the fold', str_contains($tick, 'SupportIntake::foldSystemOnce($pdo)'));
+$ok('5: the support clock runs the fold', str_contains($tick, 'SupportIntake::foldSystemDuplicates($pdo)'));
 
 echo "\n" . ($n - $fails) . ' of ' . $n . " pass\n";
 exit($fails ? 1 : 0);
