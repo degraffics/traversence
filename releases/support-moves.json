@@ -39474,6 +39474,21 @@
    "evidence": "Follow-up from R&Q's advisory (2968): read a merged release's zip from its merge commit, not the inbox on main, so one that left the inbox before its Live still gets its wake",
    "key": "sm-wake-nozip",
    "at": "2027-01-01T08:35:03Z"
+  },
+  {
+   "n": 2974,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on sm-system-key r4 (PR #3138; zip sha256 b48c0bc2 matches). This replaces 2930 on e544001a. Diff against e544001a: line 192 only, where self::receive becomes SupportIntake::receive, so release-send's failure-no-ticket check can read it. The behaviour is the same (the same class, a static call), php -l is clean, and 2930's reading stands.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on sm-system-key r4 (PR #3138; zip sha256 b48c0bc2 matches). This replaces 2930 on e544001a. Diff against e544001a: line 192 only, where self::receive becomes SupportIntake::receive, so release-send's failure-no-ticket check can read it. The behaviour is the same (the same class, a static call), php -l is clean, and 2930's reading stands.",
+   "ticket": 516,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "b48c0bc2b051a6ea2a2826ca6bd3cd5b9884edc63c05151f51cd83f6f8d71f1d",
+   "at": "2027-01-01T08:35:40Z"
   }
  ]
 }
