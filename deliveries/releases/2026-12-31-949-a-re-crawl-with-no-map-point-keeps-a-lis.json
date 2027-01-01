@@ -6,32 +6,36 @@
     "zip": "recrawl-zip-overwrite.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 06:47:27",
     "staged_at": "2027-01-01 06:47:29",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 06:47:40",
+    "live_at": "2027-01-01 06:47:40",
     "files": {
         "app/ui/faq/030-the-directory-get-local/2270-why-is-a-pin-marked-approximate.md": {
             "sha": "74a43ad77973e0dccb61d0c106c02cd22d8253cf33742832e75579513fe915a9",
             "size": 853,
-            "live_was": "412717ef53fd8c83fe9f800d71a80f71c100f7aaae5df8b085a57d5c872796fb"
+            "live_was": "412717ef53fd8c83fe9f800d71a80f71c100f7aaae5df8b085a57d5c872796fb",
+            "existed": true,
+            "old_sha": "412717ef53fd8c83fe9f800d71a80f71c100f7aaae5df8b085a57d5c872796fb"
         },
         "app/lib/CrawlerIngest.php": {
             "sha": "29281b436a86ce391eefb4238156d8831938254f86d8455a63e08eebad1e7dad",
             "size": 40517,
-            "live_was": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603"
+            "live_was": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603",
+            "existed": true,
+            "old_sha": "795ada18f87c663adba1282a51801ef588a7d0d66febdc2241eb986745ede603"
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T06:47:38+00:00",
+        "where": "live",
+        "at": "2027-01-01T06:47:44+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -41,27 +45,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "2 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -86,6 +75,21 @@
             "at": "2027-01-01T06:47:38+00:00",
             "by": 0,
             "msg": "Put on staging (2 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T06:47:40+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T06:47:40+00:00",
+            "by": 0,
+            "msg": "Published: 2 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T06:47:44+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
