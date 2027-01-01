@@ -25791,6 +25791,21 @@
    "run": "53072797703",
    "evidence": "Actions run 53072797703 started (call st-813-270101020009)",
    "session": "st-813-270101020009"
+  },
+  {
+   "n": 1929,
+   "task": 813,
+   "ticket": 198,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: both batch runs (msgbatch_016YLNC1xM8E6sXNYHe6LCVp, msgbatch_01CCQS7Qpaa8S4Gw1h1x6663; research/ai-results/site-build-rel-st808-261225202256 and ...204003) ended stop_reason end_turn, not blank, with the one-line answer 'CANNOT: files this change edits are not given'. Job input was ~36k tokens but did not include releases/support-queue-playbooks.json (203 KB) or claude-docs/support-queue-playbooks.md (45 KB), which release_job.py's SYSTEM prompt requires whole ('never a diff'), so the model correctly refused and the site counted a CANNOT as 'no release handled'. Not a fault in release_job.py. #808's change is still undone: issue.r0 'Fix the cause: the crawler assigns only Open hubs' is still at releases/support-queue-playbooks.json:587 (referenced at 630, 667, 708, 809, 847) and in claude-docs/support-queue-playbooks.md:51. Next: #808 should be built by a session (whole-file edit of the JSON and md, then tools/page-audit/playbook_check.py), not re-sent as a batch job with the same inputs. Also, a CANNOT answer should open a ticket naming the missing files rather than a generic 'not handled' (live ReleaseJob code, not in this repo). Duplicates flagged by the diagnostic: TRV-20261225-00139, -00148, TRV-20261226-00003, -00017, -00051 (same cause family).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause found (task #813): the #808 build job was sent without the two files it edits, so the model answered CANNOT twice (end_turn, not blank). Fix: build #808 in a session with both files whole, then run playbook_check.py; do not re-send the same batch job."
+    }
+   ],
+   "session": "st-813-270101020009"
   }
  ]
 }
