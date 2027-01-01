@@ -64574,6 +64574,28 @@
    "evidence": "Session manager: the ADR-checked main-by-PR Decision Brief (move 4763, six steps, all open) is put to Jason in the session manager's session.",
    "key": "sm-agent-job-split",
    "at": "2027-01-01T21:09:00Z"
+  },
+  {
+   "n": 4770,
+   "task": 3588,
+   "ticket": 17,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran tools/support-step5-tests/one_line.php: 100 checks, 0 failed (support-one-line-test passes), incl. the status-wheel API checks. Earlier rulings on the thread already say the wheel is built and live; no build is needed. Earlier attempts to move the ticket failed because 'Verifying' and 'verify' are not ticket moves (the 'verify' move is for a Work-queue ticket's release, not this one). So the only open step is a Verify check of the Done-when at 1280 and 390, which I add as a task for Release & QA rather than repeating escalations.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): answered within Tier I, never sent to Jason. The wheel is built and its tests pass (one_line.php, 100 checks, 0 failed). Nothing more is built. What remains is one Verify task: check the Done-when at 1280 and 390 (spinner only while a task is Working; none otherwise; updates without reload). Do not escalate again for this.",
+     "cite": "decisions/0184 section 2; R20; tools/support-step5-tests/one_line.php"
+    },
+    {
+     "type": "task_add",
+     "task": "Verify the Done-when on /admin/dashboard/support and the ticket page at 1280 and 390: spinner beside the status only while a task is Working, none otherwise, updating without a reload",
+     "action": "verify",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-3588-270101210628"
   }
  ]
 }
