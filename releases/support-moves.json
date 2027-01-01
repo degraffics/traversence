@@ -29182,6 +29182,16 @@
    "evidence": "Read research/ai-results/site-build-rel-st1715-270101011916 and -270101013504 (cost.json + answer .md), tools/batch/release_job.py and decisions/0184. Cause: both batch runs ended normally (stop_reason end_turn, blank=[], ~$0.005 each) with the one-line answer 'CANNOT: ...'. The job was given none of the files the build touches (tools/page-audit/json_gate.py, .github/workflows/support-task.yml, support_move.py, checkout.py), and release_job.py's SYSTEM prompt only covers PHP site files plus PHP CLI tests, not Python tools or GitHub workflows. So it is not a blank answer or a lost batch. The builder declined, and the lane counted CANNOT as 'no release'. Fix: re-run task #1715 as a tooling/CI build with support-task.yml, support_move.py and checkout.py supplied as files, or build it in a session. Separately, the Batch lane should treat a CANNOT answer as a needs-input question and not retry it blind. Duplicate check already lists TRV-20261225-00139, -00146, -00148, TRV-20261226-00003 and -00017 as possible duplicates; that is for task #1729 and the PM.",
    "actions": [],
    "session": "st-1730-270101032513"
+  },
+  {
+   "n": 2199,
+   "task": 1731,
+   "ticket": 428,
+   "event": "started",
+   "call": "st-1731-270101032537",
+   "run": "53082002728",
+   "evidence": "Actions run 53082002728 started (call st-1731-270101032537)",
+   "session": "st-1731-270101032537"
   }
  ]
 }
