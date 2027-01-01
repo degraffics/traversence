@@ -32408,6 +32408,32 @@
    "run": "53095664589",
    "evidence": "Actions run 53095664589 started (call st-1927-270101053903)",
    "session": "st-1927-270101053903"
+  },
+  {
+   "n": 2452,
+   "task": 1927,
+   "ticket": 364,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 24-line thread, 3 results, decisions/0164. The alert is the expected result of re-place run 1 (town #229 folded into Tucson #231): two guides (town:228 kept, town:226 folded) sit under one town, words untouched. 0164 says code never merges or edits a person's words, so the fix is a by-hand comparison. Nothing is broken and nothing waits (Undo of run 1 stays available). The #1455 duplicate flag (TRV-20261230-00029 to 00033) matches other findings raised by the same merge run. I did not open those tickets, so they are not merged or closed here. Each guide pair needs its own comparison.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III, decided by the CEO: the two Tucson guides (town:228 and town:226) are not a fault. They are the expected result of the merge. Code does not merge or edit them. An Editor compares them by hand at /admin/explore/place_guides and keeps what is worth keeping, with the words of each left as written. Undo of re-place run 1 stays available. The sibling tickets 00029 to 00033 are separate guide pairs from the same run. Each is compared on its own, and this ticket is not merged into them.",
+     "cite": "decisions/0164 (code never overwrites or merges a person's words; curators not controllers)"
+    },
+    {
+     "type": "task_add",
+     "task": "Compare the two Tucson guides (town:228 and town:226) by hand at https://traversence.com/admin/explore/place_guides and keep what is worth keeping. Do not delete or overwrite anyone's words.",
+     "action": "decide",
+     "agent": "Editor"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III, decisions/0164): not a fault. The merge left two guides under one town, and only a person merges their words. An Editor task is added to compare them by hand. The sibling tickets 00029 to 00033 are compared separately."
+    }
+   ],
+   "session": "st-1927-270101053903"
   }
  ]
 }
