@@ -53567,6 +53567,22 @@
    "run": "53168310506",
    "evidence": "Actions run 53168310506 started (call st-2259-270101164720)",
    "session": "st-2259-270101164720"
+  },
+  {
+   "n": 4004,
+   "task": 3134,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #3105 failed twice with the same No-go (the fix lives in release_job.py and SupportRun.php, which the job packet did not name; this ticket is the bug that omits named files). A third run has the same inputs and would fail the same way. Machinery ticket TRV-20270101-00193 is already open.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#3105 failed twice with the same CANNOT (the files it must edit are not in its packet, the very bug this ticket fixes); a rerun cannot succeed. Needs the machinery owner to supply the files or split the task; see TRV-20270101-00193."
+    }
+   ],
+   "session": "st-3134-270101164352"
   }
  ]
 }
