@@ -56736,6 +56736,16 @@
     }
    ],
    "session": "st-2553-270101180018"
+  },
+  {
+   "n": 4243,
+   "task": 2552,
+   "ticket": 534,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: task #2511's release job (rel-st2511-270101084008) answered CANNOT because it was given app/lib/SupportQueue.php cut at 30000 of 279101 bytes (the packet's '(cut at 30000 bytes of 279101: read the rest from the mirror)' marker, handoffs/*/SupportRun.php:~1806), so it never saw ensure()/ensureTaskColumns() (guarded ALTERs for support_tickets columns, present in the mirror at site/app/lib/SupportQueue.php:175,201). tools/batch/release_job.py's SYSTEM prompt demands the WHOLE changed file, impossible for a 279 KB file; the re-send hit the same cut. Not a fault in the task: adding intake_batch is a guarded ALTER in ensureTaskColumns, same pattern as intake_key. Fix: build #2511 as a session edit from the mirror (not a whole-file Batch job), or give release_job.py a function-level path for files over the cap. tools/support-step5-tests/rolling.php does not exist yet (not_found in packet).",
+   "actions": [],
+   "session": "st-2552-270101180016"
   }
  ]
 }
