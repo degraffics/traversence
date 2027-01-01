@@ -60466,6 +60466,22 @@
    "evidence": "Read the packet: the ticket was raised by the site's own code (system record build-job-st2644, component releases) about a failed release job, task #2644 (CANNOT: files not supplied to the build). Category Alert (0184 \u00a71: a failure the site found in itself), area config/releases (the raising component), channel System: all confirmed as mapped by rule. Tier 1 confirmed (internal machinery fix, no money, no people-facing change, no Tier 5 matter). Priority: stored provisionally as 3; the clock raised it to 2 (Urgent) after the time allowed passed, so 2 stands. Separate open items, not changed here: the duplicate check lists possible duplicates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00017, -00051) and is for task #2652 and the escalation answer.",
    "actions": [],
    "session": "st-2654-270101193305"
+  },
+  {
+   "n": 4504,
+   "task": 3406,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3403 stopped with CANNOT: the fix edits app/lib/SupportRun.php (345253 bytes), over the build job's size cap, so it is never given. A rerun gets the same packet and the same answer. The plan itself says an expedited machinery session must do it. Escalating so the machinery fix is decided (same as #3100 / TRV-20270101-00187).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3403 needs SupportRun.php (345253 bytes), over the release job size cap; a rerun gets the same packet and CANNOT. It needs an expedited machinery session or a packet/file-selection fix."
+    }
+   ],
+   "session": "st-3406-270101193306"
   }
  ]
 }
