@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T01:49:39.262Z",
+ "at": "2027-01-01T02:49:39.351Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -1740,7 +1740,7 @@
    "build_brief": "",
    "done_when": "Over a week of releases on live, no release is withdrawn for a before-and-after finding with no cause in its own changed lines, and a clean admin-only release (like #308's one Scheduler.php change) passes the check on today's staging, shown by the fixture; the access and 0066 blocks still fire.",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 02:05 UTC: PM task call (58-261230140253) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10614,7 +10614,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 10 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh counted more than it received (received 1, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It stays down: open since Jan 1, 01:55 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: /api/crawl/refresh: received 5, accounted for 2 (received 5, counted 2). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21448,7 +21448,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 37 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 40 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21995,8 +21995,14 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 46,
+   "count": 43,
    "last_day": [
+    {
+     "record": 47781,
+     "ticket": 2531,
+     "kind": "incident",
+     "words": "0182: ticket #2531 · task #2531 · 2027-01-01 01:58 UTC · A fetched batch answer (Dec 31, 01:53 UTC) not applied: no fil…"
+    },
     {
      "record": 47777,
      "ticket": 2263,
@@ -22110,12 +22116,6 @@
      "ticket": 2176,
      "kind": "incident",
      "words": "R6: PM task call (2176-261231112301) · task #2176 · 2026-12-31 23:25 UTC · claim held with no sign of work since Dec 31…"
-    },
-    {
-     "record": 47623,
-     "ticket": 2176,
-     "kind": "incident",
-     "words": "0182: ticket #2176 · task #2176 · 2026-12-31 23:25 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
     }
    ]
   },
@@ -22148,13 +22148,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4098,
+   "agent": 4100,
    "escalation": 0,
    "substitution": 1719,
-   "person": 571,
+   "person": 572,
    "governance": 0
   },
-  "agent_share": 0.704,
+  "agent_share": 0.705,
   "days": [
    {
     "day": "2026-12-19",
@@ -22262,10 +22262,10 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 53,
+    "agent": 55,
     "escalation": 0,
     "substitution": 0,
-    "person": 5,
+    "person": 6,
     "governance": 0
    }
   ],
@@ -22360,10 +22360,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1339,
+    "agent": 1341,
     "escalation": 0,
     "substitution": 1124,
-    "person": 322,
+    "person": 323,
     "governance": 0
    },
    {
@@ -23338,10 +23338,10 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 52,
+    "agent": 54,
     "escalation": 0,
     "substitution": 0,
-    "person": 4,
+    "person": 5,
     "governance": 0
    },
    {
