@@ -34912,6 +34912,26 @@
    "run": "53102148202",
    "evidence": "Actions run 53102148202 started (call st-2249-270101064217)",
    "session": "st-2249-270101064217"
+  },
+  {
+   "n": 2638,
+   "task": 2249,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 35-line thread, task 1001 result (cause found), task 1875, and tools/batch/release_job.py. Cause is established by 1001: both batch runs of rel-st999 ended end_turn with the one-line CANNOT the SYSTEM prompt allows when sources are insufficient (packet lacked SupportQueue.php, Scheduler.php, MailImap/Mailboxes, support-ticket-console.php). Not a Batch or code fault; the same packet re-sent fails the same way. Duplicate candidates: no text in the packet, none verified, so none closed or merged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause found: task #999 (ticket TRV-20261218-00007) failed because its job packet lacked the files gaps 1 and 2 need, so the model answered CANNOT twice. Resending the same packet fails again. Fix: re-run task #999 with those files added to --files, or split gap 1 and gap 2 into separate releases that each fit. The five possible duplicates are unverified and stay open; nothing is merged on a guess.",
+     "cite": "task #1001 result; tools/batch/release_job.py SYSTEM prompt (CANNOT line); decisions/0184 section 1"
+    },
+    {
+     "type": "reply",
+     "body": "Decided at Tier II: cause is the job packet missing SupportQueue.php, Scheduler.php, MailImap.php/Mailboxes.php and support-ticket-console.php (task #1001). Next: re-run task #999 on TRV-20261218-00007 with those files added, or split gaps 1 and 2 into two releases. Duplicate candidates are unverified, so none is closed."
+    }
+   ],
+   "session": "st-2249-270101064217"
   }
  ]
 }
