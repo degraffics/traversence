@@ -28465,6 +28465,16 @@
     }
    ],
    "session": "st-1665-270101031005"
+  },
+  {
+   "n": 2142,
+   "task": 1664,
+   "ticket": 416,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both failed batches: research/ai-results/site-build-rel-st1634-261231233518 (msgbatch_01CPFYC9LJ56GwXPQqXKaHK4) and ...235008 (msgbatch_01WXRQG4ftc6fpNTqBy8vxDe). Both ended stop_reason end_turn, not blank, not an API error, about $0.06 each. Each answer is a single 'CANNOT:' line, the release_job.py SYSTEM prompt's designed answer when the files given are not enough. Cause: the job was given the wrong files, and the answers do not match task #1634's title ('crawler assigns only Open hubs'). Both answers describe a pm-run triage 'route: batch' change needing .github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/DecidingPm.php and app/lib/TaskCall.php. Only UsageMeter, BatchFeeder and BatchRun were supplied, so the job's prompt and files don't fit the task. The answer also names a dependency: TaskCall is ticket 11's file, so that release must be live first. The retry re-sent the same packet and failed the same way. tools/batch/release_job.py needs no fix, since CANNOT is its valid output. The fault is in how the job for #1634 was packed and how the CANNOT answer is treated as a failure. Next: re-run task #1634 from TRV-20261218-00009 with a prompt and files for the crawler Open-hubs fix, or split it as the answer suggests. Treat a CANNOT answer as a needs-files question, not a twice-failed job. Also ticket's duplicate check names TRV-20261225-00139/00146/00148, TRV-20261226-00003/00017 as related; merging is the Project Manager's call. Priority 3/tier 1 left for task #1665.",
+   "actions": [],
+   "session": "st-1664-270101030959"
   }
  ]
 }
