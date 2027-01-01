@@ -65260,6 +65260,31 @@
    "verdict": "go",
    "sha": "044720308dd63e2d77d238e92afb856de78b04236052fa03a3ff9058cfd0cdb2",
    "at": "2027-01-01T21:24:14Z"
+  },
+  {
+   "n": 4814,
+   "task": 3598,
+   "ticket": 424,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #1693's Batch answers were the release job's CANNOT (its packet lacked TaskCall.php, pm-task.yml, r6h_2067_db.php); ReleaseJob::cannot is already in main (#2263, test_release_job_cannot 6 of 6). #3548 failed twice because a session has no BATCH_API_KEY, live queue or ticket-11 build record, so a session re-run cannot succeed and is not to be retried. The re-run is the site's own work (queue dispatch on ticket 11, 0184 \u00a78: sessions only make expedited machinery fixes); machinery ticket TRV-20270101-00131 already carries it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV: a session cannot re-run task #1693 (no BATCH_API_KEY, live queue or ticket-11 build record); #3548 is withdrawn and not retried. No code change is needed here (ReleaseJob::cannot in main, #2263). Task #1693 is re-queued by the site on ticket 11 (TRV-20261218-00011) with TaskCall.php, pm-task.yml and r6h_2067_db.php in its packet, tracked on machinery ticket TRV-20270101-00131; this ticket waits for that run and closes when its answer has FILE and RELEASE blocks and reaches send.py.",
+     "cite": "decisions/0184 \u00a78; #2263; tools/releases-tests/test_release_job_cannot.php"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3548,
+     "reason": "A session cannot run it; the site re-queues #1693 on ticket 11."
+    },
+    {
+     "type": "reply",
+     "body": "CEO: #3548 withdrawn. The re-run of #1693 is the site's queue dispatch on ticket 11, tracked on TRV-20270101-00131; nothing more is asked of Jason."
+    }
+   ],
+   "session": "st-3598-270101211907"
   }
  ]
 }
