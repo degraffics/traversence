@@ -68335,6 +68335,22 @@
    "run": "53218856371",
    "evidence": "Actions run 53218856371 started (call st-3732-270101235048)",
    "session": "st-3732-270101235048"
+  },
+  {
+   "n": 5035,
+   "task": 3728,
+   "ticket": 365,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #3708 (SupportQueue::merge of siblings 00029-00033, 00050, 00052 into 00051) returned No-go twice (st-3708-270101233140 and -234134): the merge runs only inside the live site against the live ticket database; this job has only the test MariaDB and no live credentials. Rerunning gets the same answer. Escalating to the higher tier for the expedited machinery fix (R0, 0184 s8).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3708 is a live-site machinery action (SupportQueue::merge on the live ticket database) that a job with only the test DB cannot run; it returned the same No-go twice, so it needs the higher tier or the expedited machinery-fix lane (CLAUDE.md R0, 0184 s8). Both Tucson guides stay."
+    }
+   ],
+   "session": "st-3728-270101234709"
   }
  ]
 }
