@@ -39708,6 +39708,21 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: session_door.php fails two checks on the live copy"
+  },
+  {
+   "n": 2991,
+   "event": "new",
+   "key": "sm-intake-map-components",
+   "subject": "The intake map's system area table misses six live components (session_door check fails on live)",
+   "request": "On the live mirror (Sync 2027-01-01 08:13 UTC), the session_door.php check 'every caller's component maps to an area' fails. The receive('system') callers in these files name components that the intake map's sources.system area table does not list: domains, billing, cart, claim, legal and trvgo. The callers are AccountDomains, Billing, CartHeldDomain, CartHold, ClaimCard, ClaimSite, Claims, LegalTexts, OwnCodeLedger and OwnCodes. So their alerts open flagged 'needs mapping: area' in config/alarms, not in their own section. Found while building #407 r6 (sq-dup-407f). r6 no longer names session_door.php, because this failure is live's and outside r6. The fix: add each component with its manifest section to the map's area table (app/data/support-intake-map.json and releases/support-intake-map.json). r6 adds sources.system.families to the same file, so build this on r6 once it is live.",
+   "category": "Issue",
+   "area": "dashboard/support",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5gn3fA6HqojKBjWw2D",
+   "links": [],
+   "evidence": "Session session_01CXLi5gn3fA6HqojKBjWw2D (Builder (CTO)) opens a support ticket: The intake map's system area table misses six live components (session_door check fails on live)",
+   "tier": 2,
+   "done_when": "session_door.php passes 'every caller's component maps to an area' on the live mirror"
   }
  ]
 }
