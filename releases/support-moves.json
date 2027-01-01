@@ -25749,6 +25749,21 @@
    "evidence": "Cause read from the request and SupportRun.php (handoffs/2530-release/app/lib/SupportRun.php:407): a start/result is accepted only if the task is Queued on exactly that call id. Move 363 (task #783, TRV-20261218-00006) came from call st-783-261225170502, but #783 had since been re-queued on st-783-261225183502, so the older call's record was refused by design (stale call superseded by a retry/re-send). Not a platform fault; the newer call st-783-261225183502 owns the task. Next: the Project Manager checks whether #783 on TRV-20261218-00006 has a result from the newer call, and the duplicate check (possible duplicates TRV-20261226-00099/00100) is for task #784.",
    "actions": [],
    "session": "st-785-270101015854"
+  },
+  {
+   "n": 1926,
+   "task": 791,
+   "ticket": 191,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: job rel-st725-261225190502 (batch msgbatch_01EfeirsRU3tGWEzAuoEvGRT, research/ai-results/site-build-rel-st725-261225190502/) did not fail to run: it answered one line 'CANNOT: ...' (the release_job.py SYSTEM prompt's own escape, line 29), which the batch lane treats as no release, so it was re-sent and failed again. Reasons it gave are true: app/lib/ReleaseWatch.php already has the fix (skips app/migrations with continue, counts matched, returns if matched<1), so no site change is left. What remains is the test: tools/release-gate-tests/test_markdelivery_migration.php strips the Database.php and Releases.php requires but not require_once DocsRepo.php, so the stub is bypassed. Reproduced: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP -> 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' and 'FAIL no migration still marked'. The job could not write the test because its file text was not among the sources given. Fix: test-only release adding DocsRepo.php to the str_replace list at test line 12, with the test file itself as a source of the job; re-run task 725 from TRV-20261218-00006. Category Alert, area config/releases, tier 1 hold.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause of the twice-failed build job (task #725): the job answered CANNOT (its allowed answer), not a release, because the fix is already in ReleaseWatch::markDelivery and the only defect left is the test tools/release-gate-tests/test_markdelivery_migration.php, which does not strip require_once DocsRepo.php (line 12), so the stub is bypassed and it fails with Failed opening required DocsRepo.php. The job lacked the test file text. Next: re-run #725 as a test-only release with that test file among its sources."
+    }
+   ],
+   "session": "st-791-270101015856"
   }
  ]
 }
