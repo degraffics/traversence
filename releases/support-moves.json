@@ -51989,6 +51989,23 @@
    "verdict": "go",
    "sha": "f9d398a710cdf7a5ca3e0d3446914325f442bc68",
    "at": "2027-01-01T16:10:51Z"
+  },
+  {
+   "n": 3888,
+   "task": 3066,
+   "ticket": 466,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: code fix, test-only, one line. Reproduced: php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP fails with 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' and 'FAIL no migration still marked'. Cause: app/lib/ReleaseWatch.php line 379 (markDelivery) does require_once __DIR__.'/DocsRepo.php'; the test strips only the Database.php and Releases.php requires (line 12 str_replace list), so the eval'd code hits the real path, and the inline DocsRepo stub (test line 15) is bypassed. ReleaseWatch.php needs no change. The batch job failed because its packet carried area sources (ReleaseWatch.php, manifests.php) and not the test file it was told to edit (jobs 3052 twice, 2122 earlier); release_job.py passes only the files it is given, so the defect is the packet builder, tracked on machinery ticket TRV-20270101-00183. Change: in tools/release-gate-tests/test_markdelivery_migration.php line 12 add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip list. Test that proves it: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" must print no FAIL. Files: that test only. Delivery: one machinery-fix release from a session (R0 allows it), not another batch job, since the packet builder is unfixed.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Machinery fix: in tools/release-gate-tests/test_markdelivery_migration.php add the DocsRepo.php require_once to the str_replace strip list (line 12), run the test against $SITE_APP until no FAIL, and send it as a release naming this ticket",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3066-270101161028"
   }
  ]
 }
