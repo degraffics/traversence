@@ -56903,6 +56903,26 @@
    "run": "53178372264",
    "evidence": "Actions run 53178372264 started (call st-3290-270101181008)",
    "session": "st-3290-270101181008"
+  },
+  {
+   "n": 4256,
+   "task": 3019,
+   "ticket": 534,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results #2551-#2553. Cause (task #2552): build job for #2511 got SupportQueue.php cut at 30000 of 279101 bytes, so it could not add support_tickets.intake_batch. Already decided on the parent ticket (ticket 18, task 2799, releases/support-moves.json ~line 46007): the marker goes in a new table support_intake_batch, so SupportQueue.php and QueueTruth.php are not edited and the size limit is not hit; the rolling test uses only SupportIntake.php, support_tick.php and the new migration. Tier I, R3 (build on what's set), decisions/0184 s1. This ticket duplicates that fault; nothing new to build here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): task #2511 (rolling.php test) is not re-run as sent, because its job needed app/lib/SupportQueue.php, which is too large for the build job. The rolling batch marker is the new table support_intake_batch (ticket_id, batch, taken_at), not the column support_tickets.intake_batch, so SupportQueue.php and QueueTruth.php are not edited. The replacement build and test tasks are on TRV-20261219-00005 (ticket 18). This ticket carries no work of its own: merge into it or close as a duplicate. Tier I, Project Manager authority; not Jasons own words.",
+     "cite": "releases/support-moves.json ticket 18 task 2799 ruling; decisions/0184 s1; CLAUDE.md R3"
+    },
+    {
+     "type": "reply",
+     "body": "Answered: the fix is the support_intake_batch table (no SupportQueue.php edit), already ruled on TRV-20261219-00005. Close this ticket as a duplicate of it."
+    }
+   ],
+   "session": "st-3019-270101180620"
   }
  ]
 }
