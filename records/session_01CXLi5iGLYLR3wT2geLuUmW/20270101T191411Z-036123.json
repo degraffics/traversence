@@ -1,0 +1,24 @@
+{
+ "id": "20270101T191411Z-036123",
+ "session": "session_01CXLi5iGLYLR3wT2geLuUmW",
+ "at": "2027-01-01T19:14:11Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "result",
+  "--ticket",
+  "407",
+  "--key",
+  "sm-diagnosing-share",
+  "--role",
+  "Project Manager",
+  "--note",
+  "sm-diagnosing-share measure (the CTO's 3465 and 3541), after 19:00 UTC. Live read support, run 53185925253 (19:11 UTC, numbers only by expect; run kept): Diagnosing 361 (340 at 15:50, 326 at 14:54, 311 at 10:49), Incoming 3 (3 at 15:50). Trend: up 21 in 3 h 20 min after releases #962, #963, #964 and #966 went live, so Diagnosing did not come down. Share of the 6 places over the last hour (18:08-19:11 UTC, from this ledger's started moves, 78 task starts, not weighted by how long each ran): 44 starts (56%, about 3.4 of 6 places) went to tickets #4-#466, the range the Diagnosing imports fall in, and 34 starts (44%) went to machinery tickets #521-#543 (#536, #540 and #541 took 6 each). 56% is an upper bound. The range also holds tickets that are not Diagnosing (#276, #365), and this read could not give each ticket's status: the per-ticket checks matched nothing on the list's layout, and the sealed artifact can't be opened from this session (no LIVE_READ_KEY here, and the artifact's blob host is refused). Reading: #964's raise only reaches tickets from about 19:00 UTC, so it has had about 10 minutes. Even so, the count has grown all afternoon while the code paths that need no place (#962, #963) were live, and machinery tickets still take at least 44% of the places. 3465's condition is met (\"If after those Diagnosing still doesn't fall, a reserved share goes to Jason as a Decision Brief\"), so the brief below is drafted, NOT sent. It goes to the ADR manager's check and then through the CEO.\n\nDRAFT Decision Brief (not sent): Decision (nothing changes on the site yet): should part of the 6 run places be kept for the oldest Diagnosing tickets? Today the queue runs at most 6 at once in queue order, your ruling on #399 (move 1398, 2026-12-31 ~19:00 UTC: \"run session work on any ticket in queue order, at most 6 at once, inside the AI cap\"). Diagnosing is 361 now, up from 311 this morning, with Incoming at 3. Over the last hour at most 56% of task starts went to Diagnosing-range tickets, and at least 44% went to newer machinery tickets, which come first by priority and tier. The fixes within your ruling are live (releases #962, #963, #964, #966) and Diagnosing still grows. Options: (A) keep strict queue order, no change (Diagnosing keeps growing at about 6 an hour); (B) keep 2 of the 6 places for the oldest Diagnosing tickets' next task (decide or Diagnostic), the other 4 in queue order. It spends nothing new: same cap, same AI budget. The CTO's Tier 4 plan, 3451 cause 2 and 3465, measures it by Diagnosing falling each hour; Undo: revert the release. Recommended: B. Ruling asked: \"B\" or \"A\". The queue: https://traversence.com/admin/dashboard/support?sq_st=all . The thread: https://traversence.com/admin/dashboard/support/407",
+  "--link",
+  "https://github.com/degraffics/traversence/actions/runs/53185925253"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5iGLYLR3wT2geLuUmW"
+ },
+ "msg": "Support move: result record (session_01CXLi5iGLYLR3wT2geLuUmW)"
+}
