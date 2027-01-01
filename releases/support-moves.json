@@ -24929,6 +24929,23 @@
    "verdict": "go",
    "sha": "9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a",
    "at": "2027-01-01T00:57:20Z"
+  },
+  {
+   "n": 1864,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for admin-words-1503 (zip 9c9ef1c9 verified = PR #3114 head 8b017cd9), on live mirror fafb766 (Sync 00:43, the zip's base). The zip holds 36 PHP files and release.json, not the 41 in the gate request; the handover json's 36 is right. Words only, checked by tokens: for each file I compared PHP's token stream with the mirror's copy, whitespace and comments aside. In 35 files the tokens line up one for one, and the only tokens that differ are string literals and inline HTML text, with no change inside a tag. The one exception is website/admin/promotions.php line 117: the multiplier kit's list drops its '<span class=\"mk-t\">(decisions/<?= $x($adr) ?>)</span>', the element that showed the decision number, so $adr is now unused in the foreach destructure. The class mk-t is still used at line 124, and there's no logic change. I read it as inside the words-only intent (a record number out of staff text), not a markup change elsewhere. I spot-read manifests, sections, tools and api.php: display strings and Response::error messages only, no keys or anchors. php -l is clean on all 36. Because only literals changed, the PHP 8.0 parse is the live copy's. Tests: tools/admin-words-tests/no_record_numbers.php on the mirror with the zip laid over reads 119 files and finds 0 record numbers in staff text; on live it finds 96. No test in tools/ asserts a removed phrase: team-tests/board-router.php keeps its own copy of the qbatch words, and ruling1-words checks only for absence. Zip check as the handover's session (session_01CXLi5hGUSTDgpN9GDg42XR), with main's claims: clean, nothing dropped. map_check on handoffs/339-1503-map.json: Go. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3114"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for admin-words-1503 (zip 9c9ef1c9 verified = PR #3114 head 8b017cd9), on live mirror fafb766 (Sync 00:43, the zip's base). The zip holds 36 PHP files and release.json, not the 41 in the gate request; the handover json's 36 is right. Words only, checked by tokens: for each file I compared PHP's token stream with the mirror's copy, whitespace and comments aside. In 35 files the tokens line up one for one, and the only tokens that differ are string literals and inline HTML text, with no change inside a tag. The one exception is website/admin/promotions.php line 117: the multiplier kit's list drops its '<span class=\"mk-t\">(decisions/<?= $x($adr) ?>)</span>', the element that showed the decision number, so $adr is now unused in the foreach destructure. The class mk-t is still used at line 124, and there's no logic change. I read it as inside the words-only intent (a record number out of staff text), not a markup change elsewhere. I spot-read manifests, sections, tools and api.php: display strings and Response::error messages only, no keys or anchors. php -l is clean on all 36. Because only literals changed, the PHP 8.0 parse is the live copy's. Tests: tools/admin-words-tests/no_record_numbers.php on the mirror with the zip laid over reads 119 files and finds 0 record numbers in staff text; on live it finds 96. No test in tools/ asserts a removed phrase: team-tests/board-router.php keeps its own copy of the qbatch words, and ruling1-words checks only for absence. Zip check as the handover's session (session_01CXLi5hGUSTDgpN9GDg42XR), with main's claims: clean, nothing dropped. map_check on handoffs/339-1503-map.json: Go. Not run: send.py --check (refused by the session hook).",
+   "ticket": 339,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "9c9ef1c948222c2144b95ff5512ccdb3f5b1ea7be37df74d159ec6d604799c8a",
+   "at": "2027-01-01T00:57:30Z"
   }
  ]
 }
