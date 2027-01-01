@@ -50432,6 +50432,22 @@
    "evidence": "Decided stopped task #2569: Escalate (the ticket is already Escalated; no move applies, so no action runs the stopped task again). Answer is the move alone: no action.",
    "actions": [],
    "session": "st-2867-270101152715"
+  },
+  {
+   "n": 3772,
+   "task": 2871,
+   "ticket": 428,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #2614 is Python/CI work (json_gate.py, workflow, test). The release job's PHP-only Batch lane answered CANNOT, and the build job failed twice (machinery ticket TRV-20270101-00132 is open). A rerun would go the same way, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2614 is Python/CI work that the PHP-only release job cannot build (CANNOT twice). It needs a session build or a lane change, which is beyond the Project Manager."
+    }
+   ],
+   "session": "st-2871-270101152750"
   }
  ]
 }
