@@ -65547,6 +65547,26 @@
    "run": "53203060425",
    "evidence": "Actions run 53203060425 started (call st-3625-270101213419)",
    "session": "st-3625-270101213419"
+  },
+  {
+   "n": 4833,
+   "task": 3602,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #3567 stopped because the plan's RULING section never reached main (push 403). Plan on main (handoffs/plan-2334-rolling-batch.md) says no new column; the task text said 'guarded table': conflict. Decided: no new table/column, Job A/B stand, idempotent via legacy_task_id. My push of the RULING into the plan was also refused 403 (R1), so the ruling text is recorded on the ticket thread instead.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "## RULING (CEO, task #3602, 2027-01-01; Tier IV, decided here)\nThe earlier \"guarded table\" (support_intake_batch) is withdrawn: no new table and no new column. The plan's Job A/B above stand as written.\nSupportIntake::runRolling(PDO $pdo, int $limit = 10): int, in lib/SupportIntake.php, steps:\n1. SELECT id FROM control_gauge_tasks t WHERE cleared_at IS NULL AND undone_at IS NULL AND NOT EXISTS (SELECT 1 FROM support_tickets s WHERE s.legacy_task_id = t.id) ORDER BY id ASC LIMIT $limit (repeat QueueTruth::closed's two-column test in SQL; it is private).\n2. For each id, inside try/catch (Throwable): call the same path as linkWork (receive('work_queue') keyed by legacy_task_id); first thread line \"Linked from Work ticket #N by the rolling migration\"; count it.\n3. A failure is recorded with SupportIntake::noGo and never thrown; return the count.\n4. One call from scripts/support_tick.php per tick. Idempotent: the NOT EXISTS skips any task already linked, so run 1 links 10, run 2 links 2, run 3 links 0; cleared and withdrawn tickets are never selected.\nJob B: tools/support-tests/rolling_batch.php as above, PASS/FAIL lines.\n",
+     "cite": "handoffs/plan-2334-rolling-batch.md (Job A/B); Done-when of ticket 440; CEO Tier IV authority"
+    },
+    {
+     "type": "reply",
+     "body": "Ruling: no guarded table; build from the plan plus the RULING on the thread. ## RULING (CEO, task #3602, 2027-01-01; Tier IV, decided here)\nThe earlier \"guarded table\" (support_intake_batch) is withdrawn: no new table and no new column. The plan's Job A/B above stand as written.\nSupportIntake::runRolling(PDO $pdo, int $limit = 10): int, in lib/SupportIntake.php, steps:\n1. SELECT id FROM control_gauge_tasks t WHERE cleared_at IS NULL AND undone_at IS NULL AND NOT EXISTS (SELECT 1 FROM support_tickets s WHERE s.legacy_task_id = t.id) ORDER BY id ASC LIMIT $limit (repeat QueueTruth::closed's two-column test in SQL; it is private).\n2. For each id, inside try/catch (Throwable): call the same path as linkWork (receive('work_queue') keyed by legacy_task_id); first thread line \"Linked from Work ticket #N by the rolling migration\"; count it.\n3. A failure is recorded with SupportIntake::noGo and never thrown; return the count.\n4. One call from scripts/support_tick.php per tick. Idempotent: the NOT EXISTS skips any task already linked, so run 1 links 10, run 2 links 2, run 3 links 0; cleared and withdrawn tickets are never selected.\nJob B: tools/support-tests/rolling_batch.php as above, PASS/FAIL lines.\n"
+    }
+   ],
+   "session": "st-3602-270101212956"
   }
  ]
 }
