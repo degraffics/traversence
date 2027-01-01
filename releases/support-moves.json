@@ -35220,6 +35220,23 @@
     }
    ],
    "session": "st-2284-270101065132"
+  },
+  {
+   "n": 2660,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for sm-hook-compound-gap, PR #3134 head 68bd8fcb (align.py +53 -1, tests +22). tools/rules-tests: OK. My 8 forms from 2640 are all refused now, where main allowed them: a push to main in a brace group, after if-then, in a for-do loop, after !, in a function body with its call, after true && { }, in a case arm, and a live-site POST after if-then. So are 14 relatives I added: while-do, until-do, else and elif branches, function g { }, select-do, coproc, <( ) process substitution, a (x) case arm, no-space forms (;then, {git ...;}), x=1;{ ...; }, a newline-split for/do/done, and the same inside $( ). Parity: my 25-command run and the earlier prefix, heredoc and subst sets (about 110 commands) against origin/main: nothing changed, apart from one more real push now refused, x=$(f() { push; }; f). No false refusals in 25 common session commands with compound words: for/do php -l loops, if/then/else with echo, while read ... done < f, case with *), { ...; } > file, a function with echo, ! grep, for loops running pytest, if git merge-base, time python3, diff <( ) <( ), test || mkdir, [ -n ] && echo, a claude/ branch push inside if-then, the gated support_move.py, cd && { ls; }, while sleep/pgrep, and quoted words 'then', 'do' and '{ }' in echo, grep and git commit -m, a python heredoc with if:, awk '{print}', find -exec. All allowed.\n\nAdvisory (gaps main already has, not this ticket's forms; a new ticket): a command string run by a builtin is still unread: eval \"git push origin main\" (single or double quotes), trap \"git push origin main\" EXIT, and alias p=\"git push origin main\"; p all pass. Fix: read eval's arguments, trap's first argument and an alias's value as a command line, the way bash -c is. Any interpreter's own call (python3 -c \"os.system(...)\") can't be read by a shell hook, so the real backstop for pushes to main is branch protection on main (required PR, no direct push for the session token). Worth a Tier 4 look.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3134"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for sm-hook-compound-gap, PR #3134 head 68bd8fcb (align.py +53 -1, tests +22). tools/rules-tests: OK. My 8 forms from 2640 are all refused now, where main allowed them: a push to main in a brace group, after if-then, in a for-do loop, after !, in a function body with its call, after true && { }, in a case arm, and a live-site POST after if-then. So are 14 relatives I added: while-do, until-do, else and elif branches, function g { }, select-do, coproc, <( ) process substitution, a (x) case arm, no-space forms (;then, {git ...;}), x=1;{ ...; }, a newline-split for/do/done, and the same inside $( ). Parity: my 25-command run and the earlier prefix, heredoc and subst sets (about 110 commands) against origin/main: nothing changed, apart from one more real push now refused, x=$(f() { push; }; f). No false refusals in 25 common session commands with compound words: for/do php -l loops, if/then/else with echo, while read ... done < f, case with *), { ...; } > file, a function with echo, ! grep, for loops running pytest, if git merge-base, time python3, diff <( ) <( ), test || mkdir, [ -n ] && echo, a claude/ branch push inside if-then, the gated support_move.py, cd && { ls; }, while sleep/pgrep, and quoted words 'then', 'do' and '{ }' in echo, grep and git commit -m, a python heredoc with if:, awk '{print}', find -exec. All allowed.\n\nAdvisory (gaps main already has, not this ticket's forms; a new ticket): a command string run by a builtin is still unread: eval \"git push origin main\" (single or double quotes), trap \"git push origin main\" EXIT, and alias p=\"git push origin main\"; p all pass. Fix: read eval's arguments, trap's first argument and an alias's value as a command line, the way bash -c is. Any interpreter's own call (python3 -c \"os.system(...)\") can't be read by a shell hook, so the real backstop for pushes to main is branch protection on main (required PR, no direct push for the session token). Worth a Tier 4 look.",
+   "key": "sm-hook-compound-gap",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "68bd8fcb5777a472fddadb2dd5d65a5370b428a5",
+   "at": "2027-01-01T06:56:00Z"
   }
  ]
 }
