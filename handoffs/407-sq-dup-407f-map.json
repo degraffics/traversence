@@ -1,0 +1,196 @@
+{
+ "ticket": 407,
+ "release": "sq-dup-407f",
+ "checked_against": "degraffics/traverse-3way-sync main def7595 (Sync: 2027-01-01 08:13 UTC), with release #951 (sq-refused-407e) live",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startTask"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:undoNext"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:dupAnswer"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:dupWhyNot"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:dupSweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:undo"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportSettle.php:family"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:tick"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:unmerge"
+  },
+  {
+   "kind": "render",
+   "name": "app/admin/support-ticket-console.php"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "support_settle_backup"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_settle_backup",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No migration, no new column or table, nothing deleted. A merge by code goes through SupportQueue::merge (support_tickets.merged_into, its two lines) with, in the same transaction, the decide task Done (its evidence the typed answer in words) and the Diagnostic Withdrawn, the Undo line on the kept ticket (support_thread.undo_data: settle_merge, rule family, the pair, the two tasks and their next steps before) and the count row (support_settle_backup, run sq-dup-407f, rule count; the sweep's cursor row there too, as the other catch-ups). Its Undo puts the two tasks back and marks the pair undone before the unmerge. The intake map (app/data/support-intake-map.json, and its record releases/support-intake-map.json) gains sources.system.families.",
+ "reuse": [
+  "app/lib/SupportQueue.php:merge",
+  "app/lib/SupportQueue.php:unmerge",
+  "app/lib/SupportQueue.php:diagnose",
+  "app/lib/SupportQueue.php:duplicates",
+  "app/lib/SupportSettle.php:stillFree",
+  "app/lib/SupportSettle.php:undoLineIn",
+  "app/lib/SupportSettle.php:personAfter",
+  "app/lib/SupportSettle.php:running",
+  "app/lib/SupportSettle.php:hasMerged",
+  "app/lib/SupportSettle.php:cursor",
+  "app/lib/SupportSettle.php:failed",
+  "app/lib/SupportRun.php:isDecide",
+  "app/lib/SupportRun.php:makeDecide",
+  "app/lib/SupportRun.php:onTask",
+  "app/lib/SupportRun.php:pointNext",
+  "app/admin/support-ticket-console.php:tv_support_ticket_page",
+  "app/lib/SupportIntake.php:map"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportSettle.php:dupAnswer",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "dupAnswer",
+     "pure duplicate",
+     "intake family",
+     "key family",
+     "closed_duplicate by code"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/SupportSettle.php:one rule 1 (a word-for-word duplicate machine alert, reused as its model, unchanged)",
+     "decisions/0184-the-support-queue.md:346 (the note of 2027-01-01, later: the rule it carries out)"
+    ],
+    "none": "no answer by code to a decide task on the live mirror, in decisions/, tools/ or .github/; the CTO's ruling move 2787 names it"
+   }
+  },
+  {
+   "ref": "app/lib/SupportSettle.php:family",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "family",
+     "release-job-",
+     "build-job-end-",
+     "intake_key"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ReleaseJob.php:77 and :115 (release-job-cannot-<ticket>-<call>, release-job-<ticket>-<call>)",
+     "app/lib/BatchRun.php:789 (build-job-end-<call>)",
+     "app/lib/SupportRun.php:1264 (the call rel-st<task>-<time>)"
+    ],
+    "none": "no key family in the intake map or the code before this; condition 2 of move 2787 asks for it as the map defines it"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a System ticket whose only No-go was its duplicate check against an older ticket of its intake family, and the kept ticket's thread",
+   "expected": "the merged ticket's decision task Done with 'Answered by code, with no session: close as a duplicate of TRV-…', its Diagnostic Withdrawn, and on the kept ticket the line 'Settled by code: TRV-… merged into this ticket, the Project Manager's decision given by code as a duplicate of …' with its Undo",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same kept ticket's thread",
+   "expected": "the same line, whole, with its Undo, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}
