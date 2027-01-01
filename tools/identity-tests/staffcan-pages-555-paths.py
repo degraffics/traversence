@@ -43,8 +43,9 @@ t('(3) … Journeys::staffCan only for writing (the composer\'s own gate)', jm.c
 t('(3) … the refusal says who opens it and the way forward (R26)', '/admin/login.php?next=/admin/journeys.php' in jm and '/admin/people.php?sec=logins' in jm and 'tv_e(rtrim($viewNo, \'.\'))' in jm)
 t('(3) … every action it can\'t take shows greyed with why (R14)', all(x in jm for x in ["$off('✎ Write as Traversence'", "$off('Publish'", "$off('Unpublish'", "$off('Hide'", "$off('Restore'", "$off('Delete'"]))
 t('(3) … Publish and Unpublish are checked on the server too', "if (!$can['publish']) throw" in jm and "if (!$can['unpublish']) throw" in jm and "if (!$can['restore']) throw" in jm)
-t('(3) Journeys::setEditorial also takes the Journey workflow\'s move; remove() takes the page\'s check for Traversence pieces only',
-  "!self::canMove($pdo, $publish ? 'publish' : 'unpublish')[0]" in jl and "($staffChecked && $j['voice'] === 'traversence')" in jl and 'Journeys::remove($pdo, $uid, $id, true);' in jm)
+t('(3) Journeys::setEditorial also takes the Journey workflow\'s move; remove() asks it itself for Traversence pieces only (#564, move 3463: no caller flag)',
+  "!self::canMove($pdo, $publish ? 'publish' : 'unpublish')[0]" in jl and "($j['voice'] === 'traversence' && self::canMove($pdo, 'publish')[0])" in jl
+  and '$staffChecked' not in jl and 'Journeys::remove($pdo, $uid, $id);' in jm)
 
 nt = read('website/admin/nations.php')
 t('(4) nations.php: Save is data.nations through Access, no Journeys::staffCan', 'Journeys::staffCan($pdo' not in nt and 'Access::can(Nations::UNDO_ACCESS, Nations::UNDO_RULE)' in nt and "$can = ['publish' => $saveOk];" in nt)
