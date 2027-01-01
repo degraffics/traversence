@@ -40724,6 +40724,22 @@
    "evidence": "CTO tier4 re-gate done: nations-guard-510 Go, move 3062, on zip 84b810d0 (PR #3140). Nothing of my own changed. Needed: add a live read of the held list to Verify.",
    "ticket": 510,
    "at": "2027-01-01T09:05:46Z"
+  },
+  {
+   "n": 3066,
+   "task": 2571,
+   "ticket": 422,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed. Code fix: none. Cause (task #1708/#2410): task #1691 is Python repo tooling, so release_job.py correctly got CANNOT twice; the Batch lane is not at fault. The task's aim is already in main: tools/workflow-tests/test_runs_to_support.py passes context=40 to support_move.add_record and run_record.add_run_record (lines 119,123,136; commit 3385e26db, sm-main-tests #3127). I ran python3 tools/workflow-tests/test_runs_to_support.py: Ran 15 tests, OK (15/15). Files: none to change; tests: that file. Close as resolved; do not resend #1691 as a site-release job (it is not one). Possible follow-up, not ticketed here: have the build-job lane route non-site tooling tasks to a session instead of a batch job.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "resolve",
+     "reason": "Nothing needed: the fixture fix is already in main (3385e26db) and test_runs_to_support.py passes 15/15; the failed build jobs were a correct CANNOT for a non-site task."
+    }
+   ],
+   "session": "st-2571-270101090314"
   }
  ]
 }
