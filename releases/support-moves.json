@@ -46719,6 +46719,19 @@
    "evidence": "PR #3155 merged at head c70d8b9d with both gates on it (CTO tier4 Go 3494, R&Q build Go 3492): 20 main-writing jobs take the records-writer app token once vars.RECORDS_WRITER_APP_ID is set, else GITHUB_TOKEN; agent jobs stay on GITHUB_TOKEN; loop guard in release-send. Order (CTO 3494): sm-agent-job-split (3493), then the Founder's steps 1-5, then step 6.",
    "key": "sm-main-writer-apps",
    "at": "2027-01-01T12:13:11Z"
+  },
+  {
+   "n": 3499,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder starts sm-diagnosing-late-priority (move 3474, CTO 3465): make the clock's lateness raise reach stopped Diagnosing imports. Cause found in live code: SupportQueue::tick skips capacity_wait=1; SupportRun::block calls ran() only since #407 r4, and SupportSettle::decideOne (the backlog sweep) never does, so imports stopped before r4 keep capacity_wait=1 and the clock never reaches them.",
+   "role": "Builder",
+   "session": "session_01CXLi5k6S2Zxr5yefnXjjeW",
+   "links": [],
+   "evidence": "Builder starts sm-diagnosing-late-priority (move 3474, CTO 3465): make the clock's lateness raise reach stopped Diagnosing imports. Cause found in live code: SupportQueue::tick skips capacity_wait=1; SupportRun::block calls ran() only since #407 r4, and SupportSettle::decideOne (the backlog sweep) never does, so imports stopped before r4 keep capacity_wait=1 and the clock never reaches them.",
+   "key": "sm-diagnosing-late-priority",
+   "context_k": 45,
+   "at": "2027-01-01T12:14:25Z"
   }
  ]
 }
