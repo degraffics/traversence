@@ -41371,6 +41371,23 @@
    "evidence": "Fixed live with release #954 (nations-guard-510): holdReady makes no DDL inside a transaction; R&Q's probe (3037) rolls back cleanly (3067).",
    "key": "sm-nations-ddl-tx",
    "at": "2027-01-01T09:19:38Z"
+  },
+  {
+   "n": 3113,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Release & QA Go for sm-preflight-send-drift, PR #3143 head b1fbfa27 (tools only: mirror_view.py new; send.py, release_send.py, refusal_reasons.py, rules_check.py; tests). Guard-rail code reviewed in full.\n\n(a) mirror_view.read returns a file at the mirror's HEAD (git show), or from disk for a folder that isn't a checkout (fixtures). committed() yields the mirror itself when its site folders are clean, as release-send's fresh checkout is, at no cost; otherwise a detached worktree at HEAD, removed on the way out. If no worktree can be made, it refuses with what to do. send.run wraps main: every door check reads the HEAD view, a real send still puts the real mirror's copies back (mirror_in_place on live_mirror), and the mirror is restored in finally. The readers in Facts.live, failure_problems, the territories and the live reads in rules_check all go through read(). door_problems() is the one function preflight and the send job share.\n(b) rules_check.ticket_events: inside app/lib/SupportIntake.php only, every SupportIntake:: ticket-event pattern also matches self:: and static::, so #516 r3's line 192 counts. It's narrowed to that file, so no other file's self:: is counted.\n\nTests: test_preflight_send_drift 12 passed (on main's tools, 7 fail); refusal_reasons_test 61 passed, with 64 subtests; release_send_test 54; test_send_check 2; tools/rules-tests 141; preflight-parity-test OK.\n\nMy own probe on the real (sparse, shallow) mirror: with an edit in sync-app/lib/Nations.php, dirty() lists it; read() gives HEAD without the edit; committed() yields a worktree holding sync-app and sync-storage at HEAD without the edit; the worktree is gone afterwards, worktree list is clean, and the builder's edit is left as it was.\n\nNot run: send.py --check and release_send.py preflight end to end (the session hook refuses them).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3143"
+   ],
+   "evidence": "Gate build: Go. Release & QA Go for sm-preflight-send-drift, PR #3143 head b1fbfa27 (tools only: mirror_view.py new; send.py, release_send.py, refusal_reasons.py, rules_check.py; tests). Guard-rail code reviewed in full.\n\n(a) mirror_view.read returns a file at the mirror's HEAD (git show), or from disk for a folder that isn't a checkout (fixtures). committed() yields the mirror itself when its site folders are clean, as release-send's fresh checkout is, at no cost; otherwise a detached worktree at HEAD, removed on the way out. If no worktree can be made, it refuses with what to do. send.run wraps main: every door check reads the HEAD view, a real send still puts the real mirror's copies back (mirror_in_place on live_mirror), and the mirror is restored in finally. The readers in Facts.live, failure_problems, the territories and the live reads in rules_check all go through read(). door_problems() is the one function preflight and the send job share.\n(b) rules_check.ticket_events: inside app/lib/SupportIntake.php only, every SupportIntake:: ticket-event pattern also matches self:: and static::, so #516 r3's line 192 counts. It's narrowed to that file, so no other file's self:: is counted.\n\nTests: test_preflight_send_drift 12 passed (on main's tools, 7 fail); refusal_reasons_test 61 passed, with 64 subtests; release_send_test 54; test_send_check 2; tools/rules-tests 141; preflight-parity-test OK.\n\nMy own probe on the real (sparse, shallow) mirror: with an edit in sync-app/lib/Nations.php, dirty() lists it; read() gives HEAD without the edit; committed() yields a worktree holding sync-app and sync-storage at HEAD without the edit; the worktree is gone afterwards, worktree list is clean, and the builder's edit is left as it was.\n\nNot run: send.py --check and release_send.py preflight end to end (the session hook refuses them).",
+   "key": "sm-preflight-send-drift",
+   "gate": "build",
+   "verdict": "go",
+   "sha": "b1fbfa27cd3ed25594d32a405c5754c913a1f991",
+   "at": "2027-01-01T09:20:08Z"
   }
  ]
 }
