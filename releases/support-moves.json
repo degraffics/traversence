@@ -38772,6 +38772,21 @@
    "key": "sm-system-ticket-key",
    "context_k": 145,
    "at": "2027-01-01T08:21:54Z"
+  },
+  {
+   "n": 2926,
+   "event": "record",
+   "kind": "result",
+   "note": "Built #407 r6 sq-dup-407f on Sync 2027-01-01 08:13 UTC, with r5 (release #951) live. Handover PR #3139, zip sha256 8d7a6ea68cc44a9c78b61535223ef39552d8eff1ce45de0fdf56fa8837a8a8bd. Code answers a decide task's pure-duplicate No-go with no session. It merges into the oldest open, older ticket of the same intake source and key family, as the intake map's new sources.system.families define it. One transaction does the merge, closes the decide task and the Diagnostic, and writes the Undo on the kept ticket. It is System, Agent or Audit only. An Undo is final for the ticket. The tick reports dup_merged. It meets all six conditions of move 2787; the table is in handoffs/407-sq-dup-407f.md. Tests: no_dead_ends 107/107, settle_by_code 71/71, session_door, run_cap, settle_work, queue_turn, sweep_starve, lost_calls, task_contract, pause_allow and pause_code_runs hold. Renders at 1280 and 390 are in handoffs/407-dup. zipcheck is clean, map_check Go, preflight passed. Staff words changed: the thread lines and the FAQ 0185. SupportIntake.php is left to sm-system-key, which holds it. Needed: the build gate, then design review of the renders.",
+   "role": "Builder (CTO)",
+   "session": "session_01CXLi5gn3fA6HqojKBjWw2D",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3139"
+   ],
+   "evidence": "Built #407 r6 sq-dup-407f on Sync 2027-01-01 08:13 UTC, with r5 (release #951) live. Handover PR #3139, zip sha256 8d7a6ea68cc44a9c78b61535223ef39552d8eff1ce45de0fdf56fa8837a8a8bd. Code answers a decide task's pure-duplicate No-go with no session. It merges into the oldest open, older ticket of the same intake source and key family, as the intake map's new sources.system.families define it. One transaction does the merge, closes the decide task and the Diagnostic, and writes the Undo on the kept ticket. It is System, Agent or Audit only. An Undo is final for the ticket. The tick reports dup_merged. It meets all six conditions of move 2787; the table is in handoffs/407-sq-dup-407f.md. Tests: no_dead_ends 107/107, settle_by_code 71/71, session_door, run_cap, settle_work, queue_turn, sweep_starve, lost_calls, task_contract, pause_allow and pause_code_runs hold. Renders at 1280 and 390 are in handoffs/407-dup. zipcheck is clean, map_check Go, preflight passed. Staff words changed: the thread lines and the FAQ 0185. SupportIntake.php is left to sm-system-key, which holds it. Needed: the build gate, then design review of the renders.",
+   "ticket": 407,
+   "context_k": 135,
+   "at": "2027-01-01T08:22:21Z"
   }
  ]
 }
