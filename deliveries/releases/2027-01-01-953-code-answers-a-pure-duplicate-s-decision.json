@@ -6,47 +6,56 @@
     "zip": "sq-dup-407f.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "staged",
-    "step": 0,
+    "state": "live",
+    "step": 3,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-01 08:53:24",
     "staged_at": "2027-01-01 08:53:26",
-    "vetted_at": null,
-    "live_at": null,
+    "vetted_at": "2027-01-01 08:53:29",
+    "live_at": "2027-01-01 08:53:29",
     "files": {
         "app/lib/SupportQueue.php": {
             "sha": "4425c05169ceda977bdd07740caa10543817801aeae7dc5f1c5b9bb82ec0b7ce",
             "size": 274243,
-            "live_was": "284c2afe328ff41bf4999dab184f56986f7124158a9769d54853d783c969c03b"
+            "live_was": "284c2afe328ff41bf4999dab184f56986f7124158a9769d54853d783c969c03b",
+            "existed": true,
+            "old_sha": "284c2afe328ff41bf4999dab184f56986f7124158a9769d54853d783c969c03b"
         },
         "app/lib/SupportRun.php": {
             "sha": "1ae46a6f855a45e6ed2620d3a4ad38eb5251c12ff9dbb1aa893c67908b11ebb8",
             "size": 311024,
-            "live_was": "b234fbe822e29a2f207f9702f607bd53316dfe49c8783cbe446fb52f1fbe1b9a"
+            "live_was": "b234fbe822e29a2f207f9702f607bd53316dfe49c8783cbe446fb52f1fbe1b9a",
+            "existed": true,
+            "old_sha": "b234fbe822e29a2f207f9702f607bd53316dfe49c8783cbe446fb52f1fbe1b9a"
         },
         "app/lib/SupportSettle.php": {
             "sha": "fd62396434c2a27d426ee2ff0d02f705972c3f9975695fa2e21e3ab6d4951324",
             "size": 78802,
-            "live_was": "2528e1ccceabc86a9b308c9de79ebec16880ff5f8001349ff7de532b01a6396d"
+            "live_was": "2528e1ccceabc86a9b308c9de79ebec16880ff5f8001349ff7de532b01a6396d",
+            "existed": true,
+            "old_sha": "2528e1ccceabc86a9b308c9de79ebec16880ff5f8001349ff7de532b01a6396d"
         },
         "app/data/support-intake-map.json": {
             "sha": "0740fc29cab39d2c55ca6c99b6f96f3c1805b7f0213bcf6e4d5c17462413d02b",
             "size": 15130,
-            "live_was": "fe04a20bac0d6ad98a1c887e4c1472d6707f1e122094283473e03722ae30b06c"
+            "live_was": "fe04a20bac0d6ad98a1c887e4c1472d6707f1e122094283473e03722ae30b06c",
+            "existed": true,
+            "old_sha": "fe04a20bac0d6ad98a1c887e4c1472d6707f1e122094283473e03722ae30b06c"
         },
         "app/ui/faq/180-work-queue/0185-support-duplicate-answered-by-code.md": {
             "sha": "f09587ddcbd19c517ba4770c4d15b62d894ca42b454dc606528df0bedd031b53",
             "size": 2050,
-            "live_was": null
+            "live_was": null,
+            "existed": false
         }
     },
     "migrations": [],
     "checks": {
         "ok": true,
-        "where": "staging",
-        "at": "2027-01-01T08:53:27+00:00",
+        "where": "live",
+        "at": "2027-01-01T08:53:34+00:00",
         "items": [
             [
                 "PHP files parse",
@@ -56,27 +65,12 @@
             [
                 "Pages answer",
                 true,
-                "2 pages answered on staging.trvgo.us"
+                "2 pages answered on traversence.com"
             ],
             [
                 "No new fatal errors in the logs",
                 true,
                 "3 logs read"
-            ],
-            [
-                "Access: no guard loosened",
-                true,
-                "0 endpoint and admin files keep every guard"
-            ],
-            [
-                "Held names (0066): none added",
-                true,
-                "5 files read, no held name added"
-            ],
-            [
-                "Release check (before and after)",
-                true,
-                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
             ]
         ],
         "first_fail": ""
@@ -101,6 +95,21 @@
             "at": "2027-01-01T08:53:27+00:00",
             "by": 0,
             "msg": "Put on staging (5 files); its checks passed."
+        },
+        {
+            "at": "2027-01-01T08:53:29+00:00",
+            "by": 0,
+            "msg": "Approved in chat before it was sent through git, and its checks on staging passed: publishing by itself."
+        },
+        {
+            "at": "2027-01-01T08:53:29+00:00",
+            "by": 0,
+            "msg": "Published: 5 files; everyone at once (no switch)."
+        },
+        {
+            "at": "2027-01-01T08:53:34+00:00",
+            "by": 0,
+            "msg": "Live: asked GitHub for the 3-way sync; the site byte-checks the files once its commit is in."
         }
     ]
 }
