@@ -92,10 +92,10 @@ def split(command):
             elif skip[1]:
                 out.append(ln)   # a heredoc into a shell: its body is the shell's commands
             continue
-        m = re.search(r"<<-?\s*(['\"]?)([A-Za-z_][\w]*)\1", ln)
+        m = heredoc_at(ln)
         if m:
             rest = ln[:m.start()] + ' ' + ln[m.end():]
-            skip = (m.group(2), any(reads_stdin(words(x)) for x, _ in split(rest)))
+            skip = (m.group(2), any(reads_stdin(t) for x, _ in split(rest) for t, _a, _w in commands(x)))
             ln = rest   # what follows the heredoc's word (`| bash`, `2>&1`) is still part of the line
         out.append(ln)
     text, segs, cur, q, i, piped = '\n'.join(out), [], [], '', 0, False
@@ -137,7 +137,9 @@ def split(command):
     return res
 
 
-def words(seg):
+def words(seg, strip=True):
+    """A segment's words: redirections dropped, and (strip) the leading VAR=value and sudo/time/env/nohup/command/exec words dropped as
+    before; layers() unwraps those and the other prefixes properly, with their options."""
     try:
         tk = shlex.split(seg)
     except ValueError:
@@ -154,9 +156,172 @@ def words(seg):
             clean.append(tk[k])
         k += 1
     tk = clean
-    while tk and (re.match(r'^[A-Za-z_]\w*=', tk[0]) or os.path.basename(tk[0]) in ('sudo', 'time', 'env', 'nohup', 'command', 'exec')):
+    while strip and tk and (re.match(r'^[A-Za-z_]\w*=', tk[0]) or os.path.basename(tk[0]) in ('sudo', 'time', 'env', 'nohup', 'command', 'exec')):
         tk = tk[1:]
     return tk
+
+
+def heredoc_at(ln):
+    """sm-hook-prefix-gap: the heredoc operator on a line (`<<WORD`, `<<-'WORD'`), or None. A here-string (`<<<`) is not a heredoc, and `<<`
+    inside quotes is text: neither starts a body, so the lines after them are still checked."""
+    for m in re.finditer(r"(?<!<)<<(?!<)-?\s*(['\"]?)([A-Za-z_][\w]*)\1", ln):
+        before = ln[:m.start()]
+        if before.count("'") % 2 == 0 and re.sub(r'\\.', '', before).count('"') % 2 == 0:
+            return m
+    return None
+
+
+# sm-hook-prefix-gap: commands that run the command after them. Each maps to the options that take a value (as separate words).
+PREFIX_OPTS = {
+    'sudo': ('-u', '-g', '-C', '-D', '-h', '-p', '-r', '-t', '-U', '-T', '--user', '--group', '--chdir', '--host', '--prompt', '--role', '--type',
+             '--other-user', '--command-timeout', '--close-from'),
+    'env': ('-u', '-C', '-S', '--unset', '--chdir', '--split-string', '-a', '--argv0'),
+    'nice': ('-n', '--adjustment'),
+    'nohup': (),
+    'stdbuf': ('-i', '-o', '-e', '--input', '--output', '--error'),
+    'timeout': ('-s', '-k', '--signal', '--kill-after'),
+    'time': ('-f', '-o', '--format', '--output'),
+    'command': (),
+    'exec': ('-a',),
+    'xargs': ('-a', '-d', '-E', '-I', '-L', '-n', '-P', '-s', '--arg-file', '--delimiter', '--eof', '--replace', '--max-lines', '--max-args',
+              '--max-procs', '--max-chars', '--process-slot-var'),
+    'ionice': ('-c', '-n', '-p', '-P', '-u', '--class', '--classdata', '--pid', '--pgid', '--uid'),
+    'chrt': (),
+    'taskset': (),
+    'unbuffer': (),
+    'setsid': (),
+    'flock': ('-w', '-E', '--timeout', '--conflict-exit-code'),
+    'watch': ('-n', '-d', '--interval', '--differences'),
+}
+FIND_EXEC = ('-exec', '-execdir', '-ok', '-okdir')
+
+
+def inner(tk):
+    """sm-hook-prefix-gap: the commands a prefix command runs, each as its words: `timeout 30 git push …` gives `git push …`, `env -i A=1 git …`
+    gives `git …`, `xargs -n1 git push` gives `git push`, `find … -exec git push {} ;` gives `git push {}`. [] when tk runs nothing after it."""
+    if not tk:
+        return []
+    cmd = os.path.basename(tk[0])
+    if cmd == 'find':
+        out, k = [], 1
+        while k < len(tk):
+            if tk[k] in FIND_EXEC:
+                j = k + 1
+                while j < len(tk) and tk[j] not in (';', '\\;', '+'):
+                    j += 1
+                if j > k + 1:
+                    out.append(tk[k + 1:j])
+                k = j
+            k += 1
+        return out
+    if cmd not in PREFIX_OPTS:
+        return []
+    takes, k = PREFIX_OPTS[cmd], 1
+    if cmd == 'env':
+        while k < len(tk):
+            a = tk[k]
+            if a in ('-S', '--split-string') and k + 1 < len(tk):
+                try:
+                    return [shlex.split(tk[k + 1]) + tk[k + 2:]]   # env -S 'git push origin main': the string is split into words
+                except ValueError:
+                    return [tk[k + 1].split() + tk[k + 2:]]
+            if a.startswith('-S') and len(a) > 2:
+                return [a[2:].split() + tk[k + 1:]]
+            if a.startswith('--split-string='):
+                return [a.split('=', 1)[1].split() + tk[k + 1:]]
+            if a == '--':
+                k += 1; continue
+            if a in takes and k + 1 < len(tk):
+                k += 2; continue
+            if a.startswith('-') or re.match(r'^[A-Za-z_]\w*=', a):
+                k += 1; continue
+            break
+        return [tk[k:]] if k < len(tk) else []
+    while k < len(tk):
+        a = tk[k]
+        if a == '--':
+            k += 1; break
+        if a in takes and k + 1 < len(tk):
+            k += 2; continue
+        if a.startswith('-') and len(a) > 1:
+            k += 1; continue
+        if cmd == 'sudo' and re.match(r'^[A-Za-z_]\w*=', a):
+            k += 1; continue
+        break
+    if cmd in ('timeout',) and k < len(tk):
+        k += 1   # the duration
+    elif cmd in ('chrt',) and k < len(tk):
+        k += 1   # the priority
+    elif cmd in ('taskset',) and k < len(tk):
+        k += 1   # the CPU mask
+    elif cmd == 'flock' and k < len(tk):
+        k += 1   # the lock file
+        if k < len(tk) and tk[k] in ('-c', '--command') and k + 1 < len(tk):
+            return [['sh', '-c', tk[k + 1]]]
+    rest = tk[k:]
+    if cmd == 'xargs' and not rest:
+        rest = ['echo']
+    while rest and re.match(r'^[A-Za-z_]\w*=', rest[0]):
+        rest = rest[1:]
+    return [rest] if rest else []
+
+
+def layers(tk, added=False, _depth=0):
+    """sm-hook-prefix-gap: [(tk, added)], tk first, then every command its prefixes run, unwrapped in turn (`sudo timeout 5 nice git push`
+    gives all four); added is True under xargs or find -exec, whose commands get arguments the hook can't see before they run."""
+    out = [(tk, added)]
+    if _depth < 8:
+        more = added or added_args(tk)
+        for t in inner(tk):
+            out += layers(t, more, _depth + 1)
+    return out
+
+
+OLD_STRIPPED = ('sudo', 'time', 'env', 'nohup', 'command', 'exec')   # words() dropped these before sm-hook-prefix-gap: not role-checked
+ADDED_REFUSED = ('git', 'gh', 'curl', 'wget', 'http', 'https', 'xh', 'ssh', 'scp', 'sftp', 'ftp', 'rsync', 'lftp') + ('source', '.')
+
+
+def commands(seg):
+    """sm-hook-prefix-gap: [(tk, added, wrapper)] for a segment: the words as checked before (words()), then each command its prefixes run.
+    wrapper is True for a prefix words() used to drop, which is not held to the role's tools (as before)."""
+    out, seen, raw = [], [], words(seg, strip=False)
+    while raw and re.match(r'^[A-Za-z_]\w*=', raw[0]):
+        raw = raw[1:]
+    for tk, added in [(words(seg), False)] + layers(raw) + layers(words(seg))[1:]:
+        if tk and tk not in seen:
+            seen.append(tk)
+            out.append((tk, added, os.path.basename(tk[0]) in OLD_STRIPPED and bool(inner(tk))))
+    return out
+
+
+def split_reads(seg):
+    """True when split() already reads this segment's `bash -c "…"` body as commands of their own (so check() doesn't read it twice)."""
+    try:
+        tk = shlex.split(seg)
+    except ValueError:
+        return False
+    return len(tk) >= 3 and os.path.basename(tk[0]) in ('bash', 'sh', 'zsh') and tk[1] in ('-c', '-lc')
+
+
+def shell_string(tk):
+    """A shell's -c command string (`bash -ec "…"`, `sh -c '…'`), or None."""
+    if not tk or os.path.basename(tk[0]) not in SCRIPT_SHELLS:
+        return None
+    for k in range(1, len(tk)):
+        a = tk[k]
+        if a.startswith('-') and not a.startswith('--') and 'c' in a[1:]:
+            return tk[k + 1] if k + 1 < len(tk) else None
+        if not a.startswith(('-', '+')):
+            return None
+    return None
+
+
+def added_args(tk):
+    """sm-hook-prefix-gap: True when tk's command gets arguments the hook can't see: xargs appends stdin's words, find -exec puts in {}."""
+    if not tk:
+        return False
+    cmd = os.path.basename(tk[0])
+    return cmd == 'xargs' or (cmd == 'find' and any(t in FIND_EXEC for t in tk))
 
 
 def current_branch(root, cwd_arg=None):
@@ -434,77 +599,84 @@ def check(command, c, rp, where, env, rel, depth=0, via=''):
     """(code, message) for one command line: each simple command checked, and each script it runs through a shell read and checked
     line by line the same way (sm-hook-script-gap), one level of nesting deep."""
     for seg, piped in split(command):
-        tk = words(seg)
-        if not tk:
-            continue
-        cmd = os.path.basename(tk[0])
-        shown = ('%s, in `%s`' % (seg[:120], via)) if via else seg[:120]
-        if cmd == 'cd' and len(tk) == 2 and '$' not in tk[1]:   # where a later script path is read from
-            d = os.path.expanduser(tk[1])
-            where = d if os.path.isabs(d) else os.path.join(where, d)
-        why = release_problem(tk, c, where)
-        if why:
-            return 2, ('Refused by the session-alignment hook (#2383): %s, in `%s`. Next: commit releases/handover/<stem>.zip and <stem>.json '
-                       '({"ticket", "note": "… built on Sync: <time>", "session"}) on a claude/ branch and open its PR; record each gate with '
-                       'support_move.py record decision --ticket <support id> --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, shown))
-        if rp['tools'] is not None and cmd not in rp['tools']:
-            return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s)%s. Next: do it through the role that owns it, or '
-                       'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), (', in `%s`' % via) if via else '', rp['escalation']))
-        if cmd == 'git' and 'push' in tk:
-            why = push_problem(tk, where, c)
-            if why:
-                nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; %s, a ticket move through queue.py' % rel
-            else:
-                at, sends = push_sources(tk, where)
-                pf = handover_preflight(at, c, sends)
-                if pf:
-                    return 2, ('Refused by the session-alignment hook (#2522): release-send would refuse this handover: %s. Next: fix it on the branch '
-                               '(python3 tools/page-audit/release_send.py preflight says the same), then push again; owner this session, now.' % pf)
-        elif cmd == 'gh':
-            why = gh_problem(tk, c)
-            nxt = 'change files on a claude/<topic> branch and open a PR (R2); %s, a ticket move through queue.py' % rel
-        else:
-            why = site_problem(tk, c)
-            nxt = ('hand a change over as a release (releases/handover/ on a claude/ PR)' if c.get('release_send_only') else 'send a change as a release with send.py') + ', move a ticket with queue.py or support_move.py, read the live site with live-read.yml'
-        if why:
-            return 2, ('Refused by the session-alignment hook (#2276 move 20505): %s, in `%s`. Work reaches main and the live site only through the gated tools '
-                       '(%s, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (
-                           why, shown, 'the release handover' if c.get('release_send_only') else 'send.py', nxt))
-        script = script_of(tk)
-        if script is None and reads_stdin(tk):
-            feed = stdin_feed(seg)
-            if feed and feed[0] == 'text':
-                code, msg = check(feed[1], c, rp, where, env, rel, depth + 1, '<<< in %s' % (via or seg[:60]))
+        for n, (tk, added, wrapper) in enumerate(commands(seg)):
+            cmd = os.path.basename(tk[0])
+            shown = ('%s, in `%s`' % (seg[:120], via)) if via else seg[:120]
+            if added and cmd in ADDED_REFUSED + SCRIPT_SHELLS and (cmd != 'git' or 'push' in tk):
+                return 2, ('Refused by the session-alignment hook (sm-hook-prefix-gap): `%s` runs `%s` with arguments added when it runs (xargs, find -exec), '
+                           'so what it pushes, writes or runs cannot be checked. Next: name the arguments in the command itself, or loop over them '
+                           '(for x in …; do …; done); owner this session, now.' % (shown, ' '.join(tk)[:80]))
+            sub = shell_string(tk)
+            if sub is not None and not (n == 0 and split_reads(seg)):
+                code, msg = check(sub, c, rp, where, env, rel, depth, via or seg[:60])   # `timeout 5 bash -c "…"`, `bash -ec "…"`
                 if code:
                     return code, msg
-                continue
-            if feed and feed[0] == 'file':
-                script = feed[1]
-            elif piped:
-                return 2, ('Refused by the session-alignment hook (sm-hook-heredoc-gap): `%s` runs commands piped into a shell%s, which can\'t be read before they run, '
-                           'so their pushes, GitHub API writes and live-site writes cannot be checked. Next: write them to a file and run `bash <file>`, '
-                           'or use `bash <<\'E\'` with the commands in the command itself; owner this session, now.' % (seg[:120], (' in `%s`' % via) if via else ''))
+            if cmd == 'cd' and len(tk) == 2 and '$' not in tk[1]:   # where a later script path is read from
+                d = os.path.expanduser(tk[1])
+                where = d if os.path.isabs(d) else os.path.join(where, d)
+            why = release_problem(tk, c, where)
+            if why:
+                return 2, ('Refused by the session-alignment hook (#2383): %s, in `%s`. Next: commit releases/handover/<stem>.zip and <stem>.json '
+                           '({"ticket", "note": "… built on Sync: <time>", "session"}) on a claude/ branch and open its PR; record each gate with '
+                           'support_move.py record decision --ticket <support id> --gate … --verdict go; release-send.yml sends and merges it; owner this session, now.' % (why, shown))
+            if rp['tools'] is not None and cmd not in rp['tools'] and not wrapper:
+                return 2, ('Refused by the session-alignment hook (#2276 move 20507): `%s` is not one of the %s role\'s tools (%s)%s. Next: do it through the role that owns it, or '
+                           'escalate to %s; owner this session, now.' % (cmd, rp['role'], ', '.join(rp['tools']), (', in `%s`' % via) if via else '', rp['escalation']))
+            if cmd == 'git' and 'push' in tk:
+                why = push_problem(tk, where, c)
+                if why:
+                    nxt = 'push a claude/<topic> branch and open a PR (R2): gh api -X POST repos/degraffics/traversence/pulls; %s, a ticket move through queue.py' % rel
+                else:
+                    at, sends = push_sources(tk, where)
+                    pf = handover_preflight(at, c, sends)
+                    if pf:
+                        return 2, ('Refused by the session-alignment hook (#2522): release-send would refuse this handover: %s. Next: fix it on the branch '
+                                   '(python3 tools/page-audit/release_send.py preflight says the same), then push again; owner this session, now.' % pf)
+            elif cmd == 'gh':
+                why = gh_problem(tk, c)
+                nxt = 'change files on a claude/<topic> branch and open a PR (R2); %s, a ticket move through queue.py' % rel
             else:
-                continue   # a heredoc (its body is checked as commands) or no input
-        if script is None:
-            script, why = direct_script(tk, where, env)
-            if script and why:
-                return 2, ('Refused by the session-alignment hook (sm-hook-heredoc-gap): `%s` runs %s by its path, and %s, so what it runs cannot be checked. '
-                           'Next: give a path that exists and can be read, or run its commands directly; owner this session, now.' % (seg[:120], script, why))
-        if script is None:
-            continue
-        here = '%s (run by `%s`)' % (script, via) if via else script
-        if depth > SCRIPT_DEPTH:
-            return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s more than %d levels deep, which is not checked. '
-                       'Next: run the inner script directly, or put its commands in the command itself; owner this session, now.' % (seg[:120], here, SCRIPT_DEPTH + 1))
-        text, why = read_script(script, where, env)
-        if text is None:
-            return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s, and %s, so its pushes, GitHub API writes and '
-                       'live-site writes cannot be checked. Next: give a script path that exists and can be read (absolute, or relative to the folder the command runs in), '
-                       'or run its commands directly; owner this session, now.' % (seg[:120], here, why))
-        code, msg = check(text, c, rp, where, env, rel, depth + 1, here)
-        if code:
-            return code, msg
+                why = site_problem(tk, c)
+                nxt = ('hand a change over as a release (releases/handover/ on a claude/ PR)' if c.get('release_send_only') else 'send a change as a release with send.py') + ', move a ticket with queue.py or support_move.py, read the live site with live-read.yml'
+            if why:
+                return 2, ('Refused by the session-alignment hook (#2276 move 20505): %s, in `%s`. Work reaches main and the live site only through the gated tools '
+                           '(%s, queue.py, support_move.py) and a claude/ branch\'s PR. Next: %s; owner this session, now.' % (
+                               why, shown, 'the release handover' if c.get('release_send_only') else 'send.py', nxt))
+            script = script_of(tk)
+            if script is None and reads_stdin(tk):
+                feed = stdin_feed(seg)
+                if feed and feed[0] == 'text':
+                    code, msg = check(feed[1], c, rp, where, env, rel, depth + 1, '<<< in %s' % (via or seg[:60]))
+                    if code:
+                        return code, msg
+                    continue
+                if feed and feed[0] == 'file':
+                    script = feed[1]
+                elif piped:
+                    return 2, ('Refused by the session-alignment hook (sm-hook-heredoc-gap): `%s` runs commands piped into a shell%s, which can\'t be read before they run, '
+                               'so their pushes, GitHub API writes and live-site writes cannot be checked. Next: write them to a file and run `bash <file>`, '
+                               'or use `bash <<\'E\'` with the commands in the command itself; owner this session, now.' % (seg[:120], (' in `%s`' % via) if via else ''))
+                else:
+                    continue   # a heredoc (its body is checked as commands) or no input
+            if script is None:
+                script, why = direct_script(tk, where, env)
+                if script and why:
+                    return 2, ('Refused by the session-alignment hook (sm-hook-heredoc-gap): `%s` runs %s by its path, and %s, so what it runs cannot be checked. '
+                               'Next: give a path that exists and can be read, or run its commands directly; owner this session, now.' % (seg[:120], script, why))
+            if script is None:
+                continue
+            here = '%s (run by `%s`)' % (script, via) if via else script
+            if depth > SCRIPT_DEPTH:
+                return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s more than %d levels deep, which is not checked. '
+                           'Next: run the inner script directly, or put its commands in the command itself; owner this session, now.' % (seg[:120], here, SCRIPT_DEPTH + 1))
+            text, why = read_script(script, where, env)
+            if text is None:
+                return 2, ('Refused by the session-alignment hook (sm-hook-script-gap): `%s` runs the script %s, and %s, so its pushes, GitHub API writes and '
+                           'live-site writes cannot be checked. Next: give a script path that exists and can be read (absolute, or relative to the folder the command runs in), '
+                           'or run its commands directly; owner this session, now.' % (seg[:120], here, why))
+            code, msg = check(text, c, rp, where, env, rel, depth + 1, here)
+            if code:
+                return code, msg
     return 0, ''
 
 
