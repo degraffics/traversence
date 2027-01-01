@@ -62864,6 +62864,28 @@
     }
    ],
    "session": "st-3539-270101202454"
+  },
+  {
+   "n": 4664,
+   "task": 3532,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Tasks #2568 and #3320 were both action 'build', which SupportRun::sendBuildJob (SupportRun.php:323) always sends to the site's Batch release job; that job is given only site files (app/, website/, trvgo/), so tools/batch/release_job.py can never be given to it: same CANNOT three times. Sessions are reached by SESSION_ACTIONS other than build (action 'task', SupportRun.php:324). release_job.py line 40 still has --files nargs='*' default=[] and test_release_job_files.py does not exist. Ruled under 0184 \u00a78 (machinery fixes by a session are the one expedited bypass); machinery ticket TRV-20270101-00128 already exists for the same fault.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The release_job.py empty-files fix is machinery and is built by a session, as action task (never build: build always goes to the site release job, which cannot be given tools/batch). Scope: --files refuses an empty list (parser error), job() raises on empty files, tools/batch/test_release_job_files.py fails on old code, existing tools/batch/test_batch_*.py pass, and SupportRun::toBuildJob/sendBuildJob routes a build task whose named files are empty or outside app/website/trvgo to a session instead of the job. Then task #2569 re-runs #1652 with GaugeTasks.php, SupportRun.php and SupportQueue.php.",
+     "cite": "decisions/0184 \u00a78 note 2026-12-25 (machinery fixes expedited); app/lib/SupportRun.php:323-324"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (action task, not the site release job): in tools/batch/release_job.py make --files refuse an empty list and job() raise on empty files; add tools/batch/test_release_job_files.py (fails on old code); run it and tools/batch/test_batch_*.py; make SupportRun sendBuildJob hand a build whose files are empty or outside app/website/trvgo to a session. Record on machinery ticket TRV-20270101-00128.",
+     "action": "task",
+     "agent": "Senior Developer"
+    }
+   ],
+   "session": "st-3532-270101202352"
   }
  ]
 }
