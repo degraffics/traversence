@@ -1,0 +1,28 @@
+{
+ "id": "20270101T171240Z-e82286",
+ "session": "session_01CXLi5hKbDawwqhDbk9YPzr",
+ "at": "2027-01-01T17:12:40Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "573",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "4c9408c92f422362036ac54d6a43f66f4dc03bb9",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5hKbDawwqhDbk9YPzr",
+  "--note",
+  "GO. Turn order by run id is acyclic (waits only on smaller ids); cancelled/failed/skipped earlier runs read as completed and release the turn; turn wait bounded 900 s, throttle back-off bounded (3 tries, 1080 s) then one numbers-only CHECK FAIL line; API error fails open to the back-off. Browser state in runner.temp, never in live-read/ sealed upload; GITHUB_TOKEN only in the sign-in step. Permission delta: actions: read only (read-only, public-repo run data; accepted). By-hand reads stay parallel (concurrency group unchanged, move 3533 kept). Tests: test_live_read_concurrency 14 passed, liveread-words 6, site-share 6; node --check ok. Non-blocking: job timeout 40 min < worst case turn+throttle+read (~48 min) could end a run by timeout instead of the CHECK FAIL line; sign-in ::error:: echoes up to 160 chars of the login page alert (pre-existing)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hKbDawwqhDbk9YPzr"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hKbDawwqhDbk9YPzr)"
+}
