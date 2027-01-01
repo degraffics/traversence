@@ -25,11 +25,12 @@ Not done, and offered as "Suggest a change to 0184 §5's note (move 21006)": a W
 - A handover PR can't touch decisions/. A decision note for a release goes in a separate docs PR (release_send.py reviewed).
 
 ## Rework after the gates' No-gos (moves 1706, 1717)
-Builder: the CTO role, session_01CXLi5k2mmMREVb19shekwF (start move 1738), on mirror b163f90 (fetched again before zipping, unchanged). New zip sha256 5359bf03508eb80b250db85a89217cc7321ba16eba51c0fd3ad968db6493683d.
+Builder: the CTO role, session_01CXLi5k2mmMREVb19shekwF (start move 1738), on mirror b163f90, rebuilt on aacfe3a (Sync 2027-01-01 00:02 UTC; the zipped files byte-equal). New zip sha256 346ea300c892788d423e1fb9ddb21b6b7cd3db7f2df45ff7109411595f7da3b8.
 In the shape release 2's rule 4 was built in (`handoffs/407-sq-settle-407b.patch`), copied in place:
 - **Sweep (1706):** `SupportSettle::candidates` reads only tickets a rule can reach (channel System, or a staff Question from System, Agent or Audit), newest first, past a kept cursor that wraps (`cursor($pdo, 'settle')`, one row in `support_settle_backup`, made by code and safe twice). Work-queue imports are never read.
 - **Atomic moves (1717):** each move is one transaction: the ticket's tasks locked and re-read (`stillFree`, `SELECT … FOR UPDATE`, none Running), the move, and its Undo line (`undoLineIn`, a failed insert throws and rolls the move back). Merges go through `SupportQueue::merge`'s new `$within` callback (run before its commit; false rolls it back); closes run `apply` inside the settle's own transaction, then `after()`. `one()` skips when called inside a caller's transaction (the clock catches up). The old post-commit `undoLine` is gone.
-- **Claims (1717):** every zipped file is claimed under this session (SupportQueue.php::TRANSITIONS, EVENT_WORDS, REASON_REQUIRED, tick, apply, merge --change; CODE_ONLY --add; SupportRun.php::startTask, undo --change; settled --add; SupportSettle.php and the FAQ --add); the handover json names this session.
+- **staging-tables.php:** support_settle_backup named in OWN (each site's own, never carried; the zip check's R14).
+- **Claims (1717):** every zipped file (staging-tables.php::OWN --add too) is claimed under this session (SupportQueue.php::TRANSITIONS, EVENT_WORDS, REASON_REQUIRED, tick, apply, merge --change; CODE_ONLY --add; SupportRun.php::startTask, undo --change; settled --add; SupportSettle.php and the FAQ --add); the handover json names this session.
 - **Tests:** settle_by_code.php 44/44 (new: a task Running mid-settle stops the merge and the close; a failed Undo line rolls both back; LIMIT+5 newer alerts that stay ahead of an older duplicate, which merges on the next run, and the read wraps). On release 1's zip it fails 7 of 40.
 
 ## What the system learned (the rework)
