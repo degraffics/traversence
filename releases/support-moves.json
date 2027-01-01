@@ -37392,6 +37392,21 @@
    "verdict": "go",
    "sha": "36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6",
    "at": "2027-01-01T07:54:30Z"
+  },
+  {
+   "n": 2823,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go on nations-guard-489 r2c (PR #3135 head 21f763b7; zip sha256 36dff46a matches). This replaces 2768 on 398aba4c. Diff against 398aba4c: Nations.php, SearchIndex.php (one comment) and the migration (five columns in its CREATE), plus release.json; php -l is clean. My 2768 rollback point is answered. undoSource, the release's rollback, marks each row undone_by 'rollback' with its ticket and never exempts it: undone() counts only a confirmed undo. So search still applies the pin rule, and the next machine write holds the point again; ON DUPLICATE clears undone_at only where confirmed_by is empty. The rollback refuses without a ticket and a role in UNDO_ROLES. From a page it takes Access::can('data.nations'); from the command line it takes the Guard's recorded Go move, kept on each row. A confirmed undo (undoHold) needs a ticket, a reason in UNDO_WHY (off-land or nation-opens, 0066's authorization line), the Editor who confirmed it and the public source. Only that shows a raw point on the land (R33). Nothing is deleted. Send-time check: no earlier zip of this release reached staging or live (no delivery record on main), so CREATE TABLE IF NOT EXISTS builds the full table. If any copy of r2 or r2b's table exists on a site, the five new columns need an information_schema-guarded ALTER (R34), because undone() tolerates their absence but undoHold's write doesn't. Still open from 2689, not blocking: (3) cache the rings in Nations::at; the TrustScore\u2192CrawlerIngest write path once #455 frees it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+   "links": [],
+   "evidence": "Gate tier4: Go on nations-guard-489 r2c (PR #3135 head 21f763b7; zip sha256 36dff46a matches). This replaces 2768 on 398aba4c. Diff against 398aba4c: Nations.php, SearchIndex.php (one comment) and the migration (five columns in its CREATE), plus release.json; php -l is clean. My 2768 rollback point is answered. undoSource, the release's rollback, marks each row undone_by 'rollback' with its ticket and never exempts it: undone() counts only a confirmed undo. So search still applies the pin rule, and the next machine write holds the point again; ON DUPLICATE clears undone_at only where confirmed_by is empty. The rollback refuses without a ticket and a role in UNDO_ROLES. From a page it takes Access::can('data.nations'); from the command line it takes the Guard's recorded Go move, kept on each row. A confirmed undo (undoHold) needs a ticket, a reason in UNDO_WHY (off-land or nation-opens, 0066's authorization line), the Editor who confirmed it and the public source. Only that shows a raw point on the land (R33). Nothing is deleted. Send-time check: no earlier zip of this release reached staging or live (no delivery record on main), so CREATE TABLE IF NOT EXISTS builds the full table. If any copy of r2 or r2b's table exists on a site, the five new columns need an information_schema-guarded ALTER (R34), because undone() tolerates their absence but undoHold's write doesn't. Still open from 2689, not blocking: (3) cache the rings in Nations::at; the TrustScore\u2192CrawlerIngest write path once #455 frees it.",
+   "ticket": 489,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "36dff46a91949689ca536284316c7f19a56b8913a0d8b6b77a45a25e2b340cd6",
+   "at": "2027-01-01T07:54:38Z"
   }
  ]
 }
