@@ -61532,6 +61532,16 @@
     }
    ],
    "session": "st-3486-270101195032"
+  },
+  {
+   "n": 4574,
+   "task": 2916,
+   "ticket": 576,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert: ticket TRV-20261226-00089 task #2795's release job answered 'CANNOT: the plans record that this ticket's Done-when already landed in main (PR #3034)', so it was not a build fault. tools/batch/release_job.py's SYSTEM prompt says to answer only CANNOT when it can't build; the job was re-sent once and refused again. Checked the named work is in main: tools/page-audit/support_gates.py, release_send.py, queue.py support_only() (line 700), support_move.py --gate all exist, and tools/workflow-tests/test_support_only_gates.py ran 14 tests OK. Cause: a build job was queued for work already done, so CANNOT is the right answer and release_job/ReleaseJob/Batch lane are not broken. Next: the owner of TRV-20261226-00089 should confirm task #2795's Done-when against PR #3034 and close it as already done (not re-run it); this alert needs no code fix.",
+   "actions": [],
+   "session": "st-2916-270101195146"
   }
  ]
 }
