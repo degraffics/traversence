@@ -1,0 +1,39 @@
+{
+    "id": 974,
+    "title": "Release A2: a support move that isn't applied is told on its own ticket, never a new one (Undo of merge sticks)",
+    "why": "Support #644 (key sm-queue-six-tickets), Release A of the CTO ruling (moves 4747, 4750), expedited machinery fix (0184 §8; Jason 2027-01-01 20:58 UTC, move 4735: \"You need to get the queue functional!\"). SupportRun::alertMove raised a ControlAlarm AND opened a 'system' intake ticket ('A support move was not applied', intake_key system:support-move-<md5>) for every refused move. Those Alert tickets took run places; their own moves could fail and open more, so all 80 task starts 19:03-20:03 UTC went to Alert tickets. Now: (1) a refused move is one line on its OWN ticket's thread, once per move, with its named owner's question (Project Manager: record the result again with a new move, or withdraw the task; 0184 §5, R26); (2) it never opens a ticket, so a failing move on an Alert ticket cannot cascade; the no-ticket path (SupportIntake::noGo) is unchanged; (3) the ControlAlarm stays for the session manager, the same call, raised only when no 'support:move:' alarm is open for that ticket (one per source ticket); (4) data fix: SupportRun::foldAlertTickets, run after each ping's moves, merges each open system:support-move-* ticket into the ticket its detail names (through a chain of them to the real one), by SupportQueue::merge only: never a delete, each undone by Undo of merge (SupportQueue::unmerge). The ticket-held place (support_tickets.run_place) is Release B, untouched. FAQ 180-work-queue/0188. A2 (CTO No-go move 4812, design changes move 4811, Release & QA's note move 4813): the fold skips a ticket whose thread has 'Merge undone:' (SupportQueue::unmerge), so Undo of merge sticks on the next ping; it reads the Alert tickets 200 at a time by id and follows a chain past that window; the merge note and FAQ 0188 cite #644.",
+    "proposals": "",
+    "zip": "sm-queue-six-a2-644.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/ui/faq/180-work-queue/0188-support-move-not-applied-own-ticket.md": {
+            "sha": "d02fd3d945adf01fc2d8929b1815bb89ed7db4d7db4a4865497aa13d3f32086a",
+            "size": 1078,
+            "live_was": null
+        },
+        "app/lib/SupportRun.php": {
+            "sha": "e2b7ec270c9774aba641b34dc062e6d9ad4fb0d4c24356fe5adaa9dc39581883",
+            "size": 349398,
+            "live_was": "074f5d185d270e86d411f13bca4593aa3a23a762317df66648d93ea3e6be5498"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T21:56:11+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-queue-six-a2-644.zip: 2 files."
+        }
+    ]
+}
