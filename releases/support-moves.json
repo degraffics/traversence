@@ -59470,6 +59470,28 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4438,
+   "task": 3388,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread: fix scope unchanged (require_once SupportQueue.php in GaugeTasks::supportClosed; guarded load in SupportRun::onWork/wakeFollowers; new tools/support-tests/test_gauge_closed_loads_queue.php, which does not exist yet). Build jobs #1652/#2056/#2589/#2928 failed 8 times on the same cause (whole files over job size limit). The 15:07 ruling sent it to a session as an expedited machinery fix under TRV-20270101-00166, but no task exists for that session, so it re-escalated after 240 min. Tier II, decided here: add the explicit session task; no more build-job reruns.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier II, decided by the Project Manager: the escalation answer stands and is now made a task. The fix goes to a session as an expedited machinery fix (0184 \u00a78), not the build job, which has failed on the whole-file size limit every time. The session reads app/lib/GaugeTasks.php, SupportRun.php and SupportQueue.php, adds the loads and tools/support-tests/test_gauge_closed_loads_queue.php, and ships by send.py with the zip check. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0; machinery ticket TRV-20270101-00166"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (no build job; files exceed its size limit): in app/lib/GaugeTasks.php supportClosed require_once SupportQueue.php before SupportRun; in app/lib/SupportRun.php add a class_exists-guarded load at the top of onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php (static order check, plus a run with only GaugeTasks loaded closing a Work ticket: no Class SupportQueue not found, no support-closed-wake ticket); run it, ship through send.py, confirm live and byte-checked. Record on machinery ticket TRV-20270101-00166.",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3388-270101191507"
   }
  ]
 }
