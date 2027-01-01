@@ -49113,6 +49113,22 @@
    "evidence": "14:54 UTC queue: Incoming 5 (12 at ~13:47), Diagnosing 326 (323)",
    "ticket": 407,
    "at": "2027-01-01T14:53:42Z"
+  },
+  {
+   "n": 3675,
+   "task": 2932,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2928 failed twice with the same No-go: the build job was not given the current text of app/lib/GaugeTasks.php and app/lib/SupportRun.php, and both files are over the job's size limit. A third unchanged run would fail the same way. Machinery ticket TRV-20270101-00166 is already open for the build-job failure. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2928 failed twice on the same cause: the whole-file inputs exceed the build job size limit. A rerun would fail again. The machinery ticket TRV-20270101-00166 covers the build-job failure."
+    }
+   ],
+   "session": "st-2932-270101145127"
   }
  ]
 }
