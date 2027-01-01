@@ -28200,6 +28200,31 @@
     }
    ],
    "session": "st-1763-270101030315"
+  },
+  {
+   "n": 2123,
+   "task": 1764,
+   "ticket": 351,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #1416 stopped on a fuzzy duplicate hit (00029-00033). Task #1417 read the source (PlaceCleanup.php:942-950): the alert id names this exact pair (place_guides town:93 kept, town:165 folded), so the hits are other pairs from the same run. Code correctly left town:165's words untouched per decisions/0164 (never edit a person's words). The merge is done, nothing waits, and Undo of run 1 restores both towns. Tier III: decided here.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1416,
+     "reason": "Its duplicate hit was a fuzzy title match on other pairs; #1417 showed this id is its own pair. ADR check already says: set by 0164."
+    },
+    {
+     "type": "ruling",
+     "text": "Keep both guides as they are. Code never merges or edits a person's words; comparing town:93 and town:165 and keeping what is worth keeping is a by-hand editorial review, not a build. Not a duplicate of 00029-00033 (other pairs).",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier III, CEO): the duplicate-check hit is a false match, so task #1416 is withdrawn. No code change: both guides stay as the merge left them (0164). The by-hand comparison is an editorial review on the guides page https://traversence.com/admin/explore/place_guides ; nothing waits on it."
+    }
+   ],
+   "session": "st-1764-270101030317"
   }
  ]
 }
