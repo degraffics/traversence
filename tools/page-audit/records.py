@@ -46,7 +46,8 @@ _Q_VALUE = {'--replaces', '--type', '--words', '--ref', '--gauge', '--goal', '--
 _Q_CMDS = ('new', 'take', 'release', 'stage', 'free', 'due', 'adr', 'withdraw', 'lane', 'record', 'ask', 'design', 'goal', 'done-when', 'brief',
            'hold', 'unhold', 'plan', 'priority', 'expedite', 'review', 'unreview', 'consolidate', 'unconsolidate', 'unretire', 'apply-review',
            'undo-review', 'clean', 'correct', 'pm', 'open-work')
-# not `switch` (it writes releases/proving-set.json, off LANDS) nor `batch` (it reads a file on the runner: R&Q, move 3287)
+# not `batch` (it reads a file on the runner: R&Q, move 3287). `switch` is folded (sm-queue-switch-fold, move 3423) only as
+# `switch 1126 front-off|front-on` (WORDS): the two acts left since the proving set's retirement (#2035), each one queue move and no other file.
 SCHEMA = {
     'tools/page-audit/support_move.py': {
         'record': (_SM_RECORD, set(), 1),
@@ -57,7 +58,7 @@ SCHEMA = {
         'started': ({'--ticket', '--call', '--run'}, set(), 1),
         'cannot': ({'--ticket', '--why', '--session'}, {'--push'}, 1),
     },
-    'tools/page-audit/queue.py': {c: (_Q_VALUE, {'--take'}, 3) for c in _Q_CMDS},
+    'tools/page-audit/queue.py': dict({c: (_Q_VALUE, {'--take'}, 3) for c in _Q_CMDS}, switch=({'--as'}, set(), 2)),
     # checkout.py claim --mirror: the session's path is never read; the fold reads its own read-only checkout of the live mirror
     # (records_fold.argv_here), the copy the session's mirror stands for, so the path an argument names is never the runner's
     'tools/page-audit/checkout.py': {
@@ -67,6 +68,8 @@ SCHEMA = {
         'expire': ({'--session'}, set(), 0),
     },
 }
+# The words a command may take after it, one set per place ({(tool, command): (words at 1, words at 2, …)}); a command not here takes any.
+WORDS = {('tools/page-audit/queue.py', 'switch'): ({'1126', '#1126'}, {'front-off', 'front-on'})}
 MIRROR_FLAG = '--mirror'   # its path is the session's; the fold puts its own checkout of the live mirror there (FOLD_MIRROR)
 
 
@@ -107,8 +110,13 @@ def schema_problem(tool, argv):
             continue
         if w.startswith('-') and len(w) > 1:
             return 'the short flag %s is not one the fold takes' % w[:10]
+        allowed = WORDS.get((tool, cmd))
+        if allowed is not None and (pos >= len(allowed) or w not in allowed[pos]):
+            return 'the word %r is not one the fold takes for %s %s' % (w[:40], os.path.basename(tool), cmd)
         pos += 1
         i += 1
+    if (tool, cmd) in WORDS and pos != len(WORDS[(tool, cmd)]):
+        return '%s %s takes exactly %d words after it' % (os.path.basename(tool), cmd, len(WORDS[(tool, cmd)]))
     if pos > most:
         return '%s %s takes at most %d words after it' % (os.path.basename(tool), cmd, most)
     return ''
