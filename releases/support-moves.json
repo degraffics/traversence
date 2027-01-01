@@ -31593,6 +31593,23 @@
    "run": "53092493882",
    "evidence": "Actions run 53092493882 started (call st-2070-270101050811)",
    "session": "st-2070-270101050811"
+  },
+  {
+   "n": 2388,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Build gate No-go for ba-screen-fold (zip 9fb5e07f verified = PR #3124 head fdfae74a), on live mirror 9fdb91c (Sync 04:27). The code holds. BeforeAfter: verdict() reads screens_sealed, clamped; advance() keeps the fold at after-done; foldOf() keeps only the verdict, counts, the run's github.com/degraffics/traversence/actions/runs/N address and sign-in keys. foldSignins() lets through only keys matching ^[a-z0-9-]{1,40}$, at most 6, so never a login or an email. screenHeld() checks the site's own copy. ba-screens.php draws a screen only where its bytes are held, else one counts line with the run's link, never an empty box. sections.php passes the fold. Callers: tv_ba_screens has one other caller, tv_ba_screens_for_zip in the same file, updated; the new argument is optional. No screenshot bytes: the zip holds 4 PHP and FAQ text files, with no PNG or JPEG signature. The PR's only images are handoffs/390-ba-fold/fold-1280.png and fold-390.png, rig renders of the counts line for fixture releases #9 to #11 (I looked at both), not screens of a live page. The only key they show is 'ops-staff'. tools/design-gate-tests/screens.php with MariaDB (DB_USERNAME root): 26 passed, 0 failed with one argument on the laid-over app and with two arguments (live sync-app and the zip); on live it throws at line 62. Lint clean, nothing past PHP 8.0; map_check Go. BLOCK, the claims: the zip check as the handover's session (session_01CXLi5iJMq7tCZdrRXf4S4s), with main's claims, refuses. (1) app/admin/ba-screens.php: 'changes (top), tv_ba_screens, tv_ba_screens_for_zip with no change claim'. The claim names the two functions, but the top-level change (the docblock) isn't covered. (2) The FAQ 0880 file already exists, so it's a change, and its claim is an add. Fix, with no rebuild if the zip is unchanged: checkout.py claim app/admin/ba-screens.php:: --change and app/ui/faq/030-the-directory-get-local/0880-i-m-on-the-traversence-team-what-is-the-before-and-after-che.md:: --change, under that session. Then re-ask this gate on the same sha.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3124"
+   ],
+   "evidence": "Gate build: No-go. Build gate No-go for ba-screen-fold (zip 9fb5e07f verified = PR #3124 head fdfae74a), on live mirror 9fdb91c (Sync 04:27). The code holds. BeforeAfter: verdict() reads screens_sealed, clamped; advance() keeps the fold at after-done; foldOf() keeps only the verdict, counts, the run's github.com/degraffics/traversence/actions/runs/N address and sign-in keys. foldSignins() lets through only keys matching ^[a-z0-9-]{1,40}$, at most 6, so never a login or an email. screenHeld() checks the site's own copy. ba-screens.php draws a screen only where its bytes are held, else one counts line with the run's link, never an empty box. sections.php passes the fold. Callers: tv_ba_screens has one other caller, tv_ba_screens_for_zip in the same file, updated; the new argument is optional. No screenshot bytes: the zip holds 4 PHP and FAQ text files, with no PNG or JPEG signature. The PR's only images are handoffs/390-ba-fold/fold-1280.png and fold-390.png, rig renders of the counts line for fixture releases #9 to #11 (I looked at both), not screens of a live page. The only key they show is 'ops-staff'. tools/design-gate-tests/screens.php with MariaDB (DB_USERNAME root): 26 passed, 0 failed with one argument on the laid-over app and with two arguments (live sync-app and the zip); on live it throws at line 62. Lint clean, nothing past PHP 8.0; map_check Go. BLOCK, the claims: the zip check as the handover's session (session_01CXLi5iJMq7tCZdrRXf4S4s), with main's claims, refuses. (1) app/admin/ba-screens.php: 'changes (top), tv_ba_screens, tv_ba_screens_for_zip with no change claim'. The claim names the two functions, but the top-level change (the docblock) isn't covered. (2) The FAQ 0880 file already exists, so it's a change, and its claim is an add. Fix, with no rebuild if the zip is unchanged: checkout.py claim app/admin/ba-screens.php:: --change and app/ui/faq/030-the-directory-get-local/0880-i-m-on-the-traversence-team-what-is-the-before-and-after-che.md:: --chan",
+   "ticket": 390,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "9fb5e07f8e2fd4c221c7dee898bdc7a7af99701350916f5a6821d60f91087d10",
+   "at": "2027-01-01T05:11:18Z"
   }
  ]
 }
