@@ -62,6 +62,27 @@ class Gates(unittest.TestCase):
         self.assertIn('recorded no start on #2379', rs.builder_problem([start], 2379, PM))
         self.assertIn('recorded no start', rs.builder_problem([dict(start, id=1)], 2379, B))
 
+    def test_a_start_under_a_cse_id_is_the_same_session(self):   # sm-sess-of-cse (move 2881)
+        cse = lambda s: s.replace('session_', 'cse_')
+        start = {'n': 20900, 'session': cse(B), 'id': 2379, 'record': {'kind': 'start', 'body': 'x'}}
+        self.assertEqual(rs.sess_of(start), B)
+        self.assertEqual(rs.ident(start), B)
+        self.assertEqual(rs.builder_problem([start], 2379, B), '')
+        self.assertEqual(rs.builder_problem([dict(start, session='Session (%s)' % cse(B))], 2379, B), '')
+        self.assertEqual(rs.builder_problem([dict(start, session='Session (%s)' % B)], 2379, cse(B)), '')
+        # a different session's id still never matches, in either form
+        self.assertIn('recorded no start on #2379', rs.builder_problem([start], 2379, PM))
+        self.assertIn('recorded no start on #2379', rs.builder_problem([dict(start, session=cse(PM))], 2379, B))
+        self.assertIn('recorded no start on #2379', rs.builder_problem([dict(start, session=B + 'x')], 2379, B))
+        self.assertEqual(rs.sess_of({'session': 'cse_short'}), '')
+        self.assertEqual(rs.ident({'session': 'Project Manager (pm-run 1234567)'}), 'pm-run 1234567')
+
+    def test_a_gate_under_the_builders_cse_id_is_still_the_builders(self):   # sm-sess-of-cse: no check weakened
+        moves = [dict(m, session=m['session'].replace(QA, B.replace('session_', 'cse_'))) for m in r2379()]
+        ok, missing = rs.gates(moves, 2379, B, Z, risky=True)
+        self.assertEqual(ok, rs.gates([dict(m, session=m['session'].replace(QA, B)) for m in r2379()], 2379, B, Z, risky=True)[0])
+        self.assertFalse(ok, missing)
+
     def test_a_build_go_on_an_earlier_zip_does_not_approve_this_one(self):
         ok, missing = rs.gates(r2379(), 2379, B, Z_OLD, risky=False)
         self.assertFalse(ok); self.assertTrue(any(x.startswith("build: no build record on this zip's sha (%s) yet" % Z_OLD[:12]) for x in missing), missing)
