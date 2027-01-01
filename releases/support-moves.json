@@ -41808,6 +41808,23 @@
     }
    ],
    "session": "st-2426-270101092806"
+  },
+  {
+   "n": 3145,
+   "task": 2623,
+   "ticket": 429,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed, no code change, no files or tests. Cause (task #1733/#2424): the batch lane worked; the release job for task #1722 was given only manifests.php, so the model answered CANNOT (insufficient sources) twice; release_job.py's own SYSTEM prompt tells it to do that. Done-when (already set, cite task #1733 result) stands: no release job is re-run for #1722; TRV-20261226-00089 is confirmed closed; this alert is closed as nothing needed. Steps: (1) confirm TRV-20261226-00089 is Closed or close it on its own ticket as the crawler's Open-hubs fix needs a fresh, fuller-sourced ticket if still wanted; (2) close this alert as nothing needed. Tests: none apply; proof is the thread's #1733 result and #2424 cause found.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Confirm TRV-20261226-00089 is closed and close this alert as nothing needed",
+     "action": "verify",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-2623-270101092739"
   }
  ]
 }
