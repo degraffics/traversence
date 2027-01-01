@@ -33716,6 +33716,23 @@
     }
    ],
    "session": "st-1802-270101060904"
+  },
+  {
+   "n": 2552,
+   "task": 2152,
+   "ticket": 187,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP: FAIL 'mirrored + migration marked live', FAIL 'all three live:true' (warning: require_once .../tools/release-gate-tests/DocsRepo.php missing, from eval'd ReleaseWatch::markDelivery). Cause: the test's strip list (line 14) removes the Database.php and Releases.php requires but not ReleaseWatch's require_once of DocsRepo.php; the test defines its own DocsRepo stub after the eval. Site code (ReleaseWatch.php) needs no change. PLAN: a code fix, test only. File tools/release-gate-tests/test_markdelivery_migration.php, line 14: add \"require_once __DIR__ . '/DocsRepo.php';\" to the str_replace strip array. Proof: rerun the same test, expect every line ok and exit 0 (it must still fail if markDelivery stops skipping app/migrations or requiring matched>=1). Not a Batch job fix: release_job.py's CANNOT path worked as designed; the job lacked this test file. Build it in a session as one small release (scope: the test file; ticket 187), not a re-request. Duplicates -00106/108/129/131/133 to be merged from Related tickets.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix test_markdelivery_migration.php line 14: add the DocsRepo.php require_once to the strip list; run the test (all ok); send as a one-file release for ticket 187",
+     "action": "build",
+     "agent": "Release Builder"
+    }
+   ],
+   "session": "st-2152-270101060828"
   }
  ]
 }
