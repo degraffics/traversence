@@ -34710,6 +34710,16 @@
     }
    ],
    "session": "st-1875-270101063122"
+  },
+  {
+   "n": 2623,
+   "task": 2235,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Could not re-run task #874: the batch lane needs BATCH_API_KEY, which is not set in this job (tools/batch/release_job.py is the only path; I did not hand-edit the test to bypass it, R0). Checked the current state: php tools/release-gate-tests/test_markdelivery_migration.php \"$SITE_APP\" gives FAIL 'mirrored + migration marked live', FAIL 'all three live:true', FAIL 'no migration still marked' (ok on the other two). Cause: line 12's str_replace strip list only removes the Database.php and Releases.php requires; ReleaseWatch.php:379 does require_once __DIR__.'/DocsRepo.php', which resolves to tools/release-gate-tests/DocsRepo.php (missing). So the change #874 asked for (a third entry \"require_once __DIR__ . '/DocsRepo.php';\" on line 12) is still needed and the Done-when is not yet met. Next: re-run #874 from a session/site with the batch key, or give this task the key.",
+   "actions": [],
+   "session": "st-2235-270101063643"
   }
  ]
 }
