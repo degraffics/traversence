@@ -68228,6 +68228,28 @@
    "run": "53218446381",
    "evidence": "Actions run 53218446381 started (call st-3728-270101234709)",
    "session": "st-3728-270101234709"
+  },
+  {
+   "n": 5029,
+   "task": 3716,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and #3641's nogo (support-moves.json n4999): the fix was built and tested in that session (build_job_part.php 8 PASS, no_dead_ends 152/0 failed, test_batch_records clean) but never released: send.py refused the first try (scope, no 'built on Sync' time) and the second used a Sync time not read from the mirror, which the auto-mode check blocked. Its edit lived only in that session's working copy; neither SupportRun.php changes nor build_job_part.php exist on main or in site/ (grep buildFiles/filePart: none; the test file is absent). So the build must be redone, not merely released. Decided at Tier IV, nothing goes to Jason; the block was correct and is not routed around.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (Tier IV, not sent to Jason): the #3641 edit was never committed, so a fresh machinery session redoes it on the live mirror. Steps: read the real Sync time from degraffics/traverse-3way-sync main (never supply one not read there); edit app/lib/SupportRun.php so sendBuildJob carries an over-cap file in part via buildFiles (FILES_CAP 150000, whole lines up to the room left, PART marker with bytes given of total, under 2000 bytes of room named as not given); add tools/support-step5-tests/build_job_part.php; leave release-job-system.txt and release_job.py SYSTEM equal; run build_job_part.php, no_dead_ends.php, test_batch_records.py and cite PASS lines; release via send.py with release.json ticket 508 and scope SupportRun.php + build_job_part.php, following send.py refusals at the cause. Then re-run task #2283; the same release unblocks TRV-20261226-00051, TRV-20270101-00025, -00042, -00070 and the queue-holds ticket. Done-when stands.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184 section 8; support-moves.json n4999"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery session, redo the cap fix (the #3641 edit was lost, never committed): read the Sync time from the traverse-3way-sync mirror, edit app/lib/SupportRun.php (buildFiles/part marker), add tools/support-step5-tests/build_job_part.php, keep SYSTEM texts equal, run build_job_part.php, no_dead_ends.php, test_batch_records.py, release via send.py with release.json ticket 508, confirm Live and synced, then re-run task #2283",
+     "action": "build",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3716-270101234246"
   }
  ]
 }
