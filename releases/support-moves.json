@@ -34694,6 +34694,22 @@
    "run": "53101569783",
    "evidence": "Actions run 53101569783 started (call st-2237-270101063645)",
    "session": "st-2237-270101063645"
+  },
+  {
+   "n": 2622,
+   "task": 1875,
+   "ticket": 253,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1000's two Diagnostic lines (runs 1 and 2, identical): ADR check is Go/open (0184 named, site can't say which sets it); duplicate check is No-go naming five candidates (TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017). The packet has no text of those tickets, so I can't confirm any is the same failure as task #999's release batch (no answer, twice), and can't cite a duplicate. Re-running gave the same result twice. No source sets this, and no cause is established.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Diagnostic No-go on task #1000 repeated twice: possible duplicate of 5 tickets I cannot verify from the packet, and ADR check open. Needs an owner to compare the candidates (merge or close as duplicate) and find why task #999 release job returned no release."
+    }
+   ],
+   "session": "st-1875-270101063122"
   }
  ]
 }
