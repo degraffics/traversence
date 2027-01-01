@@ -13,6 +13,7 @@ permissions: {}
 jobs:
   task:
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: ${{ github.event.client_payload.minutes || 20 }}
     permissions:
       contents: write
@@ -23,6 +24,10 @@ jobs:
           fetch-depth: 0
       # #2377 (move 20815): the one test setup (the live mirror as site/app and site/website, MariaDB, Chromium), so a task that runs a
       # Done-when's tests runs them here (task #191 on ticket 2 couldn't: support move 249)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - uses: ./.github/actions/site-test-setup
         timeout-minutes: 14   # a hung download fails fast, never the job's 20 minutes held (#428, R38; CTO, #2377 round 1)
         with:

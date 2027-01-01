@@ -48,6 +48,7 @@ concurrency:
 jobs:
   pick:
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 10
     permissions:
       contents: write        # a refusal's record on the ticket (queue.py pushes to main)
@@ -62,6 +63,10 @@ jobs:
         with:
           ref: main          # main's code only, whatever the event (pull_request_target's default is main too)
           fetch-depth: 0     # gates come from releases/queue-moves.json's history (the file is trimmed to 6 hours)
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: The mirror's TeamRunner.php only (the territories, so a high-risk handover waits for its Tier 4 here)
         uses: actions/checkout@v4
         with:
@@ -144,6 +149,7 @@ jobs:
     needs: [pick, send]
     if: needs.pick.outputs.pr != ''
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 15
     permissions:
       contents: write
@@ -156,6 +162,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 0 }
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: The PR's head
         env:   # pick's output through env, never pasted into the script (#2067; sm-workflow-env-inject)
           PR: ${{ needs.pick.outputs.pr }}

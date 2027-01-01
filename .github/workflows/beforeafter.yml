@@ -47,6 +47,7 @@ jobs:
       group: before-after-${{ github.event.client_payload.release || inputs.release }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    environment: ${{ vars.RECORDS_WRITER_APP_ID != '' && 'records-writer' || '' }}   # the records-writer app, once set (sm-main-writer-apps; .github/actions/main-writer)
     timeout-minutes: 45
     env:
       RELEASE: ${{ github.event.client_payload.release || inputs.release }}
@@ -73,6 +74,10 @@ jobs:
 
       # #2377 (move 20815): the one test setup: the live mirror (at mirror/, laid out as site/app and site/website), the after look's
       # test database (MariaDB, the named tests' #2067 r2h; none on the before look) and Chromium
+      - uses: ./.github/actions/main-writer   # pushes to main as the records-writer app once RECORDS_WRITER_APP_ID is set; GITHUB_TOKEN until then
+        with:
+          app-id: ${{ vars.RECORDS_WRITER_APP_ID }}
+          private-key: ${{ secrets.RECORDS_WRITER_KEY }}
       - name: The live mirror, the test database and Chromium (the one setup)
         uses: ./.github/actions/site-test-setup
         timeout-minutes: 14   # a hung download fails fast, never 20 minutes held (#428)
