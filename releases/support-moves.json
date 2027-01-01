@@ -27634,6 +27634,16 @@
    "verdict": "changes",
    "sha": "5c2432a0edfc9d9bb381722364c6c613b9ccd3f845be3b05cb3841c73eef347c",
    "at": "2027-01-01T02:54:06Z"
+  },
+  {
+   "n": 2079,
+   "task": 1489,
+   "ticket": 374,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: both batch answers (research/ai-results/site-build-rel-st1299-261230015545 and -261231033005, cost.json: stop_reason end_turn, 223-335 tokens out, not blank) are one-line 'CANNOT:' answers (allowed by tools/batch/release_job.py SYSTEM prompt), so no FILE/RELEASE blocks existed and the job ended with no release; the retry got the same inputs and failed the same way. Why CANNOT: task #1299's title 'Fix the cause: the crawler assigns only Open hubs' is the generic playbook part (issue.r0) and does not match ticket TRV-20261225-00123 (support-queue release 5, Founder-answer flow, already live as release #867 per the answers); the packet was not given app/lib/SupportQueue.php, SupportRun.php or support-ticket-console.php, nor any crawler file. Same pattern as earlier replaced tasks #81-#84 in releases/support-moves.json. Fix is at the task, not release_job.py or the Batch lane: do not rerun #1299 as written; check whether ticket 123 is already closed by #867, else replace with a build task carrying the right title and the needed files. Suggest the duplicate check's related tickets (00139, 00146, 00148, 20261226-00003, -00017) be merged here.",
+   "actions": [],
+   "session": "st-1489-270101025137"
   }
  ]
 }
