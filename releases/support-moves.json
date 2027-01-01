@@ -33867,6 +33867,22 @@
    "evidence": "Plan (test-only code fix). File: tools/release-gate-tests/test_markdelivery_migration.php, line 12 (the str_replace that strips the loader's requires): add \"require_once __DIR__ . '/DocsRepo.php';\" to the search array, so the eval'd ReleaseWatch source (live line 379, inside markDelivery) no longer loads the real DocsRepo and the stub class at line 15 is used. No site file changes (live app/lib/ReleaseWatch.php already skips app/migrations and requires a mirrored match). Test: that file itself. Before the change, php tools/release-gate-tests/test_markdelivery_migration.php $SITE_APP fails: 'Failed opening required .../tools/release-gate-tests/DocsRepo.php' and 'FAIL no migration still marked' (reproduced here). After it, all checks must print ok, exit 0. release.json: scope is that test alone, tests = itself, ticket 191. Then re-run task 725 from TRV-20261218-00006 with the test file given as a source (the earlier CANNOT came from the job lacking its text). Done-when on the ticket already matches.",
    "actions": [],
    "session": "st-2163-270101061430"
+  },
+  {
+   "n": 2563,
+   "task": 2165,
+   "ticket": 189,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no files or tests change (nothing needed, as recorded on task #2160). Cause: SupportRun.php:407 accepts a start/result only when the task is Queued on exactly that call id. Move 363 for task #783 came from st-783-261225170502, but #783 was re-queued on st-783-261225183502, so the stale result was refused by design. Scope: no platform change. Done-when is already set on the ticket: task #783 on TRV-20261218-00006 has its result from st-783-261225183502, or is otherwise resolved. The next step is to confirm that on TRV-20261218-00006. I did not verify #783's current state here; it is not in my packet.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 2165,
+     "evidence": "Scope: no platform change. Done-when already set: #783 on TRV-20261218-00006 has its result from the current call st-783-261225183502. No files or tests."
+    }
+   ],
+   "session": "st-2165-270101061505"
   }
  ]
 }
