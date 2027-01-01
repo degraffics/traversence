@@ -43368,6 +43368,22 @@
     }
    ],
    "session": "st-2684-270101095853"
+  },
+  {
+   "n": 3260,
+   "task": 2686,
+   "ticket": 440,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ADR check Go (already set, faq.md); duplicate flag (00023/24/34) is not confirmed as the same finding, while this ticket already merged its true repeats under #516. Task #1993 found the cause (input packing: SupportQueue.php/QueueTruth.php dropped from the Batch job inputs); #2444 ruled on it and #2687 is re-requesting the job. Choosing cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause found by #1993: the Batch job inputs omitted SupportQueue.php, QueueTruth.php and support_tick.php (input packing); #2687 re-requests it with trimmed excerpts."
+    }
+   ],
+   "session": "st-2686-270101095928"
   }
  ]
 }
