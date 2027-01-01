@@ -1,0 +1,209 @@
+{
+    "id": 941,
+    "title": "Staff text names no record: Data cleanup's intro and every admin line that showed 'decisions/0…' say the rule in plain words (listing-dupes design nits, PM move",
+    "why": "Support #339, the PM's design Go on listing-dupes-r3d (move 1503) left two nits for a follow-up: (1) a stray 'x' under 'What a pass does, by rule:' in Data cleanup's help box (check whether live shows it too), and (2) the intro's '(decisions/0164)' is a record number in staff text. (1) Live doesn't show it: the 'x' was the r3d render harness's stand-in for DataCleanup::ACTIONS; live renders the real list (handoffs/339-1503/cleanup-before-1280.png, from the live mirror's own file and DataCleanup.php), so no code change. (2) Fixed in place, and the same way everywhere staff see one in the admin (app/admin/, website/admin/): 93 places in 36 files, each record number taken out of its sentence and the rule kept in plain words (e.g. 'today's rules (decisions/0164)' -> 'today's rules'; 'In decisions/0180' -> 'Its role number'; title 'decisions/0157 §5: how much…' -> 'How much…'; Multiplier kit's per-part '(decisions/<n>)' dropped). PHP, JS and CSS comments that cite records for the people who keep the code are unchanged, and so are the decisions editor's own file names (the subject of that page). Words only: no behaviour, data, table or setting changes. No FAQ entry: nothing a visitor sees changes (R16).",
+    "proposals": "",
+    "zip": "admin-words-1503.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/admin/cleanup-console.php": {
+            "sha": "aa48b3acbd1035fa47fe5c13f8b1fe5bd86b7188f01bceadeab316f4e27b58c9",
+            "size": 38829,
+            "live_was": "8f830ebfd49910448cbc263a4dfb468cbe2616bc25b2e0b33763f5b8da4d743b"
+        },
+        "app/admin/control-console.php": {
+            "sha": "bfd8a722f2a4670e314cd8eac6534b918caf6395bc40c2cf393c1fad974ce1dc",
+            "size": 394775,
+            "live_was": "c0d37f0cebf62600c89502ee714d1f70ff8b0d5a9e049b37810446808e151149"
+        },
+        "app/admin/tools.php": {
+            "sha": "cb1f24555c2b5db21877f6317d03b9b0775a37a159c948257ecd96f005f99e92",
+            "size": 310732,
+            "live_was": "04fefa6dc0f6efc881589baf13dfafe1b43101091c0b7a54b83eddb65c1e4167"
+        },
+        "app/admin/team-console.php": {
+            "sha": "e845044c6721d9d9450c849891c152f9ccb8c1f4179f4427db939cad2ba56a43",
+            "size": 13826,
+            "live_was": "dc9af2a7fd6ddceec3657ccd0db1c9ba827004cbddb1bbacaa5b12a8901b6d19"
+        },
+        "app/admin/sections.php": {
+            "sha": "7968e516c1f855ebe01ad3026e85adf7f1e17f2358b7911b3cdeb95486e36520",
+            "size": 286208,
+            "live_was": "57e9a1c8ca56f3efceaab2b4d142c2ebaca14e01a8fb978211966768ac344e4b"
+        },
+        "app/admin/automation-console.php": {
+            "sha": "1b394eff6a69f98718725aba009553e7d8fed61ba8323aab1bb1f4618ef4f47b",
+            "size": 25546,
+            "live_was": "c775be1149a88d247e8cff596c7fe35066919838d3a1d7e598aba436bae2bfc1"
+        },
+        "app/admin/manifests.php": {
+            "sha": "61f6f13a48b5626ae769c64f8a2ceada84b299112752109da4e77bf27a5c31c4",
+            "size": 26990,
+            "live_was": "19db08f9aaf3b21301ce081d4bd9aa875bae38d5a9a41acce3da46ca10ccfea1"
+        },
+        "app/admin/public-lock-console.php": {
+            "sha": "5159ef62be0ee868832bf3da939db194b709b549e46666177b8cbc88f7fbb660",
+            "size": 10584,
+            "live_was": "8b50f0c5ffcb28201570e906e79bb28083c22d6aeb128b505ac5cf3ad16fdc48"
+        },
+        "app/admin/comms-console.php": {
+            "sha": "c07cf50504d0143d671e3bbe995c15af410f6dfb66718518e0b9d439a76a02b2",
+            "size": 22376,
+            "live_was": "36ddad7ada7fb34c91edb93156c4a6c3d7d8f924aba16c36a54cdb0a7f126a2d"
+        },
+        "app/admin/legal-editor.php": {
+            "sha": "8756793101b787dd1aedcfbbe8f748c8579f0fd8f1a1fb72326227a6422a32aa",
+            "size": 14901,
+            "live_was": "2e6ce83e9a4576a09fcdc04f9158f8f11dd9f7e01763fdc219b5146c47f03b81"
+        },
+        "app/admin/paid-ledger-console.php": {
+            "sha": "3f74e1b416874d999b9d5c999fa75c367486cf03d8856fccb263f3a051bd5996",
+            "size": 2565,
+            "live_was": "7976233fbd2fc60160cf3e9c785c9b57a8f7775144e4ea55630b0a7048e2ff52"
+        },
+        "app/admin/identity-console.php": {
+            "sha": "daca55c338f971511c5cabecd9059efe8eec2462f001c94077e5e502707fdef0",
+            "size": 14509,
+            "live_was": "4598b425be622b23b32050cc89c9682aa49b664745402ae0a0931db2ac264cda"
+        },
+        "app/admin/crawler-console.php": {
+            "sha": "cec43539a82e3789d0fc0d91b1335229526207706f6c95cc80899534ee6ef046",
+            "size": 27238,
+            "live_was": "cb06773fbf351b78ac371e6f395f74914d29b0c961805f2c938c9ac09384e2e2"
+        },
+        "app/admin/operations-console.php": {
+            "sha": "e00b273cd321e66dfa1a0a4ea8f4a20c85f43e6193aa6fed5ff2b17c7adad3f3",
+            "size": 126426,
+            "live_was": "4322f75af79af403431487085c7d4914bc90851780facf2bdaf2c6c72fc2d0c6"
+        },
+        "app/admin/index-console.php": {
+            "sha": "363573cd23c8ab80ea4879cd5129bae9dd66164cf695ab4fa9c628af7297ebb3",
+            "size": 15510,
+            "live_was": "c9e6b3bd58bdf4433cf0e1733272ed46c4a5ad17057b2f3d31686c30569d15b0"
+        },
+        "app/admin/bookkeeper-console.php": {
+            "sha": "63cc62c7ae94a99a76286d8b891049ebaee6af5317c929e43d4e90d61bfa164e",
+            "size": 20727,
+            "live_was": "423f105561008786278a57675398fae6ad201b30b924ea8cb26e9f267f285e79"
+        },
+        "website/admin/content-template.php": {
+            "sha": "c3d3459c24c7899801d0b65356b2910988ebf594a794699ecdebcab7838b55bf",
+            "size": 34335,
+            "live_was": "61a39c3bf987d2997f03eef0998dcbdb78704ff018717659fa1bdfd948ba03e0"
+        },
+        "website/admin/sources.php": {
+            "sha": "7297a9420e17f9c210afdb283555922b08bb4246fa2454ed8bd72a567894ade8",
+            "size": 23223,
+            "live_was": "39a684be032e4ae478703cc6422c9042a0142382b7719d3c26046835845ba9f9"
+        },
+        "website/admin/settings.php": {
+            "sha": "affa79fee9b619a3ca5a10e76ef1420605c98de7daf727158e2871e43a1aa9ae",
+            "size": 36203,
+            "live_was": "a178087d6a28a5abbbdc5e1c70f25ce967bc60b8f0c4c6f097aa0f3bc6c82ba6"
+        },
+        "website/admin/order.php": {
+            "sha": "57fe55cace6690cd186548761846ce8ad1d1879053303eeaee9aae2e79604e65",
+            "size": 32038,
+            "live_was": "49bad3a4f599ca65cf7e237b029b5654cf5d743edec3143b06590824d67219f8"
+        },
+        "website/admin/claims.php": {
+            "sha": "0335643db3ac00cfa0333d01395fc4a3129eec4429f05ec75f493cb98fe87431",
+            "size": 17223,
+            "live_was": "b09f28715ac2e430f020d14892c3b61fd517984a6d1c787aa69fab91d8937b45"
+        },
+        "website/admin/sitemap.php": {
+            "sha": "d84ffedfb1e0b6f90ef7467c934ac79e5aa5e497f9af4b5b9fba2e4998d1d22c",
+            "size": 13259,
+            "live_was": "5bf54880b843c7701b57014c3109d50bf251f59cc0f75e9c87e0809a9de9f02b"
+        },
+        "website/admin/auto-imports.php": {
+            "sha": "10faccd3802b7cdc3d5a04cdf3cb1ac0429ed86a38b87323e09082b0b22e7d59",
+            "size": 6162,
+            "live_was": "6a29ef88a86b95c85aa7ae0a54bba62d1aa76aa1ce68b608a40e590f8c47dcf5"
+        },
+        "website/admin/promotions.php": {
+            "sha": "c4cc74dfc95127477de30e7c3b6102672efdff18cc744ac425563efbe2a64ac5",
+            "size": 12062,
+            "live_was": "ef1656ebf4d72b7d86f1695f546cee4abacf5de4171a1638e0dc66da7a8d9907"
+        },
+        "website/admin/sales.php": {
+            "sha": "1bf6068fe5c35a6261b9fe3b955d1f77469ece2a20fd89c57b72fb8468e56f51",
+            "size": 28051,
+            "live_was": "beeb7b490a82bf7892e1c1b99dd5c2de114fd34b9b99ff7067c4751df602f44c"
+        },
+        "website/admin/nexus.php": {
+            "sha": "2f6737524a4e18dc9bdf9436d73f0370afa6544317711031440a16a4660f77cf",
+            "size": 18696,
+            "live_was": "2c75f12e90a567ab7b7c79510a885ff504aab819314e1be758b798cb9c361330"
+        },
+        "website/admin/search-misses.php": {
+            "sha": "0170434c78ca06a1bf9dca4814313182df4212783bbe6d803da56728b061f1a4",
+            "size": 164128,
+            "live_was": "806a4079337a4beb06f59a08d2c45363bd4ad0e5670787ac3ddb6f932f752f5f"
+        },
+        "website/admin/api.php": {
+            "sha": "ed2858c0ab2109b588779186707771b09768b8685b173211a3ec19bee0fd044c",
+            "size": 69352,
+            "live_was": "2b545a0fe5999afc611554e5aa3462f281a70017509f066c2c0e11a286684896"
+        },
+        "website/admin/cluster-tools.php": {
+            "sha": "eec03b797b46875dd550dd17c5c1fb17f26aaecdd34fd0dbcbcf9d12367fa669",
+            "size": 87071,
+            "live_was": "111aa56b2a1141a5a455c103ef74ba43c0ecd606f2c6e21e22998872cc21a097"
+        },
+        "website/admin/stories.php": {
+            "sha": "c5f264c83d66a1044aae2a26f6ca362700ab7221f5a30b0a8bfb9d99d9933ce2",
+            "size": 8265,
+            "live_was": "476f7d76a2fe7766779cf67745511b774ee62b4fab48dc5bf05953f4c89fb37d"
+        },
+        "website/admin/landmarks.php": {
+            "sha": "c7724debd18e7cb85697c0170454706e9d438934f4b51d877750791d2e954531",
+            "size": 17669,
+            "live_was": "3698579a5ac696aaef84c68223b65db9a62455f4971eac2ddde35dba310e6bad"
+        },
+        "website/admin/client-order.php": {
+            "sha": "57ab7b2f6f231c6b7f463618ff4023cb5588b87f2a9818e6d7d5ff0b23adcab8",
+            "size": 326488,
+            "live_was": "f9aed350f1adebba6b7ef42523a16ca7b1c03b894d4d497c0db5bed44f7af691"
+        },
+        "website/admin/nations.php": {
+            "sha": "5eae6dc655d5cb389a26f1a37f936e7559be35631e826dddf50c9cf8d9de36e5",
+            "size": 10232,
+            "live_was": "6b19b25c7bbba0b80b4b26f4cbeb87f1066fe71457df596bdb52b9e10af24c3d"
+        },
+        "website/admin/search-learning.php": {
+            "sha": "874241c2442b5cc44613d09385090f2329c47565153580e94bb6c269f5361421",
+            "size": 16095,
+            "live_was": "0afab2afdcc572da48a68cdbdb060a3856c0ab800c49fee877c041a74ae4b25e"
+        },
+        "website/admin/identities.php": {
+            "sha": "959f7d66beb6867bdd66b3360c056a68eed1f53f1cb33ba41e845345422e3f0e",
+            "size": 32194,
+            "live_was": "63d2da5b17084b143216bd97a572a0f5fd3305a0e263eb31cb6896d447dd03cd"
+        },
+        "website/admin/journeys.php": {
+            "sha": "fb0ba255b6e7ed896169ca0060c18bab29a04de1614a44cb5755fed118093eab",
+            "size": 16045,
+            "live_was": "35e66a2b85fc8d312e4779aeb4545155a3d2b3ecfb4cf4077c5f01f8e5687263"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-01T01:06:26+00:00",
+            "by": 0,
+            "msg": "Uploaded admin-words-1503.zip: 36 files."
+        }
+    ]
+}
