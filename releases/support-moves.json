@@ -52508,6 +52508,27 @@
     }
    ],
    "session": "st-2214-270101162003"
+  },
+  {
+   "n": 3927,
+   "task": 2745,
+   "ticket": 482,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the open question is task #2213 stopped twice (ADR check 'open' only because the site could not tell which decision sets it; duplicate check lists TRV-20261225-00139/00146/00148, 20261226-00003/00017). Ruling: the ADR question is answered by decisions/0184 (support queue: a failed build job is an Alert ticket; nothing new is being decided), so re-running #2213 cannot change the outcome; the duplicate flag is expected since this ticket reports the re-failure of TRV-20261225-00146 task #2199. The real work is the fix named in the request (release job packet must include the files a whole-file edit names), carried by the remaining tasks #2214/#2215.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check: already set by decisions/0184 (a failed build job is an Alert ticket in the support queue); nothing new to decide. Duplicate flag is related to TRV-20261225-00146 (same task #2199); this ticket stays as the fix ticket for the job packet omitting the named files.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2213,
+     "reason": "Its ADR/duplicate questions are answered by the PM ruling (0184 sets it; related to TRV-20261225-00146); re-running it gives the same No-go."
+    }
+   ],
+   "session": "st-2745-270101162049"
   }
  ]
 }
