@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T15:51:19.211Z",
+ "at": "2027-01-01T16:25:55.329Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -21511,6 +21511,45 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2670,
+   "at_utc": "2027-01-01T16:25:09Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Alarm: Anthropic (Claude) stays down",
+   "what": "Alarm: Anthropic (Claude) stays down",
+   "was": "task",
+   "why": "It stays down: open since Jan 1, 15:24 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: A Claude batch for #2263 is past its window: not ended after 180 minutes (in_progress) (batch msgbatch_01PimPGBJ2NKzBwpqQEY3mj2, 31 looks). What to do: Nothing, unless it keeps going: it clears when the answers are saved Its alarm: https://traversence.com/admin/con",
+   "source": "The system: an alarm (batch:late:796)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "design_due": [
+    {
+     "role": "adr-manager",
+     "name": "ADR manager",
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2670 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+    }
+   ],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
@@ -21950,8 +21989,32 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 82,
+   "count": 86,
    "last_day": [
+    {
+     "record": 48507,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 16:24 UTC · A fetched batch answer (Jan 1, 16:19 UTC) not applied: no file…"
+    },
+    {
+     "record": 48495,
+     "ticket": 2334,
+     "kind": "incident",
+     "words": "0182: ticket #2334 · task #2334 · 2027-01-01 16:16 UTC · A fetched batch answer (Jan 1, 15:26 UTC) not applied: no file…"
+    },
+    {
+     "record": 48488,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 16:13 UTC · A fetched batch answer (Jan 1, 16:05 UTC) not applied: no file…"
+    },
+    {
+     "record": 48480,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 16:01 UTC · A fetched batch answer (Jan 1, 15:53 UTC) not applied: no file…"
+    },
     {
      "record": 48467,
      "ticket": 2263,
@@ -22047,30 +22110,6 @@
      "ticket": 2373,
      "kind": "incident",
      "words": "R6: PM task call (2373-261231232528) · task #2373 · 2027-01-01 11:25 UTC · claim held with no sign of work since Dec 31…"
-    },
-    {
-     "record": 48231,
-     "ticket": 2253,
-     "kind": "incident",
-     "words": "R6: PM task call (2253-261231232522) · task #2253 · 2027-01-01 11:25 UTC · claim held with no sign of work since Dec 31…"
-    },
-    {
-     "record": 48230,
-     "ticket": 2255,
-     "kind": "incident",
-     "words": "R6: PM task call (2255-261231232525) · task #2255 · 2027-01-01 11:25 UTC · claim held with no sign of work since Dec 31…"
-    },
-    {
-     "record": 48227,
-     "ticket": 2230,
-     "kind": "incident",
-     "words": "R6: PM task call (2230-261231232516) · task #2230 · 2027-01-01 11:25 UTC · claim held with no sign of work since Dec 31…"
-    },
-    {
-     "record": 48225,
-     "ticket": 2224,
-     "kind": "incident",
-     "words": "R6: PM task call (2224-261231232513) · task #2224 · 2027-01-01 11:25 UTC · claim held with no sign of work since Dec 31…"
     }
    ]
   },
@@ -22103,13 +22142,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4542,
+   "agent": 4565,
    "escalation": 0,
    "substitution": 1719,
-   "person": 596,
+   "person": 597,
    "governance": 0
   },
-  "agent_share": 0.725,
+  "agent_share": 0.726,
   "days": [
    {
     "day": "2026-12-19",
@@ -22217,17 +22256,17 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 497,
+    "agent": 520,
     "escalation": 0,
     "substitution": 0,
-    "person": 30,
+    "person": 31,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 364,
+    "agent": 365,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22315,10 +22354,10 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1613,
+    "agent": 1635,
     "escalation": 0,
     "substitution": 1124,
-    "person": 342,
+    "person": 343,
     "governance": 0
    },
    {
@@ -23284,7 +23323,7 @@
    {
     "day": "2027-01-01",
     "role": "ADR check",
-    "agent": 4,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23311,10 +23350,10 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 326,
+    "agent": 348,
     "escalation": 0,
     "substitution": 0,
-    "person": 24,
+    "person": 25,
     "governance": 0
    },
    {
@@ -23534,7 +23573,7 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 394,
+  "planning": 395,
   "briefs_being_completed": 10,
   "building": 2,
   "implementation": 0,
