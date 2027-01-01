@@ -62340,6 +62340,27 @@
     }
    ],
    "session": "session_01CXLi5gm8LvfBH8sMM3q7XK"
+  },
+  {
+   "n": 4629,
+   "task": 3521,
+   "ticket": 293,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix already in main: PR #3084 (head e3fed4e3dbf4, git merge-base --is-ancestor confirms) with Release & QA Go on the thread (2026-12-31 15:21). merge_reviewed.run tells a no-ticket PR once per head what to add (Ticket: #<id>, Support ticket: <key>, or a branch ending -<id>). Ran python3 tools/workflow-tests/test_merge_reviewed_pr.py: rc 0, OK (includes test_no_ticket_is_told_once_per_head_and_names_what_to_add). Meets Done-when (one comment saying what to add, with a test). Task #3306 was obsolete; a rebuild would repeat CANNOT. Decision: close the ticket on the existing fix, no new build.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Ticket closes on the fix already in main (PR #3084, Release & QA Go); no rebuild. Done-when met: a no-ticket PR gets one comment per head saying what to add, tested. The start-session refusal (thread 2026-12-30 23:28) is a separate machinery fix and gets its own ticket.",
+     "cite": "thread: Release & QA Result 2026-12-31 15:21; PM escalation 2027-01-01 18:28; tools/workflow-tests/test_merge_reviewed_pr.py OK"
+    },
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met by PR #3084 in main; test passes"
+    }
+   ],
+   "session": "st-3521-270101201004"
   }
  ]
 }
