@@ -33462,6 +33462,44 @@
    "evidence": "Plan: no code, file or test changes. Cause (thread, task #1950): re-place run 1 folded guide town:176 into town:93 by design; decisions/0164 R2 says code never merges or edits a person's words, so the fix is a person's hand work, not a build. Scope: the two rows at /admin/explore/place_guides (town:93 kept, town:176 kept under its old key, words as they were). Done-when (set in task #2113, cite decisions/0164 R2) stands as written: a person compares town:93 and town:176 and keeps what is worth keeping by hand, or records that both stay. Way back: Undo of run 1 at /admin/cluster-tools.php?view=places#replace. Nothing is released (no files, no zip); no tests apply since nothing in code changes. The ticket is not a duplicate of 00029-00033 (CEO ruling #1777).",
    "actions": [],
    "session": "st-2125-270101060150"
+  },
+  {
+   "n": 2534,
+   "task": 2121,
+   "ticket": 18,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: tasks #1989 (code) and #1990 (test) each stopped twice with CANNOT: no stored marker of which tickets the rolling batch took, and scripts/support_tick.php, QueueTruth and SupportQueue not named in the task. Both are gaps in the task text, not open Founder questions; Tier I stays. The repo has no live code (tools/support-step5-tests/rolling.php not found), so I decide the design and re-issue the tasks with files named. Migrations are allowed (R11/R34).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): the rolling batch recognises the tickets it took by a new nullable column support_tickets.intake_batch (INT, the batch number; NULL for every other ticket), added by a migration that is safe twice (guarded by information_schema, R34) and set when the batch takes a ticket in at Incoming. It is open when any ticket with the highest intake_batch is not Closed (SupportQueue status, QueueTruth::closed); it takes the next 10 open Work tickets (legacy_task_id not yet imported, map first_batch.rolling on, size 10, shipped off) only when none is open; a second run adds nothing because each Work ticket is taken once by its legacy id. The build may read control_gauge_tasks, SupportQueue, QueueTruth, SupportIntake and scripts/support_tick.php. Tier I, nothing to Jason. Not Jason ruling.",
+     "cite": "decisions/0184 \u00a71, \u00a77; CLAUDE.md R6, R11, R34; plan #1595; Prior Ruling Check #418"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1989,
+     "reason": "Replaced by a build task that names its files and the marker column"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1990,
+     "reason": "Replaced by a test task that follows the code task and names its files"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the rolling batch. Files: app/lib/SupportIntake.php (runApproved + runRolling), app/lib/SupportQueue.php, app/lib/QueueTruth.php, scripts/support_tick.php (the clock calls it), app/data/support-intake-map.json (first_batch.rolling {on:false,size:10}, byte-equal copy), new migration app/migrations/ adding support_tickets.intake_batch INT UNSIGNED NULL (guarded by information_schema, safe twice). When on: take the next 10 open Work tickets (control_gauge_tasks kind fix, not already imported by legacy_task_id) in at Incoming, each with intake_batch = the next batch number, only when every ticket of the latest batch is Closed (QueueTruth::closed / status Closed); a second run adds nothing. Ship it off.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "After the build task: add tools/support-step5-tests/rolling.php covering each Done-when line (10 taken in at Incoming; none more while any is open; next 10 once all Closed; a second run adds nothing), using the test DB and the files of the build task (SupportIntake, SupportQueue, QueueTruth, scripts/support_tick.php, the migration).",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-2121-270101060148"
   }
  ]
 }
