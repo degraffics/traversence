@@ -24683,6 +24683,22 @@
    "key": "sm-dirslash-hop",
    "context_k": 45,
    "at": "2027-01-01T00:49:47Z"
+  },
+  {
+   "n": 1847,
+   "task": 1684,
+   "ticket": 3,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question: Verify round sv-3-261231201805 (#1598) was a No-go on two gaps, not on the pages. Re-read here: ticket.php, ticket_layout.php and ticket.mjs pass at 1280 and 390 (task #1598's run: 27, 18 and 47 checks, 0 failed); live reads of both pages at 1280 and 390 were Go (thread 2026-12-19 04:07, runs 50393010032, 50387372983). The gaps: (a) a person's run can't read the live site; that is the job of support-live-read, which already did; (b) engine.php dies in this job because the mirror at $SITE_ROOT has no app/migrations/ (ran it here: 'Unknown table lv_main.support_tickets' at engine.php:39; migration file 2026-12-18_support_queue.sql is not laid out). handoffs/support-step5-r1-engine-output.txt records engine.php at 59 checks, 0 failed with the migration laid out. Tier I decision: the Done-when stays as it is; the missing app/migrations in the test mirror is a machinery gap for the session manager (#2377), not a defect in the page code, and no Founder ruling is needed. The next Verify by code (#2385) reads it again; engine.php counts only when run where app/migrations is laid out.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Escalation answered at Tier I: the #1598 No-go was a test-environment gap (no app/migrations in the mirror, so engine.php cannot create support_tickets) plus a person being unable to read the live site; the live reads at 1280 and 390 were already Go and ticket.php, ticket_layout.php and ticket.mjs pass. Done-when unchanged. The mirror layout is to lay out app/migrations for engine.php (session manager, #2377). No Founder ruling needed.",
+     "cite": "decisions/0184 \u00a71; R20; handoffs/support-step5-r1-engine-output.txt"
+    }
+   ],
+   "session": "st-1684-270101004630"
   }
  ]
 }
