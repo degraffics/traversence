@@ -47175,6 +47175,19 @@
    "session": "session_01CXLi5i9BvotZMgLbweXvpN",
    "links": [],
    "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: The support queue stopped sending work at 11:11 UTC"
+  },
+  {
+   "n": 3533,
+   "event": "new",
+   "key": "sm-liveread-concurrency",
+   "subject": "By-hand live reads cancel each other in live-read's shared concurrency group",
+   "request": "The CTO's ruling (3532): give by-hand read-only reads (support, rows, site-share, queue) their own group, live-read-${{ github.run_id }}, so they queue instead of cancelling; keep the shared group only for verify calls. Seen at 12:49-12:52 UTC (several runs cancelled, queue counts lost). Test the workflow's group expression; guard-rail PR.",
+   "category": "bug",
+   "area": "config/workflows",
+   "role": "Project Manager",
+   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
+   "links": [],
+   "evidence": "Session session_01CXLi5i9BvotZMgLbweXvpN (Project Manager) opens a support ticket: By-hand live reads cancel each other in live-read's shared concurrency group"
   }
  ]
 }
