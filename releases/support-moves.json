@@ -36510,6 +36510,22 @@
    "run": "53107138300",
    "evidence": "Actions run 53107138300 started (call st-1800-270101073005)",
    "session": "st-1800-270101073005"
+  },
+  {
+   "n": 2757,
+   "task": 1800,
+   "ticket": 185,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and the earlier results on releases/support-moves.json. The Diagnostic's ADR hit (a faq.md entry about ticket checks) does not address this alert, so 'already set' is not a fit. Its duplicate list (00106, 00108, 00129, 00131, 00135) shares the cause but the siblings were not verified each. So I did not close it as a duplicate. Cause, found by the earlier diagnoses on this ticket: job rel-st764-261225145128 (ticket #2266) answered only the one-line CANNOT that release_job.py's SYSTEM prompt allows. It needed tools/release-gate-tests/test_markdelivery_migration.php, which was not in the job's --files. The send step read a CANNOT as 'no FILE or RELEASE blocks' and raised this alert. This is a job-input gap, not a fault in release_job.py. ReleaseWatch::markDelivery already has the fix. What is left is a test-only repair: add DocsRepo.php to the test's strip list. Next: re-request the job with that test file as a source, or build the repair in a session.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Job answered CANNOT because tools/release-gate-tests/test_markdelivery_migration.php was not among its files; the send step counted that as no FILE or RELEASE blocks. Re-request with that file, or build the test-only repair in a session."
+    }
+   ],
+   "session": "st-1800-270101073005"
   }
  ]
 }
