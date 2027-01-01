@@ -66169,6 +66169,27 @@
     }
    ],
    "session": "st-3639-270101214700"
+  },
+  {
+   "n": 4875,
+   "task": 3638,
+   "ticket": 473,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #3579 (the sendBuildJob path fix) was built by the release job and stopped CANNOT: app/lib/SupportRun.php is 345253 bytes, over the job's 150000-byte cap (sendBuildJob line ~1546). Tasks #3072, #3403 and #3579 all stopped the same way, so a rerun repeats it. Tier III ruling on #3570 already set an expedited machinery session (R0, 0184 \u00a78). Sibling tickets stopped on the same cause: #1703 (ticket 426), #999 (253), #2056 (454), #2455 (521), #2510 (536), #3631 (644); machinery ticket TRV-20270101-00187 is open. The fix is not yet in the mirror: line 1541 still matches only app|website|trvgo paths, and tools/support-step5-tests/build_paths.php does not exist. Ran no tests: none apply to a ruling.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided by the CEO: the release job is the wrong lane for the sendBuildJob fix, because SupportRun.php (345253 bytes) exceeds its 150000-byte cap, so task #3579 is withdrawn and no rerun is allowed. One expedited machinery session (0184 \u00a78) makes a single fix for every sibling ticket that stopped on this cause (TRV-20270101-00187 carries it): sendBuildJob resolves bare scripts/, lib/ paths and bare class names to app/ files, and a file larger than the cap is sent as its named function and not dropped. It adds tools/support-step5-tests/build_paths.php and sends it by send.py. After it is live, task #2137 is re-planned as small new files plus a minimal call-site edit. Nothing goes to Jason.",
+     "cite": "R0 (0184 \u00a78 machinery bypass); ruling on #3570; task #3579 No-go"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3579,
+     "reason": "The release job cannot be given SupportRun.php (345253 bytes, cap 150000); the fix moves to an expedited machinery session under TRV-20270101-00187."
+    }
+   ],
+   "session": "st-3638-270101214730"
   }
  ]
 }
