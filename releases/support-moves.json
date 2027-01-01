@@ -26080,6 +26080,21 @@
    "run": "53074322729",
    "evidence": "Actions run 53074322729 started (call st-1001-270101021340)",
    "session": "st-1001-270101021340"
+  },
+  {
+   "n": 1953,
+   "task": 889,
+   "ticket": 219,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read both failed batch answers (research/ai-results/site-build-rel-st874-261226025838 and -261226031501, batches msgbatch_01LJdAVj\u2026 and msgbatch_01Gh8Hnq\u2026). Each is a single line 'CANNOT: tools/release-gate-tests/test_markdelivery_migration.php is not among the sources given' (stop_reason end_turn, out 148 and 185 tokens, blank: [], $0.026 each). Cause: the job's packet carried only app/lib/ReleaseWatch.php and not the test file it was asked to return whole, so the model correctly refused under release_job.py's CANNOT rule (tools/batch/release_job.py line 29). The code retried with the same inputs, so it failed the same way; no release was produced. Not a model, Batch or release_job.py fault. The file exists at tools/release-gate-tests/test_markdelivery_migration.php (line 12 is the str_replace strip list with two entries, so the asked change is adding a third). Fix: re-run task #874 on TRV-20261218-00006 with that test file in the job's --files (and ReleaseWatch.php). Follow-up: a CANNOT answer should be recorded as a needs-files question, not as a generic 'no release' retry. Possible duplicates noted by #888: TRV-20261225-00139/00146/00148, TRV-20261226-00003/00051 (likely the same cause).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: both batch answers for job rel-st874-* were CANNOT (the test file to change was not in the job files). Re-run #874 on TRV-20261218-00006 with tools/release-gate-tests/test_markdelivery_migration.php and app/lib/ReleaseWatch.php as the job files."
+    }
+   ],
+   "session": "st-889-270101021338"
   }
  ]
 }
