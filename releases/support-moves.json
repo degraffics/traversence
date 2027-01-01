@@ -51790,6 +51790,31 @@
    "evidence": "Cause: the build job's packet carried no files. SupportRun::sendBuildJob (site/app/lib/SupportRun.php:1470-1480) collects live files only by regex #\\b(?:app|website|trvgo)/...\\.(php|js|css|json|html)# over the done tasks' evidence and the handoff plans they name. Task #2137's plans named scripts/support_tick.php, QueueTruth, SupportQueue and the migration without the app/ prefix or a .php name, so $paths was empty and the prompt said 'The live files the plans name: (none named)'. The job then answered CANNOT (ReleaseJob::cannot, ReleaseJob.php:13) and the one code retry got the same packet, so it failed twice. The files exist on the live mirror (site/app/scripts/support_tick.php, site/app/lib/QueueTruth.php, SupportQueue.php, ReleaseJob.php), so release_job.py's prompt is not at fault, the file gathering is. Fix: re-plan task #2137 so its plan names full paths (app/scripts/support_tick.php, app/lib/QueueTruth.php, app/lib/SupportQueue.php, the migration under app/migrations/) and re-run it. Separately, make sendBuildJob resolve bare class names or scripts/ and lib/ paths to app/ files. That is a fix to the Tier 1 build lane, left for the ticket's resolving task. Read only; no site files changed.",
    "actions": [],
    "session": "st-2177-270101160513"
+  },
+  {
+   "n": 3874,
+   "task": 2720,
+   "ticket": 469,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: the only open question is task #2156 (ADR and duplicate check) stopped twice. Its ADR half returned Go:open and cites decisions/0184 (support queue) as the governing source, so not a blocker; its duplicate half names TRV-20261225-00139, -00146, -00148, TRV-20261226-00003, -00017 as possible duplicates of the same release-job failure. Rerunning gives the same result, so withdraw it. Done-when already allows merging into the covering duplicate.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #2156 stops for good: rerunning repeats the same No-go. ADR: 0184 governs (support queue); nothing new is decided. Duplicate: this ticket (release job for #2136 lacking named files) is treated as a duplicate of the earlier release-job build failure tickets listed; merge it into the earliest, TRV-20261225-00139, from Related tickets, and the work continues there.",
+     "cite": "decisions/0184-the-support-queue.md; thread diagnostic runs 1-2"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2156,
+     "reason": "Stopped twice with the same result; its ADR check names 0184 (already set) and its duplicate check is answered by the merge ruling."
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I, Project Manager): #2156 withdrawn; ADR = 0184 already set; ticket is a duplicate of the earlier release-job failure tickets (earliest TRV-20261225-00139), to be merged there."
+    }
+   ],
+   "session": "st-2720-270101160450"
   }
  ]
 }
