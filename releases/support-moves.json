@@ -31631,6 +31631,23 @@
     }
    ],
    "session": "st-2070-270101050811"
+  },
+  {
+   "n": 2390,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Tier 4 No-go on zip-centre-point (diffed against mirror 9fdb91c; only ListingIdentity.php and FAQ 2600 change). load() is safer: a ZIP-centre point becomes null/approx, so relate() never calls two ZIP centres near and fewer pairs go exact. But publicPlace() drops ZIP-centre points BEFORE Nations::at, and that loosens one hold: if listing A's stored point is its ZIP's middle and that middle lies on a nation's land (common where a ZIP's centre sits on reservation land, e.g. 86515), while its twin B has a point of its own off the land, live holds the pair (A's point hits Nations::at) but this zip returns false, so containment clears and the pair can merge by code (beforeShow 793, recheck 465) and audit 927 (line 1078) lets such a merge stand. A ZIP on a nation's land is the one hint we have that A may be there, so this must still hold (0066, R33; Guard 1270/1278). Fix in place, small: in publicPlace ask Nations::at for every point first, ZIP centres included (any inside holds, as live), then drop ZIP centres only when deciding whether a point of its own is left to clear (none left holds). Add a variants-db case: ZIP centre on the land + twin's own point off it = held. Everything else (no point holds, read failure holds with ticket identity-public-place/identity-zip-centre, KIND_GROUPS public/nation unchanged, no data change, no pin or shown change: map and Landmarks::visible untouched) passes; re-send for Tier 4 after the fix.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5gkh48pv6naprRNhym",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3125"
+   ],
+   "evidence": "Gate tier4: No-go. Tier 4 No-go on zip-centre-point (diffed against mirror 9fdb91c; only ListingIdentity.php and FAQ 2600 change). load() is safer: a ZIP-centre point becomes null/approx, so relate() never calls two ZIP centres near and fewer pairs go exact. But publicPlace() drops ZIP-centre points BEFORE Nations::at, and that loosens one hold: if listing A's stored point is its ZIP's middle and that middle lies on a nation's land (common where a ZIP's centre sits on reservation land, e.g. 86515), while its twin B has a point of its own off the land, live holds the pair (A's point hits Nations::at) but this zip returns false, so containment clears and the pair can merge by code (beforeShow 793, recheck 465) and audit 927 (line 1078) lets such a merge stand. A ZIP on a nation's land is the one hint we have that A may be there, so this must still hold (0066, R33; Guard 1270/1278). Fix in place, small: in publicPlace ask Nations::at for every point first, ZIP centres included (any inside holds, as live), then drop ZIP centres only when deciding whether a point of its own is left to clear (none left holds). Add a variants-db case: ZIP centre on the land + twin's own point off it = held. Everything else (no point holds, read failure holds with ticket identity-public-place/identity-zip-centre, KIND_GROUPS public/nation unchanged, no data change, no pin or shown change: map and Landmarks::visible untouched) passes; re-send for Tier 4 after the fix.",
+   "ticket": 393,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "2176ded513a1e65359d3d2169a1f09294ec3c95a9c7199717c0ecc53cb4adac9",
+   "at": "2027-01-01T05:12:13Z"
   }
  ]
 }
