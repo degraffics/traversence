@@ -24301,6 +24301,28 @@
    "evidence": "Layout half: Playwright (Chromium) on design/support-queue-mockup.html measured now: scrollWidth 1280 at viewport 1280 and 390 at viewport 390, so no sideways scroll at either width. Approval half: Rulings holds no entry starting with \"[Jason's own\"; every entry is marked \"[Not Jason's own answer: never his approval]\". The 'Approve both' quotes in handoffs/support-step4-mockup.md and agent/CEO/PM rulings are typed text and approve nothing. The Done-when's 'Jason approves it' is therefore not met. Not a layout fault: needs Jason's own marked approval (Tier V Decision Brief through the CEO, ADR manager check first).",
    "actions": [],
    "session": "st-1679-270101003412"
+  },
+  {
+   "n": 1820,
+   "task": 1659,
+   "ticket": 298,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and results 1159-1161. Nothing is asked of Jason: the escalation is only 'time allowed passed' (244 of 240 min), a Tier I clock event, so it is decided here. The work is on main (PR #3085, run_record.py; Release & QA Go at bfa432f). The one open part of the Done-when is its test. I re-ran tools/workflow-tests/test_runs_to_support.py: 15 tests, 5 errors, all SystemExit from support_move.add_record (support_move.py:399, support move 1158: a builder passes --context). The test's Builder-role start/release fixtures lack context, so the fixture is stale and the workflows are fine. Ruling: keep Tier I; the work goes on as a Resolving task for the builder.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I stays. The time-allowed escalation needs no Founder ruling. The remaining work is a test-only fix: pass context=<small k> in the Builder records in tools/workflow-tests/test_runs_to_support.py (rec() and its start/release callers), then re-run to 15/15. Workflows and readers are unchanged.",
+     "cite": "decisions/0184 section 1 (time alone does not change the tier); support move 1158 (builder context); ticket thread result 1160"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix the stale fixture in tools/workflow-tests/test_runs_to_support.py: give Builder start/release records a context (support move 1158), re-run to 15/15, push to main via PR",
+     "action": "build",
+     "agent": "builder"
+    }
+   ],
+   "session": "st-1659-270101003413"
   }
  ]
 }
