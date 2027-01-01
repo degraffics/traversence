@@ -60034,6 +60034,23 @@
    "evidence": "Ticket is already Escalated (move by st-3382 at 19:26:04: GaugeTasks.php 171542 bytes exceeds Batch packet limit; needs send.py machinery fix). Escalated takes none of the moves, so no action runs stopped task #3390 again.",
    "actions": [],
    "session": "st-3398-270101192724"
+  },
+  {
+   "n": 4475,
+   "task": 3402,
+   "ticket": 543,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change on this ticket. Checked: onBuildAnswer (CANNOT stops at once with one question on the task's own ticket, no re-send, no System ticket) is in the repo (handoffs/verify-now-b2-2263/app/lib/SupportRun.php:475, handoffs/2530-release); cause per task #2621 is sendBuildJob's 150000-byte live-file cap vs TaskCall.php at 310232 bytes; rulings and task #3399 say nothing needed. Files: none changed; tests: none new (existing tools/deciding-pm-tests cover the PM path). Remaining work (ticket 12 task #2610) belongs on ticket 12: smaller target, excerpt packet or session build. Done-when set so the ticket can close.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No machinery change is needed: the CANNOT handling (SupportRun::onBuildAnswer, #2263/support #568) is in main and the cause (file over the 150000-byte packet cap) is recorded; the follow-up for ticket 12 task #2610 (smaller target, excerpt packet or session build) is recorded on ticket 12.",
+     "cite": "decisions/0184; task #2621 and #3399 results"
+    }
+   ],
+   "session": "st-3402-270101192652"
   }
  ]
 }
