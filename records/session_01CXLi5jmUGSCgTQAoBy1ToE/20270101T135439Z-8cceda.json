@@ -1,0 +1,28 @@
+{
+ "id": "20270101T135439Z-8cceda",
+ "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
+ "at": "2027-01-01T13:54:39Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "571",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "e4fb596f73d6147635d9aa0d8ae83e83fec3286981c5ac86e87f8b7163cea4f6",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jmUGSCgTQAoBy1ToE",
+  "--note",
+  "Gate tier4: Go on sm-dup-cross-family (PR #3160; zip sha256 e4fb596f matches). Diffed against the live mirror: SupportSettle.php (crossFamily, relatedCount, RELATED), SupportQueue.php (diagnose's duplicate half and the tick's dup_related), plus the FAQ; php -l is clean. Against 3508: (1) System channel only, families by SupportSettle::family (the intake map, else the stable id). Any other channel, or a System ticket without a key, keeps today's check. A match with no intake key counts as another family, which is the intake-source reading of 'another finding', and it's still shown. (2) Cross-family matches are written on their own thread line, 'Related (another finding): TRV-…' (the first 5, then a count), with the evidence naming both families. It isn't a No-go, and pureDup reads only the Diagnostic run's own lines. (3) Same-family matches stay the duplicate half's go or No-go and feed 2787's code answer. (4) It's in diagnose's duplicate half, by code, tested per the builder (no_dead_ends 152/152, 4 failing before); not rerun here. (5) dup_related is on the tick (a running total of Related lines), and the Undo is reverting the release. The 0184 §5 note comes as its own docs PR (release-send refuses decisions/ in a handover), as the builder says."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jmUGSCgTQAoBy1ToE"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jmUGSCgTQAoBy1ToE)"
+}
