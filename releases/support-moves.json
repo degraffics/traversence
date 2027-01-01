@@ -40610,6 +40610,21 @@
    "run": "53116622537",
    "evidence": "Actions run 53116622537 started (call st-2585-270101090214)",
    "session": "st-2585-270101090214"
+  },
+  {
+   "n": 3058,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go on r3 (PR #3140 c25c522f8; zip sha256 verified 84b810d0...). Against c333e990 (my Go 3009) only Nations::holdReady and release.json differ. holdReady now SELECTs the table (ERRMODE_EXCEPTION, 42S02 only; other errors rethrow), creates it only outside a transaction, and inside one throws RuntimeException before any hold or point move; every caller that holds a transaction (api/ingest.php, IntakeStager approve/merge, AddBusiness via Database::transaction, which rolls back on Throwable) rolls the raw point back whole, so no point on a nation's land is committed unheld, nothing is published and nothing is deleted (the intake row stays staged, ingest reports an error). guardNow and AddBusiness make the table before opening theirs; restore/undoSource call it before their own. The throw path only fires when the point is on the land (after at()). No other DDL in the guarded paths. php -l clean on all 6 PHP files; 510-db case (0) covers throw+rollback, create outside, commit/rollback together (builder's 37/37 on MariaDB; not rerun here: no MariaDB in this container). Rest unchanged from my Go 3009; the 0066 owner-exemption stays a Suggest a change for the ADR manager.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5kQTVjS8ybVoWLnHvB",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go on r3 (PR #3140 c25c522f8; zip sha256 verified 84b810d0...). Against c333e990 (my Go 3009) only Nations::holdReady and release.json differ. holdReady now SELECTs the table (ERRMODE_EXCEPTION, 42S02 only; other errors rethrow), creates it only outside a transaction, and inside one throws RuntimeException before any hold or point move; every caller that holds a transaction (api/ingest.php, IntakeStager approve/merge, AddBusiness via Database::transaction, which rolls back on Throwable) rolls the raw point back whole, so no point on a nation's land is committed unheld, nothing is published and nothing is deleted (the intake row stays staged, ingest reports an error). guardNow and AddBusiness make the table before opening theirs; restore/undoSource call it before their own. The throw path only fires when the point is on the land (after at()). No other DDL in the guarded paths. php -l clean on all 6 PHP files; 510-db case (0) covers throw+rollback, create outside, commit/rollback together (builder's 37/37 on MariaDB; not rerun here: no MariaDB in this container). Rest unchanged from my Go 3009; the 0066 owner-exemption stays a Suggest a change for the ADR manager.",
+   "ticket": 510,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "84b810d0384ba3aa2846b79a82139d462a004abecb9a22ee77815e2dcc4fe4c3",
+   "at": "2027-01-01T09:04:42Z"
   }
  ]
 }
