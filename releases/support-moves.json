@@ -38204,6 +38204,22 @@
    "evidence": "Sent and merged by code (release-send): PR #3137 sq-refused-407e.zip (sha256 a8e1f7d3fac49ed90c5e50ccedaaffddcec58a3d652a832f9fcd8aa41a5a0325): sq-refused-407e.zip is in main (e5e57e365, PR #3137), run https://github.com/degraffics/traversence/actions/runs/53110584570.",
    "ticket": 407,
    "at": "2027-01-01T08:11:44Z"
+  },
+  {
+   "n": 2886,
+   "task": 2390,
+   "ticket": 404,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. The Diagnostic's ADR line is Go/open; its duplicate line only lists 5 tickets (00139, 00146, 00148, 20261226-00003/00017) that are build-job failures of other tasks (e.g. #808, #819), not task #1391, so not an exact duplicate. Task #1585 already found the cause: both batches returned a one-line CANNOT because #1391 (crawler assigns only Open hubs) was sent with another ticket's sources and release 4 (#872) is already live; not the Batch lane or release_job.py. Running the Diagnostic again would repeat the same No-go.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #1585 result: task #1391 on TRV-20261225-00122 was mis-scoped (wrong sources, work already live as release 4 #872), so the batch answered CANNOT twice. Fix: re-scope #1391 with the crawler files named, or close it as already live; do not re-send the same job. Related build-job tickets 00139/00146/00148 and 20261226-00003/00017 concern other tasks."
+    }
+   ],
+   "session": "st-2390-270101080911"
   }
  ]
 }
