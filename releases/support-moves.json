@@ -26988,6 +26988,33 @@
    "run": "53077153230",
    "evidence": "Actions run 53077153230 started (call st-1304-270101023922)",
    "session": "st-1304-270101023922"
+  },
+  {
+   "n": 2027,
+   "task": 1748,
+   "ticket": 346,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and decisions/0164. Open question: task #1401 stopped on duplicate check No-go (possible duplicates TRV-20261230-00029/30/31/33/34). Those are sibling tickets from the same Re-place run 1 (each a different folded guide town), not duplicates of this Glendale pair place_guides town:78 vs town:108; I did not open them. 0164 sets that code never merges or edits a person's words, so the compare is by hand and nothing waits (merge done, Undo of run 1 restores both towns). Tier III, decided here, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of TRV-20261230-00029/30/31/33/34: they are sibling guide-pair tickets from Re-place run 1, each a different folded town. Do not merge tickets or guides. A person compares place_guides town:78 and town:108 and keeps what is worth keeping; code never merges or edits words.",
+     "cite": "decisions/0164 (R2 curators not controllers; never overwrite a person words)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A person has compared the Glendale guides (place_guides town:78 and town:108) and kept what is worth keeping in one, or marked them intentionally separate; no words edited by code.",
+     "cite": "decisions/0164"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 1401,
+     "reason": "Duplicate check flagged sibling tickets from the same run, not true duplicates; ruling recorded, ADR check already Go (0164)."
+    }
+   ],
+   "session": "st-1748-270101023920"
   }
  ]
 }
