@@ -34737,6 +34737,23 @@
     }
    ],
    "session": "st-2237-270101063645"
+  },
+  {
+   "n": 2625,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build gate Go for recrawl-zip-overwrite r2 (zip 78f5912a verified = PR #3132 head ce3bf8ef), on live mirror 3dca22e (Sync 05:32). My No-go 2595 (the claim) and the Guard's 2596 are answered. The only code change since 3f9b5f86: keepPoint's own-point branch now also needs offNationsLand(). That returns true only when the nations' tables answer, nation_shapes has rows and Nations::at of the stored point is null. It returns false with the shapes not loaded, with no point, or on a read error (with its ticket). So on a nation's land, or when it can't tell, the re-crawl writes as live does: no precise point is held there by this path. A person's or the Census's point is still kept, as on live. A find's own point still replaces, and a ZIP middle never replaces an own point off the land. My earlier checks hold: a real move can't keep a wrong point, because this update is reached only by the same name, address and ZIP (composite_hash). MariaDB 10.11, fresh bench: recrawl-point 16 passed, 0 failed on this zip. On 3f9b5f86 the new cases fail 2 ((f) a precise point on a nation's land kept; (g) a point kept with the shapes not loaded). variants-db 99/0; variants 90/0. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5ipKeF1k45JH4zjsqe), with main's claims: clean, FAQ 2270 now claimed. map_check Go. The nations'-land side is the Guard's gate. Not run: send.py --check (refused by the session hook).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5kGXkuVLqVuTKoSUNE",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3132"
+   ],
+   "evidence": "Gate build: Go. Build gate Go for recrawl-zip-overwrite r2 (zip 78f5912a verified = PR #3132 head ce3bf8ef), on live mirror 3dca22e (Sync 05:32). My No-go 2595 (the claim) and the Guard's 2596 are answered. The only code change since 3f9b5f86: keepPoint's own-point branch now also needs offNationsLand(). That returns true only when the nations' tables answer, nation_shapes has rows and Nations::at of the stored point is null. It returns false with the shapes not loaded, with no point, or on a read error (with its ticket). So on a nation's land, or when it can't tell, the re-crawl writes as live does: no precise point is held there by this path. A person's or the Census's point is still kept, as on live. A find's own point still replaces, and a ZIP middle never replaces an own point off the land. My earlier checks hold: a real move can't keep a wrong point, because this update is reached only by the same name, address and ZIP (composite_hash). MariaDB 10.11, fresh bench: recrawl-point 16 passed, 0 failed on this zip. On 3f9b5f86 the new cases fail 2 ((f) a precise point on a nation's land kept; (g) a point kept with the shapes not loaded). variants-db 99/0; variants 90/0. Lint clean, nothing past PHP 8.0; no migrations. Zip check as the handover's session (session_01CXLi5ipKeF1k45JH4zjsqe), with main's claims: clean, FAQ 2270 now claimed. map_check Go. The nations'-land side is the Guard's gate. Not run: send.py --check (refused by the session hook).",
+   "ticket": 455,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "78f5912ac0168e7fd2a47c44a7f1eec2291032f2ad8ecb8bffed00fb1880f9f3",
+   "at": "2027-01-01T06:39:43Z"
   }
  ]
 }
