@@ -66276,6 +66276,30 @@
    "evidence": "Sent and merged by code (release-send): PR #3184 sm-queue-six-a2-644.zip (sha256 fe5bafc944e4c8d2a4e2ec373e008d5e244a79046152983c8f3f026aafab6091): sm-queue-six-a2-644.zip is in main (ff6f2444e, PR #3184), run https://github.com/degraffics/traversence/actions/runs/53204515303.",
    "ticket": 644,
    "at": "2027-01-01T21:56:07Z"
+  },
+  {
+   "n": 4883,
+   "task": 3644,
+   "ticket": 437,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read thread and rulings. Nothing here is a Founder (Tier V) ruling: the CANNOT hand-off is live and tested (build_job_cannot.php, 13 checks pass, per #3333/#3550). The open piece, the TaskCall.php repeat gate (310 KB, over the Batch whole-file cap), was already ruled an expedited machinery-session fix (task #3601, 0184 \u00a78, CLAUDE.md R0). Task #3628 put it on the Batch release job anyway, which returned CANNOT for the same size reason; the PM escalated it to Tier V by mistake. Re-running the Batch lane is pointless; Jason is not needed. Machinery problems go to the session manager (R20).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, not V: nothing here needs Jason. The CANNOT hand-off is live and tested. The #1765 repeat-gate fix in app/lib/TaskCall.php is a machinery-session fix (0184 \u00a78), never a Batch-lane build; no further release-job re-run of it (#3628 failed the same way as #3562).",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R20; tasks #3601, #3628"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 4,
+     "cite": "task #3601 ruling; decisions/0184 \u00a78"
+    }
+   ],
+   "session": "st-3644-270101215203",
+   "to": "Session manager",
+   "question": "Assign a machinery session (0184 \u00a78) to fix the #1765 repeat gate in app/lib/TaskCall.php with the live file, run chain_repeat_test.py, verify-repeat-gate-2160-test.py and build_job_cannot.php, send it through send.py and record it on this ticket: can you start one?"
   }
  ]
 }
