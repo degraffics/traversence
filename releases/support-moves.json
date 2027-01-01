@@ -35419,6 +35419,27 @@
    "run": "53104030721",
    "evidence": "Actions run 53104030721 started (call st-2322-270101070034)",
    "session": "st-2322-270101070034"
+  },
+  {
+   "n": 2676,
+   "task": 2321,
+   "ticket": 301,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed. No file or code change. Move 511 (task #1175) came from the stale call st-1175-261226213502 after #1175 was re-queued on st-1175-261226230547. The site guard refused it correctly, and the newer call's result is the one that counts (thread and task #1181). No tests apply because nothing changes. Only housekeeping remains: the possible duplicates TRV-20261225-00137 and TRV-20261226-00100 can be merged from Related tickets.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Nothing needed: the guard refused a stale call's move correctly; the newer call for task #1175 carries the result; ticket closed with that cause recorded.",
+     "cite": "task #1181 result and thread line 2027-01-01 06:59:58"
+    },
+    {
+     "type": "reply",
+     "body": "No fix needed: the stale-call refusal is the guard working as designed."
+    }
+   ],
+   "session": "st-2321-270101065958"
   }
  ]
 }
