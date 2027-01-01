@@ -57006,6 +57006,31 @@
    "run": "53178706834",
    "evidence": "Actions run 53178706834 started (call st-2563-270101181253)",
    "session": "st-2563-270101181253"
+  },
+  {
+   "n": 4265,
+   "task": 3035,
+   "ticket": 535,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #2556 stopped on a No-go from the diagnostic (ADR check returned 'open' for the ADR manager, citing 0184 only as the support-queue decision; duplicate check lists 5 earlier similar tickets). Read tools/batch/release_job.py: its SYSTEM prompt answers 'CANNOT: <why>' when sources are insufficient. The alert's own text says task #2540 got CANNOT because the plans decided no code change is needed and TeamRunner/TaskCall were withheld at the size limit: the job refused correctly, so the job/tooling is not at fault and no fix to release_job.py is owed. Both No-go findings are bookkeeping, not blockers.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The build job for TRV-20270101-00003 task #2540 answered CANNOT correctly: the ticket needs no code change, so re-running it a third time cannot succeed. No change to release_job.py or the Batch lane is needed. The fix is on TRV-20270101-00003: withdraw or close task #2540 as no-code-change, not re-run it. The ADR check is open only for the ADR manager; 0184 (support queue) is the only decision it cites and nothing here contradicts it. The duplicate check is answered on the duplicates list: merge from Related tickets only if the ADR manager confirms the same cause.",
+     "cite": "tools/batch/release_job.py SYSTEM prompt (CANNOT rule); decisions/0184-the-support-queue.md; R0 (Tier I decided here)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2556,
+     "reason": "Stopped on bookkeeping No-go twice; its open ADR item goes to the ADR manager as a normal step and needs no rerun here. Ruling recorded."
+    },
+    {
+     "type": "reply",
+     "body": "Ruling (Tier I, decided here, not sent to Jason): the #2540 job failure is a correct CANNOT (no code change needed), not a tooling fault. Next: on TRV-20270101-00003 withdraw or close task #2540 as no-code-change instead of re-running it. Task #2556 is withdrawn; remaining diagnose tasks (#2557, #2558) continue."
+    }
+   ],
+   "session": "st-3035-270101181000"
   }
  ]
 }
