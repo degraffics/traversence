@@ -61162,6 +61162,23 @@
    "run": "53190076146",
    "evidence": "Actions run 53190076146 started (call st-3485-270101194610)",
    "session": "st-3485-270101194610"
+  },
+  {
+   "n": 4549,
+   "task": 2724,
+   "ticket": 558,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet and decisions/0184 \u00a71 and 0183 \u00a71 (priority definitions). Category Alert: a failure the site found in itself is an Alert (0184 \u00a71; the intake rule is on the thread). Area config/releases: the component that raised it, the release job (build-job-st2703). Priority: Urgent (2), kept. The failed build job blocks task #2703 on TRV-20270101-00033, and 0183 \u00a71 defines Urgent as blocking other tickets. The clock has already raised it to Urgent, and the intake's provisional 3 is replaced. Tier I: the Project Manager decides it, with no Founder ruling needed, as 0184 says the tier is the 0180 tier of whoever holds authority. Source of the cause: #568 (release #971, SupportRun::buildCannot) answers it, per the thread. Nothing here was defaulted; the 'needs mapping' flags for priority and tier are settled.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier = authority holder; Tier I decided by the Project Manager); decisions/0183 \u00a71 (Urgent = blocks other tickets)"
+    }
+   ],
+   "session": "st-2724-270101194247"
   }
  ]
 }
