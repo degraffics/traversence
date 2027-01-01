@@ -1,0 +1,143 @@
+{
+  "ticket": 548,
+  "path": [
+    {
+      "kind": "manifest",
+      "name": "local/nations"
+    },
+    {
+      "kind": "render",
+      "name": "website/admin/nations.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Nations.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/AdminModules.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/admin/Access.php"
+    },
+    {
+      "kind": "table",
+      "name": "staff_accounts"
+    }
+  ],
+  "data": [
+    {
+      "kind": "table",
+      "name": "staff_accounts",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "admin_permissions",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "nation_held_points",
+      "access": "write",
+      "where": "live-code"
+    }
+  ],
+  "reuse": [
+    "app/admin/AdminModules.php:canSection",
+    "app/admin/AdminModules.php:canTool",
+    "app/admin/Access.php:can",
+    "app/admin/Access.php:staff",
+    "app/lib/Nations.php:undoAllowed",
+    "app/lib/Nations.php:confirmers",
+    "app/lib/Nations.php:undoHold"
+  ],
+  "new": [
+    {
+      "ref": "app/lib/Nations.php:pageAllowed",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "pageAllowed",
+          "canSection('local', 'nations')",
+          "canTool('local/nations')",
+          "local/nations.view"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    },
+    {
+      "ref": "app/lib/Nations.php:PAGE_SECTION",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "PAGE_SECTION"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": []
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "page": "/admin/nations.php?held=1",
+      "account": "executive",
+      "width": 1280,
+      "element": "Points held on a nation's land",
+      "expected": "the held list opens for the test Executive (no Staff only)",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/nations.php?held=1",
+      "account": "founder",
+      "width": 1280,
+      "element": "Points held on a nation's land",
+      "expected": "the held list opens for the test Founder (no Staff only)",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/admin/nations.php?held=1",
+      "account": "executive",
+      "width": 390,
+      "element": "Points held on a nation's land",
+      "expected": "the held list at 390, no sideways scroll",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/faq.php#how-do-tribal-lands-appear",
+      "account": "none",
+      "width": 390,
+      "element": "How do tribal lands appear?",
+      "expected": "says the Nations page opens for staff who work in Get Local and for Executives",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    }
+  ],
+  "placement": {
+    "module": "local",
+    "aos_workspace": 3,
+    "quote": "Directory & Places (Get Local 360° Workspace)"
+  },
+  "public_page": {
+    "pages_entry": "/faq.php",
+    "menu": "none",
+    "quote": "their tools are the help pages (Help Center, Our approach, Privacy, Terms), in the rail on wider screens"
+  }
+}
