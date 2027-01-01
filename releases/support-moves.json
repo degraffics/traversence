@@ -40767,6 +40767,21 @@
    "run": "53116888938",
    "evidence": "Actions run 53116888938 started (call st-2581-270101090451)",
    "session": "st-2581-270101090451"
+  },
+  {
+   "n": 3069,
+   "task": 2581,
+   "ticket": 423,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in release_job.py or the Batch lane. Checked: task #1712 read both batch answers (research/ai-results/site-build-rel-st1689-270101004127 and -270101010008): each is the designed one-line CANNOT because the job's packet named app/admin/manifests.php, not a site file a release can carry. The real fix for #1689 (no_ticket_note + once-per-head session_tell in tools/page-audit/merge_reviewed.py) is in main via PR #3084 (merge 033073ea8); no_ticket_note is at merge_reviewed.py:104. Test tools/workflow-tests/test_merge_reviewed_pr.py run here: exit 0. No data fix, setting or code fix. Follow-up is on TRV-20261226-00091: check it against PR #3084 and close it as already fixed with no release; do not re-send the job unchanged.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "No fix needed on this ticket: release_job.py and the Batch lane worked as designed (both answers were the designed CANNOT; the job packet named the wrong file). Task #1689 fix is already in main (PR #3084, merge_reviewed.py no_ticket_note, test test_merge_reviewed_pr.py passes). Next: close TRV-20261226-00091 as already fixed, with no release."
+    }
+   ],
+   "session": "st-2581-270101090451"
   }
  ]
 }
