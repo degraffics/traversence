@@ -49799,6 +49799,22 @@
    "run": "53156967638",
    "evidence": "Actions run 53156967638 started (call st-2986-270101151246)",
    "session": "st-2986-270101151246"
+  },
+  {
+   "n": 3726,
+   "task": 2976,
+   "ticket": 294,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #2797 failed twice with the same No-go: the fix is in tools/page-audit/release_send.py, already merged in PR #3084 (e3fed4e3d) with gates_test; the build job can't change it. A rerun would fail again, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #2797 is a stale build task: the fix already merged in PR #3084 (e3fed4e3d) and its two No-gos say it cannot be built. It needs the tier owner to withdraw or reconcile it."
+    }
+   ],
+   "session": "st-2976-270101151206"
   }
  ]
 }
