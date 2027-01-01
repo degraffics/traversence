@@ -1,0 +1,130 @@
+{
+ "ticket": 455,
+ "release": "recrawl-zip-overwrite",
+ "checked_against": "degraffics/traverse-3way-sync main 3dca22e (Sync: 2027-01-01 05:32 UTC)",
+ "data_note": "No migration, no new column or table, nothing deleted. zip_coordinates is read (Geocoder::APPROX's rule); entities is written by upsertEntity's update as live does, now without latitude/longitude when the stored point is the listing's own and the find brings none of its own.",
+ "path": [
+  {
+   "kind": "endpoint",
+   "name": "website/api/ingest.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/crawler/IntakeStager.php:approve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:upsertEntity"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:hasOwnPoint"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:isOwnPoint"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/CrawlerIngest.php:offNationsLand"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Nations.php:at"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/Geocoder.php:APPROX"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates"
+  },
+  {
+   "kind": "table",
+   "name": "entities"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "nation_shapes",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "zip_coordinates",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "write",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/Geocoder.php:APPROX",
+  "app/lib/CrawlerIngest.php:fallbackCoordinates",
+  "app/lib/Nations.php:at",
+  "app/lib/Nations.php:ready",
+  "app/lib/SupportIntake.php:receive"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/CrawlerIngest.php:hasOwnPoint",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "hasOwnPoint",
+     "isOwnPoint",
+     "APPROX",
+     "fallbackCoordinates",
+     "ZIP's middle",
+     "zipCentre",
+     "offNationsLand",
+     "Nations::pin",
+     "shapesLoaded"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/Geocoder.php:37 APPROX: the one rule for a point that is none or its ZIP's middle (reused as SQL for the stored point)",
+     "app/lib/ListingIdentity.php:235 zipCentre: the same rule in PHP for the identity check (#393); private there, so isOwnPoint reads the same SQL for the find's point",
+     "app/lib/CrawlerIngest.php:544 the update path's person/Census keep (decisions/0058 §15), unchanged and folded into one keep",
+     "app/lib/ListingIdentity.php:221 shapesLoaded: nation_shapes with no rows counts as not loaded (Guard move 1278); private there, the same read repeated in offNationsLand"
+    ],
+    "none": "hasOwnPoint, isOwnPoint, offNationsLand: nothing in decisions/, tools/ or .github/, nothing on the live mirror"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/insights/cleanup",
+   "account": "none",
+   "width": 1280,
+   "element": "a re-crawl of a listing with a point of its own",
+   "expected": "recrawl-point.php: 16 passed, 0 failed on the mirror with the zip laid over (12 passed, 4 failed on live's code)",
+   "stage": "Build",
+   "tool": "tools/crawler-ingest-tests/recrawl-point.php"
+  },
+  {
+   "page": "/faq.php#why-is-a-pin-marked-approximate",
+   "account": "none",
+   "width": 390,
+   "element": "FAQ 2270's answer",
+   "expected": "the entry says a pin with a spot of its own keeps it when the crawler finds none, and that on a nation's land the nation's rules apply",
+   "stage": "Verify",
+   "tool": "smoke"
+  }
+ ],
+ "kinds": [
+  "content"
+ ]
+}
