@@ -45875,6 +45875,36 @@
     "session_01CXLi5ioW2p5F2Pf1FUpWKM"
    ],
    "at": "2027-01-01T11:08:21Z"
+  },
+  {
+   "n": 3439,
+   "task": 2775,
+   "ticket": 264,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Open question: tasks #2246 and #2254 stopped after CANNOT twice each. Cause: SupportQueue.php (~274 KB) and SupportRun.php (~305 KB) exceed the 150000-byte budget in SupportRun::sendBuildJob, so the job drops them, and release_job.py's prompt requires whole-file output, which is impractical at that size. Re-running the build job with more --files cannot succeed until sendBuildJob itself is fixed, and that file is one the job can't take. Tier I, so decided here. Authority: CLAUDE.md R0, 'only machinery bypasses the site': an expedited machinery fix by a session is the permitted exception (0184 \u00a78). The existing machinery tickets TRV-20270101-00081 and TRV-20270101-00086 carry it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The build job cannot build its own fix: SupportRun.php (~305 KB) is over the 150000-byte budget and whole-file output is impractical. Decision: the sendBuildJob fix (outline or named slice for oversized files, task-text paths read, CommsSetup.php carried) is an expedited machinery fix made by the session manager's machinery session, not by the build job. After it lands and the listed tests PASS (new test in tools/support-step5-tests/, build_job_retry.php, build_job_finish.php, no_dead_ends.php, test_release_job_cannot.php), task #1034 on TRV-20261218-00007 is re-run. Tier I, no Jason approval needed.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site; 0184 \u00a78); thread: rel-st2246-270101064208 and rel-st2254-270101064805 CANNOT"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2246,
+     "reason": "Superseded: re-running with more files cannot work until sendBuildJob is fixed; re-run once the machinery fix lands."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 2254,
+     "reason": "Superseded: the build job cannot edit the 305 KB SupportRun.php; the fix goes through an expedited machinery fix (R0)."
+    },
+    {
+     "type": "reply",
+     "body": "For the session manager: please assign the sendBuildJob fix as a machinery fix (see the ruling). Done-when stays as set. Then re-run task #1034 on TRV-20261218-00007."
+    }
+   ],
+   "session": "st-2775-270101110552"
   }
  ]
 }
