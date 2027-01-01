@@ -44391,6 +44391,27 @@
    "evidence": "Sent and merged by code (release-send): PR #3148 nations-page-548.zip (sha256 1f9e0a6bb27cc51fcba603a45c5f41726b5fc1746918bc32aebfa7e07512aa55): nations-page-548.zip is in main (254330e34, PR #3148), run https://github.com/degraffics/traversence/actions/runs/53124101390.",
    "ticket": 548,
    "at": "2027-01-01T10:21:14Z"
+  },
+  {
+   "n": 3333,
+   "task": 2726,
+   "ticket": 445,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the mirror (site/app/lib/SupportIntake.php runApproved L493-510, scripts/support_tick.php L16, data/support-intake-map.json first_batch, decisions/0184 notes 2026-12-24/31). Finding: runApproved today is a fixed first_batch (ids list, each once via fromWorkQueue/receive; second run adds nothing because receive returns created=false). It has NO rolling batch: no cap of 10, no open-count check, no next-10 step. 0184 only mentions the rolling batch as '#2334's rolling migration, 10 at a time', and tools/support-step5-tests/rolling.php is absent. So the Batch job's CANNOT was right: a test for 10-at-Incoming / none-while-open / next-10-when-all-Closed has no code to cover. PLAN: (1) app/lib/SupportIntake.php: extend runApproved in place (R3): after the first_batch pass, take at most 10 un-imported Work fix tickets (by legacy id, oldest first, from a new map key first_batch.rolling_ids or the Work queue query fromWorkQueue already uses) only when zero support tickets with a legacy_task_id written by code are in a status other than Closed; new helper SupportIntake::rollingOpen(PDO):int counts them; result array gains 'rolling' => [made, held]. Safe twice (receive's created flag). Failures go through noGo as now. Needs PHP 8.0 syntax (R37). (2) scripts/support_tick.php: no change beyond printing the new 'rolling' counts. (3) tools/support-step5-tests/rolling.php (run: php tools/support-step5-tests/rolling.php \"$SITE_APP\"), sqlite/test MariaDB, four checks: 10 taken in at Incoming from 25 candidates; second call with any open adds none; after all 10 set Closed the next 10 come in; repeating the run adds nothing. Must fail on old code. (4) FAQ/decision: a dated note in decisions/0184 stating the rolling rule (10, none while any open, next once all Closed), cited as the source, plus release.json naming ticket 445. Build by a session (not the Batch job) per the ruling on #2721; task #2725 (Batch run) will answer CANNOT again and should be withdrawn. The open 'open' definition (any status but Closed) is the one point to confirm with #1990's Done-when; it follows the request's own wording.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Implement the rolling batch in SupportIntake::runApproved (cap 10, none while any open, next 10 once all Closed; helper rollingOpen) and write tools/support-step5-tests/rolling.php with its four checks; run php tools/support-step5-tests/rolling.php \"$SITE_APP\" and cite PASS lines; add the dated 0184 note; release.json ticket 445",
+     "action": "build",
+     "agent": "Release & QA"
+    },
+    {
+     "type": "reply",
+     "body": "Plan recorded on task #2726: the code the test covers (a rolling batch in runApproved) does not exist yet, so the build adds it first and then the test."
+    }
+   ],
+   "session": "st-2726-270101101807"
   }
  ]
 }
