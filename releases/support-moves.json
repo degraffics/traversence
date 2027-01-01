@@ -57956,6 +57956,22 @@
     }
    ],
    "session": "st-3327-270101183530"
+  },
+  {
+   "n": 4332,
+   "task": 3328,
+   "ticket": 421,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3321's release job returned CANNOT: TaskCall.php is withheld at the size limit, and pm-task.yml and r6h_2067_db.php are not in its sources. The thread says the same packet gets the same answer, so a re-run would fail the same way. This ticket is also a repeat of the #1694 build failure. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3321 cannot build from its packet: TaskCall.php is withheld at the size limit and the other two files are missing from the sources. A re-run gets the same answer, so the packet or the release split needs a decision above this role."
+    }
+   ],
+   "session": "st-3328-270101183551"
   }
  ]
 }
