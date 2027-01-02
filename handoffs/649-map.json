@@ -1,7 +1,7 @@
 {
  "ticket": 649,
  "release": "go-codes-dynamic",
- "checked_against": "degraffics/traverse-3way-sync main 3146ab7 (Sync: 2027-01-01 23:25 UTC)",
+ "checked_against": "degraffics/traverse-3way-sync main 4f0d303 (Sync: 2027-01-02 01:58 UTC)",
  "path": [
   {
    "kind": "manifest",
@@ -193,8 +193,17 @@
    "page": "/admin/market/codes",
    "account": "executive",
    "width": 1280,
+   "element": "a sold code's drawer and a direct act POST to Repoint or Undo it",
+   "expected": "no actions in the drawer; the POST refused with its reason (Sold … no Undo here, its order), nothing moves; 85 passed",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/offers.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
    "element": "a shared page's code (kind Shared pages) opened in its drawer",
-   "expected": "Changeable says by our team (Repoint, with Undo) and the record it opens; Repoint and, after one, Undo: back to \u2026",
+   "expected": "Changeable says by our team (Repoint, with Undo) and the record it opens; Repoint and, after one, Undo: back to …",
    "stage": "Verify",
    "tool": "live-read:verify"
   },
@@ -221,7 +230,7 @@
  "placement": {
   "module": "market",
   "aos_workspace": "5",
-  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+  "quote": "Marketplace & Storefronts (Market 360° Workspace)"
  },
  "public_page": {
   "pages_entry": "/qr/manage.php",

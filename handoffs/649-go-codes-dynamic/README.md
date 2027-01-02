@@ -26,6 +26,14 @@ Built on Sync 2027-01-01 23:25 UTC (traverse-3way-sync 3146ab7); every file star
 - Renders: `page-1280.png`, `page-390.png` from `page.html` (the built `mine()` card with sample state: open, locked, Wi-Fi);
   no sideways scroll at 390. Rendered with sample state; the real run happens on live.
 
+## r3 (CTO Tier 4 No-go, move 5253)
+- The drawer hid Repoint and Undo on a sold code (r2), but `market/codes`' act still took a direct POST. It now refuses
+  `repoint` and `undo` on exactly the codes whose drawer shows Sold (not ours, `OwnCodeOffers::staffLine` set): "Not changed:
+  Sold to … It was sold, so there's no Undo here … Its order: /admin/order.php?id=…" (the reason and the way forward, R14/R26).
+- `tools/trvgo-tests/offers.php`: a direct act POST to Repoint and to Undo a sold code is refused and its target stays put:
+  85 passed (84/85 with the r2 zip). `go-codes-dynamic.php` 50/50. Built on Sync 2027-01-02 01:58 UTC (4f0d303); the
+  other files are r2's, unchanged (live hadn't moved under them). Zip go-codes-dynamic-3 replaces go-codes-dynamic-2.
+
 ## Admin's test
 - A shared page's code in /admin/market/codes: Changeable says our team changes it, and the record it opens; Repoint
   (a page on our site) and then Undo: back to … on the same drawer.
@@ -36,6 +44,7 @@ Built on Sync 2027-01-01 23:25 UTC (traverse-3way-sync 3146ab7); every file star
 - commercial.md §1.2's "Static codes can become Dynamic later by adding the QR plan": a docs follow-up with the CFO's view.
 
 ## What the system learned
+- Hiding a button is not a guard: the act handler repeats the drawer's own test, and the test posts the act directly (r3).
 - A page code keyed by the path as shared made one record two codes (with and without a slug); keying by the record is the
   fix, and a record type list (RECORDS) is the one place a new route changes.
 - send.py's --check is refused to sessions by the alignment hook, so map_check.py, rules_check.py and zipcheck.py are run
