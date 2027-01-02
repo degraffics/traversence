@@ -91198,6 +91198,16 @@
    "evidence": "Cause (read in live mirror code): app/lib/Notify.php deliverEmail() (lines 690-720) draws the branded card (Mailer::card) ONLY for kind founder.reminder (line 715: if kind === 'founder.reminder'). founder.batch, founder.decision, founder.critical and founder.message (kinds defined Notify.php:85-89; built in FounderMail::batch/decision/critical/messageOf) pass $html = '' to Mailer::send, so they go as plain text. Their plain text also carries raw addresses: the text part prints '<button>: <raw link>' (line 694) and the footer prints raw URL https://traversence.com/admin/dashboard/comms (line 697), and the reminder-only footer REMIND_FOOT is used for the card, so the other kinds have no card footer defined. Mailer::card (Mailer.php:82) returns '' unless title, button and a https://traversence.com/ url are present, so a founder.message with no url (messageOf adds a button only when url is set) would also need a fallback button. Fix scope: in deliverEmail draw Mailer::card for every founder.* kind with a per-kind footer (batch/decision/critical/message), keep a plain-text alternative without raw addresses, give message-without-link a safe fallback (plain card or link to the Pulse), and add a mail test rendering each of batch, decision, critical, message, reminder and asserting card markup present and no raw http/@ addresses in the body. Existing tests (tools/notify-founder-tests/*.php, tools/founder-tests/test_no_stale_sends.php) do not check the card, so the Done-when's mail test is new. Source: decisions/0172 note 2026-11-27; Notify.php; FounderMail.php; Mailer.php.",
    "actions": [],
    "session": "st-526-270102085643"
+  },
+  {
+   "n": 6876,
+   "task": 523,
+   "ticket": 106,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: app/lib/Database.php is missing from PIPELINE in tools/page-audit/send.py:383-385 (13 app/lib files). donewhen.chain_compare(zpath, mirror, PIPELINE, E2E, DOCS) (send.py:392) runs tools/batch-tests/e2e_chain_test.php only when the zip touches a PIPELINE file, so a Database.php-only zip skips the chain test. tools/page-audit/release_send.py:79-81 holds a second copy of the list, and the same omission there means such a zip is not treated as high-risk (release_send.py:252) and needs no Tier 4. Two tests keep the lists equal: tools/workflow-tests/gates_test.py:158-161 (every name in release_send.PIPELINE must appear in send.py) and release_send.py:81's note about test_release_send. Database.php is used by every chain step, and its .env loader caused the 2026-12-18 outage (#2308). Baseline: python3 tools/workflow-tests/release_send_test.py ran 54 tests, OK. It has no case for a Database.php-only zip. Fix for the Resolve step: add 'app/lib/Database.php' to PIPELINE in send.py and in release_send.py (donewhen.py:691 imports release_send's list). Then add a case to tools/workflow-tests/release_send_test.py: a zip carrying only Database.php gets the chain test (chain_compare selects it) and is marked Tier 4. Note: this makes Database.php releases Tier 4, which is the same treatment as the other pipeline files.",
+   "actions": [],
+   "session": "st-523-270102085512"
   }
  ]
 }
