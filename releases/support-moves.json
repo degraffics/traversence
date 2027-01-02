@@ -75738,6 +75738,16 @@
    "run": "53242546827",
    "evidence": "Actions run 53242546827 started (call st-3934-270102033224)",
    "session": "st-3934-270102033224"
+  },
+  {
+   "n": 5629,
+   "task": 3925,
+   "ticket": 35,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change is needed; the fix is already on main. Scope: releases/rules.json entries HANDOFF-NO-PROCEDURE and SESSION-ALIGNMENT now cite decisions/0184-the-support-queue.md \u00a75 note 2026-12-25 (an untrimmed source) with the exact quotes, not releases/queue-moves.json. tools/page-audit/rules_registry.py refuses TRIMMED sources (releases/queue-moves.json) with a 'Next:' line, so the fault can't come back. Checked: python3 tools/page-audit/rules_registry.py -> 'Go ; 58 rules, 37 gaps'; python3 tools/rules-tests/test_rules_registry.py -> 11 tests OK (includes test_a_real_quote_from_a_trimmed_move_still_passes, test_a_trimmed_source_is_refused_while_the_quote_is_still_there); test_rules_drift.py -> 5 tests OK; pytest tools/rules-tests -> 146 passed; rules_drift.py --base origin/main -> Go (a PR adding no rule fault is green, Done-when 3). No integration map: no code touched. Next step: Verify the PR workflow .github/workflows/rules-registry.yml is green on a current PR, then Resolve.",
+   "actions": [],
+   "session": "st-3925-270102032848"
   }
  ]
 }
