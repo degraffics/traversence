@@ -86131,6 +86131,16 @@
    "at": "2027-01-02T07:14:51Z",
    "work": 708,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 6456,
+   "task": 4195,
+   "ticket": 682,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the batch answer research/ai-results/site-build-rel-st2789-270102053256/rel-st2789-270102053256.md (confirmed present, with cost.json). Cause: the Batch job for ticket #2526 (release 2) answered CANNOT. Its plan named no files, so SupportQueue.php, support-console.php, design/mockups/2487/build-notes.md and support-list-status-test.php were never carried. The job must return whole files with unrelated lines unchanged, so it cannot build without them. Release 2 is also too big for one answer (status row and split line, per-login folding, first 5 and See all, priority-then-tier ordering, search and filters, waiting line, phone rows, short titles). The answer itself suggests a split: status row and ordering; folding and per-login state; search and filters; phone rows and short titles. This matches earlier result #4196. It is a machinery finding with no site change. Fix: the plan must name its files so they are carried in full, and release 2 must be split into smaller releases. Category, area, tier 1 and priority 3 were already confirmed in #4197.",
+   "actions": [],
+   "session": "st-4195-270102071006"
   }
  ]
 }
