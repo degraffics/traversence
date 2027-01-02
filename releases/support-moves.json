@@ -89724,6 +89724,16 @@
    "evidence": "Cause read from the ticket's own request (the alert's detail), not a code fault: build job rel-st4592-270102082820 for TRV-20261225-00046 task #4592 was not sent because 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait'. The automatic re-send failed for the same reason, so the job's packet, release_job.py and the Batch lane are not at fault; the guard rail worked as designed. The fix is a balance above the floor (a money matter under 0183 \u00a74.3 and R36, not for a session to decide), then re-run task #4592 from its ticket. Only the ticket packet was read; no tests were relevant to this step.",
    "actions": [],
    "session": "st-4609-270102082822"
+  },
+  {
+   "n": 6753,
+   "task": 505,
+   "ticket": 100,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, thread, rulings and handoffs/2445-plan.md ('Two releases', move 21970). No data fault: this is a development ticket, not a defect. Its scope is release 2 of #2445 (rest of C5: full Undo of Jason's ruling; C5a 'Ask the Project Manager'; C5b; C6; box outside Pending; FAQ 0020/0050/3050; 2-day reminder and 7-day close per 0184 s2, already set in claude-docs/support-queue-actions.md). Confirmed as recorded: tier 1, area config/control, Done-when as given. The duplicate flag (TRV-20261225-00052) is not shown to be a duplicate (ruling on thread, task 4547). Relevant tests exist under tools/support-step5-tests/ (founder_remind.php/.mjs, founder_wait.php, founder_answer_flow.php, founder_answer_guard.php) for the read in task 623. I ran none of them.",
+   "actions": [],
+   "session": "st-505-270102082946"
   }
  ]
 }
