@@ -72058,6 +72058,22 @@
     }
    ],
    "session": "st-3813-270102020503"
+  },
+  {
+   "n": 5325,
+   "task": 3814,
+   "ticket": 651,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix: nothing needed. No files change and no tests are added. Earlier results (tasks 3794, 3795) show the behaviour asked for in ticket #2162 is already live in release #757 (verified pass, site-audit/results/beforeafter/757.json). TeamRunner::auditReader (app/lib/TeamRunner.php:43) and TaskCall::auditRouteLine (app/lib/TaskCall.php:2433) exist on the live mirror. tools/pm-run-tests/audit-route-2162-test.py run with the app path passes 5 of 5. The Batch job rel-st2785-270102015715 answered CANNOT only because it was given no source files, so nothing is defective. Plan: record the cause and close the ticket as already delivered by release #757. Do not re-request the job. Read from the packet only; I did not re-run the test myself.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Nothing needed: release #757 already delivers the audit-route behaviour from ticket #2162. The Batch job rel-st2785-270102015715 answered CANNOT because it was given no source files, and it is not re-requested.",
+     "cite": "tasks 3794 and 3795 results; site-audit/results/beforeafter/757.json"
+    }
+   ],
+   "session": "st-3814-270102020514"
   }
  ]
 }
