@@ -74567,6 +74567,27 @@
    "evidence": "Confirmed by reading the request and thread: raised by the site's own code (build-job-st3853, component releases), so channel System, category Alert (0184 \u00a71), area config/releases. Duplicate check found no same-cause open ticket. Priority 3 and tier 1 confirmed: a build job failed twice after an automatic resend, a machinery fault in the batch lane with no live-site harm and no money or Tier 5 matter.",
    "actions": [],
    "session": "st-3878-270102030010"
+  },
+  {
+   "n": 5529,
+   "task": 3876,
+   "ticket": 656,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Job rel-st3853-270102024705 (research/ai-results/site-build-rel-st3853-270102024705/) came back end_turn with 260 tokens: two prose sentences, then 'CANNOT: the live app/admin/design-review.php already maps held to bad ...'. The same task #3853 was already released by the first job (rel-st3853-270102023009, Release #976, live, deliveries/README.md line 10), so the fix is live and Batch correctly had nothing to change. ReleaseJob::cannot() (app/lib/ReleaseJob.php:15) only matches CANNOT at the very start of the answer (regex \\A\\s*CANNOT:), so the prose before it meant the answer was read as not a release and the job was counted as failed twice, instead of a hand-off. Two causes: (1) task #3853 was re-run after its release was already live; (2) ReleaseJob::cannot() misses a CANNOT line that is not first, although tools/batch/release_job.py's SYSTEM asks for 'only one line'. No code changed in this step.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Make ReleaseJob::cannot() accept a CANNOT: line anywhere in the answer when the answer has no FILE/RELEASE blocks, with a test; then close the ticket as already released by Release #976",
+     "action": "build",
+     "agent": "Release & QA"
+    },
+    {
+     "type": "reply",
+     "body": "Diagnosis: the second job answered CANNOT (the fix from task #3853 is already live in Release #976) but put prose before it, and ReleaseJob::cannot() only reads CANNOT as the first line, so it counted as a failure."
+    }
+   ],
+   "session": "st-3876-270102030008"
   }
  ]
 }
