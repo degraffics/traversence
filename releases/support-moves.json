@@ -73491,6 +73491,16 @@
    "run": "53236959272",
    "evidence": "Actions run 53236959272 started (call st-273-270102023828)",
    "session": "st-273-270102023828"
+  },
+  {
+   "n": 5440,
+   "task": 3855,
+   "ticket": 26,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (CTO, Tier IV). Already set, cited not invented: #2383 built all four Done-when items. Item 1: builders never fetch the mirror; they hand a zip over on a claude/ PR and release-send.yml (MIRROR_READ_TOKEN) runs send.py's door, so sessions stay single-repo (handoffs/2383-build.md; release_send.py; rules.json session_hooks.release_send_only=true). Item 2: tools/test-db.json + testdb.py; tools/workflow-tests/test_db_config_test.py OK. Item 3: release_send.py land merges through land.py once gates are Go (support_gates.py); release_send_test.py and gates_test.py OK. Item 4: no_person.py; handoff cites #2380 live with no person (PR #2883); no_person.py 2380 now says 'Not yet', because support moves replaced the Work-queue records. Authority: no drops, no new rule, no Tier 5 matter. 0182 Settled 3 lets the PM approve Tier 1-2, and the CTO's Tier 4 record on #2383 (move 21164) carries the build. No Jason OK is needed. PLAN (tests in brackets): (a) extend no_person.py to read the support ticket's thread and gate moves (support_gates.py) [new test in tools/workflow-tests/]; (b) run one release end to end through release-send.yml, then no_person.py on it as Done-when 4's proof; (c) check the Done-when 1 claim by a refused-rule test in tools/rules-tests/test_session_hooks.py (ReleaseSendOnly). Files: tools/page-audit/no_person.py, tools/workflow-tests/.",
+   "actions": [],
+   "session": "st-3855-270102023411"
   }
  ]
 }
