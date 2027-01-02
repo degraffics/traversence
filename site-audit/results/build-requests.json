@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T21:49:50.860Z",
+ "at": "2027-01-02T00:49:39.942Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -3867,7 +3867,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "Release #408's page set compared again passes with /admin/config/identity read as new; a test in tools/piece3-tests/ covers a section missing from the live manifest read as new, and a real drop still fails.",
-   "session": "",
+   "session": "PM task call (280-270101225002)",
    "returned": "",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: no page changes. #280's Done when changes only the Piece 3 before-and-after comparison rule and its test in tools/piece3-tests/; /admin/config/identity is only the example read as new (already answered by the Project Manager on #5569, #14123, #14520). Nothing to draw; the Project Manager de…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
@@ -5014,8 +5014,8 @@
    "tier": 4,
    "build_brief": "Gate 3 (0181 §1) has no measure yet. (1) NEW app/lib/LaunchData.php::scorecard(PDO): per 1A town (cluster code 1A looked up, not hand-listed; towns via Guides::townsOf): live listings by the town's zips, guide status, Guides::score, a person's read (published or kept by a person, not auto_published), the 'no listings' note flag (UniversalSearch place-note path); green when listings>0, score>=Thresholds::get('launch_guide_score'), read, no note. Read-only, PHP 8.0. (2) app/lib/Thresholds.php GATES: add key launch_guide_score (number, default 70, min 50, max 100, step 1, 'score'; reason: gate 3's 70 per 0181's note; default ruled by Tier 4, 0163/0171); replaces the MIN_SCORE constant. (3) Guides::townsOf: optional filter by cluster code. (4) app/admin/tools.php explore/place_guides list: '1A scorecard' filter and Gate 3 column (green/red with reason) from LaunchData::scorecard; red rows open the guide. (5) UniversalSearch: only the note flag read; change only if a town with listings shows the note. Assumes micro_clusters has a code column holding 1A: apply session verifies the column name first. Test: apply session adds tools/guide-tests/test_launch_data.py (green/red per rule, threshold read from Thresholds). Follow-up: Gate 3's live fixes for any red town (listings, guides) are separate tickets.",
    "done_when": "On live, the 1A scorecard is green: every 1A town has listings, a guide that passed 0164's checks and a person's read, and no 'no listings' note where it has listings (0181 §1 gate 3; the 70 score per 0181's note on gate 3).",
-   "session": "PM task call (714-270101112723)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:30 UTC: PM task call (714-270101112723) was silent on it.",
    "help": [
     "Help request: task call 714-261218090336 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -5454,7 +5454,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6174,8 +6174,8 @@
    "tier": 5,
    "build_brief": "",
    "done_when": "tools/money-review-tests/client-payment-once.php on staging (QuickBooks sandbox only, R29) passes every case: same token twice posts once; two identical payments with own tokens both kept; recordPayment refused while tv-pay-<oid> is held; a charged card keeps its order_ledger row when received() throws; plus a new duplicate-webhook case: the same card charge key delivered twice leaves exactly one order_ledger row; ClientOrders.php:2192 and :1735-1744 re-read on the live mirror show the lock, the token key and the kept ledger row",
-   "session": "PM task call (759-270101112727)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:30 UTC: PM task call (759-270101112727) was silent on it.",
    "help": [
     "Help request: question rounds: 3 questions were answered on this ticket by its tier's role and its mockup step asks again (Thresholds design_rounds_max: 3): \"Design: #759's Done when is all server-side (ClientOrders::recordPayment lock, dedupe key, order_ledger write kept); no page, state or message a person sees changes, and '/testHere' is QuickBooksPay::testHere, a guard function, not a page path; the Project Manager decides (queue.py design 759 notpa…\" Answer here once settled; its next call starts then (decisions/0182 §2.4: never a loop).",
     "Help request: task call 759-261217071615 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7019,8 +7019,8 @@
    "tier": null,
    "build_brief": "1) QueueDispatch::record: a 'result', 'decision' or 'incident' note that names a cause as found or fixed (words: root cause, the cause was/is, caused by, cause fixed) must also cite the record that proves it (a record id 'record #N', a ticket-session id, a link or a test name) else it is refused with 'name the record that proves the cause (R7)'; a new private helper beside record holds the pattern. 2) DraftCheck::RULES gets an R7 line (a fix names the record that proves its cause) and DraftCheck::check returns a draft whose PLAN/CHANGES state a cause with no cited record (Assumes unverified), same shape as the existing rule refusals. 3) Corrections::TYPES 'review-unverified-cause': its 'fixed in' text names QueueDispatch::record and DraftCheck::check as the check; no other change. Test: the apply session adds tools/corrections-tests/test_unverified_cause.py (cause note without record refused, with record or link accepted, draft check refuses/accepts, TYPES text names the check). Follow-up (not here): queue.py's local pre-check mirroring the refusal, and the incident step's template in handoffs.",
    "done_when": "A check or rule in code or rules.json stops this error, named on this ticket with its test; a correction of this type after it is done reopens this ticket.",
-   "session": "PM task call (1114-270101112734)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:30 UTC: PM task call (1114-270101112734) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -8481,8 +8481,8 @@
    "tier": null,
    "build_brief": "Task #2067: The deciding PM proven, functional and reliable (continues #2061, closed early by release #650): r2e (repeats, watched conditions, run 49969130394's defects, guards, failed runs; plus Releases::take keeps a boolean \"more\" and send.py refuses a \"more\" the site would drop), r3 (every change kicks the PM, 5W in one writer), r4 (result vs time), r5 (the audit path)\nWhy: Jason, 2026-12-17 ~01:50 UTC: 'Fix this so I can count on the PM and its proven, functional, and reliable' (#2035 move 14228). #2061 closed at 04:05 UTC when release #650 (r2d) went live: its release.json said \"more\": true (a boolean), which Releases::take drops (it keeps only a string), so GaugeTasks::advance took r2d as the last part. Neither unconfirm nor reopen can bring it back (the senior CE\nGoal: Jason's tickets move to live on their own through the deciding PM, Tier 5 the only stop\nIn scope: app/lib/DecidingPm.php,app/lib/Releases.php,app/lib/QueueDispatch.php,app/lib/QueueTruth.php,tools/page-audit/send.py,tools/deciding-pm-tests/,tools/pm-run/\nDone when: (1) every open Do ticket moves on its own: each stop is a Tier 5 brief or a watched condition naming its event, no overdue expectation unacted; (2) five consecutive tickets Do to Done (live, byte-checked, verified, closed) with zero session touches, counted automatically (a session move is a rescue and resets the count); (3) two clean hours: no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; (4) every step records who/what/where/when/why; (5) the measures show on the Board\nStep 1: Sketch the wireframe of the screen it names, in the brand's tokens, before it's built (confirmed when: A person has the sketch: it fits 390px, uses only the brand's tokens, and each screen has one clear next action)",
    "done_when": "r2e_b_2067_db-test passes; r3_2067_db-test passes; expected_2067_db-test passes; r5_audit_path_2067_db-test passes; live shows each of r2e (a repeat or failed run re-taken, no stuck release), r3 (every change kicks the PM), r4 (an Overdue record on a ticket past its expected time) and r5 (a 'Live read for the verify (#2067 r5)' record) on a real ticket; five consecutive tickets Do to Done on live with zero session touches, counted automatically; two clean hours on live with no stuck release, unrouted question, write collision, re-take loop or Records-disagree row; every step records who, what, where, when and why",
-   "session": "PM task call (2067-270101112702)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:30 UTC: PM task call (2067-270101112702) was silent on it.",
    "help": [
     "Help request: task call 2067-261217133054 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow.",
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
@@ -9678,8 +9678,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (2169-270101112737)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:30 UTC: PM task call (2169-270101112737) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -9691,7 +9691,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -9823,7 +9823,7 @@
    "build_brief": "",
    "done_when": "",
    "session": "",
-   "returned": "Returned to the queue Dec 31, 23:25 UTC: PM task call (2176-261231112301) was silent on it.",
+   "returned": "",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -10490,7 +10490,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,650 ms for 6 records (usual 15 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-68",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,445 ms for 5 records (usual 22 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-68",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -10723,8 +10723,8 @@
    "tier": null,
    "build_brief": "Task #2263: Support queue step 5: build the queue list and ticket page as approved in design/support-queue-mockup.html v3 (fields, nine statuses, badge, folding, phone layout), as releases sized to fit; then the migration map (Jason's call, after the page exists).\nWhy: decisions/0184 order of work step 5; mockup v3 approved by Jason 2026-12-18 ~16:06 UTC ('Approve both'); wireframes design/support-queue-wireframes/.\nGoal: Support queue\nDone when: /admin/backoffice/support and /admin/backoffice/support/<id> render as the approved mockup at 1280 and 390 for the Founder, live and byte-checked, with one ticket made and moved through every status by code",
    "done_when": "/admin/backoffice/support and /admin/backoffice/support/<id> render as the approved mockup at 1280 and 390 for the Founder, live and byte-checked, with one ticket made and moved through every status by code",
-   "session": "PM task call (2263-270101030807)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:15 UTC: PM task call (2263-270101030807) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -10830,8 +10830,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "send.py refuses a zip whose map fails map_check or whose code reads app/migrations at runtime (tests); live-read support run shows /admin/backoffice/support drawn for the test Executive at 1280 and 390 (artifact); a live smoke check of an admin page with no sign-in reports couldn't check (test)",
-   "session": "PM task call (2271-270101112720)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 1, 23:30 UTC: PM task call (2271-270101112720) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -21324,7 +21324,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21540,7 +21540,7 @@
    "item": "Alarm: The Work queue's drain stays down",
    "what": "Alarm: The Work queue's drain stays down",
    "was": "task",
-   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (6 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
+   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (7 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
    "source": "The system: an alarm (dispatch:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21572,14 +21572,14 @@
    "late": false
   },
   {
-   "id": 2676,
-   "at_utc": "2027-01-01T18:44:28Z",
+   "id": 2677,
+   "at_utc": "2027-01-01T23:35:09Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: a PM run changed nothing (#2035)",
    "what": "Guard rail: a PM run changed nothing (#2035)",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 18:40 UTC: a new ticket #2675) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 317 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its records on #2035, https://git",
+   "why": "The deciding PM's triage run (asked at 23:31 UTC: a change on #714: a end record (and 11 more changes)) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 319 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing ",
    "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22042,127 +22042,127 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 123,
+   "count": 131,
    "last_day": [
     {
-     "record": 49113,
+     "record": 49228,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 21:36 UTC · A fetched batch answer (Jan 1, 21:31 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 23:58 UTC · A fetched batch answer (Jan 1, 23:52 UTC) not applied: no file…"
     },
     {
-     "record": 49107,
+     "record": 49219,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 21:29 UTC · A fetched batch answer (Jan 1, 21:21 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 23:47 UTC · A fetched batch answer (Jan 1, 23:32 UTC) not applied: no file…"
     },
     {
-     "record": 49099,
+     "record": 49209,
+     "ticket": 714,
+     "kind": "incident",
+     "words": "R6: PM task call (714-270101112723) · task #714 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1, 1…"
+    },
+    {
+     "record": 49208,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "R6: PM task call (759-270101112727) · task #759 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1, 1…"
+    },
+    {
+     "record": 49207,
+     "ticket": 759,
+     "kind": "incident",
+     "words": "0182: ticket #759 · task #759 · 2027-01-01 23:30 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall t…"
+    },
+    {
+     "record": 49206,
+     "ticket": 1114,
+     "kind": "incident",
+     "words": "R6: PM task call (1114-270101112734) · task #1114 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49205,
+     "ticket": 2067,
+     "kind": "incident",
+     "words": "R6: PM task call (2067-270101112702) · task #2067 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49204,
+     "ticket": 2169,
+     "kind": "incident",
+     "words": "R6: PM task call (2169-270101112737) · task #2169 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49203,
+     "ticket": 2271,
+     "kind": "incident",
+     "words": "R6: PM task call (2271-270101112720) · task #2271 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49202,
+     "ticket": 2271,
+     "kind": "incident",
+     "words": "0182: ticket #2271 · task #2271 · 2027-01-01 23:30 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
+    },
+    {
+     "record": 49189,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 21:18 UTC · A fetched batch answer (Jan 1, 21:03 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 23:15 UTC · A fetched batch answer (Jan 1, 23:02 UTC) not applied: no file…"
     },
     {
-     "record": 49094,
+     "record": 49188,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 21:03 UTC · A fetched batch answer (Jan 1, 20:58 UTC) not applied: no file…"
+     "words": "R6: PM task call (2263-270101030807) · task #2263 · 2027-01-01 23:15 UTC · claim held with no sign of work since Jan 1,…"
     },
     {
-     "record": 49083,
+     "record": 49183,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:52 UTC · A fetched batch answer (Jan 1, 20:45 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 23:00 UTC · A fetched batch answer (Jan 1, 22:40 UTC) not applied: no file…"
     },
     {
-     "record": 49077,
+     "record": 49160,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:45 UTC · A fetched batch answer (Jan 1, 20:37 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 22:40 UTC · A fetched batch answer (Jan 1, 22:35 UTC) not applied: no file…"
     },
     {
-     "record": 49071,
+     "record": 49155,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:35 UTC · A fetched batch answer (Jan 1, 20:25 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 22:33 UTC · A fetched batch answer (Jan 1, 22:21 UTC) not applied: no file…"
     },
     {
-     "record": 49050,
+     "record": 49150,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:11 UTC · A fetched batch answer (Jan 1, 20:05 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 22:20 UTC · A fetched batch answer (Jan 1, 22:14 UTC) not applied: no file…"
     },
     {
-     "record": 49018,
+     "record": 49144,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 20:02 UTC · A fetched batch answer (Jan 1, 19:56 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 22:12 UTC · A fetched batch answer (Jan 1, 22:04 UTC) not applied: no file…"
     },
     {
-     "record": 49005,
+     "record": 49141,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:46 UTC · A fetched batch answer (Jan 1, 19:37 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 22:04 UTC · A fetched batch answer (Jan 1, 21:59 UTC) not applied: no file…"
     },
     {
-     "record": 48998,
+     "record": 49126,
      "ticket": 2263,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:28 UTC · A fetched batch answer (Jan 1, 19:22 UTC) not applied: no file…"
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 21:52 UTC · A fetched batch answer (Jan 1, 21:40 UTC) not applied: no file…"
     },
     {
-     "record": 48988,
-     "ticket": 2263,
+     "record": 49124,
+     "ticket": 757,
      "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:19 UTC · A fetched batch answer (Jan 1, 19:14 UTC) not applied: no file…"
-    },
-    {
-     "record": 48980,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 19:10 UTC · A fetched batch answer (Jan 1, 19:05 UTC) not applied: no file…"
-    },
-    {
-     "record": 48968,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:59 UTC · A fetched batch answer (Jan 1, 18:51 UTC) not applied: no file…"
-    },
-    {
-     "record": 48913,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:44 UTC · A fetched batch answer (Jan 1, 18:36 UTC) not applied: no file…"
-    },
-    {
-     "record": 48900,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:33 UTC · A fetched batch answer (Jan 1, 18:27 UTC) not applied: no file…"
-    },
-    {
-     "record": 48883,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:17 UTC · A fetched batch answer (Jan 1, 18:11 UTC) not applied: no file…"
-    },
-    {
-     "record": 48874,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 18:09 UTC · A fetched batch answer (Jan 1, 17:41 UTC) not applied: no file…"
-    },
-    {
-     "record": 48826,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 17:38 UTC · A fetched batch answer (Jan 1, 17:32 UTC) not applied: no file…"
-    },
-    {
-     "record": 48786,
-     "ticket": 47,
-     "kind": "incident",
-     "words": "0182: ticket #47 · task #47 · 2027-01-01 17:31 UTC · No activity for 186.6 hours at Building (Priority 2: its stall tim…"
+     "words": "0182: ticket #757 · task #757 · 2027-01-01 21:50 UTC · No activity for 269.1 hours at Building (Priority 2: its stall t…"
     }
    ]
   },
@@ -22185,7 +22185,7 @@
  },
  "steps": {
   "window": {
-   "from_utc": "2026-12-19T00:00:00Z",
+   "from_utc": "2026-12-20T00:00:00Z",
    "days": 14
   },
   "source": "the site's records: control_ticket_sessions (decision, files, release, result, outcome, answer), control_gauge_task_moves and control_design_reviews (mockup, review, approve); never GitHub's run status",
@@ -22195,22 +22195,14 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 5022,
+   "agent": 4657,
    "escalation": 0,
-   "substitution": 1719,
-   "person": 602,
+   "substitution": 1693,
+   "person": 570,
    "governance": 0
   },
-  "agent_share": 0.745,
+  "agent_share": 0.733,
   "days": [
-   {
-    "day": "2026-12-19",
-    "agent": 427,
-    "escalation": 0,
-    "substitution": 26,
-    "person": 33,
-    "governance": 0
-   },
    {
     "day": "2026-12-20",
     "agent": 236,
@@ -22309,17 +22301,25 @@
    },
    {
     "day": "2027-01-01",
-    "agent": 977,
+    "agent": 1031,
     "escalation": 0,
     "substitution": 0,
-    "person": 36,
+    "person": 37,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-02",
+    "agent": 8,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
     "governance": 0
    }
   ],
   "roles": [
    {
     "role": "ADR check",
-    "agent": 366,
+    "agent": 365,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22343,7 +22343,7 @@
    },
    {
     "role": "Chief Information Officer",
-    "agent": 13,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22351,7 +22351,7 @@
    },
    {
     "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 13,
+    "agent": 9,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22359,7 +22359,7 @@
    },
    {
     "role": "Chief Marketing Officer",
-    "agent": 7,
+    "agent": 5,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22385,13 +22385,13 @@
     "role": "Editorial Director",
     "agent": 0,
     "escalation": 0,
-    "substitution": 437,
-    "person": 119,
+    "substitution": 434,
+    "person": 118,
     "governance": 0
    },
    {
     "role": "Guard rails",
-    "agent": 596,
+    "agent": 569,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22407,23 +22407,23 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1980,
+    "agent": 1918,
     "escalation": 0,
-    "substitution": 1124,
-    "person": 346,
+    "substitution": 1114,
+    "person": 331,
     "governance": 0
    },
    {
     "role": "Release & QA Engineering Lead",
     "agent": 0,
     "escalation": 0,
-    "substitution": 158,
-    "person": 105,
+    "substitution": 145,
+    "person": 89,
     "governance": 0
    },
    {
     "role": "Ticket guard",
-    "agent": 45,
+    "agent": 43,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22439,7 +22439,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1547,
+    "agent": 1313,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22447,7 +22447,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 427,
+    "agent": 398,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22455,105 +22455,6 @@
    }
   ],
   "day_role": [
-   {
-    "day": "2026-12-19",
-    "role": "ADR check",
-    "agent": 1,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Chief Information Officer",
-    "agent": 4,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Chief Information Officer (accepting system · Chief Information Officer)",
-    "agent": 4,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Chief Marketing Officer",
-    "agent": 2,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Editorial Director",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 3,
-    "person": 1,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Guard rails",
-    "agent": 27,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Project Manager",
-    "agent": 113,
-    "escalation": 0,
-    "substitution": 10,
-    "person": 15,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Release & QA Engineering Lead",
-    "agent": 0,
-    "escalation": 0,
-    "substitution": 13,
-    "person": 17,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "Ticket guard",
-    "agent": 2,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "result vs time (#2067)",
-    "agent": 240,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
-   {
-    "day": "2026-12-19",
-    "role": "the deciding PM (#2035)",
-    "agent": 34,
-    "escalation": 0,
-    "substitution": 0,
-    "person": 0,
-    "governance": 0
-   },
    {
     "day": "2026-12-20",
     "role": "Guard rails",
@@ -23412,7 +23313,7 @@
    {
     "day": "2027-01-01",
     "role": "Project Manager",
-    "agent": 693,
+    "agent": 736,
     "escalation": 0,
     "substitution": 0,
     "person": 28,
@@ -23424,7 +23325,7 @@
     "agent": 0,
     "escalation": 0,
     "substitution": 0,
-    "person": 2,
+    "person": 3,
     "governance": 0
    },
    {
@@ -23439,7 +23340,7 @@
    {
     "day": "2027-01-01",
     "role": "result vs time (#2067)",
-    "agent": 177,
+    "agent": 183,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23448,7 +23349,16 @@
    {
     "day": "2027-01-01",
     "role": "the deciding PM (#2035)",
-    "agent": 82,
+    "agent": 87,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-02",
+    "role": "Project Manager",
+    "agent": 8,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
