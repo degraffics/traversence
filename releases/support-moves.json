@@ -71750,6 +71750,29 @@
    "run": "53233547475",
    "evidence": "Actions run 53233547475 started (call st-204-270102020603)",
    "session": "st-204-270102020603"
+  },
+  {
+   "n": 5304,
+   "task": 3806,
+   "ticket": 653,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: Intake mapped channel System, category Alert (a site-found failure is an Alert, 0184 \u00a71), area config/releases (rel-st2786-270102015727 is a release job; component releases). Confirmed all three. Priority 3 and tier 1 confirmed as stored: the job answered CANNOT for lack of files (TaskCall.php, pm-task.yml), which blocks one build and harms nothing live, and the fix is to supply the named files and request the job again, within Tier 1's lane. No ruling on the ticket changes this.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for ticket #2161 is requested again with app/lib/TaskCall.php and .github/workflows/pm-task.yml in its files, and it builds a release (no CANNOT answer).",
+     "cite": "ticket request, Detail of rel-st2786-270102015727"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71: confirmed as stored; a release job lacking files, no live harm"
+    }
+   ],
+   "session": "st-3806-270102020149"
   }
  ]
 }
