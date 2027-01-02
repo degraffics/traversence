@@ -41,6 +41,12 @@ Market 360° is one button in the business menu (0140); its dropdown groups thes
    - A **customer** transacted (bought, booked, ordered, asked for a quote). The business keeps what the transaction
      needs in its own walls (0110), and can export its customers. Marketing to a customer needs the checkout opt-in.
    - Anonymous browsing: counts only, never who.
+   - A **subscriber** (Jason, 2027-01-02: "yes this works"; `research/2027-01-02-listing-crm-prospects.md`) signed up
+     on the business's own signup page (a GO Code, QR or link; no account needed) to hear from it by the ways they
+     ticked (email, text, phone call, mail) on the topics they ticked. Nothing is sent by email or text until they
+     confirm. The business sees them and, after accepting the export agreement (0142's acceptance log), can export them
+     with their consent records; opt-outs reach it as an opt-out list. Linking stays separate: prospects are still never
+     exported.
 7. **No income, no expense** (CLAUDE.md): email, texts, push, ID checks and AI cost only inside a paying plan's
    allowance, a paid top-up, or a fee charged first.
 
