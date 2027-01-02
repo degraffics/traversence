@@ -89734,6 +89734,21 @@
    "evidence": "Read support-packet.json, thread, rulings and handoffs/2445-plan.md ('Two releases', move 21970). No data fault: this is a development ticket, not a defect. Its scope is release 2 of #2445 (rest of C5: full Undo of Jason's ruling; C5a 'Ask the Project Manager'; C5b; C6; box outside Pending; FAQ 0020/0050/3050; 2-day reminder and 7-day close per 0184 s2, already set in claude-docs/support-queue-actions.md). Confirmed as recorded: tier 1, area config/control, Done-when as given. The duplicate flag (TRV-20261225-00052) is not shown to be a duplicate (ruling on thread, task 4547). Relevant tests exist under tools/support-step5-tests/ (founder_remind.php/.mjs, founder_wait.php, founder_answer_flow.php, founder_answer_guard.php) for the read in task 623. I ran none of them.",
    "actions": [],
    "session": "st-505-270102082946"
+  },
+  {
+   "n": 6754,
+   "task": 4611,
+   "ticket": 723,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Category Alert: the site's own code raised it (0184 section 1). Area config/releases: the build job rel-st4592-270102082820 is a Releases component. Cause as the request names it: not sent because the API balance was 1.98 USD, at or under the 2.00 USD floor (api_floor_usd, decisions/0183 s4.3); the resend failed for the same reason. It is a balance gate, not a defect in the job packet or release_job.py. Priority 3 and tier 1 confirmed as stored: one queued build task, no live harm, no Tier 5 ruling in it. Clears when the API balance is topped up; then re-run #4592 from TRV-20261225-00046. Duplicate check (run 1) found none. No repo test was named on this step, so none was run.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Confirmed: category Alert, area config/releases, priority 3, tier 1. Cause: the API balance (1.98 USD) is under its 2.00 USD floor, so the build job was held; no code fix needed. Re-run task 4592 from TRV-20261225-00046 once the balance is above the floor."
+    }
+   ],
+   "session": "st-4611-270102082825"
   }
  ]
 }
