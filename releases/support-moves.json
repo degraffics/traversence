@@ -99452,6 +99452,16 @@
    "evidence": "Cause located in code, read from the live mirror ($SITE_APP/lib/SupportQueue.php), proven by a probe. (1) SupportQueue::privacy() (line ~1417), the one check behind recordReply (l.1054), the Respond path (l.1494), replyHeld (l.1436) and SupportIntake::heldKind (l.345), tests only: another person's email, a phone number, password/key/token, an admin path, a held place (0066). It has no rule for cards or government IDs. Probe: privacy() returns '' (allowed) for 'Card 4111 1111 1111 1111 is on file', 'My SSN is 123-45-6789' and 'Passport number X12345678'; it refuses only 'maria@gmail.com' (email). maskCards() (Luhn, l.817) exists but only masks on storage; it never refuses a reply. No name or 'third person' rule exists either. (2) The email subject is never checked: recordReply l.1056 and the Respond path l.1497 build $title = 'A reply to your request: ' . mb_strimwidth($t['subject'],0,120) after privacy() ran on the body only; a reply-title that holds a card, ID, email or phone goes out unchecked. replyHeld's wording has no branch for cards/IDs. (3) Existing test tools/support-step5-tests/reply_step.php: 57 checks, 0 failed, but it covers only the email case (i) and has no sample sentences for cards, IDs or subject. No test named reply-check-test exists (git grep and find found none), so the Done-when's test must be written. Fix (for Resolving): in privacy() add a Luhn card-number refusal (reuse maskCards' digit run and Luhn) and a government-ID refusal (US SSN ddd-dd-dddd, passport/ID number with its label), with replyHeld wording 'it includes a card or ID number'; run privacy() on $title/subject in both send paths and in the subject given to email; add tools/support-step5-tests/reply_check.php with the audit's sample sentences, subject included, as the reply-check-test. Files: app/lib/SupportQueue.php, SupportIntake.php (heldKind), the new test; R16 FAQ entry if visitor-visible.",
    "actions": [],
    "session": "st-643-270102121549"
+  },
+  {
+   "n": 7551,
+   "task": 5105,
+   "ticket": 144,
+   "event": "started",
+   "call": "st-5105-270102122156",
+   "run": "53296709045",
+   "evidence": "Actions run 53296709045 started (call st-5105-270102122156)",
+   "session": "st-5105-270102122156"
   }
  ]
 }
