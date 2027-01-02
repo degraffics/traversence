@@ -90058,6 +90058,22 @@
    "run": "53273567756",
    "evidence": "Actions run 53273567756 started (call st-623-270102084044)",
    "session": "st-623-270102084044"
+  },
+  {
+   "n": 6781,
+   "task": 4604,
+   "ticket": 102,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: duplicate No-go (run 3/4) lists only possible duplicates (00028, 00032, 00053, 00057, 00058) with no matching request cited, so no duplicate close; ADR check is open, not already set. Task #511 (done) found the concrete cause: no FAQ entry for 'What does a ticket's check read before it says whether a live release did its job?' (dangling anchor, R16). Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #511 located the cause: the FAQ entry for the ticket-check question is missing (dangling faq.md anchor, R16); the duplicate list is a hint with no citation."
+    }
+   ],
+   "session": "st-4604-270102083827"
   }
  ]
 }
