@@ -69199,6 +69199,28 @@
    "run": "53224148534",
    "evidence": "Actions run 53224148534 started (call st-3720-270102003850)",
    "session": "st-3720-270102003850"
+  },
+  {
+   "n": 5104,
+   "task": 3755,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause: the fix edits app/lib/SupportRun.php, which is over the 150000-byte cap being fixed. Every build job (#3246, #3641, #3730) got a packet without it and answered CANNOT; a rerun gets the same packet. The Tier IV ruling already set the right route, a machinery session on the live mirror (CLAUDE.md R0, decisions/0184 s8). The task was typed 'build', so the site sent it to the release job again. Nothing new needs Jason: this is already set, and there is no Founder-level choice.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (Tier V, already set; no Decision Brief to Jason): the cap fix for SupportRun::sendBuildJob is a machinery fix, done by a session on the live mirror and never by the Batch release job, which cannot carry SupportRun.php (it is over the cap being fixed). Do not re-send it to the release job: task #3730 stays withdrawn. The session reads the real Sync time from degraffics/traverse-3way-sync main, edits app/lib/SupportRun.php (buildFiles carries an over-cap file in part, with a PART marker giving bytes given of total), adds tools/support-step5-tests/build_job_part.php, keeps release-job-system.txt and release_job.py SYSTEM equal, and runs build_job_part.php, no_dead_ends.php and test_batch_records.py, citing the PASS lines. It commits before it reports, then releases through send.py with release.json ticket 508 and confirms Live and synced. Then task #2283 is re-run. Done-when stands.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site); decisions/0184 s8; thread: task #3716 ruling, #3730 No-go"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery session (not the release job): apply the cap fix by hand on the live mirror per the ruling above. Edit app/lib/SupportRun.php and add build_job_part.php. Run its tests and commit before reporting. Release via send.py with ticket 508, confirm Live and synced, then re-run #2283.",
+     "action": "machinery",
+     "agent": "Session manager"
+    }
+   ],
+   "session": "st-3755-270102003421"
   }
  ]
 }
