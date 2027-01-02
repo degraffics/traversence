@@ -75062,6 +75062,16 @@
    "evidence": "Prior Ruling Check (Tier IV): ran php tools/release-watch-tests/watch.php $SITE_APP -> 51/54; live_rederive.php passes 55/0. The 3 FAILs are all incident-record checks (watch.php lines 130, 132, 144). Cause: $records (line 51) reads every control_ticket_sessions row for the ticket and the checks assume row [0] is the incident. The ticket's first row is now the 'ADR check (the site's code index)' record, so rec[0] is not the R10 incident and the count is 2, not 1. The release path (ReleaseWatch/onLive) is fine. Plan: change only tools/release-watch-tests/watch.php: in $records (line 51) add AND kind='incident' to the SELECT, so lines 130, 132 and 144 see only incident rows; no app code changes. Proof: rerun watch.php (expect 54/54) and live_rederive.php (55/0). Prior rulings: nothing is removed (R3 drops check not triggered; the test keeps every check and only narrows the rows it reads); no ADR is changed; decisions/0184 and the 2385 plan/handoff are untouched. Authority: Tier I ticket, a test-only fix in the release-watch area; the CTO authorises it, nothing goes to Jason (R20). Then Verify item 3 is read as Go on a passing watch.php.",
    "actions": [],
    "session": "st-3899-270102030720"
+  },
+  {
+   "n": 5570,
+   "task": 3892,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not started: this task comes after fixes 1 and 2 and they are not in main. At origin/main (fetched just now, head after b7f49bd08) git ls-tree finds no app/lib/BuildFiles.php and no tools/batch-tests/build_files_outline.php, and nothing calls BuildFiles::given; the live mirror at site/app/lib has no BuildFiles.php. Task #3890's result (n 5561) says it committed and pushed both files, but no commit adds them (its only commits are the support-moves.json records), so the work is not in main. Task #3891 (fix 2) is still running again. Shipping now would send a release without BuildFiles.php or the SupportRun change, and the extended build_job tests could not PASS. No code changed, nothing released. Next: #3890 must actually land its two files in main (check git merge-base --is-ancestor), then #3891, then this task.",
+   "actions": [],
+   "session": "st-3892-270102031002"
   }
  ]
 }
