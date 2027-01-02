@@ -91105,6 +91105,22 @@
    "evidence": "Read the packet and thread. The last recorded API balance is $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The prerequisite task #4669 (CFO: enter a new balance reading above the floor after the top-up) was only queued at 08:55:44 (call st-4669-270102085542). It has no result on the thread, so no reading above the floor exists. Re-running #4442 now would be refused again by the floor check, and I have no tool here to send the job or read the live balance. The build job is not sent. Next: the CFO finishes #4669 with a reading above $2.00. Then the Operations & Reconciliation Manager re-runs #4442 on TRV-20261225-00030 and confirms the send, as a new task added when #4669 is done. Owner: CFO, then Operations & Reconciliation Manager.",
    "actions": [],
    "session": "st-4670-270102085544"
+  },
+  {
+   "n": 6868,
+   "task": 4676,
+   "ticket": 724,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #4648 two No-gos on the thread: both say the API balance is 1.98 USD, at or under the 2.00 USD floor (Thresholds api_floor_usd, 0183 s4.3). A third run cannot change that; the balance needs a top-up, which is not a session call.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4648 stopped twice because the API balance (1.98 USD) is at or under the 2.00 USD floor (0183 s4.3). Another run cannot clear it; it needs an API credit top-up decision, so it goes up by tier."
+    }
+   ],
+   "session": "st-4676-270102085621"
   }
  ]
 }
