@@ -74488,6 +74488,16 @@
    "evidence": "Not sent: a test this release names fails.\nNext, the builder: run each test listed (command below) and correct what fails.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\nTest: tools/trvgo-tests/go-codes-dynamic.php\n\nIf only the test changed: the builder pushes it to PR #3188. The zip is unchanged, so its Build and Tier 4 records still count.\nIf the zip changed: the builder pushes the new zip to PR #3188. The new zip needs new Build records, and a new Tier 4 record where one is required.\n\nThe test's output is private. To read it, a session with the mirror runs this on PR #3188's branch, with main merged in. It needs the local test database (MariaDB, tools/test-db.json) and runs each test the way the release check does, its 120-second limit included:\npython3 tools/page-audit/donewhen.py tests --zip releases/handover/go-codes-dynamic-3.zip --mirror \"<mirror folder>\" --test tools/trvgo-tests/go-codes-dynamic.php\n\nRelease: go-codes-dynamic-3.zip, PR #3188\nReason code: named-test (exit 1)\nrelease-send 5fb29836bfdb 6c5252ab32",
    "ticket": 649,
    "at": "2027-01-02T03:04:18Z"
+  },
+  {
+   "n": 5525,
+   "task": 259,
+   "ticket": 34,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, rulings and tools/session-hooks/align.py. Cause: align.py line 37 (cloud = CLAUDE_CODE_REMOTE=='true' and not GITHUB_ACTIONS) and line 41 (session id from CLAUDE_CODE_REMOTE_SESSION_ID) read the hook's env, but the checked command text is not scanned, so 'GITHUB_ACTIONS=true send.py --door-only' or 'CLAUDE_CODE_REMOTE_SESSION_ID= queue.py --as ...' passes pre. No --door-only refusal exists (grep finds none). Confirmed: fields are right (tier 1, Done-when items 1 and 3 build now, item 2 is a Suggest a change to TeamRunner::TERRITORIES for its Tier 4 executive, per the recorded ruling). Baseline: python3 tools/rules-tests/test_session_hooks.py = 51 tests OK. Next: a build task that adds the prefix and --door-only refusals in align.pre and tests for the five surviving mutations.",
+   "actions": [],
+   "session": "st-259-270102030016"
   }
  ]
 }
