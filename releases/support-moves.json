@@ -87263,6 +87263,21 @@
    "evidence": "Plan steps 2-7 can't be scoped: the request is the ADR check's own boilerplate, machine-trimmed mid-quote ('Where d'), split from task #2428. It names no defect, file or change. Checked support-packet.json, the Prior Ruling Check (task #4482: passes, no drops, nothing ruled against it), decisions/0122 line 5 and 0120 line 55 (0122 replaces only 0120's chunked-upload path, already set), and the ticket's rulings (ADR open, not a duplicate). I listed no files and tests because none are justified. Same family as the tickets recorded in releases/support-moves.json, which suggest closing as generated noise. Suggested next step: Close as generated noise, or restore the full text of #2428 as the request and a Done-when, then plan. Any real fix belongs in its own ticket: stop the splitter re-ticketing the check's own text.",
    "actions": [],
    "session": "st-4487-270102073854"
+  },
+  {
+   "n": 6550,
+   "task": 4494,
+   "ticket": 712,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4491-270102073922 for task #4491 was refused at send because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). AI and Batch sends wait for a new balance; the code re-send failed for the same reason. Not a defect in release_job.py: job() only builds the packet and never touches the balance. No code change needed; do not lower the floor. Fix: a top-up or a new console balance reading above $2.00 (money, CFO lane, R36), then re-run task #4491 from TRV-20261225-00034. Same cause as earlier tickets (e.g. tasks 4353, 4376). No test named, none run.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause read: the build job was refused because the API balance (1.98 USD) is under the 2.00 USD floor (api_floor_usd, 0183 4.3), not a job or Batch-lane defect. Needs the CFO lane to add API credit or enter a new balance reading above the floor; then re-run task 4491 on TRV-20261225-00034."
+    }
+   ],
+   "session": "st-4494-270102073924"
   }
  ]
 }
