@@ -73712,6 +73712,22 @@
    "evidence": "Prior Ruling Check (plan). Searched decisions/, handoffs/, tools/page-audit for simulation, invariant, replay, scenario runner: no decision sets or forbids release simulations (0042 unrelated; builder-playbook principle 11 already asks for a simulation only where a sandbox is missing, and 2464-plan shows a per-ticket one). map_check.py exists as the integration-map gate; send.py has refuse()/--check machinery (refusal_reasons codes) but no simulation or invariant refusal. Nothing to drop or replace: additive tooling, so R3's --drops check does not apply and no prior ruling conflicts. Who may authorise: Tier I stands (internal release-path tooling; no money, private data, removal or auth change; 0179/0180 territories not touched). Adding a send.py door refusal is a release-path gate: its authoriser is Release & QA / the CTO (Tier IV review of the door change recorded on the ticket), not Jason; Jason's 2026-12-24 ask is the source. Plan, in releases that each fit: r1 tools/page-audit/sim_invariants.py (every task, alarm, claim opened ends closed; no ticket without a next step) with test_sim_invariants.py; r2 tools/page-audit/sim_scenarios.py (walks map_check's states and exits on the test DB: happy, failure, stop/restart, retry, timeout, paused queue, missing table, two at once) with test_sim_scenarios.py; r3 tools/page-audit/sim_replay.py (last 7 days of releases/support-moves.json and queue-moves.json on a copy, diff vs live, names differing tickets) with test_sim_replay.py; r4 send.py door refusal (new refusal_reasons code, runs r1-r3, SESSION_ONLY rules respected) with test_send_sims.py. All mock mode, R29: guardReal/testHere, no mail or outside call. Not checked: app/ code (not in this repo).",
    "actions": [],
    "session": "st-3862-270102024103"
+  },
+  {
+   "n": 5460,
+   "task": 3861,
+   "ticket": 340,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, thread and releases/checkouts.json: the claim on app/lib/PlaceCoverage.php by st-1616-261231224252 is in 'lapsed' (2027-01-01T03:00:06Z), and 'claims' holds none on that file, so nothing blocks task #2049. No question is open; this is the fifth repeat of the same answer (#2048, #2523, #2873, #3669). Tier III, nothing for Jason. Scope is unchanged (0170 \u00a75): MH and the other non-continental states are listed apart as out of scope, AK and PR stay gaps, and no hub_counties row is typed by hand.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Reaffirmed (CEO, #3861): no question is pending. The lapsed claim on app/lib/PlaceCoverage.php blocks nothing. Task #2049 claims the file afresh with checkout.py, sends place-coverage-oos.zip with send.py, then verifies hub-coverage shows MH out of scope. No hub_counties row is typed by hand. Re-escalating this ticket for the same question needs no new answer: run #2049.",
+     "cite": "decisions/0161 check-out; R6; decisions/0170 \u00a75; releases/checkouts.json (lapsed); support #340 rulings of #2048, #2523, #2873, #3669"
+    }
+   ],
+   "session": "st-3861-270102024004"
   }
  ]
 }
