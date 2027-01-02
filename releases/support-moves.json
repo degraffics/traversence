@@ -94776,6 +94776,16 @@
    "evidence": "PLAN (checked website/faq.php on the mirror: faq_load() line 46 appends mb_strtolower(strip_tags($html)) where $html is already entity-escaped by faq_inline; line 123 data-text=tv_e($it['text']) escapes again; JS line 145 reads d.dataset.text). SCOPE: one file, website/faq.php, function faq_load(); no JS, data, migration or other-page change; nothing dropped (R3). CHANGE: line 46 becomes $text .= ' ' . mb_strtolower(html_entity_decode(strip_tags($html), ENT_QUOTES|ENT_HTML5, 'UTF-8')); the question part (line 64) is already raw, so tv_e encodes once. DONE-WHEN (unchanged): /faq.php search attributes hold each apostrophe encoded once; a search for an apostrophe entry finds it; a page test checks both. TEST: new tools/faq-tests/faq_search_attr_test.php \"$SITE_APP\" beside faq_split_test.php: (a) sample markdown with apostrophe, ampersand, quote through faq_load + render: assert no '&amp;#039;', '&amp;amp;', '&amp;quot;' in any data-text and the decoded attribute holds the literal apostrophe; (b) a lowercase search like \"don't\" matches that entry's decoded data-text (same indexOf test as the page JS); (c) on live faq content assert zero '&amp;#039;' (was 3011). Also run tools/faq-tests/faq_split_test.php for no regression. INTEGRATION MAP: faq.php -> app/ui/faq/*.md content (read only) -> page JS filter (unchanged); sync via send.py to sync-storage/faq.php. R16: no visible wording changes, so no FAQ entry needed. R37: PHP 8.0 safe (html_entity_decode, ENT_HTML5 exist). CLAIMS: claim website/faq.php with tools/page-audit/checkout.py before editing, start from newest live copy; release names ticket TRV-20261225-00070; Tier I, R5 ties it to a live harm (FAQ search failing on apostrophes); no design gate (no visible change).",
    "actions": [],
    "session": "st-4849-270102101731"
+  },
+  {
+   "n": 7171,
+   "task": 4853,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, the thread (17 lines) and tools/batch/release_job.py. Cause: the alert is not a code fault. Build job rel-st4850-270102101801 (ticket TRV-20261225-00068, task #4850) was refused at send by the API-balance guard: balance $1.98 is at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so the site's AI and Batch sends wait. The code's one automatic resend hit the same refusal. release_job.py only builds the job dict (job(), SYSTEM prompt) and has no balance logic, so it needs no fix. Resolution: API balance must rise above $2.00 (a top-up under the money line/R36), then task #4850 is re-run from its ticket. Nothing was changed or re-run here.",
+   "actions": [],
+   "session": "st-4853-270102101804"
   }
  ]
 }
