@@ -89201,6 +89201,16 @@
     }
    ],
    "session": "st-4590-270102082008"
+  },
+  {
+   "n": 6709,
+   "task": 4587,
+   "ticket": 722,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request: build job rel-st4583-270102081940 (ticket TRV-20261225-00042, task #4583) was refused by the send gate, not by a code fault: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. The floor is a designed guard (default $2.00; tools/batch-tests/e2e_chain_test.php:879 'flow r3' asserts it), so release_job.py and the packet are not at fault; the automatic re-send failed for the same reason. Fix: the API balance must be topped up above $2.00 (money line, Tier 5 / CFO under 0178), then re-run task #4583 from its ticket. No code change needed; related tickets likely share this cause.",
+   "actions": [],
+   "session": "st-4587-270102081945"
   }
  ]
 }
