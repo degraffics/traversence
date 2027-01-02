@@ -84043,6 +84043,16 @@
    "evidence": "Prior Ruling Check (Tier IV): git grep of decisions/ and handoffs/builder-playbook.md finds no decision that forbids or sets a Planning-gate design precondition (0184 sets stage checks; 0180 only the design fidelity check); nothing removed, so no --drops / Prior Ruling conflict. The PM's Tier I ruling (task 4228, Proceed) stands. Cause (task 404) confirmed in code: support_move.gate_fields (support_move.py:359-384) and queue.py record (~288-300) never read the ticket's design state; release_send.gates() (release_send.py:458-467) requires a latest design record of approve|notpage. PLAN: (1) support_move.gate_fields: when gate=='planning' and verdict=='go', read d['moves'] via support_gates.thread/as_gate_move, and refuse unless the latest design record is approve or notpage (mirror release_send's test by reusing one shared helper in support_gates.py, e.g. design_problem(moves, ticket), used by both so they cannot drift); message: 'refused: a Planning Go needs a design decision on the ticket: support_move.py record decision --ticket <id> --gate design --verdict notpage --role ... --note ...'. (2) queue.py record branch (~288-300): same helper call for --gate planning --verdict go. (3) release_send.gates(): call the same helper instead of its inline test. (4) Tests in tools/support-tests/: Planning Go refused with no design record (message names the command); accepted after design notpage and after design approve; nogo Planning and other gates unaffected; changes/reopen design still refused. CAVEAT for the builder: R3a orders Planning before Design, so for page-changing tickets a design approve may not exist at Planning; notpage or approve recorded earlier satisfies it, and the refusal text must say a page ticket records its design decision first (or the PM records notpage where no page changes). 'Roles named' alone does not satisfy release_send, so it is not accepted here either. Tier I; no files outside tools/page-audit and tools/support-tests; no FAQ change needed (staff tooling).",
    "actions": [],
    "session": "st-4338-270102063018"
+  },
+  {
+   "n": 6287,
+   "task": 4326,
+   "ticket": 696,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the alert is raised by ReleaseJob.php (line 78, id release-job-cannot-2426) when a Batch release job answers CANNOT. Job rel-st4323-270102062239 was asked to build the one-at-a-time hold of #2426 but was given only app/data/support-paused.json. That file shows off:true (Jason 2026-12-31, move 1398, pause lifted, runs capped at 6 by SupportRun::RUN_CAP), so the hold is superseded. The turn-passing code is live, and tools/support-step5-tests/queue_turn.php passes 62 of 62 on the test copy. Nothing is missing from the site: the job had nothing left to build, and re-requesting it with more files would build a superseded hold. Suggest closing as no longer needed (already set by the 12-31 ruling). Category Alert and area config/releases are confirmed. Priority 3 and tier 1 are plausible for a stale alert.",
+   "actions": [],
+   "session": "st-4326-270102062406"
   }
  ]
 }
