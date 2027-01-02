@@ -86764,6 +86764,23 @@
    "run": "53266006340",
    "evidence": "Actions run 53266006340 started (call st-467-270102072535)",
    "session": "st-467-270102072535"
+  },
+  {
+   "n": 6506,
+   "task": 4476,
+   "ticket": 710,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet and tools/batch/release_job.py: job() only builds the job dict (id, ticket, model, max_tokens, expect_tokens, system, prompt, files) and has no balance logic, so no file or function changes and no new test. Cause (tasks 4457/4458/4459): the Batch lane money guard refused the send because the API balance $1.98 was at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the guard works as designed and the automatic re-send failed the same way. The floor setting is not changed: lowering a money guard is a Tier 5 ruling and nothing here needs it. Resolution: the API balance is topped up above the floor (money line, CFO/Tier 5, not decided at this tier); then task #4454 on TRV-20261225-00029 is re-run from its ticket, and its job sending is the proof. Until then a retry fails identically.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the 2 USD floor (api_floor_usd) and build task #4454 on TRV-20261225-00029 has been re-run from its ticket and its job sent without a balance refusal.",
+     "cite": "decisions/0183 \u00a74.3; decisions/0184; tasks 4457-4459 on this ticket"
+    }
+   ],
+   "session": "st-4476-270102072043"
   }
  ]
 }
