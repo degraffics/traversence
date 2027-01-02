@@ -88965,6 +88965,16 @@
    "run": "53271453334",
    "evidence": "Actions run 53271453334 started (call st-4590-270102082008)",
    "session": "st-4590-270102082008"
+  },
+  {
+   "n": 6691,
+   "task": 4580,
+   "ticket": 717,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, thread, rulings none, results 4542-4579) and tools/batch/release_job.py. Scope: no files change and no test applies. release_job.py only builds the job dict and has no balance logic. Cause is the API-balance guard: $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The floor and top-up are money-line matters (CFO/Tier 5), so this ticket does not change them. Plan: task #4579 (Operations & Reconciliation Manager) confirms a balance reading above the floor, then re-runs task #4540 of TRV-20261225-00038. Done-when stays as set: balance above floor, job sent, release through send.py. If the balance is still under the floor at #4579, it goes to the CFO lane's floor ticket, not a code fix.",
+   "actions": [],
+   "session": "st-4580-270102081555"
   }
  ]
 }
