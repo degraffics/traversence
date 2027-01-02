@@ -77653,6 +77653,21 @@
    "run": "53248115956",
    "evidence": "Actions run 53248115956 started (call st-4033-270102042706)",
    "session": "st-4033-270102042706"
+  },
+  {
+   "n": 5780,
+   "task": 4018,
+   "ticket": 668,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert and the 3 named files (release-send.yml, release_send.py in the packet; run_failure.py not carried, 71-char stub, read from repo: tools/pm-run/run_failure.py exists, records per-workflow failures with cooldown). Cause: the Batch build job rel-st... for ticket #2399 answered CANNOT because its task files omitted the code it must change (release-send.yml, release_send.py, queue.py, run_failure.py); it is a PHP-site builder and the fix is machinery (workflow/tools), not app/lib or website. Two gaps it names: (1) a dead send job leaves no record on the ticket; (2) a refusal for a ticket no longer in build-requests.json (send.py:351-356 refuses 'team-ticket') goes unrecorded. No fix is in the PHP site; a re-request must name those four files and be a machinery fix (R0 only-machinery-bypasses exception). Not a platform fault beyond that; no duplicate (Diagnostic run 1).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: job #2399 lacked the machinery files it must change (release-send.yml, release_send.py, queue.py, run_failure.py). Next: re-request it as a machinery fix naming those four files, for the two gaps: a dead send job leaves no record, and a team-ticket refusal (send.py:356) for a ticket gone from build-requests.json goes unrecorded."
+    }
+   ],
+   "session": "st-4018-270102042308"
   }
  ]
 }
