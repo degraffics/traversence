@@ -77087,6 +77087,16 @@
    "evidence": "Cause located in code and data. (1) queue.py new puts n['level'] on the move (tools/page-audit/queue.py:172-173) and, with --type, also n['type'] (line 189), which sends the move down the session way: GaugeTasks.php ~1631 calls TicketIntake::fromSession, whose result is only '$res[] = $said'. Only the plain branch (GaugeTasks.php ~1645-1647) copies level/due_on/asked_by into GaugeTasks::edit -> QueueTruth::set. TicketIntake.php has zero references to level/priority/QueueTruth (git grep: none); its add is at TicketIntake.php:536-538 and edits only goal/in_scope/out_scope/done_when. (2) The ticket then has no valid level, so QueueTruth::onNew (QueueTruth.php:271-278) returns early only when a level is set; otherwise it gives due (if due_on) or routine, which maps to priority 4. The suspected onNew cause is thus the second half: onNew is correct, the move's level is dropped before it. Data proof: build-requests.json at commit 56af55200 shows #2396 priority 4; the tickets' source reads 'Create new ticket, draft #47/#48/#49/#52', the session-way intake. #2401's own import shows level routine and priority 4 (still 4 in the current file). #2396-#2398 now show 2, so someone or the PM later set them by hand; that matches 'tickets already opened keep a level set by hand'. Fix point for Resolving: in the session-way branch after TicketIntake::fromSession (or inside it after GaugeTasks::add), pass $x['level'|'priority'], due_on and asked_by through GaugeTasks::edit when the ticket was just made ($made), then run tests in tools/queue-truth-tests covering critical, urgent, due and routine, plus the build-requests priority sort. Not run: no test changed.",
    "actions": [],
    "session": "st-314-270102040928"
+  },
+  {
+   "n": 5734,
+   "task": 4001,
+   "ticket": 42,
+   "event": "started",
+   "call": "st-4001-270102041413",
+   "run": "53246782249",
+   "evidence": "Actions run 53246782249 started (call st-4001-270102041413)",
+   "session": "st-4001-270102041413"
   }
  ]
 }
