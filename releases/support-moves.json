@@ -79676,6 +79676,23 @@
    "evidence": "Cause: no data fault. The ticket is a trimmed fragment of #2396 (no Done-when); the question it quotes (does the site keep a record of what the crawler and other workers send in?) is already answered in faq.md line 473 (ledger of every worker call on the System Control Board), under decisions/0184. Read: support-packet.json thread (task #4062 ruling: already set, Tier I), faq.md:470-476. Nothing to fix in data; category/area confirmation is step 4.",
    "actions": [],
    "session": "st-350-270102045558"
+  },
+  {
+   "n": 5940,
+   "task": 4124,
+   "ticket": 675,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-request prepared: the Batch job's files are now tools/page-audit/donewhen.py (chain_compare, run(over)), tools/page-audit/send.py (pipeline_check) and tools/page-audit/test_r12_sends.py, as a tooling release; app/lib/ReleaseWatch.php dropped (unrelated, per the job's CANNOT answer in research/ai-results/site-build-rel-st4092-270102044947). All three files exist in the repo. Baseline: python3 tools/page-audit/test_r12_sends.py currently prints 'FAIL [chain r11] #373 lifted' and 'FAIL [verify] broken', 'e2e chain: 0/2 steps pass', so the fix is still needed. I cannot submit the Batch job from here (the site's ReleaseJob does that); the build task below carries the file list.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the tooling release for ticket #2406: fix chain_compare/run(over) so tools/page-audit/test_r12_sends.py passes. Files: tools/page-audit/donewhen.py, tools/page-audit/send.py (pipeline_check), tools/page-audit/test_r12_sends.py. Not app/lib/ReleaseWatch.php.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4124-270102045704"
   }
  ]
 }
