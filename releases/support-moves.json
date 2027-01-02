@@ -89152,6 +89152,23 @@
    "evidence": "Read the request, thread (17 lines), task results and tools/batch/release_job.py. Cause is in the request's error text: job rel-st4583-270102081940 was not sent because the API balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3); the guard makes AI and Batch sends wait for a new balance. It is the money guard working, not a fault in the job packet, release_job.py, ReleaseJob or the Batch lane; the automatic resend failed for the same reason. Fix: the API balance needs a top-up above $2.00 (money line/Tier 5 hold under R0/R20; no session raises it), then re-run task #4583 on TRV-20261225-00042. Alert category and area (Alert, config/releases) match the intake mapping; no duplicate found by Diagnostic run 1.",
    "actions": [],
    "session": "st-4586-270102081943"
+  },
+  {
+   "n": 6706,
+   "task": 4588,
+   "ticket": 722,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Category Alert confirmed: raised by the site's own code (build-job-st4583), 0184 \u00a71 Alert playbook. Area config/releases confirmed: the release job (ReleaseJob/Batch lane) is in Releases config. Priority 3 (Due) kept: a build job failed twice, no live harm, retry path exists. Tier 1 kept: the named cause is the API balance (1.98 USD) under the 2.00 USD floor (0183 4.3); the send was refused by design, not a code fault. A top-up is money (Tier 5 hold) and is not decided here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is back above its 2.00 USD floor (or the floor is ruled on by its tier), task 4583 on TRV-20261225-00042 is re-run and its build job is sent and accepted by the Batch lane.",
+     "cite": "decisions/0183 4.3 (api_floor_usd); ticket request"
+    }
+   ],
+   "session": "st-4588-270102081947"
   }
  ]
 }
