@@ -69691,6 +69691,23 @@
    "key": "sm-go-codes-dynamic",
    "context_k": 30,
    "at": "2027-01-02T01:03:15Z"
+  },
+  {
+   "n": 5143,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. No-go, PR #3187 head 94cfc85c. Passes: only decisions/ changed (0094, 0096, 0098); move 5129 quoted exactly; says what it replaces (0094 'page: never edited', static/saved split, C2c's 'issueGo, dynamic 0'); cited live code matches traverse-3way-sync main (ShortCodes DYNAMIC_TIERS, canRoute needs dynamic, issueGo inserts dynamic 0, forPage by target_key=sha1(path), resolve's listing fallback, setActive's staff: guard; QrIssue::DIRECT=['wifi'], fix). Missing: move 5133's address-change case is not covered. Live page codes store the literal path (target) and target_key=sha1(path), so if /listing/view.php?id=8807 changes address, trvgo.us/596fw5 still sends to the old path and the Share button mints a new code for the new one. The note's only page-repoint line (clear or move the key) is for sending a code to a different page, the opposite case. Add, quoting move 5133 exactly: 'When a page's address changes (a listing moved, renamed or given a new path), its codes follow the record, not the old address: the code keeps its letters and printed QR, goes to the new address, and stays the page's Share code (target and target_key move with it); trvgo.us/596fw5 for /listing/view.php?id=8807 is the test.' Minor: give move 5129's time instead of '~00:xx UTC'.",
+   "role": "Release & QA",
+   "session": "session_01CXLi5iJAg2E93g1Xa1QTPY",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3187"
+   ],
+   "evidence": "Gate build: No-go. No-go, PR #3187 head 94cfc85c. Passes: only decisions/ changed (0094, 0096, 0098); move 5129 quoted exactly; says what it replaces (0094 'page: never edited', static/saved split, C2c's 'issueGo, dynamic 0'); cited live code matches traverse-3way-sync main (ShortCodes DYNAMIC_TIERS, canRoute needs dynamic, issueGo inserts dynamic 0, forPage by target_key=sha1(path), resolve's listing fallback, setActive's staff: guard; QrIssue::DIRECT=['wifi'], fix). Missing: move 5133's address-change case is not covered. Live page codes store the literal path (target) and target_key=sha1(path), so if /listing/view.php?id=8807 changes address, trvgo.us/596fw5 still sends to the old path and the Share button mints a new code for the new one. The note's only page-repoint line (clear or move the key) is for sending a code to a different page, the opposite case. Add, quoting move 5133 exactly: 'When a page's address changes (a listing moved, renamed or given a new path), its codes follow the record, not the old address: the code keeps its letters and printed QR, goes to the new address, and stays the page's Share code (target and target_key move with it); trvgo.us/596fw5 for /listing/view.php?id=8807 is the test.' Minor: give move 5129's time instead of '~00:xx UTC'.",
+   "ticket": 649,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "94cfc85c68c79a1758311e4f74cc6a8596fde5df",
+   "at": "2027-01-02T01:03:49Z"
   }
  ]
 }
