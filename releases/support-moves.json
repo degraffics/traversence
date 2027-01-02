@@ -89360,6 +89360,16 @@
    "run": "53272193216",
    "evidence": "Actions run 53272193216 started (call st-4606-270102082714)",
    "session": "st-4606-270102082714"
+  },
+  {
+   "n": 6723,
+   "task": 498,
+   "ticket": 98,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read tools/session-hooks/align.py release_problem() lines 586-602. Cause confirmed: runs(name,path) at lines 592-593 returns true when argv[0] is python/env/uv/exec/nohup/timeout and ANY later token ends with the path or equals the name (any(t.endswith(path) or t==name for t in tk[1:])). So 'python3 tools/page-audit/checkout.py release tools/pm-task/land.py' matches on the argument and is refused as 'land.py run by a session', though land.py isn't executed. Same flaw applies to send.py. Fix: match only the executed script (first non-option token after the interpreter/wrapper, skipping wrappers' own args like timeout's duration and env's VAR=x), so direct/python runs of land.py and send.py stay refused while arguments naming them are allowed. Edits to land.py are governed by a separate rule in the hook and are untouched. Test goes in tools/rules-tests/test_session_hooks.py (allowed: checkout.py release tools/pm-task/land.py; refused: python3 tools/pm-task/land.py, send.py). Matches the PM's ruling on task #4525; next is build task #4592.",
+   "actions": [],
+   "session": "st-498-270102082301"
   }
  ]
 }
