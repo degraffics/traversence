@@ -88424,6 +88424,23 @@
     }
    ],
    "session": "st-4541-270102080435"
+  },
+  {
+   "n": 6646,
+   "task": 4545,
+   "ticket": 717,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and release_job.py. Category Alert and channel System are right (raised by the site's own code). Area config/releases is right (build job rel-st4540-270102080435 is a Releases/Batch-lane job). Priority 3 (Due) is right: one build job is blocked and nothing live is harmed. Tier 1 is right for the diagnosis. The cause is a guard, not a code bug: the API balance is $1.98, under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3), so the Batch send waits. Re-running the task will fail the same way until the balance is topped up. The top-up is a money matter for the CFO/Founder line, not something this ticket's code fix can do. Fields confirmed, nothing defaulted.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its floor (api_floor_usd, 0183 \u00a74.3) and task #4540 of TRV-20261225-00038 re-runs: its build job is sent and its release goes through send.py.",
+     "cite": "Ticket request: Not sent: the API balance is $1.98, at or under its floor of $2.00 (decisions/0183 \u00a74.3)"
+    }
+   ],
+   "session": "st-4545-270102080441"
   }
  ]
 }
