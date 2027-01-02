@@ -87686,6 +87686,26 @@
    "evidence": "Read support-packet.json, tools/pm-task/land.py, tools/page-audit/release_send.py (cmd_next ~l.866-886, retry_of l.624, own_head l.654, cmd_land ~l.1340-1375), tools/workflow-tests/release_send_test.py. CAUSE: two steps act on one PR head with no shared rule. (1) pm-task's land step (a different workflow, 'PM task call') pushes its rebuild commit ('Rebuilt on main for <zip>: deliveries/README.md regenerated', land.py l.139) to the PR head after release-send verified the older head. (2) release-send then sees a moved head; its refusal is recorded as 'release-send <head12> ...' with no PASSED code (cmd_land l.1350 'head moved after it was verified' has none), so retry_of() (l.640: code must be in land.PASSING = stale-head/main-moving, and sha==head) returns None, and cmd_next l.885 prints 'head <sha> was refused already; waiting for a new push'. Only a new push frees it, and that is the meaningless push the ticket names. #2448 (CTO, Tier 4, already in main) added PASSING and SETTLE_S for heads release-send's own land() pushed; it does not cover a head moved by the separate land.py run. The head is recognisable: OWN_COMMIT (l.651) already matches 'Rebuilt on main for <zip>' and own_head() exists, but it is used only after a retry is spent, not to re-verify a fresh own-commit head. No existing test replays the #2899 sequence (grep for 2899 finds none in tools/workflow-tests/release_send_test.py). Not run: code tests, since this step only locates the cause. NEXT (per the PM ruling, first Done-when branch): in cmd_next, treat a head whose only change over the verified head is an own_head() commit by github-actions[bot] touching only deliveries/ or releases/inbox/ as a fresh head to re-check (no push), and add the #2899 replay test in tools/workflow-tests/release_send_test.py.",
    "actions": [],
    "session": "st-476-270102075038"
+  },
+  {
+   "n": 6587,
+   "task": 4484,
+   "ticket": 92,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: .github/workflows/live-read.yml already has a 'call' input in run-name (#2067 r5), so the caller id exists; live_read_words.py takes a run id and deletes its log (lines 57-116) with no check that the run's call matches the caller. 0182 (the ADR check's only hit) sets the PM's task calls, not live-read run ownership, so nothing already set conflicts. Tier I: decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Proceed in place (R3): reuse the existing live-read.yml `call` input as the caller id (no new input). live_read_words.py and the documented read-and-delete steps must take the run by that call (matching the run name), never by \"the newest run\", and refuse to delete a run whose call does not match or is empty unless --keep/--log. Add a test for the refusal. Not new tooling: a fix for a live evidence-loss incident (#2445 run 51742996701), so R5 does not block it.",
+     "cite": "decisions/0182 (task calls); R3 build on what is there; live-read.yml run-name (#2067 r5)"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered (Tier I): extend the existing `call` input as the caller id; live_read_words.py matches and deletes only by it and refuses an empty or mismatched call; test included. Diagnosis task #479 may continue."
+    }
+   ],
+   "session": "st-4484-270102074955"
   }
  ]
 }
