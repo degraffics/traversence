@@ -92715,6 +92715,26 @@
    "run": "53278786002",
    "evidence": "Actions run 53278786002 started (call st-4758-270102093118)",
    "session": "st-4758-270102093118"
+  },
+  {
+   "n": 7002,
+   "task": 4685,
+   "ticket": 113,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the Diagnostic's No-go was (1) ADR check 'Go: open' (0182 is replaced by 0183; 0184 is the support queue) and (2) a duplicate warning naming TRV-20261224-00009, -20261225-00004, -00005, -00062, -20261226-00028. Those tickets' words are not in the packet or repo (only numbers and statuses in releases/support-numbers.json), so a duplicate cannot be shown; this ticket is one of several trimmed from task #2449, so siblings sharing its opening words are expected. Closing on an unverified match would drop a request (R3). Decision within Tier I: keep open, not a duplicate, ADR check open (no source sets it); the Diagnostic's step 3 (task #544) goes on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not closed as a duplicate: the named tickets are siblings split from task #2449 and no shown text matches this request; any real overlap is merged from Related tickets when the cause is located. ADR check is open (0182 replaced by 0183, 0184 governs the queue): nothing already set answers it.",
+     "cite": "decisions/0184-the-support-queue.md; Diagnostic runs 1-2 on this thread"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered by the Project Manager (Tier I, not sent to Jason): the ticket stays open; the duplicate warning is not confirmed and the ADR check is open. Task #544 (Locate the cause in the data) goes on."
+    }
+   ],
+   "session": "st-4685-270102092628"
   }
  ]
 }
