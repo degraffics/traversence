@@ -86550,6 +86550,28 @@
    "evidence": "Ticket TRV-20270102-00049 is Escalated; it takes none of the moves, so no action runs stopped task #4413 again once. Answer is the empty action list.",
    "actions": [],
    "session": "st-4441-270102071616"
+  },
+  {
+   "n": 6490,
+   "task": 4394,
+   "ticket": 86,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question in the thread; escalation came only from the clock (1440 min in Diagnosing, 1440 allowed). ADR check and duplicate check are Go (0058 cited, no duplicate); category/area confirmed. Tier I stays: a display-wording fix on a support console line, decided here. The ADR match (0058) is a loose hit and forbids nothing. Next is task 461, locate the cause in the data.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A withdrawal line on the support ticket thread shows plain words (for example \"Task withdrawn: <reason>\") and never the code word task_withdraw, and the task text shown is whole (cut only at a word boundary, with an ellipsis), checked at 1280 and 390.",
+     "cite": "request of ticket TRV-20261225-00034; decisions/0184 (support queue)"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the escalation was the clock, not a question. Proceed to Locate the cause (task 461); the fix is display wording only, no data change.",
+     "cite": "CLAUDE.md R20; decisions/0184 \u00a71"
+    }
+   ],
+   "session": "st-4394-270102071745"
   }
  ]
 }
