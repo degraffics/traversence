@@ -87635,6 +87635,16 @@
    "evidence": "Read the request and thread. Category Alert is right: the site's own code raised it (channel System, 0184 \u00a71). Area config/releases is right: the failing job is a release build job (ReleaseJob / tools/batch/release_job.py). Priority 3 (Due) and tier 1 fit: the error is a held send (API balance $1.98, under the $2.00 floor api_floor_usd, 0183 \u00a74.3), not live harm. The cause is the balance floor, not the job's packet. The next task is to read what raised the alert (tasks 4507 and 4508).",
    "actions": [],
    "session": "st-4509-270102074917"
+  },
+  {
+   "n": 6583,
+   "task": 4512,
+   "ticket": 714,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread: build job rel-st4510-270102075016 (ticket TRV-20270101-00235, task #4510) was refused at send with 'API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3)'; the code's single re-send hit the same refusal. Confirmed the floor is a Thresholds setting, $2 default (tools/batch-tests/e2e_chain_test.php:879, 'flow r3'). Cause: a guard rail working as designed (API balance under floor, $0.02 short), not a defect in the job packet, tools/batch/release_job.py or ReleaseJob/Batch lane, so no code fix applies; the re-run will fail again until the API balance is above $2.00 (a top-up, a money decision outside this role) or the task is built by a session, as the task's own title already allows (Releases.php exceeds the 150000-byte cap).",
+   "actions": [],
+   "session": "st-4512-270102075018"
   }
  ]
 }
