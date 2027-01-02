@@ -90322,6 +90322,16 @@
    "run": "53274231440",
    "evidence": "Actions run 53274231440 started (call st-4596-270102084720)",
    "session": "st-4596-270102084720"
+  },
+  {
+   "n": 6804,
+   "task": 4646,
+   "ticket": 726,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the alert text and confirmed against source: build job rel-st4642-270102084343 was refused, not broken. ApiBalance (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115) stops AI/Batch sends when the API balance ($1.98) is at or under api_floor_usd ($2.00, Thresholds.php:144; decisions/0183 \u00a74.3). The code did what it should; the resend failed for the same reason. Not a defect in the packet, release_job.py, ReleaseJob or the Batch lane. Fix: a new console API-balance reading above $2 (Thresholds & gates -> API balance) lifts the stop at once; the money line is the CFO's lane. Then re-run task #4642 from TRV-20261225-00051. Ticket fields: category Alert, area config/releases, tier 1 consistent with the cause; the Project Manager confirms them in task #4647.",
+   "actions": [],
+   "session": "st-4646-270102084348"
   }
  ]
 }
