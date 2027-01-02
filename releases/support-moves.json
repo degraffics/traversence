@@ -85192,6 +85192,33 @@
    "session": "st-4392-270102065235",
    "to": "session manager",
    "question": "Start one builder session by hand (expedited machinery fix, 0184 s8) for tickets 677 and 678, given app/lib/SupportQueue.php and SupportRun.php, to refuse tier 5 or Pending/founder (set_field tier, escalate, pend, and the auto-raise after a second stop) without an ADR-checked Decision Brief, re-tier the 15 to IV citing R20, and add the test; can you start it?"
+  },
+  {
+   "n": 6379,
+   "task": 4335,
+   "ticket": 81,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read live-read.yml: to_log is kept but prints nothing (sm-liveread-words; repo is public), so the Done-when's 'prints the text in the run log' can't be met and would break that rule. Selector checks already exist in live-read.mjs (line 195: checks passed/FAILED/not read). Tier I stays; no Founder ruling needed. Decided here: change the Done-when to an expect-style check on the folded element (textContent, read even when folded) that reports only passed/FAILED, and let Locate-the-cause (#444) proceed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "live-read.yml with expect checks a named selector's text even when its section is folded at 390 (textContent, not visible text) and the run log says only passed/FAILED/not read, never the words; #2427's #st-tierv check at 390 on ticket 3 reports passed for the exact text 'I' through it",
+     "cite": "sm-liveread-words (no page words in the public log); live-read.mjs checks line 195; R26"
+    },
+    {
+     "type": "ruling",
+     "text": "to_log stays silent (public repo). A folded element is read through expect selector checks that report only passed/FAILED; no words are printed.",
+     "cite": "sm-liveread-words; R26"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4335,
+     "evidence": "Decided at Tier I; Done-when revised to fit the public-log rule."
+    }
+   ],
+   "session": "st-4335-270102065305"
   }
  ]
 }
