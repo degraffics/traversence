@@ -78303,6 +78303,22 @@
    "run": "53249431340",
    "evidence": "Actions run 53249431340 started (call st-4064-270102044012)",
    "session": "st-4064-270102044012"
+  },
+  {
+   "n": 5833,
+   "task": 4053,
+   "ticket": 669,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes. The job rel-st4022 (ticket #2400) was a Python tooling fix sent as a PHP site-release build with no source files, so it correctly answered CANNOT. Files: tools/page-audit/package_gate.py sync_log()/stale_base() already carry #2398/#2397. Tests re-run just now: tools/support-step3-tests/stale_base_test.py 11 tests OK; tools/support-step3-tests/test_package_gate.py 15 tests OK. The Done-when stands as set (closed as nothing needed). A new change to those functions needs its own ticket as a machinery fix (R0, 0184 s8) naming its defect, with package_gate.py and the two test files as inputs. The batch lane is not re-requested.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4053,
+     "evidence": "Plan recorded: nothing to change; both test files pass (11 and 15)."
+    }
+   ],
+   "session": "st-4053-270102043624"
   }
  ]
 }
