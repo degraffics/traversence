@@ -68989,6 +68989,23 @@
    "run": "53222279751",
    "evidence": "Actions run 53222279751 started (call st-3719-270102002151)",
    "session": "st-3719-270102002151"
+  },
+  {
+   "n": 5087,
+   "task": 3753,
+   "ticket": 627,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing changes. No files, no functions and no tests are touched. Cause (task #3416, commits 1026c6501 and 97bdc942a): move 4498 (task #2632) was refused at task_done because TRV-20270101-00133 was already closed when its result arrived. The work is recorded in git, so no data was lost, and re-applying would be refused again. Fix set (task #3747): nothing needed. The current Done-when already fits: the cause is recorded and the late-result refusal is confirmed harmless. Scope: Tier 1, recording only. No site tests apply, and none were run.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The cause is recorded (a late result on an already-closed ticket, no data lost) and the late-result refusal is confirmed harmless.",
+     "cite": "task #3416 and #3747 results"
+    }
+   ],
+   "session": "st-3753-270102002005"
   }
  ]
 }
