@@ -98746,6 +98746,16 @@
     }
    ],
    "session": "st-5043-270102120045"
+  },
+  {
+   "n": 7492,
+   "task": 5047,
+   "ticket": 761,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py (it only builds the job record; the refusal came from the send gate, not this file). Category Alert confirmed: the site's own code raised it, and 0184 \u00a71 makes a failure the site finds in itself an Alert. Area config/releases confirmed: the alert names the build job rel-st5042-270102120045 and the Batch/release lane. Priority 3 (Due) confirmed: the error is 'API balance $1.98, at or under its floor of $2.00 (api_floor_usd, 0183 \u00a74.3)', so the AI/Batch sends wait for a top-up. That delays support build jobs and is no live harm. Tier 1 confirmed: no money, live-site or high-risk action is needed to diagnose it. The cause is a low API balance, not a defect in release_job.py, so the job needs a balance top-up and then a re-run of task #5042 on TRV-20270102-00111. Any top-up is a money step under 0183 and not this ticket's to make. Priority and tier are both confirmed as stored, with no change.",
+   "actions": [],
+   "session": "st-5047-270102120052"
   }
  ]
 }
