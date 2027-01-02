@@ -68800,6 +68800,28 @@
    "run": "53221297112",
    "evidence": "Actions run 53221297112 started (call st-3422-270102001254)",
    "session": "st-3422-270102001254"
+  },
+  {
+   "n": 5073,
+   "task": 3748,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Task #3496 (Builder session) was marked Done, but its own result says the push was refused (403) so commit 87bd5c3a8 and releases/inbox/gauge-closed-loads-queue-47.zip never reached main. I checked: that commit does not exist in this clone, releases/inbox has no such zip, tools/support-tests/test_gauge_closed_loads_queue.php is absent (packet not_found), and GaugeTasks.php in the mirror has no SupportQueue require. So the fix is not in main, not live and not byte-checked; the Done-when is unmet. R1 says not to route around a refused push; a fresh session redoes the work and pushes under its own rights, else reports the refusal on the ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided by the CEO: task #3496 closed as Done but its work never reached main (push refused 403; commit and zip lost). The fix is not done. A new Builder session task redoes it on the latest origin/main: require_once SupportQueue.php in GaugeTasks::supportClosed before SupportRun; class_exists-guarded SupportQueue load at the top of SupportRun::onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php; ship via send.py and push with plain git push (R1). If the push is refused again, it must NOT mark the task done: it returns a question naming the owner. Nothing goes to Jason.",
+     "cite": "R1, R2 (work is done only when in main), decisions/0184 s8 machinery fix, task #3496 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Redo the machinery fix lost by task #3496 (its push was refused, nothing reached main): from the latest origin/main, in app/lib/GaugeTasks.php supportClosed add require_once SupportQueue.php before SupportRun; in app/lib/SupportRun.php add a class_exists-guarded SupportQueue load at the top of onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php (static order check, plus a process with only GaugeTasks loaded closing a Work ticket raises no Class SupportQueue not found). Ship through send.py and plain git push; confirm with git merge-base --is-ancestor that it is in main. If the push is refused, do not mark it done: return outcome question naming the owner.",
+     "action": "task",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3748-270102001034"
   }
  ]
 }
