@@ -88388,6 +88388,16 @@
    "evidence": "Cause located in code (live mirror app/lib), read-only; no test run. (1) SupportRun.php ~3397-3407 (applyResult case 'question'): accepts any 'to', including Jason, from any role, with no refusal and no hand-off to the role at the ticket's tier. The task goes No-go with 'Question to Jason: \u2026'. Only when isCeo(task agent) && asksFounder() does code derive the ticket to Pending (#2445). (2) SupportQueue::openBriefs (~2364) skips any non-CEO asker (!isCeo), so a non-CEO question to Jason is never a brief: not shown as waiting on him, no Pending. (3) SupportRun::watchdog (~1622-1631): for an Escalated ticket with an open question, if no 'Answer the escalation' task is live, it adds one for answerer(tier) (CEO at III-V). briefSent() (~1650) and SupportQueue::founderAsked/askedSent count only a Done 'Answer the escalation' task made after the open question line; a non-CEO No-go question is not that, so at Tier V the CEO task is re-made whenever the previous one is Done and no newer question line exists, and the clock's Escalated lines re-open it: the repeated CEO sessions (12 in 4 simulated hours in the ticket's test). Not seen on live. Fix site: in the 'question' case, when asksFounder() and !isCeo(agent), refuse (or re-address once to SupportQueue::roleAt(tier): Project Manager I-II, CEO III-IV) and record it once; plus a test advancing the clock 48h on such a ticket asserting <=1 CEO task. This ticket itself (Tier I) has no open question to Jason (PM ruling on task 4486), so nothing is escalated here.",
    "actions": [],
    "session": "st-485-270102080351"
+  },
+  {
+   "n": 6643,
+   "task": 4565,
+   "ticket": 94,
+   "event": "started",
+   "call": "st-4565-270102080914",
+   "run": "53270335152",
+   "evidence": "Actions run 53270335152 started (call st-4565-270102080914)",
+   "session": "st-4565-270102080914"
   }
  ]
 }
