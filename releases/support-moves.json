@@ -70377,6 +70377,21 @@
    "evidence": "Read the packet (request, 19-line thread, 4 earlier results). Cause: support move 4515 (task #3164, session st-3164-270101193441) tried task_done on TRV-20270101-00138, but that ticket was already Closed, so the site refused it ('task_done: TRV-20270101-00138 is closed'). The move was late, not faulty: the result arrived after the ticket closed. Nothing to reapply on 00138; the alert is a stale-move refusal. Suggested next: Project Manager confirms 00138 is Closed and closes this Alert. Source: ticket request and thread; I did not read TRV-20270101-00138 itself, as the packet does not include it.",
    "actions": [],
    "session": "st-3446-270102012849"
+  },
+  {
+   "n": 5195,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. CTO Tier 4 Go on r3 (head 45848c0f). Diff vs my Go 4992 zip (03bf005f, head 5edb8ae6): only the 4 catches (SupportQueue::placeStep x2, SupportRun::release, parkIfIdle) now call SupportIntake::receive('system') beside error_log, plus the map's placesHeld path:line cites and the new test; FAQ unchanged. No cascade: system source maps to channel System/category Alert (live support-intake-map.json provisional), which isAlert/placesHeld never count and the grant skips (move 4758), so these tickets take no place; keyed per kind (support-run-place-s8/-release/-park) via byKey under GET_LOCK, repeats counted by repeat(), never per ticket or move, so Release A's #974 ticket-per-move is not revived; placeStep's static re-entry guard stops receive->ensure->placeStep recursion; receive failures land in lastError, never throw; release/park still return false. PHP 8.0 clean (php -l). MariaDB 10.11, build = live mirror 3146ab7 + zip: place_fail_ticket 6/6 (live: undeclared seam, as expected), run_place 49/49, run_cap 23/23, build_place 23/23, no_dead_ends 152/152, settle_by_code 71/71, founder_wait 158/158.",
+   "role": "CTO",
+   "session": "session_01CXLi5hPc4NsU9wCjPxQtA7",
+   "links": [],
+   "evidence": "Gate tier4: Go. CTO Tier 4 Go on r3 (head 45848c0f). Diff vs my Go 4992 zip (03bf005f, head 5edb8ae6): only the 4 catches (SupportQueue::placeStep x2, SupportRun::release, parkIfIdle) now call SupportIntake::receive('system') beside error_log, plus the map's placesHeld path:line cites and the new test; FAQ unchanged. No cascade: system source maps to channel System/category Alert (live support-intake-map.json provisional), which isAlert/placesHeld never count and the grant skips (move 4758), so these tickets take no place; keyed per kind (support-run-place-s8/-release/-park) via byKey under GET_LOCK, repeats counted by repeat(), never per ticket or move, so Release A's #974 ticket-per-move is not revived; placeStep's static re-entry guard stops receive->ensure->placeStep recursion; receive failures land in lastError, never throw; release/park still return false. PHP 8.0 clean (php -l). MariaDB 10.11, build = live mirror 3146ab7 + zip: place_fail_ticket 6/6 (live: undeclared seam, as expected), run_place 49/49, run_cap 23/23, build_place 23/23, no_dead_ends 152/152, settle_by_code 71/71, founder_wait 158/158.",
+   "ticket": 644,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "ff67eeb836831b6a78d6e8915a94afcfd5c4390ec47b937aa39f83a237e567e6",
+   "at": "2027-01-02T01:33:43Z"
   }
  ]
 }
