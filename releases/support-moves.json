@@ -81789,6 +81789,23 @@
    "run": "53256265841",
    "evidence": "Actions run 53256265841 started (call st-4255-270102054900)",
    "session": "st-4255-270102054900"
+  },
+  {
+   "n": 6107,
+   "task": 4242,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no data fix, setting or code change for this alert. Cause (tasks 4211/4212): job rel-st2794-270102053304 answered CANNOT because its packet carried app/lib/SupportQueue.php cut at 30000 of 287016 bytes and website/api/support.php as a stub; SupportRun.php's packet builder (lines ~2912, 2953) drops files at its size limit, by design, and the job must return whole files. Nothing is missing from the mirror (SupportQueue.php 287016 bytes; reply/replyWhy/replyHeld/note at 1407-1486). Changing the packet limit would raise Batch cost (R36), so not done. The fix is to the request: re-request the original work (ticket #2531) as releases scoped to files that fit in the packet, e.g. website/api/support.php (18279 bytes) for the act changes and the UI files apart, and for SupportQueue.php a new small file or a function-range edit instead of a whole-file rewrite. Do not re-request with the same files. Tests for the re-requested releases: their own area tests under tools/ plus the zip check. Tier 1 and priority 3 stay.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request ticket #2531 work as split releases whose named files fit the Batch packet (no whole-file rewrite of app/lib/SupportQueue.php)",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4242-270102054356"
   }
  ]
 }
