@@ -83584,6 +83584,22 @@
    "evidence": "CIO tier4 No-go (6240) sent to builder r2 session_01CXLi5ieHtZmzU19HGBLPTK; it rezips once the reviewer's and Guard's verdicts on 270f5af1 are in, so all fixes land in one new sha.",
    "key": "ses-4941993ad5c2",
    "at": "2027-01-02T06:24:00Z"
+  },
+  {
+   "n": 6252,
+   "task": 4228,
+   "ticket": 73,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question, only the Due clock escalation (1445 of 1440 min in Diagnosing). ADR check (task 403): 0184 and its FAQ entries describe the design hold but set no Planning-gate rule; duplicate check found none. Done-when is clear and testable. Fits R3/R7 (a gate should refuse what a later step refuses; live harm seen on #2415 at release-send). Tier I stands; no Jason input needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Proceed. The Done-when stands: a structured Planning Go in queue.py record <id> decision --gate planning is refused unless the ticket has a design decision (roles named, approve or notpage), with the refusal naming the command to record one; a test covers both cases. Tier I, decided by the Project Manager; the waiting Diagnose task (404) runs next.",
+     "cite": "decisions/0184 (stage checks, R3a); R7; #2415 release-send refusal run 51721062258"
+    }
+   ],
+   "session": "st-4228-270102062014"
   }
  ]
 }
