@@ -82516,6 +82516,22 @@
    "run": "53257339393",
    "evidence": "Actions run 53257339393 started (call st-4282-270102060012)",
    "session": "st-4282-270102060012"
+  },
+  {
+   "n": 6165,
+   "task": 4192,
+   "ticket": 69,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question is on the thread: the ticket went Escalated only because its Diagnosing time ran out (1445 of 1440 min). Checked: release support-queue-turn-2426 is live and byte-checked (thread, 2026-12-25 06:31). php tools/support-step5-tests/queue_turn.php $SITE_APP: all 62 passed, including 'ticket by ticket, the whole queue runs in the list's order' and 'a release of the queue's own code passes a turn that is over at its Live event'. Jason's ruling of 2026-12-31 (move 1398, recorded in app/data/support-paused.json off_why) lifted the pause and runs tickets in queue order, at most 6 at once, so the one-at-a-time hold is superseded and the allow-list start is moot. Order rule: decisions/0184 (queue order). Decided within Tier I; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The turn-passing code is live and its test passes (62/62). Jason's 2026-12-31 ruling (move 1398) supersedes the one-at-a-time pause. The Escalated status came from the Diagnosing time running out, not from a question. The work goes on to Verify.",
+     "cite": "app/data/support-paused.json off_why; decisions/0184; tools/support-step5-tests/queue_turn.php"
+    }
+   ],
+   "session": "st-4192-270102055506"
   }
  ]
 }
