@@ -72730,6 +72730,16 @@
     }
    ],
    "session": "st-3835-270102021605"
+  },
+  {
+   "n": 5380,
+   "task": 3836,
+   "ticket": 23,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (CIO): nothing to drop or weaken. The fix only changes tones and labels in app/admin/design-review.php and removes no function, constant or FAQ question, so the zip check needs no --drops. Rulings on the ticket: the PM's Tier I ruling says R23 and R27 are in scope; neither is Jason's own words. R23 ('task lines have no \u00d7') and R27 are the ADRs the fix carries out. The ADR check on task 215 found only the design-review FAQ entries and decisions/0074, none of which sets the tone or the \u00d7. Nothing conflicts, so no Jason OK is needed. PLAN. (1) app/admin/design-review.php, tv_cb_wq_design:  maps held to 'bad' (tv-ask.js's tones are only ok|info|bad, tv-ask.js:12); ok and wait stay as they are. Give each <p data-tv-status> a data-tv-label by state ('Recorded:', 'To come:', 'Changes asked:') and add data-tv-keep (tv-ask.js:219-220 removes the \u00d7 only then). Do the same for the 'Couldn't read it' line at :14. Keep the wording in DesignGate::lines (app/lib/DesignGate.php:491) as is. (2) R27 note: control-console.php:1704 'Sessions on it' already emits <time data-tv-time> with a UTC fallback text, so no code change is needed. The Builder checks TvTime.fmt() renders it in the viewer's zone, and if not, fixes it in place. (3) FAQ (R16): update the entry 'What happens when a review asks for changes' under app/ui/faq/ to say that a changes row shows in its own red tone. Check the faq.php# anchors before rewording. (4) Tests: extend tools/design-gate-tests/screens.php and render-ticket.php to assert that a held row carries status=bad with data-tv-keep and a 'Changes asked:' label, that a wait row stays info, and that no status line in the Design review has a .tv-note-x. Run gate.php, screens.php and render-ticket.php with $SITE_APP. Run look.mjs to screenshot /admin/config/control's ticket page at 1280 and 390 with no sideways scroll (R17). That is the Done-when's proof. Tier I, so the design gate applies (it changes a page), and the PM's approval is recorded before Build.",
+   "actions": [],
+   "session": "st-3836-270102021754"
   }
  ]
 }
