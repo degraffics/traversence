@@ -82600,6 +82600,26 @@
    "evidence": "Read the request and both files the step names (tools/page-audit/rules_registry.py line 57 is the TRIMMED-source error text in registry_errors; tools/rules-tests/test_rules_registry.py exists). Ran python3 tools/rules-tests/test_rules_registry.py: Ran 11 tests, OK. Cause: not a site fault. Ticket #2425's Batch release job (rel-st4270-270102055501) was given no source for the two Python files it had to change and answered CANNOT by design: ReleaseJob builds whole files only for the PHP 8.0 site release format (app/lib, website, tested as php <test> <root>/app), and this change is repo tooling (Python, tested with python3). Nothing on the live site is affected; the fix belongs to #2425's owner as a tools change built from these two files (now supplied in this packet), not as a site release job.",
    "actions": [],
    "session": "st-4276-270102055710"
+  },
+  {
+   "n": 6171,
+   "task": 4225,
+   "ticket": 70,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and decisions/0184 (\u00a72 note of 2026-12-25 on #2427, lines 119-130). The escalation was the clock's (Time allowed passed, 1445/1440 min in Diagnosing), not a real question: the tier stays I (time never changes a tier). The fix (trueTier/clockRaises/wrongTierTasks/timeOnly) is live (release #851, byte-checked); tickets 00004-00007 were set with cites (support moves 327-331). Left to do: Locate the cause (task 395) and read the Done-when item (task 442) on live; both were only waiting on this answer.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: this escalation is time-only (Time allowed passed), so the ticket stays Tier I and goes on. Tasks 395 (locate the cause in the data) and 442 (read the Done-when item on live) now run; the 3 Done-when checks are read on live by task 442.",
+     "cite": "decisions/0184 \u00a72 (time alone never changes a tier) and the 2026-12-25 #2427 note"
+    },
+    {
+     "type": "reply",
+     "body": "Answered at Tier I by the Project Manager: the escalation was only the clock. The tier stays I and the queued tasks (locate the cause, read the Done-when on live) go on."
+    }
+   ],
+   "session": "st-4225-270102055738"
   }
  ]
 }
