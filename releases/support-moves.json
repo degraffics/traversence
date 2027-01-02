@@ -84733,6 +84733,23 @@
    "run": "53262333035",
    "evidence": "Actions run 53262333035 started (call st-4385-270102064908)",
    "session": "st-4385-270102064908"
+  },
+  {
+   "n": 6347,
+   "task": 4362,
+   "ticket": 698,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the request is a release-job CANNOT (rel-st4350-270102064147) raised by the site's own code (channel System). Category Alert is right (0184 \u00a71: a failure the site finds in itself). Area config/releases is right: the releases component raised it, and the request names the release tooling. Tier 1 and priority 3 confirmed: the release job only asks for more files, so nothing live is harmed and no money or high-risk area is involved. The ADR check (task 4359) found this already set and the duplicate check found no duplicate.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Diagnosing confirms the provisional mapping); request: a release job needs more files, no live harm"
+    }
+   ],
+   "session": "st-4362-270102064510"
   }
  ]
 }
