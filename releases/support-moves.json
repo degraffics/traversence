@@ -71517,6 +71517,29 @@
    "evidence": "Read packet: scope is nil. Move 4516 (task #2677, TRV-20270101-00139) was refused only because that ticket was already closed (closed-ticket guard working as designed; tasks #3449/#3450/#3726/#3782 agree). Plan: no files change, no tests needed; Done-when stays 'Nothing needed: the refusal was the closed-ticket guard working as designed; no fix to apply.' Ticket can close as expected behaviour.",
    "actions": [],
    "session": "st-3787-270102015858"
+  },
+  {
+   "n": 5285,
+   "task": 3796,
+   "ticket": 651,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet only. Category Alert and area config/releases confirmed: the site's own release-job check raised it (0184 \u00a71). Tier 1 and priority 3 confirmed: it is a single Batch job that answered CANNOT and changes nothing live. The job's own report says its audit-route test passes 5 of 5 and the behaviour may already be in release #757, so it is not urgent. Source: the request text and the intake thread.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71: a failure the site found in itself is an Alert; one Batch job that changes nothing live is Tier 1"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The cause of the CANNOT answer is recorded. Either release #757 is confirmed to already deliver the behaviour, so the ticket closes, or the job is requested again with its files named.",
+     "cite": "request text, ticket #2162"
+    }
+   ],
+   "session": "st-3796-270102015925"
   }
  ]
 }
