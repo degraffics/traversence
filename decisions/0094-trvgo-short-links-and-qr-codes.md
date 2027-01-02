@@ -204,7 +204,7 @@ Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call
 
 ## Note, 2027-01-02: every short code is dynamic; the paid gate unlocks the owner's editing (support #649)
 
-Jason, about 00:56 UTC 2027-01-02 (Tier 5, R20; move 5129), support #649 (key sm-go-codes-dynamic): "make all go codes dynamic and use
+Jason, 00:57 UTC 2027-01-02 (Tier 5, R20; move 5129), support #649 (key sm-go-codes-dynamic): "make all go codes dynamic and use
 the paid for gate to unlock dynamic access. That way any code other than wifi can be modified if needed."
 
 Read by the ADR manager against this decision, 0096, 0098 4a, the live code (`ShortCodes.php`, `QrIssue.php` on
