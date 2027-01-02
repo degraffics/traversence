@@ -92944,6 +92944,22 @@
    "run": "53279317413",
    "evidence": "Actions run 53279317413 started (call st-4770-270102093626)",
    "session": "st-4770-270102093626"
+  },
+  {
+   "n": 7022,
+   "task": 4758,
+   "ticket": 111,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4757's No-go: build job not sent because API balance 1.98 USD is at/under the 2.00 floor (decisions/0183 \u00a74.3). Retry 1 of 1 already failed the same way; machinery ticket TRV-20270102-00087 is open. The cause is already found (task #538); only the build send is blocked, and a rerun cannot pass until the balance is topped up (money, outside Tier I). Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build send blocked by API balance under its 2.00 USD floor (0183 s4.3); retry already spent; needs a top-up decision above Tier I."
+    }
+   ],
+   "session": "st-4758-270102093118"
   }
  ]
 }
