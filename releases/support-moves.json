@@ -95177,6 +95177,16 @@
    "evidence": "Cause is in code wording, not data (no data rows involved). Sources read on the live mirror (site/app): (1) label: tv_support_ask, app/admin/support-ticket-console.php:122 builds 'Task #n, the CEO asks: ' for a brief and 'The question: ' for the Tier V question (id 0); the literal 'The Tier V question (task #n), the CEO asks' is not in live code, it is the wording named in design/mockups/2487/brief.md F7 and adr-planning.md \u00a75 row 1 (free to reword if question and brief stay told apart; 0180 Founder ruling). (2) already-answered words: support-ticket-console.php:264 $had ('You have answered this. A new answer replaces it, until the task starts.' / '... replaces it.') and :271; set by build list 2 and 5 (adr-planning \u00a75 row 2: free, must say both facts). (3) 'No task is made: the answer is its Run, a change or its withdrawal.' is the default in app/lib/SupportRun.php:3405 (and is stripped from quotes by the regex at SupportRun.php:1209); adr-planning \u00a75 row 3: free, but must not offer Run as his answer (move 22058). Existing tests that assert current words and must be updated with the build: tools/support-step5-tests/founder_wait.php:297,301, founder_page.php:99, founder_page.mjs:46. Thread ruling of task #4808 confirms not a duplicate; Tier I; new words pass the design gate (content editor) before build. Confirmed fields: tier 1, Done-when as is.",
    "actions": [],
    "session": "st-586-270102102559"
+  },
+  {
+   "n": 7203,
+   "task": 4888,
+   "ticket": 124,
+   "event": "started",
+   "call": "st-4888-270102103104",
+   "run": "53284987821",
+   "evidence": "Actions run 53284987821 started (call st-4888-270102103104)",
+   "session": "st-4888-270102103104"
   }
  ]
 }
