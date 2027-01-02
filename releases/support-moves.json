@@ -88905,6 +88905,16 @@
    "evidence": "PLAN (read live mirror site/app/lib SupportRun.php applyActions case 'question' ~3396, SupportQueue::asksFounder ~2351, isCeo ~2356, roleAt ~2152; cause per task 485, Prior Ruling Check per 4565 found no conflict with R20/0184/0182/0183).\nSCOPE: a question to Jason from any task agent but the CEO is never stored as a question to him; it is handed once to the role at the ticket's tier. Not changed: the CEO's own brief (#2445 Pending), Tier V Decision Briefs, watchdog/answerer(tier), openBriefs. No drops.\nFILES/FUNCTIONS: (1) app/lib/SupportRun.php, applyActions case 'question': after reading $to, if SupportQueue::asksFounder('Question to '.$to.':') and !SupportQueue::isCeo($t['agent']), replace $to with SupportQueue::roleAt(ticket tier) (Project Manager at I-II, CEO at III, Tier IV executive at IV); at Tier V keep the route through the CEO (roleAt already names the CEO's brief) so no Jason-addressed line is stored by a non-CEO. Keep the question text; add reason marker 'handed once (R20)' so a re-handed question is not re-addressed; thread line: 'A question to Jason from <role> is not a brief (R20): handed once to <role at tier>'. Because the stored next_step no longer matches asksFounder, watchdog/briefSent never make 'Answer the escalation' for it, so no repeating CEO sessions. (2) app/lib/SupportQueue.php: add small helper handOff(string $to, int $tier): string beside asksFounder so the rule lives in one place. (3) faq.md / app/ui/faq/: one entry 'Who answers when one of our agents asks Jason a question?' (R16), check existing faq anchor i-m-on-the-traversence-team-who-answers-when-one-of-our-agen first and update it in place. (4) decisions/0184 note: dated line that non-CEO questions to Jason are handed to the role at the tier (cite R20).\nINTEGRATION MAP: applyActions(question) -> SupportQueue::derive (only for CEO asker) -> watchdog ~1622 (answerer(tier)) -> briefSent ~1650 / founderAsked; openBriefs ~2364 unchanged. Callers block/noRunner that park after a question still get a No-go task; only its owner text changes.\nCLAIMS: checkout.py claim of SupportRun.php, SupportQueue.php, the faq file, decisions/0184 before writing; start from newest live copy; one release via send.py; Tier I so publish after BEFORE check on staging, AFTER audit on live.\nTESTS (tools/support-tests/): new test_non_ceo_question_to_jason.php run as php tools/support-tests/test_non_ceo_question_to_jason.php \"$SITE_APP\": (a) non-CEO question to Jason at Tier I is stored to the Project Manager, with the hand-off line, no Jason owner; (b) at Tier III-IV to the CEO/Tier IV executive; (c) CEO's own brief still Pending (regression of #2445); (d) Done-when: ticket shaped like ticket 5, advance the clock 48 simulated hours through the watchdog/clock, assert at most 1 'Answer the escalation' CEO task; (e) handing twice does not loop. Re-run existing test_support_pause.php and test_support_run_loads_queue.php. Done-when of the ticket stays as written (matches plan).",
    "actions": [],
    "session": "st-4577-270102081422"
+  },
+  {
+   "n": 6685,
+   "task": 4584,
+   "ticket": 94,
+   "event": "started",
+   "call": "st-4584-270102081940",
+   "run": "53271399098",
+   "evidence": "Actions run 53271399098 started (call st-4584-270102081940)",
+   "session": "st-4584-270102081940"
   }
  ]
 }
