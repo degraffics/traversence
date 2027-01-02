@@ -87676,6 +87676,16 @@
     }
    ],
    "session": "st-4507-270102074914"
+  },
+  {
+   "n": 6586,
+   "task": 476,
+   "ticket": 91,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, tools/pm-task/land.py, tools/page-audit/release_send.py (cmd_next ~l.866-886, retry_of l.624, own_head l.654, cmd_land ~l.1340-1375), tools/workflow-tests/release_send_test.py. CAUSE: two steps act on one PR head with no shared rule. (1) pm-task's land step (a different workflow, 'PM task call') pushes its rebuild commit ('Rebuilt on main for <zip>: deliveries/README.md regenerated', land.py l.139) to the PR head after release-send verified the older head. (2) release-send then sees a moved head; its refusal is recorded as 'release-send <head12> ...' with no PASSED code (cmd_land l.1350 'head moved after it was verified' has none), so retry_of() (l.640: code must be in land.PASSING = stale-head/main-moving, and sha==head) returns None, and cmd_next l.885 prints 'head <sha> was refused already; waiting for a new push'. Only a new push frees it, and that is the meaningless push the ticket names. #2448 (CTO, Tier 4, already in main) added PASSING and SETTLE_S for heads release-send's own land() pushed; it does not cover a head moved by the separate land.py run. The head is recognisable: OWN_COMMIT (l.651) already matches 'Rebuilt on main for <zip>' and own_head() exists, but it is used only after a retry is spent, not to re-verify a fresh own-commit head. No existing test replays the #2899 sequence (grep for 2899 finds none in tools/workflow-tests/release_send_test.py). Not run: code tests, since this step only locates the cause. NEXT (per the PM ruling, first Done-when branch): in cmd_next, treat a head whose only change over the verified head is an own_head() commit by github-actions[bot] touching only deliveries/ or releases/inbox/ as a fresh head to re-check (no push), and add the #2899 replay test in tools/workflow-tests/release_send_test.py.",
+   "actions": [],
+   "session": "st-476-270102075038"
   }
  ]
 }
