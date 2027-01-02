@@ -83047,6 +83047,27 @@
    "evidence": "Read the alert: Batch job rel-st4288-270102060833 (ticket #2423) answered CANNOT because no site file is named. Checked git: PR #2910 (merge 5c49d5f7de, 'the chain test gives the same answer every time, with no outside network') is an ancestor of main and touches tools/ and handoffs/ only, so #2423's cause was fixed in tools with no app/ or website/ change. No release is possible or needed. Cause: a release job was requested for a tools-only fix. Next: move #2423 to Verifying via Release & QA; do not request the job again. Category Alert, area config/releases stand.",
    "actions": [],
    "session": "st-4295-270102061014"
+  },
+  {
+   "n": 6209,
+   "task": 4227,
+   "ticket": 72,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: Diagnostic runs 1-4 give ADR check 'open' listing 0182 (replaced by 0183 \u00a74-5 for spending), 0184 and two FAQ entries, with the duplicate check No-go against TRV-20261225-00001/2/3/7/8 and -26/27/28/32/35. The ticket is a Cognitive Load trim of task #2420 proposing the ADR manager's check be asked on the ticket once queued. That is already set: R20 (ADR manager checks before any question reaches Jason), 0184 Diagnose steps 1-2 (ADR check done by code first) and 0184 line 140 (already-set questions from System/Agent closed as closed_set citing sources). Nothing new to build (R3, R5). Tier 1, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Already set: the ADR manager check on a ticket runs at Diagnose steps 1-2 by code (0184) and before any question to Jason (R20). 0182 is replaced by 0183 on spending. Close as already set; the duplicate No-go is the same request split from #2420.",
+     "cite": "CLAUDE.md R20; decisions/0184-the-support-queue.md (Diagnose steps 1-2, closed_set); decisions/0183-the-operating-model.md"
+    },
+    {
+     "type": "move",
+     "event": "closed_set",
+     "reason": "Already set: R20 and decisions/0184 Diagnose steps 1-2 and closed_set rule"
+    }
+   ],
+   "session": "st-4227-270102060941"
   }
  ]
 }
