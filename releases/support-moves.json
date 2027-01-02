@@ -90414,6 +90414,29 @@
    "evidence": "Not re-run: the task's condition isn't met or can't be shown. The only balance on record is the send's own error ($1.98, at or under the $2.00 floor, Thresholds api_floor_usd, 0183 \u00a74.3). Anthropic has no balance endpoint the site can read (ApiBalance.php), so the balance is Jason's dated console reading, entered on Thresholds & gates. This job's test DB isn't live and holds no newer reading, and no later reading appears in the ticket thread. Re-sending now would be refused again for the same reason. No code fault: release_job.py only builds the job dict. Re-run task #4618 on TRV-20261225-00043 once a new reading above $2.00 is entered. The funding is a CFO/money-line matter (R36).",
    "actions": [],
    "session": "st-4648-270102084447"
+  },
+  {
+   "n": 6812,
+   "task": 4647,
+   "ticket": 726,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Category Alert (a failure the site found in itself, 0184 section 1) and area config/releases (the releases component raised it) are confirmed. Cause named in the request: the build job rel-st4642-270102084343 was not sent because the API balance was 1.98 USD, at or under the 2.00 USD floor (Thresholds api_floor_usd, decisions/0183 4.3). That is a balance guard, not a code fault in the job packet. Priority 3 is kept (one build task waits; no live harm). Tier 1 is kept (no Tier 2-5 ruling is needed to re-run the task once the balance is topped up). The Done-when was empty, so I set one.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its floor (Thresholds api_floor_usd) and task 4642 of TRV-20261225-00051 has been re-run from its ticket and its build job sent.",
+     "cite": "request of TRV-20270102-00078; decisions/0183 4.3"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "Intake provisional tier 1, confirmed at Diagnose step 4 (decisions/0184 section 1)"
+    }
+   ],
+   "session": "st-4647-270102084350"
   }
  ]
 }
