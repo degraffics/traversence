@@ -80164,6 +80164,16 @@
    "evidence": "Re-read site/app/lib/SupportRun.php and confirmed task #4133's finding. inPlace() (l.800) exempts only isAlert() (l.850, category Alert AND channel System). Other staff tickets go to the places check, where placesHeld() (l.853) counts them against the cap of 6 and holds them in line. ownRulings() (l.3064) and rulingCounts() (l.3075) already give a marker for a recorded Founder ruling. The ruling on this work was recorded on #659 (this ticket's own Rulings is empty), so the fix must also read the parent or source ticket's ruling. Fix: add isFounderRuled(pdo,ticket), checking the ticket and its parent. Call it in inPlace beside isAlert, keeping the AI-cap check (R36). Exclude marked tickets in placesHeld and in the queue-order logic. Test: a tools/support-tests case with 6 places held, where a marked ticket starts and an unmarked one waits. This is diagnosis only, and I ran no test. The Build task #4162 follows.",
    "actions": [],
    "session": "st-4134-270102050811"
+  },
+  {
+   "n": 5979,
+   "task": 4164,
+   "ticket": 679,
+   "event": "started",
+   "call": "st-4164-270102051156",
+   "run": "53252590893",
+   "evidence": "Actions run 53252590893 started (call st-4164-270102051156)",
+   "session": "st-4164-270102051156"
   }
  ]
 }
