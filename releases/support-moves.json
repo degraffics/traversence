@@ -96326,6 +96326,21 @@
     }
    ],
    "session": "st-4936-270102105022"
+  },
+  {
+   "n": 7295,
+   "task": 4938,
+   "ticket": 751,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the alert: build job rel-st4935-270102105022 (ticket TRV-20261225-00074, task #4935) was not sent because ApiBalance reports the API balance 1.98 USD, at or under the floor of 2.00 USD (Thresholds api_floor_usd, default 2.0; decisions/0183 s4.3; app/lib/ApiBalance.php stop message). Not a defect in tools/batch/release_job.py (it only builds the job dict) nor the Batch lane: the resend failed identically because the balance did not change. Fix: a new console API-balance reading above the floor (Thresholds & gates -> API balance) lifts the stop at once; that is the CFO lane / a top-up, not code. Then re-run task 4935. No test run: nothing in code to change.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the API balance (1.98 USD) is at/under its 2.00 USD floor (api_floor_usd, 0183 s4.3), so Batch sends wait; release_job.py is fine. Next: CFO lane records a new balance reading above the floor (after a top-up), then re-run task 4935."
+    }
+   ],
+   "session": "st-4938-270102105023"
   }
  ]
 }
