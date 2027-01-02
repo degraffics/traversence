@@ -1,0 +1,44 @@
+{
+    "id": 977,
+    "title": "Release A3: the open 'support move not applied' Alert tickets fold into their Closed source tickets",
+    "why": "Support #644 (key sm-queue-six-tickets), Release A3; diagnosis move 4987, decision 4990; expedited machinery fix (0184 §8), every stage kept. SupportRun::foldAlertTickets (live since #974) runs after every ping's moves and matches the open system:support-move-* Alert tickets 626-641 (e.g. TRV-20270101-00214..00218), but each names a Closed source ticket, and the fold skipped a Closed target on purpose (SupportQueue::merge refuses one too), so none folded and they still take queue places. (1) SupportQueue::merge gains a trailing code-only parameter bool $intoClosed = false: with it, the 'is closed: reopen it' refusal is skipped; nothing else in merge changes, and the kept ticket's status is never written, so the source stays Closed. (2) foldAlertTickets no longer skips a Closed source and passes $intoClosed = true; it is the only caller that does (website/api/support.php, SupportIntake's and SupportSettle's merges pass six or seven arguments: a person's merge into a Closed ticket is still refused). Undo of merge still works, and A2's 'Merge undone:' skip still holds (the fold never folds an undone one back). Doc comments of merge and foldAlertTickets, and FAQ 180-work-queue/0188, say so.",
+    "proposals": "",
+    "zip": "sm-queue-six-a3-644.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "de93f8f163131cf32be254ca61247d4998bcd704879b1c66b2c16b4144ce40bf",
+            "size": 372099,
+            "live_was": "3c9613ad44d67435fd2bade92bceca1bcde24bd6ed86ede67b9d2f6e7aabc27c"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "7c6055ff974ba193c21f23666e2841e387cdf2221269883363c33e0d2b53262c",
+            "size": 287016,
+            "live_was": "bad0e0912a46a50b3d9d3a0c73c68556843793a8dbf20494515c556f5bc8a8ad"
+        },
+        "app/ui/faq/180-work-queue/0188-support-move-not-applied-own-ticket.md": {
+            "sha": "53b4aabf475b6ebe686d4190e52a584bc14511d4c0e5fdf88bf007cb7740b6b5",
+            "size": 1218,
+            "live_was": "d02fd3d945adf01fc2d8929b1815bb89ed7db4d7db4a4865497aa13d3f32086a"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-02T02:55:16+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-queue-six-a3-644.zip: 3 files."
+        }
+    ]
+}
