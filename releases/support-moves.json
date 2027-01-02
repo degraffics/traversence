@@ -78000,6 +78000,22 @@
    "run": "53248797286",
    "evidence": "Actions run 53248797286 started (call st-4049-270102043348)",
    "session": "st-4049-270102043348"
+  },
+  {
+   "n": 5808,
+   "task": 3992,
+   "ticket": 49,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the ticket has no open question beyond the escalation itself. The ADR check found 0069 (app/ and website/ folders) and 0110, and neither forbids laying the whole zip over the live copy. The request says layover.py already does this, and the fix is in tools/page-audit/send.py's pipeline_check (donewhen.chain_compare). Tier I stands. R5 allows it because the bug makes send.py refuse good releases, so it blocks releases. The Done-when is testable: a zip whose lib file needs a new app/data file passes, and a zip that breaks the chain still fails. I ran no test: this step only records a ruling.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: go ahead. Fix pipeline_check (via donewhen.chain_compare) so it lays the whole zip over the live copy, as layover.py does, before the chain test. Keep both tests from the Done-when: a lib file that needs a new app/data or admin file from the same zip passes, and a zip that breaks the chain still fails. It blocks good releases, so R5 allows it, and nothing conflicts with 0069 or 0110.",
+     "cite": "CLAUDE.md R3, R5; decisions/0069; decisions/0110; ticket Done-when"
+    }
+   ],
+   "session": "st-3992-270102042917"
   }
  ]
 }
