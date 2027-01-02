@@ -78812,6 +78812,29 @@
    "evidence": "PLAN (read tools/page-audit/donewhen.py chain_compare, send.py pipeline_check, test_r12_sends.py Gate708; rulings 0069/0110 and the PM and CIO rulings on the thread). CAUSE: donewhen.chain_compare's run(over) copies only live sync-app/lib and sync-app/admin into the temp app/, then lays over only the zip's names starting 'app/lib/' (call: mine,out = run([n for n in names if n.startswith('app/lib/')])). A zip lib file needing a same-zip app/data or admin file finds neither, so the chain test fails and the good release is refused. WHAT CHANGES (one file, one function; send.py needs no change because pipeline_check only reads chain_compare's answer, so tests --test gets the fix too): (1) donewhen.py chain_compare.run(): also copy live sync-app/data (if present) beside lib and admin, as the live admin copy was added for #1126; (2) the zip run lays over every app/ file of the zip (names starting 'app/', not release.json, docs or website/ files), replacing the app/lib-only filter, as layover.py does; the live-alone run stays run([]), so the live-vs-zip comparison (new/missing/skipped) is unchanged; (3) update the docstring and add a #2406 comment. Nothing is dropped (R3): no file removed, no decision conflicts (0069: app/ never served; 0110 untouched). TESTS (tools/page-audit/test_r12_sends.py, new class Layover2406 beside Gate708, with a stub e2e php like Gate708's that reads $argv[1].'/data/new.txt' and $argv[1].'/lib/ReleaseWatch.php'): (a) zip = app/lib/ReleaseWatch.php + new app/data/new.txt the lib file needs, live has no new.txt -> send.pipeline_check returns '' (passes); (b) same with an app/admin file the lib needs -> ''; (c) zip with app/data file present but lib file breaking the chain ('bad') -> refusal contains 'new with this zip'; (d) existing Gate708 tests still pass; (e) a zip with no pipeline file still returns '' without running. Run: python3 tools/page-audit/test_r12_sends.py, plus python3 tools/page-audit/test_donewhen*.py if present and php tools/batch-tests/e2e_chain_test.php \"$SITE_APP\" as a regression. CLAIMS: checkout.py claim tools/page-audit/donewhen.py and tools/page-audit/test_r12_sends.py before writing; start from the newest live copy; this is tooling in the repo (not the site's website/app), so it ships as a normal PR to main (R2), no FAQ entry (R16: nothing a visitor sees), no design gate. Done-when mapping: 'lays whole zip over live before chain test' = (1)+(2); 'lib file needing new app/data file passes' = test a; 'breaks the chain still fails' = test c. Tier 1 stays.",
    "actions": [],
    "session": "st-4079-270102044429"
+  },
+  {
+   "n": 5874,
+   "task": 4085,
+   "ticket": 673,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (the component that raised it, releases), channel System. The request says release job rel-st4072-270102044324 answered CANNOT because the ask is already built (support-ticket-console.php:508 already renders the task start time) and only a live-read expect in a workflow dispatch input was missing. It is a config-level alert with no site-file change and no money or data risk, so tier 1 holds. Priority 3 holds: no live harm is named. Nothing was defaulted silently.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Alert on config/releases; no high-risk area touched)"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job either finds its live-read expect supplied and builds, or the ticket records that the ask is already built (support-ticket-console.php:508) and is closed with that source.",
+     "cite": "ticket request, Detail of rel-st4072-270102044324"
+    }
+   ],
+   "session": "st-4085-270102044525"
   }
  ]
 }
