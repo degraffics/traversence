@@ -75505,6 +75505,16 @@
    "run": "53241936451",
    "evidence": "Actions run 53241936451 started (call st-3922-270102032636)",
    "session": "st-3922-270102032636"
+  },
+  {
+   "n": 5610,
+   "task": 280,
+   "ticket": 37,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Request understood. Cause: gauge-requests.yml already accepts repository_dispatch [gauge-requests] and stage moves/Done already ask for it (tools/batch-tests/e2e_chain_test.php export r10, #224), but creating a Work ticket (queue.py new / the site) does not, so build-requests.json waits for the hourly cron. tools/page-audit/queue.py:204-211 (ticket.check refuses 'isn't open on the Work queue') only exempts a PM task call's own ticket, so queue.py record on a just-made ticket is refused until the export. Fix per PM ruling (task 3881): trigger the export on ticket creation; make record on a ticket newer than the last export trigger it or name the export it waits for; add tests. Tier 1 stays; supports CLAUDE.md R38, decisions/0182 Settled 1. Read: support-packet.json, gauge-requests.yml, queue.py.",
+   "actions": [],
+   "session": "st-280-270102032137"
   }
  ]
 }
