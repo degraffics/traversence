@@ -80597,6 +80597,27 @@
    "run": "53253882423",
    "evidence": "Actions run 53253882423 started (call st-368-270102052439)",
    "session": "st-368-270102052439"
+  },
+  {
+   "n": 6014,
+   "task": 4146,
+   "ticket": 63,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question was the ADR check's 'cannot tell which decision sets it' (0182). This ticket fixes two failing tests; it sets no new policy, so no decision conflict: 0182 only governs how the PM calls sessions. Ran both suites in this session: test_workflow_env_2067.py Ran 7 OK; test_verifier_closed_2067.py Ran 3 OK. Tier I stays; Locate-the-cause task 374 goes on, verifying on main and in-session, with a skip-with-reason for environment-dependent cases per the Done-when.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check answered: already set by 0182 (PM runs the work); nothing new is decided by this ticket. Tier I, decided by the PM; work goes on with task 374.",
+     "cite": "decisions/0182-the-system-runs-the-work-pm-in-full-command.md"
+    },
+    {
+     "type": "move",
+     "event": "resume",
+     "reason": "escalation answered within Tier I"
+    }
+   ],
+   "session": "st-4146-270102052052"
   }
  ]
 }
