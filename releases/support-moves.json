@@ -78734,6 +78734,22 @@
    "evidence": "Read donewhen.py (test_env l.429, run_tests l.475) and both named suites. PLAN. (1) tools/page-audit/donewhen.py run_tests: for .py tests the cmd is [python, test, <root>/app]; unittest.main() reads that path as a test name. stale_base_test.py already passes argv=sys.argv[:1]; test_package_gate.py l.122 calls unittest.main() bare, so under run_tests it errors. Fix there: unittest.main(argv=sys.argv[:1]). Also in run_tests, .py tests get the app path by environment (TV_APP/SITE_APP already set by test_env) and the run's verdict is the exit code; add a helper read_unittest(text) that parses unittest's last lines ('Ran N tests', 'OK' or 'FAILED (failures=n, errors=m)') so the result's why/output carry the real pass/fail counts, and a run with 'Ran 0 tests' is a fail, not a pass. (2) test_env: GIT_CONFIG_* is already dropped whole (startswith clause, #2397), so the count never outlives its keys; keep that and pin it with a test (no GIT_CONFIG_COUNT without its KEY_n/VALUE_n, and keep-list DB_PASSWORD/BENCH_DB_PASS unchanged). (3) New tools/support-step3-tests/unittest_runner_test.py (python3, unittest, argv=sys.argv[:1]): a) run_tests on a temp passing unittest and a failing one (temp docs dir, empty mirror) returns ok True / ok False with 'FAILED' in why; b) a bare unittest.main() test given the app path as argv is run through run_tests and passes; c) test_env drops GIT_CONFIG_COUNT/KEY_0/VALUE_0 together and sets TV_APP/SITE_APP; d) run_tests on tools/support-step3-tests/test_package_gate.py and stale_base_test.py returns ok True with their real results (skip if git absent). Other files untouched; python tooling only, no app/ or website/ change, no FAQ/UI change. DONE-WHEN as set: unittest_runner_test passes; test_package_gate and stale_base_test suites run through donewhen.run_tests with real pass/fail. Prove by: python3 tools/support-step3-tests/unittest_runner_test.py, python3 tools/support-step3-tests/test_package_gate.py, python3 tools/support-step3-tests/stale_base_test.py. Note the earlier Batch job failed for lack of the source file; donewhen.py is now in this task's files, and the build task must attach it.",
    "actions": [],
    "session": "st-4071-270102044323"
+  },
+  {
+   "n": 5868,
+   "task": 4073,
+   "ticket": 670,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #4066's No-go on the thread: the release job answered CANNOT because the machinery sources (tools/batch/release_job.py, the apply step, test_release_patch.py) are not supplied and GaugeTasks.php (171 KB) is over the job's size limit. The thread says 'Not re-sent: the same packet gets the same answer', so a rerun would fail again. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4066 (scoped-patch mode for Batch release jobs) stopped with a No-go: the release job needs the current source of the machinery files, which are not supplied, and GaugeTasks.php is over its size limit. The same packet would get the same answer, so a rerun does not help. It needs a session-made machinery fix or a changed task."
+    }
+   ],
+   "session": "st-4073-270102044405"
   }
  ]
 }
