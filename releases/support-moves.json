@@ -78329,6 +78329,23 @@
    "run": "53249488028",
    "evidence": "Actions run 53249488028 started (call st-4065-270102044046)",
    "session": "st-4065-270102044046"
+  },
+  {
+   "n": 5835,
+   "task": 4056,
+   "ticket": 670,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix kind: code fix (machinery, R0/0184 \u00a78), no data fix or setting. Checked: research/ai-results/site-build-rel-st4031-270102042548 (answer was one line CANNOT, cost $0.0039); tools/batch/release_job.py (SYSTEM demands the WHOLE file for every changed file, max_tokens 16000); traverse-3way-sync/sync-app/lib/GaugeTasks.php (171,542 bytes, ~45k tokens, so whole-file output can never fit 16000 tokens); signatures read: GaugeTasks::edit(PDO $pdo, int $id, array $in, string $who, string $tz=''): string (GaugeTasks.php:130), QueueTruth::fromPriority($p, $due): string (QueueTruth.php:60), TicketIntake::fromSession(PDO, array $x, string $who): array [task id or 0, line] (TicketIntake.php:569); the fix point is the session-way branch in GaugeTasks.php ~1631-1650 (after [$id,$said]=TicketIntake::fromSession). Cause: a job-shape gap (large file + whole-file-only rule), not a site fault; blind re-sending the same job would CANNOT again. PLAN: (1) tools/batch/release_job.py: add a scoped-patch mode: SYSTEM allows, for a file over ~40k bytes, one block 'PATCH <path>' holding exact old/new line ranges (anchor text must match once), applied by the apply step; keep whole-file for small files; (2) the apply step/send path applies the patch to the newest live copy and refuses if the anchor doesn't match exactly once; (3) re-request ticket #2401's job with --files holding only the excerpt GaugeTasks.php lines ~1600-1670 plus the three signatures above; (4) TESTS: add tools/batch-tests/test_release_patch.py (patch applies byte-identically elsewhere; ambiguous or missing anchor is refused; small file still whole-file) and run existing tools/batch-tests/test_batch_requests.php and shape_test.php unchanged. Tier 1 stays; earlier session st-4027 on ticket 46 reached the same route (machinery fix by a session, not a re-sent batch job).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Machinery fix: scoped-patch mode for Batch release jobs (tools/batch/release_job.py + apply step) with tools/batch-tests/test_release_patch.py; then re-request ticket #2401 with the GaugeTasks.php excerpt and the three signatures",
+     "action": "build",
+     "agent": "Release Engineer"
+    }
+   ],
+   "session": "st-4056-270102043713"
   }
  ]
 }
