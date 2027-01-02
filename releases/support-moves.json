@@ -91033,6 +91033,16 @@
    "run": "53275401583",
    "evidence": "Actions run 53275401583 started (call st-4682-270102085921)",
    "session": "st-4682-270102085921"
+  },
+  {
+   "n": 6861,
+   "task": 4666,
+   "ticket": 728,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), tools/batch/release_job.py and decisions/0184. Cause: task #4663's job rel-st4663-270102085401 was refused by the send gate, not by a defect: 'API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. release_job.py only builds the job dict (job()), has no balance logic, and its packet is well-formed, so the retry failed identically. Fix: the Batch/API credit needs a top-up above $2.00 (a money matter for the CFO/Tier 5 under the money line, not a code change); then re-run task #4663 from TRV-20261225-00050. No code fix needed.",
+   "actions": [],
+   "session": "st-4666-270102085404"
   }
  ]
 }
