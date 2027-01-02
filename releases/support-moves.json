@@ -77691,6 +77691,21 @@
     }
    ],
    "session": "st-4020-270102042312"
+  },
+  {
+   "n": 5782,
+   "task": 4019,
+   "ticket": 668,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert's source: research/ai-results/site-build-rel-st4015-270102042128/rel-st4015-270102042128.md (batch msgbatch_01B5AHKLxWdN861CP3n6NkVM, ticket #2399 answers, commit cd1e62735). The release builder answered CANNOT: the fix it was asked for sits in .github/workflows/release-send.yml, tools/page-audit/release_send.py, queue.py and tools/pm-run/run_failure.py, none of which its packet carried, and its format only releases app/lib and website PHP. Cause: the job was requested for a non-PHP machinery change (dead send job leaving no record; a refusal for a ticket that left build-requests.json going unrecorded) with no files given and no non-site paths allowed. Not a site fault; nothing shipped or broken. I confirmed release-send.yml (13.6k) and release_send.py (16.4k) are present in this packet, run_failure.py is the #2061 r2e failure recorder, and queue.py exists; releases/rules.json intake map releases/support-intake-map.json line 123 maps release-job-cannot-<ticket>-<call> to one family per ticket, so this ticket is that family. Fix route per R0 (0184 \u00a78): a machinery fix by a session, not a batch release job. Source: the answer file above.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch release job for ticket #2399 (call rel-st4015-270102042128) was asked for a change in release-send.yml, release_send.py, queue.py and run_failure.py. Its packet did not carry them and its format releases only app/lib and website PHP, so it answered CANNOT. No release was sent; the site is unaffected. Next: treat as a machinery fix by a session (0184 \u00a78), or re-request with those files and non-PHP paths allowed."
+    }
+   ],
+   "session": "st-4019-270102042310"
   }
  ]
 }
