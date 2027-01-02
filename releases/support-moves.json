@@ -97030,6 +97030,21 @@
    "run": "53289863849",
    "evidence": "Actions run 53289863849 started (call st-4968-270102111751)",
    "session": "st-4968-270102111751"
+  },
+  {
+   "n": 7350,
+   "task": 4959,
+   "ticket": 752,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request and tools/batch/release_job.py: build job rel-st4956-270102111337 (ticket TRV-20261225-00077, task #4956) was refused by the send gate: API balance 1.98 USD is at or under the reserve floor of 2.00 USD (Thresholds api_floor_usd, decisions/0183 section 4.3: reserve never spent; tools/batch-tests/e2e_chain_test.php:879 confirms the 2.0 default). The refusal is correct behaviour, not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane; the automatic re-send failed for the same reason. Fix: the API balance must be topped up above the floor (a funding decision, not code), then re-run task #4956. No code change warranted (R36).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch/AI send was refused because the API balance (1.98 USD) is at or under the 2.00 USD reserve floor (0183 section 4.3). Not a code fault. Resolution needs the balance raised above the floor, then task #4956 re-run."
+    }
+   ],
+   "session": "st-4959-270102111340"
   }
  ]
 }
