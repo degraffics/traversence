@@ -76912,6 +76912,27 @@
    "run": "53246297736",
    "evidence": "Actions run 53246297736 started (call st-3990-270102040930)",
    "session": "st-3990-270102040930"
+  },
+  {
+   "n": 5720,
+   "task": 3978,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-read thread and rulings #2815, #3401, #3732. The escalation's open question (which files #1242 changes) is answered: none; #1242 is the Issue playbook's leftover example step (claude-docs/support-queue-playbooks.md:67; design/mockups/2487/audit.md B13). release_job.py's SYSTEM rule answered CANNOT correctly; no fault in the build lane, so nothing to fix here. The ticket has sat in Escalated because closed_by_ruling is refused there; leaving it by higher_tier_acted. The withdrawal of #1242 belongs on TRV-20261225-00120 (task #3431 recorded it); not re-run as is.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: no code or data fix on this ticket. Task #1242 on TRV-20261225-00120 is a stray playbook-example step; it is withdrawn or re-planned on that ticket, never re-run with --files as is. This alert is answered; close it with Done-when met once #1242 is withdrawn.",
+     "cite": "rulings #2815, #3401, #3732; claude-docs/support-queue-playbooks.md:67; design/mockups/2487/audit.md B13"
+    },
+    {
+     "type": "move",
+     "event": "higher_tier_acted",
+     "reason": "The Project Manager answered the escalation (rulings #2815, #3401, #3732); it leaves Escalated so the ticket can be closed once #1242 is withdrawn on its own ticket."
+    }
+   ],
+   "session": "st-3978-270102040505"
   }
  ]
 }
