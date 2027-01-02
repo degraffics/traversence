@@ -79156,6 +79156,29 @@
    "run": "53250810552",
    "evidence": "Actions run 53250810552 started (call st-4120-270102045419)",
    "session": "st-4120-270102045419"
+  },
+  {
+   "n": 5902,
+   "task": 4101,
+   "ticket": 674,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread: raised by the site's own code (release-job-cannot-2405, component releases), so channel System, category Alert, area config/releases (decisions/0184 \u00a71) stand. The job answered CANNOT because the fix is Python tooling (tools/page-audit/donewhen.py, send.py), not a site file; #2423 already built it, so no site change is due. Nothing here is a live harm or outage, so the provisional priority 3 and tier 1 are confirmed. Remaining work is a Verifying re-run of chain_compare_test.py.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: a tooling-only finding with no site or live-data change is Tier 1; confirmed from the ticket request"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "chain_compare_test.py passes",
+     "cite": "ticket request: Verifying must re-run that test (tools/page-audit/donewhen.py names a test as a Done-when check)"
+    }
+   ],
+   "session": "st-4101-270102045015"
   }
  ]
 }
