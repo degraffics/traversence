@@ -81353,6 +81353,21 @@
    "evidence": "Read the batch answer research/ai-results/site-build-rel-st2789-270102053256/rel-st2789-270102053256.md (batch msgbatch_014iSUKTb7uf8bHcXh4ezgwk, $0.0033). Cause: the Batch job answered CANNOT. Its plan named no files, so SupportQueue.php, support-console.php, design/mockups/2487/build-notes.md and support-list-status-test.php were never put in the request. The job has to return whole files with unrelated lines unchanged, so it cannot build without them. Release 2 is also too big for one answer: status row and split line, folding sections kept per login, first 5 and See all, priority-then-tier ordering, search and filters, waiting line, phone rows, and short titles. Fix: the plan must name its files so they are carried in full, and release 2 must be split into smaller releases. Suggested split: (1) status row and ordering, (2) folding and per-login state, (3) search and filters, (4) phone rows and short titles. This is a machinery finding, not a site fault. No site change was made.",
    "actions": [],
    "session": "st-4196-270102053649"
+  },
+  {
+   "n": 6072,
+   "task": 4200,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert's source: research/ai-results/site-build-rel-st2791-270102053258/rel-st2791-270102053258.md (batch msgbatch_01PRfhpqQhmDLW74yjnXoctU, $0.05). Cause: the release job answered CANNOT. The plans record release 4 (action results, Restart it, unsaved changes/conflicts, greyed buttons with reasons) as already live (release #872, byte-checked, Verify Go sv-174-261226040117) with support-action-result-test.php passing 38 checks, so there is no defect to fix. The job also wasn't given support-ticket-console.php, app/lib/SupportQueue.php or the existing tests. So this is a job with nothing left to build, not a site fault. The Done-when is empty and no named files exist. I did not re-run the test: the task names none. Suggest: confirm category Alert, area config/releases, and resolve without a build unless a specific missing button or state is named.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: release job rel-st2791-270102053258 answered CANNOT because release 4 is already live (#872, byte-checked) and its test passes 38 checks, so nothing is left to build. No site defect. Resolve without a build unless someone names a specific missing button or state and supplies the files."
+    }
+   ],
+   "session": "st-4200-270102053706"
   }
  ]
 }
