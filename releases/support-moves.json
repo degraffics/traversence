@@ -94375,6 +94375,16 @@
     }
    ],
    "session": "st-573-270102100711"
+  },
+  {
+   "n": 7138,
+   "task": 4838,
+   "ticket": 121,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PRIOR RULING CHECK (Tier IV): nothing set forbids the fix; two rulings point the same way. (1) #2445 (tools/support-step5-tests/founder_wait.php case 2, 'the clock never cancels his Tier V answer, nor asks him its own line'; SupportQueue.php ~2185 and ~2557 comments) already rules the clock's line never re-asks Jason; (2) 0184 ADR A (move 22470) / note move 22223: an escalation with no open question is the late_step path, not an 'Answer the escalation' task; 0179/R20: only an unanswered Tier V question goes to Jason, and what he ruled is never re-asked. No ruling requires the clock to open a question after a Founder answer, so no --drops or Jason OK is needed. Cause (task #570): SupportQueue::apply line 1864 stamps every time_exceeded/escalate line {question:open} even when the Tier V question is answered; SupportRun::watchdog (~1622-1650) then sees questionOpen true, briefSent() false (its qid is the newer clock line) and answerOf() null at Tier>=5. PLAN: (a) lib/SupportQueue.php apply() ~1864: for time_exceeded/escalate at tier>=5, when founderAsked() is non-null and not open (answered), and the move is the clock's, do not stamp question:open (stamp nothing, or question:answered) so questionOpen()/questionMarks() stay closed; keep the status line and Escalated/Due behaviour so the late_step path (ADR A) still carries the ticket. (b) lib/SupportRun.php watchdog ~1625: defensive guard: skip when tier>=5 and founderAsked() is non-null and not open. (c) Leave briefSent/answerOf unchanged. TESTS: extend tools/support-step5-tests/founder_wait.php case 2: after Jason's ruling and S::apply(time_exceeded) then R::watchdog(), assert count of 'Answer the escalation' tasks is unchanged (was 1->2); keep cases 3 and 4 (unanswered Tier V: asked once, clock line never his question) and the Tier I/II clock-escalation case (PM still gets its task) passing; run php tools/support-step5-tests/founder_wait.php \"$SITE_APP\" plus the neighbouring support-step5 tests. Files: app/lib/SupportQueue.php, app/lib/SupportRun.php, tools/support-step5-tests/founder_wait.php.",
+   "actions": [],
+   "session": "st-4838-270102100645"
   }
  ]
 }
