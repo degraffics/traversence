@@ -84288,6 +84288,16 @@
     }
    ],
    "session": "st-4344-270102063617"
+  },
+  {
+   "n": 6307,
+   "task": 4343,
+   "ticket": 73,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read packet, support_move.py:359-384, queue.py:288-300, release_send.py:458-467, support_gates.py:104-130; no test was run, this is a plan). Scope: refuse a structured Planning Go at record time unless the ticket's latest design record is approve or notpage, the same test release_send.gates() applies; a nogo Planning and the other gates are unaffected. Decision on Done-when's 'roles named': release_send accepts only approve|notpage as design-ok, so 'name' alone would still fail there; the gate mirrors release_send (no drift) and the refusal text says so. CHANGES: (1) tools/page-audit/support_gates.py: new pure helper design_problem(moves, ticket) -> '' or the refusal text, reading the latest design move (as_gate_move's 'design' kind in approve|notpage|reopen|changes) exactly as release_send does; message: 'a Planning Go needs a design decision on the ticket (approve, or notpage with a reason): support_move.py record decision --ticket <id> --gate design --verdict notpage --role \u2026 --note \u2026'. (2) tools/page-audit/support_move.py gate_fields(): when gate=='planning' and verdict=='go', call support_gates.design_problem(support_gates.thread(d['moves'], ticket, key), ticket) and SystemExit('refused: '+\u2026). (3) tools/page-audit/queue.py record branch (~line 296, beside gate_roles.problem): same call on ticket_moves(m['id']) for --gate planning --verdict go. (4) tools/page-audit/release_send.py gates() lines 464-467: use the same helper instead of the inline test. TESTS (tools/workflow-tests/, beside test_support_only_gates.py; new test_planning_needs_design.py): Planning Go refused with no design record and the message names 'record decision --ticket <id> --gate design'; refused after design 'name' only; refused after 'changes'/'reopen'; accepted after notpage; accepted after approve; Planning nogo accepted with no design; adr/build/tier4 gates unaffected; a queue.py-path case and a release_send.gates() case give the same wording (helper shared); run existing gates_test.py and test_support_only_gates.py for no regression. Integration: no migrations, no site/page change (tooling only, Tier I, no design gate), no FAQ change needed (process tooling; faq entries on the design hold stay true). Claims: the four tools/page-audit files above plus the new test; no zip/release needed beyond the PR to main (R2).",
+   "actions": [],
+   "session": "st-4343-270102063547"
   }
  ]
 }
