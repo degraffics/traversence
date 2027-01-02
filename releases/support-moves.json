@@ -90364,6 +90364,16 @@
     }
    ],
    "session": "st-4641-270102084307"
+  },
+  {
+   "n": 6807,
+   "task": 4645,
+   "ticket": 726,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request: build job rel-st4642-270102084343 (task #4642 on TRV-20261225-00051) was refused at send, not broken: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. The floor is a set guard (tools/batch-tests/e2e_chain_test.php:879 asserts $2.00 default), working as designed; the automatic re-send failed for the same reason. No fault in the job packet, release_job.py, ReleaseJob or the Batch lane is named. Fix is a balance top-up above $2.00 (a money matter for the CFO/Tier 5 under 0183), then re-run task #4642 from its ticket; no code change needed.",
+   "actions": [],
+   "session": "st-4645-270102084346"
   }
  ]
 }
