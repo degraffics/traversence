@@ -101023,6 +101023,22 @@
    "evidence": "Understood and confirmed from the packet and files. Ask: a GO Code signup with no account for a business's marketing news and events (text, email, phone, mail; topics the business chooses; export; email from Core, texts from Strategic). Done-when's two parts are already recorded: (1) ADR check 'already set: 0141'; the 0141 \u00a72.6 subscriber kind was approved by Jason 2027-01-02 and applied (decisions/0141-market-360-architecture.md line 44, PR #3193); (2) build order split into releases R1-R4 (research/2027-01-02-listing-crm-prospects.md \u00a710 line 196, tickets line 286). Fields confirmed: category Request, area growth/customers, tier 3, priority 4. Nothing further to diagnose; R1 (#661) goes first, and R4 waits on attorney wording and the Twilio registry entry.",
    "actions": [],
    "session": "st-3952-270102124734"
+  },
+  {
+   "n": 7682,
+   "task": 5160,
+   "ticket": 147,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 5159's build job was not sent twice: API balance is 1.98 USD, at or under the 2.00 floor (api_floor_usd, decisions/0183 s4.3). A third run hits the same wall; only a balance top-up clears it. Machinery ticket TRV-20270102-00126 is open.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 5159 cannot send: API balance 1.98 USD is under the 2.00 floor (0183 s4.3); the retry already failed. It needs a balance top-up, above this role."
+    }
+   ],
+   "session": "st-5160-270102124900"
   }
  ]
 }
