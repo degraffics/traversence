@@ -74135,6 +74135,22 @@
    "run": "53238811614",
    "evidence": "Actions run 53238811614 started (call st-3872-270102025647)",
    "session": "st-3872-270102025647"
+  },
+  {
+   "n": 5495,
+   "task": 3868,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3865's No-go: the release job can't build it (release.json ticket 2263 does not match this ticket; a new file can't be verified against real code). The same packet gets the same answer, so a re-run cannot change it. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3865 was sent to the release batch job, which returned the same No-go (ticket mismatch in release.json, build not verifiable). A re-run gives the same answer. It needs a session as an expedited machinery fix (R0, 0184 s8), not the batch job."
+    }
+   ],
+   "session": "st-3868-270102025307"
   }
  ]
 }
