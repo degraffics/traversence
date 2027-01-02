@@ -91619,6 +91619,22 @@
    "evidence": "Done-when has two items. (1) API balance above the $2.00 floor (api_floor_usd): No-go. The last recorded balance is $1.98 (request; tasks 4666/4667/4683). The CFO's task #4690 (confirm or top up the credit) is only Queued, with no result and no new balance on the thread. (2) Task #4663 re-run with its build job sent: No-go. It can't run while the send gate refuses at or under the floor (decisions/0183 \u00a74.3), and a re-run now would fail the same way. No code fault: release_job.py only builds the payload. Next: once #4690 records the balance above $2.00, re-run task #4663 from TRV-20261225-00050 and verify the job is sent.",
    "actions": [],
    "session": "st-4691-270102090508"
+  },
+  {
+   "n": 6912,
+   "task": 4699,
+   "ticket": 708,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #4670 No-go twice (09:01, 09:06): last API balance 1.98 USD is under the 2.00 USD floor (api_floor_usd, decisions/0183 s4.3); prerequisite #4669 (CFO new balance reading) is not done. A third run would fail the same way, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4670 stopped twice: API balance 1.98 USD is under the 2.00 USD floor (decisions/0183 s4.3) and the CFO balance reading (#4669) is missing. A rerun cannot pass."
+    }
+   ],
+   "session": "st-4699-270102090611"
   }
  ]
 }
