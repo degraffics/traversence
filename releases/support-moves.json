@@ -97276,6 +97276,29 @@
     }
    ],
    "session": "st-4976-270102112312"
+  },
+  {
+   "n": 7370,
+   "task": 4977,
+   "ticket": 753,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184 \u00a71. Category Alert is right: the site raised it about itself (0184 \u00a71; Alert playbook). Area config/releases is right: the failure is a release build job (ReleaseJob / Batch lane) and the component is one admin section. Priority 3 (Due) is confirmed: it blocks one ticket's build job and nothing is live-harmful. Tier 1 is confirmed. The cause named is the API balance ($1.98, under the $2.00 floor, Thresholds api_floor_usd, 0183 \u00a74.3), not a defect in release_job.py, so a code fix would not help. Tasks 4975 and 4976 (Operations) read the balance and any top-up. A top-up is a money matter, so if one is needed it goes up by tier, not to Jason directly.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "TRV-20261225-00081 task #4972 build job is sent and accepted again: the API balance is above its floor of $2.00 (or the job is held by design until it is), and the task re-runs from its ticket.",
+     "cite": "decisions/0183 \u00a74.3 (api_floor_usd); decisions/0184 \u00a71"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: tier confirmed in Diagnosing; the cause is a balance floor, not a code fault"
+    }
+   ],
+   "session": "st-4977-270102112313"
   }
  ]
 }
