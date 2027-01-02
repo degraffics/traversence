@@ -99183,6 +99183,22 @@
    "run": "53296031510",
    "evidence": "Actions run 53296031510 started (call st-643-270102121549)",
    "session": "st-643-270102121549"
+  },
+  {
+   "n": 7527,
+   "task": 5080,
+   "ticket": 142,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #5079 (build) was not sent twice because the API balance is 1.98 USD, under the 2.00 USD floor (decisions/0183 s4.3). The one retry is already used. It is not a duplicate, not already set, and not a cause in the data. Machinery ticket TRV-20270102-00119 is open. A new balance is a money matter outside this role, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build #5079 is blocked because the API balance (1.98 USD) is under its 2.00 USD floor (decisions/0183 s4.3). The retry was used. A top-up is a money decision above this tier. Machinery ticket TRV-20270102-00119 tracks the failure."
+    }
+   ],
+   "session": "st-5080-270102121238"
   }
  ]
 }
