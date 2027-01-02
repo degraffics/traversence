@@ -72343,6 +72343,23 @@
     }
    ],
    "session": "st-3818-270102020756"
+  },
+  {
+   "n": 5349,
+   "task": 3822,
+   "ticket": 654,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: tools/page-audit/json_gate.py and .github/workflows/queue-json-gate.yml do not exist; support-task.yml, support_move.py, checkout.py exist; tools/batch/release_job.py takes sources only via --files and its SYSTEM prompt answers CANNOT when a needed file is absent (third identical CANNOT for task #1715, ~$0.005 each). Plan: NO code change to the site. Fix is a re-request, not a retry: (1) request the #1715 release job again via release_job.py --ticket 2332 with --files naming .github/workflows/support-task.yml, tools/page-audit/support_move.py, tools/page-audit/checkout.py plus the existing sources; (2) job builds tools/page-audit/json_gate.py, .github/workflows/queue-json-gate.yml and the one-line support-task.yml brief edit (no other byte touched); (3) tests: new tools/page-audit test for json_gate.py, tools/workflow-tests/test_agent_job_split.py (must still PASS for support-task.yml), tools/batch/test_batch_ticket.py; send.py zip check. If release_job.py's PHP-only format again yields CANNOT, build #1715 in a session as a tooling release instead. Tier 1, priority 3 unchanged.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request the #1715 Batch release job with support-task.yml, support_move.py and checkout.py named in its files",
+     "action": "code",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3822-270102021003"
   }
  ]
 }
