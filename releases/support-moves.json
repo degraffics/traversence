@@ -88217,6 +88217,16 @@
     }
    ],
    "session": "st-482-270102080033"
+  },
+  {
+   "n": 6628,
+   "task": 4537,
+   "ticket": 91,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (PM, Plan steps 2-7). Read support-packet.json, release_send.py (retry_of l.624, OWN_COMMIT/own_head l.651-657, cmd_next l.868-930), land.py (PASSING/SETTLE_S), the CIO's Prior Ruling Check (no conflict, no --drops) and the PM Tier I ruling st-4479 (first Done-when branch; land is not reordered). SCOPE: one file of code plus its test: tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py. Out of scope: land.py order, send.py, retry and own_head rules for every other head (0184 note 2026-12-23, CTO conditions 1-2 stay). DONE-WHEN (unchanged, first branch): a head moved only by land.py's own rebuild commit is re-checked and merged by release-send with no new push; a test replays the #2899 sequence and it merges; #2899 merges. CHANGES: (1) release_send.py: new pure land_moved(moves, head, parent_head, changed_paths, author, subject) returns the zip sha256 only when subject matches OWN_COMMIT's 'Rebuilt on main for <zip>.zip', author is github-actions[bot], every changed path is under deliveries/ or releases/inbox/, and the parent head has a 'release-send <parent12>' record whose zip sha256 is the same. Anything else returns None. (2) cmd_next: in the else branch, before told_again, if retry_of is None and land_moved is true and no one-time marker 'release-send rebuilt <zsha>' exists, record that marker first (no record, no re-check), then put the PR in fresh so candidate() runs every gate and check again on the PR's zip and merges. A second moved head for the same zip finds the marker and waits for a push as before. (3) A small git helper reads the tip's author, parent and changed paths (git log -1 --format, git diff --name-only parent..head). (4) cmd_land's 'head moved after it was verified' path is unchanged. TESTS (release_send_test.py): T1 replay of #2899: moves hold 'release-send <d3fd..parent> PASSED' then a refusal 'release-send d3fd85130 ... moved head' (no code); tip = Rebuilt on main for <zip>, github-actions[bot], deliveries/README.md only; cmd_next re-checks and selects the PR (handover.json written, marker recorded once). T2 a second moved head for the same zip is not re-sent (waits for push). T3 negative: wrong author, a path outside deliveries/ or releases/inbox/, a parent with a different zip sha256, or a subject that only copies the words each stay 'waiting for a new push'. T4 existing retry_of, own_head and ask_spent tests still pass. INTEGRATION MAP: callers of cmd_next are release-send.yml's runs; land.py is unchanged; records go through the same record() to the ticket. CLAIMS: checkout.py claims release_send.py and release_send_test.py before the build; CTO reviews (release-send is Tier 4). Close: full workflow-tests run, merge #2899 through the gate. No Tier V question; nothing goes to Jason. Not run: code tests (plan step only).",
+   "actions": [],
+   "session": "st-4537-270102080100"
   }
  ]
 }
