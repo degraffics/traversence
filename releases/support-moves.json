@@ -77953,6 +77953,23 @@
    "run": "53248578520",
    "evidence": "Actions run 53248578520 started (call st-4047-270102043139)",
    "session": "st-4047-270102043139"
+  },
+  {
+   "n": 5804,
+   "task": 4037,
+   "ticket": 668,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (a code fix, machinery only, R0/0184 \u00a78; not a site or data fix, no PHP change). Cause (tasks 4018-4020): Batch job for #2399 answered CANNOT because its files omitted the machinery it must change; its format only releases app/lib and website PHP. Fix: (1) a machinery-fix session (not a Batch release job) takes ticket #2399's two gaps. Files: .github/workflows/release-send.yml: land job records a dead/cancelled send job on the ticket (step runs if: always(), reads the 'sent' artifact, and when neither 'sent' nor send.txt exists writes a reason-code record); tools/page-audit/release_send.py: cmd_send/land path records a 'send job died, no verdict' result via record_refusal/record (already writes send.txt on crash, so land must record its absence), plus record_refusal for a team-ticket refusal of a ticket no longer in build-requests.json (send.py:351-356 refusal, reason code 'team-ticket'), text through refusal_reasons.py, never mirror contents (public repo); tools/page-audit/queue.py: accept/record that refusal result on the ticket; tools/pm-run/run_failure.py: note() a failed release-send run with its cooldown so a dead job leaves a ticket. Tests: add cases in tools/release-tests (or a new tools/release-send-tests/) for (a) no sent/send.txt marker gives a recorded result once per key, (b) team-ticket refusal for a ticket missing from build-requests.json is recorded once, (c) run_failure cooldown; plus tools/pm-run-tests existing three tests still PASS. (2) Re-request the Batch job only if a release is still wanted, with the four files named in its files. No setting or data change. Tier 1 stays: no live harm, no money/tribal-land area. I read packet files and confirmed the four files and send.py:351-364 exist in the repo; I ran no tests (plan step).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The two gaps of ticket #2399 are closed by a machinery fix: a dead send job and a team-ticket refusal for a ticket missing from build-requests.json each leave one recorded result on the ticket, with tests for both passing, and the fix is in main.",
+     "cite": "the plan of task 4037; decisions/0184 \u00a78 (only machinery bypasses the site)"
+    }
+   ],
+   "session": "st-4037-270102042819"
   }
  ]
 }
