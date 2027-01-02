@@ -75808,6 +75808,28 @@
    "run": "53242753860",
    "evidence": "Actions run 53242753860 started (call st-300-270102033422)",
    "session": "st-300-270102033422"
+  },
+  {
+   "n": 5636,
+   "task": 3928,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked origin/main after fetch (2027-01-02): app/lib/BuildFiles.php and tools/batch-tests/build_files_outline.php are absent from the tree. git log shows only c7d58bcd3/c8f6be8a2 (releases/support-moves.json edits) for task 3890. So #3890 reported Done and 'pushed' but its files never reached main. #3891 and #3892 stopped on that missing prerequisite. It's an ordering and verification failure, not a Founder (Tier V) matter, so nothing goes to Jason. Decision brief not needed: R0/0184 s8 already authorizes this machinery fix.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a Founder ruling. Task #3890 was marked Done without its files in main (only support-moves.json changed). Redo fix 1 as a new session task that must commit app/lib/BuildFiles.php and tools/batch-tests/build_files_outline.php to main, then check with git ls-tree origin/main before calling it done. Fixes 2 and 3 run only after that check passes.",
+     "cite": "R0, R2 (work is done only when in main), decisions/0184 s8"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 1 of 3 (redo): create NEW files app/lib/BuildFiles.php (given(path, txt, room, slices): whole file if it fits, else outline with line numbers plus named slices path#Class::method and slices named in the task text) and tools/batch-tests/build_files_outline.php; run php tools/batch-tests/build_files_outline.php \"$SITE_APP\"; git add, commit, git pull --rebase, git push to main; then confirm with git ls-tree origin/main --name-only that both files are there and cite it. Do not open SupportRun.php or ReleaseJob.php. Not Done unless both files are in origin/main.",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3928-270102033019"
   }
  ]
 }
