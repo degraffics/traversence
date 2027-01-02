@@ -95657,6 +95657,23 @@
    "run": "53285886328",
    "evidence": "Actions run 53285886328 started (call st-4909-270102103945)",
    "session": "st-4909-270102103945"
+  },
+  {
+   "n": 7241,
+   "task": 4901,
+   "ticket": 747,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code or data change, so no files or new tests. Checked tools/batch/release_job.py (job() only builds the packet dict and has no balance logic) and decisions/0184, and read results of tasks 4875, 4876, 4877 and 4883, which agree. Cause: build job rel-st4872-270102102214 was refused by the reserve floor (API balance $1.98 is at or under api_floor_usd $2.00, decisions/0183 s4.3), and the code re-send hit the same check. Scope: the money step in task #4900 (CFO) and the re-run of #4872 on TRV-20261225-00070. Done-when is set below. No test run; none applies.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the $2.00 floor (api_floor_usd); task #4872 on TRV-20261225-00070 has been re-run from its ticket; its build job is sent without the floor refusal; task #4900 is done.",
+     "cite": "decisions/0183 s4.3 (reserve floor); tasks #4875, #4876, #4883"
+    }
+   ],
+   "session": "st-4901-270102103423"
   }
  ]
 }
