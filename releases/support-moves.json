@@ -70165,6 +70165,28 @@
    "key": "sm-queue-six-tickets",
    "context_k": 97,
    "at": "2027-01-02T01:25:28Z"
+  },
+  {
+   "n": 5180,
+   "task": 3724,
+   "ticket": 633,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: no open question is pending. The alert is move 4514 (task #2673) on TRV-20270101-00138, refused because its task_done arrived after that ticket was Closed. Tasks #3441 and #3442 both found the same cause, with nothing lost and no fault in the support-move path. Decision: a task_done refused on an already Closed ticket needs no re-application. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A task_done refused because its ticket is already Closed is benign: the ticket is closed and the move has nothing left to apply. No re-record and no code change. This alert can be closed.",
+     "cite": "thread: results of tasks #3441 and #3442, 2027-01-02"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Closed: move 4514 was refused only because TRV-20270101-00138 was already Closed; nothing is left to apply.",
+     "cite": "results of tasks #3441, #3442"
+    }
+   ],
+   "session": "st-3724-270102012323"
   }
  ]
 }
