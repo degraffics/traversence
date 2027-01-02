@@ -93994,6 +93994,16 @@
    "run": "53281811465",
    "evidence": "Actions run 53281811465 started (call st-570-270102100103)",
    "session": "st-570-270102100103"
+  },
+  {
+   "n": 7107,
+   "task": 4816,
+   "ticket": 740,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4812-270102095621 (task #4812 on TRV-20261225-00061) was refused by design because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3); AI and Batch sends wait for a new balance reading above the floor. The code re-send failed for the same reason. Not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane: job() only builds the packet. No code change needed; do not lower the floor. Remedy: the CFO lane (money, R36) adds API credit or records a new console balance above $2.00, which lifts the stop at once; then re-run task #4812 from TRV-20261225-00061. Same cause as earlier tickets (e.g. tasks 4353, 4367, 4376). No test named, none run.",
+   "actions": [],
+   "session": "st-4816-270102095625"
   }
  ]
 }
