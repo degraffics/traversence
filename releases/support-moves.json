@@ -100319,6 +100319,29 @@
    "evidence": "Cause read from the request and thread: build job rel-st5128-270102123352 (ticket TRV-20261225-00092, task #5128) was not sent because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3; default 2.0 confirmed in tools/batch-tests/e2e_chain_test.php:879). The re-send failed for the same reason. tools/batch/release_job.py only builds the job packet (system prompt, files) and has no sending or balance logic, so it is not at fault. This is a funding state, not a code defect: the Batch lane is waiting for the balance to be topped up, and R36 says nothing spends money without income. No code fix applies. Next: confirm the balance and the floor, and re-run task #5128 once the balance is above the floor. The balance top-up belongs to the money line (CFO/Tier 5), not this ticket.",
    "actions": [],
    "session": "st-5132-270102123354"
+  },
+  {
+   "n": 7623,
+   "task": 5134,
+   "ticket": 145,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (checked site/app/lib/SupportQueue.php: replyEmail :1045, contactEmail :1035, ensure() creates tables/columns guarded by information_schema (no app/migrations dir); visibility at :226-229, visibilityFor :347; SupportRun::$emailSender seam :2562. tools/support-tests has 5 tests, none named email-only-reply-test; no requester page exists). SCOPE: (A) requester page /support/ticket, (B) email-only-reply-test. Not in scope: member intake form (0184 \u00a71 note 2026-12-25 item 4), any change to staff reply paths. FILES: 1) app/lib/SupportQueue.php: new columns via ensure() (requester_token_hash CHAR(64) NULL, requester_token_at DATETIME NULL; information_schema guard, safe twice, R34); new SupportQueue::requesterLink($pdo,$id) makes a random token, stores only its sha256, returns the URL; SupportQueue::requesterView($pdo,$no,$token) checks hash_equals, returns only number, status, owner, subject, request, files (plus the sent thread replies delivered to them when visibility is staff; when restricted, only what they sent with the agreed sentence 'You can see what you sent. The rest of this ticket is private to the people working on it.'), never tier, tasks, internal thread, other tickets; wrong or missing token gives one generic not-found. replyEmail appends the ticket link to the mailed body when contactEmail is set (no account). 2) website/support-ticket.php (new, served at /support/ticket via the site's router; name outside admin/): reads ?t=<no>&k=<token>, calls requesterView, renders; noindex, no token in logs/referrer (Referrer-Policy no-referrer), rate limit per IP; never-dead-end (R26): an expired/unknown link shows 'Ask our team' with the support email and a resend-link form (POST emails a fresh link to the who-sent-it address only, same reply for any input so addresses are not revealed). 3) app/ui/faq/<new file>: 'How do I see my request?' (R16). 4) Design gate first (R7, R17): designer's mockup at 1280 and 390, PM approval, then build; at 390 cards edge to edge, no sideways scroll, brand SVG icons. 5) tools/support-tests/email-only-reply-test.php: uses a SQLite/test MariaDB ticket with sender_uid 0 and sent_by containing an address; $send seam asserts: reply goes to that address; body contains the ticket link; delivered line on thread with email_only=1; ticket with account refused; no address refused; Closed refused; failed send escalates; link token stored hashed only. 6) tools/support-tests/requester-view-test.php: right token shows the ticket; wrong/other-ticket token refused; restricted shows only the sent fields and the sentence; no tier/tasks/internal thread in output; resend issues a new token and invalidates the old. DONE-WHEN (unchanged, satisfied by): /support/ticket shows the requester their own ticket (requester-view-test PASS plus a live-read at 1280/390 on staging) and email-only-reply-test PASS; existing tools/support-tests still PASS. OPEN (not decided here): proof of ownership by emailed token link is new, so it goes as 'Suggest a change to 0184' for the CTO (Tier IV) per task 5117; the build waits on that ruling and the design gate. CLAIMS: checkout.py on SupportQueue.php, website/support-ticket.php and the FAQ file before writing; one release, zip check, send.py. Tier I stays.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Suggest a change to 0184: an email-only requester proves ownership with an emailed unguessable token link (hash stored, resend offered); decide it",
+     "action": "decision",
+     "agent": "Chief Technology Officer"
+    },
+    {
+     "type": "task_add",
+     "task": "Design gate for /support/ticket: mockup at 1280 and 390, specialists, PM approval (R7)",
+     "action": "design",
+     "agent": "Design review lead"
+    }
+   ],
+   "session": "st-5134-270102123411"
   }
  ]
 }
