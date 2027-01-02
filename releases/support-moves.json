@@ -100486,6 +100486,16 @@
    "run": "53298925092",
    "evidence": "Actions run 53298925092 started (call st-3951-270102124220)",
    "session": "st-3951-270102124220"
+  },
+  {
+   "n": 7634,
+   "task": 5141,
+   "ticket": 773,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a code defect. The alert says build job rel-st5137-270102123706 (ticket TRV-20261225-00094, task #5137) was not sent because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). The code that raised it, ApiBalance (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115), pauses AI and Batch sends at the floor. The re-send by code hit the same stop, so the second failure has the same cause. tools/batch/release_job.py only builds the job payload and has no balance logic, so no fix belongs there. Resolves when a new console API-balance reading above the floor is entered (Thresholds & gates \u2192 API balance). That is a money step in the CFO's lane (R36, 0178), so it needs no code change. Then re-run task #5137 from its ticket. Read: the packet, release_job.py, decision 0184, and the api_floor_usd references. I did not run any tests.",
+   "actions": [],
+   "session": "st-5141-270102123710"
   }
  ]
 }
