@@ -81378,6 +81378,32 @@
    "evidence": "Read the packet: request, 17-line thread, 3 task results and the named file app/lib/SupportIntake.php. Cause: Batch release job rel-st2793-270102053302 (ticket #2530) answered CANNOT because it was given only support-console.php and website/api/support.php. The work also needs app/lib/SupportIntake.php, app/lib/SupportQueue.php, both copies of support-intake-map.json, upload-targets.php and the ticket-page console. The job was at its size limit, so they were not supplied. The 'staff' intake source, one-time key dedupe and restricted-from-first-save rule live in those files. The ADR and duplicate check (task 4205) found no duplicate open ticket with this cause. I did not re-run the job or test anything.",
    "actions": [],
    "session": "st-4206-270102053720"
+  },
+  {
+   "n": 6074,
+   "task": 4168,
+   "ticket": 65,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ADR check (Go) cites decisions/0184 and faq.md entries on the Work queue/ADR check, all already set; the duplicate check's list is the sibling split-offs from the same task #2409 (00001 etc. are Closed). System/Agent-channel ticket, so 0184's closed_set rule applies (precedent: task 4051). Nothing new to build. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close, already set: the ADR check asked once queued (R20) is set by decisions/0184 (Diagnose steps 1-2) and the FAQ entries it cites. Possible duplicates are sibling split-offs of task #2409. Nothing new to build.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 380,
+     "reason": "Already set (0184); no cause to locate."
+    },
+    {
+     "type": "move",
+     "event": "closed_set",
+     "reason": "Already set: decisions/0184-the-support-queue.md (System/Agent-channel ticket, 0184 closed_set rule)"
+    }
+   ],
+   "session": "st-4168-270102053731"
   }
  ]
 }
