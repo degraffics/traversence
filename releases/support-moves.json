@@ -94536,6 +94536,16 @@
    "run": "53283301077",
    "evidence": "Actions run 53283301077 started (call st-4847-270102101502)",
    "session": "st-4847-270102101502"
+  },
+  {
+   "n": 7150,
+   "task": 4844,
+   "ticket": 122,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: git grep of decisions/ for double-encod|encoded once|html_entity_decode: no hits; decisions mentioning faq.php are only 0057 (FAQ grows with every build: content upkeep) and 0114 (nav link to /faq.php); neither sets how search text is escaped. 0063/0064/0075/0088 cover search vocabulary, not HTML escaping. No prior ruling is removed or contradicted (R3: fix in place, nothing dropped). Confirmed cause in site/website/faq.php: faq_load() line ~44 appends mb_strtolower(strip_tags($html)) (already entity-escaped by faq_inline) to item text; line 123 writes data-text=tv_e($it['text']), escaping twice. PLAN: (1) website/faq.php faq_load(): line 44 use html_entity_decode(strip_tags($html), ENT_QUOTES|ENT_HTML5, 'UTF-8') before mb_strtolower, so tv_e at line 123 encodes once; question text (line 64) is already raw. Only this file changes; no JS change (dataset decodes once). (2) Test tools/faq-tests/faq_search_attr_test.php (beside faq_split_test.php): include faq_load on a markdown sample with an apostrophe, ampersand and quote; assert output data-text has no '&amp;#039;', '&amp;amp;', '&amp;quot;'; assert decoded attribute contains the literal apostrophe so a lowercase search like \"don't\" matches the entry; run also against $SITE_APP live faq content asserting zero '&amp;#039;' (was 3011). Run existing faq_split_test.php for no regression. (3) R16: add/update a faq entry only if visible wording changes (none expected). Tier I, within Done-when.",
+   "actions": [],
+   "session": "st-4844-270102101226"
   }
  ]
 }
