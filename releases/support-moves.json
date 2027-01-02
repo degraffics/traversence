@@ -99374,6 +99374,25 @@
    "run": "53296452227",
    "evidence": "Actions run 53296452227 started (call st-5096-270102121941)",
    "session": "st-5096-270102121941"
+  },
+  {
+   "n": 7545,
+   "task": 5090,
+   "ticket": 713,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet: request, 48-line thread, 7 results, release_job.py, decisions/0184. Rulings is empty: no entry starting with \"[Jason's own\" approves a top-up. Cause is the balance floor, not code (tasks 4507/4508/4526/4536). A top-up spends money; R36 and the Tier 5 money line put it with Jason, not Tier I. I can't invent a balance reading or lower the floor. Decision 0180's 2026-12-03 note sets $50/month Batch credit as a ceiling, not an approval to add funds now. So it is raised to Tier 5 and routed via the CEO (R20).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 5,
+     "cite": "CLAUDE.md R0/R19/R36 money line, Tier 5 hold; decisions/0184 \u00a71 (escalation raises the numeral)"
+    }
+   ],
+   "session": "st-5090-270102121505",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): the API balance reads $1.98, under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3), so task #4504's build job can't be sent. Tier 5 money line: may Traversence add API credit (a top-up within the $50-a-month Batch credit of decisions/0180's note, Jason 2026-12-03) so #4504 can be re-run? CEO: brief Jason as a Decision Brief after the ADR manager's check."
   }
  ]
 }
