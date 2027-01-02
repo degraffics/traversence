@@ -74988,6 +74988,22 @@
    "run": "53240341853",
    "evidence": "Actions run 53240341853 started (call st-3901-270102031129)",
    "session": "st-3901-270102031129"
+  },
+  {
+   "n": 5564,
+   "task": 3874,
+   "ticket": 23,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3853 (Fix the cause) stopped twice, both build jobs (rel-st3853-270102023009, rel-st3853-270102024705) ended with no release; the one retry (Retry 1 of 1) is spent. Machinery ticket TRV-20270102-00008 is open for the build-job failure. Running it again would be a third identical failure, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3853 failed twice with no release (build job batch ended with no answer); its one retry is spent and machinery ticket TRV-20270102-00008 covers the build-job fault."
+    }
+   ],
+   "session": "st-3874-270102030801"
   }
  ]
 }
