@@ -93275,6 +93275,16 @@
    "run": "53280103122",
    "evidence": "Actions run 53280103122 started (call st-4786-270102094409)",
    "session": "st-4786-270102094409"
+  },
+  {
+   "n": 7049,
+   "task": 4552,
+   "ticket": 718,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and 27-line thread. Cause: build job rel-st4548-270102080617 (task #4548, TRV-20261225-00041) was not sent because the API balance was $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The site holds AI and Batch sends until the balance is topped up. The one code retry hit the same refusal. The refusal names the balance, not the job's packet, tools/batch/release_job.py or tools/pm-task/test_land.py, so I found no code fault. The named test file is the work task #4548 is meant to change, not the cause. I ran no tests because the cause is the balance. Fix: the balance top-up is a money decision (Tier 5 hold, R19/R36, via the CFO). After it, re-run task #4548 from its ticket. Tier 1 and priority 3 stand for diagnosis. This repeats task #4551's finding.",
+   "actions": [],
+   "session": "st-4552-270102094014"
   }
  ]
 }
