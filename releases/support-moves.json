@@ -95899,6 +95899,23 @@
    "run": "53286609665",
    "evidence": "Actions run 53286609665 started (call st-4832-270102104646)",
    "session": "st-4832-270102104646"
+  },
+  {
+   "n": 7261,
+   "task": 4913,
+   "ticket": 128,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I stands; carries out decisions/0184 \u00a75 four-part brief + 0180 Tier 5 table; nothing removed, answer buttons stay). SCOPE: a waiting brief at /admin/dashboard/support/<id>#st-wait shows four parts (what's asked; evidence with sources; options with effects; recommendation) and every file/page it names is a working link. Cause (task 592): site/app/admin/support-ticket-console.php renders only founderQuote(next_step) in the fs-one section (~l.181-205); tv_support_links (l.124) links only https://traversence.com URLs, not repo paths; SupportQueue has no structured brief. CHANGES BY FILE: (1) app/lib/SupportQueue.php: add briefParts(string $next): array{asked,evidence[],options[],recommendation,missing[]} parsing the brief's labelled parts (Asked/Evidence/Options/Recommendation) from next_step, and briefRefs(): list of repo paths (claude-docs/*.md, releases/*.json, decisions/*.md, tools/...) and URLs it names; add the code check so asksFounder-style briefs missing a part are flagged (missing[]) and the CEO's task is refused/No-go with the gap named (closes move 21903). (2) app/admin/support-ticket-console.php: in the #st-wait fs-one section (Review step) render the four parts as labelled blocks (h3 + text; evidence as a list with each source linked; options as a list with their effects), keep founderQuote title, Decide step and approve buttons unchanged; extend tv_support_links to turn repo paths into links to https://github.com/degraffics/traversence/blob/main/<path> (and #anchors), with target/rel and overflow-wrap; a brief lacking parts shows the gap plainly with a way forward (R26: Ask again), never blank. CSS: stack parts at 390 (no sideways scroll, 44px buttons as now). (3) app/ui/faq/ new entry file: how a Founder reads a brief on its ticket (R16). (4) Ticket 5: its existing one-line brief gets re-asked in four parts via the CEO task's Ask again (data, not code) so it renders that way. TESTS: new tools/support-tests/test_brief_parts.php (run: php tools/support-tests/test_brief_parts.php \"$SITE_APP\"): parser cases (full, missing part, repo paths, URLs, anchors), the code check, rendered #st-wait HTML has the four headings and an <a href> for each named path; plus a Playwright check (node tools/support-tests/brief_parts.mjs \"$SITE_APP\") at 1280 and 390 that ticket 5's brief shows four parts, each link resolves (href well-formed, status 200 on GitHub path in main) and scrollWidth<=innerWidth; re-run existing tools/support-tests/* and tools/support-words-tests to prove no regression. CLAIMS: checkout.py claim app/lib/SupportQueue.php, app/admin/support-ticket-console.php, new faq file, new tests; start from newest live copy; one release via send.py naming ticket 128; release checks then live byte-check. INTEGRATION: R14 (admin manifest unchanged), R17 (390 layout), R21/R26 (links, no dead end), R24 (no dialogs), R37 (PHP 8.0 syntax), R16 (FAQ).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "On /admin/dashboard/support/<id>#st-wait a waiting brief shows its four parts (what is asked, the evidence with its sources, the options with their effects, the recommendation) and a working link to each file or page it names; ticket 5 shows its brief that way at 1280 and 390; a page test checks the parts and links (tools/support-tests/test_brief_parts.php and brief_parts.mjs)",
+     "cite": "decisions/0184 \u00a75; decisions/0180 Tier 5 table; ticket 128 Done-when"
+    }
+   ],
+   "session": "st-4913-270102104335"
   }
  ]
 }
