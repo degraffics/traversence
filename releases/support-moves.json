@@ -98845,6 +98845,21 @@
    "run": "53295139707",
    "evidence": "Actions run 53295139707 started (call st-5071-270102120745)",
    "session": "st-5071-270102120745"
+  },
+  {
+   "n": 7500,
+   "task": 5052,
+   "ticket": 762,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: build job rel-st5049-270102120141 (ticket TRV-20261225-00086, task #5049) was not sent, twice. Error named by the site: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. Read tools/batch/release_job.py: job() only builds the packet dict (id, ticket, model, system, prompt, files) and has no balance logic, so the job's packet is not the cause. The failure is the guard rail holding Batch sends at the API-credit floor, not a code defect. Cause: API balance $0.02 under the floor. Fix is a balance top-up, then re-run task #5049 from its ticket; no code change needed. Not verified: the live balance itself (no live access in this job).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: not a bug in release_job.py or the job packet. Both sends were refused by the API-balance floor (balance $1.98, floor $2.00, Thresholds api_floor_usd, decisions/0183 \u00a74.3). Resolving needs the API credit topped up above the floor; then task #5049 is re-run from TRV-20261225-00086. The top-up is a money-line matter for the CFO/Tier 5 path (R20), not a session fix."
+    }
+   ],
+   "session": "st-5052-270102120141"
   }
  ]
 }
