@@ -87253,6 +87253,16 @@
    "evidence": "Read the alert (ticket request, thread) and tools/batch/release_job.py. Cause: build job rel-st4491-270102073922 for TRV-20261225-00034 task #4491 was refused at send by the balance guard, not by the job. The error reads 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. Code re-sent it once and it hit the same guard. release_job.py only builds the job dict (id, ticket, model, system, prompt, files); it has no send or balance logic, so the packet and ReleaseJob are not at fault. Nothing in the job needs fixing. It clears only when the API balance goes above $2.00, a top-up under the money line (R36, 0183 \u00a74.3). After that, task #4491 can be re-run from its ticket. I did not test the balance itself; I relied on the error text in the request. Confirm category Alert and area config/releases in the next task (#4496).",
    "actions": [],
    "session": "st-4495-270102073925"
+  },
+  {
+   "n": 6549,
+   "task": 4487,
+   "ticket": 84,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Plan steps 2-7 can't be scoped: the request is the ADR check's own boilerplate, machine-trimmed mid-quote ('Where d'), split from task #2428. It names no defect, file or change. Checked support-packet.json, the Prior Ruling Check (task #4482: passes, no drops, nothing ruled against it), decisions/0122 line 5 and 0120 line 55 (0122 replaces only 0120's chunked-upload path, already set), and the ticket's rulings (ADR open, not a duplicate). I listed no files and tests because none are justified. Same family as the tickets recorded in releases/support-moves.json, which suggest closing as generated noise. Suggested next step: Close as generated noise, or restore the full text of #2428 as the request and a Done-when, then plan. Any real fix belongs in its own ticket: stop the splitter re-ticketing the check's own text.",
+   "actions": [],
+   "session": "st-4487-270102073854"
   }
  ]
 }
