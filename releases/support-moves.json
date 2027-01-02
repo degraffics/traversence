@@ -83374,6 +83374,22 @@
    "run": "53259660707",
    "evidence": "Actions run 53259660707 started (call st-4247-270102062244)",
    "session": "st-4247-270102062244"
+  },
+  {
+   "n": 6237,
+   "task": 4315,
+   "ticket": 70,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #442's No-go (full text in releases/support-moves.json): parts (a) code (SupportQueue::trueTier/clockRaises, release #851) and (c) test (tier_true.php, 90 checks, 0 failed) are Go; part (b), tickets 00002-00008 reading their correct tier on live, cannot be read from a job with no live read, and it already ran twice with the same result. A third run would repeat it, so it is escalated for a live-read with expect selectors on those tickets' tier.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#442 No-go on Done-when item 1 part (b) only: tickets TRV-20261218-00002..00008 tier on live is unreadable by a session (no live read; 00002, 00003, 00008 show no re-tiering record). Parts (a) and (c) are Go. Needs a live-read run with expect selectors on those seven tickets tier."
+    }
+   ],
+   "session": "st-4315-270102061856"
   }
  ]
 }
