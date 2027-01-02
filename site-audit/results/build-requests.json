@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T05:35:01.976Z",
+ "at": "2027-01-02T06:06:29.087Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -7174,8 +7174,8 @@
    "tier": 2,
    "build_brief": "Left in 0183 under r5 (r1-r4 live); grouping thinking-only calls and a group counter stay out (running caps removed, #1014; follow-up 'Suggest a change to 0183').\nReleases::fromUpload,checks: PRE-STAGE re-reads each file's newest live copy and refuses a zip file whose base differs, naming the file; checks scope against the ticket's scope. (Draft Q2: it lives in fromUpload, the site side of send; the base is the file's fingerprint in the zip's release.json, as 0183 l.120 'PRE-STAGE re-reads the newest live copy'.)\nBeforeAfter::begin,advance: BEFORE saves expectations in a site_release_settings key 'baexp:<id>' (no new table, as 'wqticket:<id>' does); AFTER on live compares to it and only that pass lets Done be set.\nUsageMeter::capacityWhy: uses its $kind: code-only steps (byte check, tools-only apply, no Claude call) return '' when plan usage is out; TaskCall::start passes the kind and only Delays kinds in TaskCall::KINDS (all Claude calls). (Q1: code-only = steps not in KINDS, per 0183 §8 'Work never stops for usage'.)\nTaskCall::held + Checkouts::now: match claims by section (path::function from the claim's 'functions') as well as by path, so two sessions in one file's different functions don't block each other. (Q4: format is the existing claims' 'functions' list in releases/checkouts.json, written by checkout.py.)\nReleaseWatch::check: on the byte-check pass, return the release's claims (check-in) and re-claim for a rework.\nTests: apply session adds the chain-test cases 'flow r5' in e2e_chain_test.php (fail on old code, pass on build) plus a stale-base case; follow-up: checkout.py section keys and send.py side if the tools need change.",
    "done_when": "Each of decisions/0183's Building (#1126) items is live, each by a chain-test case that fails on the old code and passes on the build (§8): [pre-stage] e2e_chain_test.php steps 'flow r1'-'flow r5' pass on the build; [live] r1 Delayed on capacity (#572), r2 backlog and switch (#574), r3 API balance, floor, earmarks, FlowGuard (#577); [live] r4: cost per Done by kind and model, prompt caching with cache_read_input_tokens recorded, Operations' spend, balance, daily trends and spinning to the lanes, priority/stage/condition with each priority x stage's expected time and each condition's entry, exit and expected time, breaches tripping to the COO's lane; [live] r5: PRE-STAGE at send, BEFORE's saved expectations and AFTER on live, Confirm running a Done-when's job at once, the ticket/agent/gate controls, claims by section, check-in on the byte check, the stale-base refusal, code-only steps continuing when plan usage is out. Replaces the Done when of 2026-12-11 (a running cap and grouped requests), which Jason's ruling of move 10332 replaced.",
-   "session": "PM task call (1126-270101174602)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 05:46 UTC: PM task call (1126-270101174602) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2).",
     "Help request: task call 1126-261212192742 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
@@ -7537,8 +7537,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "",
-   "session": "PM task call (1204-270101173512)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 05:35 UTC: PM task call (1204-270101173512) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
    "ready": false,
@@ -7550,7 +7550,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -11658,8 +11658,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On /admin/dashboard/support at 1280 and 390: tapping a ticket's title opens /admin/dashboard/support/<id>; every ticket shows a short title (new tickets get one at intake, the 13 open ones have one); the fold shows status, tier, due, owner and one next-step line of at most ~20 words, the full request and thread behind More; no sideways scroll at 390",
-   "session": "PM task call (2330-270101173502)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 05:35 UTC: PM task call (2330-270101173502) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11677,7 +11677,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Queued",
    "late": false
   },
   {
@@ -11730,8 +11730,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "On /admin/dashboard/support and the ticket page at 1280 and 390: a ticket with a Working task shows the spinner beside its status; one with none shows no spinner; it updates without a reload when a task starts or ends",
-   "session": "PM task call (2333-270101173507)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 05:35 UTC: PM task call (2333-270101173507) was silent on it.",
    "help": [],
    "lane": "project-manager",
    "ready": false,
@@ -11747,9 +11747,9 @@
     }
    ],
    "offered_utc": "",
-   "shown": "planning",
+   "shown": "stuck",
    "shown_stage": "Planning · design",
-   "status": "In progress",
+   "status": "Stale",
    "late": false
   },
   {
@@ -21372,7 +21372,7 @@
    "item": "Alarm: The Team's runner keeps flapping",
    "what": "Alarm: The Team's runner keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
+   "why": "It keeps flapping: raised 5 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
    "source": "The system: an alarm (job:team_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21620,14 +21620,14 @@
    "late": false
   },
   {
-   "id": 2679,
-   "at_utc": "2027-01-02T05:34:18Z",
+   "id": 2681,
+   "at_utc": "2027-01-02T06:05:50Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: the API balance is at its floor",
    "what": "Guard rail: the API balance is at its floor",
    "was": "task",
-   "why": "The API balance is $1.82 (promotional $0.00, expired, purchased $1.82) by the reading of 2026-12-12 10:15 UTC less $33.86 logged since; its floor $2.00. The site's AI and Batch sends are paused until a new console reading above the floor (https://traversence.com/admin/config/thresholds#api-balance) or the floor changes. The site's own AI this month (Thresholds ai_month_usd): $39.12 left of $40.00;",
+   "why": "The API balance is $2.00 (promotional $0.00, expired, purchased $2.00) by the reading of 2026-12-12 10:15 UTC less $33.68 logged since; its floor $2.00. The site's AI and Batch sends are paused until a new console reading above the floor (https://traversence.com/admin/config/thresholds#api-balance) or the floor changes. The site's own AI this month (Thresholds ai_month_usd): $39.12 left of $40.00;",
    "source": "The system: a guard rail (guard:m:floor, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21635,21 +21635,21 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "The balance is above its floor and the allocations fit it; this ticket closes by itself.",
+   "done_when": "",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "accounting-manager",
+   "lane": "project-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The balance is above its floor and the allocations fit it\": it names no page, quoted words, test or live-read read the verifier can read; \"this ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<",
+   "hold": "Still missing: a goal, Done when",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2679 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2681 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -22096,8 +22096,68 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 155,
+   "count": 163,
    "last_day": [
+    {
+     "record": 49583,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 06:06 UTC · A fetched batch answer (Jan 2, 06:00 UTC) not applied: no file…"
+    },
+    {
+     "record": 49574,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 05:58 UTC · A fetched batch answer (Jan 2, 05:46 UTC) not applied: no file…"
+    },
+    {
+     "record": 49564,
+     "ticket": 707,
+     "kind": "incident",
+     "words": "0182: ticket #707 · task #707 · 2027-01-02 05:46 UTC · No activity for 12.3 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 49563,
+     "ticket": 1126,
+     "kind": "incident",
+     "words": "R6: PM task call (1126-270101174602) · task #1126 · 2027-01-02 05:46 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49559,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 05:44 UTC · A fetched batch answer (Jan 2, 05:34 UTC) not applied: no file…"
+    },
+    {
+     "record": 49553,
+     "ticket": 2532,
+     "kind": "incident",
+     "words": "0182: ticket #2532 · task #2532 · 2027-01-02 05:38 UTC · A fetched batch answer (Dec 31, 05:57 UTC) not applied: no fil…"
+    },
+    {
+     "record": 49540,
+     "ticket": 1321,
+     "kind": "incident",
+     "words": "0182: ticket #1321 · task #1321 · 2027-01-02 05:36 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
+    },
+    {
+     "record": 49538,
+     "ticket": 1204,
+     "kind": "incident",
+     "words": "R6: PM task call (1204-270101173512) · task #1204 · 2027-01-02 05:35 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49537,
+     "ticket": 2330,
+     "kind": "incident",
+     "words": "R6: PM task call (2330-270101173502) · task #2330 · 2027-01-02 05:35 UTC · claim held with no sign of work since Jan 1,…"
+    },
+    {
+     "record": 49536,
+     "ticket": 2333,
+     "kind": "incident",
+     "words": "R6: PM task call (2333-270101173507) · task #2333 · 2027-01-02 05:35 UTC · claim held with no sign of work since Jan 1,…"
+    },
     {
      "record": 49522,
      "ticket": 2529,
@@ -22157,66 +22217,6 @@
      "ticket": 1136,
      "kind": "incident",
      "words": "R6: PM task call (1136-270101172817) · task #1136 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49507,
-     "ticket": 2160,
-     "kind": "incident",
-     "words": "R6: PM task call (2160-270101172818) · task #2160 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49506,
-     "ticket": 2161,
-     "kind": "incident",
-     "words": "R6: PM task call (2161-270101172818) · task #2161 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49505,
-     "ticket": 2162,
-     "kind": "incident",
-     "words": "R6: PM task call (2162-270101172816) · task #2162 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49504,
-     "ticket": 2174,
-     "kind": "incident",
-     "words": "R6: PM task call (2174-270101172819) · task #2174 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49503,
-     "ticket": 2174,
-     "kind": "incident",
-     "words": "0182: ticket #2174 · task #2174 · 2027-01-02 05:30 UTC · A fetched batch answer (Jan 2, 01:59 UTC) not applied: no file…"
-    },
-    {
-     "record": 49502,
-     "ticket": 2182,
-     "kind": "incident",
-     "words": "R6: PM task call (2182-270101172816) · task #2182 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49501,
-     "ticket": 2182,
-     "kind": "incident",
-     "words": "0182: ticket #2182 · task #2182 · 2027-01-02 05:30 UTC · No activity for 11.7 hours at Building (Priority 1: its stall …"
-    },
-    {
-     "record": 49500,
-     "ticket": 2244,
-     "kind": "incident",
-     "words": "R6: PM task call (2244-270101172821) · task #2244 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49499,
-     "ticket": 2244,
-     "kind": "incident",
-     "words": "0182: ticket #2244 · task #2244 · 2027-01-02 05:30 UTC · No activity for 11.7 hours at Building (Priority 1: its stall …"
-    },
-    {
-     "record": 49498,
-     "ticket": 2253,
-     "kind": "incident",
-     "words": "R6: PM task call (2253-270101172814) · task #2253 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
     }
    ]
   },
@@ -22249,13 +22249,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4813,
+   "agent": 4843,
    "escalation": 0,
    "substitution": 1693,
    "person": 574,
    "governance": 0
   },
-  "agent_share": 0.74,
+  "agent_share": 0.741,
   "days": [
    {
     "day": "2026-12-20",
@@ -22363,7 +22363,7 @@
    },
    {
     "day": "2027-01-02",
-    "agent": 164,
+    "agent": 194,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
@@ -22373,7 +22373,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 366,
+    "agent": 367,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22461,7 +22461,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2029,
+    "agent": 2055,
     "escalation": 0,
     "substitution": 1114,
     "person": 332,
@@ -22501,7 +22501,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 407,
+    "agent": 410,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23412,7 +23412,7 @@
    {
     "day": "2027-01-02",
     "role": "ADR check",
-    "agent": 1,
+    "agent": 2,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23421,7 +23421,7 @@
    {
     "day": "2027-01-02",
     "role": "Project Manager",
-    "agent": 119,
+    "agent": 145,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -23448,7 +23448,7 @@
    {
     "day": "2027-01-02",
     "role": "the deciding PM (#2035)",
-    "agent": 9,
+    "agent": 12,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23635,12 +23635,12 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 399,
+  "planning": 398,
   "briefs_being_completed": 10,
   "building": 1,
   "implementation": 0,
   "confirmation": 135,
-  "stuck": 48,
-  "done": 44
+  "stuck": 49,
+  "done": 46
  }
 }
