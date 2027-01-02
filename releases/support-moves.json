@@ -80098,6 +80098,21 @@
    "evidence": "Re-read SupportQueue.php (live mirror, site/app/lib): standingFull() (2260) names Jason for Pending with pending_kind founder (line ~2284) and, for Escalated, via answerHolder() (2200) -> roleShort() (2194), 'Jason' at tier>=5 with no open answer task; $five (2292) only gates the clock reading when founderAsked is open. Display is correct; the data is the cause: machinery tickets sit at tier 5 or Pending/founder. escalateWhy (1751) only blocks escalating past 5, with no Decision Brief check on entry; trueTier (2699) can't reverse the old clock-rule raises unless the thread proves it (stops at 2713). Limit: no live DB in this job, so the per-ticket split of the 15 (tier 5 vs Pending founder) is not read here; task 4153 must read it from live rows. No test run. Confirms task 4127; nothing new.",
    "actions": [],
    "session": "st-4128-270102050641"
+  },
+  {
+   "n": 5974,
+   "task": 4149,
+   "ticket": 679,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st4139-270102050322 (batch, ticket #2409) answered CANNOT because its input bundle did not include the files it must change (GaugeTasks.php, TaskCall.php, DecidingPm.php, TicketIntake.php) or SupportRun.php (for doneWhenProblem's signature). Checked: all five exist in traverse-3way-sync/sync-app/lib/ (live mirror), so nothing is missing from the system, only from the job's inputs. tools/page-audit/support_move.py:130 and tools/support-step5-tests/test_donewhen_whole.py document doneWhenProblem's rules (over 8,000 chars, over 20 items, item over 1,000). Next: re-request the job with the five full sources in its task files.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause found: the batch job was given no sources. The five files (GaugeTasks, TaskCall, DecidingPm, TicketIntake, SupportRun in sync-app/lib) exist in the live mirror. Re-request the job with their full current text in its files."
+    }
+   ],
+   "session": "st-4149-270102050526"
   }
  ]
 }
