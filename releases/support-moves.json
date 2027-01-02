@@ -95800,6 +95800,22 @@
    "run": "53286369903",
    "evidence": "Actions run 53286369903 started (call st-4914-270102104428)",
    "session": "st-4914-270102104428"
+  },
+  {
+   "n": 7253,
+   "task": 4910,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #4885 No-go twice; only balance reading is 1.98 USD vs api_floor_usd 2.00 (decisions/0183 s4.3). CFO task #4884 stopped with a Tier 5 question (money; decisions/0180 s4.1). A third re-run cannot succeed until a person tops up, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4885 cannot run until the API balance (1.98 USD) is above the 2.00 USD floor. The top-up is a Tier 5 money decision, open on task #4884, so rerunning changes nothing."
+    }
+   ],
+   "session": "st-4910-270102104006"
   }
  ]
 }
