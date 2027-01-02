@@ -84508,6 +84508,16 @@
    "run": "53262027034",
    "evidence": "Actions run 53262027034 started (call st-4316-270102064559)",
    "session": "st-4316-270102064559"
+  },
+  {
+   "n": 6327,
+   "task": 4351,
+   "ticket": 77,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read live mirror app/lib/SupportRun.php, identical in site/ and traverse-3way-sync/sync-app; handoffs/2445-plan.md:150 leaves briefSent/authority to this ticket). SCOPE: briefSent (l.1651) counts any Done 'Answer the escalation%' task added after the open question, ignoring the tier it was made at; the caller l.1626 (tier>=5 && briefSent) then skips the Tier V Decision Brief task. Fix so briefSent is true only for a Decision Brief sent at Tier V. DONE-WHEN unchanged (ticket's). FILES/FUNCTIONS: (1) app/lib/SupportRun.php briefSent: add to its query AND task LIKE '%sent to Jason as a Decision Brief%' (the Tier V wording set at l.1629; Tier I-IV tasks say 'decided here, never sent to Jason'); keep addedLine > qid. Extract the wording to one const (BRIEF_WORDS) used by l.1629 and briefSent so they cannot drift. (2) 21764 authority check, same build: answerOf (l.1689) already returns null at tier>=5 and gates authority() at tiers 3-4; add no role change, but pin it with tests; afterAnswered already returns at tier>=5. INTEGRATION MAP: callers of briefSent = only watchdog loop l.1626; answerOf/afterAnswered/answeredBy untouched in behaviour; handoffs/2445 lists briefSent as not touched by that release, so no claim clash (claims per function: briefSent, const, l.1629 string only). TESTS: new tools/support-tests/brief_sent_tier_test.php, run php tools/support-tests/brief_sent_tier_test.php \"$SITE_APP\": (a) ticket raised to V with open question, Done Tier I-worded answer task added after it (ticket 77's shape) -> briefSent false and watchdog adds a Tier V Decision Brief task; (b) Done Tier V-worded task after the question -> true, no second task; (c) Tier V-worded task made before the question -> false; (d) Tier I question: PM ruling counts, a non-PM/CEO role does not (authority), a Tier III question needs CEO, a Tier V question is never closed by answerOf; then rerun existing tools/support-step5-tests/founder_wait.php, no_dead_ends.php and tools/pipeline-repairs-tests/questions.php for no regression. PATH: one release via send.py, with ticket 77; FAQ: no visitor-facing change (no entry), way back: revert the one file. Code read only, nothing run yet.",
+   "actions": [],
+   "session": "st-4351-270102064207"
   }
  ]
 }
