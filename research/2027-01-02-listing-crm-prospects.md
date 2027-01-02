@@ -167,22 +167,125 @@ texts on, and nothing is texted to a number before its YES.
 - **Carrier rules:** 10DLC registration; sample messages; opt-in wording shown at signup.
 - **Nonprofits:** a theater's donation and mission topics still follow the same consent. No exemption is assumed.
 
-## 9. Still to check (R20)
+## 9. Checked in the live mirror (2027-01-02, `degraffics/traverse-3way-sync` `main`)
 
-- The live Terms and Privacy pages (`degraffics/traverse-3way-sync`: `sync-storage/terms.php`, `privacy.php`) and
-  `app/lib/OutsideServices.php` weren't read in this session:
-  - confirm the Privacy page's wording on what businesses receive, and add the subscriber case;
-  - confirm an SMS provider is in the outside-services registry, or add one there (a new outside service).
+- **Email is built:** `sync-app/lib/SesMail.php`
+  - two accounts, `personal` (send.traversence.com) and `bulk` (via.traversence.com);
+  - one-click unsubscribe (RFC 8058: `unsubscribeUrl`, `unsubscribe`, `suppressed`);
+  - the pause at a business's bounce and complaint rates (`checkPause`, `paused`, `liftPause`);
+  - a monthly dollar cap (`SES_MONTHLY_CAP_USD`).
+  - A business's per-plan email allowance (Core 500) wasn't found there; R3 checks and builds it if it's missing.
+- **The acceptance log is built:** `sync-app/lib/Acceptance.php` (`record`, `forEntity`), with legal texts as versioned
+  templates in `LegalTexts.php` (0142).
+- **Linkers and their marketing settings:** `sync-app/lib/Marketing.php` (`subscribe`, `unsubscribe`, `mayAsk`,
+  `linkers`, `counts`). It's keyed by account, so subscribers without an account need their own table.
+- **GO Codes and short links:** `QrIssue.php` (5 free, `freeLeft`, guests), `ShortCodes.php`, `Qr.php`.
+- **Customers:** `Customers.php` has an `owner` scope (0 = Traversence), ready for a listing's own.
+- **Texts:** Twilio is in `OutsideServices.php`, but only for the claim page's Verify number: one Low Volume Mixed
+  10DLC campaign, approved under about $5 a month (0163, note of 2026-12-03). **Marketing texts for businesses are a
+  new use.** Each sending business needs its own registered brand and a marketing campaign, so the registry entry and
+  the costs are updated in R4.
+- **Privacy page** (`sync-storage/privacy.php`):
+  - it says "We never sell your information" (line 33);
+  - it lists what's shared with "A business, when you message it or send it a question: what you write, and the
+    contact details you choose to give" (line 119).
+  - It needs a line for a business's news signup and for exports. That's in R1 and R2.
 - The Core email allowance: 0137 records 500 a month (Jason, 2026-11-01); 0136 proposed 2,500. 0137 is the later
   ruling.
 
-## 10. Build order (for the Project Manager to split into releases)
+## 10. Releases (each one session, one zip, under 200k context; R6)
 
-1. Subscribers and topics: the data, the signup page from a GO Code, email confirmation, the settings link, the list
-   with the call list and mailing labels.
-2. Export, with the export agreement in 0142's acceptance log, consent records, the opt-out list and its notices.
-3. Email to subscribers by topic (the 0137 campaign path).
-4. Texts: SMS provider, 10DLC registration, YES confirmation, STOP and HELP, quiet hours. Waits on the
-   attorney-reviewed wording.
-5. FAQ entries for each (R16): "How do I sign up for a business's news?", "How do I stop texts from a business?",
-   "Can I export my subscribers?".
+Every release: its own support ticket; the design gate before anything people see (`DesignGate`: mockups at 1280 and
+390, R7); FAQ entries for what changed (R16); migrations safe twice (R11, R34); PHP 8.0 (R37). A high-risk area
+(personal data, consent) gets its Tier 4 review recorded (R5, R7).
+
+### R1. Subscribers, topics and the signup page (every plan, Free included)
+
+- **Data:**
+  - `biz_subscribers`: listing, name, email, phone, postal address, each way's status (waiting, confirmed, stopped)
+    with its time and time zone;
+  - `biz_sub_topics`: the listing's topics, retired never reused;
+  - `biz_sub_consent`: every consent event: way, topic, disclosure version, time, time zone, form key; never edited.
+  - Migration, safe twice.
+- **Topics editor** in the portal (Market 360° → Marketing → Subscribers → Topics), with starter sets by kind of
+  business (theater: Movie Schedule, Special Events, Donation Info & Mission Programs, Special Offers).
+- **The signup page:** a public page for each listing, with no session needed (like the Gallery's guest link, 0126).
+  - The same form key and limits as the business's question form, for bots.
+  - Four unticked ways, each with its disclosure; topics, unticked.
+  - The wording is a versioned `LegalTexts` template, **marked draft until the attorney reviews it**.
+  - "Make a GO Code for this page" uses `QrIssue` (the listing's free codes) and the short link `ShortCodes`.
+- **Email confirmation** (double opt-in) through `SesMail` `personal`, as free system mail (§7).
+- **The settings link**, no account: change ways and topics, pause or stop; a stopped way is stopped at once.
+- **The list in the portal:** ways, topics, status; counts by topic and way; the call list (Phone only, with
+  "Stop calling"); mailing labels on screen (Mail only). There's no text sending yet: phone numbers wait as "waiting"
+  for their YES.
+- **Privacy page:** a line for a business's news signup (what's given and to whom). The Terms are unchanged.
+- **Done when:**
+  - a scan of a test listing's GO Code opens the signup page;
+  - the email is confirmed by its link;
+  - the person appears in the portal list and call list or mailing labels as ticked;
+  - the settings link stops a way;
+  - every consent event is recorded;
+  - checked at 390 with no sideways scroll.
+
+### R2. Export, the export agreement and the opt-out list (Basic and up)
+
+- **The export agreement** as a `LegalTexts` template, accepted once per listing and recorded with
+  `Acceptance::record` (kind `subscriber-export`). It's shown before the first export.
+- **CSV export** of subscribers, each row with its consent record (ways, topics, signup and confirmation times,
+  disclosure version). A printable mailing-label sheet for Mail only.
+- **The opt-out list** (download), and a notice to the business's staff the moment a new opt-out arrives (an event,
+  not a timer: R38).
+- **The export log:** who, when, how many rows; shown on the page.
+- **Deleting** a subscriber keeps only a suppression record (address and date).
+- **Privacy page:** a line saying a business may export the contacts you gave it and must honor your opt-outs.
+- **Plan gate:** Free sees it greyed, with "Basic and up" and what that gives (R14, R23).
+- **Tier 4 review** (personal data leaving Traversence) recorded on the ticket before it ships.
+- **Done when:**
+  - Free is refused with the reason;
+  - Basic accepts the agreement once (recorded) and exports with consent records;
+  - a new opt-out reaches the opt-out list and notifies staff;
+  - the log shows each export.
+
+### R3. Email to subscribers by topic (Core and up)
+
+- **A composer** in Marketing: topic (one), subject, body (spell check, R25), an audience count, a preview and a test
+  to the sender; Send.
+- **Sending** through `SesMail` `bulk`, with 0137's footer: "<Business>, via Traversence", why they got it, the
+  postal address (a PO box required for hidden addresses, `ListingSafety`), one-click unsubscribe to the settings
+  link. Only confirmed email subscribers who ticked that topic.
+- **The business's monthly allowance** (Core 500, Strategic 10,000, Cornerstone 50,000; email top-ups in
+  `Billing::ADDONS` as 0137 lists them), if `SesMail`'s meter doesn't already count per business.
+- **Counts** afterwards: sent, opened where known, unsubscribed.
+- **Done when:**
+  - a Core test listing sends to its confirmed test subscribers only;
+  - the footer and unsubscribe work;
+  - the allowance counts down and stops at zero with the top-up offer;
+  - a Basic listing sees it greyed with the reason.
+
+### R4. Texts (Strategic and up; a text top-up on Core)
+
+**Waits on:**
+- the attorney-reviewed wording (0141 §8; hiring one is spend, so the money line and Tier 5 hold decide when);
+- the updated Twilio entry in `OutsideServices.php`, with each business's 10DLC brand and campaign costs covered by
+  the plan or charged first (R36).
+
+- **Per-business 10DLC registration** from the portal (the business's legal name and tax ID from Business
+  Identification, 0141 §3; sample messages).
+- **The YES confirmation:** sent when the business turns texts on, to every "waiting" number; nothing texted before YES.
+- **STOP and HELP** handled by our system for every business; quiet hours in the person's time zone (8 a.m. to 9 p.m.,
+  or a stricter state's rule); each text opens with the business's name.
+- **The composer** gains Text (by topic), counted against the text allowance.
+- **May split** into R4a (registration and consent) and R4b (sending), if it won't fit one session.
+- **Done when:**
+  - a test number gets the YES text, replies YES, gets a topic text, replies STOP and gets nothing more;
+  - no text goes outside quiet hours;
+  - a Core listing without a top-up is refused with the reason.
+
+**Tickets** (support queue; parent `ses-41a0fe6eaa5d`): R1 `ses-4941993ad5c2`, R2 `ses-211d7511b649`, R3
+`ses-4867a77692b2`, R4 `ses-944d2edee547`. In order: R2 and R3 need R1; R4 needs R1 and its two waits.
+
+### Later, not in these releases
+
+- Subscribers shown in the business's Customers (0111 with the listing as `owner`) alongside linkers and buyers.
+- Automations (a welcome message, an event reminder), Strategic and up, per the plan table.
