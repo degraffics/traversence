@@ -72235,6 +72235,16 @@
    "run": "53234227461",
    "evidence": "Actions run 53234227461 started (call st-213-270102021233)",
    "session": "st-213-270102021233"
+  },
+  {
+   "n": 5340,
+   "task": 219,
+   "ticket": 24,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: request, Done-when, thread, pw-install.sh, live-read.yml, .github/actions/site-test-setup/action.yml. Cause confirmed: pw-install.sh bounds only npm install (timeout 150); 'npx playwright install-deps chromium' (apt, line ~28) and 'npx playwright install chromium' (3 tries) have no timeout. The composite action calls pw-install.sh at action.yml:103 as a plain step with no step timeout (composite steps can't take timeout-minutes; the bound must sit in the script or on the calling step in live-read.yml:110). Job limit was 15 min (runs 51625869870, 51456176808); now timeout-minutes 40 at live-read.yml:72, so a hang still eats the whole job. Fields confirmed: Tier 1, Done-when set by task 3613 and matches the request. Build plan: wrap install-deps in 'timeout -s TERM <generous>' (no KILL, never mid-dpkg), wrap each Chromium try in timeout, emit ::error:: naming the step and limit on expiry; test with bash -n plus a simulated slow step (stub npx/sleep) asserting the error line and exit code. No code changed in this step.",
+   "actions": [],
+   "session": "st-219-270102020738"
   }
  ]
 }
