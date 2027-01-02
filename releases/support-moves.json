@@ -94350,6 +94350,16 @@
    "run": "53282697919",
    "evidence": "Actions run 53282697919 started (call st-4841-270102100925)",
    "session": "st-4841-270102100925"
+  },
+  {
+   "n": 7136,
+   "task": 4837,
+   "ticket": 120,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: the fix removes nothing, so --drops and Jason's OK are not needed (R3). The list's status cell and the page test are extended in place. Already set: R17 (no sideways scroll on any page, check at 390), decisions/0080 \u00a72 (no sideways scroll; one scroll bar) and #2590 (release support-list-wrap-2590, handoffs/2590-build.md). #2590 fixed the same kind of overflow in this list: Date and Due wrap their second line, and the table fits beside the admin rail at 1280. Tests already there: tools/support-step5-tests/list_status.php and list_status.mjs (browser half, rail at 240px) and support-list-wrap-test.php (PHP half, since release-send's runner has no Chromium). Plan: (1) in tv_support_status_list's style in app/admin/support-console.php, let .sq-t td.c-st wrap (white-space:normal, a min-width) the way #2590 did for c-d/c-du, and keep the Pending \u00b7 Requester reply (Jason) text in full. (2) Extend list_status.php so it seeds the longest status (#2445's Pending \u00b7 Requester reply) and checks that c-st has no nowrap, which also works without Chromium. (3) Extend list_status.mjs so that at 1280 (beside the 240px rail) and 390, with sq_st=all, document scrollWidth <= innerWidth. (4) Wire the PHP half into support-list-wrap-test.php. (5) Add an FAQ line only if the visitor view changes (R16; it does not). Tier I, no Jason. Note: the checked-in mirror's CSS shows no explicit nowrap on c-st, so the builder must first measure which rule or content (for example tv_support_wheel) keeps the cell on one line. The plan names its files and tests.",
+   "actions": [],
+   "session": "st-4837-270102100614"
   }
  ]
 }
