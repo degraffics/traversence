@@ -85068,6 +85068,16 @@
     }
    ],
    "session": "st-4334-270102064955"
+  },
+  {
+   "n": 6370,
+   "task": 4400,
+   "ticket": 698,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix kind: a code fix, no data fix or setting. Cause: release job rel-st4350-270102064147 (ticket #2430) answered CANNOT because its packet held no Python tooling files. Checked in the repo: the four files exist (tools/page-audit/support_move.py gate_fields at line 359; release_send.py gates() at line 442, where the planning gate is read from m.record; queue.py record branch at line 277, GATES at line 114; support_gates.py, which has no Planning-gate recording helper yet). tools/support-tests holds 5 PHP tests. PLAN: re-request the release job for #2430 with files = support_move.py, queue.py, release_send.py, support_gates.py, plus the tools/support-tests layout and one existing test as a model. Changes: (1) support_gates.py: add one helper that validates and normalises a Planning-gate record {gate, verdict, sha?}; (2) support_move.py gate_fields() and queue.py record branch: call that helper so both refuse and record the same way; (3) release_send.py gates(): read the Planning record through the same helper and keep the missing-line wording. Tests: add tools/support-tests/test_planning_gate_record.* covering a planning Go recorded and then read by gates(), a nogo, a bad sha refused, and a builder's own session refused. Also re-run the existing support-tests. I ran no tests in this step; it is a plan.",
+   "actions": [],
+   "session": "st-4400-270102065058"
   }
  ]
 }
