@@ -96212,6 +96212,16 @@
    "session": "st-4926-270102104914",
    "to": "CFO",
    "question": "Decision (nothing changes on the site yet): will you record a new Claude API balance reading above the $2.00 floor (or top up within the money line) so the Batch sends for TRV-20261225-00076 task #4923 can run?"
+  },
+  {
+   "n": 7287,
+   "task": 4939,
+   "ticket": 751,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert: build job rel-st4935-270102105022 (task #4935, ticket TRV-20261225-00074) was refused by ApiBalance's stop, not by a code fault: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. Source: ApiBalance.php line 115 (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php) and Thresholds.php line 144: at the floor the site's AI and Batch sends wait, and a new console reading above it lifts the stop at once. tools/batch/release_job.py only builds the job dict and has no balance logic, so the job's packet is fine. Cause: API credit is at the floor; the re-send failed for the same reason. Fix is a funding or console-reading matter in the CFO's lane (R36: no spend unless covered; the $50 a month API credit ceiling), not a code change. Re-run task #4935 once a new balance reading above $2.00 is recorded.",
+   "actions": [],
+   "session": "st-4939-270102105024"
   }
  ]
 }
