@@ -72413,6 +72413,21 @@
    "run": "53234483300",
    "evidence": "Actions run 53234483300 started (call st-3833-270102021500)",
    "session": "st-3833-270102021500"
+  },
+  {
+   "n": 5355,
+   "task": 3821,
+   "ticket": 650,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN. Cause (checked: research/ai-results/site-build-rel-st2784-270102015709/ answered CANNOT; its four files were over the 150,000-byte packet cap, ~613 KB together). Files exist on the mirror: TaskCall.php viaBatch:1876, parseBatchAnswer:1888; DecidingPm.php plans:1371, resume:179; triage.py route check line 664 and cmd list 1787; pm-run.yml BATCH_API_KEY LANE step lines 183-200; UsageMeter::BATCH_KINDS=['scope','approve'] line 257; BatchFeeder::KINDS=['scope','approve','draft'] line 24. Change, one release, by file/function: (1) site/app/lib/TaskCall.php: add 'triage' and 'plan' to the Batch dispatch beside viaBatch/parseBatchAnswer, edited only after ticket 11's TaskCall release is live; (2) site/app/lib/UsageMeter.php: add them to BATCH_KINDS; (3) site/app/lib/BatchFeeder.php: add them to KINDS (2 and 3 in the same release as 1, so the feeder never claims a lane no code serves); (4) site/app/lib/DecidingPm.php: plans()/resume() route the plan step to the site Batch lane; (5) tools/pm-run/triage.py: answer check and the 'route' line accept the new kinds; (6) .github/workflows/pm-run.yml: LANE step keeps the BATCH_API_KEY check and hands triage to the site lane. Task #3820 (Builder, running as rel-st3820-270102020917) already re-requests the job with these files plus tools/deciding-pm-tests/r6h_2067_db.php as excerpts (first lines and named functions) so the packet fits. Tests that prove it: php tools/support-step5-tests/build_job_retry.php \"$SITE_APP\" (a no-answer job is re-sent once, stops with one question); php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\"; pass means the job returns a draft, not CANNOT. Done-when (unchanged, already set on the ticket): the job is requested again with the four named files in its task files and returns an answer instead of CANNOT; checked by the result of #3820.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded on the ticket: one release, files TaskCall.php (after ticket 11 is live), UsageMeter.php, BatchFeeder.php, DecidingPm.php, triage.py, pm-run.yml; tests build_job_retry.php and r6h_2067_db.php. Done-when stays as set."
+    }
+   ],
+   "session": "st-3821-270102020926"
   }
  ]
 }
