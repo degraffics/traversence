@@ -88137,6 +88137,27 @@
    "run": "53269865736",
    "evidence": "Actions run 53269865736 started (call st-4544-270102080439)",
    "session": "st-4544-270102080439"
+  },
+  {
+   "n": 6622,
+   "task": 4534,
+   "ticket": 647,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: #4510 (build by Batch) was not sent because API balance $1.98 < floor $2.00 (api_floor_usd, 0183 \u00a74.3); machinery ticket TRV-20270102-00066 is open for it. Rulings #4502 already set that Releases.php (235852 bytes) exceeds the Batch job's 150000-byte cap (SupportRun::sendBuildJob), so the Batch job could never build it even with funds; a top-up would not help this ticket. Decision: withdraw #4510 (wrong route), the fix is an expedited machinery fix by a session (R0, 0184 \u00a78) under TRV-20270102-00066, which needs no Batch spend. Nothing goes to Jason: machinery, Tier II.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #4534 (Project Manager, Tier II): the Releases::pages() fix and checks_ok retry tick are not sent to the Batch job: Releases.php exceeds its 150000-byte cap, and the API balance is under its floor anyway. They are built by a session as an expedited machinery fix (R0, 0184 section 8), edited in place from the live copy, one release naming this ticket with tests, tracked on machinery ticket TRV-20270102-00066 (session manager). No top-up is asked of Jason.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; CLAUDE.md R0; 0183 s4.3"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 4510,
+     "reason": "Batch route cannot build Releases.php (size cap) and is blocked by the API floor; the fix goes by a session as an expedited machinery fix under TRV-20270102-00066."
+    }
+   ],
+   "session": "st-4534-270102080010"
   }
  ]
 }
