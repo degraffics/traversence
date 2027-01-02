@@ -93285,6 +93285,23 @@
    "evidence": "Read the request and 27-line thread. Cause: build job rel-st4548-270102080617 (task #4548, TRV-20261225-00041) was not sent because the API balance was $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The site holds AI and Batch sends until the balance is topped up. The one code retry hit the same refusal. The refusal names the balance, not the job's packet, tools/batch/release_job.py or tools/pm-task/test_land.py, so I found no code fault. The named test file is the work task #4548 is meant to change, not the cause. I ran no tests because the cause is the balance. Fix: the balance top-up is a money decision (Tier 5 hold, R19/R36, via the CFO). After it, re-run task #4548 from its ticket. Tier 1 and priority 3 stand for diagnosis. This repeats task #4551's finding.",
    "actions": [],
    "session": "st-4552-270102094014"
+  },
+  {
+   "n": 7050,
+   "task": 4769,
+   "ticket": 114,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "ADR check Go in runs 3 and 4: already set by decisions/0087 (read in full; prior ruling on thread). Duplicate check names other tickets too, but the source is the decision. Close, already set.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0087 \u00a71",
+     "reason": "Already set by decisions/0087-counts-leave-out-the-team-and-crawler-check-in.md: the team's own use is left out of counts; the crawler status reads its latest check-in. Nothing new to build (R3, R20)."
+    }
+   ],
+   "session": "st-4769-270102094030"
   }
  ]
 }
