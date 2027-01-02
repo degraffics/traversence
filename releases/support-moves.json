@@ -95485,6 +95485,16 @@
    "run": "53285544233",
    "evidence": "Actions run 53285544233 started (call st-4897-270102103616)",
    "session": "st-4897-270102103616"
+  },
+  {
+   "n": 7228,
+   "task": 4891,
+   "ticket": 748,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Cause: build job rel-st4887-270102103104 (ticket TRV-20261225-00072, task #4887) was refused at send because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The send guard is working as designed. tools/batch/release_job.py only builds the job JSON (system prompt, files, model) and has no balance check, so it is not the fault. The resend failed for the same reason because the balance had not changed. Fix: the API balance needs a top-up above the floor (a money decision, so it goes by tier, not a code change). Then re-run task #4887 from its ticket. No code change is needed. Per the intake note, priority 3 and tier 1 are provisional and left to the category/area step (task #4892).",
+   "actions": [],
+   "session": "st-4891-270102103108"
   }
  ]
 }
