@@ -96131,6 +96131,16 @@
    "evidence": "Read the request, thread, and tools/batch/release_job.py and decisions/0184. Cause: task #4915's build job was not sent because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3; the default is $2.0, confirmed in tools/batch-tests/e2e_chain_test.php:879). The re-send by code failed for the same reason. release_job.py only builds the job dict and has no fault. This is a funding guard working as designed, not a code bug. Fix: the API balance has to rise above the floor (a top-up, which is a money matter under the CFO and the money line), then #4915 is re-run from TRV-20261225-00052. Ticket fields: category Alert and area config/releases are as intake mapped them; priority and tier are left for task #4920.",
    "actions": [],
    "session": "st-4919-270102104554"
+  },
+  {
+   "n": 7281,
+   "task": 595,
+   "ticket": 129,
+   "event": "started",
+   "call": "st-595-270102105154",
+   "run": "53287134499",
+   "evidence": "Actions run 53287134499 started (call st-595-270102105154)",
+   "session": "st-595-270102105154"
   }
  ]
 }
