@@ -79199,6 +79199,23 @@
    "run": "53250861926",
    "evidence": "Actions run 53250861926 started (call st-4090-270102045451)",
    "session": "st-4090-270102045451"
+  },
+  {
+   "n": 5905,
+   "task": 4099,
+   "ticket": 674,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st4088-270102044836 answered CANNOT because its fix is Python release tooling (tools/page-audit/donewhen.py, send.py), not a PHP site file; no site change exists to release. Per the alert, #2423 already built it in main (commits 254d5e59b, 4911463a1). I re-ran python3 tools/workflow-tests/chain_compare_test.py: Ran 14 tests, OK. So the alert is a non-defect: nothing to supply or re-request; it needs Verifying/close. Category Alert, area config/releases confirmed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/workflow-tests/chain_compare_test.py passes (14 tests) on main",
+     "cite": "re-run 2027-01-02 in task 4099; built by #2423"
+    }
+   ],
+   "session": "st-4099-270102045012"
   }
  ]
 }
