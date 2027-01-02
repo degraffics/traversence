@@ -78871,6 +78871,28 @@
    "evidence": "Read the ticket request and thread (packet only; no named files). Cause: system alert release-job-cannot-2404, raised by ReleaseJob when Batch job rel-st4072-270102044324 answered CANNOT for ticket #2404. The job's own finding is that the ask is already built: live support-ticket-console.php:508 renders '#<id> \u00b7 started <time>' under every task, and ticket.mjs/ticket_layout.php already pass. The only gap it names is a live-read 'expect', which is a workflow-dispatch input in live-read.yml and not in any file the job was given. So this is not a site defect. It is a release job that had nothing to change, and the alert keeps the ticket open. Next (Evaluating): check whether #2404's ask is met on live and close it as already built, or supply a live-read expect for the ticket console '#<id> \u00b7 started' line and re-request. I did not verify line 508 myself, because the live mirror's file is not in my packet.",
    "actions": [],
    "session": "st-4084-270102044524"
+  },
+  {
+   "n": 5878,
+   "task": 4080,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread (208 lines). Cause stands (task #501): GaugeTasks::supportClosed requires only SupportRun.php; SupportRun::wakeFollowers needs SupportQueue. Task #4052 was added with action build, so SupportRun.php:323 sent it to the Batch job again; GaugeTasks.php and SupportRun.php exceed its 150000-byte cap (7th No-go). Earlier session tasks #3496 and #3750 (action task) were closed Done with nothing in main (packet not_found: tools/support-tests/test_gauge_closed_loads_queue.php). A rerun cannot work; a session task that ships to main can. This is within the CEO's authority: a machinery fix under 0184 \u00a78 and R0, already authorized, so no Founder ruling or Decision Brief is needed. Read-only, no site test run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier V escalation answered by the CEO, no Decision Brief: no more build-action tasks for this fix, because action build always goes to the Batch job and its size cap (SupportRun.php:323). #4052 is answered. Re-add the fix as a Builder task with action task (a session with the whole mirror): edit app/lib/GaugeTasks.php (require_once SupportQueue.php in supportClosed before SupportRun), app/lib/SupportRun.php (class_exists-guarded SupportQueue load at the top of onWork and wakeFollowers) and add tools/support-tests/test_gauge_closed_loads_queue.php; run it and cite PASS; build the whole-file zip with tools/page-audit/send.py into releases/inbox/ naming this ticket in release.json; commit the app edits, test and zip together and push with plain git push (R1). Mark done only when it cites the commit on origin/main holding the zip and the test (git merge-base --is-ancestor). If the push is refused, return a question naming the owner, never done. Nothing goes to Jason.",
+     "cite": "decisions/0184 \u00a78; CLAUDE.md R0, R1, R2, R20; tasks #3496, #3750, #4052 results"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix by a session (action task, not the Batch build job): from the latest origin/main and the newest live copies, in app/lib/GaugeTasks.php supportClosed add require_once SupportQueue.php before SupportRun; in app/lib/SupportRun.php add a class_exists-guarded SupportQueue load at the top of onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php (static order check, plus a process with only GaugeTasks loaded closing a Work ticket: no Class SupportQueue not found, no support-closed-wake ticket). Run it and cite PASS. Build the whole-file zip with tools/page-audit/send.py into releases/inbox/ with release.json naming TRV-20261225-00047. Commit edits, test and zip together; git push plain (R1). Done only when you cite the origin/main commit holding the zip and test (git merge-base --is-ancestor); if the push is refused, return a question naming the owner, never done.",
+     "action": "task",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4080-270102044504"
   }
  ]
 }
