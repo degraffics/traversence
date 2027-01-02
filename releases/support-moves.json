@@ -96968,6 +96968,16 @@
    "run": "53289738514",
    "evidence": "Actions run 53289738514 started (call st-4965-270102111641)",
    "session": "st-4965-270102111641"
+  },
+  {
+   "n": 7345,
+   "task": 4954,
+   "ticket": 133,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Checked: decisions/0184 (git grep playbook_check: only its 2026-12-18 note, line 190 \u2014 every No-go names a next step, enforced by playbook_check; it neither forbids nor replaces these 48 checks). 0021 (No Split Loops / launch line) and 0007 (paid tiers) set nothing on rule-check tools; keyword matches only. No decision or handoff mentions 'GAP (tool to build)'; only tools/page-audit/playbook_check.py:186 prints it. python3 tools/page-audit/playbook_check.py prints exactly 48 GAP lines. python3 tools/playbook-tests/test_playbook_check.py: 20 tests, OK. Not a drop or replacement (R3): nothing is removed, so no --drops / Jason OK. Binding constraint found: CLAUDE.md R5 \u2014 no new tooling unless it blocks a gate or ticks a Launch Checklist item; so each child ticket must name its R5 basis (checklist item, live harm, revenue/money protected) or be logged, not built. Also R3 (ADR manager checks each child ticket first; R20) and R0 (the platform's code does routine checks). PLAN: (1) tools/page-audit/playbook_check.py: add a function that emits the 48 GAP lines as structured records (id, kind step/rule, playbook steps unblocked); no behaviour change to existing output; (2) one Work ticket per GAP line via tools/ticket.py, each with R5 basis, ordered by count of playbook steps unblocked (group shared tools: issue.r1/r3, correction.r1, billing.r2, alert.r1 = one data-correction action; issue.d2/correction.d2 = one read-only diagnosis; request.r3/alert.r3 = one integration-map test, so ~6 tool builds for 11 step lines + 37 rule lines); (3) tests: extend tools/playbook-tests/test_playbook_check.py to assert the structured list has 48 entries and each has a ticket id in a register file; playbook_check-test must pass; per-check tests added with each child ticket. Files: tools/page-audit/playbook_check.py, tools/playbook-tests/test_playbook_check.py, tools/ticket.py usage. Go.",
+   "actions": [],
+   "session": "st-4954-270102111050"
   }
  ]
 }
