@@ -91043,6 +91043,18 @@
    "evidence": "Read the request, thread (17 lines), tools/batch/release_job.py and decisions/0184. Cause: task #4663's job rel-st4663-270102085401 was refused by the send gate, not by a defect: 'API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. release_job.py only builds the job dict (job()), has no balance logic, and its packet is well-formed, so the retry failed identically. Fix: the Batch/API credit needs a top-up above $2.00 (a money matter for the CFO/Tier 5 under the money line, not a code change); then re-run task #4663 from TRV-20261225-00050. No code fix needed.",
    "actions": [],
    "session": "st-4666-270102085404"
+  },
+  {
+   "n": 6862,
+   "task": 4673,
+   "ticket": 726,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet. Rulings are empty, so no Jason ruling authorizes spend. The send refusal is the floor working as designed, not a defect (tasks 4645/4646). Adding credit is real money spend in an outside console. This session has no tool for it and no Tier 5 ruling covers it (R36, 0183 money line, $0 spend and Tier 5 hold). I can't honestly record a new reading without a real top-up, so I did not. Once the balance is above $2.00 and the reading is recorded, task #4674 (re-run #4642) can proceed.",
+   "actions": [],
+   "session": "st-4673-270102085549",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): may the API balance ($1.98, floor $2.00, Thresholds api_floor_usd, decisions/0183 \u00a74.3) be topped up in the Anthropic console and the new reading entered at Thresholds & gates -> API balance, so task #4642 of TRV-20261225-00051 can be re-run?"
   }
  ]
 }
