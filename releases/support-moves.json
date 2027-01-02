@@ -95013,6 +95013,16 @@
    "evidence": "Confirmed from the packet (thread, request, 0184 \u00a71). Category Alert: system-raised by the site's own code (build-job-st4872), per 0184 \u00a71's Alert meaning; no other ticket is affected so it stays its own. Area config/releases: the component that raised it (release build job, ReleaseJob/Batch lane) is one admin section. Priority 3 (Due) and tier 1 kept: a failed build job on a Routine-to-Due alert needs no authority above tier 1; time alone never raises tier. Cause seen in the request: the send was refused because the API balance is $1.98, at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3); tools/batch/release_job.py (read) only builds the job and has no fault here, so the resolution is a top-up or waiting for the balance, not a code fix. Task #4875/#4876 confirm the source.",
    "actions": [],
    "session": "st-4877-270102102219"
+  },
+  {
+   "n": 7190,
+   "task": 4875,
+   "ticket": 747,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4872-270102102214 was refused by the reserve floor, not by a code fault. The API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3 'a reserve floor under the balance, $2 by default, never spent'). The resend failed for the same reason. release_job.py has no floor logic, so the refusal comes from the Batch lane's guard and is working as designed. Fix: the API balance needs a top-up above $2.00 (a money matter for the CFO/Tier 5 under 0183), then task #4872 is re-run from its ticket. No code change is indicated. I did not run tests.",
+   "actions": [],
+   "session": "st-4875-270102102216"
   }
  ]
 }
