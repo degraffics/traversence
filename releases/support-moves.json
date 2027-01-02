@@ -87817,6 +87817,23 @@
    "evidence": "Read the ticket request and thread plus tools/batch/release_job.py and decisions/0184. Cause: job rel-st4510-270102075016 was not sent because the API balance was $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The site's AI and Batch sends wait for a new balance. release_job.py only builds the job dict (system prompt, files, max_tokens) and has no fault that would cause this. The re-send by code failed for the same reason. The fix is not in the job packet, ReleaseJob or the Batch lane. The balance has to rise above the floor, or task #4510 has to go through the session-build route the ticket names, and then it can be re-run from TRV-20270101-00235. I ran no site tests: none were named.",
    "actions": [],
    "session": "st-4513-270102075019"
+  },
+  {
+   "n": 6597,
+   "task": 4515,
+   "ticket": 712,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file, function or test changes. Read the packet, tools/batch/release_job.py (job() only builds the packet dict; it has no send or balance logic) and decisions/0184. Tasks #4494, #4495, #4496 and #4501 agree on the cause. Job rel-st4491-270102073922 for TRV-20261225-00034 task #4491 was refused by the balance guard: the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The code re-send hit the same guard. The floor is not lowered. Scope: the API balance goes above $2.00 through a top-up or a new console balance reading, which is a money decision in the CFO lane under R36, then task #4491 is re-run from its ticket. No test is named and none was run.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reading is above the $2.00 floor (api_floor_usd), and task #4491 on TRV-20261225-00034 has been re-run and its build job sent without a balance refusal. No code change to release_job.py. The floor stays at $2.00.",
+     "cite": "decisions/0183 \u00a74.3; tasks #4494, #4495, #4501"
+    }
+   ],
+   "session": "st-4515-270102075115"
   }
  ]
 }
