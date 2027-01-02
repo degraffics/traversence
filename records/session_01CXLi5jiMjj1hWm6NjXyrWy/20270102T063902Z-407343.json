@@ -1,0 +1,28 @@
+{
+ "id": "20270102T063902Z-407343",
+ "session": "session_01CXLi5jiMjj1hWm6NjXyrWy",
+ "at": "2027-01-02T06:39:02Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "ses-4941993ad5c2",
+  "--role",
+  "CIO",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "88d943cd3dc715c4b7c363750cf83a456b15aa03896cfdee7aac3cc639668a61",
+  "--session",
+  "session_01CXLi5jiMjj1hWm6NjXyrWy",
+  "--note",
+  "CIO Tier 4 Go on zip 88d943cd (PR #3198 head 4f38dc90; sha verified). Move 6240 fixed: save() is one transaction, reads/DDL before it, mail after commit; r1-flow re-run here on MariaDB 10.11 with mirror b86d127: 78/78 pass; on the old zip 270f5af1 4 fail, including the refused-save checks. Personal data: keys, device and IP kept as hashes; portal behind the business role (customers view/edit) and CSRF; output escaped. Consent log: insert only, no UPDATE/DELETE. Migration add-only, ran twice (R11, R34). Limits: 3/device, 6/network a day, 3 emails/signup a day. R36: no new outside spend. Not blocking, for R2: signup(), confirm(), pause() and stopCalling() write the row and its consent event without a transaction; the DDL names no ENGINE, so save()'s rollback relies on the server default being InnoDB (live MySQL 5.7.44, not checked); no delete-on-request yet."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jiMjj1hWm6NjXyrWy"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jiMjj1hWm6NjXyrWy)"
+}
