@@ -98929,6 +98929,16 @@
     }
    ],
    "session": "st-5066-270102120526"
+  },
+  {
+   "n": 7506,
+   "task": 5068,
+   "ticket": 765,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request: build job rel-st5065-270102120526 (task #5065, ticket TRV-20261225-00087) was refused by the site's ApiBalance guard, not by a code fault: API balance $1.98 is at/under the floor api_floor_usd $2.00 (decisions/0183 \u00a74.3; app/lib/ApiBalance.php, Thresholds.php:144). The guard stops AI and Batch sends and opens a ticket in the CFO's lane; a new console balance reading above the floor lifts the stop at once. The job packet, tools/batch/release_job.py and ReleaseJob need no fix; the automatic re-send failed for the same reason. Next: CFO lane records a topped-up balance reading (money decision, Tier 5 hold), then re-run task #5065 from its ticket.",
+   "actions": [],
+   "session": "st-5068-270102120527"
   }
  ]
 }
