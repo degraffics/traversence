@@ -93859,6 +93859,23 @@
    "run": "53281435284",
    "evidence": "Actions run 53281435284 started (call st-4790-270102095722)",
    "session": "st-4790-270102095722"
+  },
+  {
+   "n": 7097,
+   "task": 4806,
+   "ticket": 736,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Tasks 4780, 4781, 4782 and 4788 agree on the cause. Job rel-st4777-270102094116 was refused at send because the API balance of $1.98 is at or under api_floor_usd of $2.00 (decisions/0183 \u00a74.3). The guard worked as designed. release_job.py only builds the job dict (job(), SYSTEM) and has no balance logic. Plan: no file, function or test changes, and no release. The floor stays as set. The balance has to rise above $2.00 through a CFO-lane top-up or a new console reading (R36, R29). Then task #4777 is re-run from TRV-20261225-00058. No tests named or run.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above the $2.00 api_floor_usd (CFO-lane top-up or new console reading), and task #4777 on TRV-20261225-00058 re-runs with its build job sent and not refused. No code, data or setting change, and the floor is unchanged.",
+     "cite": "decisions/0183 \u00a74.3; tasks 4780, 4781, 4788"
+    }
+   ],
+   "session": "st-4806-270102095237"
   }
  ]
 }
