@@ -73277,6 +73277,21 @@
    "run": "53236416856",
    "evidence": "Actions run 53236416856 started (call st-3620-270102023311)",
    "session": "st-3620-270102023311"
+  },
+  {
+   "n": 5423,
+   "task": 226,
+   "ticket": 26,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, .claude/settings.json (allow rules for send.py, queue.py, checkout.py, support_move.py, PR merge via gh api already present) and send.py (line 382: tests need DB_HOST/DB_USERNAME/DB_PASSWORD from env; line 559: a door_only land job already exists in release-send.yml, #2383, so item 3's code-side merge is partly started). Asked: four outcomes, in order: (1) read-only mirror fetch so sessions stay single-repo and read settings.json; (2) test DB from a repo config file so the plain send.py command matches its allow rule; (3) gated-PR merge done by a workflow reading the ticket's Go gate moves; (4) one release end to end with no person. Cause: multi-repo cloud sessions ignore repo permission rules, and env-prefixed commands don't match the allow patterns. Category Request, area config/control, Tier 1 confirmed; no question for any person. Next: Evaluating/Resolving should start from release-send.yml's land job for item 3.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Understood: four outcomes in Done-when order (read-only mirror fetch, repo-file test DB config, code-done merge of gated PRs, one release with no person). Tier 1 and area config/control confirmed; release-send.yml already has a land job to extend."
+    }
+   ],
+   "session": "st-226-270102022918"
   }
  ]
 }
