@@ -78372,6 +78372,22 @@
    "evidence": "PLAN (Plan steps 2-7): no code change; #2403 (commit 257788de8) already delivers the Done-when. SCOPE: .github/actions/site-test-setup/action.yml:92 runs tools/page-audit/test-db-start.sh (apt MariaDB, mariadb.org archive, ECR Public, mirror.gcr.io, Docker Hub; each twice with backoff; each failed source a ::warning::, total failure an ::error:: listing causes; sets TV_DB_SOURCE). TESTS: tools/release-tests/test-db-start-test.py simulates the refused pull; re-run here: PASS: 0 check(s) failed. INTEGRATION MAP: site-test-setup is used by Verify, support tasks and release-send; all get the fallback. No migrations, no UI, no FAQ or zip change; no claims needed (no files written). GAP, logged not built (R5): cause lives in job-log annotations, not written to the ticket thread. Done-when's 'records the cause' is met by the annotations naming each source. NEXT: confirm Done-when and close.",
    "actions": [],
    "session": "st-4057-270102043732"
+  },
+  {
+   "n": 5838,
+   "task": 4055,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #4052's No-go on the thread: the release job cannot be given whole GaugeTasks.php and SupportRun.php (over its size limit); the same cause stopped #1652, #2056, #2589, #2928, #3392, #3413. Rerunning sends the same packet and gets the same answer, so escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4052 fails a 7th time on the job size limit for whole-file GaugeTasks.php and SupportRun.php; a rerun cannot change that. It needs a machinery fix by a session, not another identical run."
+    }
+   ],
+   "session": "st-4055-270102043706"
   }
  ]
 }
