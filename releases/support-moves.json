@@ -99462,6 +99462,29 @@
    "run": "53296709045",
    "evidence": "Actions run 53296709045 started (call st-5105-270102122156)",
    "session": "st-5105-270102122156"
+  },
+  {
+   "n": 7552,
+   "task": 5091,
+   "ticket": 767,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix = a setting (no code, no data, no release). Tasks #5082/#5083 read ApiBalance.php:115 and the alert: build job rel-st5079-270102121238 was refused because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); release_job.py and the Batch lane are fine. Plan: no files change; no tests needed beyond the guard's own. Enter a new console API balance reading above $2.00 in Thresholds & gates > API balance (money line, CFO lane; a top-up is a Tier 5 hold, R19), then re-run task #5079 on TRV-20261225-00090. Nothing is spent or approved by this step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A new API balance reading above the $2.00 floor is recorded in Thresholds & gates > API balance, and task #5079 on TRV-20261225-00090 has been re-run and its build job sent.",
+     "cite": "tasks #5082/#5083; ApiBalance.php:115; decisions/0183 \u00a74.3"
+    },
+    {
+     "type": "task_add",
+     "task": "Record a new API balance reading above the floor (money line), then re-run task #5079 on TRV-20261225-00090",
+     "action": "setting",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-5091-270102121812"
   }
  ]
 }
