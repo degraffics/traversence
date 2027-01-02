@@ -84266,6 +84266,28 @@
    "verdict": "go",
    "sha": "88d943cd3dc715c4b7c363750cf83a456b15aa03896cfdee7aac3cc639668a61",
    "at": "2027-01-02T06:39:45Z"
+  },
+  {
+   "n": 6306,
+   "task": 4344,
+   "ticket": 696,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting, code fix or release). Checked: app/data/support-paused.json has off:true, off_why citing Jason 2026-12-31 move 1398 (pause lifted, SupportRun::RUN_CAP 6 at once, queue order), so the one-at-a-time hold #2426 asked for is superseded. The turn-passing code is live: php tools/support-step5-tests/queue_turn.php \"$SITE_APP\" ends 'all 62 passed', 'PASS the copy's pause file is put back as it was'. Rebuilding the hold would contradict the 12-31 ruling (R3). Files changed: none; tests: queue_turn.php 62/62. The alert is stale; close as no longer needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No fix needed: Batch job rel-st4323 answered CANNOT because the hold it was asked to build is superseded by the lifted pause (support-paused.json off:true); turn-passing code is live and queue_turn.php passes 62 of 62.",
+     "cite": "Jason 2026-12-31, move 1398; tools/support-step5-tests/queue_turn.php"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No change is needed: the pause is off (Jason 2026-12-31, move 1398) and the turn-passing code is live (queue_turn.php, 62 of 62).",
+     "cite": "support-paused.json off:true; queue_turn.php"
+    }
+   ],
+   "session": "st-4344-270102063617"
   }
  ]
 }
