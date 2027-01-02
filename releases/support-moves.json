@@ -71952,6 +71952,16 @@
    "evidence": "Read research/ai-results/site-build-rel-st1715-270102020254 (answer .md, cost.json), tools/batch/release_job.py (SYSTEM prompt, line 29 CANNOT rule) and the earlier result of move 2198 (same task #1715, runs -270101011916/-013504). Repo check: tools/page-audit/json_gate.py and .github/workflows/queue-json-gate.yml do not exist yet; support-task.yml, support_move.py and checkout.py do exist. Cause: a third batch run ended normally with CANNOT. The job is a tooling/CI build (Python, GitHub workflow), but release_job.py's format ships only whole PHP site files plus PHP CLI tests, and the task named none of those three files. It is not a lost or blank batch. Fix: build #1715 in a session, or through a tooling-release path with support-task.yml, support_move.py and checkout.py supplied. Do not resend blind: a CANNOT is needs-input, not a retry. Tier 1 and priority 3 look fine.",
    "actions": [],
    "session": "st-3809-270102020406"
+  },
+  {
+   "n": 5317,
+   "task": 216,
+   "ticket": 23,
+   "event": "started",
+   "call": "st-216-270102020825",
+   "run": "53233791093",
+   "evidence": "Actions run 53233791093 started (call st-216-270102020825)",
+   "session": "st-216-270102020825"
   }
  ]
 }
