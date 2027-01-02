@@ -94134,6 +94134,16 @@
     }
    ],
    "session": "st-4819-270102095920"
+  },
+  {
+   "n": 7119,
+   "task": 567,
+   "ticket": 120,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause is in the layout, not stored data. Ran tools/support-step5-tests/list_status.php (ALL 47 PASSED) and rendered its all.html in Chromium at 1280 inside the admin (.wrap 1010px, 240px side rail). The status cell (td.c-st) has normal white-space and already wraps: 99px wide, with 'Requester reply (Jason)' in the fixture, and the page scrollWidth is the same 1296 with or without that status. So the request's guess (#2445's longer status) is not the cause. The table is 1040px, wider than its 1010px box. Its columns hold floors that cannot shrink: td.c-n nowrap min-width 11.5rem (184px), td.c-bd nowrap (137px), and th white-space:nowrap with the filter control (Category 145, Assigned 142, Status 99, Date 105, Due 98). These sum to 1040 and squeeze Subject (td.c-s, 34%) to 130px. CSS is in app/admin/support-console.php lines ~117-120 (.sq-t thead th nowrap; .sq-t td.c-n nowrap min-width:11.5rem; td.c-bd nowrap). The existing list_status.mjs fit check only passes because its fixture is narrower. Fix in place: let th wrap or shrink the filter button, drop c-n min-width to fit its 'TRV-\u2026' number, put the priority badge and word on two lines in c-bd, and add a page test at 1280 (side rail) and 390 using the longest status and the longest Assigned. I did not measure live's 1398; its longer Assigned names (e.g. Data & Ingestion Quality Specialist) likely widen it further.",
+   "actions": [],
+   "session": "st-567-270102100019"
   }
  ]
 }
