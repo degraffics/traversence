@@ -117,6 +117,18 @@ Offers and news to linkers (0047, built), feeds, tag followers, groups, publishe
 deals** digest people opt into (place, categories, frequency; one card per business), **email campaigns** to customers
 who opted in (plan allowance), then texts (explicit written consent; attorney-reviewed wording) and push.
 
+**Note (Jason, 2027-01-02, ruling "A" on the listing CRM texts brief, `handoffs/founder-briefs/listing-crm-texts-attorney.md`):**
+for texts too, an attorney's review is **advised, not required**, as 0142's note and 0164 R8/R17 have it. The
+"attorney-reviewed wording" above no longer holds texts back. They go live on our own wording, built from the carriers'
+published opt-in templates (10DLC), with the safeguards of `research/2027-01-02-listing-crm-prospects.md` §3–§4 and §8:
+- an unticked box with its disclosure;
+- nothing sent before the YES;
+- STOP and HELP;
+- quiet hours (8 a.m. to 9 p.m., or a stricter state's rule);
+- the business named in every text.
+
+A later attorney's change is a new version of the wording, published the usual way (0142 §1).
+
 ## 9. Phases
 
 | Phase | What |
