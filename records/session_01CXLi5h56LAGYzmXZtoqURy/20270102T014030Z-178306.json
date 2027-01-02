@@ -1,0 +1,28 @@
+{
+ "id": "20270102T014030Z-178306",
+ "session": "session_01CXLi5h56LAGYzmXZtoqURy",
+ "at": "2027-01-02T01:40:30Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "build",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "d1334fb1594ffe8b4eae10e404bd908fabc90a7286dde81c6e362bb0b13cd836",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5h56LAGYzmXZtoqURy",
+  "--note",
+  "No-go: regression. tools/trvgo-tests/offers.php passes 83/83 on live (Sync 23:25) but 82/83 with the zip: 'a sold code's drawer: Sold first, with no Undo' fails because app/admin/tools.php now appends $staffActs (Repoint, Undo) to every url code's drawer, a sold own code included (acts must be []; the act handler would refuse it via OwnCodes::is, so the drawer offers a dead action on a sold code). Fix: no staff acts when $sold or OwnCodes::is($c). Otherwise good: sha matches; 11 files diffed vs live mirror, additions only, no drops; php -l clean, PHP 8.0-safe; migration plain UPDATEs, offsets right, safe twice, data_reason set (R34/R11); go-codes-dynamic.php 50/50 on zip, fails on live; claim-word, end-dates, own-codes, unexpire-lock pass; ledger and word-codes fail identically on live (pre-existing); refunded/paused codes stay beyond the owner, no money moved (R29); FAQ titles kept (R16); map_check Go (full mirror); release_send preflight not conclusive locally."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5h56LAGYzmXZtoqURy"
+ },
+ "msg": "Support move: decision record (session_01CXLi5h56LAGYzmXZtoqURy)"
+}
