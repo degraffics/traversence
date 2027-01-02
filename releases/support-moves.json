@@ -76684,6 +76684,22 @@
     }
    ],
    "session": "st-3906-270102035900"
+  },
+  {
+   "n": 5702,
+   "task": 3964,
+   "ticket": 39,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN. Scope: one file of code, release_send.py, plus tests. Nothing dropped (R3 drop rule not triggered); no site path, no migration, no FAQ or page change (tooling only, R5 ticket blocks a live harm: every handover with a design gate is refused). Changes: (1) tools/page-audit/release_send.py: add DESIGN_OK(ticket) = re.compile('^design/' + re.escape(str(ticket)) + r'/[^/]+\\.(png|jpg|webp)$') beside EXTRA_OK (line 78); handover_pair(files, records=(), ticket=None) (line 118) accepts n when EXTRA_OK matches, n is in records, or ticket is not None and DESIGN_OK(ticket) matches; update the refusal text (line ~137) to name design/<its id>/ images. One-level files only, so design/<id>/sub/x.png and ../ are refused. (2) Caller at line ~772 (handover problems/candidate, where ho is parsed from jb) passes ticket=ho.get('ticket') (parse json once, tolerate ValueError as now); callers at 806, 1492, 1542 only take the stem and keep ticket=None (they ignore problems). Integration map: candidate() and builder preflight share line 772, so the workflow and the builder agree; handover_problems (line 149) still checks the json ticket equals the zip release.json ticket, so the id in design/<id>/ is the verified one. Tests (tools/workflow-tests/release_send_test.py near line 34, and test_handover_records.py): design/<its id>/x.png passes with ticket given; design/<other id>/x.png refused; design/<id>/x.php refused; design/<id>/sub/x.png refused; no ticket given refuses; the existing pair/handoffs/tools-tests case still passes. Done-when met when those pass: python3 -m unittest on both files. Claims: checkout.py claim tools/page-audit/release_send.py, tools/workflow-tests/release_send_test.py, tools/workflow-tests/test_handover_records.py; start from newest origin/main; one release, Tier I, priority 3. Sources read: support-packet.json; release_send.py lines 70-82, 118-145, 765-775.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 3964,
+     "evidence": "Plan recorded: release_send.py DESIGN_OK(ticket) + handover_pair ticket param, caller line 772 passes ho ticket; tests in release_send_test.py and test_handover_records.py."
+    }
+   ],
+   "session": "st-3964-270102040001"
   }
  ]
 }
