@@ -185,8 +185,11 @@ ok(str_contains($said, 'check your email'), 'save when the link went: ' . $said)
 // CIO, Tier 4 (support move 6240): a refused save leaves no consent event and no change
 $kn = (int) $pdo->query("SELECT COUNT(*) FROM biz_sub_consent WHERE subscriber_id = {$kr['id']}")->fetchColumn();
 $ks0 = $pdo->query("SELECT email_state, mail_state, topics FROM biz_subscribers WHERE id = {$kr['id']}")->fetch(PDO::FETCH_ASSOC);
+$kc0 = fn () => (int) $pdo->query("SELECT COUNT(*) FROM biz_sub_consent WHERE subscriber_id = {$kr['id']}")->fetchColumn();
 refused(fn () => Subscribers::save($pdo, $ks, ['ways' => ['mail'], 'topics' => [], 'tz' => 'America/Phoenix']), 'a save with no topic', 'topic');
+ok($kc0() === $kn, 'a save refused for no topic writes no "Stopped email" or "Agreed to mail" (Guard, move 6239)');
 refused(fn () => Subscribers::save($pdo, $ks, ['ways' => ['mail', 'call'], 'topics' => [$T['Special Offers']], 'tz' => 'America/Phoenix']), 'a save with calls and no phone', 'phone');
+ok($kc0() === $kn, 'a save refused for no phone writes no consent event (Guard, move 6239)');
 ok((int) $pdo->query("SELECT COUNT(*) FROM biz_sub_consent WHERE subscriber_id = {$kr['id']}")->fetchColumn() === $kn
    && $pdo->query("SELECT email_state, mail_state, topics FROM biz_subscribers WHERE id = {$kr['id']}")->fetch(PDO::FETCH_ASSOC) === $ks0, 'a refused save adds no consent event and changes nothing');
 
