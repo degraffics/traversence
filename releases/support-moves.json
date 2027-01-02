@@ -99734,6 +99734,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO), by git grep over decisions/, handoffs/ and faq.md. No ruling forbids or conflicts with the change: 0184 \u00a71 (filing) says 'Sensitive details and 0066 held places are held before anything reads the request'; 0184 \u00a73 (drafts and held replies, Tier II move 22274) says a reply held by the check is never overridden by staff, only edited then sent; 0178 \u00a75 sets no keyed cards in the admin; 0142 lists government IDs as prohibited. handoffs/2530-plan.md already puts SupportQueue::privacy() as the one check (subject and request). So extending privacy() is building on what is set (R3), not inventing. No --drops needed: nothing is removed. PLAN (Tier I, Resolving): (1) app/lib/SupportQueue.php privacy(): add a Luhn card-number refusal (reuse maskCards' digit run and Luhn, l.817), a government-ID refusal (US SSN ddd-dd-dddd, passport/ID number with its keyword) and a third person's contact refusal (email/phone of someone not the requester); keep every existing rule. (2) Run the same privacy() on the reply title built in recordReply (l.~1056) and the Respond path (l.~1497) before 'A reply to your request: ' . subject is used; a refusal there returns held, never sent. (3) replyHeld (l.1436) gets wording per kind (card, ID, third person), and SupportIntake::heldKind (l.345) maps the new kinds. (4) New test tools/support-step5-tests/reply_check_test.php (the Done-when's reply-check-test): the audit's sample sentences for cards, SSN, passport, third-party email/phone, each in body and in subject, expecting refusal; plus clean sentences and a masked card ending 1111 expecting allowed or masked as today; run php tools/support-step5-tests/reply_check_test.php \"$SITE_APP\" and keep reply_step.php (57 checks) passing. (5) FAQ entry under app/ui/faq/ on what a reply refuses (R16). Tests name the files and functions above; Done-when unchanged.",
    "actions": [],
    "session": "st-5105-270102122156"
+  },
+  {
+   "n": 7574,
+   "task": 5116,
+   "ticket": 144,
+   "event": "started",
+   "call": "st-5116-270102122737",
+   "run": "53297322961",
+   "evidence": "Actions run 53297322961 started (call st-5116-270102122737)",
+   "session": "st-5116-270102122737"
   }
  ]
 }
