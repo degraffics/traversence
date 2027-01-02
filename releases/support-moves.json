@@ -72016,6 +72016,16 @@
    "run": "53233837472",
    "evidence": "Actions run 53233837472 started (call st-207-270102020853)",
    "session": "st-207-270102020853"
+  },
+  {
+   "n": 5322,
+   "task": 3810,
+   "ticket": 654,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json and the repo. Cause: batch job rel-st1715-270102020254 (ticket #2332) answered CANNOT because its sources lacked the files it needs: .github/workflows/support-task.yml (whole), tools/page-audit/support_move.py and tools/page-audit/checkout.py. Checked: the deliverables tools/page-audit/json_gate.py and .github/workflows/queue-json-gate.yml do not exist in the repo (ls: No such file), so the build is still open (plan from tasks #101/#171/#180 in releases/support-moves.json, move ~25115). The three input files all exist here (support-task.yml, support_move.py, checkout.py); the job's file list omitted them. Same cause as the earlier batch runs on site-build-rel-st1715-270101011916/-270101013504 (one-line CANNOT, ~$0.005). Fix: request the release job again with those three files named in its sources.",
+   "actions": [],
+   "session": "st-3810-270102020408"
   }
  ]
 }
