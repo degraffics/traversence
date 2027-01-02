@@ -88274,6 +88274,22 @@
    "evidence": "Plan (read only the packet, tasks 4512/4513/4514/4532, tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4510-270102075016 for task #4510 (ticket TRV-20270101-00235) was refused at send because the API balance was $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). That is a guard rail working as designed. Files changed: none. release_job.py's job() only builds the job dict (system prompt, files, max_tokens) and has no fault. Tests: none to add or run; none were named, and no code changes. Done-when (already set, kept): the build job for #4510 is sent and answered once the balance is above the floor, or #4510 is built by a session, and #4510 is re-run from its ticket. Route: (1) the API balance rises above $2.00 (a top-up is a money decision under R36 for the CFO/Tier 5, not done here), or a session takes the #4510 build (the task's own title says Releases.php exceeds the 150000-byte cap for a Batch job, so the session route is the likely one). (2) Re-run task #4510 from TRV-20270101-00235. (3) Verify: the job is sent and answered, or the session's release is live and synced.",
    "actions": [],
    "session": "st-4538-270102080122"
+  },
+  {
+   "n": 6633,
+   "task": 4539,
+   "ticket": 92,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (CIO, Tier IV review of a Tier I ticket): checked decisions/0182 (task calls; its 2026-12-04 note lets a Confirm call run live-read.yml read-only, so run ownership by call id is consistent and nothing in it is removed) and the PM's ruling on the thread (reuse the existing 'call' input, R3 in place, no drops, not new tooling under R5 because it fixes live evidence loss, #2445 run 51742996701). Read live_read_words.py: run_log/main take a bare numeric run and DELETE .../runs/<id>/logs (lines ~105-116) without reading the run's name; live-read.yml line 8 already has run-name 'Live read <read> <call>' and a 'call' input (line 47); tests dir tools/liveread-words-tests has test_live_read_words.py. PASS, no prior ruling conflicts; no removal so the zip check's --drops is not needed. PLAN: (1) tools/page-audit/live_read_words.py: add --call <id>; for a run (not --log/--open) fetch the run's display_title via gh api <REPO>/runs/<id> --jq .display_title; refuse with exit 2 and delete nothing (and read nothing) unless the title ends with ' <call>'; a missing/empty --call is refused unless --keep or --log; keep --keep/--log/--open behaviour unchanged. (2) .github/workflows/live-read.yml: reword the 'call' input description and comment: by-hand runs must pass call=<session id>; empty only for legacy. No new input. (3) tools/liveread-words-tests/test_live_read_words.py: add stubbed-gh (no network) tests: delete refused with no --call; refused and no DELETE issued when title's call differs; allowed and DELETE issued when it matches; --keep/--log still work without call. (4) README.md:58 and tools/README.md:32: document 'live_read_words.py <run id> --call <session id> [<key>]'. (5) FAQ not affected (admin tooling, no visitor change). Test to run: python3 tools/liveread-words-tests/test_live_read_words.py; also tools/pm-task/test_verifier_read_2067.py to confirm the verifier's call-matching is untouched. Callers in handoffs/*.md mention live_read_words.py without --call: update only the forward-looking docs above, leave past handoffs as records.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV Prior Ruling Check (CIO): pass. The plan extends live_read_words.py, live-read.yml wording, its tests and two README lines in place; no decision is removed or replaced; decisions/0182 and the PM ruling on this ticket cover it; not a Tier 5 matter.",
+     "cite": "decisions/0182; R3; PM ruling on this ticket"
+    }
+   ],
+   "session": "st-4539-270102080224"
   }
  ]
 }
