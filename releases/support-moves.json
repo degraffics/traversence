@@ -71824,6 +71824,16 @@
     }
    ],
    "session": "st-3613-270102020256"
+  },
+  {
+   "n": 5307,
+   "task": 3804,
+   "ticket": 653,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (release-job-cannot-2161) and the batch answer research/ai-results/site-build-rel-st2786-270102015727/rel-st2786-270102015727.md (msgbatch_01MfAjvzMpcCocjX8wHBtRVn, end_turn, 60k in/428 out, $0.0625): the release job answered CANNOT because its given files omitted app/lib/TaskCall.php and .github/workflows/pm-task.yml. Cause: the job was built without the files the change touches, and TaskCall.php is 310,232 bytes (~77k tokens) on the live mirror, so a whole-file replacement can't fit a Batch job. pm-task.yml is 33,739 bytes. Not a site fault; no live harm. Fix path: split the release (R6) into pieces that each fit, or build the TaskCall.php change as a session release with the files claimed, not as a Batch job; re-requesting the same job unchanged will CANNOT again.",
+   "actions": [],
+   "session": "st-3804-270102020147"
   }
  ]
 }
