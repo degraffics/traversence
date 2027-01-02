@@ -98678,6 +98678,16 @@
    "run": "53294886539",
    "evidence": "Actions run 53294886539 started (call st-5066-270102120526)",
    "session": "st-5066-270102120526"
+  },
+  {
+   "n": 7486,
+   "task": 5046,
+   "ticket": 761,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and tools/batch/release_job.py. Cause: job rel-st5042-270102120045 was refused by ApiBalance, working as designed (decisions/0183 \u00a74.3; Thresholds api_floor_usd, $2 default): the API balance is $1.98, at or under the $2.00 floor, so the site's AI and Batch sends wait. The retry failed the same way. release_job.py, ReleaseJob and the packet are not at fault, so there is no code fix. Resolution: a new console API balance reading above the floor (Thresholds & gates \u2192 API balance) lifts the stop at once. That is the CFO's lane (0183 \u00a74.3, money line). Then re-run task #5042 on TRV-20270102-00111. Source: handoffs/1126-flow-r3/build/app/lib/ApiBalance.php line 115 (message text), Thresholds.php line 144.",
+   "actions": [],
+   "session": "st-5046-270102120050"
   }
  ]
 }
