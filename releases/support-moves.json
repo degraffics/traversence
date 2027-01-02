@@ -90800,6 +90800,16 @@
    "evidence": "Not re-run: the task's condition (API balance above the 2.00 USD floor) isn't met. The only balance on record is the send's own error ($1.98, at or under Thresholds api_floor_usd $2.00, decisions/0183 \u00a74.3); no newer console reading above the floor appears in the packet, thread or named files. A re-run would be refused again by ApiBalance. Not a code fault (release_job.py only builds the packet). Needs the CFO lane to top up and record a new balance reading above $2.00 (money, R36; not a session's call); then re-run task #4618.",
    "actions": [],
    "session": "st-4648-270102085001"
+  },
+  {
+   "n": 6841,
+   "task": 4653,
+   "ticket": 727,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request and thread: build job rel-st4650-270102084636 (ticket TRV-20261225-00049, task #4650) was refused at send, twice, with 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. So it is the money floor working as designed, not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane (the named files were read; the error names none of them). Fix: the API balance must rise above $2.00 (a funding matter, not code); then re-run task #4650 from its ticket. Duplicate check found no same-cause open ticket; 80+ related tickets are other intake families. Tier 1/priority 3 provisional mapping left for task 4655.",
+   "actions": [],
+   "session": "st-4653-270102084638"
   }
  ]
 }
