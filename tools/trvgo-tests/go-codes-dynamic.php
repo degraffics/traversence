@@ -51,6 +51,7 @@ $sqlFile = "$root/app/migrations/2027-01-02-go-codes-dynamic.sql";
 $sqlText = is_file($sqlFile) ? (string) file_get_contents($sqlFile) : '';
 if ($sqlText === '') foreach (glob(__DIR__ . '/../../releases/handover/go-codes-dynamic*.zip') ?: [] as $zf) {   // the release check's tree keeps no app/migrations/ (layover.py): read it from the handover zip
     $za = new ZipArchive(); if ($za->open($zf) === true) { $sqlText = (string) $za->getFromName('app/migrations/2027-01-02-go-codes-dynamic.sql'); $za->close(); } if ($sqlText !== '') break; }
+if ($sqlText === '' && is_file($h = __DIR__ . '/2027-01-02-go-codes-dynamic.sql')) $sqlText = (string) file_get_contents($h);   // release-send runs on main with the zip moved aside and lays over only tools/<area>-tests/: its copy beside this test (the zip's bytes)
 $sql = preg_replace('/^--.*$/m', '', $sqlText);
 $ok($sqlText !== '', 'the migration is in the zip');
 $ok(!preg_match('/\b(DELIMITER|PROCEDURE|ALTER|DROP|DELETE|CREATE)\b/i', $sql), 'the migration is one UPDATE: no DELIMITER, procedure, ALTER or delete (R34)');
