@@ -83670,6 +83670,22 @@
    "key": "ses-4941993ad5c2",
    "context_k": 135,
    "at": "2027-01-02T06:25:42Z"
+  },
+  {
+   "n": 6259,
+   "task": 4319,
+   "ticket": 695,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request: job rel-st4308-270102062012 (ticket #2428) answered CANNOT because it could not see the live FAQ folders to choose '## Topic' wording. Checked the live mirror ($SITE_APP/ui/faq): folders 140-how-the-site-works, 170-team and 180-work-queue exist with entries but have NO topic.md (the other 15 folders do). Per app/ui/faq-source.php:27-28 a folder without a '## ' line is skipped, so these entries don't show. Topic names already in use are the folder name in sentence case (e.g. 150 = '## Pulse and notifications', 160 = '## Guides'); faq.md has no legacy sections for these three. Cause: missing topic.md in 3 folders plus a job that was not given the naming convention. Fix inputs: 140 -> '## How the site works'; 170 -> '## Team'; 180 -> '## Work queue'. (Not a code bug; data files only.)",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Re-request job #2428 with topic.md files: app/ui/faq/140-how-the-site-works/topic.md = \"## How the site works\"; app/ui/faq/170-team/topic.md = \"## Team\"; app/ui/faq/180-work-queue/topic.md = \"## Work queue\" (the folder name in sentence case, the convention of 150-pulse-and-notifications and 160-guides).",
+     "cite": "app/ui/faq-source.php:27-28; app/ui/faq/150-pulse-and-notifications/topic.md"
+    }
+   ],
+   "session": "st-4319-270102062208"
   }
  ]
 }
