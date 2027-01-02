@@ -75708,6 +75708,16 @@
    "run": "53242480918",
    "evidence": "Actions run 53242480918 started (call st-3930-270102033146)",
    "session": "st-3930-270102033146"
+  },
+  {
+   "n": 5626,
+   "task": 3923,
+   "ticket": 37,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: Tier I, so no Tier IV check or Founder OK is needed. The PM's ruling (task 3881; CLAUDE.md R38, decisions/0182 Settled 1) already authorises the build. The change adds only (R3) and removes no ADR or file, so the --drops path does not apply. Tier IV would be needed only if a ruling were being reversed, and none is.\nPLAN. 1) site app/lib/GaugeTasks.php: in add() after the insert, for ticket type work, call exportNow($id,'created'). It reuses AuditClock::dispatch('gauge-requests','move') and the 5 s debounce, and $exportFn is the test seam. The same call goes in QueueDispatch's new-ticket path from queue.py new moves. 2) tools/page-audit/queue.py, record branch near line 204: if ticket.check says 'isn't open' and the id or title is pending (it is in releases/queue-moves.json, or newer than the last build-requests.json commit), refuse with the text 'waits for the build-requests.json export (gauge-requests.yml, asked for at creation)'. Do not accept it silently, since the site applies it later. 3) .github/workflows/gauge-requests.yml stays as the hourly backstop, unchanged. 4) Tests: add an 'export r10' style case to tools/batch-tests/e2e_chain_test.php asserting GaugeTasks::add triggers the export (via $exportFn), with the hourly cron as backstop. Add tools/page-audit/test_queue_record_pending.py covering record on a just-made ticket giving the named-export message, record on a listed ticket accepted, and unknown id still refused. Run: php tools/batch-tests/e2e_chain_test.php \"$SITE_APP\"; python3 tools/page-audit/test_queue_record_pending.py; existing test_queue_new_goal.py and test_verifier_closed_2067 must still pass. Files named: GaugeTasks.php, QueueDispatch.php, queue.py, ticket.py (read only), e2e_chain_test.php, the new test. Nothing was run; this is a plan.",
+   "actions": [],
+   "session": "st-3923-270102032743"
   }
  ]
 }
