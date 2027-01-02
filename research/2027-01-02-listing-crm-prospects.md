@@ -1,7 +1,7 @@
 # Listing CRM: subscribers from a GO Code signup (2027-01-02)
 
-**Status:** Proposal, settled in conversation with Jason on 2027-01-02. Nothing is built or changed on the site.
-It carries one **Suggest a change to decisions/0141** (§6 below) for the ADR manager and the tier that decides it.
+**Status:** Settled with Jason on 2027-01-02. Nothing is built or changed on the site yet. The change to
+decisions/0141 §2.6 (§6 below) was **approved by Jason** ("yes this works") and is now in 0141.
 
 **Why (R5):** revenue goal. It makes paid plans worth buying: sending email starts at Core and texts at Strategic, and
 a Free listing that builds a list through this has a reason to upgrade. It spends nothing beyond a paying plan's
@@ -113,9 +113,9 @@ Each message is tagged with **one topic**, and only subscribers who ticked both 
 - **Linkers stay as 0141 has them:** a live view, no export. A subscriber's export never includes anything learned
   from linking.
 
-## 6. Suggest a change to decisions/0141 §2.6
+## 6. The change to decisions/0141 §2.6 (approved by Jason, 2027-01-02; applied)
 
-Add a third kind after *prospect* and *customer*:
+A third kind after *prospect* and *customer*:
 
 > - A **subscriber** signed up on the business's own signup page (a GO Code, QR or link) to hear from it by the
 >   ways they ticked (email, text, phone call, mail) on the topics they ticked. Nothing is sent by email or text
@@ -136,10 +136,21 @@ wording and 10DLC registration are in place.
 | Email sent through Traversence | **Core and up**: 500 a month, top-ups | 0136, 0137 |
 | Texts sent through Traversence | **Strategic and up**: 500 a month; a text top-up on Core | Per-text cost and 10DLC registration fees, covered by the plan or charged before the first text (R36) |
 
-Confirmation emails and texts are part of signing up, not the business's campaign. They're counted against the
-business's allowance, though, so a Free listing's sign-ups (which have no allowance) cost us only their confirmation
-emails, at about $0.10 per 1,000. **A point for the CFO:** either cap Free confirmations (for example, 200 a month),
-or count them as the site's own system mail, which is free under R36.
+**Confirmation emails: already set, free and not capped (Jason, 2027-01-02: "if it costs us nothing to send emails
+then we should be generous, but I also think there has been previous decision").** The ADR check found two rulings:
+- R36's full text (`handoffs/builder-playbook.md` §R36, Jason, 2026-11-09): "System emails the site sends itself
+  (links, notices, work orders) cost nothing and aren't limited by this."
+- 0137 (Allowance): the allowance counts invitations, campaigns and newsletters; "order confirmations and tickets
+  don't count, and neither does anything Traversence sends."
+
+A signup's confirmation link is a link the site sends on the person's own request, so it is system mail. It's free on
+every plan, not counted against the business's allowance and not capped. It goes through the per-person SES account,
+not the bulk one (0137), so a bad signup list can't pause a business's campaigns or anyone's receipts. What protects
+it is the bot limits in §3.6, not a cap.
+
+**Confirmation texts cost money**, so they follow R36: they count against the business's text allowance. On a plan
+without texts, the Text box still collects numbers and their consent. The YES text goes out when the business turns
+texts on, and nothing is texted to a number before its YES.
 
 ## 8. Laws to check with the attorney before launch
 
