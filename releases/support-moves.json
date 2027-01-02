@@ -73419,6 +73419,28 @@
     }
    ],
    "session": "st-3620-270102023311"
+  },
+  {
+   "n": 5434,
+   "task": 3854,
+   "ticket": 655,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Fix type: nothing in the code needs changing; the job's input was incomplete (task 3847). Plan: no file changes. Re-request the Batch release job for ticket #2380 with these named files: app/lib/GaugeTasks.php ($made), app/lib/SupportRun.php, app/lib/SupportQueue.php (waiting logic), tools/support-step5-tests/session_door.php, plus the live copies it already had. Test that proves it: php tools/support-step5-tests/session_door.php \"$SITE_APP\" must still show 124/124 PASS; the job either builds a release or names a defect in a file. No tests run by me: the task named none.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request the Batch release job for ticket #2380 with GaugeTasks.php, SupportRun.php, SupportQueue.php and tools/support-step5-tests/session_door.php named in its files; record the job id and whether it builds a release or names a defect in a file",
+     "action": "plan",
+     "agent": "Operations & Reconciliation Manager"
+    },
+    {
+     "type": "task_done",
+     "task_id": 3854,
+     "evidence": "Plan set: no code change; re-request the job with the three missing files and the session_door.php test named."
+    }
+   ],
+   "session": "st-3854-270102023345"
   }
  ]
 }
