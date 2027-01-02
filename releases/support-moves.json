@@ -87854,6 +87854,22 @@
    "evidence": "Cause read from the request: task #4516's build job was refused by the money guard, not by a defect in tools/batch/release_job.py (read: it only builds the job dict, no send logic). The error: API balance $1.98 is at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3; ApiBalance.php: at the floor the site's AI and Batch sends wait until a new console reading above it, which lifts the stop at once). The automatic re-send failed for the same reason. So no code fix: this resolves by a new API balance reading above $2 in Thresholds & gates \u2192 API balance (a CFO-lane/Tier 5 money call under R36, not an agent's), then re-running task #4516 from TRV-20261225-00037. Sources: support-packet.json request and thread; decisions/0183 \u00a74.3; ApiBalance.php comments.",
    "actions": [],
    "session": "st-4519-270102075256"
+  },
+  {
+   "n": 6600,
+   "task": 4517,
+   "ticket": 89,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #4516 (build job) was not sent twice because the API balance is 1.98 USD, under its 2.00 USD floor (api_floor_usd, decisions/0183 s4.3). A third run fails the same way. Machinery ticket TRV-20270102-00067 is already open. The fix is a balance top-up, a money decision above the Project Manager, so the ticket escalates.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4516 cannot run: the API balance (1.98 USD) is under its 2.00 USD floor (decisions/0183 s4.3). Retrying does not help; it needs a balance top-up, a money decision above the Project Manager."
+    }
+   ],
+   "session": "st-4517-270102075254"
   }
  ]
 }
