@@ -68870,6 +68870,18 @@
    "run": "53221694143",
    "evidence": "Actions run 53221694143 started (call st-3751-270102001631)",
    "session": "st-3751-270102001631"
+  },
+  {
+   "n": 5077,
+   "event": "record",
+   "kind": "result",
+   "note": "Not sent, 2 reasons. The first: the integration map doesn't match the release.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. The integration map doesn't match the release (map/item)\nNext, the builder: run the command below and correct each item listed, in the map or in the zip.\nMap: handoffs/644-sm-queue-six-b-map.json\nItem: new app/lib/SupportRun.php:placesHeld\n\n2. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/SupportQueue.php, line 275\n- app/lib/SupportQueue.php, line 294\n- app/lib/SupportRun.php, line 939\n- app/lib/SupportRun.php, line 952\nThe log line may stay.\n\nWhen all are done: the builder merges main into PR #3186's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3186's branch, with main merged in:\npython3 tools/page-audit/map_check.py handoffs/644-sm-queue-six-b-map.json --mirror \"<mirror folder>\" --zip releases/handover/sm-queue-six-b-644.zip\n\nRelease: sm-queue-six-b-644.zip, PR #3186\nrelease-send 5edb8ae694e5 17fb4ebc96",
+   "role": "release-send",
+   "session": "release-send (workflow)",
+   "links": [],
+   "evidence": "Not sent, 2 reasons. The first: the integration map doesn't match the release.\nNext, the builder: reasons 1 and 2, in one push.\nTime allowed: 15 minutes (Critical), 30 minutes (Urgent), 2 hours (Due), 8 hours (Routine).\n\n1. The integration map doesn't match the release (map/item)\nNext, the builder: run the command below and correct each item listed, in the map or in the zip.\nMap: handoffs/644-sm-queue-six-b-map.json\nItem: new app/lib/SupportRun.php:placesHeld\n\n2. A failure would only be logged, and no ticket would open (failure-no-ticket)\nNext, the builder: make the code open a ticket at each line listed, with SupportIntake::receive('system', \u2026).\n- app/lib/SupportQueue.php, line 275\n- app/lib/SupportQueue.php, line 294\n- app/lib/SupportRun.php, line 939\n- app/lib/SupportRun.php, line 952\nThe log line may stay.\n\nWhen all are done: the builder merges main into PR #3186's branch and pushes, with the new zip if it changed.\nA changed zip needs new Build records, and a new Tier 4 record where one is required. If it is unchanged, its Build and Tier 4 records still count.\n\nThe full text is private. To read it, a session with the mirror runs this on PR #3186's branch, with main merged in:\npython3 tools/page-audit/map_check.py handoffs/644-sm-queue-six-b-map.json --mirror \"<mirror folder>\" --zip releases/handover/sm-queue-six-b-644.zip\n\nRelease: sm-queue-six-b-644.zip, PR #3186\nrelease-send 5edb8ae694e5 17fb4ebc96",
+   "ticket": 644,
+   "at": "2027-01-02T00:17:42Z"
   }
  ]
 }
