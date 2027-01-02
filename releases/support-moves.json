@@ -70669,6 +70669,16 @@
    "verdict": "go",
    "sha": "ff67eeb836831b6a78d6e8915a94afcfd5c4390ec47b937aa39f83a237e567e6",
    "at": "2027-01-02T01:43:19Z"
+  },
+  {
+   "n": 5215,
+   "task": 3449,
+   "ticket": 635,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and releases/support-moves.json. Cause: move 4516 (task #2677, session st-2677-270101193516) was a normal 'done' result (cause read for the failed release job rel-st2664, already fixed on main in 3385e26db). Its typed task_done action was refused because the ticket it targeted had been closed as a duplicate meanwhile (thread of move 4517 notes it could close once the remaining diagnose tasks confirmed). The refusal is the closed-ticket guard working as designed; the result's evidence is kept on the thread, and nothing is left to apply. No code or data fault, so no fix and no re-record is needed. Not a new cause: related alerts TRV-20261225-00137 etc. are the same kind.",
+   "actions": [],
+   "session": "st-3449-270102013944"
   }
  ]
 }
