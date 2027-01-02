@@ -82792,6 +82792,22 @@
    "evidence": "Plan: no new build. The cause (task 383) was fixed in #2423 (PR #2910, merge 5c49d5f7d, handoffs/2423-handoff.md): e2e_chain_test.php read the decisions list from GitHub via DocsRepo, so online and offline runs gave different new-check counts (19 vs 22). Files: tools/ e2e_chain_test.php and chain_compare() in donewhen.py. Test: tools/batch-tests/chain_repeat_test.py runs one broken zip 3 times and compares. I re-ran it here: 172 checks, 29 failed, 0 skipped on each run; PASS run 2 and run 3 give run 1's answer check by check, PASS nothing outside was asked, PASS the zip's own break is named. Scope unchanged, Done-when unchanged and met. No claims needed (no files left to change). Next: Verifying by Release & QA, apart from the builder. Risk left to other tickets: chain runs must not run side by side on lv_main.",
    "actions": [],
    "session": "st-4280-270102055858"
+  },
+  {
+   "n": 6187,
+   "task": 4284,
+   "ticket": 67,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (steps 2-7). SCOPE: the funnel is the existing counts-only state>county>town funnel: site/app/lib/SearchDemand.php funnel() (line 125), shown at site/website/admin/search-demand.php, fed by site/website/api/count.php and api/search.php; placement per decisions/0170 (W15 Funnel). Nations/landmarks guard: decisions/0164 R7/\u00a70.6/R17 (0133 superseded by 0164; 0066 history); reads via Landmarks::visibleSql(). No removals (R3). DONE-WHEN (unchanged, from ticket #2424): counts only never who; one clear next action per step at 390px; nations check first. CHANGES: (1) SearchDemand::funnel() stays counts-only: add an assertion test that no row carries user/session/ip fields; (2) search-demand.php: one primary next action per level (the queue-to-crawler button) with no sideways scroll at 390 (tv-bleed cards, R17); (3) add an FAQ file under app/ui/faq/ (R16). TESTS: new tools/search-tests/funnel-counts-only.php (run: php ... \"$SITE_APP\") and funnel-390.cjs (Playwright 390px, scrollWidth<=clientWidth, one primary button per step); existing tools/search-tests/* must still PASS. INTEGRATION MAP: api/count.php and api/search.php write counts; SearchDemand reads; admin page displays; no new tables, no migration. CLAIMS: checkout.py claims for those three files, one release, ticket 67 named in release.json; Tier 1, so publishes after BEFORE check on staging and AFTER audit on live. Caveat: the request text is a fragment (Needs:), so the plan is limited to what the Done-when names; not run yet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan recorded: scope limited to the existing counts-only search funnel (SearchDemand::funnel and the admin Search demand page); tests funnel-counts-only.php and funnel-390.cjs; nations guard is decisions/0164 R7.",
+     "cite": "decisions/0164 R7; decisions/0170; Done-when from ticket #2424"
+    }
+   ],
+   "session": "st-4284-270102060314"
   }
  ]
 }
