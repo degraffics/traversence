@@ -1,0 +1,28 @@
+{
+ "id": "20270102T013650Z-a77013",
+ "session": "session_01CXLi5hjinUT9YJqRqLankc",
+ "at": "2027-01-02T01:36:50Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "planning",
+  "--verdict",
+  "go",
+  "--sha",
+  "d1334fb1594ffe8b4eae10e404bd908fabc90a7286dde81c6e362bb0b13cd836",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5hjinUT9YJqRqLankc",
+  "--note",
+  "Planning Go. Zip sha verified; built on Sync 3146ab7 (live mirror HEAD, 23:25 UTC). Point by point vs Jason's moves 5129/5133 and 0094's note (PR #3187): all non-Wi-Fi dynamic (issueGo, forPage, member create all dynamic=1; migration sets every row; Wi-Fi has no row, QrIssue::DIRECT); staff Repoint/Undo for page and link codes (ShortCodes::staffRepoint/staffUndo, history of 20), GO Codes by order Fix as now; owner edits only while the paid gate is open (QrIssue::gateOpen: QR plan or business Core+; never guest, revoked or paused), locked otherwise with lockedWhy; migration UPDATE only, safe twice (dynamic=0 and payload IS NULL guards; SUBSTRING offsets 22/24/26 checked), data_reason in release.json; record resolution: resolve opens recordPath from payload rec/id or the stored target, so 596fw5 follows listing 8807; FAQ 0020/0060/0080/0137 reworded, line-1 titles (anchors) unchanged. No drops: every removed line in the 11 files is replaced in place (diffed against the live mirror); php -l clean. Non-blocking: owner Undo rides sessionStorage (same tab after Save only); 0094 note PR #3187 still unmerged; CFO Terms/invoice wording and commercial.md 1.2 are the handoff's stated follow-ups."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hjinUT9YJqRqLankc"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hjinUT9YJqRqLankc)"
+}
