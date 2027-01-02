@@ -94024,6 +94024,22 @@
    "run": "53281871713",
    "evidence": "Actions run 53281871713 started (call st-4775-270102100132)",
    "session": "st-4775-270102100132"
+  },
+  {
+   "n": 7110,
+   "task": 4818,
+   "ticket": 118,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Scope: no code change. Read .github/workflows/release-send.yml: its on: block has only push (main; queue-moves.json, support-moves.json), workflow_dispatch and the 15-minute schedule. The pull_request_target trigger that ended in startup_failure is gone (header, #2522: 37 of 37 runs, no job). .github/workflows/release-send-kick.yml (pull_request on claude/ PRs touching releases/handover/**) dispatches release-send on main, so a handover PR opened or updated still starts a run. Done-when's second branch (trigger removed, reason recorded in the file header) is met. Files changed: none. Integration map: release-send-kick.yml -> workflow_dispatch -> release-send.yml (pick/send/land); release_send.py scans every open handover PR. Claims: none needed, no file written; no release zip. Tests/proof: Verifying reads the last ten release-send.yml runs (gh run list --workflow release-send.yml --limit 10) and confirms none ends in startup_failure, and that a handover PR event produces a kick run that dispatches a completing release-send run. Done-when unchanged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan: no file changes; the fix (#2522) is already in main. Verifying checks the next ten release-send.yml runs for startup_failure and that a handover PR event starts release-send-kick.yml then a completing release-send run.",
+     "cite": ".github/workflows/release-send.yml header; release-send-kick.yml"
+    }
+   ],
+   "session": "st-4818-270102095744"
   }
  ]
 }
