@@ -100206,6 +100206,18 @@
    "evidence": "Cause (read site/website/js/admin-search.js, identical to traverse-3way-sync/sync-storage/js/admin-search.js; no data/DB involved, it is client code). Line 96: bar.addEventListener('focusin', ...) opens the modal search panel (open(v)) whenever the header search input gets focus, after blanking and blurring it. So Tab from the previous control lands on the search input, which at once blurs it and opens a role=dialog aria-modal panel appended at the end of <body> with no focus trap and no return of focus on close(). Focus moves into the panel (input, Admin/Site, x, results) and then leaves the document; it never returns to the page content after the search. Esc/close() also leaves focus on body, so the next Tab restarts from the top and reaches the search again: a keyboard loop. Fix: open on click, Enter/Space or Ctrl+K (not on focusin); keep the input focusable so Tab passes on; trap Tab inside the panel while open; on close restore focus to the search input. The test tools/*/admin-search-focus-test does not exist in the repo (find/git grep found none), so it must be written as part of the fix (Tab from search at 1280 reaches first page-content focusable).",
    "actions": [],
    "session": "st-652-270102123137"
+  },
+  {
+   "n": 7613,
+   "task": 5125,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "No new reading entered. A reading is the balance shown in the Anthropic console (Thresholds & gates, API balance). This session can't see the console or the live site, and a made-up figure would be false. The last known balance is $1.98, at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3), and ApiBalance.php holds AI and Batch sends until a reading above the floor is entered. No reason exists for 'none is due': the guard is active and rel-st5098 was refused twice because of it. R36 (no income, no expense) means I won't assume a top-up. Adding credit is a spend, so it needs a Founder (Tier 5) ruling. Task #5126 (the re-send) must wait for a reading above $2.00.",
+   "actions": [],
+   "session": "st-5125-270102123235",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): the API balance is $1.98, under the $2.00 floor, and AI and Batch sends are paused. Does Jason approve an API credit top-up (amount), or a lower floor? Once credit is added, someone with console access must enter the new reading so rel-st5098 can be re-sent."
   }
  ]
 }
