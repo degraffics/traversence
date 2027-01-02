@@ -85403,6 +85403,16 @@
    "run": "53263483288",
    "evidence": "Actions run 53263483288 started (call st-4413-270102070050)",
    "session": "st-4413-270102070050"
+  },
+  {
+   "n": 6394,
+   "task": 4384,
+   "ticket": 702,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and packet. Cause: batch job rel-st4364-270102064554 (work ticket #2432) answered CANNOT, not a site fault. Its fix is in SupportRun::watchdog() (site/app/lib/SupportRun.php line 1589; file is 3736 lines), which was not supplied because the job was at its size limit. The Escalated SELECT and its loop are in watchdog() (about lines 1589-1640), and it calls helpers such as SupportQueue::questionOpen, briefSent, answerOf, afterAnswered and answerer. Nothing is broken live. Fix: re-request the job with only a slice of SupportRun.php (watchdog() plus those helper signatures), not the whole file. Checked by reading packet and source; no test run.",
+   "actions": [],
+   "session": "st-4384-270102064907"
   }
  ]
 }
