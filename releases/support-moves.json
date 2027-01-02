@@ -96755,6 +96755,22 @@
    "evidence": "Ran python3 tools/page-audit/playbook_check.py: it ends 'Go ; 48 tools to build' and prints exactly 48 'GAP (tool to build)' lines, so the request's count is right. The 48 are 11 playbook-step tools and 37 rule lines. The 11 steps: issue.d2, issue.r0, issue.r1, issue.r3, issue.v1, request.r3, correction.d2, correction.r1, billing.r2, alert.r1, alert.r3. The 37 rule lines: AOS-9A, D0066, D0164, D0184-7, and R0-R38 except R3, R7, R10, R14 and R17, which have no GAP line. Cause: playbook_check.py lists these as tools the playbooks name but the repo has none yet. Several are one tool reused across steps: issue.r1, issue.r3, correction.r1, billing.r2 and alert.r1 are the same data-correction action with backup and Undo; issue.d2 and correction.d2 are the same read-only diagnosis family; request.r3 and alert.r3 are the same integration-map tests. So planning can build about 6 distinct tools for the 11 step lines, and the 37 rule lines are separate checks. I did not run playbook-tests; this step only reads the data. Ticket fields confirmed: done_when unchanged; tier I and area config/control stand. Planning follows the Tier I ruling of 2027-01-02: one child ticket per GAP line, each naming its R5 basis, ordered by playbook steps unblocked.",
    "actions": [],
    "session": "st-607-270102110530"
+  },
+  {
+   "n": 7329,
+   "task": 4951,
+   "ticket": 131,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV, CIO). Read: decisions/0184 \u00a71 notes of 2026-12-25 (#2487: mockup v5 approved, move 22411; PM approval 22429; ADR manager 22381; list = statuses, folds, visibility, Create ticket), design/mockups/2487/README.md (v5, 87 states), result.json (passed 'All pass', 87 states, 174 pages), build-notes.md, releases/queue-moves.json. Findings: (1) The corrected mockup of both pages at 1280 and 390 already exists and is approved (v5); every named role's review is in records.json. A new mockup would replace a standing ruling (R3) and is not needed: take v5. (2) The faults are folded in (brief.md F1..; build-notes.md where build differs from the drawing). (3) The build is already split into releases, each its own ticket (#2525 who can see it = release 1; #2530 = release 6; #2563 3c; #2569; #2587; #2590), gated by the ADR manager citing v5. Nothing here conflicts with a prior ruling; one later PM ruling (23160) replaces v5's list-escalated-ceo view, to be kept. Remaining for Planning: confirm the Done-when against those records, map each fault to its release ticket, and list any fault with no release. No removal or drop is planned, so no --drops. Open ADR check (0184, 0016, 0074, faq) is answered: 0184 sets it. Not run: live-read, tests (no code changes in this step).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CIO): #2487 mockup v5 (approved 22411, PM 22429, ADR manager 22381) is the standing design for the support list and ticket page at 1280 and 390; Planning takes it as is and does not redraw it. The PM ruling 23160 (no CEO page view) stands. What remains is mapping each fault to its release ticket and confirming none is left without one.",
+     "cite": "decisions/0184-the-support-queue.md \u00a71 note 2026-12-25 (#2487); design/mockups/2487/result.json; releases/queue-moves.json 23160"
+    }
+   ],
+   "session": "st-4951-270102110427"
   }
  ]
 }
