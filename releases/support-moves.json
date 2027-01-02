@@ -86847,6 +86847,18 @@
    "evidence": "Read support-packet.json, decisions/0184 and faq.md. Cause in the data: 134 of faq.md's questions start with the same words \"I'm on the Traversence team.\", and the ADR check's anchors are cut at about 60 characters, so the check matches on that shared prefix and lists near-identical candidates. That is why the site can't tell which entry sets the answer. Of the three entries the check cited, two exist: faq.md:513 (how the Project Manager decides what happens to each ticket) and faq.md:535 (what the ADR check is). The third, \"How do we know the Project Manager moves tickets on its own?\", is not in faq.md: grep for 'moves tickets on its own' and 'move on their own' finds nothing matching that question. So the Project Manager's ruling (task 4420) that such an entry exists is unverified, and the Diagnostic's citation of it is stale. The ticket's fields (category Issue, area config/control, tier 1) were confirmed by task 465 and remain provisional. The repeated duplicate check also lists different ticket sets on runs 1-2 and runs 3-4 (00001/2/3/7/8 vs 00028/32/44/50/53), which shows it matches on the same prefix. Fix direction, not built (R5, no new tooling unless it blocks a gate): match the ADR check on the whole question text and not the shared prefix, and either add the missing FAQ entry or stop citing it. No test run: no code changed.",
    "actions": [],
    "session": "st-464-270102072419"
+  },
+  {
+   "n": 6513,
+   "task": 4477,
+   "ticket": 705,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet (no rulings on the ticket, so no approval of spend), tasks 4427/4431/4453/4469 and tools/batch/release_job.py. Cause confirmed: rel-st4424-270102070715 was refused by the ApiBalance guard (1.98 USD at or under api_floor_usd 2.00, decisions/0183 s4.3); release_job.py has no balance logic. I cannot top up the Anthropic API credit: it is real money paid outside this repo, a session has no console or payment access, and R36 bars any spend unless revenue covers it. Recording a reading above 2.00 without a real top-up would be a false reading and would bypass the guard, so I did not. Nothing changed; the balance is unverified.",
+   "actions": [],
+   "session": "st-4477-270102072451",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): may the API credit be topped up above 2.00 USD (Thresholds api_floor_usd) so the Batch send for TRV-20270102-00054 task #4424 can go, with a person then entering the new API-balance reading under Thresholds & gates -> API balance? Amount and funding source are a Tier 5 call under R36 and 0183 s4."
   }
  ]
 }
