@@ -84861,6 +84861,21 @@
     }
    ],
    "session": "st-4373-270102064720"
+  },
+  {
+   "n": 6357,
+   "task": 4374,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (ticket request, thread, tools/batch/release_job.py). Cause: job rel-st4367-270102064719 for TRV-20261225-00025 task #4367 was refused at send, not by a code defect: the API balance is 1.94 USD, at or under its floor of 2.00 USD (Thresholds api_floor_usd; decisions/0183 \u00a74.3), so the site's AI and Batch sends wait. The automatic re-send failed for the same reason. release_job.py only builds the job and has no balance logic, so the packet and ReleaseJob need no fix. Resolving needs the API balance raised above 2.00 USD (money, Tier 5 under R36/0180, not a session's call); then re-run task #4367 from TRV-20261225-00025. The same floor may block the Related tickets.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the job was not sent because the API balance (1.94 USD) is at or under the 2.00 USD floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). It is not a defect in release_job.py or the job packet. Next: the balance needs topping up (a Tier 5 money matter, routed through the CEO), then re-run task #4367 from TRV-20261225-00025."
+    }
+   ],
+   "session": "st-4374-270102064722"
   }
  ]
 }
