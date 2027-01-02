@@ -91577,6 +91577,16 @@
     }
    ],
    "session": "st-4694-270102090536"
+  },
+  {
+   "n": 6908,
+   "task": 4692,
+   "ticket": 728,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no files change and no tests are needed. Tasks 4666, 4667 and 4683 agree on the cause. Job rel-st4663-270102085401 was refused by the send gate because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). release_job.py job() only builds the payload dict and has no balance logic, so its packet is sound. Scope: a credit top-up (task 4690, CFO, a money matter; R36 forbids an agent spending) and a re-run of task #4663 on TRV-20261225-00050 (task 4691). Done-when, already set on the ticket: the API balance is above the $2.00 floor and task #4663 has re-run with its build job sent. Verify by reading the balance and seeing #4663's job accepted for send. Nothing was run; this is a plan step.",
+   "actions": [],
+   "session": "st-4692-270102090510"
   }
  ]
 }
