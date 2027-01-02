@@ -98381,6 +98381,35 @@
    "evidence": "Prior Ruling Check (Tier IV): no decision sets hasMarker matching; 0184 sets the queue, not this (ruling of #4962 stands). The fix replaces a matcher in place, drops nothing (R3), so no Jason OK is needed; Tier I stands, ticks R5 (a requester's reminder skipped silently). Read SupportQueue.php: hasMarker (:1700) uses evidence LIKE '%\"clock\":\"reminder\"%' on any line; only remind() (:1718, :1724, :1733) writes that marker, always kind 'action' with evidence exactly '{\"clock\":\"reminder\"}'; the only caller is :1610; the other clock marker (stopped_start, :1693) is written by 'the clock' and is not read through hasMarker elsewhere. PLAN. File app/lib/SupportQueue.php (live mirror sync-app/lib/SupportQueue.php), function hasMarker: change the query to SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND kind = 'action' AND evidence = ? with the parameter json_encode(['clock'=>$what]) = '{\"clock\":\"reminder\"}' (exact match; no agent test, since $who varies). No change to remind(), line() or the caller at :1610. New test tools/support-tests/reminder-marker-test.php (run: php tools/support-tests/reminder-marker-test.php \"$SITE_APP\"; test DB) with cases: (1) a finished-task or reply line whose evidence merely contains {\"clock\":\"reminder\"} (e.g. 'proof {\"clock\":\"reminder\"} more') does not count, so the sweep still sends the reminder; (2) a kind 'note' line with the exact evidence does not count; (3) remind()'s own three lines (no account, undelivered reply, sent) each count and the reminder is not sent twice; (4) stopped_start marker still counts for its own name. Also run the existing tools/support-tests and tools/support-step5-tests for no regression. Add a FAQ check: none needed (no visitor-facing change). Done-when: reminder-marker-test passes: only the reminder's own record counts as the reminder sent.",
    "actions": [],
    "session": "st-5037-270102115248"
+  },
+  {
+   "n": 7463,
+   "task": 5038,
+   "ticket": 759,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing to change in code, data or settings. Checked tasks 5026-5028 and tools/batch/release_job.py (it only builds the job record, with no balance logic). The job rel-st5023-270102114910 was refused by the send guard: API balance $1.98 is at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3), and the resend failed for the same reason. No files or tests change. The fix is a new console balance reading above $2.00 (CFO lane; any top-up is a money action under R36 and 0183, not approved here). After that, re-run task #5023 on TRV-20261225-00084. Not verified live: I did not read the balance.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above the $2.00 floor and task #5023 on TRV-20261225-00084 has been re-run and its build job sent without the balance refusal.",
+     "cite": "decisions/0183 \u00a74.3; task 5026 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Record a new API balance reading above the $2.00 floor (or decide a top-up within the money line)",
+     "action": "decide",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #5023 on TRV-20261225-00084 once the balance is above the floor",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-5038-270102115455"
   }
  ]
 }
