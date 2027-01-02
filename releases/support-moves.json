@@ -89253,6 +89253,23 @@
     }
    ],
    "session": "st-4584-270102081940"
+  },
+  {
+   "n": 6713,
+   "task": 4581,
+   "ticket": 719,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no files, functions or tests change. Read the request, results 4556-4568, tools/batch/release_job.py and decisions/0184. release_job.py only builds the job dict (id, ticket, model, files, system prompt) and has no balance logic. The send was refused by the API-balance guard: balance $1.98, at or under api_floor_usd $2.00 (0183 \u00a74.3); the code re-send hit the same guard. The floor is a deliberate money guard (R36), so it stays. Scope: the API balance rises above $2.00 (CFO money matter, 0183 \u00a74), then task #4554 on TRV-20261225-00039 is re-run and the job is sent again. Proof: the re-sent job is accepted and #4554 is Done.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the $2.00 floor (api_floor_usd), the build job for TRV-20261225-00039 task #4554 is sent and accepted by the Batch lane, and task #4554 is Done. No code, data or setting changed.",
+     "cite": "decisions/0183 \u00a74.3; tasks 4557, 4558, 4568"
+    }
+   ],
+   "session": "st-4581-270102081816"
   }
  ]
 }
