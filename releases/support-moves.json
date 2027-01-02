@@ -81404,6 +81404,16 @@
     }
    ],
    "session": "st-4168-270102053731"
+  },
+  {
+   "n": 6075,
+   "task": 4207,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st2793-270102053302/rel-st2793-270102053302.md and cost.json (batch msgbatch_01BjzXUycGujJYscv1Q3kdxX, 41010 input tokens, $0.0419). Cause: the Batch job for release 6 (ticket #2793's build) answered CANNOT by design: the job was at its size limit, so it was given only support-console.php and website/api/support.php, but the change also needs app/lib/SupportIntake.php, app/lib/SupportQueue.php, both copies of support-intake-map.json (app/data and releases/), upload-targets.php and the ticket-page console (staff intake source, one-time-key dedupe, restricted-from-first-save rule live there). No bad output was produced; the job refused safely. Fix: re-request release 6 with those files named in its files list (split the release if it exceeds the size limit).",
+   "actions": [],
+   "session": "st-4207-270102053721"
   }
  ]
 }
