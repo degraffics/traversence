@@ -89856,6 +89856,16 @@
    "evidence": "Read the packet (thread, rulings: none, results #4379/#4380/#4381/#4600) and tools/batch/release_job.py. Cause confirmed: the build job was refused because the API balance was $1.94, at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3); release_job.py has no balance logic. I cannot raise it: a top-up is new spend (R36, $0 spend and Tier 5 hold, R19) and I have no console access or new reading here, so I did not check the live balance. No ruling authorizes a top-up. Task #4376 was not re-run because it would be refused the same way. Needed: a top-up or a new console balance reading above $2.00 by the Founder lane (Tier 5), then re-run task #4376 on TRV-20261225-00024.",
    "actions": [],
    "session": "st-4615-270102083116"
+  },
+  {
+   "n": 6764,
+   "task": 4621,
+   "ticket": 724,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the two named files (tools/batch/release_job.py, decisions/0184). Cause: the build job rel-st4618-270102083315 was refused at send by the API-balance guard, not by a defect in the job packet or release_job.py. The error reads: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. release_job.py only builds the job dict (id, ticket, model, system, prompt, files) and makes no send or balance check, so nothing in it needs a fix. The automatic re-send failed for the same reason, because the balance was unchanged. Next: the API balance has to rise above the $2.00 floor (a funding matter under the money line, R36/0183 \u00a74), then task #4618 on TRV-20261225-00043 is re-run from its ticket. No code change is needed.",
+   "actions": [],
+   "session": "st-4621-270102083318"
   }
  ]
 }
