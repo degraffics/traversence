@@ -75669,6 +75669,35 @@
    "run": "53242322142",
    "evidence": "Actions run 53242322142 started (call st-3928-270102033019)",
    "session": "st-3928-270102033019"
+  },
+  {
+   "n": 5624,
+   "task": 3922,
+   "ticket": 657,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no site code changes; this ticket is a process switch under decisions/0182 \u00a71, \u00a76, build-order 7, kept in Tier 4 by task 3914). Scope: (1) Finish the three in-flight items through the queue's own gates: A3 #644 (PR #3189), GO Codes #649 (PR #3188), Release B (#975, verified 5330); each verified live and byte-checked. Files: releases/inbox/ zips via tools/page-audit/send.py; tests: the release's own tools/*-tests and the site's ReleaseWatch byte-check. (2) The switch: the session manager stops its hourly send_later checks and relays, hands its state to this ticket (handoffs/session-manager.md gets a closing 'handed to TRV-20270102-00009' note, no successor), then archives. Queue-owned starts remain: .github/workflows/support-task.yml, pm-task.yml, pm-run*.yml (agent jobs) and the queue's build job with fresh gates; standing pollers heartbeat.yml (7,27,47 * * * *), queue-ping.yml (*/10) and live-read/support-live-read are machinery, not sessions, and are left untouched (R0, only machinery bypasses the site); nothing here removes them. Tests proving the queue alone starts work: tools/queue-dispatch-tests (dispatch.php, lanes.php, stall-route.php, silence.php) and tools/queue-tests, run as php tools/<x>-tests/<t>.php \"$SITE_APP\". (3) Monitor: from the switch time, two one-shot scheduled fresh sessions at +24 h and +48 h each read the site's records only (Resolved/hour, net change in open tickets, session cost per resolved ticket) vs baseline (~5 Resolved, ~100 dup-closed, 4,422 moves per 48 h to 03:15 UTC Jan 2) and email Jason via the site's own email (R19, R4 silent). Lean rules from the Founder's 03:2x direction apply. Done-when unchanged. I did not run tests in this planning step; they run in the verify task.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Verify A3 #644 (PR #3189), GO Codes #649 (PR #3188) and Release B live and byte-checked; record on ticket",
+     "action": "verify",
+     "agent": "Release & QA Engineering Lead"
+    },
+    {
+     "type": "task_add",
+     "task": "Switch: session manager hands state to this ticket (handoffs/session-manager.md closing note), stops hourly checks/relays, archives; run tools/queue-dispatch-tests and queue-tests",
+     "action": "build",
+     "agent": "Chief Technology Officer"
+    },
+    {
+     "type": "task_add",
+     "task": "Schedule two one-shot fresh sessions at +24 h and +48 h from the switch: report Resolved/hour, net open change, session cost per resolved ticket vs baseline, by the site email to Jason",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3922-270102032636"
   }
  ]
 }
