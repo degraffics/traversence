@@ -88408,6 +88408,22 @@
    "evidence": "Read the request, thread and the two named files (tools/batch/release_job.py, decisions/0184). Cause: not a defect in the job packet, release_job.py or ReleaseJob. Build job rel-st4540-270102080435 (ticket TRV-20261225-00038, task #4540) was refused by the API-balance guard: balance $1.98 is at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so the site's AI and Batch sends wait for a top-up. The automatic re-send failed for the same reason. release_job.py only builds the job dict (system prompt, files) and has no balance logic. Fix: the API balance needs topping up above the floor (money line, CFO/Tier 5 hold); then re-run task #4540 from its ticket. No code change is needed. Tier 1 and priority 3 left as stored.",
    "actions": [],
    "session": "st-4544-270102080439"
+  },
+  {
+   "n": 6645,
+   "task": 4541,
+   "ticket": 90,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4540's build job was not sent twice (first run and the one retry): API balance 1.98 USD is at or under the 2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3). A rerun fails the same way until the balance is topped up; machinery ticket TRV-20270102-00069 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job for #4540 was refused twice: API balance 1.98 USD is at or under the 2.00 floor (decisions/0183 s4.3). A rerun cannot pass until the balance is topped up; a money hold needs the tier that owns it."
+    }
+   ],
+   "session": "st-4541-270102080435"
   }
  ]
 }
