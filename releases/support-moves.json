@@ -76406,6 +76406,16 @@
     }
    ],
    "session": "st-3895-270102034915"
+  },
+  {
+   "n": 5682,
+   "task": 290,
+   "ticket": 39,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code, not data: tools/page-audit/release_send.py:78 EXTRA_OK = ^(handoffs/...|tools/<area>-tests/...)$ lists the only extra files a handover PR may carry; handover_pair() (lines 134-137) refuses every other path, so design/<id>/*.png is refused with 'a handover PR changes only its pair, handoffs/, tools/<area>-tests/ and the records files its json declares'. handover_pair only receives files+declared records, not the ticket id, so the fix must pass the handover json's ticket (ho['ticket']) in and allow ^design/<ticket>/[^/]+\\.(png|jpg|webp)$ for that id only. Other callers: release_send.py:863 (candidate, also uses EXTRA_OK), 806, 1492, 1542 (stem only). Existing tests: tools/workflow-tests/release_send_test.py:34-38, test_handover_records.py. Need new tests: design/<its id>/x.png passes; design/<other id>/ and design/<id>/sub/../ refused. Matches PM ruling (CLAUDE.md R7). Not executed: diagnosis only.",
+   "actions": [],
+   "session": "st-290-270102034945"
   }
  ]
 }
