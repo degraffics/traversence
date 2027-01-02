@@ -100426,6 +100426,18 @@
     }
    ],
    "session": "st-5138-270102123706"
+  },
+  {
+   "n": 7630,
+   "task": 5140,
+   "ticket": 773,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the request, thread and tools/batch/release_job.py. Cause: build job rel-st5137-270102123706 (ticket TRV-20261225-00094, task #5137) was not sent because the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The AI and Batch sends wait for a new balance. The code re-sent it once and it failed the same way. This is a funding guard working as designed, not a bug in the job packet, release_job.py, ReleaseJob or the Batch lane. Re-running before the balance changes will fail again. Not run: no test applies.",
+   "actions": [],
+   "session": "st-5140-270102123708",
+   "to": "CEO",
+   "question": "Is the API balance (now $1.98, floor $2.00) to be topped up, or should task #5137 wait? Once it is topped up, re-run #5137 from TRV-20261225-00094."
   }
  ]
 }
