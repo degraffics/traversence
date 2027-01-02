@@ -88656,6 +88656,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO): nothing set contradicts the change; no drops. Sources: CLAUDE.md R20 (only the CEO asks Jason; a non-Tier-V question is decided in its lane: Tiers I-II Project Manager, III-IV CEO; Tier V goes to Jason as a CEO Decision Brief); 0184 note 2026-12-25 #2445 (only the CEO's own brief passes the turn, Pending); 0183 \u00a77 escalation; 0182 (code moves status); ruling on this ticket (PM, task 4486, not Jason's own): later non-CEO questions to Jason go to the role at the ticket tier. Cause (task 485, read in live mirror): SupportRun::applyActions case 'question' (~3396) accepts 'to' = Jason from any role; SupportQueue::openBriefs skips non-CEO askers; SupportRun::watchdog (~1622) re-makes 'Answer the escalation' for answerer(tier)=CEO at III-V whenever briefSent() (counts only a Done answer task after an open question line) is false.\nPLAN. (1) app/lib/SupportRun.php, applyActions case 'question': after computing $ns, if SupportQueue::asksFounder($ns) and !SupportQueue::isCeo(task agent), do not store Jason as owner: re-address ONCE to SupportQueue::roleAt(ticket tier) (Project Manager I-II, CEO III-IV; at Tier V the CEO, who alone writes the brief) by replacing 'Jason' in $to, keep the question text, and add the thread line 'A question to Jason from <role> is not a brief (R20): handed once to <role at tier>'. The re-addressed question no longer matches asksFounder, so it is not a brief, and a marker in the reason prevents a second re-address (a question already re-addressed is not re-handed). (2) app/lib/SupportRun.php watchdog (~1622): skip making an 'Answer the escalation' task when one is already Done after the newest question line, and at Tier V count a non-CEO question line as briefSent only if re-addressed, so the clock's Escalated lines cannot re-open CEO tasks (cap: at most one such task per question line). (3) SupportQueue::roleAt unchanged (reused); openBriefs/isCeo unchanged. (4) Test tools/support-tests/test_non_ceo_question_to_jason.php (run: php tools/support-tests/test_non_ceo_question_to_jason.php \"$SITE_APP\"): builds a ticket shaped like ticket 5 (tier 5 and tier 1, 3 cases), a non-CEO task asks 'Question to Jason: ...'; asserts (a) the applied question is re-addressed once to roleAt(tier), with its thread line; (b) no Pending, no brief; (c) advancing the clock 48 simulated hours with watchdog and clock runs every 10 minutes yields at most 1 task 'Answer the escalation' owned by the CEO (live-code baseline: 12 in 4h); (d) a CEO's own Jason question still makes a brief and Pending (#2445 regression); (e) a second non-CEO question is not re-handed again. Also re-run existing tests that touch it: tools/support-tests/test_support_run_loads_queue.php and support-step5-tests. (5) Record: one FAQ-check (R16: no visitor change, none needed), decision note: a 'Note' under 0184 \u00a75 citing R20, stating the refusal-by-hand-over rule, as the system's knowledge (R0). Plan names its files and tests; it meets the completion test.",
    "actions": [],
    "session": "st-4565-270102080914"
+  },
+  {
+   "n": 6666,
+   "task": 4577,
+   "ticket": 94,
+   "event": "started",
+   "call": "st-4577-270102081422",
+   "run": "53270853329",
+   "evidence": "Actions run 53270853329 started (call st-4577-270102081422)",
+   "session": "st-4577-270102081422"
   }
  ]
 }
