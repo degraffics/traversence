@@ -76953,6 +76953,16 @@
    "run": "53246433289",
    "evidence": "Actions run 53246433289 started (call st-3912-270102041048)",
    "session": "st-3912-270102041048"
+  },
+  {
+   "n": 5723,
+   "task": 3982,
+   "ticket": 664,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, 3 earlier results and the two named files. Cause: Batch job rel-st\u2026 for Work ticket #2396 was built without its files: the model said CANNOT because tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py were not in the job's prompt, and it must return whole files byte-identical elsewhere. Not a defect in release_send.py: EXTRA_OK (line 78) and handover_pair() (lines 134-137) exist as the job describes (handover PR may change only its pair, handoffs/, tools/*-tests/, declared records; never tools/page-audit/). So a handover cannot carry a change to tools/page-audit/release_send.py; that fix is a machinery fix for a session, not a PHP site release. Next step: re-request the job with those two files in its task files, or hand #2396's follow-up to a machinery-fix session. The related ADR note (decision 0421 not in register) is a false match from the masked text, not a real ADR reference. No duplicate open ticket in config/releases.",
+   "actions": [],
+   "session": "st-3982-270102040607"
   }
  ]
 }
