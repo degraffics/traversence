@@ -91752,6 +91752,16 @@
    "evidence": "Read the packet. Category Alert and area config/releases fit: the site's own code raised it (build-job-st4700), and the component is the releases section. The request names the cause: the build job was not sent because the API balance is $1.98, at or under its $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). It was a refusal by the balance guard, not a fault in release_job.py or the job's packet. Tier 1 and priority 3 are confirmed: the guard did its job, nothing live is harmed, and the fix is a balance top-up plus a re-run of task #4700. Done-when was left empty and not invented.",
    "actions": [],
    "session": "st-4705-270102090648"
+  },
+  {
+   "n": 6923,
+   "task": 4708,
+   "ticket": 106,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Plan steps 2-7). Scope: only the release-gate PIPELINE lists; Database.php itself is not changed, nothing is dropped (R3 drops rule n/a), no migration, no page, so no design gate, FAQ or phone check. Done-when stands: release_send_test passes with a case where a zip carrying only Database.php runs the chain test. Live harm (R5): Database.php is the connection every chain step opens, and its .env loader caused the #2308 outage. FILES: (1) tools/page-audit/send.py, PIPELINE (~line 383): add 'app/lib/Database.php'; donewhen.chain_compare(zpath, mirror, PIPELINE, E2E, DOCS) in pipeline_check then selects such a zip. (2) tools/page-audit/release_send.py PIPELINE (~line 79): add the same entry (its line 252 then marks the zip high-risk, so it needs Tier 4 recorded, like the other pipeline files). donewhen.py:691 imports this list, so it follows with no edit. (3) tools/workflow-tests/release_send_test.py: new case (beside DoorOnly/Handover) that builds a zip with only app/lib/Database.php and asserts 'app/lib/Database.php' is in rs.PIPELINE and in send.py's source, that donewhen.chain_compare on it is not skipped (an empty mirror lib gives ok None with a reason naming the pipeline, proving it selected the zip), and that rs's high-risk check returns 'it changes the release pipeline (app/lib/Database.php)'. tools/workflow-tests/gates_test.py:158 (test_the_pipeline_list_is_send_pys) already keeps the two lists equal and needs no edit. INTEGRATION MAP: send.py PIPELINE -> pipeline_check -> donewhen.chain_compare -> tools/batch-tests/e2e_chain_test.php; release_send.PIPELINE -> high-risk/Tier 4 gate -> donewhen tests --test. Side effect: future Database.php releases need Tier 4 and the chain test; the loader's own fix path (#2308) is unaffected. CLAIMS: checkout.py claim tools/page-audit/send.py, tools/page-audit/release_send.py, tools/workflow-tests/release_send_test.py from the newest main before editing. TESTS TO RUN: python3 tools/workflow-tests/release_send_test.py (baseline 54 OK); python3 tools/workflow-tests/gates_test.py; python3 tools/workflow-tests/chain_compare_test.py; python3 tools/release-tests/release-send-refusal-test.py; php tools/batch-tests/e2e_chain_test.php \"$SITE_APP\". Way back: one-line list entries, revert restores the old gate.",
+   "actions": [],
+   "session": "st-4708-270102090838"
   }
  ]
 }
