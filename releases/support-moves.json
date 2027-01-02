@@ -72644,6 +72644,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO): no new change is planned; items (1)-(5) are already built in the live mirror and ruled. Rulings checked: decisions/0184 note 2026-12-24 (Tier IV, CTO, #2380 move 21006; handoffs/2380-plan.md) sets (2): the linkWork-made support ticket follows its Work ticket's run, with no second agent run (SupportIntake::receive marker, SupportRun::followed, onWork, watchdog). Task #3607 recorded the same ruling. Note 2026-12-31 closes cleared imports, and it doesn't conflict. (1) linkWork applies only when $made, so an old-title hit links nothing, and #2334's rolling migration keeps its behaviour. (3) Dateless stable ids and (4) the session tier and priority cap with needs-mapping flags follow 0184's conformance map. (5) Lock and race handling adds nothing that a ruling forbids. Nothing is removed, so the R3 drops check isn't triggered. Plan: files SupportIntake.php, SupportRun.php and data/support-intake-map.json need no edit. Proof: php tools/support-step5-tests/session_door.php $SITE_APP gave 124 of 124 pass and no FAIL, which includes checks 1-5. The next step is Verify or close by code against the Done-when.",
    "actions": [],
    "session": "st-3829-270102021356"
+  },
+  {
+   "n": 5373,
+   "task": 3833,
+   "ticket": 654,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked: the #1715 build job (rel-st1715-270102020254, ticket #2332) is sent by the site's own code (ReleaseJob) from task #1715's file list. Neither jobs file nor file list is in this repo, so no session can edit them. tools/batch/request.py only takes a committed .jsonl, and none exists for #1715. The answer (research/ai-results/site-build-rel-st1715-270102020254) is the third CANNOT and says its release format ships only whole PHP site files plus a PHP CLI test (tools/batch/release_job.py SYSTEM prompt). It says that format cannot ship json_gate.py, queue-json-gate.yml or a support-task.yml edit. Naming support-task.yml, support_move.py and checkout.py in the files would not change that, and a fourth run would almost certainly end in CANNOT again. All three files exist here. json_gate.py and queue-json-gate.yml still do not. Next: build #1715 in a session or a tooling-release path, or have the owner change the job's files and format. No re-request made.",
+   "actions": [],
+   "session": "st-3833-270102021500"
   }
  ]
 }
