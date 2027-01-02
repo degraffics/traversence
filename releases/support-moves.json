@@ -94170,6 +94170,27 @@
    "run": "53282367243",
    "evidence": "Actions run 53282367243 started (call st-4837-270102100614)",
    "session": "st-4837-270102100614"
+  },
+  {
+   "n": 7122,
+   "task": 4775,
+   "ticket": 122,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and grepped decisions/*.md for apostrophe/double-encod: no hits. The ADR check's four candidates (0063, 0064, 0075, 0088) govern search vocabulary and suggestions, not HTML attribute escaping, so nothing already set conflicts. Defect fix, Tier I, within the Done-when; the PM decides it here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No ADR sets how the FAQ search attribute is encoded; 0063/0064/0075/0088 cover search vocabulary, not escaping. Fix in place: encode each apostrophe once in /faq.php search attributes, with a page test for both the encoding and a search finding an apostrophe entry. Tier I, decided by the Project Manager; not for Jason.",
+     "cite": "decisions/0063, 0064, 0075, 0088 (checked, none applies); CLAUDE.md R3, R20"
+    },
+    {
+     "type": "move",
+     "event": "resume",
+     "reason": "Escalation answered; task 573 (locate the cause) goes on."
+    }
+   ],
+   "session": "st-4775-270102100132"
   }
  ]
 }
