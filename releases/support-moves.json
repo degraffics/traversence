@@ -93142,6 +93142,23 @@
    "run": "53279820390",
    "evidence": "Actions run 53279820390 started (call st-4782-270102094122)",
    "session": "st-4782-270102094122"
+  },
+  {
+   "n": 7039,
+   "task": 4767,
+   "ticket": 715,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: files changed none; tests none apply (none named, none run). Read the packet, tools/batch/release_job.py (job() only builds the job dict and never touches the balance) and decisions/0184. Tasks 4519, 4520, 4521 and 4756 found the same cause: the send was refused by the money guard, since the API balance of $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). It is not a code defect, so no code, data or setting change by an agent, and the floor is not lowered. Scope: a new API balance reading above $2.00 in Thresholds & gates, API balance. That is a money call under R36 for the CFO lane, not an agent's. After it, task #4516 is re-run from TRV-20261225-00037. Done-when is set below as a check the site can test.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A new API balance reading above the $2.00 floor (Thresholds api_floor_usd) is recorded, and task #4516 on TRV-20261225-00037 is re-run and its build job rel-st4516 is sent without the balance refusal.",
+     "cite": "decisions/0183 \u00a74.3; task #4756 plan; R36"
+    }
+   ],
+   "session": "st-4767-270102093556"
   }
  ]
 }
