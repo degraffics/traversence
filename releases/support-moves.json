@@ -92902,6 +92902,16 @@
    "evidence": "No-go on both Done-when items. (1) Balance: the only reading available is the alert's $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). This job has no live site or console access, so it cannot read a newer balance, and no top-up decision is recorded in the packet or thread. (2) Re-run of task #4725 from TRV-20261225-00055: not done, because the send is refused while the balance is at or under the floor and this job cannot trigger the re-run on the live site. Needed: the site's balance reading above $2.00 (a top-up under R36 backed by revenue, or a recorded Founder decision), then re-run #4725 from its ticket.",
    "actions": [],
    "session": "st-4742-270102093212"
+  },
+  {
+   "n": 7018,
+   "task": 4760,
+   "ticket": 735,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the build job rel-st4757-270102093118 was not sent because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). ApiBalance.php (handoffs/2033-batch-limit/build/app/lib/ApiBalance.php:115) pauses the site's AI and Batch sends when available<=0 and lifts the stop at once on a new console reading above the floor. The retry failed the same way, so it is not a defect in the job packet, release_job.py or ReleaseJob. The fix is a funded balance or a new reading above the floor, which is the CFO's lane (R36, 0183 \u00a74.3). Task #4757 should be re-run from TRV-20261225-00059 after that. Source: the ticket request text plus a git grep of api_floor_usd.",
+   "actions": [],
+   "session": "st-4760-270102093119"
   }
  ]
 }
