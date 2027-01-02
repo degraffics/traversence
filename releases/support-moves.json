@@ -75618,6 +75618,27 @@
    "run": "53242190758",
    "evidence": "Actions run 53242190758 started (call st-299-270102032909)",
    "session": "st-299-270102032909"
+  },
+  {
+   "n": 5620,
+   "task": 3921,
+   "ticket": 647,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: job rel-st2783-270101231518 answered CANNOT because its task files lacked app/lib/Releases.php (whole file; pages() fallback to / and /faq.php, retry tick for checks_ok null), the Permissions seed migration and table shape, and Access; ReleaseEnv::slots() was present. No Done-when is set and nothing is built off-queue. Tier I stays: a missing-input failure is a machinery matter decided in the Project Manager's lane, not Jason's. Ruling: the job is not a defect of the code; the fix is to re-request it with the named files supplied (app/lib/Releases.php is available in the working folder; Access.php, the Permissions seed migration, and AuditClock with its free-connection need come from the live mirror).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Decided (Tier I, Project Manager): job rel-st2783-270101231518 failed for missing inputs, not a wrong plan. Re-request it with these files in its task: app/lib/Releases.php (pages() and the checks_ok null retry tick), app/admin/Access.php, the Permissions seed migration with its table shape, and the AuditClock file with ReleaseEnv::slots(). Split it into two releases if the whole Releases.php return exceeds the size allowed: (1) pages() no longer falling back to / and /faq.php; (2) the retry tick for checks_ok null releases. Nothing goes to Jason."
+    },
+    {
+     "type": "task_add",
+     "task": "Re-request the Batch release job of ticket #2258 with the files it named (Releases.php, Access.php, Permissions seed migration and table shape, AuditClock/ReleaseEnv), split in two releases if too big for one",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-3921-270102032507"
   }
  ]
 }
