@@ -93667,6 +93667,16 @@
     }
    ],
    "session": "st-4796-270102094818"
+  },
+  {
+   "n": 7080,
+   "task": 4794,
+   "ticket": 737,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the two named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4791-270102094815 (TRV-20261225-00060, task #4791) was refused before sending: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new' balance. The retry failed for the same reason. release_job.py only builds the job dict (job()), has no send or balance logic, and its packet is well-formed, so there is no code defect. The alert is the API-credit floor guard working as designed. Resolution is a balance top-up (money line, Tier 5), after which task #4791 is re-run from its ticket. Priority 3 and tier 1 are provisional and are left for task #4796 to confirm.",
+   "actions": [],
+   "session": "st-4794-270102094816"
   }
  ]
 }
