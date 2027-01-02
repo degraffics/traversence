@@ -90018,6 +90018,16 @@
    "evidence": "Read on the live mirror ($SITE_ROOT) against handoffs/2445-plan.md 'Two releases'. GO (live, tested): the 2-day reminder and 7-day close for a requester wait (SupportQueue.php REMIND_AFTER, remind(), tick; FounderMail::supportClock for Jason's question). Tests run: founder_remind.php PASS (four clocks one email; racing clocks; undelivered reminder opens a ticket), founder_wait.php PASS (no reminder/closing date promised in the box, yet), founder_answer_flow.php PASS, founder_answer_guard.php PASS, no_dead_ends.php PASS. NO-GO (release 2 parts not live): (1) Undo of Jason's own ruling is still refused to everyone: live FAQ ui/faq/180-work-queue/0050-support-ticket-changes-and-undo.md says 'can't be undone yet'; SupportQueue.php refuses it. (2) FAQ 0020/0050/3050 carry the release-1 words, not the release-2 ones (reminder/close now live, full Undo). (3) No test found named for Reopen, choosing between two briefs after an answer, or withdraw/finish/merge of a brief by role in the release-2 set; 'Ask the Project Manager' on live is only the private-ticket visibility button (support-ticket-console.php:306), not C5a. Only the reminder and close are read on live; the rest of Done-when item 1 is unmet.",
    "actions": [],
    "session": "st-623-270102083432"
+  },
+  {
+   "n": 6777,
+   "task": 4630,
+   "ticket": 101,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): grepped decisions/0184 (the named file) and decisions/ for a ruling on a task Run action in the phone menu, its greying, or a removal of it. 0184 has none: its stopped-task notes (lines 319-351) set the exit and the decide task, not the task's Run on the phone. Task 508 found the cause: td.ag is hidden at 390 (console.php:413) and holds the only task Run (:503). So the change adds a Run item in the menu, greyed with the reason, and drops no existing behaviour (R3; no --drops). It follows R23 (greyed with the reason, button verb, 30px icon actions) and R17 (phone at 390). Plan for Planning: in the task row of console.php add Run to the phone menu for each stopped task, greyed with the reason when Access::can() refuses; add a page test at 390 under tools/support-step5-tests/ that checks Run is in each stopped task's menu and the grey reason; add or update an FAQ entry under app/ui/faq/ (R16). No conflicting prior ruling; Tier I stands, nothing goes to Jason.",
+   "actions": [],
+   "session": "st-4630-270102083506"
   }
  ]
 }
