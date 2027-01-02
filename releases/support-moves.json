@@ -89825,6 +89825,27 @@
    "evidence": "Plan (scope and Done-when): no file or function changes. The send gate refused job rel-st4583-270102081940 because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 4.3). That is the guard working. tools/batch/release_job.py only builds the job dict, so it, ReleaseJob and the Batch lane are not at fault (tasks 4586, 4587, 4602). Test that proves the floor: tools/batch-tests/e2e_chain_test.php flow r3, which already exists and needs no change. Scope: (1) the money line (CFO under 0178 / Tier 5 hold) tops up the API balance above $2.00; no session raises it and the floor stays. (2) Re-run task #4583 on TRV-20261225-00042 so the job is re-sent. (3) Confirm the Batch lane accepts it. The current Done-when already says this and is kept. I ran no test because nothing changes.",
    "actions": [],
    "session": "st-4617-270102083153"
+  },
+  {
+   "n": 6762,
+   "task": 4599,
+   "ticket": 103,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Escalation was only the 1440-minute Diagnosing clock passing; no question is open in the thread. The ADR check's one hit, decisions/0021 (No Split Loops), is a keyword match on 'loops' and unrelated: it is about MVP launch scope, not a plan's folder scope. FAQ hits are about how the check works, not this error. The fix is already a known mechanism: DraftCheck::scopeFor (files and functions only, never a folder; shipped in release 2026-12-10-480, tests draftcheck 102/0, planstep 46/0) and Corrections.php entry draft-folder-scope. Nothing new is decided; this is a Tier I build ticket, so the remaining tasks go on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check answered: nothing in decisions/ sets this. 0021 (No Split Loops) is a false keyword match. Proceed at Tier I: name the code check (DraftCheck::scopeFor refusing a folder) with its test as the Done-when proof.",
+     "cite": "decisions/0021-mvp-launch-line.md; deliveries/releases/2026-12-10-480-a-plan-s-scope-is-the-draft-s-file-list-.json"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4599,
+     "evidence": "Escalation answered: ADR hit is a false match; build goes on at Tier I."
+    }
+   ],
+   "session": "st-4599-270102083152"
   }
  ]
 }
