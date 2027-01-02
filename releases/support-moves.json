@@ -72679,6 +72679,21 @@
    "run": "53234988167",
    "evidence": "Actions run 53234988167 started (call st-3614-270102021943)",
    "session": "st-3614-270102021943"
+  },
+  {
+   "n": 5376,
+   "task": 3832,
+   "ticket": 653,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the named files. TaskCall.php is 310,232 bytes (live mirror), far over a Batch job's size limit, so no whole-file Batch replacement; the task 3831 Batch build of the same change will CANNOT for the same reason. Located in TaskCall.php: KINDS line 119, doneUnshown 839, passHeld 872, start 1260, viaBatch 1876, parseBatchAnswer 1888, onVerifyUnread 2483, onLost 2695 (call-lost handling); pm-task.yml jobs: gate 22, prep 78, task 141 (verify evidence step 'A verify call reads the live site first' at line 204, 'The first look's verdict' at 264), land 339, report 375. Plan (session machinery fix, 0184 \u00a78, R6: one session per release, each under 200k context): claim app/lib/TaskCall.php and .github/workflows/pm-task.yml with checkout.py first, start from the newest live copy, edit in place by function with no whole-file rewrite. Release 1: KINDS, start split, viaBatch, parseBatchAnswer/applyBatchAnswer. Release 2: call-lost handling (onLost) and reader methods doneUnshown, passHeld, onVerifyUnread. Release 3: pm-task.yml verify job's evidence step. Tests per release: php tools/pm-task/task-call-test.php \"$SITE_APP\"; python3 tools/pm-task/test_unread_2067.py; python3 tools/pm-task/test_verifier_read_2067.py; python3 tools/pm-task/test_outcome.py; plus send.py's zip check. Exact per-function edits come from ticket #2161's own text, which is not in this packet; the release sessions read it. Done-when already set on the ticket matches this plan and is kept; no field change.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan: build #2161 as three session releases (1: KINDS, start split, viaBatch, parseBatchAnswer/applyBatchAnswer; 2: onLost call-lost handling, doneUnshown, passHeld, onVerifyUnread; 3: pm-task.yml verify evidence step), claiming TaskCall.php and pm-task.yml with checkout.py, in-place edits only. Tests: task-call-test.php, test_unread_2067.py, test_verifier_read_2067.py, test_outcome.py. The Batch build (task 3831) cannot fit a 310 KB file and should be withdrawn or expected to CANNOT."
+    }
+   ],
+   "session": "st-3832-270102021458"
   }
  ]
 }
