@@ -100088,6 +100088,16 @@
     }
    ],
    "session": "st-649-270102123047"
+  },
+  {
+   "n": 7603,
+   "task": 5123,
+   "ticket": 771,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread (packet). Cause: the build job rel-st5119-270102123212 (ticket TRV-20261225-00091, task #5119) was not sent because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The guard rail holds the site's AI and Batch sends until the balance is topped up. The code in tools/batch/release_job.py only builds the job (system prompt, files, model, max_tokens) and has no balance logic. I found no packet or code defect, so the failure is the money floor working as designed. The re-send failed for the same reason. Fix: top up the API balance above the floor (a money matter for the CFO/Tier 5 under the money line, not a code change), then re-run task #5119 from its ticket. Priority and tier are still provisional (3 / 1) and go to the confirm-category task #5124. Not verified: the live balance now; I read only the packet.",
+   "actions": [],
+   "session": "st-5123-270102123216"
   }
  ]
 }
