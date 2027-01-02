@@ -91055,6 +91055,16 @@
    "session": "st-4673-270102085549",
    "to": "CEO",
    "question": "Decision (nothing changes on the site yet): may the API balance ($1.98, floor $2.00, Thresholds api_floor_usd, decisions/0183 \u00a74.3) be topped up in the Anthropic console and the new reading entered at Thresholds & gates -> API balance, so task #4642 of TRV-20261225-00051 can be re-run?"
+  },
+  {
+   "n": 6863,
+   "task": 4672,
+   "ticket": 105,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Read support-packet.json, its rulings and 7 earlier results, and decisions/0184. Rulings on the ticket are all agent-written ('Not Jason's own answer'); none is a Founder ruling, so nothing here is Jason-decided. Already set: decisions/0184 (support queue, Diagnostic ADR check/duplicate check, closed_set rules) and faq.md entries at 513 (how the PM decides) and 535 (what the ADR check is). Task 520 found the third entry exists as a per-file FAQ entry (app/ui/faq/030-the-directory-get-local/2940-...), so the three are distinct questions. The cause is that the checks match on the shared 'I'm on the Traversence team.' prefix and a ~60-char slug. No decision or ruling sets that matching, and no ADR forbids fixing it. The fix would extend the check in place (match on the full slug and read app/ui/faq/ entries as well as faq.md). It drops nothing, so R3's --drops / Prior Ruling Check for a removal does not apply. Under R5 it must name a checklist item or live harm before being built; otherwise log it, not build it. No new decision is needed. Plan for Evaluating: no site change now. If built, the files are the ADR/duplicate check code (tools/adr-check-tests/check.php covers it) and its test.",
+   "actions": [],
+   "session": "st-4672-270102085547"
   }
  ]
 }
