@@ -92400,6 +92400,23 @@
    "run": "53278162520",
    "evidence": "Actions run 53278162520 started (call st-538-270102092515)",
    "session": "st-538-270102092515"
+  },
+  {
+   "n": 6976,
+   "task": 4736,
+   "ticket": 733,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet, tools/batch/release_job.py (job() only builds the packet dict; no balance or send logic) and decisions/0184. Cause: the send guard refused job rel-st4725-270102091527 because the API balance is 1.98 USD, at or under api_floor_usd 2.00 USD (decisions/0183 s4.3); the re-send failed the same way. No files change, no test to run; the floor must not be lowered. Fix path: the API balance rises above 2.00 USD (a top-up is the CFO's lane under R36, or a new console balance reading), then task #4725 is re-run from TRV-20261225-00055 and its job sent; that matches the Done-when.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Confirm the API balance is above the 2.00 USD floor (top-up decision by the CFO, R36), then re-run task #4725 from TRV-20261225-00055 and confirm its build job is sent",
+     "action": "verify",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4736-270102092044"
   }
  ]
 }
