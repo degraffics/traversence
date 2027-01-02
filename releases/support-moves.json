@@ -84073,6 +84073,16 @@
    "run": "53260980821",
    "evidence": "Actions run 53260980821 started (call st-4343-270102063547)",
    "session": "st-4343-270102063547"
+  },
+  {
+   "n": 6290,
+   "task": 413,
+   "ticket": 76,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in live code (read, not run); three faults, all in the ticket page's own code. (1) Greyed reason on tap: app/admin/support-ticket-console.php:638 turns every disabled button into aria-disabled with data-why (copied from title), and 348 $off() sets disabled+title only. Only the save/send buttons (lines 94, 240) read data-why on click and call TvAsk.say; no generic handler shows data-why for other aria-disabled buttons (Withdraw task, Undo, title pencil, Mark Done, tier and the rest). A phone has no hover, so the reason in title never shows. Fix: one delegated click handler on [aria-disabled=true][data-why] calling TvAsk.say(why,{anchor:b}), plus the same for the tiered 708/712 early returns. (2) Undo 26px: line 399 '.st .st-b.sm{padding:.1rem .6rem;min-height:26px}' (the Undo in thread lines, built at line 547); the same 26px is inline on Run (503) and the Tasks more button (518). Fix: min-height:30px (tv-act-b already is 30px, line 626). (3) Withdrawal line words: SupportRun.php:3350-3362 (case task_withdraw) writes the line via said() as 'task #N (' . mb_substr(task,0,160) . '): why (was: status)' after the type 'task_withdraw:' prefix; the page's display (console 542-544, SupportRun::threadWords 1226+) keeps the prefix 'Applied (who): task_withdraw:' and the 160-char cut is by characters, so it ends mid-word. Fix: in threadWords, rewrite 'Applied (.., who): task_withdraw: task #N (words): why (was: S)' to 'who withdrew <task kind>: why (was S)', and cut the task's words at a word boundary (new helper, e.g. mb_strimwidth then trim to last space) both at write (3360) and when shown. Test: a page test (Playwright at 390 plus a PHP threadWords case) checks each of the three Done-when points. Ticket fields confirmed: tier 1, area config/control as mapped; no Founder ruling needed.",
+   "actions": [],
+   "session": "st-413-270102062956"
   }
  ]
 }
