@@ -81852,6 +81852,16 @@
    "evidence": "Prior Ruling Check (Tier IV). Already set, so nothing new is invented: (1) CLAUDE.md R20 and R0: only Tier 5 reaches Jason, as a Decision Brief through the CEO; machinery is the agents' and code's. (2) decisions/0184 section 1-2 and its notes of 2026-12-18 and 2026-12-25: Tier V comes only by escalation, time alone never changes a tier, Tier V is Jason's, a Founder ruling goes to him as a brief. (3) decisions/0102 sets roles and access, and no ruling permits machinery to hold tier 5 or Pending/founder. Prior ADR check found no ruling that conflicts. This change carries out R20, so it is not a drop (R3). Cause already on the thread (tasks 4127/4128, read in app/lib/SupportQueue.php): waitingLines/standingFull (~2260) name Jason for Pending with pending_kind founder (~2284) and for Escalated via answerHolder (~2200) and roleShort (~2194), which gives Jason at tier>=5 with no answer task. escalateWhy (1751) only blocks going past tier 5. apply() case 'escalate' (1815-1819) does tier++ with no brief check, and the 'pend' event (~1812) sets pending_kind founder with no brief check. PLAN. Files: app/lib/SupportQueue.php; new test tools/support-tests/test_no_machinery_to_founder.php. (a) Add SupportQueue::founderBriefOk(PDO,int id): true only when the ticket has a CEO Decision Brief task (see ~2355/2384) and an ADR-manager check line saying open on the thread. (b) In escalateWhy() and apply() case escalate, refuse the step to tier 5 when founderBriefOk is false, with a plain reason and a way forward (the CEO answers at tier IV). (c) In apply() event pend, refuse kind founder without founderBriefOk. (d) The set_field tier action (support_move action path) refuses value 5 on the same check. (e) Existing tier-5 or Pending/founder tickets with no recorded brief are re-tiered to IV through the existing trueTier/undo path (undo_data set_field, ~2733), each with cite R20 on its thread, and each gets an Answer the escalation task for the CEO. Tests (tools/support-tests/test_no_machinery_to_founder.php, run as php tools/support-tests/<t>.php $SITE_APP): 1 escalate from tier 4 without a brief is refused; 2 pend founder without a brief is refused; 3 set_field tier 5 without a brief is refused; 4 with a brief recorded all three are allowed; 5 waitingLines as Founder lists no ticket lacking a brief. Done-when proof at 1280 and 390 comes from a live-read of /admin/dashboard/support as the Founder after release. Not run here: no live DB, so the 15 rows are read by the fix's re-tier step.",
    "actions": [],
    "session": "st-4243-270102054442"
+  },
+  {
+   "n": 6112,
+   "task": 4250,
+   "ticket": 689,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert: release job rel-st4238-270102054345 answered CANNOT because both failing suites (tools/pm-run/test_workflow_env_2067.py, tools/page-audit/test_verifier_closed_2067.py) are Python tests outside the PHP site, so no site change applies. Re-ran both on current main: test_workflow_env_2067 'Ran 7 tests ... OK'; test_verifier_closed_2067 OK. Fixes are on main: 517fb879e (sm-main-tests-2) and 62627794f (#2276). Cause: the release job was asked to fix already-passing tests, so it had no site change to build. No fix needed; the ticket can close as already resolved.",
+   "actions": [],
+   "session": "st-4250-270102054511"
   }
  ]
 }
