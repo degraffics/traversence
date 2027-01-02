@@ -101059,6 +101059,16 @@
    "run": "53300236679",
    "evidence": "Actions run 53300236679 started (call st-5176-270102125446)",
    "session": "st-5176-270102125446"
+  },
+  {
+   "n": 7685,
+   "task": 5165,
+   "ticket": 149,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV, CTO): PASS, no ruling blocks. Checked: decisions/0184 (support queue; tasks move by code, a typed task_withdraw with a reason is the set route) and 0086 (crawler websites; unrelated, the wording was only a playbook example), R3 (extend in place; this removes no feature, only a stray task row), R5 (ticket is live-harm: false failed tasks misreport tickets 1 and 11). Cause already ruled and fixed: issue.r0 example wording became tasks #81 (ticket 11) and #83 (ticket 1); playbook fixed live by release 959 (deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json); withdrawals issued support-moves n1697 (#83), n1822 (#81). Note: the Request playbook copy in design/mockups/2487 still shows the old text, but that is a mockup, not live. Who may authorise: the Tier I ticket owner/Project Manager withdraws a task with a data_reason via task_withdraw; no Jason or Tier V approval needed (R20). PLAN (no code change, no files in website/ or app/): 1) Resolving step reads the live rows of tickets 1 and 11; any task named 'the crawler assigns only Open hubs' still present is withdrawn with task_withdraw, reason 'data_reason: playbook example wording from issue.r0, never a real task; playbook fixed in release 959'. 2) example-task-test does not exist in this repo (git grep finds it only in releases/support-moves.json and site-audit/results/build-requests.json); the Done-when names it, so the plan adds tools/support-tests/example-task-test.py: fails if any ticket's task text matches 'crawler assigns only Open hubs' outside a real crawler ticket, and if any playbook part in app/data/support-queue-playbooks.json carries that example wording; run it against the live mirror and cite PASS/FAIL. 3) Verify both tickets via live-read and record the result on the ticket; then Done-when is met.",
+   "actions": [],
+   "session": "st-5165-270102124944"
   }
  ]
 }
