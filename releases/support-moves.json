@@ -98141,6 +98141,16 @@
     }
    ],
    "session": "st-5021-270102114732"
+  },
+  {
+   "n": 7442,
+   "task": 628,
+   "ticket": 139,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code: app/lib/SupportQueue.php:1699-1704 hasMarker() runs SELECT COUNT(*) FROM support_thread WHERE ticket_id=? AND evidence LIKE '%\"clock\":\"reminder\"%'. It matches any thread line on the ticket whose evidence column contains that text, with no check of kind, agent or that the evidence is exactly the marker JSON. The caller at :1610 (age >= REMIND_AFTER && !hasMarker(...,'reminder')) then skips remind(). Only remind() (lines 1718/1724/1733, via line(...,'{\"clock\":\"reminder\"}')) should write this marker, but line() (:803) stores any evidence text, so any line whose evidence merely holds the text (e.g. a task result) makes the reminder count as sent. Matches handoffs/2456-build.md:25 ('hasMarker fooled by evidence'). Fix for the builder: match the evidence exactly (evidence = '{\"clock\":\"reminder\"}') and require kind='action' and the clock's own agent; add reminder-marker-test covering a finished-task line with that evidence (must not count) and remind()'s own line (must count). Not run: reminder-marker-test does not exist yet in tools/.",
+   "actions": [],
+   "session": "st-628-270102114733"
   }
  ]
 }
