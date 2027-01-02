@@ -97580,6 +97580,23 @@
     }
    ],
    "session": "st-4992-270102112952"
+  },
+  {
+   "n": 7395,
+   "task": 4985,
+   "ticket": 135,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Plan steps 2-7). Scope: add six new FAQ entries only, each its own file under app/ui/faq/180-work-queue/ (live mirror has 0010-0188; none of 0190-0200 exist, checked by ls), format as 0188 ('### question' then plain visitor-view answer, staff-only noted). Nothing removed or replaced (R3, Prior Ruling Check task 4965). Files: 0190-support-reminder-delivery-wait.md (0184 \u00a72 note #2456: one reminder after 2 days by email and push while Pending for Jason; failed email retried once, held retried until Escalated time allowed; thread says accepted/held/failed, accepted is not read; not delivered gives the CEO a task to tell him another way; weekly reminders and no close by time are COMING, #2460); 0192-support-who-may-withdraw-finish-merge-a-brief.md (only Jason withdraws the undelivered-reminder task by hand; only the CEO finishes it with how, when UTC, reference; site withdraws it when the question ends and brings it back if that is undone; a brief is answered only by Jason's own login, others' typed words approve nothing; merge keeps Undo of merge; exact roles to be re-read in 0184 \u00a72 and 0102 before wording); 0194-support-undo-of-a-ruling.md (COMING: refused to everyone until #2460; newer answer replaces older for work not started); 0196-support-reopen.md (Closed reopens only if the same problem is reported again, a person reopens before a merge into Closed; reopened ticket retakes its place in order; re-read 0184 status table line 99 first); 0198-support-ask-the-project-manager.md (question goes in the ticket thread; PM answers or escalates by tier; only Tier V goes to Jason via CEO, R20; check 0125 for the live button wording); 0199 optional split if 'finish' and 'merge' read better apart. Each claim checked against decisions/0184 and live app/lib code with git grep before writing; anything not live says 'coming' (R16; grep of site/app/lib found no Undo-of-ruling or weekly-reminder code). Integration map: no code, migration or admin page changes; FAQ files only, shipped via tools/page-audit/send.py zip (zip check: additions only, no drops); check faq.php# anchors so no existing link is reworded. Claims: none on code files (only new app/ui/faq/ files, claimed with checkout.py). Tests: send.py --check (door/zip check) and the repo's FAQ/faq-file test if present under tools/*-tests (run as named); proof = its PASS lines plus the listing of the six files in the zip. Done-when met when the six files are in a release zip, live and byte-checked.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: write the six FAQ entry files under app/ui/faq/180-work-queue/ (0190, 0192, 0194, 0196, 0198) per the plan, run send.py --check, ship one release zip",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4985-270102112918"
   }
  ]
 }
