@@ -77555,6 +77555,22 @@
    "run": "53247918515",
    "evidence": "Actions run 53247918515 started (call st-4027-270102042513)",
    "session": "st-4027-270102042513"
+  },
+  {
+   "n": 5772,
+   "task": 3929,
+   "ticket": 46,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Tier I, decided here. No open question beyond the escalation itself. The fix this ticket asks for already shipped as #2403 (commit 257788de8): site-test-setup runs tools/page-audit/test-db-start.sh, which tries apt's MariaDB, then the mariadb.org archive, then ECR Public, mirror.gcr.io and Docker Hub in turn. It names each failed source as a ::warning:: and sets TV_DB_SOURCE. tools/release-tests/test-db-start-test.py simulates the blocked start: PASS, 0 checks failed. This job's own test DB is up. Ruling: the image-registry refusal is closed by #2403; task #322 (locate the cause in the data) goes on to confirm and close.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The registry refusal is answered by #2403 (test-db-start.sh, several sources, each failure named, simulated by test-db-start-test.py). Task #322 runs next to confirm the Done-when and close.",
+     "cite": "commit 257788de8; tools/page-audit/test-db-start.sh; tools/release-tests/test-db-start-test.py (PASS, 0 failed)"
+    }
+   ],
+   "session": "st-3929-270102042133"
   }
  ]
 }
