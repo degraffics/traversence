@@ -95383,6 +95383,23 @@
    "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no files change and no tests are needed. The cause is not a code fault. Build job rel-st4850-270102101801 was refused at send because the API balance is $1.98, at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3). release_job.py only builds the job dict (job(), SYSTEM) and has no balance logic. Scope: task #4884 (CFO) raises the API credit above $2.00 under the money line and R36, then confirms the balance. Task #4885 (Operations & Reconciliation Manager) re-runs task #4850 on TRV-20261225-00068 so its job is sent. Done-when stays as set: the API balance is above its floor and task #4850 is re-run so its build job is sent. Proof at Verify: the balance reads above $2.00 and the re-sent job is accepted. Tier 1 and priority 3 are unchanged. Nothing was changed or run here.",
    "actions": [],
    "session": "st-4886-270102102936"
+  },
+  {
+   "n": 7221,
+   "task": 4880,
+   "ticket": 127,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and packet. The five 'possible duplicates' (00028/32/50/53/58) are unrelated (balance-floor build refusals, done-when refusal), not duplicates. Both questions are already answered in faq.md:337 (database on release) and faq.md:606 (releases without the daily batch); an earlier Tier I ruling on this ticket recorded already set. Closing as already set.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0184 \u00a71",
+     "reason": "Already set: faq.md:337 and faq.md:606 answer both questions; the duplicate candidates are unrelated tickets."
+    }
+   ],
+   "session": "st-4880-270102103031"
   }
  ]
 }
