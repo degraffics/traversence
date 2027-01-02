@@ -82432,6 +82432,21 @@
    "evidence": "Prior Ruling Check (Tier IV): no decision forbids or governs this fix. decisions/0062 (identities) and the FAQ matches from task #382 don't apply; only decisions/0183 mentions the chain test, and it sets no determinism rule. The fix is already merged (PR #2910, merge 5c49d5f7d; handoffs/2423-handoff.md): e2e_chain_test.php no longer asks GitHub through DocsRepo (fixed copy, closed port, no machine git settings), and donewhen.py chain_compare() runs zip and live every time. Plan: no new files or drops. Files: tools/e2e_chain_test.php (done), tools/page-audit/donewhen.py chain_compare() (done), tools/batch-tests/chain_repeat_test.py (the Done-when's one-zip-three-times test). Re-run here: python3 tools/batch-tests/chain_repeat_test.py $SITE_APP gave PASS 'run 2 gives run 1's answer, check by check', PASS 'run 3 gives run 1's answer, check by check', PASS 'each run reaches its last line', PASS 'the zip's own break is named', PASS 'nothing outside was asked, but for the probe'. No --drops needed, so no Jason OK. Next: Verifying by Release & QA.",
    "actions": [],
    "session": "st-4264-270102055217"
+  },
+  {
+   "n": 6158,
+   "task": 4267,
+   "ticket": 690,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the Batch job rel-st... answered CANNOT because its task 'files' list did not include tools/workflow-tests/refusal_reasons_test.py (the only file the plan changes); it was given app/lib/SupportRun.php instead, which is unrelated (the in-flight claim of #2387, only a fixture in the test). Not a defect in the site or the plan. Read: plan on #2397 (support-moves.json ~81949) says one change: World.step() line 135 of tools/workflow-tests/refusal_reasons_test.py, add TV_RECORDS_OUT to the env-strip regex; verified still unapplied on main (line 135 regex: GITHUB_|TV_REFUSALS|TICKET|KIND|CLAUDE|QUEUE_AS|DB_|SITE_|TV_APP). The file is present in this step's packet (30061 bytes), so it can be supplied. Next: request the release job again with files = [tools/workflow-tests/refusal_reasons_test.py] (drop SupportRun.php).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the release job was given the wrong file list. It needs tools/workflow-tests/refusal_reasons_test.py (World.step() line 135: add TV_RECORDS_OUT to the stripped env regex); app/lib/SupportRun.php is unrelated. Re-request the job with that one file named."
+    }
+   ],
+   "session": "st-4267-270102055307"
   }
  ]
 }
