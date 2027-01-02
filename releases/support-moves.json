@@ -81939,6 +81939,22 @@
    "run": "53256416958",
    "evidence": "Actions run 53256416958 started (call st-4261-270102055033)",
    "session": "st-4261-270102055033"
+  },
+  {
+   "n": 6120,
+   "task": 4244,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no new behaviour; the fix is built: release_send.py public() returns refusal_reasons.log_lines, tools/page-audit/refusal_reasons.py). SCOPE: one change. FILE: tools/workflow-tests/refusal_reasons_test.py, World.step() line 135: add TV_RECORDS_OUT to the env-strip regex (r'GITHUB_|TV_REFUSALS|TV_RECORDS_OUT|TICKET|...'), so release records queue to the test world's main in jobs that set it (4 tests fail '0 != 1 : one record' otherwise; task 296). Lines 751/864 already strip TV_ wholesale. NO change to release_send.py or refusal_reasons.py unless the rerun shows a defect. DONE-WHEN stands as written. TESTS: python3 tools/workflow-tests/refusal_reasons_test.py run with TV_RECORDS_OUT set and unset; cite PASS lines: 'a refused handover's record states each reason with no file line', 'the replayed #2393 in-flight case names #2387's claim', 'an unknown reason reads reason not classified and opens a ticket' (61 of 61). INTEGRATION MAP: release_send.py public() -> refusal_reasons.py (zipcheck/send refusal -> code, path, other claim/failing test, no file lines) -> ticket record; unknown reason -> 'reason not classified' + ticket. Nothing dropped (R3, no --drops); no user-facing page, so no design gate or FAQ entry; no migrations. CLAIMS: claim tools/workflow-tests/refusal_reasons_test.py via checkout.py before writing; no other release holds it per the thread (the in-flight SupportRun.php claim #2387 is unrelated to this file). Ships as one release via send.py, ticket 2397's release.json.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan: add TV_RECORDS_OUT to the env-strip regex in tools/workflow-tests/refusal_reasons_test.py World.step(); rerun the test with it set and unset; no change to release_send.py or refusal_reasons.py unless a rerun shows a defect.",
+     "cite": "Prior Ruling Check task 4220; PM ruling task 3884"
+    }
+   ],
+   "session": "st-4244-270102054444"
   }
  ]
 }
