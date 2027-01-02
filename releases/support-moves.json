@@ -97871,6 +97871,16 @@
     }
    ],
    "session": "st-5002-270102113623"
+  },
+  {
+   "n": 7419,
+   "task": 5005,
+   "ticket": 756,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a defect in tools/batch/release_job.py. The job rel-st5001-270102113623 was refused by the API balance guard: balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3, ApiBalance stop text 'the site's AI and Batch sends wait for a new console reading above it'). release_job.py only builds the job dict (system prompt, files), no send logic. The automatic re-send failed for the same reason, so the refusal is working as designed. Fix is not code: a Founder top-up and a new dated console reading above $2.00 (Thresholds & gates -> API balance), which lifts the stop at once; then re-run task #5001 from TRV-20261225-00083. Also noted: the ADR check found decisions 0190/0192/0194/0196/0198 not in the register (the FAQ build refers to them); that is for TRV-20261225-00083's own planning, not this alert. Read: the packet, tools/batch/release_job.py, decisions/0184, and git grep of api_floor_usd.",
+   "actions": [],
+   "session": "st-5005-270102113626"
   }
  ]
 }
