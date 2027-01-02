@@ -94909,6 +94909,27 @@
    "run": "53284282885",
    "evidence": "Actions run 53284282885 started (call st-4830-270102102421)",
    "session": "st-4830-270102102421"
+  },
+  {
+   "n": 7182,
+   "task": 4862,
+   "ticket": 124,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: GO with conditions. Read: decisions/0184 (no ruling forbids code adding a Build step; \u00a78 playbooks start from the roles' rules; grep of decisions/app/releases finds 'Project Manager dispatches' only in support-moves.json, i.e. ruling text on ticket 6 move 346, not in app/ or a decision). Set rule to respect: app/lib/SupportQueue.php load() header (l.8, l.1935) 'a step with a condition is never pulled: a person adds it when the request needs it'. Playbooks: only issue.r0 (Fix the cause, Resolving, no condition, after issue.e2) is unconditional; request.r3 and alert.r3 (build, 'only when the request needs code', after request.e2/alert.e2) and issue.r1 are conditional. PLAN: (1) SupportQueue::load(): at Resolving, when the Scope step (the *.e2 plan/scope step) is Done, no Resolving task is open, and the playbook's next step by depends_on is action build, add it; for a conditional build step (request.r3, alert.r3) treat 'the request needs code' as met only when the Scope result names files/tests or the Done-when names a change to the site (code-read, not a person), else keep it person-added; task words built from the Scope result and Done-when; fresh when an earlier Done r-step exists from a prior round (same '(again)' rule as Verifying). Other conditional steps (issue.r1) stay person-added. (2) SupportRun::onTask already routes action build to toBuildJob (l.325): no change, the test proves it. (3) Change the PM/escalation brief and ruling wording so it no longer says the PM dispatches the Resolving build task (SupportQueue phaseWhy text ~l.2141 and the PM task brief). (4) Amend decisions/0184 \u00a78 with a note: 'Tier IV ruling, CIO, #124: code adds the Build step after Scope'; update faq entry on how the PM decides (faq.md / app/ui/faq/ file). TESTS: new tools/support-step5-tests/build-after-scope.php running an Issue and a Request ticket from Scope Done to the Build task Queued/sent to toBuildJob (call rel-st...), plus negative cases: Scope not done, a Resolving task already open, conditional step with no code need (stays person-added), second load() idempotent; rerun existing support-step5-tests and support-tests. Tier stays I.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): Prior Ruling Check GO. No decision forbids code adding the Build step; it extends 0184 \u00a78 in place (R3). Condition: the conditional build steps (request.r3, alert.r3) are pulled by code only when the Scope result or Done-when shows the request needs code; issue.r1 and other conditional steps stay person-added. Plan files: app/lib/SupportQueue.php load() and phaseWhy, app/lib/SupportRun.php (test only), decisions/0184 note, FAQ file; test tools/support-step5-tests/build-after-scope.php.",
+     "cite": "decisions/0184 \u00a78; app/lib/SupportQueue.php load() l.1935; releases/support-queue-playbooks.json request.r3, alert.r3, issue.r0"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4862,
+     "evidence": "Prior Ruling Check GO with conditions; plan recorded in the result."
+    }
+   ],
+   "session": "st-4862-270102101940"
   }
  ]
 }
