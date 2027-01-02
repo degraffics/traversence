@@ -86827,6 +86827,16 @@
    "evidence": "Cause found in code, not data (no data change needed). site/app/lib/SupportRun.php:3273 (said()) builds every applied-action thread line as 'Applied (<source>, <who>): <type>: <words>' with the raw action type, so a withdrawal shows 'task_withdraw'. The words for it are built at SupportRun.php:3358 (case task_withdraw): 'task #N (' . mb_substr(task, 0, 160) . '): ' . mb_substr(why, 0, 400): a fixed 160-character cut, not at a word boundary and with no ellipsis, hence the mid-word cut. Stored lines keep the 'task_withdraw' type text; other code matches on these prefixes (SupportRun.php:2338, 2897, 3058, 3101 match 'Applied (%): ruling/set_field/question'; none match task_withdraw lines by body, undo uses undo_data type), so the fix is safest at display: map type to plain words ('Task withdrawn: <reason>') where the thread renders (admin/support-ticket-console.php), and/or write the line as 'Task withdrawn: ...' at 3273/3358, with a word-boundary cut plus ellipsis helper replacing mb_substr(...,160). Same 160-cut pattern may affect task_add (mb_substr 300 at 3347). Not run: no browser test at 1280/390 in this step; it belongs to Build/Verify.",
    "actions": [],
    "session": "st-461-270102072337"
+  },
+  {
+   "n": 6511,
+   "task": 4483,
+   "ticket": 86,
+   "event": "started",
+   "call": "st-4483-270102072850",
+   "run": "53266307121",
+   "evidence": "Actions run 53266307121 started (call st-4483-270102072850)",
+   "session": "st-4483-270102072850"
   }
  ]
 }
