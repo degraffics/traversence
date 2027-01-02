@@ -82990,6 +82990,28 @@
    "run": "53258663387",
    "evidence": "Actions run 53258663387 started (call st-442-270102061306)",
    "session": "st-442-270102061306"
+  },
+  {
+   "n": 6205,
+   "task": 4226,
+   "ticket": 71,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause confirmed in the live mirror: tv_faq_source (sync-app/ui/faq-source.php:27-28) skips any folder whose topic.md lacks a '## Topic' line; app/ui/faq/140-how-the-site-works, 170-team, 180-work-queue hold entries but no topic.md (150 has one: '## Pulse and notifications'). decisions/0057 (format: '## Topic' then '### Question') says nothing making the skip a rule; the code comment only describes the behaviour. So it is a data gap, not a deliberate rule. Within Tier I.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause: a missing topic.md (not a deliberate rule). Fix: add topic.md with a ## Topic line to 140-how-the-site-works, 170-team and 180-work-queue; keep the code skip, but add a test that fails when a folder with entries has no topic.md, or when its entries do not render on faq.php.",
+     "cite": "sync-app/ui/faq-source.php:27; decisions/0057 format rule; tools/faq-tests"
+    },
+    {
+     "type": "task_add",
+     "task": "Add topic.md (## Topic line) to app/ui/faq/140-how-the-site-works, 170-team, 180-work-queue, and add a faq-tests check that fails when a folder with entries has no topic or its entries do not render; ship with FAQ entry per R16",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4226-270102060836"
   }
  ]
 }
