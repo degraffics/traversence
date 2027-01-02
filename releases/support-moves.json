@@ -85569,6 +85569,26 @@
    "evidence": "Precondition not met. The ticket's own thread and results show CFO task #4403 (record a console balance reading above the $2.00 floor) is still Running (restarted as call st-4403-270102070148); no new balance reading is recorded. The last known balance is $1.97, at or under the floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so re-running #4353 now would be refused again for the same reason. I did not re-run it or change the floor. Re-queue this task once #4403 is Done with a reading above $2.00.",
    "actions": [],
    "session": "st-4413-270102070050"
+  },
+  {
+   "n": 6409,
+   "task": 4336,
+   "ticket": 82,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question beyond the Escalated state from the clock (1440 min in Diagnosing passed, tier I). Done-when is specific and testable; duplicate check Go (no other open ticket with the same cause); ADR check 'open' means no decision contradicts it, and R38 (instant inside, events not check-ins) plus R0 (code does routine work) support it. Tier I: decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Proceed: the Done-when stands as written (on a refusal release-send notifies the builder session named in the ticket latest builder record through the queue own notice path and records it was sent; past time allowed the PM is notified; a test covers both). Tier I, decided by the Project Manager; nothing goes to Jason. The waiting task Locate the cause in the data may now run.",
+     "cite": "CLAUDE.md R38, R0, R20 (Tier I decided in its lane); ticket Done-when"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered: Done-when stands, Tier I, no Founder ruling needed. Diagnosing continues with task 447."
+    }
+   ],
+   "session": "st-4336-270102070147"
   }
  ]
 }
