@@ -98966,6 +98966,23 @@
    "run": "53295443429",
    "evidence": "Actions run 53295443429 started (call st-5030-270102121031)",
    "session": "st-5030-270102121031"
+  },
+  {
+   "n": 7509,
+   "task": 637,
+   "ticket": 142,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located. (1) AccountDeletion::run (site/app/lib/AccountDeletion.php lines 57-150) touches no support_* table: grep 'support' there finds only the support@ email text. (2) Member data sits in support_tickets (sender_uid, about_uid, made_by_uid, sent_by text, subject, request), support_thread (body, evidence), support_tasks (task, evidence), support_ticket_links, support_reads (uid, who); table defs in SupportQueue.php lines 89-172 and 222-235. (3) No account-deletion-test exists: git ls-files tools shows no such file; only tools/trip-tests/trips.php calls AccountDeletion::run. So the Done-when cannot pass today. (4) privacy.php keeping list has no support-records line (#keep). Fix, per the Tier I ruling (erased with the account after the 30-day window; legally required records kept): in AccountDeletion::run, inside the transaction via $do, for tickets where sender_uid/about_uid/made_by_uid = uid: blank subject/request/sent_by, blank support_thread body/evidence and support_tasks task/evidence of those tickets, set the uid columns NULL, and delete support_reads where uid = uid. Keep ticket number, status and dates as a bare record. Add tools/support-tests/account-deletion-test.php building a member ticket with thread/task, running run(), asserting no member text or uid remains. Add one line to privacy.php#keep.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: erase support records in AccountDeletion::run, add account-deletion-test for support records, add the privacy.php keeping line",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-637-270102120530"
   }
  ]
 }
