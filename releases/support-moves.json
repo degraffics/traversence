@@ -73983,6 +73983,16 @@
     }
    ],
    "session": "st-3864-270102024808"
+  },
+  {
+   "n": 5481,
+   "task": 275,
+   "ticket": 28,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Item 3 (Tests) read by running both named tests: php tools/support-step5-tests/live_rederive.php $SITE_APP -> '55 checks, 0 failed' (PASS). php tools/release-watch-tests/watch.php $SITE_APP -> '48/54 passed', 6 FAIL: incident record (rule/release/ticket/time/evidence/action), no second incident on a later tick, 'with its incident', 'release withdrawn by itself: one ticket', byte check outcome seen by PmCommand::byteChecked (zip and release.json tickets), next run records nothing twice. Every failure sits beside SQL errors in this test DB ('Unknown column role' in INSERT INTO, 'i.role' in WHERE, 'session_at', missing crawler_sources table), so the cause looks like the job's test schema being behind the code, not the Live-event re-derive; I could not prove that here. The Done-when needs both tests to pass, so No-go until watch.php passes (fix the test DB schema/migrations in the job or the tests, then re-verify).",
+   "actions": [],
+   "session": "st-275-270102024914"
   }
  ]
 }
