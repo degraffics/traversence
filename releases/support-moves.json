@@ -86738,6 +86738,22 @@
    "evidence": "Read the packet and thread. Rulings of tasks #2711, #2903, #3318, #3682 and #3894 already decide this (decisions/0164: code never merges or edits a person's words): guides town:228 and town:226 are the expected result of the town merge, not a fault. Task #2100 stays open for a human Editor with admin access at https://traversence.com/admin/explore/place_guides. No session or code merges, edits or deletes the guides, and nothing goes to Jason. The ticket's Done-when is unchanged and is met only when the Editor records the comparison on #2100. No new ruling added: it would repeat those.",
    "actions": [],
    "session": "st-4474-270102072011"
+  },
+  {
+   "n": 6504,
+   "task": 4475,
+   "ticket": 682,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (machinery, no site change). Checked files: SupportQueue.php 287016 B (list code: SORTS/orderBy/listOrder l.666-674, listPage l.721, statusCounts l.3038, statusSplit l.3047, listByStatus l.3075), support-console.php 54827 B, design/mockups/2487/build-notes.md 2246 B, tools/support-step5-tests/support-list-status-test.php 562 B. Cause: batch rel-st2789-270102053256 CANNOT, no files carried + too big. PLAN: split release 2 of #2526 into 4 releases, each with files carried whole. A: new app/lib/SupportList.php takes statusCounts/statusSplit/listByStatus/listOrder/listPage from SupportQueue.php (thin delegating stubs left there, carried as excerpt/patch) + status row, split line, priority-then-tier ordering; files: SupportList.php, support-console.php, build-notes.md, the test. B: folding sections kept per login, first 5 and See all (SupportList.php, support-console.php, test). C: search, filters, waiting line (same files). D: phone rows at 390 and short titles (support-console.php, build-notes.md, test). Tests: php tools/support-step5-tests/support-list-status-test.php \"$SITE_APP\" extended each release (status row, ordering, folding, filters, phone rows); PASS lines cited as evidence.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4475,
+     "evidence": "Plan recorded in result: four releases A-D, files and tests named."
+    }
+   ],
+   "session": "st-4475-270102072042"
   }
  ]
 }
