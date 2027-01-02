@@ -71359,6 +71359,22 @@
     }
    ],
    "session": "st-2854-270102015713"
+  },
+  {
+   "n": 5271,
+   "task": 2859,
+   "ticket": 11,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #1692's thread: build job rel-st1692-270101005704 and rel-st1692-270101013009 both ended with no release (no answer, blank, or unhandled); the automatic retry 1 of 1 was already used; machinery ticket TRV-20270101-00015 is open for the repeated build-job failure. A third run with unchanged inputs would repeat the same failure, so escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #1692 failed twice with no release (rel-st1692-270101005704, rel-st1692-270101013009); its retry is used and machinery ticket TRV-20270101-00015 is open. Rerunning unchanged would fail again; the next tier rules on it."
+    }
+   ],
+   "session": "st-2859-270102015731"
   }
  ]
 }
