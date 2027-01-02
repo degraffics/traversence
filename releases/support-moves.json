@@ -71081,6 +71081,16 @@
    "run": "53232681574",
    "evidence": "Actions run 53232681574 started (call st-3785-270102015806)",
    "session": "st-3785-270102015806"
+  },
+  {
+   "n": 5249,
+   "task": 3459,
+   "ticket": 636,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the alert's request says support move 4517 (task #2672) on TRV-20270101-00138 was refused with 'task_done: TRV-20270101-00138 is closed' (agent session st-2672-270101193437). Cause: a task_done result was sent for a ticket that had already closed, so the queue correctly refused to change a closed ticket's task. It is not a fault in the move code. The move's intended work was only to mark task #2672 done, and the ticket is closed, so nothing is left to re-record. The ticket's ADR and duplicate checks (task 3457) were Go; it is a repeat of the same kind as its related tickets (TRV-20261225-00137 etc.). No files or tests were named. Suggest the Project Manager (task 3733) close this as expected-refusal, with no re-send.",
+   "actions": [],
+   "session": "st-3459-270102015315"
   }
  ]
 }
