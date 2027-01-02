@@ -85334,6 +85334,23 @@
     }
    ],
    "session": "st-4402-270102065504"
+  },
+  {
+   "n": 6389,
+   "task": 4404,
+   "ticket": 697,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Scope: no file or function changes (tools/batch/release_job.py job() only builds the packet and never reads the balance; ReleaseJob and the Batch lane are not at fault). Cause is the API balance of $1.97, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the floor stays. Steps: (1) CFO task 4403 records a new console balance reading above $2.00 (money, R36, not decided here); (2) re-run task 4353 on TRV-20261225-00022 so its build job is sent. Tests: none apply, as no code changes; proof is the balance reading above the floor and the job's send on 4353. Done-when on the ticket already states this.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #4353 on TRV-20261225-00022 once the balance reading is above the floor, and confirm its build job is sent",
+     "action": "task",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4404-270102065555"
   }
  ]
 }
