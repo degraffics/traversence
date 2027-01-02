@@ -83970,6 +83970,16 @@
    "run": "53260542520",
    "evidence": "Actions run 53260542520 started (call st-416-270102063125)",
    "session": "st-416-270102063125"
+  },
+  {
+   "n": 6280,
+   "task": 4332,
+   "ticket": 695,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix type: data fix, no code change. Cause (tasks 4319/4320): FAQ folders 140-how-the-site-works, 170-team, 180-work-queue have entries but no topic.md, so app/ui/faq-source.php:27-28 skips them (no '## ' line = no topic). Plan: re-request the release job for ticket #2428 with three new data files, naming each in the task's files: app/ui/faq/140-how-the-site-works/topic.md = '## How the site works'; app/ui/faq/170-team/topic.md = '## Team'; app/ui/faq/180-work-queue/topic.md = '## Work queue' (sentence-case folder name, as 150-pulse-and-notifications/topic.md is '## Pulse and notifications'). No PHP changes. Tests: tv_faq_markdown() must output the three topics with their entries and keep every existing faq.php# anchor (R16); the zip check shows only the 3 added files; the FAQ page loads at 1280 and 390. Recorded as the ruling on the ticket.",
+   "actions": [],
+   "session": "st-4332-270102062802"
   }
  ]
 }
