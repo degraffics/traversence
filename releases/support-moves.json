@@ -75246,6 +75246,23 @@
    "evidence": "Read #3891's two No-gos on the thread. Both say the same thing: its prerequisite, task #3890 (fix 1, which creates BuildFiles.php and build_files_outline.php), is still Running and not yet in main. That is a wait on ordering, not a decision for a higher tier. No escalation, so the code runs #3891 once more after #3890 lands.",
    "actions": [],
    "session": "st-3910-270102031540"
+  },
+  {
+   "n": 5587,
+   "task": 3908,
+   "ticket": 28,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (test-only; no app code changes; Tier I stays). Checked: live_rederive.php 55 checks, 0 failed (Done-when 1, 2 hold). watch.php 48/54 here; CTO's #3899 diagnosis (rec[0] is not the incident) is right for 3 checks but incomplete. Measured causes: (1) $records (tools/release-watch-tests/watch.php:51) reads every control_ticket_sessions row; needs AND kind='incident' (affects the checks at lines 130, 132, 144). (2) This job's control_ticket_sessions was pre-made by another test with an old shape (no 'role' column; SHOW CREATE TABLE confirms), so ReleaseWatch's record INSERT fails ('Unknown column role', 'i.role'), giving the failing byteChecked checks (~lines 200-206) and the 'release withdrawn by itself' check. watch.php never calls QueueDispatch::ensureRecords(). A trial with only ensureRecords plus the kind filter gave 47/54 because CREATE IF NOT EXISTS does not add 'role' to an existing table, so both edits are needed. (3) 'crawler_sources' missing is a tidy-sources log line, not a check. FILES/CHANGES: only tools/release-watch-tests/watch.php: (a) line 16 setup: call QueueDispatch::ensureRecords($pdo) and add, guarded by information_schema/SHOW COLUMNS (R34), any missing column (role VARCHAR(80) NOT NULL DEFAULT '') on control_ticket_sessions; (b) line 51: add AND kind='incident'. Nothing removed (R3: every check kept, none dropped). TESTS that prove it: php tools/release-watch-tests/watch.php $SITE_APP -> 54/54 (also on a fresh DB and a reused one); php tools/support-step5-tests/live_rederive.php $SITE_APP -> 55 checks, 0 failed. Then Verify item 3 reads Go. Integration map: ReleaseWatch::onLive -> SupportRun re-read (unchanged, proven by live_rederive.php (m)); QueueDispatch::ensureRecords is the existing table maker (used, not changed). Optional follow-up for the builder: make QueueDispatch::ensureRecords add 'role' to an older table, so the test needs only (b).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: fix tools/release-watch-tests/watch.php per the plan (ensureRecords + missing role column guarded by SHOW COLUMNS at setup; AND kind=incident in $records); run watch.php (expect 54/54) and live_rederive.php (55/0); send the release",
+     "action": "build",
+     "agent": "Chief Technology Officer"
+    }
+   ],
+   "session": "st-3908-270102031515"
   }
  ]
 }
