@@ -72624,6 +72624,16 @@
    "run": "53234878280",
    "evidence": "Actions run 53234878280 started (call st-3838-270102021838)",
    "session": "st-3838-270102021838"
+  },
+  {
+   "n": 5371,
+   "task": 3830,
+   "ticket": 649,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (build exists: PR #3188 head 0a472bb3, go-codes-dynamic-3.zip, 22 files, 8 scoped code files on the live mirror). Scope/Done-when unchanged (already includes page-code-follows-record and sold-code act refusal). By file: app/lib/ShortCodes.php (issueGo/forPage insert dynamic=1; RECORDS/recordOf/recordPath/recordFor; resolve via record; staffRepoint/staffUndo); app/lib/QrIssue.php (gateOpen, lockedWhy, fix() opens non-Wi-Fi codes for buyer while gate open, Undo; Wi-Fi stays static via DIRECT); app/admin/tools.php market/codes act (Repoint/Undo refused on a sold code, reason + order link); website/api/go-codes.php, website/qr/manage.php, website/qr/index.php (pencil greyed with reason when locked); app/migrations/2027-01-02-go-codes-dynamic.sql (UPDATE only, data_reason, safe twice); FAQ 0020/0060/0080/0137 reworded; 0094 note via PR #3187 (merge with release). Integration map: handoffs/649-map.json. Tests: tools/trvgo-tests/go-codes-dynamic.php and offers.php (sold-code direct act POST refused). I ran go-codes-dynamic.php from the branch against the mirror with the zip laid over: 50 checks, 0 failed (FAQ 0020/0080 ok). offers.php would not run in my sandbox (fatal in CartHold.php:223 from CartCheckout::place, environment); builder reports 85/85, not re-proven by me. Caveats: ticket Rulings is empty so move 5129 is cited from the relayed request; gates needed again on r3 sha: planning, design, build, CTO, CFO, Guard. Out of scope: commercial.md 1.2 wording (CFO follow-up).",
+   "actions": [],
+   "session": "st-3830-270102021427"
   }
  ]
 }
