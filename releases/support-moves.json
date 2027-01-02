@@ -86886,6 +86886,23 @@
     }
    ],
    "session": "st-4461-270102072454"
+  },
+  {
+   "n": 6516,
+   "task": 4480,
+   "ticket": 709,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and earlier results (4449-4452, 4470). Cause: send of build job rel-st4448 refused by the money guard rail (balance 1.98 USD <= floor 2.00 USD, Thresholds api_floor_usd, 0183 s4.3); working as designed, no code/data/setting change. Scope: nothing to build; floor not lowered (R36). Done-when: task 4448 re-runs by hand (no paid job) or after the balance is above the floor, and is accepted on TRV-20270102-00054.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No code change needed. The refused build job is not re-sent while the API balance is at or under the 2.00 USD floor; task #4448 on TRV-20270102-00054 is re-run by hand (no paid job) or once the balance is above the floor, and is accepted there.",
+     "cite": "decisions/0183 s4.3 (Thresholds api_floor_usd); task 4470 result"
+    }
+   ],
+   "session": "st-4480-270102072514"
   }
  ]
 }
