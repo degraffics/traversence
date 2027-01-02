@@ -97081,6 +97081,21 @@
    "run": "53290015473",
    "evidence": "Actions run 53290015473 started (call st-4934-270102111919)",
    "session": "st-4934-270102111919"
+  },
+  {
+   "n": 7354,
+   "task": 4967,
+   "ticket": 133,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Plan steps 2-7). Checked: playbook_check.py prints 48 'GAP (tool to build)' lines (11 playbook steps, 37 rule lines from rules_registry enforcement=memory); test_playbook_check.py: 20 tests OK. R3 reuse search: tools/page-audit/playbook_check.py (gap listing, line ~186), rules_registry.py (rules.json, harm_rank), ticket.py and queue.py exist; no existing per-rule check tool; nothing dropped or replaced. SCOPE: this ticket is the parent; it builds no check itself. It files 48 child Work tickets, one per GAP line, ordered by playbook steps unblocked (shared tools first: data-correction action with backup and Undo = issue.r1/r3, correction.r1, billing.r2, alert.r1; read-only diagnosis = issue.d2, correction.d2; integration-map tests = request.r3, alert.r3; then the remaining single steps; then rule lines by harm_rank). FILES: (1) tools/page-audit/playbook_check.py: add gap_records() returning id, kind, steps_unblocked, R5 basis; existing output unchanged; (2) tools/page-audit/file_gap_tickets.py (new): reads gap_records, opens one ticket per GAP through tools/page-audit/ticket.py, safe twice (skips a GAP already ticketed, keyed by its id), each ticket names its R5 basis (checklist item, live harm or money protected) or is logged not built, and is ADR-manager-checked first (R3, R20). TESTS: tools/playbook-tests/test_gap_tickets.py (new): 48 records, unique ids, order by steps unblocked, second run files none, a GAP without an R5 basis is logged not ticketed; plus existing test_playbook_check.py stays OK. DONE-WHEN (unchanged): playbook_check-test passes; each of the 48 GAP lines has its own Work ticket. INTEGRATION MAP: the playbook JSON releases/support-queue-playbooks.json and rules.json are read only; the ticket tool writes the queue; as each child ships, its GAP line disappears from playbook_check output, so the count falls 48 to 0. CLAIMS: claim the three files above via checkout.py before writing; one release, one zip. Tier 1 stands; R5 applies per child.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: file 48 child Work tickets (one per GAP line, ordered by playbook steps unblocked, each with its R5 basis) via a new file_gap_tickets.py fed by playbook_check.gap_records(); tests in tools/playbook-tests/test_gap_tickets.py."
+    }
+   ],
+   "session": "st-4967-270102111749"
   }
  ]
 }
