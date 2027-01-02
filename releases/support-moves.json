@@ -72295,6 +72295,21 @@
    "evidence": "Prior Ruling Check (CTO, Tier IV), ticket 649. WHAT IS REMOVED/REPLACED: (1) 0094 'page: never edited' (decisions/0094:33); (2) the static/saved split and C2c's 'issueGo, dynamic 0' (0094:150,194-196); (3) a sold/static code's locked destination. All are replaced in place (no file or data dropped: migration is UPDATE-only, dynamic=1 + payload rec/id, data_reason, safe twice; Wi-Fi stays static via QrIssue::DIRECT). AUTHORITY: the ADR carried out is Jason's Tier-5 stated direction, move 5129 ('make all go codes dynamic and use the paid for gate to unlock dynamic access... any code other than wifi can be modified'), with his example move 5133 (listing 8807 / trvgo.us/596fw5); under R20 his stated direction is the ruling. It is recorded in the 0094 note (PR #3187 head 7447e7a3, R&Q Go 01:08) which names what it replaces, and 0098 4a already allowed every code to go dynamic. The check PASSES, so no new Jason OK is needed; the Tier 4 CTO records it here, and the paid-money side is the CFO's (Go on r1 and r2: no price/charge/refund change, R36/R29 ok). CAVEAT: ticket Rulings is empty (no '[Jason's own' entry): move 5129 is cited from the relayed request, not a site-marked ruling; the 0094 note (PR #3187) is not yet merged into main (git grep on decisions/0094 here shows the old text), so merge it with the release. PLAN (r2 zip, PR #3188; files on the live mirror, not in this repo): ShortCodes.php (issueGo/forPage dynamic 1; resolve via recordPath from payload rec/id; staffRepoint/staffUndo move target_key), QrIssue.php (fix() opened to the owner only while gateOpen: QR plan or business Core+, never guest/revoked/paused; lockedWhy), app/admin/tools.php market/codes (staff Repoint/Undo for page and link codes; OPEN BLOCKER from CTO No-go 5206+: in the act handler before the staffRepoint/staffUndo call ~line 1568, refuse repoint/undo when OwnCodeOffers::staffLine($pdo,$id) is set, refunds stay on the order), website/api/go-codes.php, qr/manage.php, qr/index.php, migration 2027-01-02-go-codes-dynamic.sql, FAQ 0020/0060/0080/0137 reworded, 0094 note. TESTS: tools/trvgo-tests/go-codes-dynamic.php (50/50 on MariaDB, incl. router 596fw5 -> listing 8807, migration twice) and tools/trvgo-tests/offers.php extended with a direct act=repoint and act=undo on a sold code that must throw and leave target and payload unchanged; run both with $SITE_APP before the gate. Those test and map files are in the builder's PR #3188, not in main here (not_found in packet), so I did not run them in this step.",
    "actions": [],
    "session": "st-3819-270102020826"
+  },
+  {
+   "n": 5346,
+   "event": "record",
+   "kind": "result",
+   "note": "go-codes-dynamic-3.zip (sha256 ea8aa7dab68128dba29ae26d8acf9c15d26f5ee899961e1d0db0c3d829d49ff3) on PR #3188 head 0a472bb3; replaces go-codes-dynamic-2 (withdrawn). offers.php 85/85 (84/85 with r2), go-codes-dynamic.php 50/50, map_check Go, zipcheck no new failures, release_send preflight passed (waits on build and tier4 cto/cfo/guard on this sha). Gates needed again: planning, design, build, CTO, CFO, Guard.",
+   "role": "Builder (r3, CTO No-go move 5253)",
+   "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3188"
+   ],
+   "evidence": "go-codes-dynamic-3.zip (sha256 ea8aa7dab68128dba29ae26d8acf9c15d26f5ee899961e1d0db0c3d829d49ff3) on PR #3188 head 0a472bb3; replaces go-codes-dynamic-2 (withdrawn). offers.php 85/85 (84/85 with r2), go-codes-dynamic.php 50/50, map_check Go, zipcheck no new failures, release_send preflight passed (waits on build and tier4 cto/cfo/guard on this sha). Gates needed again: planning, design, build, CTO, CFO, Guard.",
+   "key": "sm-go-codes-dynamic",
+   "context_k": 100,
+   "at": "2027-01-02T02:12:42Z"
   }
  ]
 }
