@@ -83405,6 +83405,24 @@
    "verdict": "go",
    "sha": "270f5af172a4d077a73241f80456b1b91894f8a0cbe933fe7bfbf8067ba6510d",
    "at": "2027-01-02T06:21:43Z"
+  },
+  {
+   "n": 6239,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go, one fix (sha verified). The five earlier points (6156) are fixed; unticked ways, versioned disclosures, double opt-in, no enumeration, hidden listings, Privacy line and 0066 pass. Defect: Subscribers::save() writes consent events before its checks can refuse the save, with no transaction. E.g. tick Phone calls with no topics ticked: the save is refused, but 'Agreed to phone calls' (with disclosure version) stays in the never-edited record; untick Email and all topics while calls stay on, or untick Email and tick calls with no phone: 'Stopped email' is recorded but email stays on. Fix: in save() run every check (email/phone/postal, topics) before any event() call, or collect the events and write them only after the state UPDATE (all or nothing). Add r1-flow tests: a refused save adds no biz_sub_consent rows and changes no state, for both cases. Note, not blocking: a repeat signup with a known email replaces that person's settings key (3 a day); the new link goes only to their email. Hand-off for the session manager: builder session_01CXLi5kEBNDUjwt5MD8Ysjb is at 178k context, past 150k, so no further round from that session: it writes handoffs/ses-4941993ad5c2-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jYRgtJneZvVTTmhqb",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go, one fix (sha verified). The five earlier points (6156) are fixed; unticked ways, versioned disclosures, double opt-in, no enumeration, hidden listings, Privacy line and 0066 pass. Defect: Subscribers::save() writes consent events before its checks can refuse the save, with no transaction. E.g. tick Phone calls with no topics ticked: the save is refused, but 'Agreed to phone calls' (with disclosure version) stays in the never-edited record; untick Email and all topics while calls stay on, or untick Email and tick calls with no phone: 'Stopped email' is recorded but email stays on. Fix: in save() run every check (email/phone/postal, topics) before any event() call, or collect the events and write them only after the state UPDATE (all or nothing). Add r1-flow tests: a refused save adds no biz_sub_consent rows and changes no state, for both cases. Note, not blocking: a repeat signup with a known email replaces that person's settings key (3 a day); the new link goes only to their email. Hand-off for the session manager: builder session_01CXLi5kEBNDUjwt5MD8Ysjb is at 178k context, past 150k, so no further round from that session: it writes handoffs/ses-4941993ad5c2-<release>.md and the session manager starts a fresh builder from it.",
+   "key": "ses-4941993ad5c2",
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "270f5af172a4d077a73241f80456b1b91894f8a0cbe933fe7bfbf8067ba6510d",
+   "handoff_for": [
+    "session_01CXLi5kEBNDUjwt5MD8Ysjb"
+   ],
+   "at": "2027-01-02T06:22:37Z"
   }
  ]
 }
