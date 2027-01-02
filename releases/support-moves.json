@@ -68601,6 +68601,22 @@
    "run": "53220333040",
    "evidence": "Actions run 53220333040 started (call st-3718-270102000410)",
    "session": "st-3718-270102000410"
+  },
+  {
+   "n": 5057,
+   "task": 3745,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3741's No-go on the thread: the release job needs GaugeTasks.php, SupportRun.php and SupportQueue.php whole, and none was given; the system states 'Not re-sent: the same packet gets the same answer.' A plain re-run would repeat the No-go, so it is not chosen. Fix B (#3740) is still running and the build routing is machinery that a session must handle, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3741 stopped because the release job was given no files (needs GaugeTasks.php, SupportRun.php, SupportQueue.php). Re-running the same packet would get the same No-go, so the ticket needs a change of route, such as a session doing it as a machinery fix, and not a repeat."
+    }
+   ],
+   "session": "st-3745-270102000106"
   }
  ]
 }
