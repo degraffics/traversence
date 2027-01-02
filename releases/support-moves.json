@@ -74748,6 +74748,22 @@
    "evidence": "PR #3190 (head 0ac3d7c7d114) merged by release-send: Release & QA Go on its head from another session, checks green (move 23212).",
    "ticket": 562,
    "at": "2027-01-02T03:07:44Z"
+  },
+  {
+   "n": 5544,
+   "task": 3887,
+   "ticket": 32,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (PM; read support_gates.py, release_send.gates() l.442-490, queue.py l.288-303 and support_only() l.700, records.py, records-fold.yml; CTO's plan of task 3872 needs one correction: gates are no longer recorded via queue.py (refused since support move 476), they go through support_move.py record decision --gate onto releases/support-moves.json, read by support_gates.thread()/as_gate_move() into release_send.gates()). SCOPE: a gate Go counts only if its move was landed by the records fold (records-fold.yml, github-actions / the records-writer app), which is already a workflow-only writer; a gate move pushed straight to main by a session never counts. DESIGN: (1) records_fold.py: each move it lands gets attest={workflow:'records-fold', run_id:GITHUB_RUN_ID, request:<Records-Request id>} (commit trailer already exists); sessions cannot write via that run. (2) support_gates.as_gate_move() carries attest into the record; NEW pure attested(move, runs) in release_send.py. (3) release_send.gates(): for planning/adr/build/tier4 a Go counts only if attested(); else missing says 'its Go (move N) was not landed by the records fold (no workflow attestation)'. Verification is by the pick job (holds a read token) calling the GitHub API for run_id: workflow path records-fold.yml, head_branch main, conclusion success, and the move's commit is in that run (git log %H on the move's line, author github-actions/records-writer, Records-Request trailer matching); a hand-typed attest in a session's own commit fails because its commit is not authored by the fold and the run does not contain it. (4) Gate recording: support_move.py record --gate forces the records path (records.mode 'records', never 'main') so the fold is the writer; pre-existing gates (moves before the cut-over n) stay counted, new cut-over constant ATTEST_FROM_N in support_gates.py. FILES: tools/page-audit/records_fold.py, records.py (force fold for --gate), support_gates.py, release_send.py (gates, attested), tools/page-audit/support_move.py (force path), .github/workflows/release-send.yml (pass run data to pick; permissions actions: read). TESTS: new tools/workflow-tests/test_gate_attested.py: (a) fold-landed Go with matching run counts; (b) gate written straight to releases/support-moves.json/queue-moves.json by another session, with or without a forged attest field, never counts (missing names it); (c) forged attest with a real run id whose commit does not contain the move fails; (d) pre-cut-over gate still counts; (e) later No-go still undoes a Go; plus re-run gates_test.py, test_gate_per_sha.py, test_support_only_gates.py, test_records_fold.py. RESIDUAL (stated, not hidden): the shared credential still lets a session dispatch the fold, so the fold must take the move's session from the request's own verified dispatch actor, not typed text; if it cannot, the attest proves 'written by the workflow', not 'who' - the CTO to rule at Tier 4 before Build. Proceeding to Design/Build by another session.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 3887,
+     "evidence": "plan recorded with files, functions and tests"
+    }
+   ],
+   "session": "st-3887-270102030158"
   }
  ]
 }
