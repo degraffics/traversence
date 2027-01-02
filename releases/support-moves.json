@@ -95410,6 +95410,29 @@
    "run": "53285441064",
    "evidence": "Actions run 53285441064 started (call st-4885-270102103519)",
    "session": "st-4885-270102103519"
+  },
+  {
+   "n": 7223,
+   "task": 4892,
+   "ticket": 748,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and 0184 \u00a71. Category Alert is right: the site's own code raised it (channel System, stable finding id build-job-st4887), and 0184's Alert playbook covers a system-raised notice with no affected ticket. Area config/releases is right: the alert names ReleaseJob, tools/batch/release_job.py and the Batch lane, and the intake mapped it to that one admin section. Priority 3 (Due) is confirmed: the error is the API balance of $1.98 being under the $2.00 floor (api_floor_usd, 0183 \u00a74.3). That is a deliberate hold, not a live harm, and the job is neither corrupt nor lost. Tier 1 is confirmed: restoring the balance or re-running the task after a top-up needs no Tier 2+ authority, and any spend decision stays with the money line. Cause for the next tasks: the job was never sent because of the floor, so re-running it will fail the same way until the Batch balance is above $2.00. release_job.py itself shows no defect. Both mapping fields are now confirmed, with nothing defaulted silently.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier is the 0180 tier of whoever holds authority); the error is the api_floor_usd hold under 0183 \u00a74.3, needing no higher authority"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The build job for TRV-20261225-00072 task #4887 is sent or re-run once the API balance is above the api_floor_usd floor, or its ticket records why it is held, and no repeat failure alert is open.",
+     "cite": "the ticket request and 0183 \u00a74.3 (Thresholds api_floor_usd)"
+    }
+   ],
+   "session": "st-4892-270102103109"
   }
  ]
 }
