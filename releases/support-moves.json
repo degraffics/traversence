@@ -99557,6 +99557,23 @@
     }
    ],
    "session": "st-5093-270102121938"
+  },
+  {
+   "n": 7559,
+   "task": 5097,
+   "ticket": 768,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, thread, decisions/0184 \u00a71, tools/batch/release_job.py). Category Alert confirmed: a failure the site found in itself (channel System, 0184 \u00a71). Area config/releases confirmed: build job rel-st5092 is raised by the Releases/Batch lane. Priority 3 (Due) confirmed: one build job (ticket TRV-20261225-00088 task #5092) is blocked, no live harm. Tier 1 confirmed: the cause is the Batch send refused at the API balance of $1.98, under the $2.00 floor (api_floor_usd, 0183 \u00a74.3). That is the floor guard working as designed, not a defect in release_job.py. A balance top-up, if wanted, is a separate money matter for the CFO/Tier 5 and not part of this ticket's fields. Next: read-what-raised-the-alert tasks 5095/5096 confirm the balance state.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Badge: tier at intake); cause is the api_floor_usd guard, decisions/0183 \u00a74.3"
+    }
+   ],
+   "session": "st-5097-270102121942"
   }
  ]
 }
