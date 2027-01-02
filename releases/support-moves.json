@@ -92832,6 +92832,16 @@
    "evidence": "Plan: nothing needed in code, data or settings by an agent. Read the packet, tools/batch/release_job.py and decisions/0184. release_job.py job() only builds the job dict and never touches the balance, so the twice-failed send is the money guard, not a defect: API balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). Files changed: none. Tests: none apply; no test named, none run. What clears it: a new API balance reading above $2.00 in Thresholds & gates, API balance, a money call under R36 for the CFO lane or Tier 5, not an agent's. Do not lower the floor. After the reading, task #4516 is re-run from TRV-20261225-00037. Tasks 4519, 4520 and 4521 found the same cause.",
    "actions": [],
    "session": "st-4756-270102093046"
+  },
+  {
+   "n": 7011,
+   "task": 4751,
+   "ticket": 734,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the alert's own words (packet request): build job rel-st4748-270102093004 was not sent because the API balance is $1.98, at or under its floor of $2.00 (Threshold api_floor_usd, decisions/0183 \u00a74.3); the site's AI and Batch sends wait for a new balance. Code re-sent once and hit the same guard. So this is not a fault in the job's packet, tools/batch/release_job.py or ReleaseJob: release_job.py only builds the prompt and the floor check is the intended guard (R36: no spend without cover). Fix is a balance top-up/new funds (a Tier 5 money matter, not a code change), after which task #4748 on TRV-20261225-00056 is re-run from its ticket. tools/batch-tests/e2e_chain_test.php is the only repo file naming api_floor_usd; I did not run it.",
+   "actions": [],
+   "session": "st-4751-270102093006"
   }
  ]
 }
