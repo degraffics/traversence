@@ -99324,6 +99324,16 @@
    "evidence": "Read live mirror (site/app/lib). Cause: the held-place check (Landmarks::isProtected via SupportQueue::privacy) runs in only two spots: replies (SupportQueue.php:1054,1494; replyHeld) and the staff form (SupportIntake::heldKind, called only from fromStaff, SupportIntake.php:382, which sets the 'sensitive' flag/'held' evidence and Held line at 326-334). SupportIntake::receive() (SupportIntake.php:207-220) takes 'sensitive' only from a staff payload's _code, so requests from Customer, Business, Agent, System, Audit and Work-queue import channels are never checked: no sensitive flag, so SupportQueue::visibilityFor (350) does not hold them in list/ticket/log. SupportRun::packet (2884-2950) copies request, subject and thread through unmark() only, with no held-place check, so a named held place reaches the agent packet. Not a data problem: no rows to fix; it is code coverage, consistent with R33/0164 R7 (ruling on ticket). No tools/support-0066 test exists yet (ls tools: support-tests, support-step3/5-tests etc. only); the Done-when test must be built. Fix outline: call heldKind in receive() for every source (set sensitive and held evidence), and in packet() mask or flag held places in request/thread; then add support-0066-test covering list, ticket, log and packet.",
    "actions": [],
    "session": "st-640-270102121454"
+  },
+  {
+   "n": 7540,
+   "task": 5093,
+   "ticket": 140,
+   "event": "started",
+   "call": "st-5093-270102121938",
+   "run": "53296447010",
+   "evidence": "Actions run 53296447010 started (call st-5093-270102121938)",
+   "session": "st-5093-270102121938"
   }
  ]
 }
