@@ -83990,6 +83990,16 @@
    "evidence": "Cause located in code (live mirror site/app/lib/SupportRun.php:1727-1735, afterAnswered). It loads the done task (Done, 'Answer the escalation' or decide via answerOf) and the ticket (must be Escalated), returns only when tier>=5, then applies 'higher_tier_acted' naming whatever agent the task had ('the '.agent). It never compares the task's agent with self::answerer((int)$k['tier']) (line 1724: Project Manager at Tiers I-II, CEO above), and never reads the tier the task was queued at. So a PM task queued at Tier I that finishes after the ticket was raised to Tier III/IV closes the question with no refusal and no thread note. Same gap on the watchdog path (answerOf, line 1627, anyRuling=true). Fix: in afterAnswered, after the Escalated/tier>=5 checks, if one(agent) !== answerer(tier) (tier-rank, not name, if roles map further), refuse: SupportQueue::apply a thread note 'Refused: answer from <role> is below Tier N; <answerer> must answer', leave the ticket Escalated; add a test that queues the task at Tier I, raises the ticket to III, completes the task, and shows it refused. Ruling on thread (tier stays I, time alone never changes tier) confirmed. No code changed in this step.",
    "actions": [],
    "session": "st-407-270102062801"
+  },
+  {
+   "n": 6282,
+   "task": 4339,
+   "ticket": 695,
+   "event": "started",
+   "call": "st-4339-270102063311",
+   "run": "53260718944",
+   "evidence": "Actions run 53260718944 started (call st-4339-270102063311)",
+   "session": "st-4339-270102063311"
   }
  ]
 }
