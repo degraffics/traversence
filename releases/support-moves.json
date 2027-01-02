@@ -87243,6 +87243,16 @@
    "evidence": "Prior Ruling Check (Tier IV): the work carries out a recorded ruling, so nothing is dropped or invented. decisions/0184 note of 2026-12-25 (#2445, line 380; CTO moves 21892-22116, Tier 4 move 22122, ADR manager) sets that a wait on Jason passes the queue's turn on; it replaces the #2426 note's 'Escalated keeps it, Tier V included' (line 46) for that case only. Later note (line 407) adds the reminder. Built and live: Release #854 (handoffs/2445-build.md), SupportQueue::founderWait/endFounderWait; founder_wait.php 158 passed (task 467), Go read by task 552. Plan: no further change; no file or test to add. Remaining note: the 'Open' items in 2445-build.md (sideways list at 1280, Answer-the-escalation after a Tier V answer) need their own tickets, not this one. Every Done-when item is already Go, so the ticket can go to Verifying/Resolved.",
    "actions": [],
    "session": "st-4490-270102073821"
+  },
+  {
+   "n": 6548,
+   "task": 4495,
+   "ticket": 712,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (ticket request, thread) and tools/batch/release_job.py. Cause: build job rel-st4491-270102073922 for TRV-20261225-00034 task #4491 was refused at send by the balance guard, not by the job. The error reads 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. Code re-sent it once and it hit the same guard. release_job.py only builds the job dict (id, ticket, model, system, prompt, files); it has no send or balance logic, so the packet and ReleaseJob are not at fault. Nothing in the job needs fixing. It clears only when the API balance goes above $2.00, a top-up under the money line (R36, 0183 \u00a74.3). After that, task #4491 can be re-run from its ticket. I did not test the balance itself; I relied on the error text in the request. Confirm category Alert and area config/releases in the next task (#4496).",
+   "actions": [],
+   "session": "st-4495-270102073925"
   }
  ]
 }
