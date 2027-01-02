@@ -100228,6 +100228,16 @@
    "evidence": "Not re-sent. The thread shows no new API balance reading: the last known balance is $1.98, at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3), and the CFO task #5125 (enter a new reading, or record why none is due) was only queued at 12:32:36 and is not done. ApiBalance makes BatchRun::send refuse below the floor, so a re-send now would fail the same way (as the code's own re-send did). I did not read the live balance. Next: the CFO finishes #5125 with a reading above $2.00; then Operations & Reconciliation Manager re-runs this task (#5126) and re-sends rel-st5098 for TRV-20261225-00089 task #5098. If the CFO records that no reading is due, the ticket records the job was not needed, per the Done-when.",
    "actions": [],
    "session": "st-5126-270102123236"
+  },
+  {
+   "n": 7615,
+   "task": 5143,
+   "ticket": 771,
+   "event": "started",
+   "call": "st-5143-270102123757",
+   "run": "53298456484",
+   "evidence": "Actions run 53298456484 started (call st-5143-270102123757)",
+   "session": "st-5143-270102123757"
   }
  ]
 }
