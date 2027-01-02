@@ -79957,6 +79957,23 @@
    "evidence": "Plan: no files change, no release. e3836ac2d is an ancestor of main (git merge-base --is-ancestor passes). done_when_whole.php requires ../test-db.php (line 12) before MYSQL_TEST_DSN is read. python3 tools/workflow-tests/test_db_config_test.py: Ran 7 tests, OK. Scope: none; the Done-when already set (no release; defect #2387 fixed; 7/7) stands. Tests that prove it: tools/workflow-tests/test_db_config_test.py. Close as already-resolved in Verify.",
    "actions": [],
    "session": "st-4138-270102050258"
+  },
+  {
+   "n": 5964,
+   "task": 4133,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in live code, site/app/lib/SupportRun.php. (1) inPlace() (l.800) exempts only isAlert() (l.850: category Alert AND channel System): step 3 returns start() with no place; every other staff ticket goes to holdsPlace, then placesHeld() >= cap() (l.~826) which holds the task as PLACE 'in line'. (2) placesHeld() (l.856) also excludes only Alerts, so an exempt ticket would need the same exclusion or it would consume a place. (3) The marker already exists: ownRulings($pdo,$ticket) (l.3064) returns Jason's own recorded rulings (thread undo_data own:true, not undone, set only on his login via founderRuling, l.3156); rulingCounts() (l.3075) says if one still stands. Typed text cannot forge it (MARK_RULE, l.3085). (4) Data: this ticket #678 has rulings [] in its packet, since Jason's words (move 5907) were recorded on #659; so the fix must read a ruling on the ticket OR its parent/source ticket (#659, child releases via the intake/merge link), not only its own thread. Fix shape: add isFounderRuled($pdo,$ticket) (own ruling counts on the ticket or its parent), test it in inPlace right after the isAlert branch (AI cap aiHeld check kept, R36; no place, not counted), and in placesHeld's NOT(...) and freed/nextInLine/lineSql so a marked ticket is neither granted nor counted nor queued behind; every stage and gate still recorded. Test: tools/support-tests with capSeam/6 places held: marked ticket starts, unmarked waits. Not run here; diagnosis only.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: a ticket with a recorded Founder ruling (its own or its parent ticket's) starts outside RUN_CAP like an Alert, inside the AI cap; add test (6 places held: marked starts, unmarked waits)",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4133-270102050327"
   }
  ]
 }
