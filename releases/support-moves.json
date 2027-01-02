@@ -84186,6 +84186,21 @@
    "evidence": "Prior Ruling Check: no ruling blocks the change. Searched decisions/ for watchdog, allowed ticket, one ticket at a time, run_place: decisions/0184 (support queue) sets queue order 'priority, tier DESC, due_at, id' (SupportRun.php:707, 909) and one-ticket-at-a-time (note 2026-12-25, #2426), which support ordering the Escalated read the same way; nothing sets an arbitrary or unordered Escalated read, and 0088 is unrelated. No ADR removed or replaced, so no --drops needed. PLAN: (1) site/app/lib/SupportRun.php watchdog(): the Escalated SELECT (~line 1622) gets ORDER BY in queue order (allowed ticket first as at ~line 731, then k.priority, k.tier DESC, k.due_at, k.id) and excludes in SQL tickets already holding an open 'Answer the escalation%' task (NOT EXISTS, status Queued/Running/No-go) so skipped tickets no longer use up the limit 30 window and all are reached within two runs; PHP filters (questionOpen, Tier 5 brief sent, answered) stay. (2) Test: new tools/support-step5-tests/watchdog_escalated_order.php, with 40 Escalated tickets: run 1 reads the allowed ticket first and 30 in queue order, run 2 reaches the remaining 10; every one has its task within two runs; plus a regression that existing no_dead_ends.php still passes. (3) FAQ/ADR: short note in decisions/0184 on the ordering, as a note keeping the text above. Tier I, Done-when unchanged.",
    "actions": [],
    "session": "st-4342-270102063511"
+  },
+  {
+   "n": 6300,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: approve. r3: no page or style change since the approved r2 render (move 6250); r1-render.mjs 59 checks pass at 1280 and 390 on this zip.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate design: approve. r3: no page or style change since the approved r2 render (move 6250); r1-render.mjs 59 checks pass at 1280 and 390 on this zip.",
+   "ticket": 661,
+   "gate": "design",
+   "verdict": "approve",
+   "sha": "88d943cd3dc715c4b7c363750cf83a456b15aa03896cfdee7aac3cc639668a61",
+   "at": "2027-01-02T06:36:34Z"
   }
  ]
 }
