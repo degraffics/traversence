@@ -90513,6 +90513,22 @@
    "run": "53274559443",
    "evidence": "Actions run 53274559443 started (call st-4660-270102085038)",
    "session": "st-4660-270102085038"
+  },
+  {
+   "n": 6820,
+   "task": 4651,
+   "ticket": 101,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4650 question and No-go: build job not sent because the API balance is $1.98, at or under its $2.00 floor (api_floor_usd; decisions/0183 s4.3). Already retried once with the same No-go; machinery ticket TRV-20270102-00079 is open. A third run would fail the same way until the balance is topped up, which is beyond Tier I. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 4650 cannot run: API balance $1.98 is under the $2.00 floor (decisions/0183 s4.3). Its retry failed the same way; only a balance top-up fixes it, outside Tier I. Machinery ticket TRV-20270102-00079 is open."
+    }
+   ],
+   "session": "st-4651-270102084637"
   }
  ]
 }
