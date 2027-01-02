@@ -76986,6 +76986,22 @@
     }
    ],
    "session": "st-3984-270102040610"
+  },
+  {
+   "n": 5725,
+   "task": 3983,
+   "ticket": 664,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: the alert is the batch answer research/ai-results/site-build-rel-st3973-270102040421 (CANNOT; 1708 input tokens, so no file was attached). Cause: SupportRun::sendBuildJob (app/lib/SupportRun.php ~1770) collects source only from paths matching (app|website|trvgo)/*.php|js|css|json|html in the plans' evidence, read from the site mirror root. The fix lives in tools/page-audit/release_send.py (EXTRA_OK line 78, handover_pair ~134-137; both present) and tools/workflow-tests/release_send_test.py. Those are repo tools, outside that regex and the mirror, so nothing was attached, and the prompt's release format assumes PHP site files. Re-sending unchanged would give the same CANNOT. The fix is either a tooling-path change (tool edits by a session through handover PR) or extending sendBuildJob to attach named tools/ files from the repo; that is a Suggest a change, not applied here. Source for both tools is available in the repo (release_send.py read in full in the packet).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause: the build job (rel-st3973) got no source because sendBuildJob only attaches app/website/trvgo files from the mirror; the named fix is in tools/page-audit/release_send.py, so it answered CANNOT. Route the #2396 fix as a tooling change via a session handover PR (not the PHP batch path); suggest extending sendBuildJob to attach named tools/ files as a separate ticket.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; research/ai-results/site-build-rel-st3973-270102040421"
+    }
+   ],
+   "session": "st-3983-270102040609"
   }
  ]
 }
