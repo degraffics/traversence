@@ -92249,6 +92249,16 @@
    "run": "53277828544",
    "evidence": "Actions run 53277828544 started (call st-4713-270102092205)",
    "session": "st-4713-270102092205"
+  },
+  {
+   "n": 6964,
+   "task": 4734,
+   "ticket": 731,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no files and no tests change. release_job.py's job() only builds the packet and doesn't send it. The refusal came from the balance guard: API balance $1.98 is at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3). Scope: task #4733 (CFO) tops up the API balance above $2.00 (money, R36; the floor is not lowered), then task #4700 on TRV-20261225-00053 is re-run. Done-when, already set on the ticket, stands: the balance reads above $2.00 and the re-run's build job is sent and not refused by the guard. Proof: the re-run's send passes the guard. No test is needed.",
+   "actions": [],
+   "session": "st-4734-270102091844"
   }
  ]
 }
