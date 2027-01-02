@@ -258,6 +258,10 @@ SQL;
     public const PLACE_S8_KEY = 'support_run_place_s8';
     /** Tests only: called inside §8's transaction before its writes (a throw there leaves no marker, so the next request runs it). Nothing on the live site. */
     public static $placeSeam = null;
+    /** The last error the place step's own ticket could not be opened with (failure-no-ticket's fallback; read by tests). */
+    public static string $lastError = '';
+    /** True while the place step's failure opens its ticket. */
+    private static $placing = false;
 
     /**
      * sm-queue-six-tickets (#407 move 4747 §8; data_reason: "tickets worked before the ticket-held place (#407 move 4747 §8)"): once, while
@@ -268,11 +272,15 @@ SQL;
      */
     private static function placeStep(PDO $pdo): void
     {
+        if (self::$placing) return;   // its failure's ticket (SupportIntake::receive → ensure → here) never runs the step again inside itself
         try {
             $pdo->exec('CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
             $q = $pdo->prepare('SELECT COUNT(*) FROM site_release_settings WHERE k = ?'); $q->execute([self::PLACE_S8_KEY]);
             if ((int) $q->fetchColumn() > 0) return;
-        } catch (Throwable $x) { error_log('support place step: ' . $x->getMessage()); self::placeStepTicket($pdo, 'read its marker', $x); return; }
+        } catch (Throwable $x) { error_log('support place step: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
+            self::$placing = true; try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-run-place-s8', 'what' => 'The support queue\'s one-time step to ticket-held places failed (reading its marker)', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support place step) and fixes its cause (support #644, move 4747 §8); until then the marker is not written, the step runs again on the next request (a repeat counts on this ticket, keyed support-run-place-s8), and the 6 places count only tickets already holding one.', 'component' => 'support-queue'], $pdo); }
+            catch (Throwable $y) { self::$lastError = $y->getMessage(); } finally { self::$placing = false; }
+            return; }
         require_once __DIR__ . '/SupportRun.php';
         $own = !$pdo->inTransaction(); if ($own) $pdo->beginTransaction();
         try {
@@ -291,20 +299,10 @@ SQL;
             $q->execute([$line]); $lined = $q->rowCount();
             $pdo->prepare('INSERT IGNORE INTO site_release_settings (k, v) VALUES (?, ?)')->execute([self::PLACE_S8_KEY, (string) json_encode(['at' => gmdate('Y-m-d H:i:s') . ' UTC', 'held' => (int) $held, 'in_line' => $lined])]);
             if ($own) $pdo->commit();
-        } catch (Throwable $x) { if ($own && $pdo->inTransaction()) $pdo->rollBack(); error_log('support place step: ' . $x->getMessage()); self::placeStepTicket($pdo, 'move today\'s work to ticket-held places', $x); }
-    }
-
-    /**
-     * sm-queue-six-tickets (release-send 5edb8ae694e5, failure-no-ticket): §8's step failed; one system ticket, keyed (support-run-place-s8), so the
-     * step failing again on the next request counts a repeat on the open ticket and never opens a second. Never throws.
-     */
-    private static function placeStepTicket(PDO $pdo, string $doing, Throwable $x): void
-    {
-        try {
-            require_once __DIR__ . '/SupportIntake.php';
-            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-run-place-s8', 'what' => 'The support queue could not ' . $doing . ' (the one-time step to ticket-held places)',
-                'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support place step) and fixes its cause (support #644, move 4747 §8); until then the marker is not written, the step runs again on the next request, and the 6 places count only tickets already holding one.', 'component' => 'support-queue'], $pdo);
-        } catch (Throwable $y) { error_log('support place step ticket: ' . $y->getMessage()); }
+        } catch (Throwable $x) { if ($own && $pdo->inTransaction()) $pdo->rollBack(); error_log('support place step: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
+            self::$placing = true; try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-run-place-s8', 'what' => 'The support queue\'s one-time step to ticket-held places failed (moving today\'s work)', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support place step) and fixes its cause (support #644, move 4747 §8); until then the marker is not written, the step runs again on the next request (a repeat counts on this ticket, keyed support-run-place-s8), and the 6 places count only tickets already holding one.', 'component' => 'support-queue'], $pdo); }
+            catch (Throwable $y) { self::$lastError = $y->getMessage(); } finally { self::$placing = false; }
+        }
     }
 
     /** Forget that the tables were made (tests that drop them). */

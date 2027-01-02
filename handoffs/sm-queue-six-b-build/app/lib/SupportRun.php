@@ -936,7 +936,11 @@ final class SupportRun
             $q = $pdo->prepare('UPDATE support_tickets SET run_place = NULL WHERE id = ? AND run_place IS NOT NULL'); $q->execute([$ticket]);
             if ($q->rowCount() < 1) return false;
             SupportQueue::line($pdo, $ticket, 'action', 'the system', $line !== '' ? $line : 'Its place is free (' . $why . '): the next ticket in line takes it now.', '', '', $tz);
-        } catch (Throwable $x) { error_log('support release: ' . $x->getMessage()); self::placeTicket($pdo, 'support-run-place-release', 'A support ticket\'s run place was not let go', $ticket, $why, $x); return false; }
+        } catch (Throwable $x) { error_log('support release: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
+            try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-run-place-release', 'A support ticket\'s run place was not let go', 'Support ticket #' . $ticket . ' (' . mb_substr($why, 0, 80) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support release) and fixes its cause (support #644); until then the support queue\'s sweep frees a place held with nothing at work after ' . self::HOLD_IDLE_MIN . ' minutes. One ticket for every such failure (keyed support-run-place-release, never per ticket or per move): a repeat counts on it.'), $pdo); }
+            catch (Throwable $y) { self::$lastError = $y->getMessage(); }
+            return false;
+        }
         if ($pdo->inTransaction()) self::$freeOwed = true;
         else self::freed($pdo);
         return true;
@@ -949,21 +953,12 @@ final class SupportRun
             if (!self::holdsPlace($pdo, $ticket) || self::busyTask($pdo, $ticket) > 0) return false;
             $q = $pdo->prepare('SELECT COUNT(*) FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.ticket_id = ? AND ' . self::startableSql($pdo, false)); $q->execute([$ticket]);
             if ((int) $q->fetchColumn() > 0) return false;
-        } catch (Throwable $x) { error_log('support park: ' . $x->getMessage()); self::placeTicket($pdo, 'support-run-place-park', 'An idle support ticket\'s run place could not be read', $ticket, $why, $x); return false; }
+        } catch (Throwable $x) { error_log('support park: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
+            try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-run-place-park', 'An idle support ticket\'s run place could not be read', 'Support ticket #' . $ticket . ' (' . mb_substr($why, 0, 80) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support park) and fixes its cause (support #644); until then the support queue\'s sweep frees a place held with nothing at work after ' . self::HOLD_IDLE_MIN . ' minutes. One ticket for every such failure (keyed support-run-place-park, never per ticket or per move): a repeat counts on it.'), $pdo); }
+            catch (Throwable $y) { self::$lastError = $y->getMessage(); }
+            return false;
+        }
         return self::release($pdo, $ticket, $why, $tz);
-    }
-
-    /**
-     * sm-queue-six-tickets (release-send 5edb8ae694e5, failure-no-ticket): a place's release or park failed; one system ticket per kind, keyed by
-     * $id (not by the ticket, not by a move), so every repeat counts on the one open ticket: never a ticket per failure (Release A, #974). The
-     * sweep's backstop (idleHolders) still frees a missed release within HOLD_IDLE_MIN. Never throws.
-     */
-    private static function placeTicket(PDO $pdo, string $id, string $what, int $ticket, string $why, Throwable $x): void
-    {
-        try {
-            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload($id, $what, 'Support ticket #' . $ticket . ' (' . mb_substr($why, 0, 80) . '): ' . mb_substr($x->getMessage(), 0, 300)
-                . '. Next: the session manager reads the error (support release / support park) and fixes its cause (support #644); until then the support queue\'s sweep frees a place held with nothing at work after ' . self::HOLD_IDLE_MIN . ' minutes.'), $pdo);
-        } catch (Throwable $y) { self::$lastError = $y->getMessage(); }
     }
 
     /** sm-queue-six-tickets (#407 move 4747 §3): the backstop's minutes: a place held this long with nothing at work or ready is a missed release call. */

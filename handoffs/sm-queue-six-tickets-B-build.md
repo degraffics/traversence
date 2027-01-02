@@ -90,3 +90,21 @@ planning, design, build, CTO tier4 (each on the zip's sha256).
 What the system learned: a new hold (one paid task at a time) needs the sweep's skip as the old hold (PLACE) had, or waiting siblings
 eat its limit; a test suite run with a DSN other than `tools/test-db.json` fails for reasons of its own, so run it with the committed
 one; NULL in a negated SQL term drops rows silently (COALESCE every nullable column in a NOT).
+
+## Builder 3 (session_01CXLi5goGaap9HrSohdJBza, 2027-01-02 ~01:40 UTC): release-send's refusal of 5edb8ae694e5
+
+Sync re-checked: mirror main 3146ab7 (23:25 UTC); SupportRun.php, SupportQueue.php and FAQ 0115 unchanged since ee76377 (the build's diff
+is the same line for line), so no re-apply. Main merged in.
+- Map: the new item `placesHeld`'s `search.found` now cites path:line (handoffs/sm-queue-six-tickets-B.md:52, the definition; this
+  release's tests); map_check cited "… (the approved design)" as a path and could not find it. `checked_against` names 3146ab7.
+- failure-no-ticket: `placeStep`'s two catches, `release`'s and `parkIfIdle`'s each call `SupportIntake::receive('system', …)` in the
+  catch itself (the rules check reads the log call's own block, so a helper function is not seen), keyed per kind:
+  `support-run-place-s8`, `support-run-place-release`, `support-run-place-park`; never per ticket or per move (Release A, #974).
+  Found by the new test: the place step's ticket looped (receive → ensure → ensureTaskColumns → placeStep, `$ready` is set after it);
+  `SupportQueue::$placing` stops the re-entry. New `tools/support-step5-tests/place_fail_ticket.php` 6/6; the suite re-run passes.
+- Claims: still held by session_01CXLi5jxjSAwxtmy4CVDxmN for this release (sm-queue-six-b-644, until 02:41 UTC); this session's
+  takeover (its check-in) was refused here, so the session manager moves them if needed.
+
+What the system learned: a failure's ticket opened from inside `ensure()`'s own path re-enters it (the intake door calls `ensure`);
+any ticket event raised from table set-up needs a re-entry guard. The failure-no-ticket check reads the log call's innermost block
+only: the ticket call goes in the catch, not in a helper.
