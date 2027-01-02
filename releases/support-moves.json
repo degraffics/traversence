@@ -90549,6 +90549,21 @@
    "evidence": "Read the packet. Category Alert (a failure the site found in itself, 0184 \u00a71) and area config/releases (the component that raised it) match the request. The cause the alert names is the API balance of $1.98, at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3), so the Batch send waits. It is not a defect in release_job.py. Priority 3 and tier 1 are confirmed as stored: a release-lane alert, with no money moved and no live harm. Any top-up is a separate Tier 5 matter and is not decided here. Duplicate check found no same-cause ticket.",
    "actions": [],
    "session": "st-4655-270102084640"
+  },
+  {
+   "n": 6823,
+   "task": 4654,
+   "ticket": 727,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread in support-packet.json. Cause: build job rel-st4650-270102084636 (ticket TRV-20261225-00049, task #4650) was refused by the send gate, not by the job's packet or release_job.py. The API balance is 1.98 USD, at or under its floor of 2.00 USD (Thresholds api_floor_usd, decisions/0183 s4.3), so AI and Batch sends wait. The automatic re-send hit the same gate. No code change is needed; the balance must go above the floor, else re-running task 4650 fails again. I did not re-read the balance live.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the build job was not sent because the API balance (1.98 USD) is at or under the 2.00 USD floor (api_floor_usd, 0183 s4.3). It is not a code fault in release_job.py. Next: the CFO or money line tops up or confirms the balance above the floor, then task 4650 on TRV-20261225-00049 is re-run."
+    }
+   ],
+   "session": "st-4654-270102084639"
   }
  ]
 }
