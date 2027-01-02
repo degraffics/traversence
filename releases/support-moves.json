@@ -85443,6 +85443,16 @@
    "run": "53263584643",
    "evidence": "Actions run 53263584643 started (call st-4414-270102070149)",
    "session": "st-4414-270102070149"
+  },
+  {
+   "n": 6398,
+   "task": 4408,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet (request, 43-line thread, 7 earlier results) and tools/batch/release_job.py. Plan: no file or function changes and no new tests. release_job.py only builds the job (SYSTEM prompt and job()) and has no balance logic. Task #4367's job rel-st4367-270102064719 was refused by the API-balance floor ($1.94 at or under api_floor_usd $2.00, decisions/0183 \u00a74.3), not by a fault in the packet or ReleaseJob. Scope: one data/setting step, with no release. Task #4406 (CFO) records a new console balance reading above $2.00. A top-up is money, so it is not a session's call (R36). Task #4407 then re-runs #4367 from TRV-20261225-00025. The Done-when already on the ticket stands and needs no change. It is checked by reading the new balance reading above $2.00 and by the re-sent build job going out without the balance refusal. Nothing was run: no test applies to this plan.",
+   "actions": [],
+   "session": "st-4408-270102065824"
   }
  ]
 }
