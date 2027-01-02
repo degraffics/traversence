@@ -98860,6 +98860,29 @@
     }
    ],
    "session": "st-5052-270102120141"
+  },
+  {
+   "n": 7501,
+   "task": 5054,
+   "ticket": 762,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and decisions/0184 \u00a71. Category Alert: raised by the site's own code (stable id build-job-st5049), the Alert meaning in 0184's 2026-12-18 note. Area config/releases: the job is ReleaseJob/Batch (tools/batch/release_job.py); the error named is the API balance $1.98 at or under its $2.00 floor (Thresholds api_floor_usd, 0183 \u00a74.3), so the send was refused by design, not a code fault. Priority 3 (Due) is confirmed: one build job is held, with no live harm. Tier 1 is confirmed: re-running the task once the balance clears the floor needs no new decision, and the money line and Tier 5 hold are untouched (R36: nothing spends money without income). Duplicate check already Go.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier confirmed in Diagnosing); 0183 \u00a74.3 API floor"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The build job for TRV-20261225-00086 task #5049 is sent and its answer comes back, once the API balance is above its floor (Thresholds api_floor_usd), or the task is re-run from its ticket.",
+     "cite": "ticket request, Next line"
+    }
+   ],
+   "session": "st-5054-270102120143"
   }
  ]
 }
