@@ -100438,6 +100438,27 @@
    "session": "st-5140-270102123708",
    "to": "CEO",
    "question": "Is the API balance (now $1.98, floor $2.00) to be topped up, or should task #5137 wait? Once it is topped up, re-run #5137 from TRV-20261225-00094."
+  },
+  {
+   "n": 7631,
+   "task": 5109,
+   "ticket": 148,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and decisions/0184 \u00a72. Escalated status came from the clock (Diagnosing 1445 of 1440 min), no open question exists. 0184 \u00a72: time alone never changes a tier; ticket stays Tier I, decided here. Confirmed the defect is live: tools/page-audit/queue.py line 159 still cuts what/why with [:400]. Task #655 (locate cause in the data) is unblocked; the fix must keep a 2,000-char what/why whole or refuse with the reason (ticket's Done-when).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I stands; the escalation was timing only, not a question. Resume Diagnosing: task #655 proceeds, then the fix (keep a 2,000-character what/why whole or refuse it with the reason) per the Done-when.",
+     "cite": "decisions/0184-the-support-queue.md \u00a72 (time alone never changes a tier)"
+    },
+    {
+     "type": "move",
+     "event": "Diagnosing",
+     "reason": "Escalation answered within Tier I; back to where it was (0184 \u00a72, Escalated leaves when the higher tier acts)."
+    }
+   ],
+   "session": "st-5109-270102123732"
   }
  ]
 }
