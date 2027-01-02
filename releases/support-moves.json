@@ -90332,6 +90332,22 @@
    "evidence": "Cause read from the alert text and confirmed against source: build job rel-st4642-270102084343 was refused, not broken. ApiBalance (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115) stops AI/Batch sends when the API balance ($1.98) is at or under api_floor_usd ($2.00, Thresholds.php:144; decisions/0183 \u00a74.3). The code did what it should; the resend failed for the same reason. Not a defect in the packet, release_job.py, ReleaseJob or the Batch lane. Fix: a new console API-balance reading above $2 (Thresholds & gates -> API balance) lifts the stop at once; the money line is the CFO's lane. Then re-run task #4642 from TRV-20261225-00051. Ticket fields: category Alert, area config/releases, tier 1 consistent with the cause; the Project Manager confirms them in task #4647.",
    "actions": [],
    "session": "st-4646-270102084348"
+  },
+  {
+   "n": 6805,
+   "task": 4643,
+   "ticket": 103,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4642's build job was not sent twice: API balance 1.98 USD is at or under the 2.00 floor (api_floor_usd, decisions/0183 s4.3). The retry hit the same refusal; machinery ticket TRV-20270102-00078 is open. Another run would fail the same way. The ADR check is already answered, so it is not a duplicate or already set. The blocker is funding, which this tier can't fix.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build 4642 is blocked by the API balance floor (1.98 vs 2.00 USD); a retry cannot pass until the balance is topped up. Machinery ticket TRV-20270102-00078 tracks it."
+    }
+   ],
+   "session": "st-4643-270102084343"
   }
  ]
 }
