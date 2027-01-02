@@ -87479,6 +87479,22 @@
    "run": "53268401825",
    "evidence": "Actions run 53268401825 started (call st-4484-270102074955)",
    "session": "st-4484-270102074955"
+  },
+  {
+   "n": 6568,
+   "task": 4479,
+   "ticket": 91,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and tools/pm-task/land.py: #2448 (CTO, Tier 4) already added PASSING codes (stale-head, main-moving) so release_send.py retries such a head once with no push, and land.py SETTLEs on its own pushed head. ADR check's 0116/0182 pair is not a conflict: 0182 (PM in command, calls sessions) governs; 0116 (catalog) is unrelated. No Jason question exists; Tier I.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decided (Tier I): take the first branch of the Done-when. A head moved only by the system's own land step (author github-actions[bot], files only under deliveries/ or releases/inbox/) is re-checked and merged by release-send without a new push; land is not reordered. A test must replay the #2899 sequence. Diagnose step 3 (cause in the data) goes on.",
+     "cite": "decisions/0182; tools/pm-task/land.py PASSING/SETTLE_S (#2448)"
+    }
+   ],
+   "session": "st-4479-270102074457"
   }
  ]
 }
