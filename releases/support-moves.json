@@ -69747,6 +69747,22 @@
    "verdict": "nogo",
    "sha": "5d8b611413555f565cbdb9fd4b29c18f2119c4b5",
    "at": "2027-01-02T01:06:18Z"
+  },
+  {
+   "n": 5147,
+   "task": 3765,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3630 timed out at 90 minutes twice (calls st-3630-270101215408 and st-3630-270101232507) with no result. It bundles a code change, tests, a send.py release and a re-run of #2254. Running it a third time unchanged would likely time out again, so it needs escalation to be split or changed.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3630 timed out twice at 90 minutes with no result. Its scope (PATCH-block handling, shipping four files and re-running #2254) is too big for one run and needs to be split or changed."
+    }
+   ],
+   "session": "st-3765-270102010238"
   }
  ]
 }
