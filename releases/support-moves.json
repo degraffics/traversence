@@ -80705,6 +80705,23 @@
    "run": "53254089173",
    "evidence": "Actions run 53254089173 started (call st-4180-270102052642)",
    "session": "st-4180-270102052642"
+  },
+  {
+   "n": 6021,
+   "task": 4177,
+   "ticket": 680,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read site/app/lib/SupportRun.php:2139 (public static doneWhenProblem(string $dw): string, '' when fine), site/app/lib/SupportIntake.php:238-241 (takeDoneWhen still mb_substr(...,0,2000), never calls it) and tools/page-audit/support_move.py:126,129,346-348 (SESSION_DONE_WHEN_MAX=2000 and its refusal; done_when_problem() at 129 is the site-matching limit). Tests exist: tools/support-step5-tests/done_when_whole.php, done_when_whole.mjs, test_donewhen_whole.py. PLAN. (1) app/lib/SupportIntake.php takeDoneWhen: $dw=trim(payload done_when); if '' return; if (($p=SupportRun::doneWhenProblem($dw))!=='') throw new RuntimeException($p) so the existing catch logs it and opens the intake-done-when alert (never a silent cut); require_once __DIR__.'/SupportRun.php' if not autoloaded. (2) tools/page-audit/support_move.py: delete SESSION_DONE_WHEN_MAX (line 126 and its comment) and the refusal at 346-348, leaving done_when_problem() the only limit; not a site file, so the release zip must carry it. Job files to name: app/lib/SupportRun.php lines 2100-2180 only (372 KB, truncated at 30000 bytes last time), app/lib/SupportIntake.php, tools/page-audit/support_move.py. TESTS: extend done_when_whole.php and test_donewhen_whole.py (5000-char Done-when kept whole through takeDoneWhen and through support_move.py new; 9000-char refused with the limit text, nothing cut; update the 2000-based asserts at test_donewhen_whole.py:110,125 if they assume the old cut), run php tools/support-step5-tests/done_when_whole.php \"$SITE_APP\" and python3 tools/support-step5-tests/test_donewhen_whole.py. Not run here: this step is a plan.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportIntake::takeDoneWhen keeps a Done-when up to SupportRun::DONE_WHEN_MAX whole (5000 characters kept whole) and refuses one over the limit with SupportRun::doneWhenProblem's words, never cutting at 2000; support_move.py no longer has SESSION_DONE_WHEN_MAX and its door accepts what done_when_problem() accepts; both are in one release; done_when_whole.php and test_donewhen_whole.py PASS.",
+     "cite": "task 4169 plan; SupportRun.php:2139; support_move.py:126,346"
+    }
+   ],
+   "session": "st-4177-270102052031"
   }
  ]
 }
