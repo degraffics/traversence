@@ -98504,6 +98504,16 @@
    "run": "53294372255",
    "evidence": "Actions run 53294372255 started (call st-5043-270102120045)",
    "session": "st-5043-270102120045"
+  },
+  {
+   "n": 7472,
+   "task": 5039,
+   "ticket": 138,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, no Jason ask; Prior Ruling Check #5022 passed, so the fix carries out R3/R12). SCOPE: app/lib/SupportRun.php (sync-app mirror) only. (1) Add const RULING_MAX = 1500; use it in founderRuling (line ~3143) and in the applier case 'ruling' (~3342). (2) In case 'ruling', after the 'say the ruling' check, if mb_strlen($txt) > RULING_MAX throw RuntimeException('The ruling is over 1,500 characters, so it was not recorded. Your words are unchanged: shorten them or split them into two rulings.'), which shows as the applier's Refused line. Drop the silent mb_substr($txt,0,1500). (3) In said() (~3273), for type 'ruling' raise the line cap from 2000 to 3000, so 1,500 characters plus head, cite (300), because and end are never clipped. Out of scope: line 1769 (agent evidence cut, not a ruling). DONE-WHEN (unchanged, measurable): ruling-length-test passes: a 4,000-character ruling is refused with the reason shown, and nothing is stored cut; a 1,500-character ruling with a 300-character cite is stored whole on the thread. INTEGRATION MAP: callers of the applier 'ruling' action (agents and sessions), founderRuling (Jason's own path, unchanged behavior), the thread display and the Rulings list (read support_thread.body, TEXT, no cap), the packet builder (unchanged). No migration, no UI change, so no design gate and no FAQ change. TESTS: new tools/support-tests/ruling-length-test.php (runs as: php tools/support-tests/ruling-length-test.php \"$SITE_APP\"): cases 4000 chars refused with reason and no row written; 1500 chars whole; 1501 refused; 1500 plus 300 cite not clipped by said(); founderRuling still refuses over 1500. Also run the existing support tests in that folder for regressions. CLAIMS: claim SupportRun.php via checkout.py before writing; start from the newest live copy; one release through send.py naming ticket 138; PHP 8.0 syntax (R37). The release then goes to Verifying with the test result as evidence. Note: the thread's 37 lines and 5 results were read; no named files were given, so the line numbers come from earlier results #625 and #5022 and must be re-checked against the live copy at build.",
+   "actions": [],
+   "session": "st-5039-270102115554"
   }
  ]
 }
