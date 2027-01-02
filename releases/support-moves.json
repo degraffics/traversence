@@ -97818,6 +97818,16 @@
    "evidence": "Plan: no file or function changes. Read the packet, tools/batch/release_job.py and decisions/0184. release_job.py job() only builds the packet and never reads the API balance, so a code fix would not help. Build job rel-st4972-270102112309 was refused because the balance is $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the floor stays. Scope: the job is held by design until a balance reading above $2.00 is recorded (a top-up is a money matter, CFO lane, R36 and decisions/0178, so it goes up by tier, not to Jason directly). Then task #4972 re-runs from TRV-20261225-00081. The Done-when already set fits this scope and stays unchanged. Tests: none apply because no file changes. The proof is the balance reading above $2.00 and the re-run of #4972 being accepted.",
    "actions": [],
    "session": "st-4998-270102113558"
+  },
+  {
+   "n": 7415,
+   "task": 5006,
+   "ticket": 756,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184 \u00a71. Category Alert is right: the site's own code raised it (build-job-st5001). Area config/releases is right: the build job and Batch lane sit in the releases component. Priority 3 (Due) and tier 1 stay as stored. The cause is not a code fault: the error says the API balance is $1.98, under its $2.00 floor (Thresholds api_floor_usd, 0183 \u00a74.3), so Batch sends wait for a top-up. release_job.py only builds the job and has no fault that matches. The resolver should confirm the balance, and re-run #5001 once it is above the floor. Nothing was changed on the site.",
+   "actions": [],
+   "session": "st-5006-270102113628"
   }
  ]
 }
