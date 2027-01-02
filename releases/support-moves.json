@@ -77209,6 +77209,16 @@
    "evidence": "Prior Ruling Check: git grep of decisions/ and handoffs/ for stale-base. decisions/0183 lines 120-124 and 262-263 set that PRE-STAGE re-reads the newest live copy and refuses a stale base. The ticket tightens that refusal (unreadable mirror, a base time matching no real sync, non-Sync commits touching carried files, same-minute syncs) and drops nothing, so no ADR is contradicted or replaced and no removal needs a --drops ruling. The PM's Tier I ruling (task 3907) stands. Plan: in tools/page-audit/package_gate.py, make sync_log()/stale_base() check the mirror is readable and complete before the empty-syncs return, refusing with the step that fixes it (clone or fetch degraffics/traverse-3way-sync, rebuild). Require the base time to equal a Sync: subject time in the mirror. Count later non-Sync commits that touch carried files. Order same-minute syncs by commit order. Keep the depth-1 case (only commit is the base's own sync) going. Add tools/support-step3-tests/unread_base_test.py, keep stale_base_test.py passing (11 tests), list both in release.json tests, and update the FAQ entry on what a ticket's check reads only if its words change (R16).",
    "actions": [],
    "session": "st-4000-270102041242"
+  },
+  {
+   "n": 5743,
+   "task": 4007,
+   "ticket": 664,
+   "event": "started",
+   "call": "st-4007-270102041742",
+   "run": "53247145916",
+   "evidence": "Actions run 53247145916 started (call st-4007-270102041742)",
+   "session": "st-4007-270102041742"
   }
  ]
 }
