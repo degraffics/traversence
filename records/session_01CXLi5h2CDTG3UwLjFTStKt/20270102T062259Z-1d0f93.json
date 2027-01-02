@@ -1,0 +1,26 @@
+{
+ "id": "20270102T062259Z-1d0f93",
+ "session": "session_01CXLi5h2CDTG3UwLjFTStKt",
+ "at": "2027-01-02T06:22:59Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "ses-4941993ad5c2",
+  "--role",
+  "CIO",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "270f5af172a4d077a73241f80456b1b91894f8a0cbe933fe7bfbf8067ba6510d",
+  "--note",
+  "Tier 4 CIO, independent of the builder; sha verified. One fix: Subscribers::save() writes consent events before it validates, with no transaction. A rejected save leaves false rows in the never-edited log: e.g. untick Email + tick Calls with no phone records 'stop email' while email stays confirmed; tick Calls + untick every topic records 'Agreed to calls' though nothing saved. Fix: do every check (phone, mail address, email present, topics) before the first self::event, or put events and the UPDATE in one transaction (roll back on throw; send the confirm email after commit). Add an r1-flow check: a rejected save adds no biz_sub_consent row and changes no state. OK otherwise (code read, tests not re-run): migration is add-only, safe twice and matches the DDL (R11, R34); keys stored only as hashes; no code updates or deletes consent rows; the earlier No-go's fixes are in the code; listing isolation and escaping; form check and 3/device, 6/network, 3 mails/day limits; no new spend (R36). Not blocking: the signup name goes into the confirmation email, so strip links from it; retention/deletion of unconfirmed and stopped rows with R2."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5h2CDTG3UwLjFTStKt"
+ },
+ "msg": "Support move: decision record (session_01CXLi5h2CDTG3UwLjFTStKt)"
+}
