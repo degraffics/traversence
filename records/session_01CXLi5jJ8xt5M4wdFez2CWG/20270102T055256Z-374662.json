@@ -1,0 +1,26 @@
+{
+ "id": "20270102T055256Z-374662",
+ "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+ "at": "2027-01-02T05:52:56Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "661",
+  "--sha",
+  "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+  "--gate",
+  "build",
+  "--verdict",
+  "nogo",
+  "--role",
+  "Release & QA Engineering Lead",
+  "--note",
+  "Builder's tests pass (r1-flow 55, r1-render 45; MariaDB 10.11), zip sha matches, diff vs mirror b86d127 additive, migration twice, php -l (8.3) clean. Fails: (1) Subscribers::confirm() sets email_state='confirmed' unconditionally: signup, Stop everything, then the old confirm link turns email back on with no consent event (proven). Fix: confirm only a 'waiting' email; clear confirm_hash/confirm_until when email stops (save/stopAll); test it. (2) [hidden] overridden by .nw-card (see design). (3) Existing-email signups insert no row, so they escape the 3/device, 6/network limits (20 accepted) and the reply differs (key '', calls_mail ''). (4) news.php ?id= prints any entity's name, with no is_suppressed/status filter (view.php hides those). Also save() says 'check your email' even when sendConfirm returns limit/failed."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jJ8xt5M4wdFez2CWG"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jJ8xt5M4wdFez2CWG)"
+}
