@@ -91681,6 +91681,16 @@
    "run": "53276716372",
    "evidence": "Actions run 53276716372 started (call st-4691-270102091137)",
    "session": "st-4691-270102091137"
+  },
+  {
+   "n": 6917,
+   "task": 4704,
+   "ticket": 731,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), earlier results and tools/batch/release_job.py. Cause: build job rel-st4700-270102090644 (ticket TRV-20261225-00053, task #4700) was not sent because the guard refused it: the API balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3). The guard makes AI and Batch sends wait for a top-up. The code of release_job.py and the Batch lane did not fail; the automatic re-send hit the same refusal. Fix: the API balance must rise above $2.00 (a money matter, Tier 5/CFO); then re-run task #4700 from its ticket. No code change is needed. The ADR check (task #4702) found nothing new to set.",
+   "actions": [],
+   "session": "st-4704-270102090647"
   }
  ]
 }
