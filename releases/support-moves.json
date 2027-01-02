@@ -73873,6 +73873,21 @@
    "run": "53238053378",
    "evidence": "Actions run 53238053378 started (call st-275-270102024914)",
    "session": "st-275-270102024914"
+  },
+  {
+   "n": 5472,
+   "task": 3863,
+   "ticket": 29,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no app/ code in this repo; all tooling is repo-side, additive, so R3 drops check n/a; Prior Ruling Check task 3862 recorded). Checked: map_check.py (MAP_RULE, check(), template: path[] steps with kind manifest/route/render/endpoint/library/table/file; data[]; done_when[]) has no states/exits; send.py map_problems() (line ~190) is the door that calls map_check.check and refuse(); releases/support-moves.json has 5461 moves (keys n,task,ticket,event,outcome,evidence,actions,session; events task_done/cannot/started/new/verify/release_live/verify_ticket/result/record; NO timestamp field) and queue-moves.json 400 moves (session,id,record,n,at). SCOPE = Done-when 1-4 in 4 releases, each under 200k context, each its own tool + test, in order. R1 tools/page-audit/sim_invariants.py (open_items(state) returns tasks/alarms/claims opened but not closed and tickets with no next step; check(state)->Go/No-go list) + test_sim_invariants.py (closed state passes; open task 21167-style, open alarm, held claim, ticket with no next step each fail). R2 tools/page-audit/sim_scenarios.py + test_sim_scenarios.py: map_check.py template gains optional states[] and exits[] (each {name, exits[]}; map_check.check validates them, older maps without them stay Go); runner walks each state on the test DB (DB_* env, lv_main, user tv) for the 8 scenarios: happy, failure, stop and restart, retry, timeout, paused queue, missing table, two at once; calls sim_invariants.check after each; reports each outcome; mock mode only, any call to QuickBooksPay/mail/http raises (R29). R3 tools/page-audit/sim_replay.py + test_sim_replay.py: replays the last 7 days of releases/support-moves.json and queue-moves.json (queue has 'at'; support moves have none, so the window is the last N moves whose ticket/task stamps fall in 7 days via queue-moves 'at' and the move n ordering; stated limit) on a copy DB, compares each ticket's end state with the live recorded end state, names each ticket that ends differently, runs invariants at the end. R4 send.py: new sim_problems(plan, files, zpath) beside map_problems, called where map_problems is, refusing (refuse code 'simulation-failed', naming scenario or invariant) when release.json's map lists states/exits and sim_scenarios or sim_invariants returns No-go; no-code/docs-only releases need none; plus tests in test_send_sim.py and entry in tools/README.md; FAQ n/a (internal tooling, R16 only for visitor changes). Integration map for code touched (send.py): path = route tools/page-audit/send.py:map_problems -> library map_check.py:check -> library sim_scenarios.py:run -> library sim_invariants.py:check -> table (test DB lv_main); data = support-moves.json read, queue-moves.json read, test DB write; reuse = send.py:refuse, map_check.py:check, next_step; new = the three sim_*.py files (R3 search: terms simulat/invariant/replay over decisions/, tools/, handoffs/ found only map_check.py, 0042 unrelated). Tests that prove it: test_sim_invariants.py, test_sim_scenarios.py, test_sim_replay.py, test_send_sim.py (each run as python3 tools/page-audit/<t>.py), plus existing test_send_check.py and map_check tests stay PASS. Risks: replay window limited by missing timestamps on support moves; 'missing table' and 'two at once' scenarios need the test DB up (it is, in this job). Not checked: app/ (not in this repo).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: 4 releases in order: r1 sim_invariants.py, r2 sim_scenarios.py (+ optional states/exits in the map template), r3 sim_replay.py, r4 the send.py door (sim_problems) each with its test; all mock mode (R29). Done-when unchanged."
+    }
+   ],
+   "session": "st-3863-270102024606"
   }
  ]
 }
