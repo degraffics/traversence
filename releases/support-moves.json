@@ -78703,6 +78703,27 @@
    "evidence": "Cause: not a site failure. Batch job rel-st4069-270102044250 was asked to build a release for #2403, but #2403's fix already shipped as commit 257788de8 (tools/page-audit/test-db-start.sh, .github/actions/site-test-setup/action.yml: test DB starts via apt, no container registry). Verified both files exist in main and the commit touches only CI/tooling paths. A release needs a whole PHP 8.0 site file under app/ or website/ plus a CLI test; #2403 has none, so the job rightly answered CANNOT. Nothing is needed from the site. Remedy: no release; close as already fixed (ADR check: already set). Do not re-request the job.",
    "actions": [],
    "session": "st-4075-270102044419"
+  },
+  {
+   "n": 5866,
+   "task": 4040,
+   "ticket": 52,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open item was only the Diagnostic's ADR check ('open': FAQ entries don't say which set the rule); nothing in decisions contradicts it. The rule is already set by #2387 (handoffs/2387-build.md: a Done-when is never cut silently, Jason's rule move 20950), and this ticket extends it in place to GaugeTasks::edit, TaskCall, DecidingPm, TicketIntake (R3). Done-when is clear and testable. Tier I, decided here; Tier stays I; no Founder ruling needed. Diagnosis continues with task 341.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the ADR check is open only because no FAQ entry names the rule; it is not a conflict. Apply the #2387 rule (Done-when kept whole up to the shared limits, or refused naming the limit) to the four Work-queue paths as the Done-when says. Continue Diagnosing with task 341.",
+     "cite": "handoffs/2387-build.md; decisions/0184 (support queue); CLAUDE.md R3"
+    },
+    {
+     "type": "move",
+     "event": "answered",
+     "reason": "Escalation answered within Tier I; return to Diagnosing"
+    }
+   ],
+   "session": "st-4040-270102044328"
   }
  ]
 }
