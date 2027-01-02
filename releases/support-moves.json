@@ -71834,6 +71834,16 @@
    "evidence": "Read the alert (release-job-cannot-2161) and the batch answer research/ai-results/site-build-rel-st2786-270102015727/rel-st2786-270102015727.md (msgbatch_01MfAjvzMpcCocjX8wHBtRVn, end_turn, 60k in/428 out, $0.0625): the release job answered CANNOT because its given files omitted app/lib/TaskCall.php and .github/workflows/pm-task.yml. Cause: the job was built without the files the change touches, and TaskCall.php is 310,232 bytes (~77k tokens) on the live mirror, so a whole-file replacement can't fit a Batch job. pm-task.yml is 33,739 bytes. Not a site fault; no live harm. Fix path: split the release (R6) into pieces that each fit, or build the TaskCall.php change as a session release with the files claimed, not as a Batch job; re-requesting the same job unchanged will CANNOT again.",
    "actions": [],
    "session": "st-3804-270102020147"
+  },
+  {
+   "n": 5308,
+   "task": 3805,
+   "ticket": 653,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the files it names. Cause: Batch job rel-st2786-270102015727 (ticket #2161) answered CANNOT because its task named TaskCall.php and pm-task.yml but neither reached it. The packet carries TaskCall.php cut at 30000 of 310232 bytes, and pm-task.yml as 'not carried: packet at its size limit'. Site mirror copy: site/app/lib/TaskCall.php is 310232 bytes, far over the job's size limit, so a whole-file replacement can't be written by a Batch job however the files are supplied. .github/workflows/pm-task.yml exists in the repo. Fix: re-scope #2161 into releases that each fit, or hand the TaskCall.php change to a session as a machinery fix (0184 \u00a78, R6 split big tickets); supplying the same files and requesting the job again will fail the same way. Category Alert / area config/releases is right; the provisional tier 1, priority 3 stand (no live harm found).",
+   "actions": [],
+   "session": "st-3805-270102020148"
   }
  ]
 }
