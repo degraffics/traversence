@@ -77387,6 +77387,22 @@
    "run": "53247574778",
    "evidence": "Actions run 53247574778 started (call st-4016-270102042150)",
    "session": "st-4016-270102042150"
+  },
+  {
+   "n": 5758,
+   "task": 4007,
+   "ticket": 664,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Checked: rel-st3973 answer (CANNOT, 1708 input tokens, no source attached); SupportRun::sendBuildJob (app/lib/SupportRun.php:1760) only attaches (app|website|trvgo)/* php|js|css|json|html paths from the mirror root, so tools/ files never reach a Batch job; release_send.py EXTRA_OK (line 78) and handover_pair (~134-145) as described, so a handover PR cannot carry a tools/page-audit/ change. Scope: (1) tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py, edited by a machinery-fix session (R0 only-machinery-bypasses-site) through its own claude/ PR merged to main, proved by python3 tools/workflow-tests/release_send_test.py passing. The original #2396 change itself is not written on this ticket (only the files and lines): the session must take it from the Work #2396 record and state it on the ticket first. (2) Separate Suggest-a-change ticket (task 4006): extend SupportRun::sendBuildJob to attach named tools/ files from the repo; test by extending tools/support-step5-tests. Task 4005 (Batch build of the same change, call rel-st4005-270102041732) would answer CANNOT again for the same cause, so it is withdrawn. Done-when stays as set. No test run: planning only.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 4005,
+     "reason": "A Batch job cannot get tools/ files (sendBuildJob attaches only app/website/trvgo paths); it would answer CANNOT again. A machinery-fix session makes the change in tools/page-audit/release_send.py and its test instead."
+    }
+   ],
+   "session": "st-4007-270102041742"
   }
  ]
 }
