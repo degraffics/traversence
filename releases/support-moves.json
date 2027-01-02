@@ -78673,6 +78673,16 @@
     }
    ],
    "session": "st-4067-270102044226"
+  },
+  {
+   "n": 5863,
+   "task": 4068,
+   "ticket": 48,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change, no new files or functions. The fix is already in main (#2423): tools/page-audit/donewhen.py chain_compare (line 569), called from tools/page-audit/send.py pipeline_check (line ~392). It refuses a zip whose chain test stops before it finishes (mine['whole'] false) and passes a full run that has only live's failures. Scope: none to add. Integration map: send.py pipeline_check -> donewhen.chain_compare -> tools/batch-tests/e2e_chain_test.php. Claims: none needed, since no file is written. Tests that prove it: tools/workflow-tests/chain_compare_test.py. I re-ran it: Ran 14 tests, OK. That covers test_the_zip_stops_it (early stop naming only live's failures is refused) and test_both_whole (full run with only live's failures passes). Done-when is met as written; Verifying re-runs that test.",
+   "actions": [],
+   "session": "st-4068-270102044249"
   }
  ]
 }
