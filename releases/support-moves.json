@@ -76486,6 +76486,42 @@
    "evidence": "Jason 2027-01-02 approved the subscriber kind; applied to decisions/0141 \u00a72.6 (PR #3193, 2f3feaad, in main). Confirmation emails: already set as free, uncapped system mail (R36 full text, 2026-11-09; 0137 Allowance); confirmation texts count against the text allowance. Next: split \u00a710's build order into releases.",
    "key": "ses-41a0fe6eaa5d",
    "at": "2027-01-02T03:56:21Z"
+  },
+  {
+   "n": 5689,
+   "task": 3955,
+   "ticket": 657,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json: #3932 and #3933 were stopped by the release job's CANNOT because they change no site file (process/repo change; no scheduler/email/metrics source in site code). Jason's stated direction (Option 2, Tier 5) is already the ruling and matches 0182 \u00a71/\u00a76 and 0184 (CTO Prior Ruling Check, #3914). The PM's Finished entry (03:49) records the switch live at 03:46 UTC, the hand-off state on tickets, and the manager archived, so #3932 is already carried out outside the release job. No new Tier 5 decision is open; no Decision Brief to Jason is needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Jason's direction stands: sessions work only tickets the queue hands them; the switch (03:46 UTC Jan 2) is done by the session manager's hand-off, not by a site release, so the release job's CANNOT on #3932 and #3933 is correct and they are not rebuilt. The +24 h and +48 h reports (Resolved/hour, net open change, session cost per resolved ticket vs baseline) are made by fresh one-shot scheduled sessions, each reading the queue and sending by the site email; they are a scheduling chore, not site code.",
+     "cite": "decisions/0182 \u00a71, \u00a76; decisions/0184; Jason Tier 5 direction on this ticket; CTO Prior Ruling Check #3914"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3932,
+     "reason": "Carried out by the session manager's hand-off (switch live 03:46 UTC); no site file, so the release job cannot build it."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3933,
+     "reason": "Not site code; replaced by a scheduling task for the one-shot report sessions."
+    },
+    {
+     "type": "task_add",
+     "task": "Schedule the two one-shot fresh sessions at 03:46 UTC Jan 3 (+24 h) and Jan 4 (+48 h): each reports Resolved/hour, net open change and session cost per resolved ticket vs baseline (~5 Resolved, ~100 duplicates closed, 4,422 moves per 48 h) by the site email to Jason; record the schedule on this ticket",
+     "action": "build",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "reply",
+     "body": "Decision (nothing changes on the site yet): your Option 2 stands and is live since 03:46 UTC Jan 2. The monitor runs to 03:46 UTC Jan 4; the +24 h and +48 h reports are being scheduled as one-shot sessions."
+    }
+   ],
+   "session": "st-3955-270102035343"
   }
  ]
 }
