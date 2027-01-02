@@ -74083,6 +74083,16 @@
    "run": "53238608190",
    "evidence": "Actions run 53238608190 started (call st-275-270102025444)",
    "session": "st-275-270102025444"
+  },
+  {
+   "n": 5490,
+   "task": 253,
+   "ticket": 32,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Understood: the ticket asks that a stage gate's Go (queue.py GATES planning/adr/build/tier4, recorded via 'record <id> decision --gate ... --verdict go', read by release-send.yml's gates.py) count only when a workflow attests the recorder, so a move written straight to queue-moves.json by another session never counts. Read: queue.py lines 109-151 and 288-303 (it refuses --as naming another session_ id, and gate_roles.problem/builder_problem check role and builder, all client-side, so the shared GitHub credential still lets a session write any move to main); ADR 0014 (unrelated, per ruling). Cause: the gate check trusts the move's own 'session' field, which is self-declared text in the file. Fields confirmed: Tier I, area config/control, Done-when items 1 and 2 as written. Next step (Planning): an attestation written only by a workflow run (e.g. the record's GitHub run id/actor checked against the reviewer session's own run), with gates.py ignoring unattested gate moves, and a test that a hand-written gate move is not counted.",
+   "actions": [],
+   "session": "st-253-270102025158"
   }
  ]
 }
