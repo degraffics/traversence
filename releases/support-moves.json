@@ -74247,6 +74247,26 @@
    "evidence": "release-send live 37949cc73c22: sm-queue-six-a3-644.zip (#644, PR #3189) is live: its 3 synced files are byte-equal on the mirror at Sync 2027-01-02 02:57 UTC (7332049). Claims returned: 0. Told: its builder session_01CXLi5jNabze93X5fwM3KPM on PR #3189; next in line: none.",
    "ticket": 644,
    "at": "2027-01-02T03:00:01Z"
+  },
+  {
+   "n": 5504,
+   "task": 3634,
+   "ticket": 34,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: no open question is pending on the thread. It is escalated only because Diagnosing ran past its 1440 minutes (Due). Items 1 and 3 harden existing checks (align.py lines 37 and 41 take GITHUB_ACTIONS and CLAUDE_CODE_REMOTE_SESSION_ID from the environment, so a command prefix can spoof them) and add tests in tools/rules-tests/test_session_hooks.py. That is within Tier I (R3: build in place). Item 2 changes TeamRunner::TERRITORIES, so under R3 it goes as 'Suggest a change to TeamRunner::TERRITORIES' for its Tier 4 executive and is not applied as decided here. I ran no tests: this step only decides.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I decides: build items 1 and 3 now (the session hook refuses --door-only and GITHUB_ACTIONS= / CLAUDE_CODE_REMOTE_SESSION_ID= command prefixes; tests catch the five surviving mutations), with tests in tools/rules-tests/test_session_hooks.py. Item 2 is carried as Suggest a change to TeamRunner::TERRITORIES: name the section functions or sections.php, so admin-section changes count as high-risk. Its Tier 4 executive records the Prior Ruling Check on the ticket before it is applied. Nothing goes to Jason.",
+     "cite": "CLAUDE.md R3, R5, R19, R20; decisions/0109"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I. Items 1 and 3 go ahead as a fix to an existing guard rail. Item 2 (TERRITORIES naming sections.php) goes to the Tier 4 executive as a suggested change and is not applied until that review is recorded."
+    }
+   ],
+   "session": "st-3634-270102025516"
   }
  ]
 }
