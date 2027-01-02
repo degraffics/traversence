@@ -84685,6 +84685,16 @@
     }
    ],
    "session": "st-4356-270102064418"
+  },
+  {
+   "n": 6343,
+   "task": 4361,
+   "ticket": 698,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read what raised the alert: research/ai-results/site-build-rel-st4350-270102064147/rel-st4350-270102064147.md (batch msgbatch_0179E2VCwAnAx3pGeXNZvS9S, ticket #2430, 71.8k tokens in, $0.073) holds one answer: CANNOT. Cause: the Batch build job was given only live-site PHP files, but the fix lives in the repo's Python tooling (tools/page-audit/support_move.py gate_fields, queue.py record branch, release_send.py gates(), a new helper in support_gates.py) plus the tools/support-tests layout. The job names no Planning-gate recording path in the PHP it saw. The four files exist in the repo (tools/page-audit/{support_move,queue,release_send,support_gates}.py; tools/support-tests/ present), so the gap is in what the job was handed, not in the repo. Next step: re-request the release job with those four files and the support-tests layout named in its files. No code changed.",
+   "actions": [],
+   "session": "st-4361-270102064509"
   }
  ]
 }
