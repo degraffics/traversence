@@ -73060,6 +73060,22 @@
     }
    ],
    "session": "st-3615-270102022410"
+  },
+  {
+   "n": 5407,
+   "task": 222,
+   "ticket": 25,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause, read in tools/page-audit/checkout.py and zipcheck.py. (1) checkout.py take() refuses overlapping claims, naming the holder (clashes(), line ~427). zip_review() (line ~831) refuses a zip whose changed functions another session holds. It changes 'the function' via zip_changes/changed_names. A function the builder never claimed is only a 'no change claim' warning when no one else holds it. The 'Note: build against live version' on 2026-12-24 is caller_notes() (line 928), which is advisory and not the overlap check. (2) Unit mismatch: zipcheck.others_pending judges by function since move 22634 (claim_clash/zip_touched, c9111d496). checkout.zip_review uses changed_names, a different function-extraction from zipcheck.touched, so the two can name different units for one edit. That is the remaining gap for Done-when 2. (3) Tests: test_zipcheck_inflight.py passes (10 OK). No test references zip_review or checks that checkout and zipcheck agree. test_checkout.py has 1 error (test_push_and_race, records.emit new_request), which fails here without the site environment and is unrelated to the claim logic. Plan for Resolving: make checkout.zip_review use the same unit function as zipcheck.touched, so a claim checkout.py accepts never blocks a zip, and add tests for zip_review's refusal (naming the holder) and for the two checks agreeing. Tier 1 confirmed; the request is a build on existing tooling, with no decision conflict (PM ruling, task 3614).",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 222,
+     "evidence": "Cause and remaining gap recorded: checkout.zip_review and zipcheck.touched use different unit extractors; zip_review has no tests."
+    }
+   ],
+   "session": "st-222-270102022431"
   }
  ]
 }
