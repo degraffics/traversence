@@ -68949,6 +68949,16 @@
    "run": "53222075895",
    "evidence": "Actions run 53222075895 started (call st-3753-270102002005)",
    "session": "st-3753-270102002005"
+  },
+  {
+   "n": 5083,
+   "task": 3751,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Cannot finish: buildFitsJob()/buildPlans() do not exist in this job's live mirror (grep of site/app, traverse-3way-sync, tools finds them only in releases/support-moves.json, move 5047). The #3740 edit was made to a mirror copy that was never released. SupportRun.php here still routes every build action to toBuildJob (line ~323). So no fixtures need changing, and a 'no files goes to toSession' test would fail. Ran with SITE_APP set: build_job_cannot 13/13 PASS, build_job_retry 30/30 PASS, build_place 23/23 PASS. Unrelated: build-job-retry-test.php check 2 FAIL (11-minute-old ended batch, task Running, got tries 1 not re-sent) and build_job_finish shows a missing support_tasks table in the test DB. Did not run tools/batch/test_batch_*.py. Next: re-apply #3740's routing change and release it with send.py, then rerun this task.",
+   "actions": [],
+   "session": "st-3751-270102001631"
   }
  ]
 }
