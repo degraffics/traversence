@@ -73660,6 +73660,16 @@
    "run": "53237462471",
    "evidence": "Actions run 53237462471 started (call st-307-270102024326)",
    "session": "st-307-270102024326"
+  },
+  {
+   "n": 5455,
+   "task": 3858,
+   "ticket": 655,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no site code change; tier 1, priority 3 hold). Ran php tools/support-step5-tests/session_door.php $SITE_APP: 124 PASS, 0 FAIL, so the built work is proven on the live mirror. Job rel-st3844-270102022610 answered CANNOT only because it lacked GaugeTasks.php, SupportRun.php, SupportQueue.php and tools/support-step5-tests/session_door.php. Files changed: none. Step: task 3857 (already queued, Operations & Reconciliation Manager) re-requests the job with tools/batch/release_job.py --ticket 2380 --files naming those four (app/lib/GaugeTasks.php, app/lib/SupportRun.php, app/lib/SupportQueue.php, tools/support-step5-tests/session_door.php plus the SupportIntake.php already given) and records the new job id and outcome. Close when it builds a release (then send.py, its test is session_door.php) or names a defect in a file; if it answers CANNOT again for the same gap, close as already built citing 124/124. Done-when stays as set.",
+   "actions": [],
+   "session": "st-3858-270102023758"
   }
  ]
 }
