@@ -79857,6 +79857,29 @@
    "evidence": "Plan: no file or function changes; no release zip. The fix (donewhen.py chain_compare, send.py reasons) is already in main from #2423. Re-ran python3 tools/workflow-tests/chain_compare_test.py on main: Ran 14 tests, OK, which matches the Done-when. The release job's CANNOT came from a mis-routed request: the fix is Python tooling, not a PHP site file. Test that proves it: chain_compare_test.py (14 tests). Next step: Verifying re-runs it and closes.",
    "actions": [],
    "session": "st-4136-270102050113"
+  },
+  {
+   "n": 5956,
+   "task": 4127,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read SupportQueue.php (live mirror, traverse-3way-sync/sync-app/lib). Mechanism: waitingLines() lists a ticket for Jason only when standing() says who=Jason. standingFull(): Pending with pending_kind founder => 'Jason' (line 2284); Escalated => answerHolder(): the open 'Answer the escalation' task's agent, else roleShort(tier), which is 'Jason' for tier>=5 (line 2194-2197); $five (line 2292) only suppresses the late-step reading when founderAsked is open. So each of the 15 reads as his because it is (a) Escalated at tier>=5 with no answer task and no CEO FounderMail task, or (b) Pending/founder. Nothing in the display is wrong; the data is: tier 5 is reachable by machinery. Known source: the old clock rule raised tiers on time alone (trueTier(), line ~2695, reverses it only where the thread proves it; where it cannot, it stops with 'tier left at X, thread does not account for it', line 2713). escalateWhy (1750) only blocks escalating past tier 5, it does not require an ADR-checked Decision Brief to enter tier 5 or Pending/founder. Limit: I have no live database in this job, so I did not read the 15 rows' tier/pending_kind/thread; the per-ticket split (a) vs (b) must be read from the live support_tickets rows. No test was run.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Read the 15 waiting tickets (tier, status, pending_kind, thread) and re-tier or answer each within its tier, citing R20; list which are tier 5 with no answer task and which are Pending founder",
+     "action": "diagnose",
+     "agent": "Project Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix in code: refuse entry to tier 5 or Pending/founder (set_field tier, escalate, pend) unless an ADR-checked Decision Brief is recorded on the ticket; add a test that a machinery ticket is never put to Jason",
+     "action": "build",
+     "agent": "CTO"
+    }
+   ],
+   "session": "st-4127-270102050043"
   }
  ]
 }
