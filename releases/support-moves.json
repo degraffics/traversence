@@ -83905,6 +83905,21 @@
    "evidence": "Reviewer on 270f5af1: planning 6238, design 6250, build 6256, CTO tier4 6265 all Go. Builder r2 told to rezip with the save() fix (6239/6240) and the reviewer's wording follow-up (daily-limit message). New sha needs all gates again.",
    "key": "ses-4941993ad5c2",
    "at": "2027-01-02T06:29:10Z"
+  },
+  {
+   "n": 6275,
+   "task": 4327,
+   "ticket": 696,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read: the alert is the Batch job rel-st4323-270102062239 answering CANNOT for #2426. Its reasons check out. tools/support-step5-tests/queue_turn.php run on the site copy: 'all 62 passed' (turn-passing code live, e.g. PASS a merged ticket is never the next one; PASS the copy's pause file is put back as it was). app/data/support-paused.json has \"off\": true, off_why citing Jason 2026-12-31 move 1398 (lifts the 12-25 pause; RUN_CAP 6 at once in queue order). So the one-at-a-time hold #2426 asked for is superseded, and the job could not build because it was given only the data file. Nothing is missing on the site; this is a stale alert, no new build needed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the #2426 turn-passing code is live (queue_turn.php 62 of 62 pass) and the pause is off by Jason move 1398, so the job had nothing left to build. Recommend closing as superseded, not re-requesting the job."
+    }
+   ],
+   "session": "st-4327-270102062407"
   }
  ]
 }
