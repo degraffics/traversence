@@ -78656,6 +78656,23 @@
     }
    ],
    "session": "st-4024-270102044255"
+  },
+  {
+   "n": 5862,
+   "task": 4067,
+   "ticket": 670,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, tools/batch/release_job.py (SYSTEM demands the WHOLE file per FILE block, max_tokens 16000), ReleaseJob.php (cannot/parse/send), GaugeTasks.php:1631-1650 (session-way branch, TicketIntake::fromSession at 1640). PLAN. Scope: only the machinery fix of task #4066, then re-request ticket #2401's job. Nothing on the live site changes for visitors. (1) tools/batch/release_job.py: add to SYSTEM a 'PATCH <path>' block for a file over ~40k bytes: one or more OLD/NEW pairs, each OLD an exact text that occurs once in the newest live copy; whole-file FILE blocks stay for small files; add a --excerpt option (path:startline-endline) so the job's files hold the fix-point lines plus the three signatures (GaugeTasks::edit(PDO,int,array,string,string):string; QueueTruth::fromPriority($p,$due):string; TicketIntake::fromSession(PDO,array,string):array [id,line]). (2) app/lib/ReleaseJob.php: parse() reads PATCH blocks and applies each to the current live copy of the file, refusing (a typed RuntimeException, so the door opens a ticket event via SupportIntake::receive as today) when an OLD anchor matches zero or more than once, or the patch touches a line outside its anchors; scope/tests checks treat a PATCH path as carried. Keep every unrelated byte identical; PHP 8.0. (3) Tests: tools/batch-tests/test_release_patch.py (release_job SYSTEM offers PATCH and --excerpt builds the right job) and tools/releases-tests/test_release_patch.php <root>/app (patch applies once; zero-match and two-match anchors refused; untouched bytes identical by sha of the rest; existing whole-file answers and CANNOT handling still pass: run tools/release-tests/test_release_job.php and tools/releases-tests/test_release_job_cannot.php). Must fail on old code. (4) Then re-request #2401 with the excerpt GaugeTasks.php ~1600-1670 and the signatures. Done-when: the new tests print ok and exit 0, the two existing ReleaseJob tests still pass, a PATCH with an ambiguous anchor is refused with a ticket event, and a re-requested #2401 job returns a PATCH (not CANNOT) that applies cleanly. Tier 1, R5: unblocks a queued ticket's release tooling, no new tooling beyond the blocker.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/batch/release_job.py offers PATCH blocks and an --excerpt option; ReleaseJob.php applies a PATCH to the newest live copy and refuses an anchor matching zero or several times (opening a ticket event); tools/batch-tests/test_release_patch.py and tools/releases-tests/test_release_patch.php print ok and exit 0 and fail on the old code; test_release_job.php and test_release_job_cannot.php still pass; ticket #2401 is re-requested with the GaugeTasks.php ~1600-1670 excerpt and the three signatures and its job returns a PATCH that applies cleanly.",
+     "cite": "tools/batch/release_job.py SYSTEM (whole-file rule); ReleaseJob.php; task #4056 result"
+    }
+   ],
+   "session": "st-4067-270102044226"
   }
  ]
 }
