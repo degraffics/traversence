@@ -71563,6 +71563,16 @@
     }
    ],
    "session": "st-3791-270102015910"
+  },
+  {
+   "n": 5287,
+   "task": 3789,
+   "ticket": 650,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (release-job-cannot-2174, component releases): Batch job rel-st2784-270102015709 for #2174 answered CANNOT because the four files it needs were not given to it. I checked all four on the mirror. .github/workflows/pm-run.yml exists (LANE step at line 84; the BATCH_API_KEY check at lines 183-200). tools/pm-run/triage.py (132,628 bytes), site/app/lib/DecidingPm.php (171,166 bytes) and site/app/lib/TaskCall.php (310,232 bytes; viaBatch at 1876, parseBatchAnswer at 1888) all exist. Cause: the job's file packet was at its size limit, so three of the four came through as '(not carried: the packet is at its size limit; read it from the mirror)'. The files are present and unchanged. The job was under-supplied, not blocked on missing code. The fix is to request the #2174 job again with those files named and read from the mirror, or to split it so each release fits (R6). The ADR check (task 3788) found no conflict and the duplicate check was clean. No field change is needed from this step.",
+   "actions": [],
+   "session": "st-3789-270102015907"
   }
  ]
 }
