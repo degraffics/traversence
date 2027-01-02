@@ -82169,6 +82169,23 @@
     }
    ],
    "session": "st-4256-270102054942"
+  },
+  {
+   "n": 6138,
+   "task": 4257,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change for this alert). Checked: task results 4211/4212/4242, cost.json and the answer of rel-st2794-270102053304 (CANNOT: packet cut SupportQueue.php at 30000 of 287016 bytes; support.php a 71-byte stub), the packet's files. Nothing is missing from the mirror; the fault is a whole-file rewrite of an oversized file. Not raising the packet limit (costs Batch money, R36). Plan by file and function: (1) Release A, website/api/support.php (18279 bytes, fits): only the reply/note acts' request handling and draft-limit checks, calling SupportQueue::reply/replyHeld/note unchanged. (2) Release B, for the held-reply edit-then-send rule, Record and draft limits: new small file app/lib/SupportReplyDraft.php (whole file, new) holding the rule and limits as pure functions, with SupportQueue::reply/replyWhy/replyHeld(1407-1486)/note only delegating to it; that edit to the 287k file is made by a function-range/patch-style change by a session on the ticket as a machinery fix (R0), not a Batch whole-file return. (3) Release C, the draft UI in app/admin/support-ticket-console.php (138k, too large): a separate small include, or range edit the same way. Each release names its ticket (#2531), is checked by the zip check, and its own area test under tools/support-queue tests (php tools/<area>-tests/<t>.php \"$SITE_APP\") must print PASS; the held-reply test must show an edited held reply sends only after edit-then-send, Record is written, and over-limit drafts are refused. Tier 1 and priority 3 stay.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2531 is re-requested as separate releases whose named files each fit the Batch packet (support.php alone; a new small draft-rule file; the SupportQueue.php and console edits as range edits, never a whole-file return of a file over the limit); each passes the zip check and its area test (PASS), and the held-reply edit-then-send rule, Record and draft limits are live and byte-checked.",
+     "cite": "task 4242 plan; tasks 4211/4212 cause; R36, R8"
+    }
+   ],
+   "session": "st-4257-270102054943"
   }
  ]
 }
