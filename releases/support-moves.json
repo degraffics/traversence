@@ -99274,6 +99274,16 @@
     }
    ],
    "session": "st-5087-270102121427"
+  },
+  {
+   "n": 7535,
+   "task": 5086,
+   "ticket": 762,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code, data or settings change, so no files and no new tests. Read the packet, tools/batch/release_job.py and decisions/0184. release_job.py's job() only builds the packet dict and has no balance logic. Tasks 5052, 5053 and 5077 agree the send was refused by the API-floor guard (balance $1.98 <= Thresholds api_floor_usd $2.00, decisions/0183 \u00a74.3), so this is not a code fault. Scope: (1) task #5085, the Accounting Manager, confirms a console balance reading above $2.00 (Thresholds & gates -> API balance); (2) task #5049 is re-run from TRV-20261225-00086. The Done-when stays as set: the build job for task #5049 is sent and its answer comes back once the balance is above the floor, or the task is re-run from its ticket. Its check: a build job for #5049 shows sent with an answer on TRV-20261225-00086's thread. Tier 1 and priority 3 are unchanged. R36: this step makes no top-up. Not verified: the live balance (no live access in this job).",
+   "actions": [],
+   "session": "st-5086-270102121357"
   }
  ]
 }
