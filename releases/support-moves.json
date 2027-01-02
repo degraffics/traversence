@@ -92158,6 +92158,16 @@
    "run": "53277591320",
    "evidence": "Actions run 53277591320 started (call st-4735-270102091956)",
    "session": "st-4735-270102091956"
+  },
+  {
+   "n": 6956,
+   "task": 4728,
+   "ticket": 733,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the alert text: build job rel-st4725-270102091527 (ticket TRV-20261225-00055, task #4725) was not sent because the API balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, default 2.0, asserted in tools/batch-tests/e2e_chain_test.php:879; decisions/0183 \u00a74.3). The failure is the designed guard, not a fault in tools/batch/release_job.py (it only builds the job dict; no send logic there). The retry failed for the same reason, so no code fix is implied; the job can re-run once the API balance is topped up above the floor (money/top-up is the CFO's lane, R36, not a session's). Mapping: category Alert, area config/releases stand; priority 3, tier 1 provisional for Task 4730.",
+   "actions": [],
+   "session": "st-4728-270102091528"
   }
  ]
 }
