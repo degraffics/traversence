@@ -93537,6 +93537,23 @@
    "run": "53280764826",
    "evidence": "Actions run 53280764826 started (call st-4803-270102095038)",
    "session": "st-4803-270102095038"
+  },
+  {
+   "n": 7071,
+   "task": 4787,
+   "ticket": 718,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code or data. Tasks #4551/#4552/#4553 found the cause: build job rel-st4548-270102080617 was refused because the API balance 1.98 USD is at or under the 2.00 USD floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); 0183 \u00a74.5 treats short capacity as Delayed, not failed. No fault in the job packet, tools/batch/release_job.py or tools/pm-task/test_land.py, so no file or test changes. Only step: the balance top-up is a money decision (Tier 5 hold, R19/R36, via the CFO), then re-run task #4548 from TRV-20261225-00041. No tests run: the cause is the balance.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the 2.00 USD floor (Thresholds api_floor_usd) and task #4548 on TRV-20261225-00041 has been re-run and its build job sent.",
+     "cite": "decisions/0183 \u00a74.3, \u00a74.5"
+    }
+   ],
+   "session": "st-4787-270102094539"
   }
  ]
 }
