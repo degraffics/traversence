@@ -83870,6 +83870,16 @@
     }
    ],
    "session": "st-4328-270102062408"
+  },
+  {
+   "n": 6272,
+   "task": 404,
+   "ticket": 73,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code (the gate-recording path), not in data. Planning Go recorded by support_move.py add_record -> gate_fields (tools/page-audit/support_move.py:359-384) checks only form, sha, gate_roles.problem(role) and support_gates.builder_problem; the same for queue.py record (queue.py ~lines 288-300: gate_roles.problem + builder_problem). Neither looks at the ticket's design state. The design requirement exists only in release_send.gates() (tools/page-audit/release_send.py:458-467: need=['planning','design','build']; missing 'design: no approve or notpage on the ticket'), which reads support_gates.thread()/as_gate_move (design kind = record with gate=design, verdict approve|notpage|changes|reopen). So a Planning Go passes at record time and the gap surfaces only at release-send (#2415). Fix shape: in support_move.gate_fields (and queue.py's record branch) when gate=='planning' and verdict=='go', read d['moves'] (support_gates.thread(...)), and refuse unless the ticket has a latest design record of approve or notpage (or named roles via a design 'name' record, per the Done-when), with the message naming: support_move.py record decision --ticket <id> --gate design --verdict notpage --role ... --note ... . Caution: release_send accepts only approve/notpage as design-ok, so 'roles named' alone would still fail there; decide whether the Planning check mirrors release_send exactly (recommended, reuse its design test). Test: add a tools/support-tests case for both (Go refused with no design record; Go accepted after notpage/approve). Ticket fields confirmed: area config/control, tier 1, Done-when stands. No existing test for this found (only test_verifier_gate_2067.py, queue-tests/gate-calls.php cover other gate rules).",
+   "actions": [],
+   "session": "st-404-270102062546"
   }
  ]
 }
