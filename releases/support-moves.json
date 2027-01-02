@@ -81424,6 +81424,16 @@
    "evidence": "Cause: Batch job rel-st2791-270102053258 (ticket #2528) answered CANNOT because the plans (handoffs/2528-build.md, 2528-map.json) record release 4 as already live (release #872, Verify Go sv-174-261226040117), so there was no defect to fix; it also lacked support-ticket-console.php in its named files. Re-ran tools/support-step5-tests/support-action-result-test.php: '38 checks, 0 failed', confirming the work is in place. No site fault; the alert is a build job with nothing left to build. Suggest closing #2528 as already done rather than re-requesting the job.",
    "actions": [],
    "session": "st-4201-270102053707"
+  },
+  {
+   "n": 6077,
+   "task": 4212,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: rel-st2794-270102053304 answered CANNOT because its file packet was cut. The packet gave app/lib/SupportQueue.php as 30000 of 287016 bytes ('cut at 30000 bytes... read the rest from the mirror'), and website/api/support.php as a 71-byte stub ('not carried: the packet is at its size limit'). The job must return whole files, so it could not build safely. The files exist in full on the mirror (traverse-3way-sync/sync-app/lib/SupportQueue.php 287016 bytes; sync-storage/api/support.php 18279 bytes), so nothing is missing from the repo. The cause is a size limit in the packet builder, not an absent file. The ADR check found this already set (faq.md team entry); no duplicate open ticket. Fix: the job needs a narrower scope, e.g. split by function or an edit-based return for a file over the limit, or a Batch input that carries the whole named file; the release job should not be re-requested with the same files. Tier 1 and priority 3 stay as provisional; Project Manager confirms them in task 4213.",
+   "actions": [],
+   "session": "st-4212-270102053807"
   }
  ]
 }
