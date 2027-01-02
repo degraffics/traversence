@@ -71540,6 +71540,29 @@
     }
    ],
    "session": "st-3796-270102015925"
+  },
+  {
+   "n": 5286,
+   "task": 3791,
+   "ticket": 650,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread: raised by the site's own release code (release-job-cannot-2174), so category Alert and area config/releases are right (0184 \u00a71). The Batch job for #2174 answered CANNOT because the task's files omitted pm-run.yml, triage.py, DecidingPm.php and TaskCall.php; the fix is to supply them and request the job again, with no live harm and no money or high-risk area involved. Priority 3 and tier 1 confirmed, since the work is internal release tooling with no visitor impact (R20: Tier 1 publishes alone after the BEFORE check). The ADR and duplicate check found nothing set or duplicated.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "R20 and decisions/0184 \u00a71: internal release-job alert, no visitor impact, not high-risk"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch job for ticket #2174 is requested again with the files it named (.github/workflows/pm-run.yml, tools/pm-run/triage.py, app/lib/DecidingPm.php, app/lib/TaskCall.php) in its task files, and it returns an answer instead of CANNOT.",
+     "cite": "the ticket request (release-job-cannot-2174)"
+    }
+   ],
+   "session": "st-3791-270102015910"
   }
  ]
 }
