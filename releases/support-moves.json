@@ -94843,6 +94843,21 @@
    "run": "53284071067",
    "evidence": "Actions run 53284071067 started (call st-4876-270102102218)",
    "session": "st-4876-270102102218"
+  },
+  {
+   "n": 7177,
+   "task": 4854,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the alert: build job rel-st4850-270102101801 (ticket TRV-20261225-00068, task #4850) was refused by the send gate because the API balance is $1.98, under the $2.00 floor (Thresholds api_floor_usd, default 2.0, decisions/0183 \u00a74.3; tools/batch-tests/e2e_chain_test.php:879 confirms the default). Not a defect in tools/batch/release_job.py: it only builds the job packet and has no balance check. The re-send failed for the same reason. Fix: the API credit must rise above the floor (a top-up is money, so it is the CFO's and Tier 5's hold). Then re-run task #4850 from its ticket. No code change needed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the API balance ($1.98) is under its $2.00 floor (api_floor_usd, 0183 section 4.3), so AI and Batch sends wait. release_job.py is not at fault. Needs the API balance topped up above the floor, then task 4850 re-run."
+    }
+   ],
+   "session": "st-4854-270102101805"
   }
  ]
 }
