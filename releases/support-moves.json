@@ -71623,6 +71623,21 @@
    "run": "53233339600",
    "evidence": "Actions run 53233339600 started (call st-3811-270102020411)",
    "session": "st-3811-270102020411"
+  },
+  {
+   "n": 5293,
+   "task": 3794,
+   "ticket": 651,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st2785-270102015715 (research/ai-results/site-build-rel-st2785-270102015715/) answered CANNOT because its plan named no live source files and the test is Python, not a PHP CLI test. The behaviour it was asked to build is already live: release #757 verified pass (site-audit/results/beforeafter/757.json, done_when 'audit-route-2162-test passes' ok on staging). I re-ran python3 tools/pm-run-tests/audit-route-2162-test.py \"$SITE_APP\" against the live mirror: 5 of 5 passed (lint, audit_reader_is_the_audit_step_role, reader_reads_the_thread, route_line, thread_clause). TeamRunner::auditReader and TaskCall::auditRouteLine exist in $SITE_APP/lib. The alert is a no-op rebuild request for work already delivered; no new release is needed. Note: run without the app-folder argument the test fails (it defaults to repo app/, absent here), which is likely what misled the builder.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the #2162 audit-route behaviour is already live (release #757 passed; audit-route-2162-test 5 of 5 on the live mirror). The CANNOT came from the release job being given no source files. No rebuild needed; recommend closing as already delivered."
+    }
+   ],
+   "session": "st-3794-270102015924"
   }
  ]
 }
