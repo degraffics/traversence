@@ -80045,6 +80045,23 @@
    "run": "53252308533",
    "evidence": "Actions run 53252308533 started (call st-356-270102050918)",
    "session": "st-356-270102050918"
+  },
+  {
+   "n": 5970,
+   "task": 4151,
+   "ticket": 679,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: the request says Batch release job rel-st4139-270102050322 (ticket #2409) answered CANNOT because the four files it had to change (GaugeTasks.php, TaskCall.php, DecidingPm.php, TicketIntake.php) and SupportRun::doneWhenProblem's source were not supplied. It was raised by the site's own release machinery, so Alert / config/releases (mapped by rule, 0184 \u00a71) is confirmed. It blocks no visitor and moves no money. It is a build input gap fixed by re-requesting with the files named, so the provisional priority 3 and tier 1 stay. The ADR and duplicate checks (task 4148) found nothing else open with this cause.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "Intake provisional tier 1 confirmed: release-job input gap, no visitor harm, no money (decisions/0184 \u00a71)"
+    }
+   ],
+   "session": "st-4151-270102050527"
   }
  ]
 }
