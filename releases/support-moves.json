@@ -86203,6 +86203,29 @@
    "run": "53265059330",
    "evidence": "Actions run 53265059330 started (call st-4441-270102071616)",
    "session": "st-4441-270102071616"
+  },
+  {
+   "n": 6462,
+   "task": 4447,
+   "ticket": 708,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, thread, rulings (none), 0184 \u00a71 and release_job.py. Category Alert is right: the site raised it about its own build job (0184 \u00a71 playbook for an Alert with no affected ticket; the duplicate check found no same-cause open ticket). Area config/releases is right: the failing job is the release build lane (ReleaseJob/tools/batch/release_job.py). Priority Due (3) stays: one build job is blocked, with no live harm named. Tier 1 stays: the cause is the refusal text 'API balance $1.98 at or under floor $2.00 (api_floor_usd, 0183 \u00a74.3)', a threshold wait. It needs no code fix and no new decision. If the balance must be topped up, that is a money matter for the CFO or Tier 5, not this ticket's tier. The cause is recorded; the task 'Read what raised the alert' (#4445/#4446) should confirm the balance.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71 (tier confirmed in Diagnosing); 0183 \u00a74.3 api_floor_usd wait, no code change"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The build job for TRV-20261225-00030 task #4442 is sent once the API balance is above the api_floor_usd floor, and its release is built and sent.",
+     "cite": "request text; 0183 \u00a74.3"
+    }
+   ],
+   "session": "st-4447-270102071225"
   }
  ]
 }
