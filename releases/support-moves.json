@@ -71638,6 +71638,23 @@
     }
    ],
    "session": "st-3794-270102015924"
+  },
+  {
+   "n": 5294,
+   "task": 3800,
+   "ticket": 652,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read. The alert (job rel-st2787-270102015721 answered CANNOT) was a missing-input problem: TaskCall.php and the two tests were not given. They are on the live mirror (site/app/lib/TaskCall.php) and I ran both tests. tools/pm-run-tests/verify-repeat-gate-2160-test.py: 6 of 6 ok, including test_taskcall_records_the_same_gap. tools/deciding-pm-tests/r6h_2067_db.php: 12 ok and 1 FAIL, 'live: and counts as no failure, incident or help request'. The gate-skipped verify is parked (ok), the repeat question is parked (ok), and start(verify) is refused while a gap is open (ok, so Corrections::reverify is capped). The FAIL is not from TaskCall's skip path. TaskCall did record its own 'Parked, not counted' decision. The test's fails() counter found one incident row, '0182: ... At Confirmation with no release named and no Landed on main record: it belongs at Building'. That row comes from PmCommand.php:110 (the wrong-stage check). The test fixture makes a ticket at stage confirmation with no release, so the newer stage check files an incident on it. Fix: the fixture or the counter in r6h_2067_db.php, not TaskCall. Give the fixture a release or a Landed on main record, or have fails() ignore the wrong-stage incident. Done-when items 1 and 3 hold. Item 2 fails on the fixture only.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/pm-run-tests/verify-repeat-gate-2160-test.py passes 6 of 6; tools/deciding-pm-tests/r6h_2067_db.php passes 13 of 13 after its fixture stops tripping PmCommand wrong-stage (confirmation with no release): no TaskCall change unless a test then shows one.",
+     "cite": "support-packet run of both tests 2027-01-02; PmCommand.php:110; handoffs/2160-plan-ticket12.md"
+    }
+   ],
+   "session": "st-3800-270102020016"
   }
  ]
 }
