@@ -92960,6 +92960,16 @@
     }
    ],
    "session": "st-4758-270102093118"
+  },
+  {
+   "n": 7023,
+   "task": 4761,
+   "ticket": 735,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread (packet). Cause: build job rel-st4757-270102093118 for TRV-20261225-00059 (task #4757) was refused, not broken. Its own error says the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3), so AI and Batch sends wait for a top-up. The automatic re-send failed for the same reason. The floor is a set guard (tools/batch-tests/e2e_chain_test.php:879 checks the $2 default). No packet, ReleaseJob or release_job.py fault is shown. Fix: fund the API balance above the floor through the money owner (CFO; R36 no spend without income; money is never a session's to move), then re-run task #4757 from TRV-20261225-00059. Any other ticket that fails on the same balance has this cause. No duplicate: the duplicate check found none open in config/releases.",
+   "actions": [],
+   "session": "st-4761-270102093121"
   }
  ]
 }
