@@ -100496,6 +100496,22 @@
    "evidence": "Cause: not a code defect. The alert says build job rel-st5137-270102123706 (ticket TRV-20261225-00094, task #5137) was not sent because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). The code that raised it, ApiBalance (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115), pauses AI and Batch sends at the floor. The re-send by code hit the same stop, so the second failure has the same cause. tools/batch/release_job.py only builds the job payload and has no balance logic, so no fix belongs there. Resolves when a new console API-balance reading above the floor is entered (Thresholds & gates \u2192 API balance). That is a money step in the CFO's lane (R36, 0178), so it needs no code change. Then re-run task #5137 from its ticket. Read: the packet, release_job.py, decision 0184, and the api_floor_usd references. I did not run any tests.",
    "actions": [],
    "session": "st-5141-270102123710"
+  },
+  {
+   "n": 7635,
+   "task": 5144,
+   "ticket": 147,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier I fix, CIO). Searched decisions/ (git grep focus, keyboard, tab order, admin search): no ADR or ruling governs keyboard focus in the admin search. 0029, 0084, 0088 are keyword matches only. Admin search is mentioned as Ctrl K (0152 l.88, 0172 l.197), which the fix keeps. The ruling from #5078 stands. No prior ruling conflicts, so no --drops is needed. PLAN. File: website/js/admin-search.js, IIFE around line 96. (1) Remove the bar 'focusin' handler at line 96, which blurs the input and opens the panel. (2) Open the panel on click (the existing click handler, widened to the input), on Enter or Space in the search input, and on Ctrl/Cmd+K (already in the keydown handler). (3) In open(), remember document.activeElement. While the panel is open, trap Tab/Shift+Tab inside it with a keydown handler. (4) In close(), restore focus to the header search input so the next Tab goes on to the page content. Keep the input focusable so Tab passes through. Tests: new tools/admin-search-tests/admin-search-focus-test.mjs (Playwright, 1280x800, admin header fixture). Checks: (a) Tab from the search lands on the first page-content focusable and no dialog opens; (b) Enter opens the panel and Tab stays inside it; (c) Esc closes it and focus returns to the search input, and Tab then reaches the content; (d) Ctrl+K still opens it. Also check at 390 with no sideways scroll (R17), and add a FAQ entry only if visitor-facing (admin only, so none). Sync by release through send.py with a zip check (R10). Done-when: admin-search-focus-test passes.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check: no prior decision or ruling governs keyboard focus in the admin search; fix in place in js/admin-search.js (no drops).",
+     "cite": "git grep decisions/ (focus, keyboard, admin search); 0152, 0172 (Ctrl K kept); ruling of #5078"
+    }
+   ],
+   "session": "st-5144-270102123817"
   }
  ]
 }
