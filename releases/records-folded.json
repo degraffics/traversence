@@ -1,299 +1,6 @@
 {
- "last": "ec6fec70d253a11947c03fbde1ff59a932efd40e",
+ "last": "ed2dae987bdeb2a1cb6348276dd4c4350838a065",
  "folded": [
-  {
-   "id": "20270101T122813Z-d81ce0",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T12:28:13Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    [
-     3511,
-     "sm-dup-cross-family"
-    ]
-   ]
-  },
-  {
-   "id": "20270101T123028Z-219553",
-   "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-   "at": "2027-01-01T12:30:28Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3512
-   ]
-  },
-  {
-   "id": "20270101T123202Z-020ef7",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T12:32:02Z",
-   "tool": "tools/page-audit/checkout.py",
-   "results": [
-    [
-     {
-      "path": "app/lib/SupportRun.php",
-      "functions": [
-       "afterDecided",
-       "applyResult",
-       "decideAnswerRefusal",
-       "decideCodes",
-       "decideRefusalWords",
-       "decideStep",
-       "handOff",
-       "makeDecide",
-       "runCode",
-       "sendSession",
-       "staffWords",
-       "toBatch",
-       "undo",
-       "undoNext",
-       "watchdog"
-      ],
-      "kind": "change",
-      "session": "session_01CXLi5iYSfS1V6EG7AGuvej",
-      "why": "#566 · sm-stopped-question-runner (move 3454): the decide task's runner is told only the moves its ticket takes",
-      "since": "2027-01-01T11:29:44Z",
-      "expires": "2027-01-01T15:36:53Z",
-      "release": "",
-      "callers": {
-       "staffWords": [
-        "app/admin/support-ticket-console.php"
-       ],
-       "makeDecide": [
-        "app/lib/SupportSettle.php"
-       ]
-      }
-     },
-     {
-      "path": "app/lib/SupportRun.php",
-      "functions": [
-       "decideOf",
-       "isStopDecide",
-       "movedSince",
-       "runsHere",
-       "standDown",
-       "stopDecideBacklog",
-       "stopDecideFor",
-       "stopDecideWords",
-       "stopMoves",
-       "wantsStopDecide"
-      ],
-      "kind": "add",
-      "session": "session_01CXLi5iYSfS1V6EG7AGuvej",
-      "why": "#566 · sm-stopped-question-runner (move 3454): a private ticket gets no decide task; a decide task stands down when its task no longer waits",
-      "since": "2027-01-01T11:31:16Z",
-      "expires": "2027-01-01T15:57:08Z",
-      "release": "",
-      "callers": {}
-     },
-     {
-      "path": "app/ui/faq/180-work-queue/0181-support-stopped-task-question-answered.md",
-      "functions": [],
-      "kind": "add",
-      "session": "session_01CXLi5iYSfS1V6EG7AGuvej",
-      "why": "#566 · sm-stopped-question-runner (move 3454): the stopped task's decide words, its moves, the move read, and its FAQ",
-      "since": "2027-01-01T11:37:49Z",
-      "expires": "2027-01-01T15:37:49Z",
-      "release": "",
-      "callers": {}
-     },
-     {
-      "path": "app/lib/SupportQueue.php",
-      "functions": [
-       "derive"
-      ],
-      "kind": "change",
-      "session": "session_01CXLi5iYSfS1V6EG7AGuvej",
-      "why": "#566 · sm-stopped-question-runner (move 3454): derive stands a stopped task's decide task down once its task no longer waits",
-      "since": "2027-01-01T11:55:59Z",
-      "expires": "2027-01-01T15:55:59Z",
-      "release": "",
-      "callers": {
-       "derive": [
-        "app/lib/FounderMail.php",
-        "app/lib/SupportRun.php"
-       ]
-      }
-     }
-    ]
-   ]
-  },
-  {
-   "id": "20270101T123450Z-d0f590",
-   "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-   "at": "2027-01-01T12:34:50Z",
-   "tool": "tools/page-audit/checkout.py",
-   "results": [
-    {
-     "taken": [
-      {
-       "path": "app/lib/SupportRun.php",
-       "functions": [
-        "afterDecided",
-        "applyResult",
-        "decideAnswerRefusal",
-        "decideCodes",
-        "decideRefusalWords",
-        "decideStep",
-        "handOff",
-        "makeDecide",
-        "runCode",
-        "sendSession",
-        "staffWords",
-        "toBatch",
-        "undo",
-        "undoNext",
-        "watchdog"
-       ],
-       "kind": "change",
-       "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-       "why": "#566 · #566 r2 · sm-stopped-question-runner (CTO No-go move 3500): taken over from the archived builder: the decide task's runner; a refusal names only its ticket's moves",
-       "since": "2027-01-01T12:34:50Z",
-       "expires": "2027-01-01T16:34:50Z",
-       "release": "",
-       "callers": {}
-      },
-      {
-       "path": "app/lib/SupportQueue.php",
-       "functions": [
-        "derive"
-       ],
-       "kind": "change",
-       "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-       "why": "#566 · #566 r2 · sm-stopped-question-runner (CTO No-go move 3500): taken over from the archived builder: the decide task's runner; a refusal names only its ticket's moves",
-       "since": "2027-01-01T12:34:50Z",
-       "expires": "2027-01-01T16:34:50Z",
-       "release": "",
-       "callers": {}
-      }
-     ],
-     "skipped": [],
-     "notes": [],
-     "freed": []
-    }
-   ]
-  },
-  {
-   "id": "20270101T123506Z-0f1b4b",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T12:35:06Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3515
-   ]
-  },
-  {
-   "id": "20270101T123610Z-c3d4ee",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T12:36:10Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3516
-   ]
-  },
-  {
-   "id": "20270101T123611Z-9bdac6",
-   "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-   "at": "2027-01-01T12:36:11Z",
-   "tool": "tools/page-audit/checkout.py",
-   "results": [
-    {
-     "taken": [
-      {
-       "path": "app/lib/SupportRun.php",
-       "functions": [
-        "STOP_DECIDE_RUN",
-        "decideOf",
-        "isStopDecide",
-        "movedSince",
-        "runsHere",
-        "standDown",
-        "stopDecideBacklog",
-        "stopDecideCandidates",
-        "stopDecideFor",
-        "stopDecideWords",
-        "stopMoves",
-        "wantsStopDecide"
-       ],
-       "kind": "add",
-       "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-       "why": "#566 · #566 r2 · sm-stopped-question-runner (CTO No-go move 3500): taken over from the archived builder: catch-up SQL exclusions and wrapping cursor; stand-down; FAQ",
-       "since": "2027-01-01T12:36:11Z",
-       "expires": "2027-01-01T16:36:11Z",
-       "release": "",
-       "callers": {}
-      },
-      {
-       "path": "app/ui/faq/180-work-queue/0181-support-stopped-task-question-answered.md",
-       "functions": [],
-       "kind": "add",
-       "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-       "why": "#566 · #566 r2 · sm-stopped-question-runner (CTO No-go move 3500): taken over from the archived builder: catch-up SQL exclusions and wrapping cursor; stand-down; FAQ",
-       "since": "2027-01-01T12:36:11Z",
-       "expires": "2027-01-01T16:36:11Z",
-       "release": "",
-       "callers": {}
-      }
-     ],
-     "skipped": [],
-     "notes": [],
-     "freed": []
-    }
-   ]
-  },
-  {
-   "id": "20270101T123742Z-ce4ca2",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T12:37:42Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3517
-   ]
-  },
-  {
-   "id": "20270101T123755Z-8f0af8",
-   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
-   "at": "2027-01-01T12:37:55Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3518
-   ]
-  },
-  {
-   "id": "20270101T123847Z-91b534",
-   "session": "session_01CXLi5jmUGSCgTQAoBy1ToE",
-   "at": "2027-01-01T12:38:47Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3519
-   ]
-  },
-  {
-   "id": "20270101T123955Z-fc89b1",
-   "session": "session_01CXLi5hRYeeV6rV7M4iuTWS",
-   "at": "2027-01-01T12:39:55Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3521
-   ]
-  },
-  {
-   "id": "20270101T124025Z-54f253",
-   "session": "session_01CXLi5gzxo9i2hMHbnv2kbt",
-   "at": "2027-01-01T12:40:25Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3522
-   ]
-  },
-  {
-   "id": "20270101T124110Z-0dcc50",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T12:41:10Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    3523
-   ]
-  },
   {
    "id": "20270101T124603Z-ed4449",
    "session": "session_01CXLi5juopbqPwqBvJwhgXb",
@@ -6485,6 +6192,123 @@
    "tool": "tools/page-audit/support_move.py",
    "results": [
     5937
+   ]
+  },
+  {
+   "id": "20270102T053749Z-26fa9d",
+   "session": "session_01CXLi5kEBNDUjwt5MD8Ysjb",
+   "at": "2027-01-02T05:37:49Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6054
+   ]
+  },
+  {
+   "id": "20270102T054007Z-bf1db4",
+   "session": "session_01CXLi5kEBNDUjwt5MD8Ysjb",
+   "at": "2027-01-02T05:40:07Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6067
+   ]
+  },
+  {
+   "id": "20270102T054019Z-d32106",
+   "session": "session_01CXLi5id3ivkmthddt9vJwT",
+   "at": "2027-01-02T05:40:19Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6068
+   ]
+  },
+  {
+   "id": "20270102T054618Z-7413fd",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:46:18Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6102
+   ]
+  },
+  {
+   "id": "20270102T055004Z-650f5b",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:50:04Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6122
+   ]
+  },
+  {
+   "id": "20270102T055133Z-7f6f5f",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:51:33Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6129
+   ]
+  },
+  {
+   "id": "20270102T055256Z-374662",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:52:56Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6134
+   ]
+  },
+  {
+   "id": "20270102T055419Z-c9da32",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:54:19Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6141
+   ]
+  },
+  {
+   "id": "20270102T055548Z-a5dc8f",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:55:48Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6146
+   ]
+  },
+  {
+   "id": "20270102T055658Z-01d8b5",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:56:58Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6156
+   ]
+  },
+  {
+   "id": "20270102T055835Z-bbf9e2",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "at": "2027-01-02T05:58:35Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6162
+   ]
+  },
+  {
+   "id": "20270102T060201Z-02ad32",
+   "session": "session_01CXLi5id3ivkmthddt9vJwT",
+   "at": "2027-01-02T06:02:01Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6173
+   ]
+  },
+  {
+   "id": "20270102T060405Z-9ceaa0",
+   "session": "session_01CXLi5ieHtZmzU19HGBLPTK",
+   "at": "2027-01-02T06:04:05Z",
+   "tool": "tools/page-audit/support_move.py",
+   "results": [
+    6180
    ]
   }
  ],

@@ -115,6 +115,7 @@ and the portal's routers and endpoints, the sitemap) are live like any other.*
 | `/listing/confirm-referral.php` | Confirm a Tier 2 referral (token link) | — | Live |
 | `/listing/confirm.php?t=` | A guest's message to an unclaimed listing: confirm the email (token link, no sign-in); a dead link offers a new one, our team and support@ | 0172 | Coming (release comms-all) |
 | `/listing/requests.php?t=` | For an unclaimed listing's email: Stop requests (Send again undoes it) and Report this as spam (token link, no sign-in) | 0172 | Coming (release comms-all) |
+| `/listing/news.php?id=` | A business's signup page (no sign-in): a name, four unticked ways (email, texts, phone calls, mail) each with its words, the business's topics unticked; `?confirm=` the email's link (Confirm my email); `?s=` the person's settings with that business (ways, topics, pause, stop everything; token link) | 0141 §2.6, 0094, 0047 | Coming (#661 R1) |
 | `/business/` | The business portal (the admin, scoped to a business) | 0109 | Live (P6, 2026-11-13) |
 | `/business/router.php` | Draws the portal's sections (reached by rewrite) | 0109 | Live (P6, 2026-11-13) |
 | `/business/api.php` | The portal's endpoint (reached by rewrite) | 0109 | Live (P6, 2026-11-13) |

@@ -80518,6 +80518,2608 @@
    "run": "53253604964",
    "evidence": "Actions run 53253604964 started (call st-4163-270102052157)",
    "session": "st-4163-270102052157"
+  },
+  {
+   "n": 6009,
+   "task": 4167,
+   "ticket": 60,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Diagnostic ran 4 times: ADR check Go/open citing decisions/0184 and the faq entries on the ADR check; duplicate check No-go each time (siblings TRV-20261225-00007/9/10/12/13). The request asks the ADR manager's check on a queued ticket, already set by R20 and 0184 \u00a73 (Planning: ADR check first). Nothing to build; sibling tickets were closed on the same basis.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0184 \u00a73",
+     "reason": "The ADR manager check asked on a queued ticket is already set by R20 and 0184 \u00a73; trimmed split of task #2400, nothing to build."
+    }
+   ],
+   "session": "st-4167-270102051810"
+  },
+  {
+   "n": 6010,
+   "task": 4178,
+   "ticket": 677,
+   "event": "started",
+   "call": "st-4178-270102052311",
+   "run": "53253733830",
+   "evidence": "Actions run 53253733830 started (call st-4178-270102052311)",
+   "session": "st-4178-270102052311"
+  },
+  {
+   "n": 6011,
+   "task": 4121,
+   "ticket": 61,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. The Diagnostic's duplicate check listed TRV-20261225-00001, -00002, -00003, -00007 and -00008 as possible duplicates. Its ADR check found the rule already set: decisions/0184-the-support-queue.md plus the faq.md entries on the release check and the ticket's ADR check. The request is a trimmed split of task #2405 and adds no new decision. Tier I, so decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Already set: the ticket asks what the ADR check and the release check read. decisions/0184 and the faq.md entries cited by the Diagnostic set it, and the split is a possible duplicate of TRV-20261225-00001/-00002/-00003/-00007/-00008. Nothing new to decide or build.",
+     "cite": "decisions/0184-the-support-queue.md; faq.md"
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Closed, already set (decisions/0184; faq.md), possible duplicate of TRV-20261225-00001"
+    }
+   ],
+   "session": "st-4121-270102051902"
+  },
+  {
+   "n": 6012,
+   "task": 4145,
+   "ticket": 62,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. ADR check is Go on four runs: already set by decisions/0069 (website/ vs app/ folders, R13) and decisions/0110 (data separation, three realms). The ticket only asks which of them sets the rule, so it proposes nothing new. The duplicate check found the same request on TRV-20261225-00007/-00008/-00009/-00012/-00013, which are other trimmed splits of task #2406. Tier I: decided here, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close, already set: 0069 sets the website/ and app/ folders and 0110 sets data separation. Nothing new is decided or built; the other #2406 splits carry the same check.",
+     "cite": "decisions/0069-frontend-and-backend-folders.md; decisions/0110-data-separation.md"
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Already set: decisions/0069 and decisions/0110; the same check is carried by the sibling splits of task #2406."
+    }
+   ],
+   "session": "st-4145-270102051946"
+  },
+  {
+   "n": 6013,
+   "task": 368,
+   "ticket": 61,
+   "event": "started",
+   "call": "st-368-270102052439",
+   "run": "53253882423",
+   "evidence": "Actions run 53253882423 started (call st-368-270102052439)",
+   "session": "st-368-270102052439"
+  },
+  {
+   "n": 6014,
+   "task": 4146,
+   "ticket": 63,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question was the ADR check's 'cannot tell which decision sets it' (0182). This ticket fixes two failing tests; it sets no new policy, so no decision conflict: 0182 only governs how the PM calls sessions. Ran both suites in this session: test_workflow_env_2067.py Ran 7 OK; test_verifier_closed_2067.py Ran 3 OK. Tier I stays; Locate-the-cause task 374 goes on, verifying on main and in-session, with a skip-with-reason for environment-dependent cases per the Done-when.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check answered: already set by 0182 (PM runs the work); nothing new is decided by this ticket. Tier I, decided by the PM; work goes on with task 374.",
+     "cite": "decisions/0182-the-system-runs-the-work-pm-in-full-command.md"
+    },
+    {
+     "type": "move",
+     "event": "resume",
+     "reason": "escalation answered within Tier I"
+    }
+   ],
+   "session": "st-4146-270102052052"
+  },
+  {
+   "n": 6015,
+   "task": 371,
+   "ticket": 62,
+   "event": "started",
+   "call": "st-371-270102052517",
+   "run": "53253946600",
+   "evidence": "Actions run 53253946600 started (call st-371-270102052517)",
+   "session": "st-371-270102052517"
+  },
+  {
+   "n": 6016,
+   "task": 3884,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no Jason question is open; the escalation is the ADR check's 'open' (FAQ hits are about ticket checks, none set how a refused release's reason is recorded). Decided at Tier I: proceed. Basis: R0 (every finding ends as the system's knowledge) and Jason's 2026-12-24 direction quoted in the request ('Knowing why something fails is instrumental'); it fixes a live gap (#2393 refusal needed a manual zipcheck rerun). Not new tooling under R5: it repairs an existing refusal path. Constraint kept: reasons are structured codes plus path and other claim or failing test, never file lines (public repo).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Proceed at Tier I: release_send.py public() records each refusal as a structured reason (code, path, other claim or failing test), no file lines; unknown reasons say reason not classified and open a ticket. Done-when stands as written.",
+     "cite": "R0; Jason 2026-12-24 request quote; ADR check open (no decision sets it)"
+    },
+    {
+     "type": "move",
+     "event": "Diagnosing",
+     "reason": "escalation answered; task 296 runs next"
+    }
+   ],
+   "session": "st-3884-270102052006"
+  },
+  {
+   "n": 6017,
+   "task": 374,
+   "ticket": 63,
+   "event": "started",
+   "call": "st-374-270102052552",
+   "run": "53254007038",
+   "evidence": "Actions run 53254007038 started (call st-374-270102052552)",
+   "session": "st-374-270102052552"
+  },
+  {
+   "n": 6018,
+   "task": 4163,
+   "ticket": 64,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ticket is a trimmed fragment of task #2408 (ADR check asked on the ticket once queued; 'which of these sets it: 0184...'), no Done-when. Already set: decisions/0184 (support queue, stage checks) and the ADR check's FAQ entry faq.md#i-m-on-the-traversence-team-what-is-the-adr-check-on-my-tick; the Diagnostic itself found the ADR check Go-open and a possible duplicate of the same split-off family (TRV-20261225-00001/2/3/7/8), which were closed as already set. Nothing new to build (R3, R20). Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Already set: the ADR check on a ticket is decided by decisions/0184 and the faq entry on the ADR check; this ticket is a trimmed fragment duplicate of its split-off siblings with no Done-when. Decided at Tier I, not sent to Jason.",
+     "cite": "decisions/0184-the-support-queue.md; faq.md#i-m-on-the-traversence-team-what-is-the-adr-check-on-my-tick"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 377,
+     "reason": "Closing as already set; no cause to locate."
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Already set: decisions/0184; duplicate of TRV-20261225-00001/2/3/7/8 split-off family"
+    }
+   ],
+   "session": "st-4163-270102052157"
+  },
+  {
+   "n": 6019,
+   "task": 296,
+   "ticket": 40,
+   "event": "started",
+   "call": "st-296-270102052613",
+   "run": "53254041727",
+   "evidence": "Actions run 53254041727 started (call st-296-270102052613)",
+   "session": "st-296-270102052613"
+  },
+  {
+   "n": 6020,
+   "task": 4180,
+   "ticket": 64,
+   "event": "started",
+   "call": "st-4180-270102052642",
+   "run": "53254089173",
+   "evidence": "Actions run 53254089173 started (call st-4180-270102052642)",
+   "session": "st-4180-270102052642"
+  },
+  {
+   "n": 6021,
+   "task": 4177,
+   "ticket": 680,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read site/app/lib/SupportRun.php:2139 (public static doneWhenProblem(string $dw): string, '' when fine), site/app/lib/SupportIntake.php:238-241 (takeDoneWhen still mb_substr(...,0,2000), never calls it) and tools/page-audit/support_move.py:126,129,346-348 (SESSION_DONE_WHEN_MAX=2000 and its refusal; done_when_problem() at 129 is the site-matching limit). Tests exist: tools/support-step5-tests/done_when_whole.php, done_when_whole.mjs, test_donewhen_whole.py. PLAN. (1) app/lib/SupportIntake.php takeDoneWhen: $dw=trim(payload done_when); if '' return; if (($p=SupportRun::doneWhenProblem($dw))!=='') throw new RuntimeException($p) so the existing catch logs it and opens the intake-done-when alert (never a silent cut); require_once __DIR__.'/SupportRun.php' if not autoloaded. (2) tools/page-audit/support_move.py: delete SESSION_DONE_WHEN_MAX (line 126 and its comment) and the refusal at 346-348, leaving done_when_problem() the only limit; not a site file, so the release zip must carry it. Job files to name: app/lib/SupportRun.php lines 2100-2180 only (372 KB, truncated at 30000 bytes last time), app/lib/SupportIntake.php, tools/page-audit/support_move.py. TESTS: extend done_when_whole.php and test_donewhen_whole.py (5000-char Done-when kept whole through takeDoneWhen and through support_move.py new; 9000-char refused with the limit text, nothing cut; update the 2000-based asserts at test_donewhen_whole.py:110,125 if they assume the old cut), run php tools/support-step5-tests/done_when_whole.php \"$SITE_APP\" and python3 tools/support-step5-tests/test_donewhen_whole.py. Not run here: this step is a plan.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportIntake::takeDoneWhen keeps a Done-when up to SupportRun::DONE_WHEN_MAX whole (5000 characters kept whole) and refuses one over the limit with SupportRun::doneWhenProblem's words, never cutting at 2000; support_move.py no longer has SESSION_DONE_WHEN_MAX and its door accepts what done_when_problem() accepts; both are in one release; done_when_whole.php and test_donewhen_whole.py PASS.",
+     "cite": "task 4169 plan; SupportRun.php:2139; support_move.py:126,346"
+    }
+   ],
+   "session": "st-4177-270102052031"
+  },
+  {
+   "n": 6022,
+   "task": 4178,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #4153 stopped twice with the same No-go: the 15 waiting tickets' tier, status, pending_kind and threads are not in the packet, and the job's test MariaDB is not the live queue. A third run would fail the same way. It is not a duplicate and not already set (the ADR check found no ruling). Cause is not yet found. Escalating so an owner with live queue access can read the 15 tickets.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4153 needs the live support queue (15 waiting tickets), which sessions cannot read. It failed twice with the same No-go, so a re-run would not help."
+    }
+   ],
+   "session": "st-4178-270102052311"
+  },
+  {
+   "n": 6023,
+   "task": 4181,
+   "ticket": 678,
+   "event": "started",
+   "call": "st-4181-270102052809",
+   "run": "53254225417",
+   "evidence": "Actions run 53254225417 started (call st-4181-270102052809)",
+   "session": "st-4181-270102052809"
+  },
+  {
+   "n": 6024,
+   "task": 368,
+   "ticket": 61,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, decisions/0184 and faq.md. Cause: the ticket's subject is a truncated question (cut at 'Does the release check test a tic'). The ADR check's cited sources do not all exist: faq.md has '### I'm on the Traversence team. What is the ADR check on my ticket?' (line 535), but grep finds NO faq.md entry for 'Does the release check test a ticket's Done when before a release goes live?' nor for 'What does a ticket's check read before it says whether a live release did its job?'. The anchors quoted in diagnostic runs 1-4 are therefore generated from the question text, not from real entries, so the ADR check returns 'open' each time. Duplicate check lists other TRV-20261225 split tickets from task #2405 (same parent), matching the PM's ruling. 0184 only mentions Done-when as a field/owner (lines 241, 293), not the release-check-tests-Done-when question. So the gap is real: no FAQ entry answers that question (R16 candidate); no data error to correct.",
+   "actions": [],
+   "session": "st-368-270102052439"
+  },
+  {
+   "n": 6025,
+   "task": 371,
+   "ticket": 62,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, decisions/0069 (website/ and app/ folders) and decisions/0110 (data separation). No data fault exists: the ticket is a request to check which decision sets the folder and data-separation rules, and the thread's ADR check (runs 1-4) answered 'already set: 0069 and 0110'. Task #4145 ruled 'Close, already set' on the same sources. Cause: the question was already decided, so the site re-asked it. Nothing new to build. The duplicate check also lists TRV-20261225-00001/2/3/7/8 as siblings from task #2406. Fields confirmed: tier 1, category Issue.",
+   "actions": [],
+   "session": "st-371-270102052517"
+  },
+  {
+   "n": 6026,
+   "task": 4172,
+   "ticket": 61,
+   "event": "started",
+   "call": "st-4172-270102052853",
+   "run": "53254290269",
+   "evidence": "Actions run 53254290269 started (call st-4172-270102052853)",
+   "session": "st-4172-270102052853"
+  },
+  {
+   "n": 6027,
+   "task": 4174,
+   "ticket": 62,
+   "event": "started",
+   "call": "st-4174-270102052935",
+   "run": "53254354546",
+   "evidence": "Actions run 53254354546 started (call st-4174-270102052935)",
+   "session": "st-4174-270102052935"
+  },
+  {
+   "n": 6028,
+   "task": 4180,
+   "ticket": 64,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ticket is a trimmed fragment of task #2408 with no Done-when; the ADR check is Go (open) and the duplicate check names the same split-off family, whose siblings were closed as already set. The ADR check on a ticket is set by decisions/0184 (stage checks) and faq.md#i-m-on-the-traversence-team-what-is-the-adr-check-on-my-tick. Nothing new to build (R3, R20).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0184 \u00a73",
+     "reason": "Already set: the ADR check on a ticket is decided by decisions/0184 and its FAQ entry; this ticket is a trimmed fragment of its split-off siblings."
+    }
+   ],
+   "session": "st-4180-270102052642"
+  },
+  {
+   "n": 6029,
+   "task": 374,
+   "ticket": 63,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran both suites on current main inside this session (CLAUDECODE/CI env set): tools/pm-run/test_workflow_env_2067.py Ran 7 tests OK; tools/page-audit/test_verifier_closed_2067.py Ran 3 tests OK (all three ok). No failing data found: the causes were already fixed in main: 62627794f (#2748, Fix #2276: ticket.py reads DOCS when called, not at import; the verifier suite failed only in a full page-audit run) and 517fb879e (#3129, verify fakes sealed; session_hooks main block last; the pm-run suite). Only warning: unclosed-file ResourceWarnings in test_workflow_env_2067.py:46 (yaml.safe_load(open(path))), harmless. Done-when is met as written; no env-dependent skip needed since neither suite depends on where it runs. Recommend Verifying.",
+   "actions": [],
+   "session": "st-374-270102052552"
+  },
+  {
+   "n": 6030,
+   "task": 3852,
+   "ticket": 168,
+   "event": "started",
+   "call": "st-3852-270102053138",
+   "run": "53254572106",
+   "evidence": "Actions run 53254572106 started (call st-3852-270102053138)",
+   "session": "st-3852-270102053138"
+  },
+  {
+   "n": 6031,
+   "task": 4181,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and #4162's two No-gos: the release job (line 1776 of SupportRun.php) gives a build only 150000 bytes of files, and app/lib/SupportRun.php (3736 lines) does not fit, so the job answers CANNOT and always will, since the same packet gets the same answer. The cause (tasks #4133, #4134) is settled. The blocker is the job's size, not the plan. Decision (Tier IV, CEO): a builder session does this release by hand against the live SupportRun.php, as for #661 R1, under Jason's ruling on #659 (move 5907). Every stage and gate stays recorded on this ticket.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 4162,
+     "reason": "The build job cannot carry SupportRun.php (150000-byte file limit); it answers CANNOT every time. Replaced by a builder session task."
+    },
+    {
+     "type": "task_add",
+     "task": "Build by a builder session (the job cannot carry app/lib/SupportRun.php): add isFounderRuled(pdo,ticket) (a recorded Jason-own ruling on the ticket or its parent/source ticket, via ownRulings/rulingCounts); call it in inPlace() beside isAlert() keeping the AI-cap check (R36); exclude marked tickets in placesHeld(), freed/nextInLine/lineSql so they are neither counted nor queued behind; add tools/support-tests test (6 places held: marked starts, unmarked waits); send through send.py as one release naming ticket 678",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided here: the build job is at its 150000-byte file limit and cannot carry SupportRun.php, so task #4162 is withdrawn and a builder session builds this release by hand from the live file, as for #661 R1. Nothing new is decided: the design is tasks #4133/#4134, carrying out Jason's ruling on #659 (move 5907).",
+     "cite": "support move 5907 on #659; tasks #4133, #4134; SupportRun.php l.1776"
+    }
+   ],
+   "session": "st-4181-270102052809"
+  },
+  {
+   "n": 6032,
+   "task": 4185,
+   "ticket": 63,
+   "event": "started",
+   "call": "st-4185-270102053209",
+   "run": "53254625619",
+   "evidence": "Actions run 53254625619 started (call st-4185-270102053209)",
+   "session": "st-4185-270102053209"
+  },
+  {
+   "n": 6033,
+   "task": 2164,
+   "ticket": 178,
+   "event": "started",
+   "call": "st-2164-270102053305",
+   "run": "53254720864",
+   "evidence": "Actions run 53254720864 started (call st-2164-270102053305)",
+   "session": "st-2164-270102053305"
+  },
+  {
+   "n": 6034,
+   "task": 4172,
+   "ticket": 61,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Ticket is an Agent-raised split of task #2405; Diagnostic runs 1-4 ADR check found it set (decisions/0184, faq.md entries on the release check and ticket ADR check). Duplicate check also lists earlier sibling tickets. decisions/0184 \u00a72 item 3 allows closed_set for an already-set System/Agent question, citing sources.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0184 \u00a72",
+     "reason": "Already set: what the ADR check and the release check read is set by decisions/0184 and its faq.md entries; nothing new to decide."
+    }
+   ],
+   "session": "st-4172-270102052853"
+  },
+  {
+   "n": 6035,
+   "task": 4183,
+   "ticket": 677,
+   "event": "started",
+   "call": "st-4183-270102053405",
+   "run": "53254817748",
+   "evidence": "Actions run 53254817748 started (call st-4183-270102053405)",
+   "session": "st-4183-270102053405"
+  },
+  {
+   "n": 6036,
+   "task": 4174,
+   "ticket": 62,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Both diagnostic lines read: ADR check Go, already set by 0069 (website/ and app/ folders) and 0110 (data separation). Duplicate candidates differ each run (00001-00013 are sibling splits of #2406, each a different trimmed part), so not a true duplicate. Close as already set.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0069 \u00a7Decision",
+     "reason": "Already set: 0069 sets the website/ and app/ folders and 0110 sets data separation; nothing new to decide or build."
+    }
+   ],
+   "session": "st-4174-270102052935"
+  },
+  {
+   "n": 6037,
+   "task": 4187,
+   "ticket": 678,
+   "event": "started",
+   "call": "st-4187-270102053458",
+   "run": "53254899822",
+   "evidence": "Actions run 53254899822 started (call st-4187-270102053458)",
+   "session": "st-4187-270102053458"
+  },
+  {
+   "n": 6038,
+   "task": 4196,
+   "ticket": 682,
+   "event": "started",
+   "call": "st-4196-270102053649",
+   "run": "53255085983",
+   "evidence": "Actions run 53255085983 started (call st-4196-270102053649)",
+   "session": "st-4196-270102053649"
+  },
+  {
+   "n": 6039,
+   "task": 4197,
+   "ticket": 682,
+   "event": "started",
+   "call": "st-4197-270102053650",
+   "run": "53255087069",
+   "evidence": "Actions run 53255087069 started (call st-4197-270102053650)",
+   "session": "st-4197-270102053650"
+  },
+  {
+   "n": 6040,
+   "task": 3852,
+   "ticket": 168,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran tools/release-tests/release-send-refusal-test.py: Ran 17 tests, OK (exit 0). The Done-when (a refusal names its next owner and is shown on the PR) is met: output shows 'refusal ... posted on the PR' and 'Next: on ticket #2379'. Tasks #1221 and #1293 were already withdrawn on the thread as moot. No open question remains; Tier I, nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Done-when met: release-send-refusal-test passes 17 of 17; refusals are posted on the PR with their next owner. Nothing left to build; the ticket moves to verification. Tier I, no Jason approval implied.",
+     "cite": "tools/release-tests/release-send-refusal-test.py run 2027-01-02; handoffs/2522-build.md"
+    }
+   ],
+   "session": "st-3852-270102053138"
+  },
+  {
+   "n": 6041,
+   "task": 4200,
+   "ticket": 683,
+   "event": "started",
+   "call": "st-4200-270102053706",
+   "run": "53255115144",
+   "evidence": "Actions run 53255115144 started (call st-4200-270102053706)",
+   "session": "st-4200-270102053706"
+  },
+  {
+   "n": 6042,
+   "task": 4202,
+   "ticket": 683,
+   "event": "started",
+   "call": "st-4202-270102053707",
+   "run": "53255116351",
+   "evidence": "Actions run 53255116351 started (call st-4202-270102053707)",
+   "session": "st-4202-270102053707"
+  },
+  {
+   "n": 6043,
+   "task": 4206,
+   "ticket": 684,
+   "event": "started",
+   "call": "st-4206-270102053720",
+   "run": "53255138169",
+   "evidence": "Actions run 53255138169 started (call st-4206-270102053720)",
+   "session": "st-4206-270102053720"
+  },
+  {
+   "n": 6044,
+   "task": 4201,
+   "ticket": 683,
+   "event": "started",
+   "call": "st-4201-270102053707",
+   "run": "53255115206",
+   "evidence": "Actions run 53255115206 started (call st-4201-270102053707)",
+   "session": "st-4201-270102053707"
+  },
+  {
+   "n": 6045,
+   "task": 4207,
+   "ticket": 684,
+   "event": "started",
+   "call": "st-4207-270102053721",
+   "run": "53255141093",
+   "evidence": "Actions run 53255141093 started (call st-4207-270102053721)",
+   "session": "st-4207-270102053721"
+  },
+  {
+   "n": 6046,
+   "task": 4168,
+   "ticket": 65,
+   "event": "started",
+   "call": "st-4168-270102053731",
+   "run": "53255157340",
+   "evidence": "Actions run 53255157340 started (call st-4168-270102053731)",
+   "session": "st-4168-270102053731"
+  },
+  {
+   "n": 6047,
+   "task": 4208,
+   "ticket": 684,
+   "event": "started",
+   "call": "st-4208-270102053722",
+   "run": "53255141495",
+   "evidence": "Actions run 53255141495 started (call st-4208-270102053722)",
+   "session": "st-4208-270102053722"
+  },
+  {
+   "n": 6048,
+   "task": 4185,
+   "ticket": 63,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: nothing is removed or dropped, so R3's drop rule and 0182 are not touched. I ran both suites in this session. tools/pm-run/test_workflow_env_2067.py: Ran 7 tests, OK. tools/page-audit/test_verifier_closed_2067.py: Ran 3 tests, OK. Commits 517fb879e (sm-main-tests-2, #3129) and 62627794f (#2276) already fixed both. Plan: change no code. Files: the two test files above. The Resolving step re-runs both on main and in a session to confirm. The fix-forward is only ResourceWarning cleanup: wrap yaml.safe_load(open(path)) in a with-block at test_workflow_env_2067.py:46, which is optional. The Done-when is met; the ticket is ready to verify.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check: no prior ruling blocks this. Both suites pass on main and in a session (7 and 3 tests OK); the fixes are commits 517fb879e and 62627794f.",
+     "cite": "tools/pm-run/test_workflow_env_2067.py, tools/page-audit/test_verifier_closed_2067.py"
+    }
+   ],
+   "session": "st-4185-270102053209"
+  },
+  {
+   "n": 6049,
+   "task": 2164,
+   "ticket": 178,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Request and Done-when (support-allow-list-test passes) already met: release #864 live and byte-checked; support-live-read run 51842478821 Go; test re-run today (tail shown in session). Task #1306 (crawler Open hubs) is a mis-located cause, failed its build job twice (machinery tickets TRV-20261228-00004, TRV-20261231-00007), same as #1211 withdrawn on 12-30; it is not this ticket's work. Allow list file also updated since (pause lifted by Jason 12-31, move 1398).",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1306,
+     "reason": "Not this ticket work: Done-when already met by release #864 and the test passes; the crawler Open-hubs cause was mis-located and its build failed twice."
+    }
+   ],
+   "session": "st-2164-270102053305"
+  },
+  {
+   "n": 6050,
+   "task": 4211,
+   "ticket": 685,
+   "event": "started",
+   "call": "st-4211-270102053806",
+   "run": "53255211035",
+   "evidence": "Actions run 53255211035 started (call st-4211-270102053806)",
+   "session": "st-4211-270102053806"
+  },
+  {
+   "n": 6051,
+   "task": 4212,
+   "ticket": 685,
+   "event": "started",
+   "call": "st-4212-270102053807",
+   "run": "53255213735",
+   "evidence": "Actions run 53255213735 started (call st-4212-270102053807)",
+   "session": "st-4212-270102053807"
+  },
+  {
+   "n": 6052,
+   "task": 4213,
+   "ticket": 685,
+   "event": "started",
+   "call": "st-4213-270102053807",
+   "run": "53255212701",
+   "evidence": "Actions run 53255212701 started (call st-4213-270102053807)",
+   "session": "st-4213-270102053807"
+  },
+  {
+   "n": 6053,
+   "task": 4217,
+   "ticket": 63,
+   "event": "started",
+   "call": "st-4217-270102053829",
+   "run": "53255247548",
+   "evidence": "Actions run 53255247548 started (call st-4217-270102053829)",
+   "session": "st-4217-270102053829"
+  },
+  {
+   "n": 6054,
+   "event": "record",
+   "kind": "end",
+   "note": "Handed over at the handoff point: PR #3198 (zip sha256 dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982, built on Sync 2027-01-02 03:24 UTC) waits for PR #3197 (pages.md row) and the planning, design, build and Tier 4 gates on that sha. Hand-off: handoffs/ses-4941993ad5c2-r1.md and handoffs/661/README.md on the PR.",
+   "role": "Builder",
+   "session": "cse_01CXLi5kEBNDUjwt5MD8Ysjb",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3198",
+    "https://github.com/degraffics/traversence/pull/3197"
+   ],
+   "evidence": "Handed over at the handoff point: PR #3198 (zip sha256 dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982, built on Sync 2027-01-02 03:24 UTC) waits for PR #3197 (pages.md row) and the planning, design, build and Tier 4 gates on that sha. Hand-off: handoffs/ses-4941993ad5c2-r1.md and handoffs/661/README.md on the PR.",
+   "key": "ses-4941993ad5c2",
+   "context_k": 175,
+   "at": "2027-01-02T05:37:49Z"
+  },
+  {
+   "n": 6055,
+   "task": 4183,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json. Its waiting_for_you line names 13 open tickets (#365, 5, 6, 7, 253, 677, 437, 454, 482, 1, 9, 10, 12): build-job failures, release-path, queue and verify fixes; none is a Founder ruling, so R20 and R0 say none reaches Jason. Tasks 4127/4128 found the cause in SupportQueue.php: standingFull() names Jason for Pending/founder or for Escalated at tier>=5 with no answer task, and escalateWhy only blocks going past tier 5. Not done here: I cannot read the live rows (no live DB in the job), so the per-ticket split (tier 5 vs Pending founder) is not read. No test run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision (CEO): every machinery ticket on the support list (build-job failures, release-path, queue and verify fixes) is decided in its own tier lane and never goes to Jason. A ticket at tier 5 or Pending/founder with no ADR-checked Decision Brief is re-tiered to IV and answered by the CEO; only a Founder ruling keeps tier 5. The fix is in code: SupportQueue must refuse entry to tier 5 or Pending/founder without a recorded Decision Brief, with a test.",
+     "cite": "CLAUDE.md R20 and R0; decisions/0184 section 1-2"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix in code: in app/lib/SupportQueue.php (escalateWhy, the set_field tier, escalate and pend entry points; standingFull ~2260, answerHolder ~2200, roleShort ~2194), refuse entry to tier 5 or Pending/founder unless an ADR-checked Decision Brief is recorded on the ticket. Re-tier any existing tier-5 or Pending/founder machinery ticket to IV with the cite R20. Add a test that a machinery ticket is never put to Jason. The live file app/lib/SupportQueue.php must be in the build packet; if it is not, say so and name it as the one missing input.",
+     "action": "build",
+     "agent": "CTO"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: the 13 tickets named as waiting are machinery, not Founder rulings (R20, R0). Each is answered in its own tier lane; a build task now names SupportQueue.php so the code refuses to put machinery to Jason. The live rows could not be read in this job, so the per-ticket re-tier rides on that build."
+    }
+   ],
+   "session": "st-4183-270102053405"
+  },
+  {
+   "n": 6056,
+   "task": 4175,
+   "ticket": 66,
+   "event": "started",
+   "call": "st-4175-270102053859",
+   "run": "53255293403",
+   "evidence": "Actions run 53255293403 started (call st-4175-270102053859)",
+   "session": "st-4175-270102053859"
+  },
+  {
+   "n": 6057,
+   "task": 296,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located: not in the data, the fix is already built. release_send.py public() now returns refusal_reasons.log_lines (#2397), no longer hiding reasons. With TV_RECORDS_OUT unset, tools/workflow-tests/refusal_reasons_test.py passes: 'PASS a refused handover's record states each reason with no file line'; 'PASS the replayed #2393 in-flight case names #2387's claim'; 'PASS an unknown reason reads reason not classified and opens a ticket' (61 of 61 ran). The replay prints 'in-flight/claim: app/lib/SupportRun.php, part (top), held by donewhen-whole-2387 (session ...)'. Caveat: in a job that sets TV_RECORDS_OUT (this one does), World.step() in that test (line ~127) strips GITHUB_/TV_REFUSALS/TICKET/KIND/CLAUDE/QUEUE_AS/DB_/SITE_/TV_APP but not TV_RECORDS_OUT. The release_send records then queue to that folder, not to the test world's main, so 4 tests fail with '0 != 1 : one record'. The fix is to add TV_RECORDS_OUT to the stripped prefixes in that regex. My failing runs queued fake #2393 records there; I deleted those files (only the run-time ones).",
+   "actions": [],
+   "session": "st-296-270102052613"
+  },
+  {
+   "n": 6058,
+   "event": "new",
+   "key": "sm-work-682",
+   "subject": "Work #682: its run records (pm-run, pm-task, run-failures)",
+   "request": "The run records of Work-queue ticket #682, written by the pm-run, pm-task and run-failures workflows. Since decisions/0184 (2026-12-18) the support queue is the only lane, so they land on this thread (support move 494); the Work ticket's earlier records stay in releases/queue-moves.json.",
+   "category": "machinery",
+   "area": "config/control",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Session #2061 (system \u00b7 failed runs) opens a support ticket: Work #682: its run records (pm-run, pm-task, run-failures)",
+   "work": 682
+  },
+  {
+   "n": 6059,
+   "event": "record",
+   "kind": "result",
+   "note": "Workflow run failed (#2061 r2e): support-task #682 task 4195 st-4195-270102053648 run 53255087237 (attempt 1) ended failure: \"support-task #682 task 4195 st-4195-270102053648\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53255087237",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Workflow run failed (#2061 r2e): support-task #682 task 4195 st-4195-270102053648 run 53255087237 (attempt 1) ended failure: \"support-task #682 task 4195 st-4195-270102053648\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53255087237",
+   "key": "sm-work-682",
+   "at": "2027-01-02T05:39:39Z",
+   "work": 682,
+   "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 6060,
+   "task": 4182,
+   "ticket": 677,
+   "event": "started",
+   "call": "st-4182-270102053930",
+   "run": "53255340100",
+   "evidence": "Actions run 53255340100 started (call st-4182-270102053930)",
+   "session": "st-4182-270102053930"
+  },
+  {
+   "n": 6061,
+   "task": 4220,
+   "ticket": 40,
+   "event": "started",
+   "call": "st-4220-270102053955",
+   "run": "53255379811",
+   "evidence": "Actions run 53255379811 started (call st-4220-270102053955)",
+   "session": "st-4220-270102053955"
+  },
+  {
+   "n": 6062,
+   "task": 4187,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4186's No-go (rel-st4186-270102053251): the release job again lacks app/lib/SupportRun.php (3736 lines, over its 150000-byte file limit); the CEO's ruling (#4181) already said the job cannot carry it and a builder session must build by hand. #4186 was still sent to the release job, so it answers CANNOT every time ('the same packet gets the same answer'); a rerun would repeat it. Not a duplicate, not already set; cause already found (#4133/#4134). It needs a machinery fix: a builder session, not the job.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#4186 went to the release job, which cannot carry SupportRun.php (size limit); a rerun gives the same No-go. Needs a builder session started by hand, per the CEO ruling on #4181."
+    }
+   ],
+   "session": "st-4187-270102053458"
+  },
+  {
+   "n": 6063,
+   "task": 4231,
+   "ticket": 687,
+   "event": "started",
+   "call": "st-4231-270102054010",
+   "run": "53255404548",
+   "evidence": "Actions run 53255404548 started (call st-4231-270102054010)",
+   "session": "st-4231-270102054010"
+  },
+  {
+   "n": 6064,
+   "task": 4230,
+   "ticket": 687,
+   "event": "started",
+   "call": "st-4230-270102054009",
+   "run": "53255404624",
+   "evidence": "Actions run 53255404624 started (call st-4230-270102054009)",
+   "session": "st-4230-270102054009"
+  },
+  {
+   "n": 6065,
+   "task": 4232,
+   "ticket": 687,
+   "event": "started",
+   "call": "st-4232-270102054010",
+   "run": "53255404732",
+   "evidence": "Actions run 53255404732 started (call st-4232-270102054010)",
+   "session": "st-4232-270102054010"
+  },
+  {
+   "n": 6066,
+   "task": 4197,
+   "ticket": 682,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: raised by the site's own code (release-job-cannot-2526), so channel System, category Alert (0184 \u00a71), area config/releases (the component that raised it). Priority 3 stays: an internal release-job build that needs more files, with no live harm to visitors or money. Tier 1 stays: machinery, low-risk, no high-risk area (no money, no Nations' land). Done-when was empty, so I set one.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Intake mapping, confirmed at Diagnosing); CLAUDE.md R20 Tier 1"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Release job for ticket #2526 is requested again with the files its task names (SupportQueue.php, support-console.php, design/mockups/2487/build-notes.md, support-list-status-test.php), split into sizes that fit one answer, and it builds.",
+     "cite": "the request text: rel-st2789-270102053256 answered CANNOT"
+    }
+   ],
+   "session": "st-4197-270102053650"
+  },
+  {
+   "n": 6067,
+   "event": "record",
+   "kind": "result",
+   "note": "Hand-off file handoffs/ses-4941993ad5c2-r1.md added on PR #3198 (commit 9a64d2af88). The release itself is unchanged: zip sha256 dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982. Still needs PR #3197 (the pages.md row) merged and the planning, design, build and Tier 4 gates on that sha.",
+   "role": "Builder",
+   "session": "cse_01CXLi5kEBNDUjwt5MD8Ysjb",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3198"
+   ],
+   "evidence": "Hand-off file handoffs/ses-4941993ad5c2-r1.md added on PR #3198 (commit 9a64d2af88). The release itself is unchanged: zip sha256 dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982. Still needs PR #3197 (the pages.md row) merged and the planning, design, build and Tier 4 gates on that sha.",
+   "key": "ses-4941993ad5c2",
+   "context_k": 178,
+   "at": "2027-01-02T05:40:07Z"
+  },
+  {
+   "n": 6068,
+   "event": "record",
+   "kind": "action",
+   "note": "Handover PR #3198 (zip dcc179f3) and pages.md PR #3197 up. Reviewer (Sonnet) session_01CXLi5jJ8xt5M4wdFez2CWG records R&Q on #3197 and planning, design, build, tier4 (CTO, CIO, Privacy & 0066 Guard) on the zip sha. Builder archived at its hand-off point (~175k, move 6054); a No-go goes to a fresh builder from handoffs/ses-4941993ad5c2-r1.md.",
+   "role": "CEO",
+   "session": "session_01CXLi5id3ivkmthddt9vJwT",
+   "links": [],
+   "evidence": "Handover PR #3198 (zip dcc179f3) and pages.md PR #3197 up. Reviewer (Sonnet) session_01CXLi5jJ8xt5M4wdFez2CWG records R&Q on #3197 and planning, design, build, tier4 (CTO, CIO, Privacy & 0066 Guard) on the zip sha. Builder archived at its hand-off point (~175k, move 6054); a No-go goes to a fresh builder from handoffs/ses-4941993ad5c2-r1.md.",
+   "key": "ses-4941993ad5c2",
+   "at": "2027-01-02T05:40:19Z"
+  },
+  {
+   "n": 6069,
+   "task": 4176,
+   "ticket": 67,
+   "event": "started",
+   "call": "st-4176-270102054043",
+   "run": "53255462134",
+   "evidence": "Actions run 53255462134 started (call st-4176-270102054043)",
+   "session": "st-4176-270102054043"
+  },
+  {
+   "n": 6070,
+   "task": 4202,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: system-raised Alert for config/releases (release job rel-st2791-270102053258 answered CANNOT; plans say release 4 already live, #872). Category Alert and area config/releases match intake's rule (0184 \u00a71). Tier 1 and priority 3 confirmed: the ticket is a missing-input notice for a build job, with no live harm, and touches no money or high-risk area. Done-when was empty, so one is set.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: system-found Alert, no live harm, no high-risk area"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for ticket #2528 is either supplied the files it names and re-requested, or closed as already live (release #872) with the evidence recorded.",
+     "cite": "ticket request and plans record of release #872"
+    }
+   ],
+   "session": "st-4202-270102053707"
+  },
+  {
+   "n": 6071,
+   "task": 4196,
+   "ticket": 682,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the batch answer research/ai-results/site-build-rel-st2789-270102053256/rel-st2789-270102053256.md (batch msgbatch_014iSUKTb7uf8bHcXh4ezgwk, $0.0033). Cause: the Batch job answered CANNOT. Its plan named no files, so SupportQueue.php, support-console.php, design/mockups/2487/build-notes.md and support-list-status-test.php were never put in the request. The job has to return whole files with unrelated lines unchanged, so it cannot build without them. Release 2 is also too big for one answer: status row and split line, folding sections kept per login, first 5 and See all, priority-then-tier ordering, search and filters, waiting line, phone rows, and short titles. Fix: the plan must name its files so they are carried in full, and release 2 must be split into smaller releases. Suggested split: (1) status row and ordering, (2) folding and per-login state, (3) search and filters, (4) phone rows and short titles. This is a machinery finding, not a site fault. No site change was made.",
+   "actions": [],
+   "session": "st-4196-270102053649"
+  },
+  {
+   "n": 6072,
+   "task": 4200,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert's source: research/ai-results/site-build-rel-st2791-270102053258/rel-st2791-270102053258.md (batch msgbatch_01PRfhpqQhmDLW74yjnXoctU, $0.05). Cause: the release job answered CANNOT. The plans record release 4 (action results, Restart it, unsaved changes/conflicts, greyed buttons with reasons) as already live (release #872, byte-checked, Verify Go sv-174-261226040117) with support-action-result-test.php passing 38 checks, so there is no defect to fix. The job also wasn't given support-ticket-console.php, app/lib/SupportQueue.php or the existing tests. So this is a job with nothing left to build, not a site fault. The Done-when is empty and no named files exist. I did not re-run the test: the task names none. Suggest: confirm category Alert, area config/releases, and resolve without a build unless a specific missing button or state is named.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: release job rel-st2791-270102053258 answered CANNOT because release 4 is already live (#872, byte-checked) and its test passes 38 checks, so nothing is left to build. No site defect. Resolve without a build unless someone names a specific missing button or state and supplies the files."
+    }
+   ],
+   "session": "st-4200-270102053706"
+  },
+  {
+   "n": 6073,
+   "task": 4206,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, 17-line thread, 3 task results and the named file app/lib/SupportIntake.php. Cause: Batch release job rel-st2793-270102053302 (ticket #2530) answered CANNOT because it was given only support-console.php and website/api/support.php. The work also needs app/lib/SupportIntake.php, app/lib/SupportQueue.php, both copies of support-intake-map.json, upload-targets.php and the ticket-page console. The job was at its size limit, so they were not supplied. The 'staff' intake source, one-time key dedupe and restricted-from-first-save rule live in those files. The ADR and duplicate check (task 4205) found no duplicate open ticket with this cause. I did not re-run the job or test anything.",
+   "actions": [],
+   "session": "st-4206-270102053720"
+  },
+  {
+   "n": 6074,
+   "task": 4168,
+   "ticket": 65,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: ADR check (Go) cites decisions/0184 and faq.md entries on the Work queue/ADR check, all already set; the duplicate check's list is the sibling split-offs from the same task #2409 (00001 etc. are Closed). System/Agent-channel ticket, so 0184's closed_set rule applies (precedent: task 4051). Nothing new to build. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close, already set: the ADR check asked once queued (R20) is set by decisions/0184 (Diagnose steps 1-2) and the FAQ entries it cites. Possible duplicates are sibling split-offs of task #2409. Nothing new to build.",
+     "cite": "decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 380,
+     "reason": "Already set (0184); no cause to locate."
+    },
+    {
+     "type": "move",
+     "event": "closed_set",
+     "reason": "Already set: decisions/0184-the-support-queue.md (System/Agent-channel ticket, 0184 closed_set rule)"
+    }
+   ],
+   "session": "st-4168-270102053731"
+  },
+  {
+   "n": 6075,
+   "task": 4207,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st2793-270102053302/rel-st2793-270102053302.md and cost.json (batch msgbatch_01BjzXUycGujJYscv1Q3kdxX, 41010 input tokens, $0.0419). Cause: the Batch job for release 6 (ticket #2793's build) answered CANNOT by design: the job was at its size limit, so it was given only support-console.php and website/api/support.php, but the change also needs app/lib/SupportIntake.php, app/lib/SupportQueue.php, both copies of support-intake-map.json (app/data and releases/), upload-targets.php and the ticket-page console (staff intake source, one-time-key dedupe, restricted-from-first-save rule live there). No bad output was produced; the job refused safely. Fix: re-request release 6 with those files named in its files list (split the release if it exceeds the size limit).",
+   "actions": [],
+   "session": "st-4207-270102053721"
+  },
+  {
+   "n": 6076,
+   "task": 4201,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: Batch job rel-st2791-270102053258 (ticket #2528) answered CANNOT because the plans (handoffs/2528-build.md, 2528-map.json) record release 4 as already live (release #872, Verify Go sv-174-261226040117), so there was no defect to fix; it also lacked support-ticket-console.php in its named files. Re-ran tools/support-step5-tests/support-action-result-test.php: '38 checks, 0 failed', confirming the work is in place. No site fault; the alert is a build job with nothing left to build. Suggest closing #2528 as already done rather than re-requesting the job.",
+   "actions": [],
+   "session": "st-4201-270102053707"
+  },
+  {
+   "n": 6077,
+   "task": 4212,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: rel-st2794-270102053304 answered CANNOT because its file packet was cut. The packet gave app/lib/SupportQueue.php as 30000 of 287016 bytes ('cut at 30000 bytes... read the rest from the mirror'), and website/api/support.php as a 71-byte stub ('not carried: the packet is at its size limit'). The job must return whole files, so it could not build safely. The files exist in full on the mirror (traverse-3way-sync/sync-app/lib/SupportQueue.php 287016 bytes; sync-storage/api/support.php 18279 bytes), so nothing is missing from the repo. The cause is a size limit in the packet builder, not an absent file. The ADR check found this already set (faq.md team entry); no duplicate open ticket. Fix: the job needs a narrower scope, e.g. split by function or an edit-based return for a file over the limit, or a Batch input that carries the whole named file; the release job should not be re-requested with the same files. Tier 1 and priority 3 stay as provisional; Project Manager confirms them in task 4213.",
+   "actions": [],
+   "session": "st-4212-270102053807"
+  },
+  {
+   "n": 6078,
+   "task": 4216,
+   "ticket": 65,
+   "event": "started",
+   "call": "st-4216-270102054240",
+   "run": "53255652866",
+   "evidence": "Actions run 53255652866 started (call st-4216-270102054240)",
+   "session": "st-4216-270102054240"
+  },
+  {
+   "n": 6079,
+   "task": 4208,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert and area config/releases follow from the intake rule (a failure the site found in itself is an Alert, 0184 \u00a71; one admin section). Priority 3 and tier 1 confirmed: a Batch release job (rel-st2793-270102053302) answered CANNOT because its inputs were over the size limit. Nothing live is harmed and no money, law or nation's-land area is touched, so no higher tier is needed. Cause: the release's task did not name all the files it needs (SupportIntake.php, SupportQueue.php, both support-intake-map.json, upload-targets.php, the ticket-page console). Fix: split the release or supply those files and request the job again.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for #2530 is requested again with the files it names supplied (split into releases that each fit the size limit) and it builds without answering CANNOT.",
+     "cite": "ticket request; decisions/0184 \u00a71"
+    }
+   ],
+   "session": "st-4208-270102053722"
+  },
+  {
+   "n": 6080,
+   "task": 4217,
+   "ticket": 63,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (Plan steps 2-7). Scope: no code change; both suites already fixed on main by 517fb879e (tools/pm-run/test_workflow_env_2067.py) and 62627794f (tools/page-audit/test_verifier_closed_2067.py). Re-ran in this session: test_workflow_env_2067.py Ran 7 tests OK; test_verifier_closed_2067.py OK (3 tests). Done-when unchanged and met: neither suite depends on where it runs, so no skip-with-reason is needed. Integration map: touches only the two test files; no site, migration, FAQ or UI effect. Optional fix-forward: wrap yaml.safe_load(open(path)) in a with-block at test_workflow_env_2067.py:46 (ResourceWarning only). Claims: none needed (no files written). Tests that prove it: the two suites above, re-run at Resolving/Verifying on main and in a session.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "verify",
+     "reason": "Done-when met; both suites pass on main and in a session"
+    }
+   ],
+   "session": "st-4217-270102053829"
+  },
+  {
+   "n": 6081,
+   "task": 4213,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json. Category Alert is right: the site's own code raised it (channel System), and decisions/0184 \u00a71 makes a failure the site found in itself an Alert. Area config/releases is right: the alert names a Batch release job (ticket #2531, component releases). Priority 3 (Due) and tier 1 (I) were stored provisionally. I confirm both. It is one release job that could not build because a named file was missing from its inputs, and nothing live is harmed. No tier above I is needed for that. Nothing changes, so no field is set.",
+   "actions": [],
+   "session": "st-4213-270102053807"
+  },
+  {
+   "n": 6082,
+   "task": 4211,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the job's answer (research/ai-results/site-build-rel-st2794-270102053304/rel-st2794-270102053304.md, cost.json: 45,661 input tokens, stop end_turn, $0.047): it answered CANNOT because app/lib/SupportQueue.php (the scope: reply, replyWhy, replyHeld, note) was not in its input; only website/api/support.php was. Checked the live mirror: site/app/lib/SupportQueue.php is 287,016 bytes / 3,166 lines (reply at 1486, replyWhy 1407, replyHeld 1436, note 1464), far more than the 45k-token input, and the job must return the whole file, so the file was left out by size. Support-ticket-console.php is 138,260 bytes, also too large. Cause: the release's scope is a whole-file rewrite of an oversized file, not a missing file in the request. Fix: split into releases whose files fit (or give a function-range excerpt with a patch-style return), then request the job again.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: rel-st2794 needs app/lib/SupportQueue.php (287 KB, 3,166 lines) returned whole; it exceeds the batch job input, so it was not given and the job answered CANNOT. Re-request with a scope that fits (function-range excerpts of reply/replyWhy/replyHeld/note, patch-style return) or split the release."
+    }
+   ],
+   "session": "st-4211-270102053806"
+  },
+  {
+   "n": 6083,
+   "task": 4175,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket, thread and handoffs/2397-handoff.md. The escalation came from the ADR check's 'open' result. It listed 0062 (identities) and two FAQ entries, none of which governs this. None sets a rule on whether the chain test must be deterministic. This is a defect fix: the same zip must give the same refusal reasons on every run (handoff 2397, move 21617). Nothing new is decided and no decision is being changed, so it is Tier I and goes no higher. Task #383 (locate the cause) is unblocked.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check open result: no decision sets this. 0062 (identities) and the FAQ matches do not apply. Fixing a nondeterministic chain test (19 vs 22 new checks on the same zip) needs no new decision. It is a defect fix at Tier I, so task #383 (locate the cause) goes ahead, then a fix and a test that runs one zip three times and compares.",
+     "cite": "handoffs/2397-handoff.md (Left to other tickets: seen by Release & QA, move 21617); CLAUDE.md R3, R5"
+    }
+   ],
+   "session": "st-4175-270102053859"
+  },
+  {
+   "n": 6084,
+   "task": 4182,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4154's No-go: the release job could not build because app/lib/SupportQueue.php was not given (only manifests.php). Tasks 4127/4128 already found the cause in SupportQueue (standingFull/waitingLines name Jason for Pending/founder or tier>=5 with no CEO answer) and #4183's Tier IV ruling says the fix is in code. Not a duplicate, not already set (ADR check found no ruling). A rerun would send the same packet and get the same answer, so the cause is recorded and the fix moves on.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: SupportQueue standingFull/waitingLines name Jason for tier 5 or Pending/founder machinery tickets with no ADR-checked Decision Brief; SupportQueue.php needs a guard at set_field tier, escalate and pend, plus a test. The fix task must be given app/lib/SupportQueue.php."
+    }
+   ],
+   "session": "st-4182-270102053930"
+  },
+  {
+   "n": 6085,
+   "task": 4237,
+   "ticket": 684,
+   "event": "started",
+   "call": "st-4237-270102054325",
+   "run": "53255727358",
+   "evidence": "Actions run 53255727358 started (call st-4237-270102054325)",
+   "session": "st-4237-270102054325"
+  },
+  {
+   "n": 6086,
+   "task": 4220,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: git grep of decisions/, handoffs/ and tools/page-audit for refusal reasons, public() and 'kept private' found no decision that forbids recording a refused release's structured reason; the only rulings on the ticket are Tier I (PM, task 3884: proceed; codes, path and other claim or failing test, never file lines). Nothing is dropped (R3 zip check unaffected; no --drops). Already built: tools/page-audit/refusal_reasons.py, release_send.py public() returns refusal_reasons.log_lines, tools/workflow-tests/refusal_reasons_test.py (task 296: 61 of 61 pass with TV_RECORDS_OUT unset). PLAN: (1) tools/workflow-tests/refusal_reasons_test.py, World.step(): add TV_RECORDS_OUT to the stripped env prefixes so the test passes in jobs that set it (4 fails '0 != 1 : one record' otherwise); (2) rerun that test with and without TV_RECORDS_OUT and cite PASS lines for the 2393 in-flight case naming #2387's claim and for 'reason not classified' opening a ticket; (3) no change to release_send.py or refusal_reasons.py, except a fix if a rerun shows one. No Tier IV ruling conflict; no Jason approval needed.",
+   "actions": [],
+   "session": "st-4220-270102053955"
+  },
+  {
+   "n": 6087,
+   "task": 4242,
+   "ticket": 685,
+   "event": "started",
+   "call": "st-4242-270102054356",
+   "run": "53255773536",
+   "evidence": "Actions run 53255773536 started (call st-4242-270102054356)",
+   "session": "st-4242-270102054356"
+  },
+  {
+   "n": 6088,
+   "task": 4184,
+   "ticket": 68,
+   "event": "started",
+   "call": "st-4184-270102054355",
+   "run": "53255772015",
+   "evidence": "Actions run 53255772015 started (call st-4184-270102054355)",
+   "session": "st-4184-270102054355"
+  },
+  {
+   "n": 6089,
+   "task": 4236,
+   "ticket": 683,
+   "event": "started",
+   "call": "st-4236-270102054324",
+   "run": "53255726055",
+   "evidence": "Actions run 53255726055 started (call st-4236-270102054324)",
+   "session": "st-4236-270102054324"
+  },
+  {
+   "n": 6090,
+   "task": 383,
+   "ticket": 66,
+   "event": "started",
+   "call": "st-383-270102054406",
+   "run": "53255789121",
+   "evidence": "Actions run 53255789121 started (call st-383-270102054406)",
+   "session": "st-383-270102054406"
+  },
+  {
+   "n": 6091,
+   "task": 4230,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request and app/data/support-paused.json: batch job rel-st4218-270102053857 for ticket #2532 answered CANNOT because (1) the request is already delivered and live (release #864, byte-checked, Verify Go at run 51842478821); (2) the allow list in support-paused.json still lists 178 (#2532) and the pause is off (Jason's ruling, move 1398, 2026-12-31), so nothing needs changing; (3) the job's request text was cut off at 'SupportRun::ad' and SupportRun's source wasn't supplied. So the alert is a no-op refusal, not a live harm: no build is needed and no release should be re-requested. Tier 1/priority 3 left for task 4232 to confirm.",
+   "actions": [],
+   "session": "st-4230-270102054009"
+  },
+  {
+   "n": 6092,
+   "task": 4231,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert and app/data/support-paused.json. Cause: Batch job rel-st4218-270102053857 answered CANNOT for ticket #2532, for two reasons. (1) The work it was asked to build is already delivered and live (release #864, byte-checked, Verify Go at run 51842478821 as the job reports; I did not re-read the release record). (2) Its request text was cut off at 'SupportRun::ad' and SupportRun's source was not supplied. The support-paused.json file now has off:true (Jason, 2026-12-31, move 1398), so the allow list the job compared against is no longer the ruling, and a change to it would contradict the current ruling. The alert is a stale, self-answered CANNOT and needs no build. No defect in site code is shown. Note for the Project Manager: the job's truncated-request input is an intake gap, and the ticket can be closed as already delivered.",
+   "actions": [],
+   "session": "st-4231-270102054010"
+  },
+  {
+   "n": 6093,
+   "task": 4243,
+   "ticket": 677,
+   "event": "started",
+   "call": "st-4243-270102054442",
+   "run": "53255848279",
+   "evidence": "Actions run 53255848279 started (call st-4243-270102054442)",
+   "session": "st-4243-270102054442"
+  },
+  {
+   "n": 6094,
+   "task": 4244,
+   "ticket": 40,
+   "event": "started",
+   "call": "st-4244-270102054444",
+   "run": "53255849479",
+   "evidence": "Actions run 53255849479 started (call st-4244-270102054444)",
+   "session": "st-4244-270102054444"
+  },
+  {
+   "n": 6095,
+   "task": 4249,
+   "ticket": 689,
+   "event": "started",
+   "call": "st-4249-270102054510",
+   "run": "53255892438",
+   "evidence": "Actions run 53255892438 started (call st-4249-270102054510)",
+   "session": "st-4249-270102054510"
+  },
+  {
+   "n": 6096,
+   "task": 4251,
+   "ticket": 689,
+   "event": "started",
+   "call": "st-4251-270102054512",
+   "run": "53255897123",
+   "evidence": "Actions run 53255897123 started (call st-4251-270102054512)",
+   "session": "st-4251-270102054512"
+  },
+  {
+   "n": 6097,
+   "task": 4176,
+   "ticket": 67,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet only. The ADR check was 'open, for the ADR manager at Planning', and it noted that 0066 is replaced by 0133. The duplicate check only flagged possible duplicates (00077, 00080, 00084, 00102, 26-00027) without confirming any. Task #385 is withdrawn and #1818 is done. Tier I, so it is decided here and not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the ticket continues. The duplicate flag is unconfirmed, so it is not closed as a duplicate. Diagnose step 3 (task #386) runs. Any nations or landmarks step is checked against 0133, which replaced 0066, before it is built. The funnel is counts only.",
+     "cite": "ADR check on this ticket: 0066 replaced by 0133; Done-when from Work-queue ticket #2424"
+    }
+   ],
+   "session": "st-4176-270102054043"
+  },
+  {
+   "n": 6098,
+   "task": 4250,
+   "ticket": 689,
+   "event": "started",
+   "call": "st-4250-270102054511",
+   "run": "53255895630",
+   "evidence": "Actions run 53255895630 started (call st-4250-270102054511)",
+   "session": "st-4250-270102054511"
+  },
+  {
+   "n": 6099,
+   "task": 4232,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and app/data/support-paused.json. Category Alert (a failure the site found in itself, 0184 \u00a71) and area config/releases (the releases component raised it) are confirmed. Priority 3 and tier 1 are confirmed as stored. It is a Batch release job's CANNOT answer for #2532: that request is already live (release #864), and the pause was lifted on 2026-12-31 (move 1398, recorded in the file's off_why), so nothing is blocked by policy. The job only lacked SupportRun's source. Diagnosis continues with the Read task.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch job for #2532 is either confirmed already delivered (release #864 live and byte-checked) and closed with that evidence, or re-requested with SupportRun named in its files and built.",
+     "cite": "ticket request; app/data/support-paused.json off_why (move 1398)"
+    }
+   ],
+   "session": "st-4232-270102054010"
+  },
+  {
+   "n": 6100,
+   "task": 386,
+   "ticket": 67,
+   "event": "started",
+   "call": "st-386-270102054618",
+   "run": "53256006600",
+   "evidence": "Actions run 53256006600 started (call st-386-270102054618)",
+   "session": "st-386-270102054618"
+  },
+  {
+   "n": 6101,
+   "task": 4254,
+   "ticket": 687,
+   "event": "started",
+   "call": "st-4254-270102054652",
+   "run": "53256062291",
+   "evidence": "Actions run 53256062291 started (call st-4254-270102054652)",
+   "session": "st-4254-270102054652"
+  },
+  {
+   "n": 6102,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. PR #3197 (non-release) reviewed at head 40963aac: one added row in site-audit/pages.md for /listing/news.php, status Coming (#661 R1); its three addresses match the built page (?id=, ?confirm=, ?s=); no other change. This Go is for PR #3197 only, not for the zip.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate build: Go. PR #3197 (non-release) reviewed at head 40963aac: one added row in site-audit/pages.md for /listing/news.php, status Coming (#661 R1); its three addresses match the built page (?id=, ?confirm=, ?s=); no other change. This Go is for PR #3197 only, not for the zip.",
+   "ticket": 661,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "40963aac7a39ac27315e6f7e2acb39183f88737f",
+   "at": "2027-01-02T05:46:18Z"
+  },
+  {
+   "n": 6103,
+   "task": 4216,
+   "ticket": 65,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Diagnostic's ADR check cites decisions/0184 and three FAQ entries as already setting the Work queue/ADR-check answers; the duplicate hits are sibling split-offs of task #2409. Nothing new to build.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "closed_set",
+     "cite": "decisions/0184 \u00a71",
+     "reason": "Already set by decisions/0184 (Diagnose steps 1-2) and the FAQ entries it cites; possible duplicates are sibling split-offs of task #2409."
+    }
+   ],
+   "session": "st-4216-270102054240"
+  },
+  {
+   "n": 6104,
+   "task": 4237,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: release-job CANNOT answer (research/ai-results/site-build-rel-st2793-270102053302/) and tools/batch/release_job.py (takes --files; job refuses when inputs are not enough). Sizes in the live mirror: SupportIntake.php 63,766 B, SupportQueue.php 287,016 B (~70k tokens, too big to hand over whole), support-intake-map.json 15,369 B (app/data and releases/ byte-equal). PLAN (fix = a code fix delivered by re-requesting the job in parts; no data fix or setting): Release A (map + intake): files support-intake-map.json (both copies, kept byte-equal by their test) and SupportIntake.php (conform/decide) to add the 'staff' intake source, its rules and provisional values. Release B (queue): only the SupportQueue.php functions that carry the one-time-key dedupe and the restricted-from-first-save rule (open() and its key/restricted handling), supplied as an excerpt with line ranges, not the 287 KB file; plus upload-targets.php if the staff source needs a target. Release C (console): support-console.php, website/api/support.php and the ticket-page console, with the staff source shown. Each request via tools/batch/release_job.py --ticket 684 with --files listing exactly those; request B and C after A is live so they start from its newest copy (R10). Tests: the intake-map validator test and the map byte-equality test (tools/support-tests), plus a new test that a staff-source ticket opens restricted on first save and a repeated one-time key returns the same ticket. Proof of done: each job answers with a build, not CANNOT (Done-when).",
+   "actions": [],
+   "session": "st-4237-270102054325"
+  },
+  {
+   "n": 6105,
+   "task": 4184,
+   "ticket": 68,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and tools/page-audit/rules_registry.py: line 19 TRIMMED=('releases/queue-moves.json',), line 57 compares os.path.normpath(src['file']) in TRIMMED, so an absolute path or ./ or ../ form is not equal and passes. Cause confirmed; the fix is small and in scope of the ticket (Tier I, decided here). No open question to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the rules check must refuse queue-moves.json as a rule source in every path form. Compare by the file resolved against the repo root (realpath, relative to root, or basename match for releases/queue-moves.json), not by the literal normpath string. Add a test with an absolute path that is refused, in tools/rules-tests/test_rules_registry.py. Locate-the-cause task 389 proceeds.",
+     "cite": "tools/page-audit/rules_registry.py:19,57; #2392; ticket Done-when"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: fix the TRIMMED comparison to resolve the path (absolute, ./, ../) before matching, and add the absolute-path test. Work goes on with task 389."
+    }
+   ],
+   "session": "st-4184-270102054355"
+  },
+  {
+   "n": 6106,
+   "task": 4255,
+   "ticket": 684,
+   "event": "started",
+   "call": "st-4255-270102054900",
+   "run": "53256265841",
+   "evidence": "Actions run 53256265841 started (call st-4255-270102054900)",
+   "session": "st-4255-270102054900"
+  },
+  {
+   "n": 6107,
+   "task": 4242,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no data fix, setting or code change for this alert. Cause (tasks 4211/4212): job rel-st2794-270102053304 answered CANNOT because its packet carried app/lib/SupportQueue.php cut at 30000 of 287016 bytes and website/api/support.php as a stub; SupportRun.php's packet builder (lines ~2912, 2953) drops files at its size limit, by design, and the job must return whole files. Nothing is missing from the mirror (SupportQueue.php 287016 bytes; reply/replyWhy/replyHeld/note at 1407-1486). Changing the packet limit would raise Batch cost (R36), so not done. The fix is to the request: re-request the original work (ticket #2531) as releases scoped to files that fit in the packet, e.g. website/api/support.php (18279 bytes) for the act changes and the UI files apart, and for SupportQueue.php a new small file or a function-range edit instead of a whole-file rewrite. Do not re-request with the same files. Tests for the re-requested releases: their own area tests under tools/ plus the zip check. Tier 1 and priority 3 stay.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request ticket #2531 work as split releases whose named files fit the Batch packet (no whole-file rewrite of app/lib/SupportQueue.php)",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4242-270102054356"
+  },
+  {
+   "n": 6108,
+   "task": 4236,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix set: nothing needed. Job rel-st2791-270102053258 answered CANNOT because release 4 of #2528 is already live (release #872, byte-checked, Verify Go sv-174-261226040117). Task 4201 re-ran tools/support-step5-tests/support-action-result-test.php: '38 checks, 0 failed'. No site fault, no data/setting/code change, no files to change (0 named files). Plan: no files, no new tests; close as already live per the Done-when's second branch, without re-requesting the job.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4236,
+     "evidence": "Plan: nothing needed; release 4 already live (#872), support-action-result-test.php 38 checks 0 failed (task 4201)."
+    }
+   ],
+   "session": "st-4236-270102054324"
+  },
+  {
+   "n": 6109,
+   "task": 4249,
+   "ticket": 689,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and the two files it names. Cause: Batch job rel-st4238-270102054345 answered CANNOT because both suites it was asked to fix are Python tests (tools/pm-run/test_workflow_env_2067.py, tools/page-audit/test_verifier_closed_2067.py), outside the PHP site (app/, website/); no site change is needed or possible. Re-ran both on main: test_workflow_env_2067.py Ran 7 tests OK; test_verifier_closed_2067.py OK. So the suites already pass (fixed earlier by 517fb879e and 62627794f) and the job's CANNOT was correct. Nothing more to supply; the alert is a stale no-op, no release needed.",
+   "actions": [],
+   "session": "st-4249-270102054510"
+  },
+  {
+   "n": 6110,
+   "task": 4246,
+   "ticket": 678,
+   "event": "started",
+   "call": "st-4246-270102054735",
+   "run": "53256131037",
+   "evidence": "Actions run 53256131037 started (call st-4246-270102054735)",
+   "session": "st-4246-270102054735"
+  },
+  {
+   "n": 6111,
+   "task": 4243,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Already set, so nothing new is invented: (1) CLAUDE.md R20 and R0: only Tier 5 reaches Jason, as a Decision Brief through the CEO; machinery is the agents' and code's. (2) decisions/0184 section 1-2 and its notes of 2026-12-18 and 2026-12-25: Tier V comes only by escalation, time alone never changes a tier, Tier V is Jason's, a Founder ruling goes to him as a brief. (3) decisions/0102 sets roles and access, and no ruling permits machinery to hold tier 5 or Pending/founder. Prior ADR check found no ruling that conflicts. This change carries out R20, so it is not a drop (R3). Cause already on the thread (tasks 4127/4128, read in app/lib/SupportQueue.php): waitingLines/standingFull (~2260) name Jason for Pending with pending_kind founder (~2284) and for Escalated via answerHolder (~2200) and roleShort (~2194), which gives Jason at tier>=5 with no answer task. escalateWhy (1751) only blocks going past tier 5. apply() case 'escalate' (1815-1819) does tier++ with no brief check, and the 'pend' event (~1812) sets pending_kind founder with no brief check. PLAN. Files: app/lib/SupportQueue.php; new test tools/support-tests/test_no_machinery_to_founder.php. (a) Add SupportQueue::founderBriefOk(PDO,int id): true only when the ticket has a CEO Decision Brief task (see ~2355/2384) and an ADR-manager check line saying open on the thread. (b) In escalateWhy() and apply() case escalate, refuse the step to tier 5 when founderBriefOk is false, with a plain reason and a way forward (the CEO answers at tier IV). (c) In apply() event pend, refuse kind founder without founderBriefOk. (d) The set_field tier action (support_move action path) refuses value 5 on the same check. (e) Existing tier-5 or Pending/founder tickets with no recorded brief are re-tiered to IV through the existing trueTier/undo path (undo_data set_field, ~2733), each with cite R20 on its thread, and each gets an Answer the escalation task for the CEO. Tests (tools/support-tests/test_no_machinery_to_founder.php, run as php tools/support-tests/<t>.php $SITE_APP): 1 escalate from tier 4 without a brief is refused; 2 pend founder without a brief is refused; 3 set_field tier 5 without a brief is refused; 4 with a brief recorded all three are allowed; 5 waitingLines as Founder lists no ticket lacking a brief. Done-when proof at 1280 and 390 comes from a live-read of /admin/dashboard/support as the Founder after release. Not run here: no live DB, so the 15 rows are read by the fix's re-tier step.",
+   "actions": [],
+   "session": "st-4243-270102054442"
+  },
+  {
+   "n": 6112,
+   "task": 4250,
+   "ticket": 689,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert: release job rel-st4238-270102054345 answered CANNOT because both failing suites (tools/pm-run/test_workflow_env_2067.py, tools/page-audit/test_verifier_closed_2067.py) are Python tests outside the PHP site, so no site change applies. Re-ran both on current main: test_workflow_env_2067 'Ran 7 tests ... OK'; test_verifier_closed_2067 OK. Fixes are on main: 517fb879e (sm-main-tests-2) and 62627794f (#2276). Cause: the release job was asked to fix already-passing tests, so it had no site change to build. No fix needed; the ticket can close as already resolved.",
+   "actions": [],
+   "session": "st-4250-270102054511"
+  },
+  {
+   "n": 6113,
+   "task": 4257,
+   "ticket": 685,
+   "event": "started",
+   "call": "st-4257-270102054943",
+   "run": "53256334027",
+   "evidence": "Actions run 53256334027 started (call st-4257-270102054943)",
+   "session": "st-4257-270102054943"
+  },
+  {
+   "n": 6114,
+   "task": 4251,
+   "ticket": 689,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert (raised by the site's own code, 0184 s1) and area config/releases are correct. The duplicate check found no open same-cause ticket. Priority 3 fits: the batch job answered CANNOT because both named Python test suites already pass on main, so no live harm and no gate is blocked. Tier 1 fits: no site change, money or high-risk area is involved. Both provisional values are confirmed as stored.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 s1 intake mapping; no site change needed"
+    }
+   ],
+   "session": "st-4251-270102054512"
+  },
+  {
+   "n": 6115,
+   "task": 389,
+   "ticket": 68,
+   "event": "started",
+   "call": "st-389-270102054939",
+   "run": "53256331420",
+   "evidence": "Actions run 53256331420 started (call st-389-270102054939)",
+   "session": "st-389-270102054939"
+  },
+  {
+   "n": 6116,
+   "task": 4256,
+   "ticket": 685,
+   "event": "started",
+   "call": "st-4256-270102054942",
+   "run": "53256331599",
+   "evidence": "Actions run 53256331599 started (call st-4256-270102054942)",
+   "session": "st-4256-270102054942"
+  },
+  {
+   "n": 6117,
+   "task": 4260,
+   "ticket": 677,
+   "event": "started",
+   "call": "st-4260-270102055009",
+   "run": "53256377558",
+   "evidence": "Actions run 53256377558 started (call st-4260-270102055009)",
+   "session": "st-4260-270102055009"
+  },
+  {
+   "n": 6118,
+   "task": 4259,
+   "ticket": 683,
+   "event": "started",
+   "call": "st-4259-270102055008",
+   "run": "53256373021",
+   "evidence": "Actions run 53256373021 started (call st-4259-270102055008)",
+   "session": "st-4259-270102055008"
+  },
+  {
+   "n": 6119,
+   "task": 4261,
+   "ticket": 689,
+   "event": "started",
+   "call": "st-4261-270102055033",
+   "run": "53256416958",
+   "evidence": "Actions run 53256416958 started (call st-4261-270102055033)",
+   "session": "st-4261-270102055033"
+  },
+  {
+   "n": 6120,
+   "task": 4244,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no new behaviour; the fix is built: release_send.py public() returns refusal_reasons.log_lines, tools/page-audit/refusal_reasons.py). SCOPE: one change. FILE: tools/workflow-tests/refusal_reasons_test.py, World.step() line 135: add TV_RECORDS_OUT to the env-strip regex (r'GITHUB_|TV_REFUSALS|TV_RECORDS_OUT|TICKET|...'), so release records queue to the test world's main in jobs that set it (4 tests fail '0 != 1 : one record' otherwise; task 296). Lines 751/864 already strip TV_ wholesale. NO change to release_send.py or refusal_reasons.py unless the rerun shows a defect. DONE-WHEN stands as written. TESTS: python3 tools/workflow-tests/refusal_reasons_test.py run with TV_RECORDS_OUT set and unset; cite PASS lines: 'a refused handover's record states each reason with no file line', 'the replayed #2393 in-flight case names #2387's claim', 'an unknown reason reads reason not classified and opens a ticket' (61 of 61). INTEGRATION MAP: release_send.py public() -> refusal_reasons.py (zipcheck/send refusal -> code, path, other claim/failing test, no file lines) -> ticket record; unknown reason -> 'reason not classified' + ticket. Nothing dropped (R3, no --drops); no user-facing page, so no design gate or FAQ entry; no migrations. CLAIMS: claim tools/workflow-tests/refusal_reasons_test.py via checkout.py before writing; no other release holds it per the thread (the in-flight SupportRun.php claim #2387 is unrelated to this file). Ships as one release via send.py, ticket 2397's release.json.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan: add TV_RECORDS_OUT to the env-strip regex in tools/workflow-tests/refusal_reasons_test.py World.step(); rerun the test with it set and unset; no change to release_send.py or refusal_reasons.py unless a rerun shows a defect.",
+     "cite": "Prior Ruling Check task 4220; PM ruling task 3884"
+    }
+   ],
+   "session": "st-4244-270102054444"
+  },
+  {
+   "n": 6121,
+   "task": 4254,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked app/data/support-paused.json: off:true, off_why records Jason's ruling (move 1398, 2026-12-31) lifting the pause, so the allow list (incl. 178/#2532) no longer governs and changing it would contradict the current ruling. Tasks 4230/4231 read the alert: #2532's work is already delivered (release #864, byte-checked, Verify Go at run 51842478821, as the job reports; the release record was not re-read here). The CANNOT was a no-op refusal from a truncated request (cut at 'SupportRun::ad'); no site defect shown. No files or tests change; the Done-when's first branch (confirmed delivered, closed with that evidence) applies.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed. Release #864 for #2532 is live and byte-checked; the pause is off (move 1398), so support-paused.json stays as is. The Batch job lacked SupportRun source only because its request was cut off; no rebuild should be requested. Close as already delivered."
+    }
+   ],
+   "session": "st-4254-270102054652"
+  },
+  {
+   "n": 6122,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. Scope matches research/2027-01-02-listing-crm-prospects.md \u00a710 R1 and decisions/0141 \u00a72.6 as amended: topics and the theater starter set, the signup page, double opt-in, the settings link, the list, call list and labels, the privacy line, FAQ. Additive; no drops. Flagged gaps (a listing's own free GO Codes, other starter sets, data requests from the settings link) stay suggestions, not built. Planning Go only: design, build and Tier 4 are No-go.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate planning: Go. Scope matches research/2027-01-02-listing-crm-prospects.md \u00a710 R1 and decisions/0141 \u00a72.6 as amended: topics and the theater starter set, the signup page, double opt-in, the settings link, the list, call list and labels, the privacy line, FAQ. Additive; no drops. Flagged gaps (a listing's own free GO Codes, other starter sets, data requests from the settings link) stay suggestions, not built. Planning Go only: design, build and Tier 4 are No-go.",
+   "ticket": 661,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+   "at": "2027-01-02T05:50:04Z"
+  },
+  {
+   "n": 6123,
+   "task": 4258,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-4258-270102055116",
+   "run": "53256489083",
+   "evidence": "Actions run 53256489083 started (call st-4258-270102055116)",
+   "session": "st-4258-270102055116"
+  },
+  {
+   "n": 6124,
+   "task": 386,
+   "ticket": 67,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and decisions/ (0066 and 0133 exist). This is a spec of Done-when checks (funnel counts only, one next action at 390px, 0066/0133 guard), not a fault in stored data. No data cause exists to find. Fields confirmed as mapped: category Issue, area config/control, tier 1 (already confirmed by task #387). The duplicate flag (00077, 00080, 00084, 00102, 26-00027) is unconfirmed, so no data-level merge. The ADR check is open for the ADR manager at Planning. Any nations or landmarks step goes through the 0133 check (which replaced 0066) before build.",
+   "actions": [],
+   "session": "st-386-270102054618"
+  },
+  {
+   "n": 6125,
+   "task": 383,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (handoffs/2423-handoff.md, Cause; PR #2910 merge 5c49d5f7d): e2e_chain_test.php read the decisions list from GitHub through DocsRepo, so with a network it got one answer and without one another; the same zip then gave different new failing checks (19 vs 22, move 21617). Fixed in #2423: the test now asks nothing outside (fixed copy for GitHub, closed port, no machine git settings); chain_compare() runs zip and live copy every time. I checked it here: e2e_chain_test.php run 3 times on $SITE_APP gave identical check names (7 fails each, same on the live copy; the per-run differences are only timestamps inside the detail text after ' \u2014 ', which failed_checks strips). python3 tools/batch-tests/chain_repeat_test.py $SITE_APP: run1/2/3 each 172 checks, 29 failed, 0 skipped; PASS 'run 2 gives run 1's answer, check by check', PASS 'run 3 gives run 1's answer, check by check', PASS 'nothing outside was asked, but for the probe', PASS 'each run reaches its last line', PASS 'the zip's own break is named'. That test is the Done-when's one zip three times. Remaining risk, not this ticket's: chain runs must not run side by side on the one lv_main database (it is dropped at start; GET_LOCK is server-wide), and date-bound checks like flow r3 (2026-12-27) fail on both copies so never count as new. No fix task is needed; next step is Verifying.",
+   "actions": [],
+   "session": "st-383-270102054406"
+  },
+  {
+   "n": 6126,
+   "task": 4263,
+   "ticket": 687,
+   "event": "started",
+   "call": "st-4263-270102055152",
+   "run": "53256544397",
+   "evidence": "Actions run 53256544397 started (call st-4263-270102055152)",
+   "session": "st-4263-270102055152"
+  },
+  {
+   "n": 6127,
+   "task": 4235,
+   "ticket": 67,
+   "event": "started",
+   "call": "st-4235-270102055152",
+   "run": "53256545068",
+   "evidence": "Actions run 53256545068 started (call st-4235-270102055152)",
+   "session": "st-4235-270102055152"
+  },
+  {
+   "n": 6128,
+   "task": 4264,
+   "ticket": 66,
+   "event": "started",
+   "call": "st-4264-270102055217",
+   "run": "53256587250",
+   "evidence": "Actions run 53256587250 started (call st-4264-270102055217)",
+   "session": "st-4264-270102055217"
+  },
+  {
+   "n": 6129,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate design: changes. Built pages differ from the mockups: .nw-card{display:block} overrides [hidden]. (1) The confirm page shows 'Confirmed: your email is confirmed' before Confirm my email is pressed. (2) After Sign up the form stays on screen above the result. (3) An empty card sits under the signup form. Proven in Chromium at 1280 and 390 (screenshot listing-crm-r1-built-signup-390.png shows the empty card). Fix: .nw [hidden]{display:none!important}; r1-render.mjs asserts not visible before the press and after signup; re-shoot 1280/390.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate design: changes. Built pages differ from the mockups: .nw-card{display:block} overrides [hidden]. (1) The confirm page shows 'Confirmed: your email is confirmed' before Confirm my email is pressed. (2) After Sign up the form stays on screen above the result. (3) An empty card sits under the signup form. Proven in Chromium at 1280 and 390 (screenshot listing-crm-r1-built-signup-390.png shows the empty card). Fix: .nw [hidden]{display:none!important}; r1-render.mjs asserts not visible before the press and after signup; re-shoot 1280/390.",
+   "ticket": 661,
+   "gate": "design",
+   "verdict": "changes",
+   "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+   "at": "2027-01-02T05:51:33Z"
+  },
+  {
+   "n": 6130,
+   "task": 4266,
+   "ticket": 690,
+   "event": "started",
+   "call": "st-4266-270102055306",
+   "run": "53256664186",
+   "evidence": "Actions run 53256664186 started (call st-4266-270102055306)",
+   "session": "st-4266-270102055306"
+  },
+  {
+   "n": 6131,
+   "task": 4267,
+   "ticket": 690,
+   "event": "started",
+   "call": "st-4267-270102055307",
+   "run": "53256665642",
+   "evidence": "Actions run 53256665642 started (call st-4267-270102055307)",
+   "session": "st-4267-270102055307"
+  },
+  {
+   "n": 6132,
+   "task": 4255,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix by re-requesting ticket #2530's release job in three parts; no data fix or setting). Checked: task 4237's plan, tools/batch/release_job.py (--ticket --id --prompt --files; default --max-tokens 16000), tools/releases-tests/test_release_job_cannot.php (CANNOT handling), the packet's SupportQueue.php (287 KB, too big to hand over whole) and handoffs/2530-release/ (earlier build). Release A, files: releases/support-intake-map.json and app/data/support-intake-map.json (byte-equal), app/lib/SupportIntake.php (conform/decide: the 'staff' source, its rules, provisional values). Release B, files: excerpts of app/lib/SupportQueue.php with line ranges (open() and its one-time-key dedupe and restricted-from-first-save handling only), plus app/lib/upload-targets.php only if staff needs a target; requested after A is live so it starts from A's newest copy (R10). Release C, files: the ticket-page console, support-console.php and website/api/support.php, showing the staff source. Each requested with tools/batch/release_job.py --ticket 684 and exactly its files. Tests: tools/support-tests (intake-map validator and the map byte-equality test), tools/releases-tests/test_release_job_cannot.php (no CANNOT), and a new test that a staff-source ticket opens restricted on first save and a repeated one-time key returns the same ticket. Proof of done: each job's answer has no CANNOT line and its release passes the zip check. I ran no tests here; this is the plan.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2530 is requested again as three releases (A: intake map and SupportIntake.php; B: the SupportQueue.php excerpt for one-time-key dedupe and restricted-from-first-save, plus upload-targets.php if needed; C: the consoles), each with the files it names, and none answers CANNOT; the staff-source tests pass.",
+     "cite": "task 4237 plan; tools/batch/release_job.py; decisions/0184"
+    }
+   ],
+   "session": "st-4255-270102054900"
+  },
+  {
+   "n": 6133,
+   "task": 4268,
+   "ticket": 690,
+   "event": "started",
+   "call": "st-4268-270102055308",
+   "run": "53256667187",
+   "evidence": "Actions run 53256667187 started (call st-4268-270102055308)",
+   "session": "st-4268-270102055308"
+  },
+  {
+   "n": 6134,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: No-go. Builder's tests pass (r1-flow 55, r1-render 45; MariaDB 10.11), zip sha matches, diff vs mirror b86d127 additive, migration twice, php -l (8.3) clean. Fails: (1) Subscribers::confirm() sets email_state='confirmed' unconditionally: signup, Stop everything, then the old confirm link turns email back on with no consent event (proven). Fix: confirm only a 'waiting' email; clear confirm_hash/confirm_until when email stops (save/stopAll); test it. (2) [hidden] overridden by .nw-card (see design). (3) Existing-email signups insert no row, so they escape the 3/device, 6/network limits (20 accepted) and the reply differs (key '', calls_mail ''). (4) news.php ?id= prints any entity's name, with no is_suppressed/status filter (view.php hides those). Also save() says 'check your email' even when sendConfirm returns limit/failed.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate build: No-go. Builder's tests pass (r1-flow 55, r1-render 45; MariaDB 10.11), zip sha matches, diff vs mirror b86d127 additive, migration twice, php -l (8.3) clean. Fails: (1) Subscribers::confirm() sets email_state='confirmed' unconditionally: signup, Stop everything, then the old confirm link turns email back on with no consent event (proven). Fix: confirm only a 'waiting' email; clear confirm_hash/confirm_until when email stops (save/stopAll); test it. (2) [hidden] overridden by .nw-card (see design). (3) Existing-email signups insert no row, so they escape the 3/device, 6/network limits (20 accepted) and the reply differs (key '', calls_mail ''). (4) news.php ?id= prints any entity's name, with no is_suppressed/status filter (view.php hides those). Also save() says 'check your email' even when sendConfirm returns limit/failed.",
+   "ticket": 661,
+   "gate": "build",
+   "verdict": "nogo",
+   "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+   "at": "2027-01-02T05:52:56Z"
+  },
+  {
+   "n": 6135,
+   "task": 389,
+   "ticket": 68,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in tools/page-audit/rules_registry.py:57: the refusal tests os.path.normpath(src['file']) in TRIMMED, a string compare against the literal 'releases/queue-moves.json'. normpath keeps an absolute path absolute, so '<root>/releases/queue-moves.json' is not equal and skips the refusal; os.path.join(root, abs) then resolves to the same file, so the quote is read from it and passes. Checked in Python: relative, './releases/../releases/queue-moves.json' and 'releases//queue-moves.json' all match (True); the absolute form does not (False); realpath(join(root, s)) equals the file's realpath for all four. Fix (per the Tier I ruling): compare realpath(join(root,f)) with realpath(join(root,t)) for t in TRIMMED, in rules_registry.py:57 (also catches symlinks and ../ out-and-back). Test: add to tools/rules-tests/test_rules_registry.py next to test_a_trimmed_source_is_refused_while_the_quote_is_still_there a case passing file=os.path.join(d, QUEUE) (absolute sandbox path) and expecting the one 'is trimmed' error with 'Next: '. Note the sandbox-root path must be the root passed to registry_errors(d), not ROOT. No other file affects this. Evidence is read-only; no code changed by this task.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix rules_registry.py TRIMMED compare by realpath against root and add absolute-path refusal test in test_rules_registry.py; run python3 tools/rules-tests/test_rules_registry.py",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-389-270102054939"
+  },
+  {
+   "n": 6136,
+   "task": 4261,
+   "ticket": 689,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix; no files change). Batch job rel-st4238-270102054345 answered CANNOT correctly: both suites it was asked to fix (tools/pm-run/test_workflow_env_2067.py, tools/page-audit/test_verifier_closed_2067.py) are Python tests outside the PHP site, and they already pass on main (fixes 517fb879e, 62627794f). Re-ran just now: test_workflow_env_2067.py 'Ran 7 tests ... OK'; test_verifier_closed_2067.py 'OK'. Tests that prove it: those two suites. Ticket can move to Verifying/Resolved as already resolved.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed. The two Python suites the job named already pass on main (7 tests OK; verifier suite OK), so its CANNOT was right and no release is needed."
+    }
+   ],
+   "session": "st-4261-270102055033"
+  },
+  {
+   "n": 6137,
+   "task": 4256,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code changed). Cause (tasks 4211/4212): the Batch packet cut app/lib/SupportQueue.php at 30000 of 287016 bytes (3166 lines) and stubbed website/api/support.php; the job must return whole files, so it answered CANNOT. Checked the mirror: the #2531 scope already lives in SupportQueue.php at replyWhy ~1407, replyHeld ~1436, replyTo, NOTE_WHERE, note ~1464, reply ~1486 (2000-char draft limit), note limit 4000; support.php already has the reply act (calls replyHeld, 422 reply_held) and note act; admin/support-ticket-console.php (138 KB) uses NOTE_WHERE at line 47. PLAN: never re-request with the same files. Release A (new file, fits packet): app/lib/SupportReply.php, about 6 KB, holding replyHeld, replyTo, NOTE_WHERE, note and the draft limits as constants; the job returns that one whole new file. Release B (machinery fix, a small edit not a rewrite): in app/lib/SupportQueue.php change only the bodies of replyHeld, replyTo, note to one-line delegations to SupportReply (keep signatures and NOTE_WHERE alias so website/api/support.php and support-ticket-console.php stay unchanged), applied by a line-range patch, not whole-file return. Release C (only if UI words remain): website/api/support.php (18 KB, whole file fits) for act wiring. Any console change is a function-range excerpt job. Tests that prove it: php tools/support-step5-tests/support-reply-drafts.php \"$SITE_APP\" and node tools/support-step5-tests/support-reply-drafts.mjs \"$SITE_APP\" (held reply edit-then-send, draft limits), plus php tools/support-step5-tests/reply_step.php \"$SITE_APP\"; php -l on each file (PHP 8.0, R37). Not run here: this step is a plan.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: split #2531 into Release A (new app/lib/SupportReply.php), Release B (delegating patch in SupportQueue.php by line range, no whole-file rewrite), Release C (support.php only if needed); tests support-reply-drafts and reply_step."
+    }
+   ],
+   "session": "st-4256-270102054942"
+  },
+  {
+   "n": 6138,
+   "task": 4257,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change for this alert). Checked: task results 4211/4212/4242, cost.json and the answer of rel-st2794-270102053304 (CANNOT: packet cut SupportQueue.php at 30000 of 287016 bytes; support.php a 71-byte stub), the packet's files. Nothing is missing from the mirror; the fault is a whole-file rewrite of an oversized file. Not raising the packet limit (costs Batch money, R36). Plan by file and function: (1) Release A, website/api/support.php (18279 bytes, fits): only the reply/note acts' request handling and draft-limit checks, calling SupportQueue::reply/replyHeld/note unchanged. (2) Release B, for the held-reply edit-then-send rule, Record and draft limits: new small file app/lib/SupportReplyDraft.php (whole file, new) holding the rule and limits as pure functions, with SupportQueue::reply/replyWhy/replyHeld(1407-1486)/note only delegating to it; that edit to the 287k file is made by a function-range/patch-style change by a session on the ticket as a machinery fix (R0), not a Batch whole-file return. (3) Release C, the draft UI in app/admin/support-ticket-console.php (138k, too large): a separate small include, or range edit the same way. Each release names its ticket (#2531), is checked by the zip check, and its own area test under tools/support-queue tests (php tools/<area>-tests/<t>.php \"$SITE_APP\") must print PASS; the held-reply test must show an edited held reply sends only after edit-then-send, Record is written, and over-limit drafts are refused. Tier 1 and priority 3 stay.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2531 is re-requested as separate releases whose named files each fit the Batch packet (support.php alone; a new small draft-rule file; the SupportQueue.php and console edits as range edits, never a whole-file return of a file over the limit); each passes the zip check and its area test (PASS), and the held-reply edit-then-send rule, Record and draft limits are live and byte-checked.",
+     "cite": "task 4242 plan; tasks 4211/4212 cause; R36, R8"
+    }
+   ],
+   "session": "st-4257-270102054943"
+  },
+  {
+   "n": 6139,
+   "task": 4246,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the thread: tasks #4162 and #4186 both got CANNOT from the release job (SupportRun.php, 3736 lines, over the job's 150000-byte limit); the PM's rerun gave the same answer and escalated. The substance needs no Founder decision: Jason's ruling on #659 (move 5907) already sets it, and the design is in tasks #4133/#4134. Only a hand-started builder session can do it; the site has no task that starts one, so I made no new build task, since it would fail the same way. Nothing goes to Jason as a Decision Brief.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier V escalation answered without a Decision Brief: nothing new is decided. Jason's ruling on #659 (move 5907) already sets that a ticket with a recorded Founder ruling runs outside the 6 places. The only open matter is machinery: the build needs a builder session started by hand (the release job cannot carry app/lib/SupportRun.php). Routed to the session manager.",
+     "cite": "support move 5907 on #659; tasks #4133, #4134, #4162, #4186; 0184 \u00a78"
+    }
+   ],
+   "session": "st-4246-270102054735",
+   "to": "Session manager",
+   "question": "Start a builder session by hand on this ticket (a machinery fix, allowed by 0184 \u00a78, as the CEO did for #661 R1): edit app/lib/SupportRun.php from the live file (add isFounderRuled, call it in inPlace() beside isAlert(), exclude marked tickets in placesHeld/freed/nextInLine/lineSql, keep the AI-cap check), add the test (6 places held: marked starts, unmarked waits), and send the release. The release job cannot carry this file (150000-byte limit), so no further build task will work."
+  },
+  {
+   "n": 6140,
+   "task": 4271,
+   "ticket": 689,
+   "event": "started",
+   "call": "st-4271-270102055508",
+   "run": "53256857775",
+   "evidence": "Actions run 53256857775 started (call st-4271-270102055508)",
+   "session": "st-4271-270102055508"
+  },
+  {
+   "n": 6141,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. CTO: consent and privacy defects on this zip. A stopped email restarts from the old confirm link with no consent record; existing signups can be probed without limit and told apart; suppressed or non-public listings' names show by id. Fixes as in the build and Privacy Guard records.",
+   "role": "CTO",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate tier4: No-go. CTO: consent and privacy defects on this zip. A stopped email restarts from the old confirm link with no consent record; existing signups can be probed without limit and told apart; suppressed or non-public listings' names show by id. Fixes as in the build and Privacy Guard records.",
+   "ticket": 661,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+   "at": "2027-01-02T05:54:19Z"
+  },
+  {
+   "n": 6142,
+   "task": 4192,
+   "ticket": 69,
+   "event": "started",
+   "call": "st-4192-270102055506",
+   "run": "53256853830",
+   "evidence": "Actions run 53256853830 started (call st-4192-270102055506)",
+   "session": "st-4192-270102055506"
+  },
+  {
+   "n": 6143,
+   "task": 4263,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no change to any file, function or test. Checked app/data/support-paused.json: off:true, off_why records Jason's ruling (move 1398, 2026-12-31) lifting the pause, so the allow list (incl. 178/#2532) no longer governs; editing it would contradict that ruling. Earlier task results (4230, 4231, 4232, 4254) show #2532's work is already delivered (release #864, byte-checked, Verify Go at run 51842478821); the Batch job's CANNOT was a no-op caused by its request text being cut off at 'SupportRun::ad'. Scope: confirm-and-close branch of the Done-when; re-requesting the job with SupportRun named is not needed. Remaining step: Verify re-reads release #864's record and closes the ticket. Tests: none to run (no code changes).",
+   "actions": [],
+   "session": "st-4263-270102055152"
+  },
+  {
+   "n": 6144,
+   "task": 4259,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing to change, so no files change and no new build. Release 4 (action results, Restart it, unsaved changes/conflicts, greyed buttons with reasons) is already live as release #872 (byte-checked, Verify Go sv-174-261226040117). Task 4201 re-ran tools/support-step5-tests/support-action-result-test.php: '38 checks, 0 failed'. Scope: close ticket #2528's release job as already live, with that test output as the evidence. The existing Done-when's second branch (closed as already live, release #872, evidence recorded) is met by tasks 4201 and 4236. Re-requesting the job would repeat a CANNOT answer, because there is no defect.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Verify release #872 is live and record the evidence to close",
+     "action": "verify",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-4259-270102055008"
+  },
+  {
+   "n": 6145,
+   "task": 4235,
+   "ticket": 67,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet only. Duplicate flag (00077, 00080, 00084, 00102, 26-00027) is unconfirmed and the earlier Tier I ruling (task #4176) already decided not to close as a duplicate; ADR check is open, for the ADR manager at Planning (0066 replaced by 0133). Diagnose step 3 (#386) is done. Re-running the Diagnostic would only repeat the same two lines, so the ticket goes on.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Not a confirmed duplicate (ruling #4176); step 3 done; 0133 check happens at Planning before any nations/landmarks build."
+    }
+   ],
+   "session": "st-4235-270102055152"
+  },
+  {
+   "n": 6146,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. CIO: consent and privacy defects on this zip. A stopped email restarts from the old confirm link with no consent record; existing signups can be probed without limit and told apart; suppressed or non-public listings' names show by id. Fixes as in the build and Privacy Guard records.",
+   "role": "CIO",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate tier4: No-go. CIO: consent and privacy defects on this zip. A stopped email restarts from the old confirm link with no consent record; existing signups can be probed without limit and told apart; suppressed or non-public listings' names show by id. Fixes as in the build and Privacy Guard records.",
+   "ticket": 661,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+   "at": "2027-01-02T05:55:48Z"
+  },
+  {
+   "n": 6147,
+   "task": 4272,
+   "ticket": 683,
+   "event": "started",
+   "call": "st-4272-270102055629",
+   "run": "53256985753",
+   "evidence": "Actions run 53256985753 started (call st-4272-270102055629)",
+   "session": "st-4272-270102055629"
+  },
+  {
+   "n": 6148,
+   "task": 4258,
+   "ticket": 14,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Latest entry is the clock's Resolving overrun (122 of 120 min, 2027-01-02 05:45). No question is open and no task is blocked. Same case as tasks 3332, 3569, 3692, 3772, 3936. Ticket stays Tier IV (decisions/0184 section 2; Jason's 2026-12-19 direction, Work #2328). A late ticket is shown late and handled within its tier.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason. The Resolving overrun is a late flag, not an escalation. Ticket 14 stays Tier IV and build work goes on in Resolving. Standing answer as on tasks 3332, 3569, 3692, 3772, 3936: repeat overrun tasks need no new ruling.",
+     "cite": "CEO, Tier IV authority; decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-4258-270102055116"
+  },
+  {
+   "n": 6149,
+   "task": 4273,
+   "ticket": 67,
+   "event": "started",
+   "call": "st-4273-270102055701",
+   "run": "53257034651",
+   "evidence": "Actions run 53257034651 started (call st-4273-270102055701)",
+   "session": "st-4273-270102055701"
+  },
+  {
+   "n": 6150,
+   "task": 4277,
+   "ticket": 691,
+   "event": "started",
+   "call": "st-4277-270102055711",
+   "run": "53257051045",
+   "evidence": "Actions run 53257051045 started (call st-4277-270102055711)",
+   "session": "st-4277-270102055711"
+  },
+  {
+   "n": 6151,
+   "task": 4276,
+   "ticket": 691,
+   "event": "started",
+   "call": "st-4276-270102055710",
+   "run": "53257048728",
+   "evidence": "Actions run 53257048728 started (call st-4276-270102055710)",
+   "session": "st-4276-270102055710"
+  },
+  {
+   "n": 6152,
+   "task": 4275,
+   "ticket": 691,
+   "event": "started",
+   "call": "st-4275-270102055708",
+   "run": "53257046569",
+   "evidence": "Actions run 53257046569 started (call st-4275-270102055708)",
+   "session": "st-4275-270102055708"
+  },
+  {
+   "n": 6153,
+   "task": 4266,
+   "ticket": 690,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and tools/workflow-tests/refusal_reasons_test.py (World.step(), line 135). Cause: rel-st... answered CANNOT because the release job was not given that file; it is a test file, not a site file, and was absent from the task's files. The named change is real and small: line 135's stripped-env regex r'GITHUB_|TV_REFUSALS|TICKET|KIND|CLAUDE|QUEUE_AS|DB_|SITE_|TV_APP' lacks TV_RECORDS_OUT (records.py:37 OUT_ENV; support_move.py:206 treats it as an agent-job marker), so a session that sets it leaks into the world's release_send.py steps. The job's other file, app/lib/SupportRun.php, is unrelated. Fix: re-request #2397's job with refusal_reasons_test.py in its files, and add TV_RECORDS_OUT to that regex.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request #2397 release job with tools/workflow-tests/refusal_reasons_test.py supplied in its files; add TV_RECORDS_OUT to the env-strip regex in World.step() (line 135)",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-4266-270102055306"
+  },
+  {
+   "n": 6154,
+   "task": 4225,
+   "ticket": 70,
+   "event": "started",
+   "call": "st-4225-270102055738",
+   "run": "53257092475",
+   "evidence": "Actions run 53257092475 started (call st-4225-270102055738)",
+   "session": "st-4225-270102055738"
+  },
+  {
+   "n": 6155,
+   "task": 4268,
+   "ticket": 690,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: channel System, category Alert (a failure the site found in itself, decisions/0184 \u00a71), area config/releases (raised by the releases component). Priority 3 and tier 1 kept as provisionally stored: a Batch job answered CANNOT only because tools/workflow-tests/refusal_reasons_test.py was not in its files; that file is now supplied in this step's files (World.step() at line 135 has the env-prefix regex, no TV_RECORDS_OUT yet). No live harm, no money, no site file: tier 1 fits. Cause: missing input file for the job, not a site fault. Next: request the Batch job again with that file named.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71; Intake stored tier 1 and the cause is a missing input file for a test-only change"
+    }
+   ],
+   "session": "st-4268-270102055308"
+  },
+  {
+   "n": 6156,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. Fix: (1) a stopped way never restarts from an old link (confirm only 'waiting'; clear the token on stop). (2) Signup with an email already there returns the same response shape and page as a new one; attempts count toward the device and network limits; for email signups don't return the settings key to the browser before the email is confirmed (whoever typed the address keeps access to the person's later details) - Send again uses a separate resend token. (3) news.php and signup() treat a suppressed or non-public listing as not found (view.php's filter; 0066).",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate tier4: No-go. Fix: (1) a stopped way never restarts from an old link (confirm only 'waiting'; clear the token on stop). (2) Signup with an email already there returns the same response shape and page as a new one; attempts count toward the device and network limits; for email signups don't return the settings key to the browser before the email is confirmed (whoever typed the address keeps access to the person's later details) - Send again uses a separate resend token. (3) news.php and signup() treat a suppressed or non-public listing as not found (view.php's filter; 0066).",
+   "ticket": 661,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
+   "at": "2027-01-02T05:56:58Z"
+  },
+  {
+   "n": 6157,
+   "task": 4264,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no decision forbids or governs this fix. decisions/0062 (identities) and the FAQ matches from task #382 don't apply; only decisions/0183 mentions the chain test, and it sets no determinism rule. The fix is already merged (PR #2910, merge 5c49d5f7d; handoffs/2423-handoff.md): e2e_chain_test.php no longer asks GitHub through DocsRepo (fixed copy, closed port, no machine git settings), and donewhen.py chain_compare() runs zip and live every time. Plan: no new files or drops. Files: tools/e2e_chain_test.php (done), tools/page-audit/donewhen.py chain_compare() (done), tools/batch-tests/chain_repeat_test.py (the Done-when's one-zip-three-times test). Re-run here: python3 tools/batch-tests/chain_repeat_test.py $SITE_APP gave PASS 'run 2 gives run 1's answer, check by check', PASS 'run 3 gives run 1's answer, check by check', PASS 'each run reaches its last line', PASS 'the zip's own break is named', PASS 'nothing outside was asked, but for the probe'. No --drops needed, so no Jason OK. Next: Verifying by Release & QA.",
+   "actions": [],
+   "session": "st-4264-270102055217"
+  },
+  {
+   "n": 6158,
+   "task": 4267,
+   "ticket": 690,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the Batch job rel-st... answered CANNOT because its task 'files' list did not include tools/workflow-tests/refusal_reasons_test.py (the only file the plan changes); it was given app/lib/SupportRun.php instead, which is unrelated (the in-flight claim of #2387, only a fixture in the test). Not a defect in the site or the plan. Read: plan on #2397 (support-moves.json ~81949) says one change: World.step() line 135 of tools/workflow-tests/refusal_reasons_test.py, add TV_RECORDS_OUT to the env-strip regex; verified still unapplied on main (line 135 regex: GITHUB_|TV_REFUSALS|TICKET|KIND|CLAUDE|QUEUE_AS|DB_|SITE_|TV_APP). The file is present in this step's packet (30061 bytes), so it can be supplied. Next: request the release job again with files = [tools/workflow-tests/refusal_reasons_test.py] (drop SupportRun.php).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the release job was given the wrong file list. It needs tools/workflow-tests/refusal_reasons_test.py (World.step() line 135: add TV_RECORDS_OUT to the stripped env regex); app/lib/SupportRun.php is unrelated. Re-request the job with that one file named."
+    }
+   ],
+   "session": "st-4267-270102055307"
+  },
+  {
+   "n": 6159,
+   "task": 4280,
+   "ticket": 66,
+   "event": "started",
+   "call": "st-4280-270102055858",
+   "run": "53257212005",
+   "evidence": "Actions run 53257212005 started (call st-4280-270102055858)",
+   "session": "st-4280-270102055858"
+  },
+  {
+   "n": 6160,
+   "task": 4271,
+   "ticket": 689,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no files change, no functions change. Scope: nothing to build; release job rel-st4238-270102054345 correctly answered CANNOT because both suites are Python tests outside the PHP site (app/, website/). Re-ran on main just now: python3 tools/pm-run/test_workflow_env_2067.py -> Ran 7 tests OK; python3 tools/page-audit/test_verifier_closed_2067.py -> OK. Fixes already on main: 517fb879e, 62627794f. Done-when set: those two suites pass on main; no release needed.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/pm-run/test_workflow_env_2067.py (7 tests) and tools/page-audit/test_verifier_closed_2067.py both pass on main; no release is needed.",
+     "cite": "task 4249/4250/4261 results; re-run 2027-01-02"
+    }
+   ],
+   "session": "st-4271-270102055508"
+  },
+  {
+   "n": 6161,
+   "task": 4260,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read app/lib/SupportQueue.php and SupportRun.php in the site mirror, $SITE_APP; earlier builds no-go'd because only manifests.php was given, so the builder must be handed these two files).\nCAUSE. A ticket names Jason in two ways only: (a) tier>=5: SupportQueue::roleShort(5)='Jason', answerHolder() falls back to it, standingFull() Escalated branch (~2298) says 'Waiting for Jason' when tier>=5 and founderAsked() is open or no CEO answer task; (b) Pending with pending_kind='founder' (standingFull ~2284; set by apply 'pend', ~1807, code-only when founderWait() is not null). Tier 5 is reached by 3 writers, none checking for a Decision Brief: SupportQueue::apply case 'escalate' (~1815, tier++ from 4), SupportRun::applyActions set_field tier (~3318, any v 1-5, a page user's reason suffices), and SupportIntake/session import (SESSION_FIELDS 'tier'). Tier IV is decided by the Tier IV executive/CEO and never shown as Jason (roleShort(4)).\nSCOPE (files, functions):\n1. app/lib/SupportQueue.php: new public static briefChecked(PDO,int $id): bool = the ticket has (i) an ADR-check thread line with evidence {adr_check:open} (the Planning ADR manager's 'open: <what>' result, R20) AND (ii) a CEO Decision Brief: openBriefs() non-empty or a Done 'Answer the escalation%(Tier V%' task (askedSent logic). Call it in apply() case 'escalate' when $tier+1===5 (refuse: 'Tier V is a Founder ruling: it needs the ADR manager's check (open) and the CEO's Decision Brief first; decide it at Tier IV, R20') and in escalateWhy() so the button greys with that reason.\n2. app/lib/SupportRun.php applyActions case set_field, tier branch (~3318): when $v===5 and $old<5 and !SupportQueue::briefChecked -> RuntimeException (same words). Lowering to 1-4 stays allowed (Undo of it must re-check: the undo branch ~3436 refuses restoring 5 without a brief). Same guard on session import/intake tier 5.\n3. SupportQueue::apply case 'pend' founder: already needs by_code+founderWait(); add briefChecked so a tier<5 or brief-less ticket can't be Pending founder.\n4. Display defence: standingFull/answerHolder/roleShort: a tier>=5 ticket with no briefChecked reads 'the CEO' (not Jason) and is excluded from waitingLines 'asks' for viewer founder.\n5. One-time data fix (migration in app/migrations, safe twice, 'data_reason', backed up, each with an Undo thread line per R23): every open ticket at tier 5 or Pending/founder with no briefChecked -> tier IV, pending_kind cleared back to Escalated/resume status, thread line 'Re-tiered V -> IV: machinery is decided by its Tier IV lane, R20/R0; only a Founder ruling keeps tier V' and an 'Answer the escalation' task for the CEO (answerer(4)). Covers the 15 named in the request; each gets its own thread line (Done-when: recorded on its thread).\nTESTS (new tools/support-tests/test_founder_guard.php, run: php tools/support-tests/test_founder_guard.php \"$SITE_APP\"): a tier-4 machinery ticket escalate -> refused without brief, allowed with adr_check line + CEO brief; set_field tier 5 refused/allowed likewise; pend founder refused without brief; a tier-5 ticket without a brief reads 'the CEO' in standing() and is absent from waitingLines(founder)['asks']; the migration re-tiers a seeded set of 15 (mix of tier 5 and Pending founder) to IV, leaves one briefed tier-5 ticket alone, and is a no-op on a second run; undo of a re-tier restores. Plus a Playwright read as Founder at 1280 and 390 of /admin/dashboard/support: the 'wait for your answer' list holds no machinery ticket, no sideways scroll.\nCLAIMS: claim app/lib/SupportQueue.php, app/lib/SupportRun.php, the new migration and test via checkout.py; FAQ entry under app/ui/faq/ (R16) saying only Founder rulings reach him. Supersedes stopped tasks #4154/#4219 (both failed only for missing files). Not run here: no code changed in this step; the plan is the deliverable. Integration: existing tests test_support_run_loads_queue.php and test_support_pause.php must still pass.",
+   "actions": [],
+   "session": "st-4260-270102055009"
+  },
+  {
+   "n": 6162,
+   "event": "record",
+   "kind": "result",
+   "note": "#661 R1 independent review: PR #3197 Go and merged (1f21a8b4). PR #3198 zip dcc179f3: planning Go; design changes; build No-go; tier4 No-go (CTO, CIO, Privacy & 0066 Guard). Fixes are in those records.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "#661 R1 independent review: PR #3197 Go and merged (1f21a8b4). PR #3198 zip dcc179f3: planning Go; design changes; build No-go; tier4 No-go (CTO, CIO, Privacy & 0066 Guard). Fixes are in those records.",
+   "ticket": 661,
+   "at": "2027-01-02T05:58:35Z"
+  },
+  {
+   "n": 6163,
+   "task": 4253,
+   "ticket": 677,
+   "event": "started",
+   "call": "st-4253-270102060004",
+   "run": "53257321797",
+   "evidence": "Actions run 53257321797 started (call st-4253-270102060004)",
+   "session": "st-4253-270102060004"
+  },
+  {
+   "n": 6164,
+   "task": 4282,
+   "ticket": 690,
+   "event": "started",
+   "call": "st-4282-270102060012",
+   "run": "53257339393",
+   "evidence": "Actions run 53257339393 started (call st-4282-270102060012)",
+   "session": "st-4282-270102060012"
+  },
+  {
+   "n": 6165,
+   "task": 4192,
+   "ticket": 69,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question is on the thread: the ticket went Escalated only because its Diagnosing time ran out (1445 of 1440 min). Checked: release support-queue-turn-2426 is live and byte-checked (thread, 2026-12-25 06:31). php tools/support-step5-tests/queue_turn.php $SITE_APP: all 62 passed, including 'ticket by ticket, the whole queue runs in the list's order' and 'a release of the queue's own code passes a turn that is over at its Live event'. Jason's ruling of 2026-12-31 (move 1398, recorded in app/data/support-paused.json off_why) lifted the pause and runs tickets in queue order, at most 6 at once, so the one-at-a-time hold is superseded and the allow-list start is moot. Order rule: decisions/0184 (queue order). Decided within Tier I; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The turn-passing code is live and its test passes (62/62). Jason's 2026-12-31 ruling (move 1398) supersedes the one-at-a-time pause. The Escalated status came from the Diagnosing time running out, not from a question. The work goes on to Verify.",
+     "cite": "app/data/support-paused.json off_why; decisions/0184; tools/support-step5-tests/queue_turn.php"
+    }
+   ],
+   "session": "st-4192-270102055506"
+  },
+  {
+   "n": 6166,
+   "task": 4272,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Release #872 (support-action-result-2528.zip) state live, live_at 2026-12-26 03:59:08. Live mirror: app/lib/SupportAct.php and website/js/tv-act.js match the release sha byte for byte. website/api/support.php and app/admin/support-ticket-console.php differ from #872's sha because later live releases #879, #880, #884 and #972 changed them. tools/support-step5-tests/support-action-result-test.php run against the live mirror: 38 checks, 0 failed. Done-when: release #872 is already live and the evidence is recorded, so the ticket closes as already live.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Closed as already live: release #872 is live (2026-12-26 03:59:08). SupportAct.php and tv-act.js are byte-identical on the live mirror. Two other files were changed by later releases #879, #880, #884 and #972. support-action-result-test.php passes 38 of 38, 0 failed. No further build is needed for ticket #2528."
+    }
+   ],
+   "session": "st-4272-270102055629"
+  },
+  {
+   "n": 6167,
+   "task": 4277,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Category Alert: the site's own code raised it (release-job-cannot-2425), per 0184 \u00a71. Area config/releases: the Batch release job rel-st4270-270102055501 answered CANNOT because tools/page-audit/rules_registry.py and tools/rules-tests/test_rules_registry.py were not supplied to it. Both files are in the repo (rules_registry.py is named in this step's files). The fix is to give the job those files, not a site defect. Priority 3 and tier 1 confirmed: no live harm, a Python tooling job, no money, no high-risk area. The ADR check found it already set (faq.md), and the duplicate check found none. Done-when was empty, so I set one.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71; no live harm, tooling only"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch release job for ticket #2425 is requested again with tools/page-audit/rules_registry.py and tools/rules-tests/test_rules_registry.py supplied, and it builds or gives a new specific reason.",
+     "cite": "ticket #2425 request: supply what it names in the task files and request the job again"
+    }
+   ],
+   "session": "st-4277-270102055711"
+  },
+  {
+   "n": 6168,
+   "task": 392,
+   "ticket": 69,
+   "event": "started",
+   "call": "st-392-270102060112",
+   "run": "53257454588",
+   "evidence": "Actions run 53257454588 started (call st-392-270102060112)",
+   "session": "st-392-270102060112"
+  },
+  {
+   "n": 6169,
+   "task": 4275,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: batch job rel-st4270-270102055501 (ticket #2425) answered CANNOT because its task targeted tools/page-audit/rules_registry.py (line 57, the TRIMMED-source error message) and tools/rules-tests/test_rules_registry.py, Python files outside the batch release format (PHP 8.0 whole files under app/lib, website; test run as php <test> <root>/app), and neither source was supplied. Not a site fault. Read both files: rules_registry.py line 57 is the TRIMMED refusal text added by #2392; python3 tools/rules-tests/test_rules_registry.py ran: Ran 11 tests, OK. So nothing is broken live; the alert is a mis-routed job. Next: the change to the Python tool goes as a session/PR build (not the Batch PHP release path), or the job is re-requested with both files in its files list and a python release format.",
+   "actions": [],
+   "session": "st-4275-270102055708"
+  },
+  {
+   "n": 6170,
+   "task": 4276,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and both files the step names (tools/page-audit/rules_registry.py line 57 is the TRIMMED-source error text in registry_errors; tools/rules-tests/test_rules_registry.py exists). Ran python3 tools/rules-tests/test_rules_registry.py: Ran 11 tests, OK. Cause: not a site fault. Ticket #2425's Batch release job (rel-st4270-270102055501) was given no source for the two Python files it had to change and answered CANNOT by design: ReleaseJob builds whole files only for the PHP 8.0 site release format (app/lib, website, tested as php <test> <root>/app), and this change is repo tooling (Python, tested with python3). Nothing on the live site is affected; the fix belongs to #2425's owner as a tools change built from these two files (now supplied in this packet), not as a site release job.",
+   "actions": [],
+   "session": "st-4276-270102055710"
+  },
+  {
+   "n": 6171,
+   "task": 4225,
+   "ticket": 70,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and decisions/0184 (\u00a72 note of 2026-12-25 on #2427, lines 119-130). The escalation was the clock's (Time allowed passed, 1445/1440 min in Diagnosing), not a real question: the tier stays I (time never changes a tier). The fix (trueTier/clockRaises/wrongTierTasks/timeOnly) is live (release #851, byte-checked); tickets 00004-00007 were set with cites (support moves 327-331). Left to do: Locate the cause (task 395) and read the Done-when item (task 442) on live; both were only waiting on this answer.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: this escalation is time-only (Time allowed passed), so the ticket stays Tier I and goes on. Tasks 395 (locate the cause in the data) and 442 (read the Done-when item on live) now run; the 3 Done-when checks are read on live by task 442.",
+     "cite": "decisions/0184 \u00a72 (time alone never changes a tier) and the 2026-12-25 #2427 note"
+    },
+    {
+     "type": "reply",
+     "body": "Answered at Tier I by the Project Manager: the escalation was only the clock. The tier stays I and the queued tasks (locate the cause, read the Done-when on live) go on."
+    }
+   ],
+   "session": "st-4225-270102055738"
+  },
+  {
+   "n": 6172,
+   "task": 4273,
+   "ticket": 67,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV CIO). Read packet, decisions/0066, 0133, 0164, 0170. Findings: (1) The ticket's ruling #4176 says 0066 is replaced by 0133. That is incomplete: 0133 is itself closed and superseded by 0164 (0133 header, 2026-11-14), and 0066 carries a note that 0164 R7, \u00a70.6 and R17 amend it. So nations' land and landmarks are governed by 0164 R7 (tell the story, never the way in; three protected levels; Landmarks::visibleSql()), with 0066 kept as history. CLAUDE.md R33 still cites 0066 as its source. (2) No prior ruling blocks this work. Funnel placement is 0170 (W15 Funnel) and 0164 \u00a70.6, and per-device-per-day counts 'never who' are already the standing style (0164 lines 342, 373). The Done-when's counts-only rule matches them and changes nothing already set. (3) The duplicate flag (00077, 00080, 00084, 00102, 26-00027) is unconfirmed, and ruling #4176 already decided not to close as a duplicate. Any removal would need --drops, and none is planned. Result: check passes. The plan must cite 0164 (not 0133) for any nations/landmarks step, 0170 for funnel placement, and 0110 for data separation. The plan must name its files and tests at Plan step 2. Nothing new is decided here; no Jason ruling is needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV Prior Ruling Check passed. The nations/landmarks guard for this ticket is decisions/0164 R7, \u00a70.6 and R17 (0133 is closed and superseded by 0164; 0066 stands as history). The funnel step follows 0170 and the counts-only, never-who style already set in 0164. No prior ruling blocks the work, and no removals are planned.",
+     "cite": "decisions/0164 R7; decisions/0133 header; decisions/0066 note; decisions/0170"
+    }
+   ],
+   "session": "st-4273-270102055701"
+  },
+  {
+   "n": 6173,
+   "event": "record",
+   "kind": "action",
+   "note": "Review of zip dcc179f3: planning Go, design changes, build and tier4 No-go (6122-6162); PR #3197 merged. Fresh builder r2 session_01CXLi5ieHtZmzU19HGBLPTK fixes the 5 named points only. Same reviewer re-checks; release_send needs each tier4 executive from a separate session, so those go to one small Sonnet session per executive.",
+   "role": "CEO",
+   "session": "session_01CXLi5id3ivkmthddt9vJwT",
+   "links": [],
+   "evidence": "Review of zip dcc179f3: planning Go, design changes, build and tier4 No-go (6122-6162); PR #3197 merged. Fresh builder r2 session_01CXLi5ieHtZmzU19HGBLPTK fixes the 5 named points only. Same reviewer re-checks; release_send needs each tier4 executive from a separate session, so those go to one small Sonnet session per executive.",
+   "key": "ses-4941993ad5c2",
+   "at": "2027-01-02T06:02:01Z"
+  },
+  {
+   "n": 6174,
+   "task": 4283,
+   "ticket": 691,
+   "event": "started",
+   "call": "st-4283-270102060240",
+   "run": "53257605782",
+   "evidence": "Actions run 53257605782 started (call st-4283-270102060240)",
+   "session": "st-4283-270102060240"
+  },
+  {
+   "n": 6175,
+   "task": 395,
+   "ticket": 70,
+   "event": "started",
+   "call": "st-395-270102060241",
+   "run": "53257608382",
+   "evidence": "Actions run 53257608382 started (call st-395-270102060241)",
+   "session": "st-395-270102060241"
+  },
+  {
+   "n": 6176,
+   "task": 4284,
+   "ticket": 67,
+   "event": "started",
+   "call": "st-4284-270102060314",
+   "run": "53257664011",
+   "evidence": "Actions run 53257664011 started (call st-4284-270102060314)",
+   "session": "st-4284-270102060314"
+  },
+  {
+   "n": 6177,
+   "task": 4253,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4219's No-go: the build job lacked app/lib/SupportQueue.php in its packet (missing input, not a Founder ruling). Escalating would push a machinery ticket upward, against this ticket's goal (R20: only Tier 5 reaches Jason). No action: the stopped task runs again once.",
+   "actions": [],
+   "session": "st-4253-270102060004"
+  },
+  {
+   "n": 6178,
+   "task": 4282,
+   "ticket": 690,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4279's No-go: the release job lacked tools/workflow-tests/refusal_reasons_test.py. The file exists in the repo, and the task now names it, so its packet can supply it. Not a duplicate, not already set, and no cause or tier question to escalate. No action, so #4279 runs again once.",
+   "actions": [],
+   "session": "st-4282-270102060012"
+  },
+  {
+   "n": 6179,
+   "task": 4281,
+   "ticket": 4,
+   "event": "started",
+   "call": "st-4281-270102060439",
+   "run": "53257809447",
+   "evidence": "Actions run 53257809447 started (call st-4281-270102060439)",
+   "session": "st-4281-270102060439"
+  },
+  {
+   "n": 6180,
+   "event": "record",
+   "kind": "start",
+   "note": "Builder r2 (session_01CXLi5ieHtZmzU19HGBLPTK): fixing the reviewer's No-go (moves 6122-6162) on PR #3198, five items, each with a test failing on the old zip; taking over from handoffs/ses-4941993ad5c2-r1.md (move 6054).",
+   "role": "Builder",
+   "session": "session_01CXLi5ieHtZmzU19HGBLPTK",
+   "links": [],
+   "evidence": "Builder r2 (session_01CXLi5ieHtZmzU19HGBLPTK): fixing the reviewer's No-go (moves 6122-6162) on PR #3198, five items, each with a test failing on the old zip; taking over from handoffs/ses-4941993ad5c2-r1.md (move 6054).",
+   "key": "ses-4941993ad5c2",
+   "context_k": 45,
+   "at": "2027-01-02T06:04:05Z"
+  },
+  {
+   "n": 6181,
+   "task": 392,
+   "ticket": 69,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in the data, not a defect in the code. (1) app/data/support-paused.json: off=true, off_why records Jason's 2026-12-31 ruling (move 1398) lifting the pause; allow list kept per R3, so the 'allow list starts at TRV-20261218-00003' item is moot. (2) Thread: release support-queue-turn-2426 live and byte-checked 2026-12-25 06:31; the ticket went Escalated/Due only because Diagnosing ran 1445 of 1440 min; no open question (task #4192 ruling). (3) php tools/support-step5-tests/queue_turn.php $SITE_APP: 'all 62 passed', incl. ticket-by-ticket queue order and a turn passed at a queue-code release's Live event. Order rule is decisions/0184 (queue order; run cap 6, RUN_CAP). Verify's 'Unread' came from Done-when lacking a selector/test the code could read; task #456 needs a person to read it against that test and 0184.",
+   "actions": [],
+   "session": "st-392-270102060112"
+  },
+  {
+   "n": 6182,
+   "task": 4283,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or site code fix). Checked: tools/page-audit/rules_registry.py line 57 already carries the TRIMMED-source refusal (commit 483f1b55a8, #2392); python3 tools/rules-tests/test_rules_registry.py: Ran 11 tests, OK; python3 tools/page-audit/rules_registry.py: Go, 58 rules, 37 gaps. The Batch job rel-st4270-270102055501 answered CANNOT by design: ReleaseJob builds whole PHP 8.0 files for app/lib and website only, and a Python tool with a python3 test is outside that format, so re-requesting it with the files supplied would refuse again. Any further change to these two files goes as a session/PR build, not a Batch release. No files change in this step; no test to add.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2425 names a build lane that fits a Python tools change (a session/PR build, not the PHP Batch release job), or is closed as already in main (#2392, rules_registry check Go, 11 tests OK).",
+     "cite": "task 4275/4276 results: ReleaseJob is PHP-only; commit 483f1b55a8"
+    },
+    {
+     "type": "reply",
+     "body": "Nothing needed on the site. The Batch job refused correctly: it builds PHP 8.0 site files only, and this change is Python tooling. The change it names is already in main (#2392) and its check and tests pass. Re-requesting the job with these files would refuse again, so ticket #2425 should go to a session/PR build if anything more is needed, or close."
+    }
+   ],
+   "session": "st-4283-270102060240"
+  },
+  {
+   "n": 6183,
+   "task": 456,
+   "ticket": 69,
+   "event": "started",
+   "call": "st-456-270102060650",
+   "run": "53258028569",
+   "evidence": "Actions run 53258028569 started (call st-456-270102060650)",
+   "session": "st-456-270102060650"
+  },
+  {
+   "n": 6184,
+   "task": 395,
+   "ticket": 70,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code and data, no live-site change needed by this step. Cause: the old clock rule (0183 \u00a77) raised tickets' tiers on 'Time allowed passed' and no code took the raise back. Carried out by SupportQueue::trueTier/clockRaises (replays the thread, removes only clock raises; a person's tier is final), wrongTierTasks, timeOnly (site/app/lib/SupportQueue.php:2699, called from derive at :2812 and the Pending sweep at :2874); decisions/0184 \u00a72 note 2026-12-25. Ticket 70's own thread: 'Time allowed passed ... (now Due; the tier stays I)' and ruling by st-4225: tier stays I. Tickets 00004-00007 were set with cites (support moves 327-331), per the PM's result on task 4225. Test: php tools/support-step5-tests/tier_true.php $SITE_APP: 90 checks, 0 failed (includes clock escalation never raising the tier). Left: task 442 reads the 3 Done-when checks on live.",
+   "actions": [],
+   "session": "st-395-270102060241"
+  },
+  {
+   "n": 6185,
+   "task": 4287,
+   "ticket": 691,
+   "event": "started",
+   "call": "st-4287-270102060730",
+   "run": "53258096353",
+   "evidence": "Actions run 53258096353 started (call st-4287-270102060730)",
+   "session": "st-4287-270102060730"
+  },
+  {
+   "n": 6186,
+   "task": 4280,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no new build. The cause (task 383) was fixed in #2423 (PR #2910, merge 5c49d5f7d, handoffs/2423-handoff.md): e2e_chain_test.php read the decisions list from GitHub via DocsRepo, so online and offline runs gave different new-check counts (19 vs 22). Files: tools/ e2e_chain_test.php and chain_compare() in donewhen.py. Test: tools/batch-tests/chain_repeat_test.py runs one broken zip 3 times and compares. I re-ran it here: 172 checks, 29 failed, 0 skipped on each run; PASS run 2 and run 3 give run 1's answer check by check, PASS nothing outside was asked, PASS the zip's own break is named. Scope unchanged, Done-when unchanged and met. No claims needed (no files left to change). Next: Verifying by Release & QA, apart from the builder. Risk left to other tickets: chain runs must not run side by side on lv_main.",
+   "actions": [],
+   "session": "st-4280-270102055858"
+  },
+  {
+   "n": 6187,
+   "task": 4284,
+   "ticket": 67,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (steps 2-7). SCOPE: the funnel is the existing counts-only state>county>town funnel: site/app/lib/SearchDemand.php funnel() (line 125), shown at site/website/admin/search-demand.php, fed by site/website/api/count.php and api/search.php; placement per decisions/0170 (W15 Funnel). Nations/landmarks guard: decisions/0164 R7/\u00a70.6/R17 (0133 superseded by 0164; 0066 history); reads via Landmarks::visibleSql(). No removals (R3). DONE-WHEN (unchanged, from ticket #2424): counts only never who; one clear next action per step at 390px; nations check first. CHANGES: (1) SearchDemand::funnel() stays counts-only: add an assertion test that no row carries user/session/ip fields; (2) search-demand.php: one primary next action per level (the queue-to-crawler button) with no sideways scroll at 390 (tv-bleed cards, R17); (3) add an FAQ file under app/ui/faq/ (R16). TESTS: new tools/search-tests/funnel-counts-only.php (run: php ... \"$SITE_APP\") and funnel-390.cjs (Playwright 390px, scrollWidth<=clientWidth, one primary button per step); existing tools/search-tests/* must still PASS. INTEGRATION MAP: api/count.php and api/search.php write counts; SearchDemand reads; admin page displays; no new tables, no migration. CLAIMS: checkout.py claims for those three files, one release, ticket 67 named in release.json; Tier 1, so publishes after BEFORE check on staging and AFTER audit on live. Caveat: the request text is a fragment (Needs:), so the plan is limited to what the Done-when names; not run yet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan recorded: scope limited to the existing counts-only search funnel (SearchDemand::funnel and the admin Search demand page); tests funnel-counts-only.php and funnel-390.cjs; nations guard is decisions/0164 R7.",
+     "cite": "decisions/0164 R7; decisions/0170; Done-when from ticket #2424"
+    }
+   ],
+   "session": "st-4284-270102060314"
+  },
+  {
+   "n": 6188,
+   "task": 442,
+   "ticket": 70,
+   "event": "started",
+   "call": "st-442-270102060809",
+   "run": "53258160058",
+   "evidence": "Actions run 53258160058 started (call st-442-270102060809)",
+   "session": "st-442-270102060809"
+  },
+  {
+   "n": 6189,
+   "task": 4285,
+   "ticket": 15,
+   "event": "started",
+   "call": "st-4285-270102060834",
+   "run": "53258200055",
+   "evidence": "Actions run 53258200055 started (call st-4285-270102060834)",
+   "session": "st-4285-270102060834"
+  },
+  {
+   "n": 6190,
+   "task": 4226,
+   "ticket": 71,
+   "event": "started",
+   "call": "st-4226-270102060836",
+   "run": "53258202543",
+   "evidence": "Actions run 53258202543 started (call st-4226-270102060836)",
+   "session": "st-4226-270102060836"
+  },
+  {
+   "n": 6191,
+   "task": 4281,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question on the thread. The rulings on tasks 422, 1687, 1758, 2069 and 2345 already decided it: the Done-when is met, and the server-side signed-in smoke check is out of scope because it needs its own Tier 4 ticket and map. This escalation is a repeat raised only by the Resolving clock.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No open question (repeat of the earlier rulings). Nothing changes: the ticket is ready for verification. The clock should not re-queue an escalation while no question is open.",
+     "cite": "decisions/0184 \u00a72; rulings on tasks 422, 1687, 1758, 2069, 2345; R5"
+    }
+   ],
+   "session": "st-4281-270102060439"
+  },
+  {
+   "n": 6192,
+   "task": 4227,
+   "ticket": 72,
+   "event": "started",
+   "call": "st-4227-270102060941",
+   "run": "53258311010",
+   "evidence": "Actions run 53258311010 started (call st-4227-270102060941)",
+   "session": "st-4227-270102060941"
+  },
+  {
+   "n": 6193,
+   "task": 4295,
+   "ticket": 692,
+   "event": "started",
+   "call": "st-4295-270102061014",
+   "run": "53258366753",
+   "evidence": "Actions run 53258366753 started (call st-4295-270102061014)",
+   "session": "st-4295-270102061014"
+  },
+  {
+   "n": 6194,
+   "task": 4297,
+   "ticket": 692,
+   "event": "started",
+   "call": "st-4297-270102061015",
+   "run": "53258369810",
+   "evidence": "Actions run 53258369810 started (call st-4297-270102061015)",
+   "session": "st-4297-270102061015"
+  },
+  {
+   "n": 6195,
+   "task": 4296,
+   "ticket": 692,
+   "event": "started",
+   "call": "st-4296-270102061014",
+   "run": "53258368728",
+   "evidence": "Actions run 53258368728 started (call st-4296-270102061014)",
+   "session": "st-4296-270102061014"
+  },
+  {
+   "n": 6196,
+   "task": 4287,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes, no new tests. Scope: #2425's change (the TRIMMED-source refusal at tools/page-audit/rules_registry.py line 57, in registry_errors, plus tools/rules-tests/test_rules_registry.py) is already in main (#2392, commit 483f1b55a8). Tasks 4275, 4276 and 4283 each ran python3 tools/rules-tests/test_rules_registry.py (Ran 11 tests, OK), and 4283 ran python3 tools/page-audit/rules_registry.py (Go, 58 rules, 37 gaps). The Batch job rel-st4270-270102055501 answered CANNOT by design: ReleaseJob builds whole PHP 8.0 files for app/lib and website only, so a Python tool with a python3 test is outside that format and re-requesting it would refuse again. Done-when is met by closing as already in main (#2392). Any later change to these files goes as a session/PR build, not a Batch release. Verify should confirm the test and the check still pass, then close. Nothing on the live site is affected.",
+   "actions": [],
+   "session": "st-4287-270102060730"
+  },
+  {
+   "n": 6197,
+   "task": 456,
+   "ticket": 69,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Item 1: GO. php tools/support-step5-tests/queue_turn.php $SITE_APP: all 62 passed, 0 fail. Proof lines: 'A's line names its end, who is next and how it comes back'; 'B's line says it is its turn and why'; 'B Closed: C is next, and its line says so'; 'four processes at once ... one pass, one line on each ticket'; 'the turn passes only when both are done'; 'ticket by ticket, the whole queue runs in the list's order' (runs tickets through; the pick is the queue list's first non-Pending row). Order rule cited from decisions/0184 (note 2026-12-25, item 1: Critical first, then Urgent/Due/Routine, then highest tier, soonest due, oldest; next = first open, unmerged, not Pending). The turn passes by code on the clock's run, with a line on both threads. Note: app/data/support-paused.json now has off:true (Jason 2026-12-31, move 1398), so the one-at-a-time pause is superseded and the allow-list start at 00003 is moot; the code and its test still pass.",
+   "actions": [],
+   "session": "st-456-270102060650"
+  },
+  {
+   "n": 6198,
+   "task": 4304,
+   "ticket": 694,
+   "event": "started",
+   "call": "st-4304-270102061152",
+   "run": "53258538216",
+   "evidence": "Actions run 53258538216 started (call st-4304-270102061152)",
+   "session": "st-4304-270102061152"
+  },
+  {
+   "n": 6199,
+   "task": 4305,
+   "ticket": 694,
+   "event": "started",
+   "call": "st-4305-270102061153",
+   "run": "53258540166",
+   "evidence": "Actions run 53258540166 started (call st-4305-270102061153)",
+   "session": "st-4305-270102061153"
+  },
+  {
+   "n": 6200,
+   "task": 4303,
+   "ticket": 694,
+   "event": "started",
+   "call": "st-4303-270102061151",
+   "run": "53258536470",
+   "evidence": "Actions run 53258536470 started (call st-4303-270102061151)",
+   "session": "st-4303-270102061151"
+  },
+  {
+   "n": 6201,
+   "task": 4307,
+   "ticket": 69,
+   "event": "started",
+   "call": "st-4307-270102061210",
+   "run": "53258575450",
+   "evidence": "Actions run 53258575450 started (call st-4307-270102061210)",
+   "session": "st-4307-270102061210"
+  },
+  {
+   "n": 6202,
+   "task": 442,
+   "ticket": 70,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Item 1, three parts. (a) Code sets tier from real condition, thread line naming who and why: GO on the code read. SupportQueue::trueTier/clockRaises/wrongTierTasks/timeOnly (app/lib/SupportQueue.php:2699) replays the thread, takes back only clock raises, a person's tier is final, and writes one system line; released in #851 (byte-checked per the thread). (c) Test that a clock escalation never raises the tier: GO. php tools/support-step5-tests/tier_true.php $SITE_APP: 90 checks, 0 failed, including the clock-escalation cases. Ticket 70's own thread also shows 'Time allowed passed ... the tier stays I'. (b) Tickets 00002-00008 read their correct tier on live: NO-GO, not verified. This session has no live read (the live-read run had no selector, so it was Unread), and the records only show the tier changes: support move 233 (00002 back to I), moves 327-331 (00004 to II, 00005/00006/00007 to IV, ticket 14 to IV, each with cite). I found no record of 00003 or 00008 being re-tiered or read on live after #851. Needed: a live-read run that names the tier badge of each of 00002-00008 as the expected words, or a thread line from the PM with their live tiers; then re-verify item 1.",
+   "actions": [],
+   "session": "st-442-270102060809"
+  },
+  {
+   "n": 6203,
+   "task": 4285,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, Done-when, thread (189 lines), rulings and earlier results. No question is open and no task is blocked. The only trigger is the clock notice 'Time allowed passed: 123 minutes in Resolving, 120 allowed' (2027-01-02 06:00 UTC), ruled the same way at 03:56 UTC (task 3954) and earlier. Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174 stand; decisions/0184 sets nothing on list layout, so there is no conflict. Decision step, no tests run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: no question is open. The Resolving clock notice (06:00 UTC) is not a blocker; the build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174. R17 phone check at 390 and R7 apply. Tier I, decided here, not sent to Jason.",
+     "cite": "CLAUDE.md R20; decisions/0184 \u00a72; Work #2330"
+    }
+   ],
+   "session": "st-4285-270102060834"
+  },
+  {
+   "n": 6204,
+   "task": 442,
+   "ticket": 70,
+   "event": "started",
+   "call": "st-442-270102061306",
+   "run": "53258663387",
+   "evidence": "Actions run 53258663387 started (call st-442-270102061306)",
+   "session": "st-442-270102061306"
+  },
+  {
+   "n": 6205,
+   "task": 4226,
+   "ticket": 71,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause confirmed in the live mirror: tv_faq_source (sync-app/ui/faq-source.php:27-28) skips any folder whose topic.md lacks a '## Topic' line; app/ui/faq/140-how-the-site-works, 170-team, 180-work-queue hold entries but no topic.md (150 has one: '## Pulse and notifications'). decisions/0057 (format: '## Topic' then '### Question') says nothing making the skip a rule; the code comment only describes the behaviour. So it is a data gap, not a deliberate rule. Within Tier I.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause: a missing topic.md (not a deliberate rule). Fix: add topic.md with a ## Topic line to 140-how-the-site-works, 170-team and 180-work-queue; keep the code skip, but add a test that fails when a folder with entries has no topic.md, or when its entries do not render on faq.php.",
+     "cite": "sync-app/ui/faq-source.php:27; decisions/0057 format rule; tools/faq-tests"
+    },
+    {
+     "type": "task_add",
+     "task": "Add topic.md (## Topic line) to app/ui/faq/140-how-the-site-works, 170-team, 180-work-queue, and add a faq-tests check that fails when a folder with entries has no topic or its entries do not render; ship with FAQ entry per R16",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4226-270102060836"
+  },
+  {
+   "n": 6206,
+   "task": 4292,
+   "ticket": 17,
+   "event": "started",
+   "call": "st-4292-270102061340",
+   "run": "53258720081",
+   "evidence": "Actions run 53258720081 started (call st-4292-270102061340)",
+   "session": "st-4292-270102061340"
+  },
+  {
+   "n": 6207,
+   "task": 4296,
+   "ticket": 692,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: rel-st4288-270102060833 answered CANNOT because no site file (app/ or website/) is named or needed. The varying chain result came from tools/batch-tests/e2e_chain_test.php reading the decisions list from GitHub via DocsRepo; that was fixed in tools only by PR #2910 (merge 5c49d5f7de, in main, verified with git merge-base --is-ancestor). No site release applies, so the job's ask for a site file can't be met. Fields: category Alert, area config/releases, as intake mapped; priority 3 and tier 1 stay (tools-only, no live harm).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch job cannot build because the fix was tools-only (PR #2910, merge 5c49d5f7de, already in main); there is no app/ or website/ change to release. Next: verify the chain test passes, then close. Do not request the job again."
+    }
+   ],
+   "session": "st-4296-270102061014"
+  },
+  {
+   "n": 6208,
+   "task": 4295,
+   "ticket": 692,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert: Batch job rel-st4288-270102060833 (ticket #2423) answered CANNOT because no site file is named. Checked git: PR #2910 (merge 5c49d5f7de, 'the chain test gives the same answer every time, with no outside network') is an ancestor of main and touches tools/ and handoffs/ only, so #2423's cause was fixed in tools with no app/ or website/ change. No release is possible or needed. Cause: a release job was requested for a tools-only fix. Next: move #2423 to Verifying via Release & QA; do not request the job again. Category Alert, area config/releases stand.",
+   "actions": [],
+   "session": "st-4295-270102061014"
+  },
+  {
+   "n": 6209,
+   "task": 4227,
+   "ticket": 72,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: Diagnostic runs 1-4 give ADR check 'open' listing 0182 (replaced by 0183 \u00a74-5 for spending), 0184 and two FAQ entries, with the duplicate check No-go against TRV-20261225-00001/2/3/7/8 and -26/27/28/32/35. The ticket is a Cognitive Load trim of task #2420 proposing the ADR manager's check be asked on the ticket once queued. That is already set: R20 (ADR manager checks before any question reaches Jason), 0184 Diagnose steps 1-2 (ADR check done by code first) and 0184 line 140 (already-set questions from System/Agent closed as closed_set citing sources). Nothing new to build (R3, R5). Tier 1, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Already set: the ADR manager check on a ticket runs at Diagnose steps 1-2 by code (0184) and before any question to Jason (R20). 0182 is replaced by 0183 on spending. Close as already set; the duplicate No-go is the same request split from #2420.",
+     "cite": "CLAUDE.md R20; decisions/0184-the-support-queue.md (Diagnose steps 1-2, closed_set); decisions/0183-the-operating-model.md"
+    },
+    {
+     "type": "move",
+     "event": "closed_set",
+     "reason": "Already set: R20 and decisions/0184 Diagnose steps 1-2 and closed_set rule"
+    }
+   ],
+   "session": "st-4227-270102060941"
+  },
+  {
+   "n": 6210,
+   "task": 398,
+   "ticket": 71,
+   "event": "started",
+   "call": "st-398-270102061425",
+   "run": "53258795001",
+   "evidence": "Actions run 53258795001 started (call st-398-270102061425)",
+   "session": "st-398-270102061425"
+  },
+  {
+   "n": 6211,
+   "task": 4297,
+   "ticket": 692,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket packet. Category Alert (raised by the site's own release code, decisions/0184 \u00a71) and area config/releases are correct. The job answered CANNOT because no site file needs changing: the cause was fixed in tools only (PR #2910, merge 5c49d5f7d), so there is nothing live to break. Priority 3 and tier 1 are confirmed: no live harm, and the task touches no high-risk area. Done-when set so the ticket can close.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The ticket shows that the fix for the e2e chain result (tools only, PR #2910, merge 5c49d5f7d) is in main and needs no site release, and Release & QA has verified that no app/ or website/ file is left to change.",
+     "cite": "decisions/0184 \u00a71 (Diagnose confirms fields); job answer rel-st4288-270102060833"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4297,
+     "evidence": "Category Alert, area config/releases, priority 3 and tier 1 confirmed with their source."
+    }
+   ],
+   "session": "st-4297-270102061015"
+  },
+  {
+   "n": 6212,
+   "task": 401,
+   "ticket": 72,
+   "event": "started",
+   "call": "st-401-270102061525",
+   "run": "53258902234",
+   "evidence": "Actions run 53258902234 started (call st-401-270102061525)",
+   "session": "st-401-270102061525"
+  },
+  {
+   "n": 6213,
+   "task": 4304,
+   "ticket": 694,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st4289-270102060835/rel-st4289-270102060835.md and cost.json (batch msgbatch_01QuLT1Qo6tHDeY6KTfE7U6M, commit 2032138e99; $0.0153, 1 answer, stop end_turn). Cause: the Batch job answered CANNOT because its brief was incomplete, not because the site failed. The request for task #2403 was a bare 'Needs:' with no list, and the files the plan names were not supplied: the app/ui/faq/ file format, tools/search-tests/*, the Playwright setup, app/ui/admin-crawler.php, app-shell.php and the tv-bleed CSS. It asks for the full 'Needs' text of #2403 and the FAQ file format. Fix: re-request the job for #2403 once the Needs list is filled in and the named files are in the task's files; no site code fault. Category Alert and area config/releases fit; priority 3 and tier 1 are confirmed by the Project Manager's task #4305.",
+   "actions": [],
+   "session": "st-4304-270102061152"
   }
  ]
 }
