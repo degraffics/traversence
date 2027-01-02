@@ -95227,6 +95227,23 @@
    "run": "53285039761",
    "evidence": "Actions run 53285039761 started (call st-4867-270102103132)",
    "session": "st-4867-270102103132"
+  },
+  {
+   "n": 7208,
+   "task": 4882,
+   "ticket": 744,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet, tools/batch/release_job.py and decisions/0184. Job rel-st4856-270102101826 was refused at the door by the API-balance guard (balance 1.98 USD, at or under api_floor_usd 2.00 USD, decisions/0183 s4.3). release_job.py only builds the job dict and has no send or balance logic, so no file or function changes and no new test is needed. The retry failed the same way because the balance was unchanged. The guard works as designed: a new console balance reading above 2.00 USD lifts the stop at once, and the floor's own CFO-lane ticket closes itself. Funding is the CFO's lane; the packet can't show the current balance, so I have not re-checked it. Next: once the balance is above the floor, re-run task #4856 on TRV-20261225-00069.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Confirm the API balance is above the 2.00 USD floor, then re-run task #4856 on TRV-20261225-00069",
+     "action": "verify",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4882-270102102601"
   }
  ]
 }
