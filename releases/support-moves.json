@@ -84770,6 +84770,21 @@
    "run": "53262410599",
    "evidence": "Actions run 53262410599 started (call st-4334-270102064955)",
    "session": "st-4334-270102064955"
+  },
+  {
+   "n": 6350,
+   "task": 4360,
+   "ticket": 698,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request: release job rel-st4350-270102064147 (ticket #2430) answered CANNOT because its packet did not include the four Python tooling files it must change (tools/page-audit/support_move.py gate_fields, queue.py record branch, release_send.py gates(), support_gates.py new helper) nor the tools/support-tests layout; the live PHP files it was shown hold no Planning-gate recording path. Not a defect in the site: a missing-input refusal. Verified all four files exist in the repo (support_move.py:359 gate_fields; release_send.py:442 gates(); queue.py; support_gates.py) and tools/support-tests exists (5 test files). Diagnostic run 1: ADR check already set, no duplicate.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the release job answered CANNOT for lack of input, not a fault. Fix: request the release job again with tools/page-audit/support_move.py, queue.py, release_send.py, support_gates.py and tools/support-tests/* named in the task files (all present in the repo)."
+    }
+   ],
+   "session": "st-4360-270102064508"
   }
  ]
 }
