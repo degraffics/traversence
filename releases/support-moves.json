@@ -86361,6 +86361,16 @@
    "evidence": "Read the request, thread (17 lines), 3 earlier results, tools/batch/release_job.py and decisions/0184. Cause: build job rel-st4454-270102071351 was refused by the Batch lane's money guard, not by a defect in the job: 'API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. release_job.py only builds the job dict (id, ticket, model, max_tokens, system, prompt, files) and has no balance logic, so the code-resend failed identically. Nothing to fix in the packet or tools/batch/release_job.py. Resolution needs the API balance topped up above $2.00 (money line, Tier 5 / CFO); then task #4454 on TRV-20261225-00029 is re-run from its ticket. Priority 3 / tier 1 provisional mapping is left for the Project Manager's task #4459.",
    "actions": [],
    "session": "st-4458-270102071353"
+  },
+  {
+   "n": 6473,
+   "task": 4457,
+   "ticket": 710,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and the two named files. Cause: the build job rel-st4454-270102071351 (ticket TRV-20261225-00029, task #4454) was not sent because the API balance was $1.98, at or under the $2.00 floor (threshold api_floor_usd, decisions/0183 \u00a74.3), so the site's AI and Batch sends wait for a top-up. The automatic re-send hit the same floor and failed again. tools/batch/release_job.py only builds the job dict (job(), SYSTEM) and has no balance check, so the fault is not in the packet or the script. No code fix is needed. The job can be re-run from its ticket once the API balance is above the floor. Category Alert / area config/releases fit. Priority and tier stay as stored (3, 1) for the confirm task #4459.",
+   "actions": [],
+   "session": "st-4457-270102071352"
   }
  ]
 }
