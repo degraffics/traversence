@@ -1,0 +1,44 @@
+{
+    "id": 975,
+    "title": "Release B: the support queue works 6 tickets at once, each start to finish (the ticket-held place)",
+    "why": "Support #644 (key sm-queue-six-tickets), Release B of the CTO ruling (moves 4747, 4750, 4758) on Jason's direction (move 4735: \"6 tickets at a time should allow for those tickets to be processed completely start to finish and as one is completed the next is pickup by the queue\"); expedited machinery fix (0184 §8), every stage kept. The cap counted TASKS (inFlight), so a freed place went to whatever task was first and 341 tickets sat in Diagnosing with none held to finish. Built to the approved design handoffs/sm-queue-six-tickets-B.md revision 2 (PR #3185, head 2e11dca9; Release & QA Go move 4840). (1) support_tickets.run_place DATETIME NULL (add-only, guarded); placesHeld counts tickets holding one (open, not merged, not a system Alert); inFlight stays as a report. (2) inPlace grants the place only at the paid door, after the AI cap (aiHeld), under the cap lock: restricted tickets never get one; an Alert starts without one (4758); a holder runs one paid task at a time; a full house waits in line (PLACE: 'ticket N of M in line'); a free place goes to freed's pick or the first in line, else the walk starts from the head. (3) SupportRun::release lets it go on Resolved, Closed, Escalated, Pending (SupportQueue::after) and merge (after its commit), and parkIfIdle when nothing of the ticket is at work or ready (block's stop, waiting, noRunner, a build confirmed at Batch, and applyActions' end after a run ended with no question); inside a transaction the walk is owed ($freeOwed). The sweep's backstop (idleHolders, 90 minutes) releases a missed one in words naming the session manager, counted in the ControlLog. (5) nextInLine: the line's SQL, code's own Diagnostic and Confirm never in it; freed: holders first (never stopped by a full house, R&Q 4840), then the walk, never writing run_place. (8) once, keyed on site_release_settings 'support_run_place_s8': tickets at work keep places (none killed), other ready paid tasks wait in line. FAQ 180-work-queue/0115 rewritten for tickets.",
+    "proposals": "",
+    "zip": "sm-queue-six-b-644.zip",
+    "switch": "",
+    "advance": "schedule",
+    "state": "planned",
+    "step": 0,
+    "paused": false,
+    "urgent": null,
+    "schedule_at": null,
+    "plan_at": null,
+    "staged_at": null,
+    "vetted_at": null,
+    "live_at": null,
+    "files": {
+        "app/lib/SupportRun.php": {
+            "sha": "3c9613ad44d67435fd2bade92bceca1bcde24bd6ed86ede67b9d2f6e7aabc27c",
+            "size": 371934,
+            "live_was": "e2b7ec270c9774aba641b34dc062e6d9ad4fb0d4c24356fe5adaa9dc39581883"
+        },
+        "app/lib/SupportQueue.php": {
+            "sha": "bad0e0912a46a50b3d9d3a0c73c68556843793a8dbf20494515c556f5bc8a8ad",
+            "size": 286610,
+            "live_was": "47b7000df0a297866ffd44af525a8d6481cf8ecf7120bbb86ae8f695b8a0ff04"
+        },
+        "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md": {
+            "sha": "4da765ece9d9ed8f4735887cf208e2f051232d1ff9870271d0fb7348c069d7eb",
+            "size": 2745,
+            "live_was": "cb45796bcbc1fd04e73b73945d3a043ea5ba10aa9e55edab84b77a914f9aae3c"
+        }
+    },
+    "migrations": [],
+    "checks": [],
+    "log": [
+        {
+            "at": "2027-01-02T01:56:16+00:00",
+            "by": 0,
+            "msg": "Uploaded sm-queue-six-b-644.zip: 3 files."
+        }
+    ]
+}
