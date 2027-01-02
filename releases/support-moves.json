@@ -82249,6 +82249,23 @@
    "evidence": "Plan: no change to any file, function or test. Checked app/data/support-paused.json: off:true, off_why records Jason's ruling (move 1398, 2026-12-31) lifting the pause, so the allow list (incl. 178/#2532) no longer governs; editing it would contradict that ruling. Earlier task results (4230, 4231, 4232, 4254) show #2532's work is already delivered (release #864, byte-checked, Verify Go at run 51842478821); the Batch job's CANNOT was a no-op caused by its request text being cut off at 'SupportRun::ad'. Scope: confirm-and-close branch of the Done-when; re-requesting the job with SupportRun named is not needed. Remaining step: Verify re-reads release #864's record and closes the ticket. Tests: none to run (no code changes).",
    "actions": [],
    "session": "st-4263-270102055152"
+  },
+  {
+   "n": 6144,
+   "task": 4259,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing to change, so no files change and no new build. Release 4 (action results, Restart it, unsaved changes/conflicts, greyed buttons with reasons) is already live as release #872 (byte-checked, Verify Go sv-174-261226040117). Task 4201 re-ran tools/support-step5-tests/support-action-result-test.php: '38 checks, 0 failed'. Scope: close ticket #2528's release job as already live, with that test output as the evidence. The existing Done-when's second branch (closed as already live, release #872, evidence recorded) is met by tasks 4201 and 4236. Re-requesting the job would repeat a CANNOT answer, because there is no defect.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Verify release #872 is live and record the evidence to close",
+     "action": "verify",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-4259-270102055008"
   }
  ]
 }
