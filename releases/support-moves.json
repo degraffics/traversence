@@ -80281,6 +80281,16 @@
    "run": "53252959339",
    "evidence": "Actions run 53252959339 started (call st-4169-270102051531)",
    "session": "st-4169-270102051531"
+  },
+  {
+   "n": 5990,
+   "task": 362,
+   "ticket": 59,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in the data: no defect. The ticket is a split-off of task #2404 (Cognitive Load proposal family); the request asks for the ADR manager's check on a queued ticket, which decisions/0184 (Diagnose steps 1-2, R3/R20) already sets. Diagnostic runs 1-4 all gave ADR check Go (already set: 0184) and duplicate check No-go against sibling split-offs (TRV-20261225-00001/2/3/8/9/10/12/13); the repeated No-go is that duplicate flag, not a data fault. Sibling split-offs were closed already set (releases/support-moves.json, Closed events). Task #4096 ruled the same: already set, no Done-when, nothing new to build. The prior 'move Closed' was refused as an unknown event name, so the ticket stays open: close it as duplicate/already set via task #4161 (0184 s3 Diagnosing -> Closed). Category Issue/area config-control confirmed by task #363.",
+   "actions": [],
+   "session": "st-362-270102051221"
   }
  ]
 }
