@@ -83980,6 +83980,16 @@
    "evidence": "Fix type: data fix, no code change. Cause (tasks 4319/4320): FAQ folders 140-how-the-site-works, 170-team, 180-work-queue have entries but no topic.md, so app/ui/faq-source.php:27-28 skips them (no '## ' line = no topic). Plan: re-request the release job for ticket #2428 with three new data files, naming each in the task's files: app/ui/faq/140-how-the-site-works/topic.md = '## How the site works'; app/ui/faq/170-team/topic.md = '## Team'; app/ui/faq/180-work-queue/topic.md = '## Work queue' (sentence-case folder name, as 150-pulse-and-notifications/topic.md is '## Pulse and notifications'). No PHP changes. Tests: tv_faq_markdown() must output the three topics with their entries and keep every existing faq.php# anchor (R16); the zip check shows only the 3 added files; the FAQ page loads at 1280 and 390. Recorded as the ruling on the ticket.",
    "actions": [],
    "session": "st-4332-270102062802"
+  },
+  {
+   "n": 6281,
+   "task": 407,
+   "ticket": 74,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code (live mirror site/app/lib/SupportRun.php:1727-1735, afterAnswered). It loads the done task (Done, 'Answer the escalation' or decide via answerOf) and the ticket (must be Escalated), returns only when tier>=5, then applies 'higher_tier_acted' naming whatever agent the task had ('the '.agent). It never compares the task's agent with self::answerer((int)$k['tier']) (line 1724: Project Manager at Tiers I-II, CEO above), and never reads the tier the task was queued at. So a PM task queued at Tier I that finishes after the ticket was raised to Tier III/IV closes the question with no refusal and no thread note. Same gap on the watchdog path (answerOf, line 1627, anyRuling=true). Fix: in afterAnswered, after the Escalated/tier>=5 checks, if one(agent) !== answerer(tier) (tier-rank, not name, if roles map further), refuse: SupportQueue::apply a thread note 'Refused: answer from <role> is below Tier N; <answerer> must answer', leave the ticket Escalated; add a test that queues the task at Tier I, raises the ticket to III, completes the task, and shows it refused. Ruling on thread (tier stays I, time alone never changes tier) confirmed. No code changed in this step.",
+   "actions": [],
+   "session": "st-407-270102062801"
   }
  ]
 }
