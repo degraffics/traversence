@@ -84892,6 +84892,29 @@
     }
    ],
    "session": "st-4377-270102064725"
+  },
+  {
+   "n": 6359,
+   "task": 4381,
+   "ticket": 701,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the request. Category Alert and area config/releases confirmed: the site's own code raised it (channel System), and 0184 \u00a71 makes a failure the site finds in itself an Alert. Area is the releases component (build job rel-st4376-270102064725). Priority 3 (Due) and tier 1 confirmed: the error names a balance at its floor ($1.94 against api_floor_usd $2.00, decisions/0183 \u00a74.3), not a fault in release_job.py or the job packet. It needs no higher authority, and only the next send is blocked, so nothing is Critical. Cause recorded for the next task: the Batch lane holds sends until the API balance is back above the floor. A code re-run will fail the same way until then.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier confirmed in Diagnosing); cause: API balance $1.94 under floor $2.00, decisions/0183 \u00a74.3"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #4376 on TRV-20261225-00024 re-runs and its build job is sent (API balance above the api_floor_usd floor), or the ticket records why the floor still holds.",
+     "cite": "ticket request; decisions/0183 \u00a74.3"
+    }
+   ],
+   "session": "st-4381-270102064730"
   }
  ]
 }
