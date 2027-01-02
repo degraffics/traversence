@@ -99754,6 +99754,18 @@
    "evidence": "Plan: no file or function changes. Cause (tasks #5082/#5083): build job rel-st5079-270102121238 refused by the ApiBalance guard (balance $1.98 <= floor $2.00, Thresholds api_floor_usd, decisions/0183 \u00a74.3; ApiBalance.php:115); tools/batch/release_job.py is not at fault. Scope: one data/setting step only, already queued as task #5106 (CFO): record a new API balance reading above $2.00 in Thresholds & gates > API balance (money line), then re-run task #5079 on TRV-20261225-00090 so its build job is sent. Tests: none to write or run; the proof is the recorded reading above the floor and the re-run job showing sent on TRV-20261225-00090. Done-when is already set on the ticket (from #5091) and matches this scope, so it is unchanged. Tier 1 stays.",
    "actions": [],
    "session": "st-5107-270102122308"
+  },
+  {
+   "n": 7576,
+   "task": 5106,
+   "ticket": 767,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet: no rulings on the ticket. Confirmed by tasks #5082/#5083/#5091 that the only cause is the balance at $1.98 against the $2.00 floor (ApiBalance.php:115); release_job.py is fine. A reading must be the real console balance entered in the live admin page. This session has no console or live-site access, and inventing a reading would be false, and it would bypass the guard. Adding credit is a Tier 5 money decision with no Jason ruling recorded. Nothing was recorded and #5079 was not re-run.",
+   "actions": [],
+   "session": "st-5106-270102122306",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): the API balance is $1.98, under the $2.00 floor (api_floor_usd, 0183 \u00a74.3), so task #5079's build job is held. Will the Founder top up the Anthropic API credit (a Tier 5 money hold, R19), and can the new console balance be recorded in Thresholds & gates > API balance (admin, money line) so #5079 can be re-run?"
   }
  ]
 }
