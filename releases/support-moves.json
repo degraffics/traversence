@@ -80628,6 +80628,27 @@
    "run": "53253946600",
    "evidence": "Actions run 53253946600 started (call st-371-270102052517)",
    "session": "st-371-270102052517"
+  },
+  {
+   "n": 6016,
+   "task": 3884,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no Jason question is open; the escalation is the ADR check's 'open' (FAQ hits are about ticket checks, none set how a refused release's reason is recorded). Decided at Tier I: proceed. Basis: R0 (every finding ends as the system's knowledge) and Jason's 2026-12-24 direction quoted in the request ('Knowing why something fails is instrumental'); it fixes a live gap (#2393 refusal needed a manual zipcheck rerun). Not new tooling under R5: it repairs an existing refusal path. Constraint kept: reasons are structured codes plus path and other claim or failing test, never file lines (public repo).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Proceed at Tier I: release_send.py public() records each refusal as a structured reason (code, path, other claim or failing test), no file lines; unknown reasons say reason not classified and open a ticket. Done-when stands as written.",
+     "cite": "R0; Jason 2026-12-24 request quote; ADR check open (no decision sets it)"
+    },
+    {
+     "type": "move",
+     "event": "Diagnosing",
+     "reason": "escalation answered; task 296 runs next"
+    }
+   ],
+   "session": "st-3884-270102052006"
   }
  ]
 }
