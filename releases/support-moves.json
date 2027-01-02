@@ -100512,6 +100512,29 @@
     }
    ],
    "session": "st-5144-270102123817"
+  },
+  {
+   "n": 7636,
+   "task": 5143,
+   "ticket": 771,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet and the 2 named files: tools/batch/release_job.py only builds the job (SYSTEM prompt, files, model, max_tokens) and has no balance logic; the refusal at send came from the money guard (API balance 1.98 USD at or under api_floor_usd 2.00 USD, decisions/0183 s4.3), and the code re-send failed for the same reason. No files change and no test is needed. The one fix is outside the code: the API balance must be topped up above the floor (money line, CFO; not for a session to route around). Then task #5119 of TRV-20261225-00091 is re-run from its ticket, which meets the Done-when. Not verified: the live balance now (packet only).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Top up the API balance above its floor (api_floor_usd, 2.00 USD), then confirm the balance",
+     "action": "plan",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #5119 of TRV-20261225-00091 and confirm its build job is sent",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-5143-270102123757"
   }
  ]
 }
