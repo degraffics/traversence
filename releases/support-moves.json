@@ -92353,6 +92353,23 @@
     }
    ],
    "session": "st-4639-270102091955"
+  },
+  {
+   "n": 6972,
+   "task": 4732,
+   "ticket": 730,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no files change and no tests apply. Read the packet, tools/batch/release_job.py (job() only builds the packet and never checks the balance) and decisions/0184. Tasks 4696, 4697 and 4711 found the cause. Build job rel-st4693-270102090536 was refused by ApiBalance because the API balance of $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The guard works as designed, so the code re-send failed the same way. Scope: none in code. The floor stays. What lifts the stop is a new console API balance reading above $2.00 (Thresholds & gates, API balance), which is money in the CFO lane (R36). After that, task #4693 on TRV-20261225-00048 is re-run. Done-when set below. No test was run, because nothing in code changes.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above $2.00 (api_floor_usd) in Thresholds & gates, and task #4693 on TRV-20261225-00048 has been re-run and its build job sent. No code change.",
+     "cite": "decisions/0183 \u00a74.3; tasks 4696, 4697, 4711"
+    }
+   ],
+   "session": "st-4732-270102091733"
   }
  ]
 }
