@@ -100643,6 +100643,22 @@
    "run": "53299149256",
    "evidence": "Actions run 53299149256 started (call st-658-270102124427)",
    "session": "st-658-270102124427"
+  },
+  {
+   "n": 7647,
+   "task": 5146,
+   "ticket": 145,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read decisions/0184 (no token or requester-proof rule exists; \u00a71 note 2026-12-25 items 3-4 set the restricted view and defer a member form) and the CIO's Prior Ruling Check on the thread; checked site/app/lib for hash practice (sha256 used, AuthThrottle exists to reuse for rate limits). Decided as Tier IV CTO: adopt the suggestion, with the conditions in the ruling.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV CTO decision on Suggest a change to 0184: ADOPTED. An email-only requester proves ownership by an emailed unguessable token link. Conditions: (1) token = 32 bytes from random_bytes, hex in the link; only sha256 of it is stored (requester_token_hash, requester_token_at via SupportQueue::ensure(), information_schema guard, safe twice); compare with hash_equals; the raw token is never stored or logged. (2) The link goes only to the who-sent-it address (contactEmail) through the site mailer, with the ticket number; it opens /support/ticket read-only for that one ticket and nothing else; it is not a login and gives no reply or edit power. (3) Expires after 30 days; a resend issues a new token and invalidates the old; the page offers Send me a new link (R26, never a dead end). (4) The resend answers the same whether or not the address matches, so no ticket or address is revealed; rate-limited through AuthThrottle. (5) Page sends no-store, noindex and no-referrer; the token is never shown in lists, exports or logs. (6) A restricted ticket shows only what the requester sent, number, status, owner and the agreed sentence (0184 \u00a71 note 2026-12-25 item 3); no member intake form (item 4). (7) Member requesters keep signing in; the token path is only for a requester with no account. Build in the resolving task with email-only-reply-test and token tests (wrong, expired, reused-after-resend, restricted view); design gate at 1280 and 390 first (R7); FAQ entry (R16). To be written into decisions/0184 as a dated note when built, text kept (R3).",
+     "cite": "decisions/0184-the-support-queue.md \u00a71 note 2026-12-25 items 3-4; CLAUDE.md R3, R7, R16, R20, R26, R32"
+    }
+   ],
+   "session": "st-5146-270102124020"
   }
  ]
 }
