@@ -6,13 +6,13 @@
     "zip": "2027-01-02-661-listing-crm-r1-subscribers.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-02 06:57:27",
-    "staged_at": null,
+    "staged_at": "2027-01-02 06:57:29",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -100,7 +100,54 @@
     "migrations": [
         "app/migrations/2027-01-02_biz_subscribers.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2027-01-02T06:57:33+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "12 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2027-01-02_biz_subscribers.sql"
+            ],
+            [
+                "Pages answer",
+                null,
+                "Couldn't check 1 page (/business/router.php (302)): sent to sign-in, which is not an answer; this check has no sign-in on live, so the signed-in read of them judges them: the automatic support-live-read.yml run (#2271) reads each page the release's Done-when names and records Go or No-go per item on its ticket (its run is named for this release on https://github.com/degraffics/traversence/actions/workflows/support-live-read.yml); 4 other pages answered"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "6 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                true,
+                "5 endpoint and admin files keep every guard"
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "15 files read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                null,
+                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2027-01-02T06:57:23+00:00",
@@ -116,6 +163,11 @@
             "at": "2027-01-02T06:57:27+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-02T06:57:33+00:00",
+            "by": 0,
+            "msg": "Put on staging (16 files); its checks passed."
         }
     ]
 }
