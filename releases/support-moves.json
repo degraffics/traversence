@@ -79073,6 +79073,23 @@
    "run": "53250701727",
    "evidence": "Actions run 53250701727 started (call st-4117-270102045311)",
    "session": "st-4117-270102045311"
+  },
+  {
+   "n": 5897,
+   "task": 4091,
+   "ticket": 672,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed. Checked the packet and task results 4075/4076: #2403's fix (commit 257788de8) changed only CI/tooling (.github/actions/site-test-setup/action.yml, tools/page-audit/test-db-start.sh); action.yml already carries the #2403 change (its header cites #2403, apt-started MariaDB, no container registry). No site file under app/ or website/ changes, so no data fix, setting or code fix and no release or tests; the job's CANNOT was correct. Close as already shipped; do not re-request the job.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No change needed: #2403 already shipped in main as commit 257788de8 (CI/tooling only); no site release is built and the Batch job is not re-requested.",
+     "cite": "task results 4075 and 4076; .github/actions/site-test-setup/action.yml"
+    }
+   ],
+   "session": "st-4091-270102044946"
   }
  ]
 }
