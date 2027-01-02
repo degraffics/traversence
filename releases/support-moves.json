@@ -77722,6 +77722,23 @@
     }
    ],
    "session": "st-3979-270102042331"
+  },
+  {
+   "n": 5784,
+   "task": 317,
+   "ticket": 45,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found in tools/page-audit/donewhen.py. (1) run_tests (line ~475) runs every .py test as [python, file, <app path>]. A unittest suite ends in unittest.main(), which reads sys.argv[1:] as test names, so the app path is taken as a test name. Reproduced: python3 tools/support-step3-tests/test_package_gate.py /tmp/x gives \"AttributeError: module '__main__' has no attribute '/tmp/x'\", then 'Ran 1 test, FAILED (errors=1)'. Nothing from the suite runs. The fix is for run_tests to give a unittest suite the app path by environment (TV_APP/SITE_APP are already set by test_env) and not as argv. It also has to read the unittest result (its 'Ran N tests' and OK/FAILED lines) so pass and fail are real. (2) test_env (line ~429) drops every GIT_CONFIG_* variable, because the SECRET regex matches KEY and the startswith('GIT_CONFIG_') rule is in the same filter, so it drops GIT_CONFIG_COUNT too. The comment says they go as a set, but the filter is written with the wrong sense. Where the set is present, as in a cloud session, it drops the KEY_n and VALUE_n variables and keeps nothing, so git gets no config; a GIT_CONFIG_COUNT kept without its keys is the failure the Done-when names. So test_env should drop GIT_CONFIG_COUNT with the set, or keep the set whole. The Done-when's unittest_runner_test does not exist yet (ls tools/*/unittest_runner_test*: none). It must be written with the fix. Area: machinery, tier 1, no Founder ruling needed (PM's ruling on the thread).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix donewhen.run_tests to run unittest suites and report their real result, fix test_env git config handling, and add tools/support-step3-tests/unittest_runner_test.py",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-317-270102042326"
   }
  ]
 }
