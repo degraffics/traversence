@@ -100555,6 +100555,22 @@
    "evidence": "Thread re-read after the retry: no new API balance reading exists. Last known balance is $1.98, at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3). CFO task #5125 stopped with a question to the CEO about a top-up, and it is unanswered. ApiBalance.php still holds AI and Batch sends, so a re-send of rel-st5098 would be refused a third time. Nothing was re-sent.",
    "actions": [],
    "session": "st-5126-270102123837"
+  },
+  {
+   "n": 7639,
+   "task": 5136,
+   "ticket": 149,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Escalation was the clock (Diagnosing 1440 of 1440 min), not a question needing Jason. Cause found: the playbook part issue.r0 carried the example wording 'Fix the cause: the crawler assigns only Open hubs' (research/ai-results/batch-2026-12-18e/src/support-queue-playbooks.json:590), so it was expanded into Fix-the-cause tasks #81 (ticket 11) and #83 (ticket 1); their build answers were CANNOT with no FILE/RELEASE blocks (support-moves n95, n117). Playbook fixed and live: release 959 (deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json, state live, checks ok). Withdrawals of #83 and #81 were issued in support-moves n1697 and n1822. Not checked: the live ticket rows of tickets 1 and 11 and example-task-test (neither is in this repo); the Resolving step must confirm them live.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the escalation is answered. Cause: playbook issue.r0 example wording became tasks #81/#83 (fixed live by release 959). Remaining work: confirm tickets 1 and 11 show no task named the crawler assigns only Open hubs, withdrawing any left with a data_reason, and run example-task-test. Nothing goes to Jason.",
+     "cite": "releases/support-moves.json n95,n117,n1697,n1822; deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json"
+    }
+   ],
+   "session": "st-5136-270102123858"
   }
  ]
 }
