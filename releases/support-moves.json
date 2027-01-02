@@ -78993,6 +78993,16 @@
    "run": "53250573422",
    "evidence": "Actions run 53250573422 started (call st-4107-270102045147)",
    "session": "st-4107-270102045147"
+  },
+  {
+   "n": 5889,
+   "task": 338,
+   "ticket": 51,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code (no data fault): traverse-3way-sync/sync-app/lib/SupportIntake.php:241 takeDoneWhen does mb_substr(trim(done_when),0,2000) \u2014 a silent cut, no refusal; and tools/page-audit/support_move.py:126 SESSION_DONE_WHEN_MAX=2000, enforced at lines 346-348 in add_new (refuses past 2,000; the comment at 124-125 says it waits on this intake change, CTO move 21234). SupportRun (SupportRun.php:2134-2142) already has DONE_WHEN_MAX=8000 and doneWhenProblem() naming the limit, with VERIFY_ITEMS_MAX 20 / VERIFY_ITEM_MAX 1000; support_move.done_when_problem (line 129) already applies 8000/20 first. Confirmed by handoffs/2387-build.md 'Open' (map D). Fix: takeDoneWhen should call SupportRun::doneWhenProblem, keep whole up to 8,000/20 and on a problem refuse (thread line naming the limit, not truncate); then set SESSION_DONE_WHEN_MAX to DONE_WHEN_MAX in support_move.py, merging after the site change is live (handoff lesson). Test: a 3,500-char Done-when through both, read back whole. Other Work-queue cuts (GaugeTasks::edit, TaskCall, DecidingPm 2,000; TicketIntake 4,000) are out of this ticket.",
+   "actions": [],
+   "session": "st-338-270102044740"
   }
  ]
 }
