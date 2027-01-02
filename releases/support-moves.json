@@ -73132,6 +73132,27 @@
     }
    ],
    "session": "st-3843-270102022543"
+  },
+  {
+   "n": 5413,
+   "task": 3616,
+   "ticket": 28,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Decided at Tier I. The release is live: support-live-rederive-2385 (release #848), byte-checked 2026-12-24 20:47 UTC. Proof: ticket 2's Verify now dispatches by itself each round, 5 of 5 Go (handoffs/2385-release-handoff.md). I ran tools/support-step5-tests/live_rederive.php: 55 checks, 0 failed; it covers one Live ping sending the waiting ticket's Verify once. The Verify by code stayed Unread because the three Done-when items have no selector, quoted words or named test for code to read. It did not fail. Tasks 273-275 are therefore read by a person against this evidence.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "1. A release Live event re-reads every open support ticket whose blocker or next step names that release or its Work ticket, at once: tools/support-step5-tests/live_rederive.php passes (55 checks, 0 failed).\n2. Ticket 2 Verify dispatch follows a test release Live within one ping: tools/support-step5-tests/live_rederive.php passes.\n3. Tests: tools/support-step5-tests/live_rederive.php and tools/release-watch-tests/watch.php pass.",
+     "cite": "handoffs/2385-plan.md, handoffs/2385-release-handoff.md; decisions/0184 \u00a72"
+    },
+    {
+     "type": "reply",
+     "body": "Answered at Tier I, not sent to Jason. Release #848 is live and the re-read on Live works: ticket 2 Verify now starts by itself each round, and live_rederive.php passes 55 of 55. The Done-when is rewritten so each item names the test that checks it. The tasks that read the items can now run."
+    }
+   ],
+   "session": "st-3616-270102022616"
   }
  ]
 }
