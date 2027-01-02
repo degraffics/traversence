@@ -73086,6 +73086,16 @@
    "run": "53235990609",
    "evidence": "Actions run 53235990609 started (call st-226-270102022918)",
    "session": "st-226-270102022918"
+  },
+  {
+   "n": 5409,
+   "task": 3840,
+   "ticket": 23,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I; R23 task lines have no \u00d7, R27 times in viewer zone, R3 extend in place). Checked: site/app/admin/design-review.php:19 tone map ['ok'=>'ok','wait'=>'info','held'=>'info'] is the cause: a 'held' (asked for changes) row is drawn as the same info box as 'review to come'; line 28 prints <p data-tv-status> with no data-tv-keep, so js/tv-ask.js statuses() (lines 209-224) adds the \u00d7 (and 'Note:'/'Success:' labels). tv-ask.js already supports data-tv-keep (no \u00d7, decisions/0176 \u00a73) and data-tv-label, and tone 'bad' (red) is a third tone, so no JS change. SCOPE/CHANGES: (1) app/admin/design-review.php tv_cb_wq_design: map held=>'bad' (own tone, red) with data-tv-label 'Changes asked:' (wait keeps info with label 'To come:' or 'Note:'; ok keeps ok, label 'Done:'), and add data-tv-keep to every status line so none has a \u00d7; same for the error line at line 14. Nothing dropped; no other file. (2) R27 note ('Sessions on it' in UTC): control-console.php:1708 already emits <time datetime data-tv-time> with a ' UTC' fallback text that tv-time converts in the browser, so it is already R27-compliant; the reviewer's note looks stale. The builder verifies in the rendered page at 1280/390 and only changes it if the browser still shows UTC (then add data-tz of the record, as line 225 does). DESIGN GATE (R7): people see it, so the designer's mockup at 1280 and 390 (design/2376-design-gate already holds adr-changes-1280/390.png as reference) and PM approval are needed before Build; Tier I, no high-risk area, no money. INTEGRATION MAP: DesignGate::lines() (app/lib/DesignGate.php:491) supplies tone keys ok|wait|held, unchanged; control-console.php:1695 calls tv_cb_wq_design; tv-ask.js consumes the attributes. Mirror: traverse-3way-sync/sync-app/admin/design-review.php byte-copied via send.py. CLAIMS: claim app/admin/design-review.php via tools/page-audit/checkout.py before writing, start from newest live copy. TESTS: extend tools/design-gate-tests/gate.php (held line renders data-tv-status=bad with label, every status line has data-tv-keep, wait line stays info) run as php tools/design-gate-tests/gate.php <live app> <build>; run tools/design-gate-tests/render-ticket.php and look.mjs for the screenshots at 1280 and 390 showing the changes row in red, no \u00d7 and no sideways scroll; add/adjust FAQ entry under app/ui/faq/ (R16). Done-when proof: look.mjs shots at 1280 and 390 of /admin/config/control ticket page. Release: one zip, ticket TRV-20261224-00005.",
+   "actions": [],
+   "session": "st-3840-270102022255"
   }
  ]
 }
