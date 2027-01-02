@@ -96593,6 +96593,27 @@
    "evidence": "Read the packet. Scope: no code, data or setting change; the send guard refused job rel-st4725-270102091527 because the API balance (1.98 USD) is at or under api_floor_usd 2.00 (decisions/0183 \u00a74.3). Earlier results (#4728, #4729, #4736) agree. The CFO task #4742 returned No-go twice (no console access), so the top-up is a money decision for Tier 5 under R36. The current Done-when already matches: balance above the 2.00 floor (or the Founder's top-up decision), #4725 re-run from TRV-20261225-00055, its build job sent without refusal. It needs no change, and the floor must not be lowered. No test applies.",
    "actions": [],
    "session": "st-4743-270102110005"
+  },
+  {
+   "n": 7316,
+   "task": 4899,
+   "ticket": 133,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked: playbook_check.py prints 48 'GAP (tool to build)' lines, matching the request. The Diagnostic's ADR check found no decision that forbids or replaces these checks. 0184 (support queue) and 0021/0007 were matched by keyword only and set nothing on rule-check tools. No other open config/control ticket duplicates this. The escalation was only the ADR check's 'open' finding, which Tier I decides (R20). Ruling: proceed. The ticket is not a new invention: it builds the tools the playbooks already name. R5 still applies at Planning: each of the 48 child tickets must name the checklist item, live harm or money it protects, otherwise it is logged and not built. They are ordered by the playbook steps they unblock.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I ruling: the ADR check is answered as open-but-not-blocking. Proceed to Diagnose step 3 and Planning. Split into one ticket per GAP line (48), ordered by playbook steps unblocked. Each child ticket names its R5 basis (checklist item, live harm, revenue or money protected) or is logged, not built.",
+     "cite": "CLAUDE.md R3, R5, R20; decisions/0184 \u00a71"
+    },
+    {
+     "type": "move",
+     "event": "escalation_answered",
+     "reason": "Tier I decided by the Project Manager; work goes on"
+    }
+   ],
+   "session": "st-4899-270102105738"
   }
  ]
 }
