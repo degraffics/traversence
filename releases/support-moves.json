@@ -91121,6 +91121,16 @@
     }
    ],
    "session": "st-4676-270102085621"
+  },
+  {
+   "n": 6869,
+   "task": 4675,
+   "ticket": 726,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change; cause read in tasks 4645/4646/4647/4659): build job rel-st4642-270102084343 was refused by ApiBalance because the API balance (1.98 USD) is at or under Thresholds api_floor_usd (2.00 USD, decisions/0183 \u00a74.3). The guard worked as designed; no fault in the job packet, tools/batch/release_job.py, ReleaseJob or the Batch lane. Files changed: none. Step 1 (task 4673, CFO): top up the balance and enter a new reading above 2.00 USD at Thresholds & gates -> API balance; this lifts the stop at once. No test moves real money (R29). Step 2 (task 4674, Project Manager): re-run task 4642 of TRV-20261225-00051 from its ticket and confirm rel-st4642 was sent. Tests: none to add; the proof is the console reading above the floor and the job sent. tools/batch-tests/draftcheck_test.php (named in task 4642) belongs to TRV-20261225-00051's build, not this ticket. Done-when stands as set in task 4647: the API balance is above its floor and task 4642 has been re-run and its build job sent.",
+   "actions": [],
+   "session": "st-4675-270102085553"
   }
  ]
 }
