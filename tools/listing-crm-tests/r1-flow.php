@@ -182,6 +182,14 @@ Subscribers::save($pdo, $ks, ['ways' => [], 'topics' => [$T['Special Events']], 
 $said = Subscribers::save($pdo, $ks, ['ways' => ['email'], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
 ok(str_contains($said, 'check your email'), 'save when the link went: ' . $said);
 
+// CIO, Tier 4 (support move 6240): a refused save leaves no consent event and no change
+$kn = (int) $pdo->query("SELECT COUNT(*) FROM biz_sub_consent WHERE subscriber_id = {$kr['id']}")->fetchColumn();
+$ks0 = $pdo->query("SELECT email_state, mail_state, topics FROM biz_subscribers WHERE id = {$kr['id']}")->fetch(PDO::FETCH_ASSOC);
+refused(fn () => Subscribers::save($pdo, $ks, ['ways' => ['mail'], 'topics' => [], 'tz' => 'America/Phoenix']), 'a save with no topic', 'topic');
+refused(fn () => Subscribers::save($pdo, $ks, ['ways' => ['mail', 'call'], 'topics' => [$T['Special Offers']], 'tz' => 'America/Phoenix']), 'a save with calls and no phone', 'phone');
+ok((int) $pdo->query("SELECT COUNT(*) FROM biz_sub_consent WHERE subscriber_id = {$kr['id']}")->fetchColumn() === $kn
+   && $pdo->query("SELECT email_state, mail_state, topics FROM biz_subscribers WHERE id = {$kr['id']}")->fetch(PDO::FETCH_ASSOC) === $ks0, 'a refused save adds no consent event and changes nothing');
+
 // No-go 6134 (3): an email already here counts toward the device limit, with the same answer
 $_COOKIE['tv_gd'] = str_repeat('f', 32); $_SERVER['REMOTE_ADDR'] = '203.0.113.40';
 for ($i = 0; $i < 3; $i++) { $a = Subscribers::signup($pdo, 10, $form(['name' => 'Probe ' . $i, 'ways' => ['email'], 'email' => 'dana@example.com', 'topics' => [$T['Special Events']]])); }
