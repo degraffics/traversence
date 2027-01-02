@@ -92058,6 +92058,22 @@
    "run": "53277469596",
    "evidence": "Actions run 53277469596 started (call st-4734-270102091844)",
    "session": "st-4734-270102091844"
+  },
+  {
+   "n": 6949,
+   "task": 4718,
+   "ticket": 106,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task #4717 (Fix the cause) was not sent twice (original and Retry 1 of 1). Each time the No-go was: API balance 1.98 USD, at or under the 2.00 USD floor (api_floor_usd; decisions/0183 \u00a74.3). Machinery ticket TRV-20270102-00084 is open. A re-run fails the same way until the balance is topped up, a money matter and not a task fault. So escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4717 failed twice with the same No-go: API balance 1.98 USD is at or under the 2.00 USD floor (decisions/0183 \u00a74.3). Another run cannot succeed until the balance is topped up, which is a money decision above the Project Manager. Machinery ticket TRV-20270102-00084 is open."
+    }
+   ],
+   "session": "st-4718-270102091330"
   }
  ]
 }
