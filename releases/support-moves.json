@@ -74827,6 +74827,16 @@
    "run": "53239908698",
    "evidence": "Actions run 53239908698 started (call st-3899-270102030720)",
    "session": "st-3899-270102030720"
+  },
+  {
+   "n": 5550,
+   "task": 3892,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not started: this task comes after fixes 1 and 2, and neither is in main. At origin/main (cc1742461) app/lib/BuildFiles.php and tools/batch-tests/build_files_outline.php do not exist, and SupportRun::sendBuildJob and release_job.py are unchanged. The packet lists both files under not_found. Tasks #3890 and #3891 were sent at the same moment as this one (st-3890-270102030503, st-3891-270102030505), so none of them has returned a result. A release of BuildFiles.php, SupportRun.php, ReleaseJob.php, release_job.py and the test cannot ship without those files. The PATCH-block change in ReleaseJob would also be untestable alongside them. Task #2254 must not be re-run until the release is live and byte-checked. Next: run #3890, then #3891, and only then re-run #3892, so the tasks go in order.",
+   "actions": [],
+   "session": "st-3892-270102030507"
   }
  ]
 }
