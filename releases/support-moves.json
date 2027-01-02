@@ -77933,6 +77933,16 @@
    "evidence": "Read the packet. Category Alert (raised by the site's own release-job check, 0184 \u00a71) and area config/releases (the releases component) fit: the Batch release job rel-st4031-270102042548 answered CANNOT because it wasn't given app/lib/GaugeTasks.php's full source (plus the GaugeTasks::edit, QueueTruth::fromPriority and TicketIntake::fromSession signatures), so it is a missing-input failure of the release tooling and harms no live page. Provisional priority 3 and tier 1 stay: no live harm, no money, no Tier 5 matter, and the fix is to resupply the named files and request the job again. The named file app/lib/GaugeTasks.php is in the packet (full source), so the retry can go ahead. No field changed.",
    "actions": [],
    "session": "st-4035-270102042708"
+  },
+  {
+   "n": 5802,
+   "task": 4034,
+   "ticket": 670,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and packet. Cause: release job rel-st4031-270102042548 (ticket #2401) answered CANNOT because its input lacked app/lib/GaugeTasks.php's full source; the live mirror copy (traverse-3way-sync/sync-app/lib/GaugeTasks.php) is 171,542 bytes, too large to send whole as a named file (the packet's copy is cut at ~30k chars), and the job also named signatures of GaugeTasks::edit, QueueTruth::fromPriority, TicketIntake::fromSession. Not a site fault; a job-input gap. Next: re-request the job with the fix-point excerpt (the session-way branch after TicketIntake::fromSession) plus those three signatures, or split the fix into a small helper file.",
+   "actions": [],
+   "session": "st-4034-270102042707"
   }
  ]
 }
