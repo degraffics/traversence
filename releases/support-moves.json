@@ -96745,6 +96745,16 @@
    "run": "53289040330",
    "evidence": "Actions run 53289040330 started (call st-4953-270102111005)",
    "session": "st-4953-270102111005"
+  },
+  {
+   "n": 7328,
+   "task": 607,
+   "ticket": 133,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran python3 tools/page-audit/playbook_check.py: it ends 'Go ; 48 tools to build' and prints exactly 48 'GAP (tool to build)' lines, so the request's count is right. The 48 are 11 playbook-step tools and 37 rule lines. The 11 steps: issue.d2, issue.r0, issue.r1, issue.r3, issue.v1, request.r3, correction.d2, correction.r1, billing.r2, alert.r1, alert.r3. The 37 rule lines: AOS-9A, D0066, D0164, D0184-7, and R0-R38 except R3, R7, R10, R14 and R17, which have no GAP line. Cause: playbook_check.py lists these as tools the playbooks name but the repo has none yet. Several are one tool reused across steps: issue.r1, issue.r3, correction.r1, billing.r2 and alert.r1 are the same data-correction action with backup and Undo; issue.d2 and correction.d2 are the same read-only diagnosis family; request.r3 and alert.r3 are the same integration-map tests. So planning can build about 6 distinct tools for the 11 step lines, and the 37 rule lines are separate checks. I did not run playbook-tests; this step only reads the data. Ticket fields confirmed: done_when unchanged; tier I and area config/control stand. Planning follows the Tier I ruling of 2027-01-02: one child ticket per GAP line, each naming its R5 basis, ordered by playbook steps unblocked.",
+   "actions": [],
+   "session": "st-607-270102110530"
   }
  ]
 }
