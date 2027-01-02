@@ -91440,6 +91440,16 @@
    "run": "53276200673",
    "evidence": "Actions run 53276200673 started (call st-4703-270102090645)",
    "session": "st-4703-270102090645"
+  },
+  {
+   "n": 6897,
+   "task": 4687,
+   "ticket": 727,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes, so no new test. Read the packet and both named files. tools/batch/release_job.py only builds the job dict (SYSTEM, job()) and sends nothing, so it did not cause the refusal. The refusal is the money floor working as designed: API balance 1.98 USD is at or under api_floor_usd 2.00 USD (decisions/0183 s4.3), so the AI and Batch send for build job rel-st4650-270102084636 waits. Lowering the floor would undo a money guard (R36), so it is not proposed. Scope: the balance must rise above 2.00 USD (a Tier 5 money matter, not decided here), then task 4650 on TRV-20261225-00049 is re-run from its ticket. The Done-when stays as set: balance above the floor and task 4650 re-run with its build job sent without the floor refusal. Proof at that point: the re-run's send log shows no floor refusal. I did not re-read the live balance.",
+   "actions": [],
+   "session": "st-4687-270102090227"
   }
  ]
 }
