@@ -88975,6 +88975,27 @@
    "evidence": "Read the packet (request, thread, rulings none, results 4542-4579) and tools/batch/release_job.py. Scope: no files change and no test applies. release_job.py only builds the job dict and has no balance logic. Cause is the API-balance guard: $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The floor and top-up are money-line matters (CFO/Tier 5), so this ticket does not change them. Plan: task #4579 (Operations & Reconciliation Manager) confirms a balance reading above the floor, then re-runs task #4540 of TRV-20261225-00038. Done-when stays as set: balance above floor, job sent, release through send.py. If the balance is still under the floor at #4579, it goes to the CFO lane's floor ticket, not a code fix.",
    "actions": [],
    "session": "st-4580-270102081555"
+  },
+  {
+   "n": 6692,
+   "task": 4578,
+   "ticket": 4,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread (187 lines) and the 33 rulings. No question is open: the clock re-queued this escalation only because Resolving passed 120 minutes. Rulings on tasks 422, 1687, 1758, 2069, 2345 and 4281 already decided it: the Done-when is met (delivered under #2271), and the server-side signed-in smoke check is out of scope (needs its own Tier 4 ticket and map; the signed-in read stays with live-read.yml support).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "No open question (repeat of the rulings on tasks 422, 1687, 1758, 2069, 2345, 4281). Nothing changes: the Done-when is met and the ticket is ready for verification.",
+     "cite": "decisions/0184 \u00a72; rulings on tasks 422 and 1687; R5"
+    },
+    {
+     "type": "move",
+     "event": "Verifying",
+     "reason": "Done-when met per the ruling on task 422; no question open"
+    }
+   ],
+   "session": "st-4578-270102081533"
   }
  ]
 }
