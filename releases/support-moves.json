@@ -100983,6 +100983,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO). git grep of decisions/ and handoffs/builder-playbook.md for 400-char/truncation/silent-cut rulings: none sets or approves a 400-character limit on a ticket's what/why; 0184 (the queue) sets fields but no length; R3 not engaged (a slice is replaced in place, no feature dropped); Rulings hold only agent text (no Jason's own) and none touches length; Tier I stands per 0184 \u00a72. Live code confirmed: tools/page-audit/queue.py move_of() cmd 'new' (line ~169) uses a.what[:400], a.why[:400]; same silent cuts at goal_words[:400] (~171) and the audit plan step (~536-541: what/why/goal_words[:400]); done_when[:2000], scope[:4000]. No queue-length-test exists. PLAN: (1) queue.py: add helper fit(field, text, limit) that returns text whole if len<=limit else raises SystemExit naming the field, its length and the limit (refuse with the reason; never cut). (2) Raise what/why limit to 2000 so a 2,000-char request is kept whole; use fit() in move_of 'new' (what, why, source 255, goal_words, asked_by) and in the audit plan step (~536-541; the derived 'Opened from Audit' why may be fitted too). (3) Check the site-side applier that reads these moves (SupportQueue / work-ticket intake) and any DB column for its own cut at 400; widen or refuse the same way, in place. (4) New test tools/queue-tests/queue_length_test.py (name: queue-length-test): a 2,000-char what and why via move_of are kept whole (==); a 2,001-char what is refused with a message naming the field; a 401-char value is no longer cut; PASS/FAIL lines. Run existing tools/queue-tests to confirm no regression. Files: tools/page-audit/queue.py (move_of, plan step), tools/queue-tests/queue_length_test.py, plus the applier if it cuts.",
    "actions": [],
    "session": "st-5158-270102124813"
+  },
+  {
+   "n": 7678,
+   "task": 5163,
+   "ticket": 774,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (request + thread, sourced from system record build-job-st5159). Cause: build job rel-st5159-270102124900 for TRV-20261225-00095 task #5159 was not sent: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. Code re-sent it once and it failed the same way. It is a funds-floor guard working as designed, not a defect in the job packet, tools/batch/release_job.py, ReleaseJob or the Batch lane (release_job.py only builds the job; the refusal is the balance floor). Fix: the API balance must rise above $2.00 (a money matter held at the money line/Tier 5 under 0183 \u00a74; no session tops up), then re-run task #5159 from its ticket. No code change needed. Related tickets (119 others) likely share this same cause: worth checking if they are all the balance floor.",
+   "actions": [],
+   "session": "st-5163-270102124905"
   }
  ]
 }
