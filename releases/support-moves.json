@@ -80144,6 +80144,16 @@
     }
    ],
    "session": "st-4096-270102050643"
+  },
+  {
+   "n": 5977,
+   "task": 4156,
+   "ticket": 680,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: rel-st4140-270102050329 answered CANNOT because its sources lacked app/lib/SupportRun.php and tools/page-audit/support_move.py; it is a missing-input alert, not a code fault. Read both on the mirror. SupportRun::doneWhenProblem(string $dw): string exists at site/app/lib/SupportRun.php:2139 (returns '' when fine, else the reason; DONE_WHEN_MAX 8000, VERIFY_ITEMS_MAX 20, VERIFY_ITEM_MAX 1000). SupportIntake::takeDoneWhen (site/app/lib/SupportIntake.php:241) still cuts to 2000 with mb_substr and never calls it. support_move.py:126 has SESSION_DONE_WHEN_MAX = 2000 and refuses above it at line 346 (tools/page-audit/support_move.py, not a site file). Packet cut SupportRun.php at 30000 of 372099 bytes, so the job was given a truncated file. Next: request the job again naming site/app/lib/SupportRun.php (lines 2100-2180), site/app/lib/SupportIntake.php and tools/page-audit/support_move.py, and ship support_move.py in the release.",
+   "actions": [],
+   "session": "st-4156-270102050646"
   }
  ]
 }
