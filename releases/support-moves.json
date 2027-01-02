@@ -79435,6 +79435,21 @@
     }
    ],
    "session": "st-4115-270102045309"
+  },
+  {
+   "n": 5921,
+   "task": 4116,
+   "ticket": 676,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st...5107 answered CANNOT because the defect (#2387) is already fixed on main. Checked: e3836ac2d is an ancestor of main; the done_when_whole.php file requires ../test-db.php (line 12) before reading MYSQL_TEST_DSN; tools/test-db.php reads only loopback config; python3 tools/workflow-tests/test_db_config_test.py: Ran 7 tests, OK. No site file is left to change and no source files were given, so no new release is needed. The ticket should close as already-resolved in Verify.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the Batch job for #2407 found nothing to build because #2387 is already fixed on main (e3836ac2d, in main; test_db_config_test.py 7/7 OK). No release needed; close as already-resolved in Verify."
+    }
+   ],
+   "session": "st-4116-270102045310"
   }
  ]
 }
