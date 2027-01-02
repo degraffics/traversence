@@ -99802,6 +99802,27 @@
     }
    ],
    "session": "st-5113-270102122512"
+  },
+  {
+   "n": 7580,
+   "task": 5064,
+   "ticket": 146,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. The only open item is the ADR check's 'open' flag. Its matches (0085 Google sign-in/places check, two FAQ entries on drafts) are keyword hits. None of them sets how the spell check transports text. The request is a privacy hardening (POST, not the URL) that fits CLAUDE.md R3's build-on-what's-there rule and R32's wrapped-transport rule, and 0144 (spell check, R25) is unchanged. Nothing new is decided, so this is a Tier I ticket decided here. No test named spell-post-test is in the repo yet, so the build must add it.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check answered: open with no conflict. Nothing in decisions/0085 or the two FAQ entries governs spell-check transport. Proceed as a Tier I fix: the spell request sends draft text by POST in the body, with no draft text in the URL. Build adds spell-post-test (asserts the spell request URL carries no draft text), and R16 FAQ wording is updated only if it mentions the behavior.",
+     "cite": "decisions/0144 (spell check, R25); CLAUDE.md R3, R20; ticket 146 ADR check, task 648"
+    },
+    {
+     "type": "move",
+     "event": "answered",
+     "reason": "Escalation answered within Tier I; task 649 (locate the cause) goes on."
+    }
+   ],
+   "session": "st-5064-270102122511"
   }
  ]
 }
