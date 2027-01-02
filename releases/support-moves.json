@@ -100459,6 +100459,23 @@
     }
    ],
    "session": "st-5109-270102123732"
+  },
+  {
+   "n": 7632,
+   "task": 5142,
+   "ticket": 773,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184 \u00a71. Category Alert is right: the site's own code raised it (build-job-st5137), and 0184 \u00a71 defines Alert as a system-raised notice. Area config/releases is right: the component that raised it is the releases section. Priority 3 (Due) stays: one ticket's build is waiting, nothing live is harmed. Tier 1 stays for now. The error is the designed guard, not a code bug in release_job.py: 'API balance is $1.98, at or under its floor of $2.00 (api_floor_usd; decisions/0183 \u00a74.3)'. Fixing it means adding API credit, which is spend. That belongs to the money line and the Tier 5 hold (R36), so it needs escalation if the next tasks confirm the balance. release_job.py builds the job packet only and shows no defect.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (tier confirmed in Diagnosing); escalate if the cause is the API balance, since spend is the money line"
+    }
+   ],
+   "session": "st-5142-270102123711"
   }
  ]
 }
