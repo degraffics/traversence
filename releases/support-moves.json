@@ -82186,6 +82186,24 @@
     }
    ],
    "session": "st-4257-270102054943"
+  },
+  {
+   "n": 6139,
+   "task": 4246,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the thread: tasks #4162 and #4186 both got CANNOT from the release job (SupportRun.php, 3736 lines, over the job's 150000-byte limit); the PM's rerun gave the same answer and escalated. The substance needs no Founder decision: Jason's ruling on #659 (move 5907) already sets it, and the design is in tasks #4133/#4134. Only a hand-started builder session can do it; the site has no task that starts one, so I made no new build task, since it would fail the same way. Nothing goes to Jason as a Decision Brief.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier V escalation answered without a Decision Brief: nothing new is decided. Jason's ruling on #659 (move 5907) already sets that a ticket with a recorded Founder ruling runs outside the 6 places. The only open matter is machinery: the build needs a builder session started by hand (the release job cannot carry app/lib/SupportRun.php). Routed to the session manager.",
+     "cite": "support move 5907 on #659; tasks #4133, #4134, #4162, #4186; 0184 \u00a78"
+    }
+   ],
+   "session": "st-4246-270102054735",
+   "to": "Session manager",
+   "question": "Start a builder session by hand on this ticket (a machinery fix, allowed by 0184 \u00a78, as the CEO did for #661 R1): edit app/lib/SupportRun.php from the live file (add isFounderRuled, call it in inPlace() beside isAlert(), exclude marked tickets in placesHeld/freed/nextInLine/lineSql, keep the AI-cap check), add the test (6 places held: marked starts, unmarked waits), and send the release. The release job cannot carry this file (150000-byte limit), so no further build task will work."
   }
  ]
 }
