@@ -71874,6 +71874,23 @@
    "run": "53233706807",
    "evidence": "Actions run 53233706807 started (call st-3817-270102020737)",
    "session": "st-3817-270102020737"
+  },
+  {
+   "n": 5311,
+   "task": 3763,
+   "ticket": 649,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request (Jason, Tier 5, moves 5129/5133: all non-Wi-Fi GO codes dynamic, the paid gate unlocks owner edits), the 46-line thread, 0094/0096/0098 note (PR #3187, R&Q Go), builder release go-codes-dynamic (PR #3188), and the gates. Category Request, area market/codes, Tier 4, priority 3 confirmed. The ticket's Done-when lacks two things the thread added: move 5133's address-change case (stated in the session manager's answer, not in the field) and the CTO's r2 blocker (a sold code's Repoint/Undo must be refused server-side, not only hidden in the drawer). I set the Done-when to include both. Next is a new builder round: the current builder (155k) can't continue, so a fresh builder starts from handoffs/649-go-codes-dynamic/README.md. I ran no tests here.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Every non-Wi-Fi short code is stored dynamic; staff can change any destination with Undo; an owner can change theirs only while the paid gate is open; without it the code keeps working, locked; a page code follows its record when the page address changes (trvgo.us/596fw5 still reaches listing 8807); a sold code refuses staff Repoint/Undo in the act handler, not only in the drawer (refunds stay on its order); migration safe twice with data_reason; 0094 note and FAQ reworded",
+     "cite": "move 5129, move 5133 (session manager answer 2027-01-02 01:01), CTO No-go r2 2027-01-02 01:59"
+    }
+   ],
+   "session": "st-3763-270102020224"
   }
  ]
 }
