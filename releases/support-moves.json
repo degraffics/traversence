@@ -81759,6 +81759,26 @@
    "evidence": "Checked: release-job CANNOT answer (research/ai-results/site-build-rel-st2793-270102053302/) and tools/batch/release_job.py (takes --files; job refuses when inputs are not enough). Sizes in the live mirror: SupportIntake.php 63,766 B, SupportQueue.php 287,016 B (~70k tokens, too big to hand over whole), support-intake-map.json 15,369 B (app/data and releases/ byte-equal). PLAN (fix = a code fix delivered by re-requesting the job in parts; no data fix or setting): Release A (map + intake): files support-intake-map.json (both copies, kept byte-equal by their test) and SupportIntake.php (conform/decide) to add the 'staff' intake source, its rules and provisional values. Release B (queue): only the SupportQueue.php functions that carry the one-time-key dedupe and the restricted-from-first-save rule (open() and its key/restricted handling), supplied as an excerpt with line ranges, not the 287 KB file; plus upload-targets.php if the staff source needs a target. Release C (console): support-console.php, website/api/support.php and the ticket-page console, with the staff source shown. Each request via tools/batch/release_job.py --ticket 684 with --files listing exactly those; request B and C after A is live so they start from its newest copy (R10). Tests: the intake-map validator test and the map byte-equality test (tools/support-tests), plus a new test that a staff-source ticket opens restricted on first save and a repeated one-time key returns the same ticket. Proof of done: each job answers with a build, not CANNOT (Done-when).",
    "actions": [],
    "session": "st-4237-270102054325"
+  },
+  {
+   "n": 6105,
+   "task": 4184,
+   "ticket": 68,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and tools/page-audit/rules_registry.py: line 19 TRIMMED=('releases/queue-moves.json',), line 57 compares os.path.normpath(src['file']) in TRIMMED, so an absolute path or ./ or ../ form is not equal and passes. Cause confirmed; the fix is small and in scope of the ticket (Tier I, decided here). No open question to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here: the rules check must refuse queue-moves.json as a rule source in every path form. Compare by the file resolved against the repo root (realpath, relative to root, or basename match for releases/queue-moves.json), not by the literal normpath string. Add a test with an absolute path that is refused, in tools/rules-tests/test_rules_registry.py. Locate-the-cause task 389 proceeds.",
+     "cite": "tools/page-audit/rules_registry.py:19,57; #2392; ticket Done-when"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: fix the TRIMMED comparison to resolve the path (absolute, ./, ../) before matching, and add the absolute-path test. Work goes on with task 389."
+    }
+   ],
+   "session": "st-4184-270102054355"
   }
  ]
 }
