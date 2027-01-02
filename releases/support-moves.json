@@ -94930,6 +94930,23 @@
     }
    ],
    "session": "st-4862-270102101940"
+  },
+  {
+   "n": 7183,
+   "task": 4861,
+   "ticket": 744,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert and area config/releases are right: the site's own code raised it about the release build lane. Cause in the request: the build job for task #4856 was not sent because the API balance was $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). This is a funding guard, not a code fault in release_job.py. Tier 1 and priority 3 confirmed: the guard worked as designed, nothing is live-harmful, and a top-up or the balance refreshing clears it, after which task #4856 is re-run. No duplicate; the 98 related tickets came from other intake families.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 Diagnose step 4: guard-rail hold on a build job, no live harm"
+    }
+   ],
+   "session": "st-4861-270102101830"
   }
  ]
 }
