@@ -81955,6 +81955,21 @@
     }
    ],
    "session": "st-4244-270102054444"
+  },
+  {
+   "n": 6121,
+   "task": 4254,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked app/data/support-paused.json: off:true, off_why records Jason's ruling (move 1398, 2026-12-31) lifting the pause, so the allow list (incl. 178/#2532) no longer governs and changing it would contradict the current ruling. Tasks 4230/4231 read the alert: #2532's work is already delivered (release #864, byte-checked, Verify Go at run 51842478821, as the job reports; the release record was not re-read here). The CANNOT was a no-op refusal from a truncated request (cut at 'SupportRun::ad'); no site defect shown. No files or tests change; the Done-when's first branch (confirmed delivered, closed with that evidence) applies.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: nothing needed. Release #864 for #2532 is live and byte-checked; the pause is off (move 1398), so support-paused.json stays as is. The Batch job lacked SupportRun source only because its request was cut off; no rebuild should be requested. Close as already delivered."
+    }
+   ],
+   "session": "st-4254-270102054652"
   }
  ]
 }
