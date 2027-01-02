@@ -93687,6 +93687,22 @@
    "evidence": "Read the request and thread. Cause: the build job rel-st4791-270102094815 for TRV-20261225-00060 task #4791 was refused by the send gate because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, default 2.0; decisions/0183 \u00a74.3; tools/batch-tests/e2e_chain_test.php:879 asserts the floor). The gate worked as designed. tools/batch/release_job.py only builds the job dict and has no balance logic, so no code defect was found in it. The retry failed for the same reason, because the balance did not change between the two sends. Resolving needs the API balance raised above $2.00, which is a money matter for the CFO or Tier 5, not a code change. After that, re-run task #4791 from its ticket. Not run: no test, since nothing in code was at fault.",
    "actions": [],
    "session": "st-4795-270102094817"
+  },
+  {
+   "n": 7082,
+   "task": 4792,
+   "ticket": 112,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread: task 4791 hit the same No-go twice (API balance 1.98 USD, under the 2.00 floor, Thresholds api_floor_usd, decisions/0183 s4.3); a third run would fail the same way. Machinery ticket TRV-20270102-00089 is already open. Chose Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 4791 failed twice on the API balance floor (1.98 USD vs 2.00, decisions/0183 s4.3). Running it again cannot succeed; machinery ticket TRV-20270102-00089 is open for it."
+    }
+   ],
+   "session": "st-4792-270102094815"
   }
  ]
 }
