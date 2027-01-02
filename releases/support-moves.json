@@ -85609,6 +85609,29 @@
    "run": "53264023129",
    "evidence": "Actions run 53264023129 started (call st-4413-270102070606)",
    "session": "st-4413-270102070606"
+  },
+  {
+   "n": 6412,
+   "task": 4414,
+   "ticket": 702,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: a code fix, not a re-request. Checked: ReleaseJob::cannot() and tools/batch/release_job.py (default max_tokens 16000) require every changed file back whole (FILE blocks, never a diff). SupportRun.php is 372,099 bytes / 3,736 lines, so no slice can be supplied and it cannot be returned whole; re-requesting #2432's job with the file would CANNOT again or overflow. Done-when's own route (supply the file) is therefore unreachable. Change: (1) new app/lib/SupportWatchdog.php holds the body of SupportRun::watchdog() (line 1589-1640: Escalated SELECT with LIMIT $limit then questionOpen, and the Answer-the-escalation task loop), moved verbatim, helpers still called through SupportQueue/SupportRun; (2) SupportRun::watchdog() stays as a one-line delegate so no caller changes (R3: extend in place, nothing dropped). (3) Then re-request the #2432 Batch job with only SupportWatchdog.php (small, fits whole). Done in a build session with Edit (no whole-file output needed). Tests: tools/support-tests/test_support_batch_lane.php and the existing watchdog/queue-order tests under tools/support-tests and tools/support-step5-tests run unchanged as PASS before and after (behaviour identical), plus tools/releases-tests/test_release_job_cannot.php. Not run here: plan only; no site change made.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "SupportRun::watchdog() lives in its own small file (app/lib/SupportWatchdog.php) behind a delegate, the existing watchdog and queue tests pass unchanged, and the Batch job for ticket #2432 is re-requested with that file and returns a build instead of CANNOT.",
+     "cite": "the plan of task 4414: the release-job door needs whole files and SupportRun.php (372 KB) cannot be supplied or returned"
+    },
+    {
+     "type": "task_add",
+     "task": "Build: move SupportRun::watchdog() into app/lib/SupportWatchdog.php behind a delegate, then re-request the Batch job for #2432 with the new file",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4414-270102070149"
   }
  ]
 }
