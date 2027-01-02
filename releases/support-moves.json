@@ -69037,6 +69037,16 @@
     }
    ],
    "session": "st-3719-270102002151"
+  },
+  {
+   "n": 5090,
+   "task": 3752,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Built and sent locally, but not delivered: git push of branch claude/st-3752-gauge-closed-queue was refused (403, github-actions[bot] denied on degraffics/traversence; R1: not routed around). Fix: GaugeTasks::supportClosed now requires SupportQueue.php (if not loaded) before SupportRun::onWork (site/app/lib/GaugeTasks.php). Test tools/support-step5-tests/gauge_closed_loads_queue.php: 4 of 4 PASS with only GaugeTasks loaded (SupportQueue/SupportRun not loaded before; SupportQueue loaded after; no error logged). send.py passed its checks and wrote releases/inbox/sm-gauge-closed-queue.zip (ticket 419); the e2e chain's 7 failures are the same on the live copy without this zip. Commit is local on that branch only, not in main. Needs: push access to degraffics/traversence (add_repo) so the branch can be merged; also fix B task #3751 was still Running when this started.",
+   "actions": [],
+   "session": "st-3752-270102001854"
   }
  ]
 }
