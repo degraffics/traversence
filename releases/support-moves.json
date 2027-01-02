@@ -95373,6 +95373,16 @@
    "run": "53285413491",
    "evidence": "Actions run 53285413491 started (call st-4905-270102103503)",
    "session": "st-4905-270102103503"
+  },
+  {
+   "n": 7220,
+   "task": 4886,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no files change and no tests are needed. The cause is not a code fault. Build job rel-st4850-270102101801 was refused at send because the API balance is $1.98, at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3). release_job.py only builds the job dict (job(), SYSTEM) and has no balance logic. Scope: task #4884 (CFO) raises the API credit above $2.00 under the money line and R36, then confirms the balance. Task #4885 (Operations & Reconciliation Manager) re-runs task #4850 on TRV-20261225-00068 so its job is sent. Done-when stays as set: the API balance is above its floor and task #4850 is re-run so its build job is sent. Proof at Verify: the balance reads above $2.00 and the re-sent job is accepted. Tier 1 and priority 3 are unchanged. Nothing was changed or run here.",
+   "actions": [],
+   "session": "st-4886-270102102936"
   }
  ]
 }
