@@ -75840,6 +75840,22 @@
    "run": "53242879187",
    "evidence": "Actions run 53242879187 started (call st-3939-270102033532)",
    "session": "st-3939-270102033532"
+  },
+  {
+   "n": 5638,
+   "task": 3930,
+   "ticket": 647,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #3926 re-requested the Batch release job with no source files named ('none named'), so it returned CANNOT again; re-running the same packet gives the same answer. Cause: the task carried no files list (Releases.php, Access.php, Permissions seed migration, AuditClock/ReleaseEnv). Cause found; fix is to task it with those files named.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Task #3926 named no files, so the release job had nothing to build from; it must be re-tasked with app/lib/Releases.php, Access.php, the Permissions seed migration and AuditClock/ReleaseEnv named."
+    }
+   ],
+   "session": "st-3930-270102033146"
   }
  ]
 }
