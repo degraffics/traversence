@@ -94014,6 +94014,16 @@
    "evidence": "Read the alert and the two named files. Cause: build job rel-st4812-270102095621 (ticket TRV-20261225-00061, task #4812) was not sent because the API balance was $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). The site holds AI and Batch sends until the balance is topped up, so the code's one re-send failed with the same refusal. tools/batch/release_job.py only builds the job dict (job(), SYSTEM prompt) and has no balance check, so the packet and ReleaseJob need no fix. The refusal is the floor guard working as designed. What resolves it: the API balance is raised above $2.00 (a money step, not code), then task #4812 is re-run from its ticket. The ticket's tier 1 and priority 3 were stored provisionally by Intake and are left for the Confirm category and area task (#4817). Nothing on the site was changed.",
    "actions": [],
    "session": "st-4815-270102095624"
+  },
+  {
+   "n": 7109,
+   "task": 4775,
+   "ticket": 122,
+   "event": "started",
+   "call": "st-4775-270102100132",
+   "run": "53281871713",
+   "evidence": "Actions run 53281871713 started (call st-4775-270102100132)",
+   "session": "st-4775-270102100132"
   }
  ]
 }
