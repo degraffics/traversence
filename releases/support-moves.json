@@ -94273,6 +94273,23 @@
     }
    ],
    "session": "st-4776-270102100315"
+  },
+  {
+   "n": 7129,
+   "task": 4821,
+   "ticket": 740,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read release_job.py (job() only builds the packet dict; no balance logic) and tasks 4815/4816: build job rel-st4812-270102095621 was refused because API balance $1.98 <= floor $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the floor guard works as designed, so no file or test changes; do not lower the floor (R36). Only step: the CFO lane adds API credit or records a new console balance above $2.00 (money step), then task #4812 on TRV-20261225-00061 is re-run from its ticket. No test named or run.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Raise the API balance above the $2.00 floor, then re-run task #4812",
+     "action": "Add API credit or record a new console balance above $2.00 (api_floor_usd, 0183 \u00a74.3; do not lower the floor); then re-run task #4812 on TRV-20261225-00061 from its ticket and confirm the build job sends.",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4821-270102100225"
   }
  ]
 }
