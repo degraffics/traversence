@@ -72774,6 +72774,16 @@
     }
    ],
    "session": "st-3834-270102021502"
+  },
+  {
+   "n": 5383,
+   "task": 3838,
+   "ticket": 24,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Read tools/page-audit/pw-install.sh, .github/actions/site-test-setup/action.yml (step 'Playwright and Chromium', line 98-103) and live-read.yml (job timeout-minutes 40 at line 72; the install is the composite action's step, line 108-114). Finding: a composite action's step cannot carry timeout-minutes, so the 'step timeout' must live in pw-install.sh itself as an overall deadline. SCOPE: (1) tools/page-audit/pw-install.sh: add PW_BUDGET (default 420 s) measured from SECONDS at start; helper 'left()' returns remaining seconds; if none left before a stage, print '::error::Playwright install out of time at <stage> (<n>s used of <budget>s)' and exit 1. (2) install-deps: run as 'timeout -s TERM -k 0 <min(240,left)> npx playwright install-deps chromium' \u2014 SIGTERM only, never -k/SIGKILL, so dpkg is never killed mid-run; on exit 124 say '::warning::install-deps timed out after Ns (apt slow on this runner)' and fall through to the browser-alone path (existing warning path); also cap the apt-lock wait loop to left(). (3) Chromium download: each try under 'timeout -s TERM <min(150,left)>', up to 3 tries while budget lasts; on final failure '::error::Chromium download timed out/failed after N tries (Ns used)'. (4) action.yml 'Playwright and Chromium' step: already turns a non-zero exit into TV_NO_CHROMIUM=1 + warning, so a slow runner leaves the job about 8 min in, never near the limit; no change except optionally pass PW_BUDGET. (5) live-read.yml: the job limit is already 40 min, so no change needed; budget 420 s keeps install well under it. TESTS: new tools/page-audit/test_pw_install_timeout.py: (a) 'bash -n tools/page-audit/pw-install.sh' passes; (b) simulated slow run: fake npm/npx/sudo/timeout-compatible stubs on PATH in a temp dir (npx sleeps 30), PW_BUDGET=5, PW_INSTALL_DEPS_MAX=2, PW_DL_MAX=2; asserts exit 1 in under 20 s and stdout has an '::error::' line naming the stage, and that the script never uses 'timeout -s KILL'/-k on install-deps (source grep); (c) fast-stub run exits 0 with 'Chromium: installed.'. Env knobs PW_BUDGET, PW_INSTALL_DEPS_MAX, PW_DL_MAX exist so the test runs in seconds. Done-when mapping: install-deps bounded (2), each download try bounded (3), install step has its own limit (1 \u2014 overall budget, since a composite step can't take timeout-minutes), named ::error:: (1,3), test (b). Tier I, routine, no UI, no FAQ change (CI tooling). R5: ticks live-read reliability (a live harm: cancelled live reads).",
+   "actions": [],
+   "session": "st-3838-270102021838"
   }
  ]
 }
