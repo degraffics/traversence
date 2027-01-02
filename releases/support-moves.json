@@ -76121,6 +76121,16 @@
    "evidence": "PLAN (checked support-ticket-console.php: thread row td at line 552 holds tv_support_links(...) text; line 374 wraps only <a>; mobile block line 414 sets table.g tr{display:grid;grid-template-columns:1fr}, so td min-width:auto lets a plain-text run widen the row; card clips it via details.blk overflow:hidden at line 410). SCOPE: one CSS change in app/admin/support-ticket-console.php, 390 block (line 414): change '.st table.g tr{...grid-template-columns:1fr...}' to minmax(0,1fr) and add '.st #st-thread table.g tr.hrow td{min-width:0;overflow-wrap:anywhere;word-break:break-word}'. No function, data or endpoint changes; 1280 Agent column keeps its overflow-wrap (line 386); FAQ unchanged (staff page). TESTS: (1) tools/support-words-tests/thread_words_shots.php line 29 area: add an 'Applied (code, support-live-read ...)' line with a 200-char unbroken https://github.com/.../actions/runs/... URL; (2) thread_words_shots.mjs: at 390 assert every '#st-thread tr.hrow td' has scrollWidth<=clientWidth and document scrollWidth<=390, then rerun thread_words.php and thread_words_shots.mjs as regression. INTEGRATION MAP: only the ticket page render touches it; SupportQueue/SupportRun untouched. Ship one release via send.py naming ticket 38, Tier I, Done-when unchanged.",
    "actions": [],
    "session": "st-3947-270102034007"
+  },
+  {
+   "n": 5660,
+   "task": 3883,
+   "ticket": 39,
+   "event": "started",
+   "call": "st-3883-270102034444",
+   "run": "53243809622",
+   "evidence": "Actions run 53243809622 started (call st-3883-270102034444)",
+   "session": "st-3883-270102034444"
   }
  ]
 }
