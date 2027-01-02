@@ -79750,6 +79750,16 @@
    "evidence": "PLAN (Plan steps 2-7), checked against traverse-3way-sync/sync-app/lib/SupportIntake.php:238-252 (takeDoneWhen: mb_substr(trim(done_when),0,2000)), SupportRun.php:2134-2147 (DONE_WHEN_MAX 8000, doneWhenProblem names the limit; 20 items, 1000/item) and tools/page-audit/support_move.py:124-126,346-348 (SESSION_DONE_WHEN_MAX=2000). SCOPE: only these two places; Work-queue cuts (GaugeTasks::edit, TaskCall, DecidingPm 2,000; TicketIntake 4,000) stay out (handoffs/2387-build.md Open). FILES: (1) sync-app/lib/SupportIntake.php takeDoneWhen: replace the mb_substr cut with trim only; if SupportRun::doneWhenProblem($dw) is non-empty, write nothing, add one thread line (kind action) with the problem text naming the limit, return; keep the same-value early return, the own-set_field never-overwritten rule, the 600-char preview and the catch path; require SupportRun if not loaded. takeDoneWhen's 4 callers (lines 183,193,203,225) need no change. (2) tools/page-audit/support_move.py: SESSION_DONE_WHEN_MAX = DONE_WHEN_MAX and fix the comment at 124-125; done_when_problem already refuses past 8000/20/1000 with the limit; the 346 check then can never fire first. Merge (2) only after (1) is live and byte-checked (2387 lesson: a reader that accepts more merges after the writer is live). (3) FAQ: check faq entries 0050/0080 wording on Done-when size (R16); update only if they state 2,000. INTEGRATION MAP: writer = support_move.py new -> moves file -> site intake -> SupportIntake::receive -> takeDoneWhen; readers = SupportRun verifyItems/doneWhenLines/doneWhenProblem (already 8000/20); ticket page (no maxlength since 2387). CLAIMS: checkout.py claim sync-app/lib/SupportIntake.php and the FAQ file if touched; one release, ticket TRV-20261224-00033 named in release.json; release zip holds real paths (R13), PHP 8.0 (R37). TESTS: add tools/support-step5-tests/donewhen_intake.php (php ... \"$SITE_APP\"): (a) a 3,500-char multi-item Done-when through SupportIntake::receive (session and work_queue sources) reads back whole from support_tickets.done_when; (b) 8,001 chars and 21 items are refused, nothing written, thread line names the limit; (c) a set_field-owned Done-when is not overwritten. Add to tools/support-tests (python) a case that support_move.py new with a 3,500-char Done-when records it whole and one with 8,001 is refused naming 8,000 (extend test_donewhen_whole.py). Re-run existing done_when_whole.php and test_donewhen_whole.py for no regression. Tier I, routine machinery fix; no Jason ruling needed.",
    "actions": [],
    "session": "st-4125-270102045756"
+  },
+  {
+   "n": 5946,
+   "task": 4138,
+   "ticket": 676,
+   "event": "started",
+   "call": "st-4138-270102050258",
+   "run": "53251669036",
+   "evidence": "Actions run 53251669036 started (call st-4138-270102050258)",
+   "session": "st-4138-270102050258"
   }
  ]
 }
