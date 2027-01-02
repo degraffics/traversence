@@ -74179,6 +74179,16 @@
     }
    ],
    "session": "st-3869-270102025323"
+  },
+  {
+   "n": 5498,
+   "task": 308,
+   "ticket": 30,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Item 2 NO-GO, read in live mirror app/lib/SupportRun.php. GO for two of the three places: (a) verifyItems' 20-item cap never drops silently: doneWhenProblem (line 2139) refuses a set_field, and doneWhenHeld/heldOver grey Verify and put a thread line and a system ticket saying 'Verify is held: N items, Verify reads up to 20 ... (nothing was cut)'; (b) thread line: doneWhenPreview (line 2179) says '\u2026 (N characters, M items in all: the whole Done-when is in Details, and this line's Undo keeps it)' on set_field and Undo lines; test_donewhen_whole.py covers it (Undo line check in done_when_whole.php; that PHP test needs a DB login I did not have, not counted). NO-GO for the third place, the packet: packetJson (line 2950) shortens old thread lines to mb_substr(body,0,160) when the packet passes PACKET_MAX (50,000) with no marker, and a thread line can hold a whole Done-when (e.g. 'Done-when taken from Work-queue ticket ...: <items>'), so items can be cut there silently; packetText (line 2959) likewise cuts the request to 6000 characters with no note. The ticket's own Done-when field (ticket.done_when) is carried whole (done_when_whole.php line 83-84 asserts it), but the packet's cut of Done-when text inside thread lines and the request says nothing on the ticket or in the packet. Fix needed: when packetJson or packetText cuts a thread line or the request, append a marker naming the full length and where the whole is (e.g. '\u2026 (cut from N characters; the whole line is in the ticket thread)') and add a test for it; then item 2 reads Go.",
+   "actions": [],
+   "session": "st-308-270102025304"
   }
  ]
 }
