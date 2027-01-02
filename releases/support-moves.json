@@ -94556,6 +94556,16 @@
    "evidence": "Plan (fix in place, nothing dropped; R3, R17, decisions/0080 \u00a72, #2590). Cause, measured by task #567: the list table is 1040px in a 1010px box beside the 240px rail at 1280. Not the status text: td.c-st already wraps. The fixed floors are in the CSS of tv_support_status_list, app/admin/support-console.php: thead th white-space:nowrap (with the filter control), td.c-n nowrap min-width:11.5rem, td.c-bd nowrap. Subject is squeezed to 130px. CHANGES, all in tv_support_status_list's style string: (1) '.sq-t thead th' lets the header wrap (white-space:normal) with a smaller padding, keeping sort and filter icons together. (2) '.sq-t td.c-n' drops min-width to the width of the 'TRV-YYYYMMDD-' line plus the toggle (about 9rem); the number already stacks on two lines in tv_support_status_row's .sq-no. (3) '.sq-t td.c-bd' wraps so the badge and priority word stack. (4) '.sq-t td.c-st' gets white-space:normal, min-width:7rem, overflow-wrap:anywhere, so 'Pending \u00b7 Requester reply (Jason)' shows in full. (5) '.sq-t td.c-a' gets overflow-wrap:anywhere so the longest assignee name cannot push it wider. Cell markup in tv_support_status_row is unchanged, and the mobile card rules under 768px are unchanged. TESTS: (a) extend tools/support-step5-tests/list_status.php to seed the longest status (Pending with Requester reply) and the longest Assigned ('Data & Ingestion Quality Specialist'). It asserts the CSS has no nowrap on c-st, c-n min-width is below 11.5rem, and c-bd wraps, so it runs without Chromium. (b) Extend list_status.mjs: load /admin/dashboard/support?sq_st=all with the 240px rail at 1280 and at 390, and assert document.documentElement.scrollWidth <= innerWidth and that the full status text is in the DOM. (c) Wire (a) into tools/support-step5-tests/support-list-wrap-test.php, the PHP half for release-send's runner. Run them with: php tools/support-step5-tests/list_status.php \"$SITE_APP\" and node tools/support-step5-tests/list_status.mjs \"$SITE_APP\". Files: app/admin/support-console.php and those three tests. FAQ: none, because the visitor's view does not change (R16). Claims: app/admin/support-console.php, the list_status tests and support-list-wrap-test.php, claimed via checkout.py by the builder. Integration: one release, Tier I, no Jason. The release names ticket TRV-20261225-00068. Not measured here: live's 1398px. The builder measures at 1280 with the longest content before and after, and stops if scrollWidth is still over.",
    "actions": [],
    "session": "st-4843-270102101154"
+  },
+  {
+   "n": 7152,
+   "task": 4849,
+   "ticket": 122,
+   "event": "started",
+   "call": "st-4849-270102101731",
+   "run": "53283561761",
+   "evidence": "Actions run 53283561761 started (call st-4849-270102101731)",
+   "session": "st-4849-270102101731"
   }
  ]
 }
