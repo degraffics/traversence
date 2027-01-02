@@ -72036,6 +72036,28 @@
    "run": "53233894290",
    "evidence": "Actions run 53233894290 started (call st-3821-270102020926)",
    "session": "st-3821-270102020926"
+  },
+  {
+   "n": 5324,
+   "task": 3813,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Cause now settled: sendBuildJob (site/app/lib/SupportRun.php:1760) caps the files it gives a Batch release job at 150000 bytes, and SupportRun.php is 371934 bytes, so the job can never be given the file it must return whole; #3783/#3784 (and #3544, #3677) answered CANNOT for this reason, and a rerun gets the same packet. The action 'build' always goes to the Batch lane (SupportRun.php:325); action 'task' goes to a session. #2798 itself is already on main (3385e26db). Decision: no build-lane task touches SupportRun.php; the guard is a session machinery fix (R0, 0184 s8).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision: tasks #3783 and #3784 stay withdrawn; a Batch build task can never change app/lib/SupportRun.php (372KB, over the 150KB job limit). Fix it as ONE session task (action task, Builder, expedited machinery fix): in the live app/lib/SupportRun.php make sendBuildJob send no build task that names no app/, website/ or trvgo/ file to the Batch lane (tools-only tasks take the pm-task commit path), with one case in tools/support-step5-tests/build_job_retry.php that fails on the old code; run build_job_retry.php, build_job_cannot.php and test_release_job_cannot.php; ship as a normal release via send.py. The wider change (take paths named in the build task text) is a later ticket, and big-file edits (over 150KB) must be session tasks, not build tasks. #2798 is closed by records. Not sent to Jason.",
+     "cite": "SupportRun.php:325, 1760-1777 (150000 byte cap); thread 01:58 No-gos; CLAUDE.md R0, R6"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix (session): in the live app/lib/SupportRun.php make sendBuildJob send no build task that names no app/, website/ or trvgo/ file to the Batch release-job lane (tools-only tasks take the pm-task commit path). Add one case to tools/support-step5-tests/build_job_retry.php that fails on the old code. Run build_job_retry.php, build_job_cannot.php and test_release_job_cannot.php, then send the release through send.py. Change only those lines; the file is over the Batch size limit, so edit it in place.",
+     "action": "task",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3813-270102020503"
   }
  ]
 }
