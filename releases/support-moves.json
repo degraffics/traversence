@@ -86983,6 +86983,16 @@
    "evidence": "Prior Ruling Check (Tier IV): CLEAR, no ruling forbids this. Checked: decisions/0058 (the ADR hit) is a loose match about profiles, says nothing on thread wording. decisions/0184 \u00a7'tasks and agents are site functions' only names task_withdraw as a typed action each 'applied or refused with a thread line'; it sets no display text, so plain words don't remove or replace anything it decides (R3: extend in place, no drop, no --drops). Code that reads stored lines matches only prefixes 'Applied (%): set_field|ruling|question' (SupportRun.php:2338,2496,2897,3058,3101; SupportIntake.php:244); nothing matches '): task_withdraw:', so the STORED line must stay whole and the fix must be display-only. PLAN: (1) site/app/lib/SupportRun.php threadWords() (line 1226): add a case for /^Applied \\((agent|code|page), (.+?)\\): task_withdraw: task #(\\d+) \\((.*)\\): (.*?)( \\(was: ([^)]*)\\))?(\\. The ticket then waits.*)?$/su, returning 'Task withdrawn: <reason>' (keeping the trailing waits-for sentence). Show the WHOLE task text from $names[id] (the tasks map the console already passes, support-ticket-console.php:536) cut only at a word boundary with an ellipsis (new helper SupportRun::wholeWords($s, $max)); fall back to the stored 160-char text cut back to its last space with an ellipsis if the task is not on the ticket. No number or code word shown. (2) support-ticket-console.php:543: the existing elseif (SupportRun::systemLine($l)) already routes system lines through threadWords; confirm a withdrawal by code/agent is a systemLine, and a page withdrawal (a person's own line) also gets the same wording via one added elseif for 'Applied (page,' withdraw lines, like the #2563 title case. (3) SupportRun.php:3358 (said for task_withdraw): leave the stored text, only optionally widen mb_substr 160 to a word-boundary cut with ellipsis for new lines. No migration, no data change. TESTS: extend tools/support-words-tests/thread_words.php with cases: withdrawal by agent/code/page shows 'Task withdrawn: <reason>' and never matches /task_withdraw/; a 300-char task is shown whole to the limit, cut at a space with '\u2026', never mid-word; the 'The ticket then waits for' tail kept; a task id not on the ticket falls back cleanly; stored line unchanged (regression: SupportRun::undoOf and the 'Applied (' prefix matchers still pass). Run php tools/support-words-tests/thread_words.php \"$SITE_APP\" and tools/support-tests. Screens: tools/support-words-tests/thread_words_shots.mjs at 1280 and 390 (no sideways scroll, R17). FAQ (R16): no visitor-facing change, staff console only, no entry needed. Tier I stays.",
    "actions": [],
    "session": "st-4483-270102072850"
+  },
+  {
+   "n": 6525,
+   "task": 4487,
+   "ticket": 84,
+   "event": "started",
+   "call": "st-4487-270102073332",
+   "run": "53266785201",
+   "evidence": "Actions run 53266785201 started (call st-4487-270102073332)",
+   "session": "st-4487-270102073332"
   }
  ]
 }
