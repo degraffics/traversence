@@ -73947,6 +73947,16 @@
    "evidence": "Item 2 NO-GO. Go for the three places it names: verifyItems' 20-item cap is never silent (SupportRun::doneWhenProblem/doneWhenHeld refuse or grey Verify with the limit and 'nothing was cut'; heldOver says so on the thread); the packet carries the Done-when whole (packetText); the thread preview (doneWhenPreview) states its character and item counts. tools/support-step5-tests/test_donewhen_whole.py: 10 PASS, 0 failed. But 'every place' is not met: SupportIntake::takeDoneWhen (site/app/lib/SupportIntake.php:241) still cuts an incoming Done-when at 2000 characters with no word on the ticket, and its thread line (line 248) cuts at 600 with no note (doneWhenPreview is not used). Release commit 720d7bd15 names this gap. Fix: use doneWhenProblem in takeDoneWhen (say the limit on the ticket, never cut) and doneWhenPreview on line 248.",
    "actions": [],
    "session": "st-308-270102024810"
+  },
+  {
+   "n": 5478,
+   "task": 3868,
+   "ticket": 498,
+   "event": "started",
+   "call": "st-3868-270102025307",
+   "run": "53238443689",
+   "evidence": "Actions run 53238443689 started (call st-3868-270102025307)",
+   "session": "st-3868-270102025307"
   }
  ]
 }
