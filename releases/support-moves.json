@@ -75948,6 +75948,16 @@
    "evidence": "Prior Ruling Check (CTO): git grep of decisions/0184 and the ticket's rulings finds no decision that sets or forbids wrapping thread text; the only rulings are the PM's Tier I one (Done-when stands, nothing to Jason). This is a CSS fix to an existing page (R3: extend in place, nothing dropped), Tier I, so no Jason OK is needed; the Tier IV executive (me) records no conflict. PLAN. File: app/admin/support-ticket-console.php (CSS string near lines 404-414, in the max-width:767px block): add '.st #st-thread table.g tr.hrow td{min-width:0;overflow-wrap:anywhere;word-break:break-word}' and make the mobile grid column minmax(0,1fr) so a plain-text run (an 'Applied (code, ...)' line whose GitHub run URL tv_support_links at line 124 doesn't link) can't widen the row. Keep the 1280 Agent column's existing overflow-wrap (line 386). Tests: extend tools/support-words-tests/thread_words.php with a thread line holding a 200-char unbroken URL, and thread_words_shots.mjs to load it at 390 and assert each #st-thread tr.hrow td scrollWidth <= clientWidth and document scrollWidth <= 390; rerun the existing thread_words tests as regression. Also add/refresh a FAQ entry only if visitor-facing words change (none expected: staff page). Ship as one release via send.py naming ticket 38.",
    "actions": [],
    "session": "st-3935-270102033341"
+  },
+  {
+   "n": 5647,
+   "task": 3946,
+   "ticket": 36,
+   "event": "started",
+   "call": "st-3946-270102033926",
+   "run": "53243272800",
+   "evidence": "Actions run 53243272800 started (call st-3946-270102033926)",
+   "session": "st-3946-270102033926"
   }
  ]
 }
