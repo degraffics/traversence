@@ -77150,6 +77150,16 @@
     }
    ],
    "session": "st-3997-270102041154"
+  },
+  {
+   "n": 5739,
+   "task": 3996,
+   "ticket": 666,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st3993-270102041046 (ticket #2398) answered CANNOT because the fix it was asked for is a Python tool change (tools/page-audit/package_gate.py: sync_log() line 88, stale_base() line 119), and release jobs write only PHP site files (app/lib, website) with a PHP CLI test. The fix is already in main (commit 9ec1804a1 is an ancestor of main; f45d96187 follows). python3 tools/support-step3-tests/stale_base_test.py: Ran 11 tests, OK. So the alert is a mis-routed job, not a missing fix: nothing is left to build. Nothing was supplied in the task's files for a PHP release. Next: close the ticket as already fixed in main (cite 9ec1804a1, f45d96187) and do not re-request the Batch release job.",
+   "actions": [],
+   "session": "st-3996-270102041153"
   }
  ]
 }
