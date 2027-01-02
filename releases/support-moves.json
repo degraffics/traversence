@@ -96166,6 +96166,22 @@
     }
    ],
    "session": "st-4927-270102104916"
+  },
+  {
+   "n": 7284,
+   "task": 4924,
+   "ticket": 128,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: task #4923 (Fix the cause) was refused twice (first run and its one retry) with the same No-go: API balance 1.98 USD, at or under the 2.00 USD floor (Thresholds api_floor_usd; decisions/0183 s4.3). Machinery ticket TRV-20270102-00102 is open. Running it again changes nothing until the balance is topped up, which is above this role, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4923 failed twice on the same No-go: the API balance (1.98 USD) is under its 2.00 USD floor (decisions/0183 s4.3). A retry cannot succeed until the balance is topped up, which is outside the Project Manager authority."
+    }
+   ],
+   "session": "st-4924-270102104912"
   }
  ]
 }
