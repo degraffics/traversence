@@ -83940,6 +83940,26 @@
    "run": "53260420156",
    "evidence": "Actions run 53260420156 started (call st-4338-270102063018)",
    "session": "st-4338-270102063018"
+  },
+  {
+   "n": 6278,
+   "task": 4311,
+   "ticket": 77,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json: ticket is Tier I (no Rulings, no open question from any role; it escalated only because the 1440-min Diagnosing time passed). It is a code bug in SupportRun::briefSent (answer from below the ticket's tier must not count as the Decision Brief sent), a config/control fix, no Founder ruling needed; R0/R20: only Tier V reaches Jason. Fix scope is the Done-when as written, together with move 21764's authority check.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided here and not sent to Jason: fix SupportRun::briefSent so it is true only for a Decision Brief sent at Tier V, with a test that raises a ticket to V, has a lower role answer and shows the brief still owed; build it together with 21764 authority check. Diagnosing continues (task 416 onward).",
+     "cite": "CLAUDE.md R0 and R20 (only Tier V reaches Jason); ticket Done-when"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: the Done-when stands as written, no Founder ruling is needed. The queued diagnosis task now runs."
+    }
+   ],
+   "session": "st-4311-270102062519"
   }
  ]
 }
