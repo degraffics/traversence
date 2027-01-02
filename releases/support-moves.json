@@ -89482,6 +89482,27 @@
    "run": "53272440381",
    "evidence": "Actions run 53272440381 started (call st-505-270102082946)",
    "session": "st-505-270102082946"
+  },
+  {
+   "n": 6733,
+   "task": 4601,
+   "ticket": 314,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and rulings #2815, #3401, #3732 (Tier I, PM): #1242 on TRV-20261225-00120 is the Issue playbook's stray example step (claude-docs/support-queue-playbooks.md:67; audit B13), no files named; release_job.py correctly answers CANNOT with no sources, so no fault in the build lane. Requested withdrawal of #1242 on TRV-20261225-00120 (its own ticket's task); it is never re-run as is. Done-when: withdrawn (or re-planned with real files), no re-run, so no further CANNOT build job.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1242,
+     "reason": "Stray playbook-example step (crawler assigns only Open hubs) with no real files; never re-run as is; re-plan from TRV-20261225-00120 own request if its work is still needed. Rulings #2815, #3401, #3732."
+    },
+    {
+     "type": "task_done",
+     "task_id": 4601,
+     "evidence": "#1242 withdrawn as stray; not re-run."
+    }
+   ],
+   "session": "st-4601-270102082548"
   }
  ]
 }
