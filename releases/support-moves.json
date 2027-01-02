@@ -90252,6 +90252,16 @@
    "run": "53274083620",
    "evidence": "Actions run 53274083620 started (call st-4626-270102084552)",
    "session": "st-4626-270102084552"
+  },
+  {
+   "n": 6797,
+   "task": 4640,
+   "ticket": 101,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, R23/R17/R16, no --drops). Checked: app/admin/support-ticket-console.php line 503 builds the only task Run (data-st=trun, a No-go task) inside td.ag; line 413 hides td.ag at 390 (tr.trow td.ag{display:none}), so no Run on the phone. Click handler line 696 posts act task_run -> website/api/support.php:157 -> SupportRun::rerun (SupportRun.php:646), which only refuses a task that is not No-go. Existing greying pattern: $off() line 348, $wOff for founder-brief tasks (FounderMail::TASK_OFF, line 507). SCOPE: each stopped (No-go, shown 'Stopped') task row gets Run at 390 in its row menu, for every task, not only a Founder brief; greyed with the reason where the user can't run it. FILES/FUNCTIONS: (1) app/admin/support-ticket-console.php task loop (lines 499-513): build $runWhy per task: '' when No-go and runnable; else the reason (founder-brief task and not Jason: FounderMail::TASK_OFF; ticket Resolved/Closed or queue paused if SupportRun::pause says so); render Run in the tdet row's button row (the phone menu, beside Withdraw task) for every No-go task via $off($why) when refused, plus keep the desktop td.ag Run, same data-st=trun so the handler at line 696 serves both; at 390 the row's toggle opens the menu (R17: 30px icon action, verb 'Run'). (2) app/admin/support-ticket-console.php CSS near line 413: show Run in the phone menu, no sideways scroll. (3) app/ui/faq/: add one FAQ file for 'Run a stopped task on the phone' (R16). (4) SupportRun::rerun unchanged (server still refuses non-No-go); if a reason helper is shared, add SupportRun::runWhy($pdo,$task) and use it in rerun too. TEST: new tools/support-step5-tests/task_run_phone.mjs + task_run_phone.php (pattern of page.mjs/page.php): seeds a ticket with a stopped ordinary task, a stopped Founder-brief task and a non-founder viewer, loads /admin/dashboard/support/<id> at 390 with Playwright, opens each stopped row's menu, asserts Run is present for each, clickable where allowed, aria-disabled/disabled with its reason where not, no horizontal scroll; run as node tools/support-step5-tests/task_run_phone.mjs \"$SITE_APP\" and PASS/FAIL lines cited; also rerun page.php and founder_page.php to show no regression. CLAIMS: claim support-ticket-console.php, SupportRun.php (if touched) and the new FAQ/test files via tools/page-audit/checkout.py before writing; one release via send.py, ticket TRV-20261225-00049. No conflicting ruling (task 4630); nothing goes to Jason.",
+   "actions": [],
+   "session": "st-4640-270102084046"
   }
  ]
 }
