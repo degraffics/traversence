@@ -72507,6 +72507,23 @@
     }
    ],
    "session": "st-217-270102021330"
+  },
+  {
+   "n": 5362,
+   "task": 213,
+   "ticket": 22,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/queue-dispatch-tests/silence.php $SITE_APP $SITE_ROOT: 41 passed, 8 failed (same 8 as the request). Cause: the TEST drifted from #200 r2; the live code is doing what later decisions set. (1) Fails 'its line names the session' and 'not with a release named', and the incident counts (R7/R6/per-session): QueueDispatch::sweep() (#434 'Working only with a live sign', site/app/lib/QueueDispatch.php ~L336, run on every record() via PmCommand::onEvent L138) now returns ANY claim with no sign for max(60, stall 720) min, at any stage and even with a release named, before silent() runs. Debug before silent(): session_A cleared, session_C (rel x.zip) cleared and advanced to 'implementation' (GaugeTasks L1023), silent() returned []. So the claim goes back via sweep's R6 incident 'claim held with no sign of work', not silent()'s line; C gets extra R6 incidents (R6 count 5, session_C 3 vs expected 2). (2) 'spend totals the hand-offs only': spend() returns n=2, usd=7.75 but peak_k=999 (MAX(context_k) over all kinds since #709 lets any record carry context); test expects 180. (3) 'queue.py: an incident': queue.py record 200 incident now refuses without --etype/--eby (Corrections item 9 #612), rc!=0. (4) 'live-read reads Pre-flight': live-read.yml options list is now '..., queue-review, preflight, verify, ...' so the test's literal ', preflight]' no longer matches; live-read.mjs line 61 still matches. Fix at the cause = update silence.php (tools-only, no live release): test silent() with sweep out of the way (set session_at/records so only silent's window applies, or call silent() on a fresh DB before any record() event, or assert on either return path), spend peak expectation to any-record peak or seed no 999 record, pass --etype/--eby (or assert the refusal) in the queue.py call, match ', preflight,' in the workflow. No live-code defect found.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Update tools/queue-dispatch-tests/silence.php for the 4 drifts found in #213 (sweep preempts silent(); spend peak counts any record; queue.py incident needs --etype/--eby; live-read.yml preflight list position), then run it on the live mirror: 0 failed",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-213-270102021233"
   }
  ]
 }
