@@ -1,0 +1,37 @@
+{
+ "id": "20270102T045715Z-77dede",
+ "session": "session_01CXLi5id3ivkmthddt9vJwT",
+ "at": "2027-01-02T04:57:15Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "new",
+  "--category",
+  "machinery",
+  "--area",
+  "dashboard/support",
+  "--key",
+  "sm-founder-asks-machinery",
+  "--subject",
+  "The support queue names 15 machinery tickets as waiting for Jason's answer",
+  "--request",
+  "Jason, 2027-01-02 ~09:55 local, screenshot of /admin/dashboard/support: '15 tickets wait for your answer' (Rolling migration 10 at a time; Release-send and the gate records read the support queue; A closed Work ticket did not wake the support tasks; pm-run, pm-task and run-failures still write run records to the Work queue; release-send skips a PR that names no ticket; 10 more). Counts: All open 500, Incoming 2, Diagnosing 88, Evaluating 12, Resolving 110, Escalated 270, Pending 18, Verifying 0, Resolved 1. His question: '? 15'. None of these is a Founder ruling (R20: only Tier 5 reaches Jason; R0: machinery is the agents' and code's). SupportQueue::waitingLines / standingFull name Jason when a ticket is Pending with pending_kind founder, or Escalated at tier >= 5 with no CEO answer task (roleShort(5)). Find for each of the 15 why it reads as his (tier set 5, or Pending founder), answer or re-tier each within its tier's authority, and fix the cause in code so a machinery ticket can't be put to him.",
+  "--done-when",
+  "The support list, read as the Founder at 1280 and 390, shows no machinery ticket under 'wait for your answer'; each of the 15 has its answer or re-tier recorded on its thread; a test shows a machinery ticket is never escalated to tier 5 or Pending on the Founder without an ADR-checked Decision Brief.",
+  "--why",
+  "Live harm: only Tier 5 reaches Jason (R20); his own page asks him 15 machinery questions.",
+  "--tier",
+  "3",
+  "--priority",
+  "2",
+  "--role",
+  "CEO",
+  "--session",
+  "session_01CXLi5id3ivkmthddt9vJwT",
+  "--asked-by",
+  "Jason"
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5id3ivkmthddt9vJwT"
+ },
+ "msg": "Support move: new ticket (session_01CXLi5id3ivkmthddt9vJwT)"
+}
