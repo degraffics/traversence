@@ -78362,6 +78362,16 @@
     }
    ],
    "session": "st-4054-270102043653"
+  },
+  {
+   "n": 5837,
+   "task": 4057,
+   "ticket": 46,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Plan steps 2-7): no code change; #2403 (commit 257788de8) already delivers the Done-when. SCOPE: .github/actions/site-test-setup/action.yml:92 runs tools/page-audit/test-db-start.sh (apt MariaDB, mariadb.org archive, ECR Public, mirror.gcr.io, Docker Hub; each twice with backoff; each failed source a ::warning::, total failure an ::error:: listing causes; sets TV_DB_SOURCE). TESTS: tools/release-tests/test-db-start-test.py simulates the refused pull; re-run here: PASS: 0 check(s) failed. INTEGRATION MAP: site-test-setup is used by Verify, support tasks and release-send; all get the fallback. No migrations, no UI, no FAQ or zip change; no claims needed (no files written). GAP, logged not built (R5): cause lives in job-log annotations, not written to the ticket thread. Done-when's 'records the cause' is met by the annotations naming each source. NEXT: confirm Done-when and close.",
+   "actions": [],
+   "session": "st-4057-270102043732"
   }
  ]
 }
