@@ -73967,6 +73967,22 @@
    "run": "53238472038",
    "evidence": "Actions run 53238472038 started (call st-3869-270102025323)",
    "session": "st-3869-270102025323"
+  },
+  {
+   "n": 5480,
+   "task": 3864,
+   "ticket": 655,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3857 No-go twice (st-3857-270102023757, st-3857-270102024253): tools/batch/batch.py key() needs BATCH_API_KEY, not set in the session. The retry already used failed the same way, so a third run cannot succeed; the key is a secret only the CEO/Tier 5 side can supply.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3857 failed twice for the same cause: BATCH_API_KEY is not set in the session, so the Batch job for ticket #2380 cannot be requested. Running it again will not change that; the key must be provided or the job routed another way."
+    }
+   ],
+   "session": "st-3864-270102024808"
   }
  ]
 }
