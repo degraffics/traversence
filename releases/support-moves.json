@@ -93228,6 +93228,23 @@
     }
    ],
    "session": "st-4746-270102093837"
+  },
+  {
+   "n": 7045,
+   "task": 4772,
+   "ticket": 735,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix set: nothing needed in code, data or settings. Checked the request and results of tasks 4760-4762: build job rel-st4757-270102093118 was refused, not broken: the API balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3; default checked at tools/batch-tests/e2e_chain_test.php:879). The re-send failed for the same reason, so the job packet, tools/batch/release_job.py and ReleaseJob are not at fault. No files or tests change. The guard works as designed and lifts itself on a console reading above the floor. Plan: (1) the CFO funds the API balance above $2.00 (R36, 0183 \u00a74.3; money is not a session move); (2) then re-run task #4757 from TRV-20261225-00059. Proof of done: the next send of that job is accepted and task #4757 completes.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above the 2.00 USD floor (api_floor_usd) and task #4757 of TRV-20261225-00059 has been re-run and its build job sent without the floor refusal.",
+     "cite": "decisions/0183 \u00a74.3; task 4760-4762 results"
+    }
+   ],
+   "session": "st-4772-270102093759"
   }
  ]
 }
