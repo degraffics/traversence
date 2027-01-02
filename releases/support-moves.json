@@ -89714,6 +89714,16 @@
    "run": "53272820590",
    "evidence": "Actions run 53272820590 started (call st-4622-270102083320)",
    "session": "st-4622-270102083320"
+  },
+  {
+   "n": 6752,
+   "task": 4609,
+   "ticket": 723,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket's own request (the alert's detail), not a code fault: build job rel-st4592-270102082820 for TRV-20261225-00046 task #4592 was not sent because 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait'. The automatic re-send failed for the same reason, so the job's packet, release_job.py and the Batch lane are not at fault; the guard rail worked as designed. The fix is a balance above the floor (a money matter under 0183 \u00a74.3 and R36, not for a session to decide), then re-run task #4592 from its ticket. Only the ticket packet was read; no tests were relevant to this step.",
+   "actions": [],
+   "session": "st-4609-270102082822"
   }
  ]
 }
