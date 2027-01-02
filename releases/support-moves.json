@@ -90348,6 +90348,22 @@
     }
    ],
    "session": "st-4643-270102084343"
+  },
+  {
+   "n": 6806,
+   "task": 4641,
+   "ticket": 102,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (CIO, Tier IV). Read the packet and decisions/0184. Task #511's cause (missing FAQ entry) is wrong: grep -r of the live mirror finds the entry 'I'm on the Traversence team. What does a ticket's check read before it says whether a live release did its job?' in site/app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-does-a-verify-call-read-befo.md (only the filename is truncated; the heading is exact). Its 60-char slug prefix i-m-on-the-traversence-team-what-does-a-ticket-s-check-read- equals the anchor the ADR check quoted, so the anchor is not dangling. The sibling entries for the other quoted anchors also exist (0740 ADR check, 3010 Done-when check, 0170 background check late). The request is a machine-trimmed 'Split from task #2438' fragment naming no defect, and what it asks is already set. Plan: no file or function changes, so no tests to add; close as already set citing the FAQ files above (R3, R16, R20). I could not run tools/faq-tests/faq_split_test.php: it fails with a TypeError in faq_load() (null file argument) on both $SITE_APP and $SITE_ROOT, so no PASS/FAIL line is cited.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, CIO Prior Ruling Check: already set. The FAQ entry answering what a ticket check reads before it says whether a live release did its job exists at site/app/ui/faq/030-the-directory-get-local/3030-*.md (heading exact; anchor matches its 60-char slug). Task #511 cause (missing entry) is corrected. Nothing to build; close as already set.",
+     "cite": "site/app/ui/faq/030-the-directory-get-local/3030-i-m-on-the-traversence-team-what-does-a-verify-call-read-befo.md; decisions/0184-the-support-queue.md"
+    }
+   ],
+   "session": "st-4641-270102084307"
   }
  ]
 }
