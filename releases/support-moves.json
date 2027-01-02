@@ -91479,6 +91479,16 @@
    "run": "53276291714",
    "evidence": "Actions run 53276291714 started (call st-4706-270102090734)",
    "session": "st-4706-270102090734"
+  },
+  {
+   "n": 6900,
+   "task": 4689,
+   "ticket": 106,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no prior decision forbids this. decisions/0183 (Build row) requires the chain test (e2e_chain_test.php) pre-stage; send.py:380-386 (#1136 r5) is the only rule naming PIPELINE and it lists 13 app/lib files, not Database.php. The Database.php header cites #2308 (2026-12-18 outage from its .env loader), so this is a live harm (R5). No removal, so R3's drops rule doesn't apply. The PM's Tier I ruling stands (no Jason-own ruling on file). PLAN: (1) tools/page-audit/send.py PIPELINE: add 'app/lib/Database.php'. (2) tools/page-audit/release_send.py:79 PIPELINE: add the same entry; the two lists must stay equal (gates_test.py, release_send_test). Side effect: release_send.py:252 treats a pipeline file as high-risk, so a Database.php release will now need tier4 recorded. donewhen.py:691 imports release_send's list, so it follows. (3) tools/workflow-tests/release_send_test.py: add a case where a zip carrying only app/lib/Database.php runs the chain test (pipeline_check not skipped) and is marked high-risk/needs tier4. Tests to run: python3 tools/workflow-tests/release_send_test.py; python3 tools/workflow-tests/gates_test.py; python3 tools/release-tests/release-send-refusal-test.py; php tools/batch-tests/e2e_chain_test.php \"$SITE_APP\".",
+   "actions": [],
+   "session": "st-4689-270102090328"
   }
  ]
 }
