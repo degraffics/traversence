@@ -72320,6 +72320,29 @@
    "run": "53234373556",
    "evidence": "Actions run 53234373556 started (call st-3829-270102021356)",
    "session": "st-3829-270102021356"
+  },
+  {
+   "n": 5348,
+   "task": 3818,
+   "ticket": 653,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, via a session release, not a Batch job). Cause (tasks 3804/3805): Batch job rel-st2786-270102015727 (ticket #2161) answered CANNOT because app/lib/TaskCall.php (310,232 bytes, ~77k tokens) and .github/workflows/pm-task.yml (33,739 bytes) did not reach it; the packet carried TaskCall.php cut at 30000 bytes. A whole-file replacement of TaskCall.php cannot fit a Batch job however the files are supplied, so requesting the same job again with both files named would CANNOT again. Fix: no data fix or setting. Hand #2161's change to a session as a machinery fix (0184 \u00a78, R6: big ticket split into releases that each fit), claiming app/lib/TaskCall.php and .github/workflows/pm-task.yml with checkout.py and editing only the functions named (KINDS, start split, viaBatch, parseBatchAnswer/applyBatchAnswer, call-lost handling, doneUnshown, passHeld, onVerifyUnread; and the verify job's evidence step in pm-task.yml), one release per piece. Files: app/lib/TaskCall.php, .github/workflows/pm-task.yml. Tests that prove it: php tools/pm-task/task-call-test.php \"$SITE_APP\", python3 tools/pm-task/test_unread_2067.py, python3 tools/pm-task/test_verifier_read_2067.py, python3 tools/pm-task/test_outcome.py, plus the zip check in send.py. Follow-up: the batch job builder should refuse (not request) a task whose named file exceeds the job size limit, so this does not recur. Tier 1, priority 3 unchanged; no live harm.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The change #2161 asked for (TaskCall.php and pm-task.yml) is built as session releases that each fit, with the files claimed, and lands live with its tests passing (task-call-test.php, test_unread_2067.py, test_verifier_read_2067.py, test_outcome.py); no Batch job is re-requested for the whole-file TaskCall.php replacement.",
+     "cite": "tasks 3804/3805 results: TaskCall.php is 310232 bytes, over a Batch job's size limit; R6 split; 0184 \u00a78"
+    },
+    {
+     "type": "task_add",
+     "task": "Build ticket #2161 change to TaskCall.php and pm-task.yml as a session release, split into pieces that each fit",
+     "action": "build",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3818-270102020756"
   }
  ]
 }
