@@ -86351,6 +86351,16 @@
     }
    ],
    "session": "st-4393-270102071315"
+  },
+  {
+   "n": 6472,
+   "task": 4458,
+   "ticket": 710,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), 3 earlier results, tools/batch/release_job.py and decisions/0184. Cause: build job rel-st4454-270102071351 was refused by the Batch lane's money guard, not by a defect in the job: 'API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. release_job.py only builds the job dict (id, ticket, model, max_tokens, system, prompt, files) and has no balance logic, so the code-resend failed identically. Nothing to fix in the packet or tools/batch/release_job.py. Resolution needs the API balance topped up above $2.00 (money line, Tier 5 / CFO); then task #4454 on TRV-20261225-00029 is re-run from its ticket. Priority 3 / tier 1 provisional mapping is left for the Project Manager's task #4459.",
+   "actions": [],
+   "session": "st-4458-270102071353"
   }
  ]
 }
