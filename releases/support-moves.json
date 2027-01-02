@@ -90970,6 +90970,21 @@
     }
    ],
    "session": "st-4662-270102085303"
+  },
+  {
+   "n": 6856,
+   "task": 4667,
+   "ticket": 728,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request: build job rel-st4663-270102085401 (ticket TRV-20261225-00050, task #4663) was not sent because the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so AI and Batch sends wait. Re-sent once by code, same refusal. It is the balance guard working as designed, not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane. Fix: the API balance must rise above $2.00 (a money/Tier 5 matter, never an agent's spend per R36), then re-run task #4663 from its ticket.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the API balance is $1.98, under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3), so the build job is held by design. No code fix needed; once the balance is above the floor, re-run task #4663 on TRV-20261225-00050."
+    }
+   ],
+   "session": "st-4667-270102085405"
   }
  ]
 }
