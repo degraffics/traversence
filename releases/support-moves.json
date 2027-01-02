@@ -79338,6 +79338,23 @@
    "run": "53251003468",
    "evidence": "Actions run 53251003468 started (call st-4123-270102045618)",
    "session": "st-4123-270102045618"
+  },
+  {
+   "n": 5914,
+   "task": 4107,
+   "ticket": 675,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read research/ai-results/site-build-rel-st4092-270102044947/rel-st4092-270102044947.md: Batch job answered CANNOT because the fix is in tools/page-audit/donewhen.py (chain_compare, run(over)) plus send.py pipeline_check and the Gate708 area of tools/page-audit/test_r12_sends.py, none of which were in the job's files; only app/lib/ReleaseWatch.php was, and it is unrelated. tools/ is not a site path a release scope may list. Cause: the job was under-supplied (wrong files named), not a code fault raised by this alert. I read chain_compare in donewhen.py (lines 569-650): it runs the e2e chain test with the zip's app/lib files over the live mirror, then on live alone, and compares. I did not find the original ticket's defect text in the repo, so the defect itself is not confirmed here. Next: a tooling release with donewhen.py, send.py pipeline_check and test_r12_sends.py, not ReleaseWatch.php.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request the Batch job with donewhen.py, send.py pipeline_check and test_r12_sends.py named as its files (tooling release), dropping ReleaseWatch.php",
+     "action": "diagnose",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4107-270102045147"
   }
  ]
 }
