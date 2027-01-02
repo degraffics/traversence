@@ -76943,6 +76943,16 @@
    "evidence": "Plan (Plan steps 2-7). Scope: tools/page-audit/package_gate.py only, functions sync_log() and stale_base(); no other file, no removals (no prior_ruling needed, per task 3959's Prior Ruling Check, Tier I). Change: sync_log() lists commits since the base, then asks separately via 'git log -1 --until=<base> --format=%ct' whether a shallow copy holds a commit at or before the base (complete only then, or when not shallow); stale_base() refuses only when a later sync changed a file the zip carries, or when reach cannot be shown. Already in main: commits 9ec1804a1 (#2398) and f45d96187, so the remaining build is nothing new. Integration map: the only caller is problems() in package_gate.py, called by send.py. Refusal codes via refusal_reasons (stale-base, base-not-provable) are unchanged. Done-when halves: (1) shallow copy reaching past the base lets a release go when later syncs changed none of its files; (2) non-reaching copy, and a later sync changing a carried file, are still refused. Claims: no file needs a checkout, since nothing further is written; a release would carry no files. Tests run just now: python3 tools/support-step3-tests/stale_base_test.py: Ran 11 tests, OK; python3 tools/support-step3-tests/test_package_gate.py: Ran 15 tests, OK. Next: Verifying checks the fix is in the live tool (the mirror), then Resolve.",
    "actions": [],
    "session": "st-3980-270102040531"
+  },
+  {
+   "n": 5722,
+   "task": 3912,
+   "ticket": 45,
+   "event": "started",
+   "call": "st-3912-270102041048",
+   "run": "53246433289",
+   "evidence": "Actions run 53246433289 started (call st-3912-270102041048)",
+   "session": "st-3912-270102041048"
   }
  ]
 }
