@@ -94221,6 +94221,22 @@
    "evidence": "Read the request, thread and tools/batch/release_job.py. Cause: build job rel-st4822-270102100253 was refused by the send guard, not by a code fault: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new' balance. The code re-sent it once and hit the same floor, so the failure repeats until the Batch API credit is topped up. release_job.py only builds the job dict (id, ticket, model, max_tokens, system, prompt, files); it has no balance logic, so the packet and job builder are not at fault. Nothing to fix in code; the fix is credit/funding, which is a money-line matter (R36, 0183 \u00a74.3; spending is Tier 5), so task #4822 should wait for the balance to clear the floor and then be re-run from TRV-20261225-00066. Category Alert / area config/releases fits; priority 3 and tier 1 provisional, left for task #4827.",
    "actions": [],
    "session": "st-4825-270102100255"
+  },
+  {
+   "n": 7126,
+   "task": 4823,
+   "ticket": 118,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4822 failed twice with the same No-go: API balance 1.98 USD is at or under the 2.00 floor (api_floor_usd, decisions/0183 s4.3). A third run cannot pass until the balance is topped up. Machinery ticket TRV-20270102-00093 is already open.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job not sent twice: API balance 1.98 USD is under the 2.00 floor (decisions/0183 s4.3); a rerun cannot pass until it is topped up."
+    }
+   ],
+   "session": "st-4823-270102100253"
   }
  ]
 }
