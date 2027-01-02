@@ -1,0 +1,28 @@
+{
+ "id": "20270102T015900Z-325eb9",
+ "session": "session_01CXLi5ghEgvjqCnm7wPpJxK",
+ "at": "2027-01-02T01:59:00Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "e58c0e3fcd8e2dd7b5797cd0b4cb398cffcc2134da506f78cb10354b5f33a652",
+  "--role",
+  "Privacy & 0066 Guard",
+  "--session",
+  "session_01CXLi5ghEgvjqCnm7wPpJxK",
+  "--note",
+  "Diffed zip (PR #3188 de90dc1e, sha verified) vs live mirror. 0066/R33: a page code now resolves at scan time to the same record's canonical page (recordPath from payload rec/id, derived by the migration from the code's own target, same id); trvgo.us only redirects, no title, pin or coordinates shown, and landmark.php/recreation.php read through Landmarks::get/visible/story (held names story only) while listing/view.php keeps PUBLIC_STATUSES and is_suppressed and ListingSafety; so a hidden, private or removed record gets nothing a code did not already open, no new leak. Privacy: QrIssue get/fix stay owner-scoped (owned, gateOpen per own uid/listing), Repoint history in payload (staff uid) shown only in the staff drawer, no owner or buyer data on public paths. Nothing deleted: migration is UPDATE only, with data_reason, safe twice (SUBSTRING offsets 22/24/26 correct). Wi-Fi stays static (DIRECT)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5ghEgvjqCnm7wPpJxK"
+ },
+ "msg": "Support move: decision record (session_01CXLi5ghEgvjqCnm7wPpJxK)"
+}
