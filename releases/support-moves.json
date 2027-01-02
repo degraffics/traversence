@@ -94766,6 +94766,16 @@
    "at": "2027-01-02T10:20:48Z",
    "work": 120,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 7170,
+   "task": 4849,
+   "ticket": 122,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (checked website/faq.php on the mirror: faq_load() line 46 appends mb_strtolower(strip_tags($html)) where $html is already entity-escaped by faq_inline; line 123 data-text=tv_e($it['text']) escapes again; JS line 145 reads d.dataset.text). SCOPE: one file, website/faq.php, function faq_load(); no JS, data, migration or other-page change; nothing dropped (R3). CHANGE: line 46 becomes $text .= ' ' . mb_strtolower(html_entity_decode(strip_tags($html), ENT_QUOTES|ENT_HTML5, 'UTF-8')); the question part (line 64) is already raw, so tv_e encodes once. DONE-WHEN (unchanged): /faq.php search attributes hold each apostrophe encoded once; a search for an apostrophe entry finds it; a page test checks both. TEST: new tools/faq-tests/faq_search_attr_test.php \"$SITE_APP\" beside faq_split_test.php: (a) sample markdown with apostrophe, ampersand, quote through faq_load + render: assert no '&amp;#039;', '&amp;amp;', '&amp;quot;' in any data-text and the decoded attribute holds the literal apostrophe; (b) a lowercase search like \"don't\" matches that entry's decoded data-text (same indexOf test as the page JS); (c) on live faq content assert zero '&amp;#039;' (was 3011). Also run tools/faq-tests/faq_split_test.php for no regression. INTEGRATION MAP: faq.php -> app/ui/faq/*.md content (read only) -> page JS filter (unchanged); sync via send.py to sync-storage/faq.php. R16: no visible wording changes, so no FAQ entry needed. R37: PHP 8.0 safe (html_entity_decode, ENT_HTML5 exist). CLAIMS: claim website/faq.php with tools/page-audit/checkout.py before editing, start from newest live copy; release names ticket TRV-20261225-00070; Tier I, R5 ties it to a live harm (FAQ search failing on apostrophes); no design gate (no visible change).",
+   "actions": [],
+   "session": "st-4849-270102101731"
   }
  ]
 }
