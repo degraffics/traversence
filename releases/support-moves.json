@@ -91334,6 +91334,22 @@
    "run": "53276090407",
    "evidence": "Actions run 53276090407 started (call st-4696-270102090541)",
    "session": "st-4696-270102090541"
+  },
+  {
+   "n": 6887,
+   "task": 4686,
+   "ticket": 105,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no site change; R5: no checklist item or live harm named, so logged not built). Scope: the request is already set (decisions/0184; faq entries 513 and 535; per-file entry app/ui/faq/030-the-directory-get-local/2940-...). Checked live code $SITE_APP/lib/AdrCheck.php: faq() already reads the per-file entries via app/ui/faq-source.php, and the 60-char id slug (line 214) is faq.php's anchor format, which must stay. So the cause is only that the Diagnostic's citation lines show truncated anchors, not wrong matching; the earlier 'search app/ui/faq too' fix direction is already true in code. Done-when: the ticket is closed as already set with those sources, nothing built. If ever built: file app/lib/AdrCheck.php (run(), line ~62-64, show full question text beside the truncated anchor), proved by tools/adr-check-tests/check.php (needs <live sync-app> <build root>; not run: no build). Integration map: AdrCheck feeds ControlDiagnose's ADR/duplicate lines; no other area touched. Claims: none, no file to write.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan: already set, nothing built. The ADR check already reads per-file FAQ entries (AdrCheck::faq via faq-source.php); the 60-char slug is faq.php anchor format and stays. Any citation-display tweak to AdrCheck::run is unticked by R5 and logged, not built. Tier I.",
+     "cite": "decisions/0184-the-support-queue.md; app/lib/AdrCheck.php:62-64,208,214; CLAUDE.md R5"
+    }
+   ],
+   "session": "st-4686-270102090104"
   }
  ]
 }
