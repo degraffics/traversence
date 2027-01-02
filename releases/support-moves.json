@@ -79375,6 +79375,21 @@
    "run": "53251071954",
    "evidence": "Actions run 53251071954 started (call st-4124-270102045704)",
    "session": "st-4124-270102045704"
+  },
+  {
+   "n": 5917,
+   "task": 4113,
+   "ticket": 51,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: no ruling blocks this. Checked the thread rulings (PM st-4024: Tier I, carry #2387's 8,000/20 limits into takeDoneWhen and SESSION_DONE_WHEN_MAX; these are agent rulings, not Jason's own, and none conflicts), handoffs/2387-build.md 'Open' (names both as this ticket's own release), decisions/0184 (no decision sets a 2,000 Done-when cut; the cut is a leftover, and the fix extends it in place, so R3's no-drop check is not touched). PLAN. (1) sync-app/lib/SupportIntake.php takeDoneWhen (~l.241): replace mb_substr(trim(...),0,2000) with trim only. If SupportRun::doneWhenProblem($dw) is non-empty, do not cut and do not write: add one thread line (kind action) naming the limit with the problem text, and return. This keeps the exception path unchanged. Keep the 'set by cited set_field is never written over' rule and the same-value early return. Thread line's preview may stay at 600 characters. Require SupportRun.php if not loaded. (2) tools/page-audit/support_move.py: set SESSION_DONE_WHEN_MAX = DONE_WHEN_MAX (l.126) and update the comment at l.124-125; the l.346 check then never fires before done_when_problem, which already refuses past 8,000/20/1,000 naming the limit. Merge this only after (1) is live and byte-checked (2387 lesson: a reader that accepts more merges after the writer is live). (3) Tests: add tools/support-step5-tests/donewhen_intake.php (run php ... \"$SITE_APP\"): a 3,500-character, multi-item Done-when through SupportIntake::receive and takeDoneWhen reads back whole from support_tickets.done_when; 8,000 chars/20 items read back whole; 8,001 chars and 21 items are refused with the limit named and the stored value unchanged; re-run tools/support-step5-tests/task_contract.php (PASS lines) and tools/test_donewhen_whole.py. Add a python test for support_move.py new: 3,500 characters passes the door's checks and 8,001 is refused naming 8,000. (4) Release: one zip (SupportIntake.php only, via send.py, zip check, claim first, start from the live copy), the FAQ entry only if the page wording changes (it does not); then the tools PR. Out of scope: GaugeTasks::edit, TaskCall, DecidingPm (2,000) and TicketIntake (4,000), already named for the PM to ticket.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Prior Ruling Check: go. Plan: SupportIntake::takeDoneWhen keeps the Done-when whole and refuses via SupportRun::doneWhenProblem naming the limit; support_move.py SESSION_DONE_WHEN_MAX becomes DONE_WHEN_MAX after the site release is live; a test sends 3,500 characters through both and reads it back whole."
+    }
+   ],
+   "session": "st-4113-270102045232"
   }
  ]
 }
