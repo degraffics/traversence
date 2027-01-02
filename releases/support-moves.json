@@ -80261,6 +80261,16 @@
    "evidence": "Cause: release job rel-st4140-270102050329 answered CANNOT because its sources lacked app/lib/SupportRun.php and tools/page-audit/support_move.py, not because of a code fault. Both exist on the live mirror. Read: SupportRun::doneWhenProblem(string $dw): string (public static, app/lib/SupportRun.php:2139) returns '' when fine, else a reason; DONE_WHEN_MAX=8000, VERIFY_ITEMS_MAX=20, VERIFY_ITEM_MAX=1000. support_move.py:123 has DONE_WHEN_MAX etc. and SESSION_DONE_WHEN_MAX=2000 (line 126, used at 346). SupportIntake::takeDoneWhen(PDO,int,array,string,string=''): void is at app/lib/SupportIntake.php:238. Next: re-request the job naming in its files app/lib/SupportRun.php, app/lib/SupportIntake.php and tools/page-audit/support_move.py.",
    "actions": [],
    "session": "st-4157-270102050647"
+  },
+  {
+   "n": 5988,
+   "task": 4153,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not done: the 15 waiting tickets' tier, status, pending_kind and threads are not in this job. The packet has only ticket 677's own thread and results; there is no live database (tv/lv_main is a test DB with no support_tickets rows for them), and tasks 4127 and 4128 hit the same limit. So I can't list which are tier 5 with no answer task and which are Pending founder, and I won't re-tier or answer any of them unread (R20: only a Founder ruling, Tier 5, reaches Jason; the tier is set by what the thread proves). What is confirmed from 4127/4128 (SupportQueue::standingFull, answerHolder, roleShort): a ticket reads as Jason's only when Pending with pending_kind founder, or Escalated at tier>=5 with no answer task; the display is right and the data is wrong. Needed next: a run with read access to the live support_tickets rows (the same as SupportQueue::waitingLines) to give the per-ticket split, then re-tier or answer each within its tier. Task 4154 (code guard) can go ahead, since it doesn't depend on the per-ticket split.",
+   "actions": [],
+   "session": "st-4153-270102051127"
   }
  ]
 }
