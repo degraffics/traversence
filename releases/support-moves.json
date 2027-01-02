@@ -77863,6 +77863,16 @@
    "evidence": "Cause: ECR Public's pull-data limit ('Data limit exceeded') refused the single registry site-test-setup used on every job (runs 51684491460, 51685975668). Already fixed by #2403 (commit 257788de8): .github/actions/site-test-setup/action.yml:92 runs tools/page-audit/test-db-start.sh, which tries apt MariaDB, mariadb.org archive (sha256-checked), ECR Public, mirror.gcr.io, Docker Hub, each twice with backoff; each failed source is a ::warning:: naming the cause, and a total failure emits ::error:: listing all causes. Re-ran python3 tools/release-tests/test-db-start-test.py here: the blocked-registry simulation passes (DB up via mariadb.org, tv user works, schema load, 3 dependent tests pass), PASS: 0 check(s) failed. Remaining gap to note: the cause is recorded in the job log annotations, not written onto the ticket thread by this script; no data cause beyond that.",
    "actions": [],
    "session": "st-322-270102042618"
+  },
+  {
+   "n": 5795,
+   "task": 4003,
+   "ticket": 50,
+   "event": "started",
+   "call": "st-4003-270102043030",
+   "run": "53248453225",
+   "evidence": "Actions run 53248453225 started (call st-4003-270102043030)",
+   "session": "st-4003-270102043030"
   }
  ]
 }
