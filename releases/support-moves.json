@@ -93886,6 +93886,21 @@
    "run": "53281467386",
    "evidence": "Actions run 53281467386 started (call st-4818-270102095744)",
    "session": "st-4818-270102095744"
+  },
+  {
+   "n": 7099,
+   "task": 4807,
+   "ticket": 737,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix, no data fix, no setting change. Read tasks #4794/#4795, tools/batch/release_job.py (job() only builds the job dict; no balance or send logic) and decisions/0184. Job rel-st4791-270102094815 was refused by the send gate: API balance $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The retry failed for the same reason. The floor guard works as designed; tools/batch-tests/e2e_chain_test.php:879 already asserts it. Files changed: none. Tests: none needed. What resolves it: the API balance raised above $2.00 (money line, CFO/Tier 5), then task #4791 on TRV-20261225-00060 re-run from its ticket.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Nothing to change in code, data or settings. The build job was refused at the API balance floor ($1.98 vs $2.00, api_floor_usd, 0183 s4.3). The API balance needs raising above $2.00 by the CFO/Tier 5 money line; then task #4791 on TRV-20261225-00060 is re-run from its ticket."
+    }
+   ],
+   "session": "st-4807-270102095356"
   }
  ]
 }
