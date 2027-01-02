@@ -95475,6 +95475,16 @@
    "evidence": "Read the request and thread. Cause: build job rel-st4887-270102103104 (ticket TRV-20261225-00072, task #4887) was refused by ApiBalance, not by a bug in the job packet, tools/batch/release_job.py or ReleaseJob. The balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). ApiBalance.php:115 then pauses the site's AI and Batch sends until a new console reading above the floor is entered. Source: traverse-3way-sync/sync-app/lib/ApiBalance.php (FLOOR, line 115) and Thresholds.php:156. The floor is working as designed, and the automatic re-send failed for the same reason. Fix: the CFO lane enters a new API balance reading (Thresholds & gates \u2192 API balance) or tops up the credit. Money is a Tier 5/CFO call, so no code change is needed. After that, re-run task #4887 from its ticket. I did not run a test.",
    "actions": [],
    "session": "st-4890-270102103107"
+  },
+  {
+   "n": 7227,
+   "task": 4897,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-4897-270102103616",
+   "run": "53285544233",
+   "evidence": "Actions run 53285544233 started (call st-4897-270102103616)",
+   "session": "st-4897-270102103616"
   }
  ]
 }
