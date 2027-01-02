@@ -81680,6 +81680,23 @@
    "run": "53255895630",
    "evidence": "Actions run 53255895630 started (call st-4250-270102054511)",
    "session": "st-4250-270102054511"
+  },
+  {
+   "n": 6099,
+   "task": 4232,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and app/data/support-paused.json. Category Alert (a failure the site found in itself, 0184 \u00a71) and area config/releases (the releases component raised it) are confirmed. Priority 3 and tier 1 are confirmed as stored. It is a Batch release job's CANNOT answer for #2532: that request is already live (release #864), and the pause was lifted on 2026-12-31 (move 1398, recorded in the file's off_why), so nothing is blocked by policy. The job only lacked SupportRun's source. Diagnosis continues with the Read task.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch job for #2532 is either confirmed already delivered (release #864 live and byte-checked) and closed with that evidence, or re-requested with SupportRun named in its files and built.",
+     "cite": "ticket request; app/data/support-paused.json off_why (move 1398)"
+    }
+   ],
+   "session": "st-4232-270102054010"
   }
  ]
 }
