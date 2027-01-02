@@ -98807,6 +98807,34 @@
    "evidence": "Cause is the test, not the data or live code. Empty lv_main (0 tables); the test drops/creates its own tables. Current tools/support-step5-tests/next_step.php against $SITE_APP: 26 checks, 0 failed. Test as it stood before commit 5edb8ae694 (#644, 'places are now tickets'): 26 checks, 2 failed: '(b) Unread: the tasks are sent to the reader's session at once' and '(b) one reader's Go of two: ticket waits for the other'. Live's SupportRun::placesHeld exists, so a ticket holding its place runs one paid task at a time (#407 move 4747 s2.5). The old test expected both readers' tasks sent at once. #644 updated the test ($one = method_exists placesHeld), so both checks now pass. The ticket's Done-when (next_step-test passes on an empty database) is met once that commit is in main/live mirror; verify by rerunning the test.",
    "actions": [],
    "session": "st-631-270102120116"
+  },
+  {
+   "n": 7497,
+   "event": "new",
+   "key": "sm-work-765",
+   "subject": "Work #765: its run records (pm-run, pm-task, run-failures)",
+   "request": "The run records of Work-queue ticket #765, written by the pm-run, pm-task and run-failures workflows. Since decisions/0184 (2026-12-18) the support queue is the only lane, so they land on this thread (support move 494); the Work ticket's earlier records stay in releases/queue-moves.json.",
+   "category": "machinery",
+   "area": "config/control",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Session #2061 (system \u00b7 failed runs) opens a support ticket: Work #765: its run records (pm-run, pm-task, run-failures)",
+   "work": 765
+  },
+  {
+   "n": 7498,
+   "event": "record",
+   "kind": "result",
+   "note": "Workflow run failed (#2061 r2e): support-task #765 task 5069 st-5069-270102120528 run 53294889376 (attempt 1) ended failure: \"support-task #765 task 5069 st-5069-270102120528\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53294889376",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Workflow run failed (#2061 r2e): support-task #765 task 5069 st-5069-270102120528 run 53294889376 (attempt 1) ended failure: \"support-task #765 task 5069 st-5069-270102120528\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53294889376",
+   "key": "sm-work-765",
+   "at": "2027-01-02T12:07:58Z",
+   "work": 765,
+   "as": "system \u00b7 failed runs (#2061)"
   }
  ]
 }
