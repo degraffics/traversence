@@ -87575,6 +87575,16 @@
    "evidence": "Ran php tools/batch-tests/e2e_chain_test.php $SITE_APP: 34/36 steps pass, 7 checks fail, as ticketed. Two causes, both in what the test reads, not in the chain's logic. (1) [critical now] 1 check (tools/batch-tests/e2e_chain_test.php:822-823) requires .github/workflows/pm-task.yml to contain the string 'crit or not ids'. Commit 7afd3f10fd (#2035 r1, proving set retired, #2357) removed that gate from pm-task.yml, so the check asserts a gate that was retired on purpose; the call itself does carry critical. (2) [flow r3] 6 checks (lines 867-923: a, less-spend, promo-expired, earmarks, once, cost-past-norm) read ApiBalance::report after running app/migrations/2026-12-12_api_balance_reading_1126.sql (test line ~860). The live copy ($SITE_APP = site/app, and traverse-3way-sync/sync-app) has no app/migrations folder, so runSql returns false, no reading is recorded and report gives known:false, balance null; the guard-rail checks built on that balance then fail too. The migration exists only at handoffs/1126-flow-r3/build/app/migrations/. Also seen, not a failure: 'team lane #N: Column not found name' notices from the test DB. Fix for the next step: drop or rewrite the pm-task.yml string check to the current gate, and have the flow r3 test seed its reading from the handoffs copy (or insert the reading directly) instead of the live app/migrations path.",
    "actions": [],
    "session": "st-473-270102074219"
+  },
+  {
+   "n": 6577,
+   "task": 4517,
+   "ticket": 89,
+   "event": "started",
+   "call": "st-4517-270102075254",
+   "run": "53268699617",
+   "evidence": "Actions run 53268699617 started (call st-4517-270102075254)",
+   "session": "st-4517-270102075254"
   }
  ]
 }
