@@ -97739,6 +97739,16 @@
    "evidence": "Cause located in code and data. (1) tools/page-audit/support_move.py add_result/add/add_cannot (lines ~76-185) write evidence, question and reply/ruling action text verbatim into releases/support-moves.json; the only guard is private_words(), which refuses words only for tickets listed in releases/support-private.json (#2525). That file does not exist in the repo, so no ticket is treated as private, and there is no content scan for email, phone, address or requester name on any ticket. check_actions() validates action types only, not text. (2) Data: scanning releases/support-moves.json (97k lines) found 1 email (check+member@traversence.com, a company test address) and one phone, 602-708-3795, in 10 places; it is the human-help line, ruled public by Jason's choice, so it is not a leak. No customer address or requester name was checked for, because no detector exists. So no customer personal data is in the file today, matching the ticket; the gap is purely the missing refusal. (3) Git keeps history, so a leaked entry cannot be removed once pushed: the refusal must run before commit in support_move.py and in the site's result path (not inspected, site code is not in this repo). Fix shape: a pure pii_problem(text) in support_move.py called from add_result/add/add_cannot and on reply/ruling/set_field action text; it refuses with the kind (email, phone, address, name) but never echoes the match; allowlist the published help phone and @traversence.com addresses; the requester name is checked against the ticket's requester names supplied by the site; plus one test per kind. The Customer/Business channel gate stays in the Done-when. Repo private/public is a separate Tier V question, not needed here.",
    "actions": [],
    "session": "st-621-270102113306"
+  },
+  {
+   "n": 7409,
+   "task": 5008,
+   "ticket": 137,
+   "event": "started",
+   "call": "st-5008-270102113837",
+   "run": "53292055695",
+   "evidence": "Actions run 53292055695 started (call st-5008-270102113837)",
+   "session": "st-5008-270102113837"
   }
  ]
 }
