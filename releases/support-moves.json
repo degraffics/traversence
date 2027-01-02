@@ -81032,6 +81032,22 @@
    "run": "53255141495",
    "evidence": "Actions run 53255141495 started (call st-4208-270102053722)",
    "session": "st-4208-270102053722"
+  },
+  {
+   "n": 6048,
+   "task": 4185,
+   "ticket": 63,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: nothing is removed or dropped, so R3's drop rule and 0182 are not touched. I ran both suites in this session. tools/pm-run/test_workflow_env_2067.py: Ran 7 tests, OK. tools/page-audit/test_verifier_closed_2067.py: Ran 3 tests, OK. Commits 517fb879e (sm-main-tests-2, #3129) and 62627794f (#2276) already fixed both. Plan: change no code. Files: the two test files above. The Resolving step re-runs both on main and in a session to confirm. The fix-forward is only ResourceWarning cleanup: wrap yaml.safe_load(open(path)) in a with-block at test_workflow_env_2067.py:46, which is optional. The Done-when is met; the ticket is ready to verify.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check: no prior ruling blocks this. Both suites pass on main and in a session (7 and 3 tests OK); the fixes are commits 517fb879e and 62627794f.",
+     "cite": "tools/pm-run/test_workflow_env_2067.py, tools/page-audit/test_verifier_closed_2067.py"
+    }
+   ],
+   "session": "st-4185-270102053209"
   }
  ]
 }
