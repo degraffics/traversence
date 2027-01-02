@@ -86226,6 +86226,22 @@
     }
    ],
    "session": "st-4447-270102071225"
+  },
+  {
+   "n": 6463,
+   "task": 4443,
+   "ticket": 82,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #4442 stopped twice (retry 1 of 1 used) on the same No-go: API balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). It is not a duplicate or already-set question, and another rerun would fail the same way. The cause is the balance, which is money and outside this ticket. Machinery ticket TRV-20270102-00060 is already open for the failed build job. Escalating so the balance is handled at its tier.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job for #4442 cannot be sent: API balance is at or under its floor (decisions/0183 \u00a74.3), and the one retry has already failed. A rerun cannot succeed until the balance is raised."
+    }
+   ],
+   "session": "st-4443-270102071221"
   }
  ]
 }
