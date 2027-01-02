@@ -98124,6 +98124,23 @@
    "run": "53293261366",
    "evidence": "Actions run 53293261366 started (call st-4851-270102115004)",
    "session": "st-4851-270102115004"
+  },
+  {
+   "n": 7441,
+   "task": 5021,
+   "ticket": 137,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, config/control; extends decisions/0184's private-ticket rule, drops nothing; CIO Prior Ruling Check task 5008 done). Read: support_move.py add_result/add/add_cannot/add_record/add_void/check_actions/private_words (lines 56-200, 409-520). SCOPE: a content refusal on text headed for the public repo; no repo-privacy change (Tier V, separate). FILES. (1) tools/page-audit/pii_check.py (new, pure, stdlib): pii_problem(text, names=()) returns the kind only ('email','phone','address','name') or ''; never the match. Allow: @traversence.com addresses, the published help line 602-708-3795. email: RFC-ish regex; phone: 10-digit NANP with separators or +country; address: number + street word (St/Ave/Rd/Blvd/Dr/Ln/Way/Ct) or 'PO Box' or 5-digit ZIP after a state code; name: whole-word, case-insensitive match against the requester names passed in. (2) tools/page-audit/support_move.py: new pii_guard(texts, actions, ticket) called next to private_words in add_result (evidence, question), add (evidence), add_cannot (why), add_record (note), add_void (reason); plus check_actions scans text of reply.body, ruling.text/cite, set_field.value, task_add.task/action, move.reason, task_withdraw.reason, task_done.evidence. Requester names come from an optional releases/support-requesters.json ({ticket: [names]}), read like private_list(); fail-closed for tickets whose channel is Customer or Business when names are unknown. On a hit: SystemExit('refused: <kind> found in <flag> (details not echoed)') and nothing is committed; a refusal line with kind and flag only is appended to releases/support-refusals.json (the reason without the details; no text, no offsets). A --pii-ok is NOT offered. (3) Site result path (app/lib, not in this repo, lives in the live mirror degraffics/traverse-3way-sync sync-app/): add the same check (PHP 8.0, R37) in the applier that takes a result/reply before it writes to the repo or thread; ship as a release through send.py with FAQ entry under app/ui/faq/ (R16); staging first (R10). The 'no Customer/Business channel opens' gate: a checked precondition in the channel-open code that refuses while results still go through releases/support-moves.json, with the reason shown (R26). TESTS (each kind, plus allowlist and no-echo): tools/support-pii-tests/test_pii_check.py: email refused; phone refused; address refused; requester name refused; @traversence.com and 602-708-3795 allowed; refusal message and refusals file never contain the matched text; check_actions refuses a reply/ruling/task_add carrying each kind; add_result refuses in evidence and question and leaves support-moves.json unchanged; private tickets still take the PRIVATE_WORDS path. tools/support-pii-tests/site_result_pii.php \"$SITE_APP\": the site path refuses each kind and records the reason without details. Run: python3 tools/support-pii-tests/test_pii_check.py and php ... \"$SITE_APP\". CLAIMS: claim support_move.py, new pii_check.py, tests folder and the site applier file through checkout.py before writing; one release, ticket 137. ORDER: 1 pii_check.py + tests (red then green); 2 wire support_move.py; 3 site path + channel gate as release; 4 verify on staging, then live read. DONE-WHEN unchanged (it is testable as written). Not checked: the site applier's file name (site code not in this repo); the builder names it from the live mirror before claiming.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build step: pii_check.py, support_move.py wiring and tests/support-pii-tests (per plan)",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-5021-270102114732"
   }
  ]
 }
