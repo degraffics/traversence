@@ -89169,6 +89169,16 @@
     }
    ],
    "session": "st-4588-270102081947"
+  },
+  {
+   "n": 6707,
+   "task": 4380,
+   "ticket": 701,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, earlier results (#4379, #4381) and tools/batch/release_job.py. Cause: build job rel-st4376-270102064725 was refused at send because the Claude API balance was $1.94, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the code resend failed the same way. release_job.py only builds the job dict (system prompt, files, max_tokens) and has no balance logic, so it is not at fault and needs no change. Fix is money (a top-up or a new console balance reading above $2.00), which is the CFO lane. Then re-run task #4376 on TRV-20261225-00024. I did not check the live balance from here.",
+   "actions": [],
+   "session": "st-4380-270102082006"
   }
  ]
 }
