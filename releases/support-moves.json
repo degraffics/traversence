@@ -80009,6 +80009,32 @@
    "run": "53252245945",
    "evidence": "Actions run 53252245945 started (call st-353-270102050841)",
    "session": "st-353-270102050841"
+  },
+  {
+   "n": 5968,
+   "task": 4095,
+   "ticket": 57,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Request is a truncated fragment (\"I'm on the\") of the same proposal as sibling tickets TRV-20261225-00004/-00061/-00062/-00118 and TRV-20261226-00028, trimmed from task #2397/#2380. Diagnostic runs 1-4 all say the ADR manager's check on a queued ticket is already set: R20 and decisions/0184 (Diagnose steps 1-2). Sibling -00004 was closed 'already set' on the same basis. Nothing new to build.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close, already set: the ADR manager checking a ticket once it is queued is R20 and decisions/0184 (ADR check in Diagnose steps 1-2); the request is a truncated duplicate of the sibling tickets and adds nothing new. Tier I, decided by the Project Manager.",
+     "cite": "CLAUDE.md R20; decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 4144,
+     "reason": "Escalation answered: closed as already set."
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Already set: R20 and decisions/0184; duplicate of sibling tickets"
+    }
+   ],
+   "session": "st-4095-270102050445"
   }
  ]
 }
