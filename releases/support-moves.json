@@ -80251,6 +80251,16 @@
    "run": "53252807628",
    "evidence": "Actions run 53252807628 started (call st-4166-270102051406)",
    "session": "st-4166-270102051406"
+  },
+  {
+   "n": 5987,
+   "task": 4157,
+   "ticket": 680,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st4140-270102050329 answered CANNOT because its sources lacked app/lib/SupportRun.php and tools/page-audit/support_move.py, not because of a code fault. Both exist on the live mirror. Read: SupportRun::doneWhenProblem(string $dw): string (public static, app/lib/SupportRun.php:2139) returns '' when fine, else a reason; DONE_WHEN_MAX=8000, VERIFY_ITEMS_MAX=20, VERIFY_ITEM_MAX=1000. support_move.py:123 has DONE_WHEN_MAX etc. and SESSION_DONE_WHEN_MAX=2000 (line 126, used at 346). SupportIntake::takeDoneWhen(PDO,int,array,string,string=''): void is at app/lib/SupportIntake.php:238. Next: re-request the job naming in its files app/lib/SupportRun.php, app/lib/SupportIntake.php and tools/page-audit/support_move.py.",
+   "actions": [],
+   "session": "st-4157-270102050647"
   }
  ]
 }
