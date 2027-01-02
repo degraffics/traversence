@@ -73039,6 +73039,27 @@
    "run": "53235901762",
    "evidence": "Actions run 53235901762 started (call st-3850-270102022822)",
    "session": "st-3850-270102022822"
+  },
+  {
+   "n": 5406,
+   "task": 3615,
+   "ticket": 26,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request, Done-when (4 items, from the ticket), 19-line thread, tasks 225-227. No open question to a person exists: the ticket is Escalated only because its 1440-minute Diagnosing time ran out (thread 2027-01-01 19:55). Tier I, priority 3, no rulings; nothing needs Jason. The ADR check found no set decision (0182 only frames PM/sessions) and the duplicate check was Go. Decision: keep Tier I, extend nothing, return to Diagnosing so task 226 (Understand what is asked) runs.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I stays. The Escalated status came from the time limit, not a question; no person is needed. Work resumes at Diagnosing with task 226, in the Done-when order (read-only mirror fetch, repo config for the test database, code-done merge of gated PRs, one full release without a person).",
+     "cite": "support-packet.json ticket 26 thread 2027-01-01; decisions/0182 Settled 3"
+    },
+    {
+     "type": "move",
+     "event": "Diagnosing",
+     "reason": "Escalation answered within Tier I; resume task 226"
+    }
+   ],
+   "session": "st-3615-270102022410"
   }
  ]
 }
