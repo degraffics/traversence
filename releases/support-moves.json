@@ -84314,6 +84314,16 @@
     }
    ],
    "session": "st-4346-270102063705"
+  },
+  {
+   "n": 6309,
+   "task": 4345,
+   "ticket": 76,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: no prior ruling blocks this. Grepped decisions/*.md for 26px, min-height, aria-disabled, data-why, greyed, task_withdraw. 0058 \u00a711 sets the phone standard (30px round icon actions). 0109 \u00a748, 0125, 0101, 0140 and others say a disallowed action is greyed with its reason. 0184 \u00a7332 lists task_withdraw as a typed action. Nothing sets 26px, and nothing says a reason may be title-only. This change carries those rulings out and removes no feature, so no --drops or Jason OK is needed. PLAN (from task 413's cause, read from code, not run). (1) app/admin/support-ticket-console.php: add one delegated click handler on [aria-disabled=true][data-why] that calls TvAsk.say(why,{anchor:b}); the same for the early returns near lines 708/712; leave the save/send handlers (lines 94, 240) alone. (2) The same file: change min-height:26px to 30px at line 399 (.st .st-b.sm, the Undo buttons) and at the inline copies on Run (503) and the Tasks more button (518). (3) app/lib/SupportRun.php threadWords (about 1226+) and the case task_withdraw (3350-3362): show 'who withdrew <task words>: why (was S)' in plain words, with no 'task_withdraw:' prefix, and cut the task words at a word boundary with an ellipsis instead of mb_substr(...,160). TESTS: add a page test under tools/ (support-ticket-tests) that checks three things. First, Playwright at 390 taps a greyed button and sees the reason through TvAsk.say. Second, every .st-b.sm (Undo) has a computed height of at least 30px. Third, a unit check of threadWords on a task_withdraw line has no 'task_withdraw' text and ends on a word boundary. Run the existing support-ticket tests for regressions. The release names its ticket TRV-20261225-00024 and goes through send.py.",
+   "actions": [],
+   "session": "st-4345-270102063639"
   }
  ]
 }
