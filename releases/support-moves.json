@@ -99995,6 +99995,22 @@
     }
    ],
    "session": "st-5116-270102122737"
+  },
+  {
+   "n": 7595,
+   "task": 5117,
+   "ticket": 145,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (git grep over decisions/ and claude-docs/support-queue*.md for requester page, /support/ticket, email-only-reply): no decision forbids or replaces the work; nothing is dropped (R3). Already set, build within it: decisions/0184 \u00a71 note 2026-12-25 item 3 (Tier IV, CTO moves 22279/22285/22313): a restricted ticket's maker sees only what they sent (subject, request, files), number, status, owner, and the sentence 'You can see what you sent. The rest of this ticket is private to the people working on it.'; the same holds in list, search, exports, logs. 0184 item 4: 'A member's own form is later, separate work', so the requester page must show the requester only their own ticket and must not add a member intake form. Open (not set anywhere): how an email-only requester proves ownership of /support/ticket (token/link emailed to the who-sent-it address); this is new, so it goes as 'Suggest a change to 0184' decided by Tier IV CTO, not applied as decided. Plan for Resolving: (1) requester page website/support-ticket.php (name free of admin/) + SupportQueue read method, own-ticket only via an emailed unguessable token hashed in the db (migration safe twice, R11/R34), PHP 8.0, restricted-content rule above, never-dead-end resend link (R26); design gate at 1280 and 390 first (R7, R17); FAQ entry file under app/ui/faq/ (R16). (2) tools/support-tests/email-only-reply-test.php over SupportQueue::replyEmail (SupportQueue.php:1045) using the SupportRun::$emailSender seam, plus a requester-page access test (wrong token refused, restricted shows only what was sent). Ticket 145 is tier 1 but touches requester data access: Tier IV CTO review recorded before release.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CIO): nothing in the decisions forbids the work. Set by 0184 \u00a71 note 2026-12-25 item 3: a requester sees only what they sent on a restricted ticket, with the agreed sentence; item 4: a member own form is later, separate work. Open: how an email-only requester proves it is theirs (emailed token link); to be proposed as Suggest a change to 0184 for the CTO, not applied as decided.",
+     "cite": "decisions/0184-the-support-queue.md \u00a71 note 2026-12-25 items 3-4; CLAUDE.md R3, R7, R20"
+    }
+   ],
+   "session": "st-5117-270102122856"
   }
  ]
 }
