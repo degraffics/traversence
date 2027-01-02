@@ -93779,6 +93779,16 @@
    "run": "53281264678",
    "evidence": "Actions run 53281264678 started (call st-4755-270102095537)",
    "session": "st-4755-270102095537"
+  },
+  {
+   "n": 7089,
+   "task": 4804,
+   "ticket": 718,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file, function or test changes. Tasks #4551, #4552, #4553 and #4787 found the cause. Build job rel-st4548-270102080617 was refused because the API balance (1.98 USD) is at or under the 2.00 USD floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). 0183 \u00a74.5 treats short capacity as Delayed, not failed. The packet, tools/batch/release_job.py and tools/pm-task/test_land.py are not at fault, and test_land.py is the work task #4548 is meant to change. I ran no tests, since the cause is the balance. Scope: the only step is a balance top-up, a money decision held at Tier 5 (R19, R36) and routed through the CFO. After the balance is above the floor, re-run task #4548 from TRV-20261225-00041 so its build job is sent. The Done-when already on the ticket fits: balance above 2.00 USD and task #4548 re-run with its build job sent.",
+   "actions": [],
+   "session": "st-4804-270102095125"
   }
  ]
 }
