@@ -94858,6 +94858,21 @@
     }
    ],
    "session": "st-4854-270102101805"
+  },
+  {
+   "n": 7178,
+   "task": 4860,
+   "ticket": 744,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request: build job rel-st4856-270102101826 was refused by the designed API-balance guard (ApiBalance/BatchRun::send, decisions/0183 \u00a74.3): balance $1.98 is at or under api_floor_usd $2.00 (Thresholds.php: 'at the floor the site's AI and Batch sends wait... a new reading above it lifts the stop at once'). Not a defect in tools/batch/release_job.py (read: it only builds the job dict; no send logic) or the job packet. The re-send failed the same way because the balance is unchanged. Resolution is a new console balance reading above $2 (money: CFO lane/Tier 5 top-up), then re-run task #4856 on TRV-20261225-00069. The floor guard itself opens a CFO-lane ticket and closes by itself once the balance is above the floor. No code fix needed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch send was refused by the API floor guard (balance $1.98 <= floor $2.00, 0183 \u00a74.3), not by a code fault. Fix: API credit top-up and a new console balance reading above $2 (CFO lane), then re-run task #4856 on TRV-20261225-00069."
+    }
+   ],
+   "session": "st-4860-270102101829"
   }
  ]
 }
