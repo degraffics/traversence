@@ -79402,6 +79402,24 @@
    "evidence": "Founder ruling (Jason, 2027-01-02, this session): 'I dont want these limited by the 6 at a time rule, so work should commence now.' Applies to #659 and its releases #661 (R1), #662 (R2), #663 (R3), #665 (R4): they hold no one of RUN_CAP's 6 places. Everything else stands: every stage and gate recorded, releases in order (R1 first), inside the AI cap (R36). Conflict cited (R20): live SupportRun::inPlace exempts only Alert tickets from the cap, and sessions work only tickets the queue hands them (Option 2 trial to 03:46 Jan 4). Solution: a machinery fix lets a ticket carrying a Founder ruling start outside the places, as an Alert does; sent to the session manager.",
    "key": "ses-4941993ad5c2",
    "at": "2027-01-02T04:56:00Z"
+  },
+  {
+   "n": 5919,
+   "event": "new",
+   "key": "sm-founder-asks-machinery",
+   "subject": "The support queue names 15 machinery tickets as waiting for Jason's answer",
+   "request": "Jason, 2027-01-02 ~09:55 local, screenshot of /admin/dashboard/support: '15 tickets wait for your answer' (Rolling migration 10 at a time; Release-send and the gate records read the support queue; A closed Work ticket did not wake the support tasks; pm-run, pm-task and run-failures still write run records to the Work queue; release-send skips a PR that names no ticket; 10 more). Counts: All open 500, Incoming 2, Diagnosing 88, Evaluating 12, Resolving 110, Escalated 270, Pending 18, Verifying 0, Resolved 1. His question: '? 15'. None of these is a Founder ruling (R20: only Tier 5 reaches Jason; R0: machinery is the agents' and code's). SupportQueue::waitingLines / standingFull name Jason when a ticket is Pending with pending_kind founder, or Escalated at tier >= 5 with no CEO answer task (roleShort(5)). Find for each of the 15 why it reads as his (tier set 5, or Pending founder), answer or re-tier each within its tier's authority, and fix the cause in code so a machinery ticket can't be put to him.",
+   "category": "machinery",
+   "area": "dashboard/support",
+   "role": "CEO",
+   "session": "session_01CXLi5id3ivkmthddt9vJwT",
+   "links": [],
+   "evidence": "Session session_01CXLi5id3ivkmthddt9vJwT (CEO) opens a support ticket: The support queue names 15 machinery tickets as waiting for Jason's answer",
+   "tier": 3,
+   "priority": 2,
+   "done_when": "The support list, read as the Founder at 1280 and 390, shows no machinery ticket under 'wait for your answer'; each of the 15 has its answer or re-tier recorded on its thread; a test shows a machinery ticket is never escalated to tier 5 or Pending on the Founder without an ADR-checked Decision Brief.",
+   "asked_by": "Jason",
+   "why": "Live harm: only Tier 5 reaches Jason (R20); his own page asks him 15 machinery questions."
   }
  ]
 }
