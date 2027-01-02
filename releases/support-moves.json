@@ -96310,6 +96310,22 @@
    "evidence": "Plan: nothing needed in code, data or settings. Files named: tools/batch/release_job.py only builds the job dict (job()) and has no balance logic; decisions/0184 sets no change here. Tasks #4918/#4919/#4920 found the cause: task #4915's build job (TRV-20261225-00052) was refused by the API-balance guard (balance $1.98 at or under Thresholds api_floor_usd $2.00, decisions/0183 \u00a74.3), working as designed; the code re-send failed for the same reason. No code change, so no test to add. Resolution: the API balance rises above the floor (a top-up, or a fresh reading above $2.00, in the CFO lane under the money line and R36), then task #4915 is re-run from TRV-20261225-00052. The floor and the 96 words-matched related tickets may share this cause; none needs a code fix. Not changing api_floor_usd: it is a 0183 guard rail, a change is a 'Suggest a change to 0183 \u00a74.3' by its tier.",
    "actions": [],
    "session": "st-4941-270102105229"
+  },
+  {
+   "n": 7294,
+   "task": 4936,
+   "ticket": 126,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4935 (Fix the cause) stopped twice with the same No-go: API balance 1.98 USD is at or under its 2.00 floor (api_floor_usd, decisions/0183 s4.3). A rerun cannot succeed until the balance is topped up; machinery ticket TRV-20270102-00103 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job for #4935 blocked twice by the API balance floor (1.98 <= 2.00, 0183 s4.3); needs a top-up, not a rerun."
+    }
+   ],
+   "session": "st-4936-270102105022"
   }
  ]
 }
