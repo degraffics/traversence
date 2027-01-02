@@ -83078,6 +83078,28 @@
    "run": "53258795001",
    "evidence": "Actions run 53258795001 started (call st-398-270102061425)",
    "session": "st-398-270102061425"
+  },
+  {
+   "n": 6211,
+   "task": 4297,
+   "ticket": 692,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket packet. Category Alert (raised by the site's own release code, decisions/0184 \u00a71) and area config/releases are correct. The job answered CANNOT because no site file needs changing: the cause was fixed in tools only (PR #2910, merge 5c49d5f7d), so there is nothing live to break. Priority 3 and tier 1 are confirmed: no live harm, and the task touches no high-risk area. Done-when set so the ticket can close.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The ticket shows that the fix for the e2e chain result (tools only, PR #2910, merge 5c49d5f7d) is in main and needs no site release, and Release & QA has verified that no app/ or website/ file is left to change.",
+     "cite": "decisions/0184 \u00a71 (Diagnose confirms fields); job answer rel-st4288-270102060833"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4297,
+     "evidence": "Category Alert, area config/releases, priority 3 and tier 1 confirmed with their source."
+    }
+   ],
+   "session": "st-4297-270102061015"
   }
  ]
 }
