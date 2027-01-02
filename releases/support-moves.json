@@ -88682,6 +88682,23 @@
     }
    ],
    "session": "st-4546-270102081015"
+  },
+  {
+   "n": 6668,
+   "task": 4567,
+   "ticket": 717,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet, tools/batch/release_job.py and decisions/0184. release_job.py only builds the job dict and has no balance logic. Build job rel-st4540-270102080435 was refused by the API-balance guard: balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The re-send hit the same guard. No files change, so no test applies. The floor and spend are money-line matters, so this ticket does not change them. The fix is a balance reading above the floor, from the CFO lane's top-up or a new console reading. Then task #4540 of TRV-20261225-00038 re-runs from its ticket. That re-run is the Done-when check.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Confirm the API balance is above api_floor_usd, then re-run task #4540 of TRV-20261225-00038",
+     "action": "check",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4567-270102081053"
   }
  ]
 }
