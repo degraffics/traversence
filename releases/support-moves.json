@@ -85024,6 +85024,29 @@
    "run": "53262925511",
    "evidence": "Actions run 53262925511 started (call st-4402-270102065504)",
    "session": "st-4402-270102065504"
+  },
+  {
+   "n": 6368,
+   "task": 4399,
+   "ticket": 697,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change and no data fix (release_job.py job() only builds the packet and never reads the balance; tasks 4356/4357/4358 agree). Cause is the API balance of $1.97, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the floor is not lowered. Fix is money: a new console balance reading above the floor lifts the stop at once (CFO lane, R36), then task 4353 is re-run from TRV-20261225-00022. No files change, so no test applies.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reading is above the $2.00 floor and task #4353 on TRV-20261225-00022 has been re-run and its build job sent.",
+     "cite": "decisions/0183 \u00a74.3 (Thresholds api_floor_usd)"
+    },
+    {
+     "type": "task_add",
+     "task": "Top up the API balance above the $2.00 floor and record a new console balance reading",
+     "action": "setting",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4399-270102065037"
   }
  ]
 }
