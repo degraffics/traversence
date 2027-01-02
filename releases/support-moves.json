@@ -91161,6 +91161,23 @@
    "run": "53275646489",
    "evidence": "Actions run 53275646489 started (call st-4670-270102090129)",
    "session": "st-4670-270102090129"
+  },
+  {
+   "n": 6873,
+   "task": 4677,
+   "ticket": 727,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet (request, thread, tasks 4652-4655) and the two named files. tools/batch/release_job.py only builds the job dict (SYSTEM prompt, job()); it sends nothing, so it cannot have caused the refusal. The refusal is the money floor working as designed: API balance 1.98 USD is at or under api_floor_usd 2.00 USD (decisions/0183 s4.3), so AI and Batch sends wait; the automatic re-send hit the same gate. No file or function changes, so no test is needed. Lowering api_floor_usd would undo a money guard (R36), so I do not propose it. Resolution: the API balance must rise above 2.00 USD. A top-up is a Tier 5 money matter and is not decided here. Once the balance is above the floor, re-run task 4650 from TRV-20261225-00049. I did not re-read the live balance.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its 2.00 USD floor (api_floor_usd, 0183 s4.3) and task 4650 on TRV-20261225-00049 has been re-run and its build job sent without the floor refusal.",
+     "cite": "decisions/0183 s4.3; task 4653 and 4655 results"
+    }
+   ],
+   "session": "st-4677-270102085641"
   }
  ]
 }
