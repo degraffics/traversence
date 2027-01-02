@@ -90144,6 +90144,23 @@
    "run": "53273868386",
    "evidence": "Actions run 53273868386 started (call st-4645-270102084346)",
    "session": "st-4645-270102084346"
+  },
+  {
+   "n": 6788,
+   "task": 4634,
+   "ticket": 724,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and results of tasks #4621-#4623. Cause: the send guard refused job rel-st4618-270102083315 because the API balance (1.98 USD) was at or under the 2.00 USD floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the automatic re-send hit the same floor. tools/batch/release_job.py only builds the job dict and has no balance check, so the guard worked as designed. Fix: nothing needed in code, data or settings. Re-run task #4618 on TRV-20261225-00043 once the balance is above the floor. Any top-up is a money matter under R36/0183 \u00a74, not decided here. Not checked: the live balance, which this job can't read.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-run task #4618 (its build job) once the API balance is above the 2.00 USD floor",
+     "action": "Check the balance against api_floor_usd; when above it, re-queue task #4618 on TRV-20261225-00043 from its ticket and record the result. Do not spend money to lift the balance.",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4634-270102083958"
   }
  ]
 }
