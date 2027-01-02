@@ -91995,6 +91995,29 @@
    "run": "53277344884",
    "evidence": "Actions run 53277344884 started (call st-4732-270102091733)",
    "session": "st-4732-270102091733"
+  },
+  {
+   "n": 6944,
+   "task": 4716,
+   "ticket": 731,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no data fix, setting or code fix. Files checked: tools/batch/release_job.py (job() only builds the packet; it doesn't send) and the thread/results of tasks 4703-4705. The refusal came from the balance guard: API balance $1.98 is at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3). Do not lower the floor. The fix is money (R36): a top-up or new console balance reading above $2.00 by the CFO lane, then re-run task #4700 on TRV-20261225-00053. No new tests needed; proof is the re-run's send passing the guard.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above $2.00 (api_floor_usd) and task #4700 on TRV-20261225-00053 has been re-run, with its build job sent and not refused by the balance guard.",
+     "cite": "decisions/0183 \u00a74.3; tasks 4703-4705 results"
+    },
+    {
+     "type": "task_add",
+     "task": "Top up the API balance above the $2.00 floor, then re-run task #4700 on TRV-20261225-00053",
+     "action": "fix",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4716-270102091308"
   }
  ]
 }
