@@ -1,0 +1,28 @@
+{
+ "id": "20270102T013504Z-43cdeb",
+ "session": "session_01CXLi5gpE8WuFVw4Z8nzfNR",
+ "at": "2027-01-02T01:35:04Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "d1334fb1594ffe8b4eae10e404bd908fabc90a7286dde81c6e362bb0b13cd836",
+  "--role",
+  "CFO",
+  "--session",
+  "session_01CXLi5gpE8WuFVw4Z8nzfNR",
+  "--note",
+  "CFO Tier 4 go. Zip diffed vs traverse-3way-sync main: no price, charge, refund, payout or tax path changed (tools.php hunks are short-codes only; Orders/Billing/QuickBooksPay untouched; migration changes only short_codes.dynamic and page payloads, no money rows). R36 ok: nothing new spent; the paid gate reuses existing QR plan $14.95/mo or $119.40/yr and Core-and-up (Billing qr_plan 1495 unchanged). Refund/chargeback switch-off stays beyond the owner: QrIssue::fix refuses revoked/removed (get), unpaid (owned) and paused codes (short_active=0 via lockedWhy) and never writes short_codes.active; staff Repoint excludes go codes. FAQ 'What do GO Codes cost?' and 'Dynamic GO Code' wording true (.95 once unchanged; editing needs QR plan or Core+; team fixes free). Invoices: no change needed (the $4.95 line and the 'QR plan' line describe what is bought; editing is a plan benefit). Follow-up, not a blocker: Terms #go-codes 'Through trvgo.us' bullet should add after 'a mistake can be corrected after printing': ', and while you have the QR plan (or a business's Core plan and up) you can change what it does yourself; without it, it keeps working as it is'. commercial.md §1.3 already matches."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5gpE8WuFVw4Z8nzfNR"
+ },
+ "msg": "Support move: decision record (session_01CXLi5gpE8WuFVw4Z8nzfNR)"
+}
