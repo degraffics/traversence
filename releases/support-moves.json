@@ -82580,6 +82580,16 @@
    "run": "53257454588",
    "evidence": "Actions run 53257454588 started (call st-392-270102060112)",
    "session": "st-392-270102060112"
+  },
+  {
+   "n": 6169,
+   "task": 4275,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: batch job rel-st4270-270102055501 (ticket #2425) answered CANNOT because its task targeted tools/page-audit/rules_registry.py (line 57, the TRIMMED-source error message) and tools/rules-tests/test_rules_registry.py, Python files outside the batch release format (PHP 8.0 whole files under app/lib, website; test run as php <test> <root>/app), and neither source was supplied. Not a site fault. Read both files: rules_registry.py line 57 is the TRIMMED refusal text added by #2392; python3 tools/rules-tests/test_rules_registry.py ran: Ran 11 tests, OK. So nothing is broken live; the alert is a mis-routed job. Next: the change to the Python tool goes as a session/PR build (not the Batch PHP release path), or the job is re-requested with both files in its files list and a python release format.",
+   "actions": [],
+   "session": "st-4275-270102055708"
   }
  ]
 }
