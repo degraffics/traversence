@@ -83833,6 +83833,26 @@
    "evidence": "Plan: no site change, no release. git merge-base --is-ancestor 5c49d5f7de HEAD = yes (PR #2910 in main). Its diff lists no app/ or website/ file (grep found none); it touches tools/ (e2e_chain_test.php made deterministic, send.py, donewhen.py etc.), handoffs/ and design/. tools/batch-tests/chain_repeat_test.py PASS (no outside network, fixed copy answers for main only). Done-when stands as set. Tests that prove it: tools/batch-tests/chain_repeat_test.py, tools/workflow-tests/chain_compare_test.py. Next: Release & QA verifies no app/ or website/ file is left, then Verifying; do not request the batch job again.",
    "actions": [],
    "session": "st-4317-270102062130"
+  },
+  {
+   "n": 6270,
+   "task": 4310,
+   "ticket": 76,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: no open question from a person; the ticket escalated only because the Diagnosing time allowed passed (1445 of 1440 min). Tasks 412 and 414 are Done; the ADR check found it already set by 0058 (\u00a711 card anatomy, 30px round icon actions; R17). The Done-when is specific and testable, and the fix is pre-existing UI polish at Tier I, so it is decided here and not sent to Jason. The remaining task (#413, locate the cause) goes on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I stands (area config/control, as mapped). Proceed: a greyed button shows its reason on tap at 390 (R24/R26), Undo buttons are at least 30px (R17, 0058 \u00a711), withdrawal lines read in plain words and cut at a word boundary (R23); a page test checks each. No Founder ruling is needed.",
+     "cite": "decisions/0058 \u00a711; CLAUDE.md R17, R23, R24, R26"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered by the Project Manager within Tier I: nothing here needs Jason. The cause-finding task (#413) now runs, then the fix."
+    }
+   ],
+   "session": "st-4310-270102062435"
   }
  ]
 }
