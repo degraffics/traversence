@@ -72444,6 +72444,16 @@
     }
    ],
    "session": "st-3824-270102021033"
+  },
+  {
+   "n": 5357,
+   "task": 3827,
+   "ticket": 652,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Re-ran against $SITE_APP: verify-repeat-gate-2160-test.py 6 of 6 ok; r6h_2067_db.php 12 of 13, one FAIL 'live: and counts as no failure, incident or help request' (line 58). TaskCall.php already holds the 2160 fix (liveGap, skippedByGate, onAsked; start() refuses verify while a gap is open). The FAIL is PmCommand.php:110 (wrong-stage): fixture $a is stage=confirmation, ticket=work, no rel, no 'Landed on main' record (line 95 sets $landed on that phrase), so an incident is counted by $fails. PLAN: one file, tools/deciding-pm-tests/r6h_2067_db.php: right after $mk for $a (~line 55) add $rec($a, '2026-12-17 09:00:00', 'system \u00b7 Project Manager', 'project-manager', 'decision', 'Landed on main: test fixture'); leave $fails, PmCommand and TaskCall untouched. Tests that prove it: php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\" shows 'all 13 passed'; python3 tools/pm-run-tests/verify-repeat-gate-2160-test.py stays 6 of 6. Done-when on the ticket matches; no change.",
+   "actions": [],
+   "session": "st-3827-270102021153"
   }
  ]
 }
