@@ -85913,6 +85913,23 @@
     }
    ],
    "session": "st-4425-270102070715"
+  },
+  {
+   "n": 6437,
+   "task": 4433,
+   "ticket": 702,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read SupportRun.php, 372 KB; watchdog() is lines 1589-1632, ~45 lines; the test-run of nothing changed yet). FILES: (1) NEW app/lib/SupportWatchdog.php: final class SupportWatchdog { public static function run(PDO $pdo, int $limit = 30): int } holding the current watchdog() body verbatim (Escalated SELECT and its loop included), every 'self::' call becoming 'SupportRun::'. (2) app/lib/SupportRun.php: watchdog() body replaced by require_once __DIR__.'/SupportWatchdog.php'; return SupportWatchdog::run($pdo, $limit); signature and return unchanged, so all callers (line 674 and the tests) are untouched. (3) Because the moved body calls private helpers, change these from private to public static in SupportRun.php, body untouched: one() (l.233), batchFailed() (l.574), block() (l.595), briefSent() (l.1651); the rest it calls are already public (nextSteps, resolvers, afterResolved, handOff, stopDecideBacklog, wakeFollowers, answerOf, afterAnswered, onTask, pauseSql, runnerActive). Constants WAIT_HOURS, WAITING, RUNNER_WAIT, TASK_RUNNER, DIAG_NOGO are public-or-made-public the same way if any is private (check with grep before the edit). Nothing is dropped (R3); PHP 8.0 syntax only (R37). TESTS (must pass unchanged): php tools/support-step5-tests/{no_dead_ends,next_step,founder_wait,task_states,pause_allow,dispatch_ref}.php \"$SITE_APP\" plus php -l on both files; add tools/support-step5-tests/watchdog_delegate.php asserting SupportWatchdog::run exists and SupportRun::watchdog returns its count on a seeded No-go and Escalated ticket. THEN: re-request the Batch job for #2432 with app/lib/SupportWatchdog.php (small file) and confirm it returns a build, not CANNOT. BLOCKER: the build-job door refused task #4424 twice because the API balance is $1.98, at or under its $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the send cannot succeed until the balance is topped up, so the Builder task should wait on that (machinery ticket TRV-20270102-00057 is open). Done-when as set stays right; no change.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build (by hand, no paid job): apply the plan in task 4433 (new app/lib/SupportWatchdog.php, delegate in SupportRun::watchdog(), four helpers made public), run the named support-step5 tests, then release it",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4433-270102070722"
   }
  ]
 }
