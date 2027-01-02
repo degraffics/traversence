@@ -86371,6 +86371,21 @@
    "evidence": "Read the request and the two named files. Cause: the build job rel-st4454-270102071351 (ticket TRV-20261225-00029, task #4454) was not sent because the API balance was $1.98, at or under the $2.00 floor (threshold api_floor_usd, decisions/0183 \u00a74.3), so the site's AI and Batch sends wait for a top-up. The automatic re-send hit the same floor and failed again. tools/batch/release_job.py only builds the job dict (job(), SYSTEM) and has no balance check, so the fault is not in the packet or the script. No code fix is needed. The job can be re-run from its ticket once the API balance is above the floor. Category Alert / area config/releases fit. Priority and tier stay as stored (3, 1) for the confirm task #4459.",
    "actions": [],
    "session": "st-4457-270102071352"
+  },
+  {
+   "n": 6474,
+   "task": 4451,
+   "ticket": 709,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Cause: build job rel-st4448-270102071253 was refused by the send guard, not by a fault in the job packet, tools/batch/release_job.py, ReleaseJob or the Batch lane. The error says the API balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so the site AI and Batch sends wait for a top-up. The automatic re-send failed for the same reason. release_job.py builds the job dict and does no balance check, so no code fix applies. Resolving needs the API balance above $2.00 (money line, R36/R20: Tier 5, not for a session) or task 4448 built by hand as its title says (no paid job). Not verified: I did not read the live balance.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the build job was not sent because the API balance ($1.98) is at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3). The job and the Batch lane are not at fault. Resolve by topping up the balance above the floor, or by building task 4448 by hand with no paid job, then re-running the task from its ticket."
+    }
+   ],
+   "session": "st-4451-270102071254"
   }
  ]
 }
