@@ -75639,6 +75639,16 @@
     }
    ],
    "session": "st-3921-270102032507"
+  },
+  {
+   "n": 5621,
+   "task": 3917,
+   "ticket": 658,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: release job rel-st\u2026 (ticket #2385) answered CANNOT because tools/release-watch-tests/watch.php's source was not in its inputs; it is now in this packet (254 lines, unchanged since commit 364d9c35c). I ran 'php tools/release-watch-tests/watch.php $SITE_APP': 51/54 passed; FAIL lines: 'and an incident on it: rule, release, ticket, time, evidence, action', 'a later tick records no second incident', 'with its incident'. Cause of those fails: the test reads control_ticket_sessions via $records (kind, body, rule) without calling QueueDispatch::ensureRecords (exists at app/lib/QueueDispatch.php:352) and without a role column guard, and it doesn't filter kind='incident'. So the asked edit is valid. Second point (test-only change has no site file, which a release needs) is a release-packaging matter: the next release must carry the file under tools/ as sent by send.py or pair it with a site file; to Resolving: re-request the job for #2385 with watch.php supplied in its files.",
+   "actions": [],
+   "session": "st-3917-270102032308"
   }
  ]
 }
