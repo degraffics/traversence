@@ -82772,6 +82772,16 @@
    "evidence": "Cause located in code and data, no live-site change needed by this step. Cause: the old clock rule (0183 \u00a77) raised tickets' tiers on 'Time allowed passed' and no code took the raise back. Carried out by SupportQueue::trueTier/clockRaises (replays the thread, removes only clock raises; a person's tier is final), wrongTierTasks, timeOnly (site/app/lib/SupportQueue.php:2699, called from derive at :2812 and the Pending sweep at :2874); decisions/0184 \u00a72 note 2026-12-25. Ticket 70's own thread: 'Time allowed passed ... (now Due; the tier stays I)' and ruling by st-4225: tier stays I. Tickets 00004-00007 were set with cites (support moves 327-331), per the PM's result on task 4225. Test: php tools/support-step5-tests/tier_true.php $SITE_APP: 90 checks, 0 failed (includes clock escalation never raising the tier). Left: task 442 reads the 3 Done-when checks on live.",
    "actions": [],
    "session": "st-395-270102060241"
+  },
+  {
+   "n": 6185,
+   "task": 4287,
+   "ticket": 691,
+   "event": "started",
+   "call": "st-4287-270102060730",
+   "run": "53258096353",
+   "evidence": "Actions run 53258096353 started (call st-4287-270102060730)",
+   "session": "st-4287-270102060730"
   }
  ]
 }
