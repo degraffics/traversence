@@ -97974,6 +97974,16 @@
     }
    ],
    "session": "st-5013-270102114149"
+  },
+  {
+   "n": 7428,
+   "task": 5008,
+   "ticket": 137,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no ADR or ruling forbids this. Checked decisions/0184 (support queue): it already has a private-ticket rule (words stay on the ticket's page; the public repo takes number, kind and outcome only; support_move.py private_words(), releases/support-private.json, #2525), so a content refusal extends it and drops nothing (R3). No decision sets the repo public or private; that is the Tier V Founder question, kept separate per the PM ruling (task 4946). The ruling needs no Jason OK (R20). The plan, by file. (1) tools/page-audit/support_move.py: add a pure pii_problem(text) returning the kind only (email, phone, address, name), never the match. Allow @traversence.com addresses and the published human-help line 602-708-3795. Requester names come from the ticket's own requester field. Call it from add_result/add/add_cannot on evidence, why, question and reply, and from check_actions() on text in reply, ruling, set_field and task_add. On a hit, raise SystemExit 'refused: <kind> found (details not echoed)' and commit nothing. (2) Record the refusal's reason without the details, as a refusal line in the thread or log with the kind only. (3) The site's result path lives outside this repo: the fix goes there as a release through send.py. Its test is by kind, and the same check must run before the site writes to the repo. (4) Gate: no Customer or Business channel opens until results go straight to the site, as a checked precondition on the channel. Tests: new tools/support-tests/test_support_pii.py, one case per kind (email, phone, address, requester name) plus allowlist passes plus 'the refusal text never contains the match', run with python3 tools/support-tests/test_support_pii.py; the existing private-ticket tests must still pass. Privacy note: this record is itself public, so it carries no personal data.",
+   "actions": [],
+   "session": "st-5008-270102113837"
   }
  ]
 }
