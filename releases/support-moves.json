@@ -75758,6 +75758,16 @@
    "evidence": "Cause found in app/admin/support-ticket-console.php: the thread's What cell (line 552) runs text through tv_support_links() (line 124), which only turns https://traversence.com/ URLs into links. The CSS that wraps long runs (line 374) covers only links (.st-waitl, .st-rl, #st-thread a). A GitHub run URL in an 'Applied (code, \u2026)' line is therefore plain text in a td with no overflow-wrap. At 390 (line 415) the table is display:grid with 1fr rows, so the td's min-width:auto lets the run set the row's width and the card clips it. The 1280 Agent column already has overflow-wrap:anywhere (line 386). Fix for the build: add '.st #st-thread table.g tr.hrow td{min-width:0;overflow-wrap:anywhere}' (and minmax(0,1fr) for the grid column), plus a 390 test that adds a long unbroken URL line to tools/support-words-tests/thread_words.php and checks each row's scrollWidth <= clientWidth in thread_words_shots.mjs. Done-when is clear and testable; category Request, area dashboard/support, tier I confirmed. I changed no files.",
    "actions": [],
    "session": "st-286-270102032822"
+  },
+  {
+   "n": 5631,
+   "task": 3919,
+   "ticket": 28,
+   "event": "started",
+   "call": "st-3919-270102033306",
+   "run": "53242623843",
+   "evidence": "Actions run 53242623843 started (call st-3919-270102033306)",
+   "session": "st-3919-270102033306"
   }
  ]
 }
