@@ -69507,6 +69507,22 @@
    "evidence": "Read the request and thread in support-packet.json. Cause: support move 4508 (task #3144, session st-3144-270101193333) on TRV-20270101-00135 was refused because its task_done action hit a ticket that was already closed ('TRV-20270101-00135 is closed'). The move was not lost. The ticket had closed before the result arrived, so there is nothing left to apply. The alert is a late result on a closed ticket. Nothing on this ticket's own fields needs changing (tier 1 and priority 2 stand).",
    "actions": [],
    "session": "st-3433-270102005346"
+  },
+  {
+   "n": 5128,
+   "task": 3434,
+   "ticket": 631,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: support move 4508 (task #3144, session st-3144-270101193333) on TRV-20270101-00135 was refused by code because that ticket was already Closed when the result arrived (task_done: 'TRV-20270101-00135 is closed'). Git shows the session's 'task 3144 done' commit ba9225404 landed, so the work was recorded; only the ticket-side task_done was refused. A late result against a closed ticket is a timing race, not a fault in the queue's code. No release or data is affected. Nothing further is needed on 00135; this alert can close as informational.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 3434,
+     "evidence": "Cause read from the request and git log: late result on closed ticket 00135, refused by design."
+    }
+   ],
+   "session": "st-3434-270102005415"
   }
  ]
 }
