@@ -75882,6 +75882,22 @@
    "evidence": "Done-when 1 verified. PRs #3189 (A3 #644) and #3188 (GO Codes #649) are MERGED (02:55Z, 03:21Z). Delivery records (deliveries/*.json) say status live, byte-checked by the site: sm-queue-six-a3-644 = Release #977 (sync 7332049); go-codes-dynamic-3 = Release #978 (sync b86d127); sm-queue-six-b-644 (Release B) = Release #975 (sync 4f0d303). My own byte compare of each zip from git against traverse-3way-sync main (b86d127): A3 3/3 same; GO Codes 10 of 11 same (QrIssue, ShortCodes, go-codes.php, qr/index+manage, tools.php, 4 FAQ); the 11th, the one-time migration 2027-01-02-go-codes-dynamic.sql, is absent from the mirror (migrations are used once under R11, not mirrored); Release B's SupportRun/SupportQueue differ only because A3 later changed them (the mirror matches A3 byte for byte), its FAQ file is same. No test run: the task named none. Parts 2 and 3 are later tasks (#3932, #3933).",
    "actions": [],
    "session": "st-3931-270102033153"
+  },
+  {
+   "n": 5641,
+   "task": 3919,
+   "ticket": 28,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3913's No-go: the build job could not output tools/release-watch-tests/watch.php byte-identical because the file's source was not given, and the thread says 'Not re-sent: the same packet gets the same answer.' A rerun would fail the same way, so I chose Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3913 cannot build the watch.php fix: the file source was not in its packet, and a rerun with the same packet fails the same way."
+    }
+   ],
+   "session": "st-3919-270102033306"
   }
  ]
 }
