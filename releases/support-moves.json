@@ -99876,6 +99876,16 @@
    "evidence": "PLAN (extends in place, R3; no conflict per #5104 Prior Ruling Check; Tier I stands; held places already set: R33, 0164 R7). SCOPE: a request naming a held place (0066) is held before anything reads it, in the list, ticket, log and agent packet, for every source, not only staff. FILES: (1) app/lib/SupportIntake.php receive() (~207-225): for every source call self::heldKind($pdo, subject.\"\\n\".request) (SupportIntake.php:343) and when it returns 'a place we hold back (0066)' add 'sensitive' to flags and _code['sensitive'] (keep staff value as is), so SupportQueue::visibilityFor (SupportQueue.php:347) makes it restricted; record only the KIND in the first thread line and evidence ['held'=>kind], never the words (as fromStaff does, 326-334). fromStaff/heldKind unchanged. (2) app/lib/SupportRun.php packet() (2884) before packetJson/packetText (2950/2959): for a held ticket, pass request, subject, thread bodies and earlier results through Landmarks::isProtected / SupportQueue::privacy and mask the place to 'a place we hold back (0066)'; reads of landmarks only via Landmarks::visibleSql()/visible() (R33). (3) list/ticket/log views: confirm they use visibilityFor restricted path (SupportQueue list, SupportAccess) and show the held line with no words; fix any that echo the raw request. TESTS: new tools/support-0066-tests/support-0066-test.php (name from Done-when 'support-0066-test'), run as php tools/support-0066-tests/support-0066-test.php \"$SITE_APP\": files a customer and an agent request naming a held place, asserts visibility restricted, list row/ticket page/log line/packet JSON+text contain no place name and show the held kind, plus a control request with no held place stays staff-visible; existing tools/support-tests/* and tools/support-create-tests/* rerun to prove no regression. CLAIMS (R10): claim app/lib/SupportIntake.php, SupportRun.php (and SupportQueue.php only if step 3 needs it) via checkout.py, start from newest live copy, release via send.py with the ticket named; FAQ entry under app/ui/faq/ on who sees a support request (R16). Not run here: this is the plan; the test is built in the build step.",
    "actions": [],
    "session": "st-5115-270102122650"
+  },
+  {
+   "n": 7585,
+   "task": 652,
+   "ticket": 147,
+   "event": "started",
+   "call": "st-652-270102123137",
+   "run": "53297778315",
+   "evidence": "Actions run 53297778315 started (call st-652-270102123137)",
+   "session": "st-652-270102123137"
   }
  ]
 }
