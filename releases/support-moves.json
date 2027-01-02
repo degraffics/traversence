@@ -98939,6 +98939,23 @@
    "evidence": "Cause read from the request: build job rel-st5065-270102120526 (task #5065, ticket TRV-20261225-00087) was refused by the site's ApiBalance guard, not by a code fault: API balance $1.98 is at/under the floor api_floor_usd $2.00 (decisions/0183 \u00a74.3; app/lib/ApiBalance.php, Thresholds.php:144). The guard stops AI and Batch sends and opens a ticket in the CFO's lane; a new console balance reading above the floor lifts the stop at once. The job packet, tools/batch/release_job.py and ReleaseJob need no fix; the automatic re-send failed for the same reason. Next: CFO lane records a topped-up balance reading (money decision, Tier 5 hold), then re-run task #5065 from its ticket.",
    "actions": [],
    "session": "st-5068-270102120527"
+  },
+  {
+   "n": 7507,
+   "task": 5070,
+   "ticket": 765,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: category Alert (a failure the site found in itself; 0184 \u00a71 and its Alert playbook), area config/releases (the component that raised it, build-job-st5065, ReleaseJob/Batch lane), tier 1 and priority 3 (Due) kept as stored provisionally: not a live harm, and no money moves. Cause named by the error: the API balance $1.98 is at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3), so the Batch send waits; release_job.py itself is not at fault. The fix is a balance top-up within the money line, then re-running task 5065 on TRV-20261225-00087.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its floor (api_floor_usd), the build job for task 5065 on TRV-20261225-00087 is sent, and the task is re-run from its ticket.",
+     "cite": "decisions/0183 \u00a74.3; decisions/0184 \u00a71"
+    }
+   ],
+   "session": "st-5070-270102120529"
   }
  ]
 }
