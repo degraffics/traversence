@@ -69414,6 +69414,16 @@
    "run": "53225732998",
    "evidence": "Actions run 53225732998 started (call st-3721-270102005300)",
    "session": "st-3721-270102005300"
+  },
+  {
+   "n": 5121,
+   "task": 3757,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Cap fix rebuilt and tested, NOT released (so Live/synced unconfirmed and #2283 not re-run). The earlier session's patch and test were never on main, so I redid them: SupportRun::buildFiles + filePart (FILES_CAP 150000, PART_MIN 2000): an over-cap file goes in part (header, constants, functions the plans name, whole, with doc) with a PART marker giving bytes given of total; under 2000 bytes of room it is named as not given. release-job-system.txt and release_job.py SYSTEM untouched (equal). Tests: tools/support-step5-tests/build_job_part.php ALL PASS: 13; no_dead_ends.php: 152 checks, 0 failed; test_batch_records.py: exit 0. Committed locally: tools/support-step5-tests/build_job_part.php and handoffs/508-build-job-part.patch (diff vs mirror 3146ab7, Sync 2027-01-01 23:25 UTC; git fetch of the mirror had no credential, so I could not confirm that is newest; plain git push of my commit returned 403 - R1, not routed around). send.py --check on the zip refuses: (1) the test may not be in the zip (R11/R13): take it out, it stays in the repo; (2-5) session_01CXLi5jxjSAwxtmy4CVDxmN holds sendBuildJob for #644 Release B until 2027-01-02T02:41:52Z and its zip sm-queue-six-b-644 carries app/lib/SupportRun.php whole, not live yet. I did not route around the claim. Needs: after #644 Release B is live and synced (or its claim lapses 02:41 UTC), re-apply handoffs/508-build-job-part.patch on the newest live SupportRun.php, zip only app/lib/SupportRun.php, send via send.py with ticket 508, confirm Live and synced, then re-run #2283.",
+   "actions": [],
+   "session": "st-3757-270102004722"
   }
  ]
 }
