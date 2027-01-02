@@ -89749,6 +89749,22 @@
     }
    ],
    "session": "st-4611-270102082825"
+  },
+  {
+   "n": 6755,
+   "task": 508,
+   "ticket": 101,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code (no data fault). app/admin/support-ticket-console.php:503 builds each stopped (No-go) task's Run button only inside the row's agent cell (td.ag); the phone CSS at :413 (tr.trow td.ag{display:none}) hides that cell at <=768px, so at 390 a stopped task shows only Stopped and a detail toggle: no Run. The only other Run (:550) sits in a thread line's next-step. There is no per-task menu at 390 and no greyed-with-reason state: :503 offers Run to everyone, and task_run (website/api/support.php:157 -> SupportRun::rerun) refuses only after the click. Existing menu pattern to reuse: details.more/.menu with $bxo/$mi helpers and $off(why) (:348,:358,:561). Fix: add a per-task menu item Run, shown in the phone row, for No-go tasks, greyed with the reason from a run-why check, plus a page test in tools/support-tests/. Files read only; no tests run.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 508,
+     "evidence": "Cause: td.ag hidden at 390 (console.php:413) holds the only task Run (:503); no menu, no greyed reason."
+    }
+   ],
+   "session": "st-508-270102083014"
   }
  ]
 }
