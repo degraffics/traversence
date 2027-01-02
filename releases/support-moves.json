@@ -91727,6 +91727,21 @@
     }
    ],
    "session": "st-4706-270102090734"
+  },
+  {
+   "n": 6921,
+   "task": 4703,
+   "ticket": 731,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, earlier results and tools/batch/release_job.py. Cause: build job rel-st4700-270102090644 (task #4700, TRV-20261225-00053) was refused at send because the API balance is 1.98 USD, at or under the 2.00 USD floor (Thresholds api_floor_usd; decisions/0183 s4.3); the code re-send failed the same way. Not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane (job() only builds the packet). Same cause as earlier tickets (tasks 4353, 4376). Fix: a top-up or new console balance reading above 2.00 USD (CFO lane, money, R36), then re-run task 4700 from TRV-20261225-00053. No code change; do not lower the floor. No test named.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause read: the Batch send was refused because the API balance (1.98 USD) is under the 2.00 USD floor (api_floor_usd, 0183 s4.3), not a job or Batch-lane defect. Needs the CFO lane to add API credit or enter a new balance reading above the floor; then re-run task 4700 on TRV-20261225-00053."
+    }
+   ],
+   "session": "st-4703-270102090645"
   }
  ]
 }
