@@ -81487,6 +81487,21 @@
    "evidence": "Read support-packet.json. Category Alert is right: the site's own code raised it (channel System), and decisions/0184 \u00a71 makes a failure the site found in itself an Alert. Area config/releases is right: the alert names a Batch release job (ticket #2531, component releases). Priority 3 (Due) and tier 1 (I) were stored provisionally. I confirm both. It is one release job that could not build because a named file was missing from its inputs, and nothing live is harmed. No tier above I is needed for that. Nothing changes, so no field is set.",
    "actions": [],
    "session": "st-4213-270102053807"
+  },
+  {
+   "n": 6082,
+   "task": 4211,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the job's answer (research/ai-results/site-build-rel-st2794-270102053304/rel-st2794-270102053304.md, cost.json: 45,661 input tokens, stop end_turn, $0.047): it answered CANNOT because app/lib/SupportQueue.php (the scope: reply, replyWhy, replyHeld, note) was not in its input; only website/api/support.php was. Checked the live mirror: site/app/lib/SupportQueue.php is 287,016 bytes / 3,166 lines (reply at 1486, replyWhy 1407, replyHeld 1436, note 1464), far more than the 45k-token input, and the job must return the whole file, so the file was left out by size. Support-ticket-console.php is 138,260 bytes, also too large. Cause: the release's scope is a whole-file rewrite of an oversized file, not a missing file in the request. Fix: split into releases whose files fit (or give a function-range excerpt with a patch-style return), then request the job again.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: rel-st2794 needs app/lib/SupportQueue.php (287 KB, 3,166 lines) returned whole; it exceeds the batch job input, so it was not given and the job answered CANNOT. Re-request with a scope that fits (function-range excerpts of reply/replyWhy/replyHeld/note, patch-style return) or split the release."
+    }
+   ],
+   "session": "st-4211-270102053806"
   }
  ]
 }
