@@ -80758,6 +80758,16 @@
    "evidence": "Read packet, decisions/0184 and faq.md. Cause: the ticket's subject is a truncated question (cut at 'Does the release check test a tic'). The ADR check's cited sources do not all exist: faq.md has '### I'm on the Traversence team. What is the ADR check on my ticket?' (line 535), but grep finds NO faq.md entry for 'Does the release check test a ticket's Done when before a release goes live?' nor for 'What does a ticket's check read before it says whether a live release did its job?'. The anchors quoted in diagnostic runs 1-4 are therefore generated from the question text, not from real entries, so the ADR check returns 'open' each time. Duplicate check lists other TRV-20261225 split tickets from task #2405 (same parent), matching the PM's ruling. 0184 only mentions Done-when as a field/owner (lines 241, 293), not the release-check-tests-Done-when question. So the gap is real: no FAQ entry answers that question (R16 candidate); no data error to correct.",
    "actions": [],
    "session": "st-368-270102052439"
+  },
+  {
+   "n": 6025,
+   "task": 371,
+   "ticket": 62,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, decisions/0069 (website/ and app/ folders) and decisions/0110 (data separation). No data fault exists: the ticket is a request to check which decision sets the folder and data-separation rules, and the thread's ADR check (runs 1-4) answered 'already set: 0069 and 0110'. Task #4145 ruled 'Close, already set' on the same sources. Cause: the question was already decided, so the site re-asked it. Nothing new to build. The duplicate check also lists TRV-20261225-00001/2/3/7/8 as siblings from task #2406. Fields confirmed: tier 1, category Issue.",
+   "actions": [],
+   "session": "st-371-270102052517"
   }
  ]
 }
