@@ -77297,6 +77297,22 @@
    "run": "53247408872",
    "evidence": "Actions run 53247408872 started (call st-4013-270102042015)",
    "session": "st-4013-270102042015"
+  },
+  {
+   "n": 5751,
+   "task": 4001,
+   "ticket": 42,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read release-send.yml (land: needs [pick, send], if pick.pr != '' with no always(), so a dead/timed-out send skips land and records nothing), release_send.py (record_target, record, cmd_land, record_refusal, refusal_key, recorded, ask_spent), queue.py record guard (~l.203-227), tools/workflow-tests/release_send_test.py (the named test). PLAN. Scope: extend in place, drop nothing (R3); no new tooling beyond the checklist item this ticket fixes (live harm: a dead send leaves no trace). Files and functions: (1) .github/workflows/release-send.yml: land gets 'if: always() && needs.pick.outputs.pr != ''' and 'needs.send.result' passed in env (SEND_RESULT); cmd_land's existing no-verdict path already runs when no 'sent' artifact exists, so add a first branch in release_send.py cmd_land: when SEND_RESULT in (failure, cancelled, timed_out/skipped-after-start) record one result 'release-send: PR #N not merged: the send job ended <result>, run <RUN_URL>. Next: a new push to the branch', keyed by refusal_key(head, 'send job ended <result>') and guarded by recorded(key) so it is once per head, never once per cooldown; claims/merge steps never run after a dead send. (2) tools/page-audit/release_send.py record_target/record: when the ticket is not on the list (queue.py refuses: 'isn't open on the Work queue') or is a support id, route through support_move.py record (the PM's thread) not queue.py; if that is refused too, write the record through record_refusal's key so 'recorded(key)' is true and the head is not re-sent until a push (cmd_next's existing skip-by-key). Record states it plainly, once. (3) run_failure.py/run-failures.yml: leave as is (it already lists 'Release send'; its default-lane record stays as the fallback, and land now records on the ticket itself). No change to queue.py's guard (it stays strict). Tests (tools/workflow-tests/release_send_test.py, run as: python3 tools/workflow-tests/release_send_test.py): add test_a_dead_send_job_records_once_naming_its_run (SEND_RESULT=failure and =cancelled: exactly one record containing the run URL, a second run adds none, no claim/push/merge called); test_a_handover_whose_ticket_left_the_list_is_recorded_once_for_the_pm (record_target/record go through support_move, one record per head key, cmd_next skips that head until a new head sha); test_the_workflow_land_runs_always_but_only_on_a_picked_pr (yaml check: land has always() and the pr != '' guard, the claims/merge step still requires a verdict marker). Existing tests (test_the_workflow_always_uploads_and_land_survives_a_missing_artifact, test_the_pr_code_runs_in_a_job_with_no_write_token_and_land_trusts_only_pick) must still pass; land keeps trusting only pick's output. Claims: checkout.py claims on .github/workflows/release-send.yml, tools/page-audit/release_send.py, tools/workflow-tests/release_send_test.py, taken before writing, from newest live copies. Tier 1 (routine), Tier 4 CTO review applies since release-send is a guard-rail path. FAQ: no visitor-facing change (staff tooling). Done-when unchanged; it names release_send_test for both clauses.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4001,
+     "evidence": "Plan names its files, functions and tests; recorded as the evidence."
+    }
+   ],
+   "session": "st-4001-270102041413"
   }
  ]
 }
