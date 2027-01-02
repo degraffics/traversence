@@ -74339,6 +74339,16 @@
    "evidence": "Done-when item 3 (Tests) names two tests; I ran both with SITE_APP. tools/support-step5-tests/live_rederive.php: PASS, '55 checks, 0 failed'. tools/release-watch-tests/watch.php: '48/54 passed', 6 FAIL: 'and an incident on it: rule, release, ticket, time, evidence, action'; 'a later tick records no second incident'; 'with its incident'; 'the ticket whose release is its zip gets the byte check as an outcome, and PmCommand::byteChecked sees it'; 'and so does the ticket its release.json names'; 'the next run reads nothing for a checked release and records nothing twice'. The run also logged schema errors from the test DB (missing tables and columns such as crawler_sources, session_at and role), so some of these failures may come from the test DB being out of date. I did not confirm that. Item 3 requires both tests to pass, so it is not met. Items 1 and 2 were unread by the live read; live_rederive.php passing covers them, and that test is named in the current Done-when.",
    "actions": [],
    "session": "st-275-270102025444"
+  },
+  {
+   "n": 5512,
+   "task": 256,
+   "ticket": 33,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause confirmed in tools/session-hooks/align.py release_problem (lines ~587-605): for 'gh pr merge' and 'gh api .../pulls/N/merge' it calls branch_adds_release(where), which runs 'git diff --name-only --diff-filter=A origin/main...HEAD' in the hook's cwd. So it reads the checked-out branch, not PR N's files; a merge run from another checkout passes. Fix: parse N from the command (pr merge N, pulls/N/merge), read PR N's added files (gh api repos/{owner}/{repo}/pulls/N/files or gh pr diff N --name-only), refuse when any starts with releases/inbox/ or releases/handover/; short timeout inside the 15 s, fail open with a stderr message saying so (as handover_preflight does); fall back to the current-branch check when N is not given. Tests to add in tools/rules-tests/test_session_hooks.py beside test_merging_a_release_pr_is_refused_and_a_docs_pr_still_merges: release PR refused from a clone on an unrelated branch (PR files stubbed), docs PR passes, slow/failed lookup fails open saying so. Tier 1, config/control, Done-when unchanged; decisions/0089 unrelated (ruled on task 3633).",
+   "actions": [],
+   "session": "st-256-270102025617"
   }
  ]
 }
