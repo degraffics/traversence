@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T03:49:37.041Z",
+ "at": "2027-01-02T04:49:36.795Z",
  "ready_to_run": [
   {
    "id": 2199,
@@ -48,14 +48,6 @@
    "tier": 5,
    "offered_utc": "2027-01-01T17:28:30Z",
    "at_utc": "2026-12-10T08:26:57Z"
-  },
-  {
-   "id": 905,
-   "what": "TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)",
-   "owner": "system · System Architect",
-   "tier": null,
-   "offered_utc": "2027-01-01T17:28:30Z",
-   "at_utc": "2026-12-10T18:24:36Z"
   },
   {
    "id": 2261,
@@ -5454,7 +5446,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -6617,11 +6609,11 @@
    "tier": null,
    "build_brief": "Task #905: TaskCall: a question is the next step, a stale apply redrafts, an unreachable site retries, a fenced ticket gets no build call (help plan G17, G15, G20)\nWhy: Scope and collect calls that record their one question end RESULT: fail (TaskCall.php 563, 574), so 14 tickets' correct calls became failures and help requests (G17); TaskCall::outcome doesn't call DraftCheck::onStaleApply or read MACHINERY_SITE (G15); an apply started on #220, fenced for the Founder, and send.py checks the fence only with --team-ticket (G20). (source: releases/help-plan.json G15, G17, G20; #628)\nGoal: The Project Manager's task calls keep working on their own: a question ends the pass as the next step, a stale apply is redrafted, an unreachable site is retried, and a Founder-briefed ticket gets no build call, so no help request is raised for what the machinery can handle.\nIn scope: app/lib/TaskCall.php, app/lib/DraftCheck.php, tools/pm-task/task-call-test.php, tools/pm-task/test_outcome.py\nDone when: On the live Queue (admin), a scope or collect call that records its question shows the ticket asked with no incident and no help request; a stale apply shows a redraft record and an unreachable verify a retry, each with no help request; a brief_to founder ticket has no apply call started; G17's tickets show no open help requests; php tools/pm-task/task-call-test.php and python3 tools/pm-task/test_outcome.py pass\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "a scope or collect call that records its question shows the ticket asked with no incident and no help request, a stale apply a redraft record, an unreachable verify a retry, and a brief_to founder ticket no apply call started; G17's tickets show no open help requests; php tools/pm-task/task-call-test.php and python3 tools/pm-task/test_outcome.py pass",
-   "session": "",
+   "session": "PM task call (905-270102041120)",
    "returned": "",
    "help": [],
    "lane": "project-manager",
-   "ready": true,
+   "ready": false,
    "priority": 2,
    "expedited_utc": "",
    "expedited_why": "",
@@ -6630,9 +6622,9 @@
    "offered_utc": "2027-01-01T17:28:30Z",
    "brief_to": "build",
    "fence": "backend",
-   "shown": "planning",
-   "shown_stage": "Planning",
-   "status": "Waiting on the PM",
+   "shown": "building",
+   "shown_stage": "Building",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10668,7 +10660,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10915,7 +10907,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10954,7 +10946,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -10993,7 +10985,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11590,7 +11582,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11629,7 +11621,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11701,7 +11693,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -11767,7 +11759,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Stalled",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12564,7 +12556,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. checkout.py refuses a claim (whole-file or function) whose zip would change a function another open ticket holds, naming the holder.\n2. The zip check and checkout.py judge the same unit (function or file), so a claim checkout.py accepts never blocks another ticket's zip.\n3. Tests for both.",
-   "session": "",
+   "session": "PM task call (2382-270102041111)",
    "returned": "Returned to the queue Jan 1, 11:27 UTC: PM task call (2382-261231232540) was silent on it.",
    "help": [],
    "lane": "release-qa-lead",
@@ -12577,7 +12569,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -12597,7 +12589,7 @@
    "tier": null,
    "build_brief": "",
    "done_when": "1. A builder reads the live mirror without attaching a second repository (a read-only fetch path), so its session reads .claude/settings.json; checked by a builder session's /status or a refused-rule test.\n2. send.py and the tests take the test database from a repo config file, not an env prefix, so the plain command matches its allow rule.\n3. The merge of a release PR whose gates are all Go on its ticket is done by code (a workflow that reads the ticket's gate moves), never by the builder's session.\n4. One full release goes from send to live with no person approving a step.",
-   "session": "",
+   "session": "PM task call (2383-270102041116)",
    "returned": "Returned to the queue Jan 1, 11:27 UTC: PM task call (2383-261231232543) was silent on it.",
    "help": [],
    "lane": "project-manager",
@@ -12616,7 +12608,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "In progress",
    "late": false
   },
   {
@@ -13380,7 +13372,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -21540,7 +21532,7 @@
    "item": "Alarm: The Work queue's drain stays down",
    "what": "Alarm: The Work queue's drain stays down",
    "was": "task",
-   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (7 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
+   "why": "It stays down: open since Jan 1, 17:35 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: The Work queue's drain set aside by the scheduler (8 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6854. Opened by the system; it closes ",
    "source": "The system: an alarm (dispatch:queue_drain_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21572,14 +21564,14 @@
    "late": false
   },
   {
-   "id": 2677,
-   "at_utc": "2027-01-01T23:35:09Z",
+   "id": 2678,
+   "at_utc": "2027-01-02T04:20:08Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: a PM run changed nothing (#2035)",
    "what": "Guard rail: a PM run changed nothing (#2035)",
    "was": "task",
-   "why": "The deciding PM's triage run (asked at 23:31 UTC: a change on #714: a end record (and 11 more changes)) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 319 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing ",
+   "why": "The deciding PM's triage run (asked at 04:15 UTC: a change on #47: a proposal needs approval) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 317 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its recor",
    "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -22045,6 +22037,24 @@
    "count": 123,
    "last_day": [
     {
+     "record": 49407,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 04:35 UTC · A fetched batch answer (Jan 2, 04:21 UTC) not applied: no file…"
+    },
+    {
+     "record": 49391,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 04:17 UTC · A fetched batch answer (Jan 2, 04:01 UTC) not applied: no file…"
+    },
+    {
+     "record": 49325,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 03:58 UTC · A fetched batch answer (Jan 2, 03:39 UTC) not applied: no file…"
+    },
+    {
      "record": 49300,
      "ticket": 2263,
      "kind": "incident",
@@ -22145,24 +22155,6 @@
      "ticket": 2271,
      "kind": "incident",
      "words": "R6: PM task call (2271-270101112720) · task #2271 · 2027-01-01 23:30 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49202,
-     "ticket": 2271,
-     "kind": "incident",
-     "words": "0182: ticket #2271 · task #2271 · 2027-01-01 23:30 UTC · No activity for 6 hours at Confirmation (Priority 2: its stall…"
-    },
-    {
-     "record": 49189,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-01 23:15 UTC · A fetched batch answer (Jan 1, 23:02 UTC) not applied: no file…"
-    },
-    {
-     "record": 49188,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "R6: PM task call (2263-270101030807) · task #2263 · 2027-01-01 23:15 UTC · claim held with no sign of work since Jan 1,…"
     }
    ]
   },
@@ -22195,13 +22187,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4705,
+   "agent": 4788,
    "escalation": 0,
    "substitution": 1693,
    "person": 574,
    "governance": 0
   },
-  "agent_share": 0.735,
+  "agent_share": 0.739,
   "days": [
    {
     "day": "2026-12-20",
@@ -22309,7 +22301,7 @@
    },
    {
     "day": "2027-01-02",
-    "agent": 56,
+    "agent": 139,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
@@ -22407,7 +22399,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 1965,
+    "agent": 2007,
     "escalation": 0,
     "substitution": 1114,
     "person": 332,
@@ -22439,7 +22431,7 @@
    },
    {
     "role": "result vs time (#2067)",
-    "agent": 1313,
+    "agent": 1348,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22447,7 +22439,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 399,
+    "agent": 405,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23358,7 +23350,7 @@
    {
     "day": "2027-01-02",
     "role": "Project Manager",
-    "agent": 55,
+    "agent": 97,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -23375,8 +23367,17 @@
    },
    {
     "day": "2027-01-02",
+    "role": "result vs time (#2067)",
+    "agent": 35,
+    "escalation": 0,
+    "substitution": 0,
+    "person": 0,
+    "governance": 0
+   },
+   {
+    "day": "2027-01-02",
     "role": "the deciding PM (#2035)",
-    "agent": 1,
+    "agent": 7,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23563,9 +23564,9 @@
  },
  "sections": {
   "needs": 0,
-  "planning": 393,
+  "planning": 392,
   "briefs_being_completed": 10,
-  "building": 7,
+  "building": 8,
   "implementation": 0,
   "confirmation": 136,
   "stuck": 47,
