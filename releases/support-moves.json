@@ -77706,6 +77706,22 @@
     }
    ],
    "session": "st-4019-270102042310"
+  },
+  {
+   "n": 5783,
+   "task": 3979,
+   "ticket": 47,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read ticket 47 thread and decisions/0184. The open question was the ADR check's 'open' (nothing sets task numbers on the support page). grep of 0184 shows tasks are acted on by number (task_withdraw/task_done, line 332) but no rule forbids or sets showing it. This is an in-place extension of the existing task rows (R3), Tier I, and it serves the agents' own machinery (R0): code refuses wrong ids, so showing the real id removes guesswork like ticket 2's 285-300 range. Decided here; the Diagnose task 326 then runs.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Show each task row's number (#N) on /admin/dashboard/support/<id> and in the live read, extending the existing task rows in place. Tier I, decided by the PM: no existing decision sets or forbids it; it serves the machinery (acting on tasks by number, 0184 typed actions). Build must keep 390px layout without sideways scroll, and add a test at 1280 and 390.",
+     "cite": "decisions/0184-the-support-queue.md (typed actions, line 332); CLAUDE.md R0, R3, R17"
+    }
+   ],
+   "session": "st-3979-270102042331"
   }
  ]
 }
