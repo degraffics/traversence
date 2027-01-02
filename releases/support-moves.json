@@ -97798,6 +97798,16 @@
    "session": "st-4999-270102113600",
    "to": "CEO",
    "question": "Decision (nothing changes on the site yet): the API balance is 1.98 USD against the 2.00 USD floor. Will Jason top up the Anthropic API credit, then read the new balance from the console and enter it under Thresholds & gates > API balance so task #4956 can be re-run?"
+  },
+  {
+   "n": 7413,
+   "task": 4997,
+   "ticket": 755,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet (request, 30-line thread, 4 results) and tools/batch/release_job.py. release_job.py only builds the job dict (job()); it has no send logic, so the packet, ReleaseJob and the Batch lane are not at fault. The send of rel-st4986-270102112943 was refused by the API balance guard: $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3), and the code re-send hit the same stop. Changing the threshold or the guard would break a designed money guard, and spending is the money line (0180/0183), not decided here. No files change, so no new test is needed. The only step: once a new console API balance reading above $2.00 is recorded (Thresholds & gates, API balance), re-run task #4986 from ticket TRV-20261225-00082. The guard lifts at once on that reading. Tier 1 and priority 3 stay as stored.",
+   "actions": [],
+   "session": "st-4997-270102113556"
   }
  ]
 }
