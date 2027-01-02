@@ -79355,6 +79355,16 @@
     }
    ],
    "session": "st-4107-270102045147"
+  },
+  {
+   "n": 5915,
+   "task": 4108,
+   "ticket": 675,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: research/ai-results/site-build-rel-st4092-270102044947/rel-st4092-270102044947.md (batch msgbatch_016vwjFWaXSL3rXC7nAdrG76, end_turn, $0.0236) and tools/page-audit/donewhen.py. Cause: the build job was given only app/lib/ReleaseWatch.php, but the fix it was asked for lives in tools/page-audit/donewhen.py (chain_compare, inner run(over), ~line 569-600), send.py pipeline_check (line ~390) and the Gate708 area of tools/page-audit/test_r12_sends.py. It refused with CANNOT rather than guess; nothing was changed, no harm live. The job's scope can't list tools/ paths, so it needs a tooling release with those files' current contents. test_r12_sends.py was not carried in the packet (size limit), so its content was not read. Next: re-request the job as a Python/tooling release naming donewhen.py, send.py and test_r12_sends.py in its files.",
+   "actions": [],
+   "session": "st-4108-270102045148"
   }
  ]
 }
