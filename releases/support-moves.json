@@ -77067,6 +77067,16 @@
    "run": "53246630672",
    "evidence": "Actions run 53246630672 started (call st-4000-270102041242)",
    "session": "st-4000-270102041242"
+  },
+  {
+   "n": 5732,
+   "task": 3990,
+   "ticket": 42,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: read the packet, decisions/0184 (its \u00a73-era notes on release-send at l.263, the queue-as-git-database, and release_send.py's docstring: gates, one automatic retry, 'a refusal with no code opens a ticket') and 0062 (identities; unrelated to this ticket). No ruling on the ticket's thread (the only ruling entry is the PM's 'Not Jason's own' note on the clock); no decision forbids or sets a record for a dead send job or a ticket off the list. This removes nothing (R3: extend in place, no --drops), so no Prior Ruling Check for a drop is needed. Nothing new is decided: it carries out 0184 \u00a73 'checked by code' and R0. PLAN (files/functions/tests): (1) .github/workflows/release-send.yml: land runs after a dead send (if: always() && pick.pr != '' with send.result in failure/cancelled/timed_out handled by a small 'if: failure()' step) and calls release_send.py a new 'record-dead' command with the run URL; (2) tools/page-audit/release_send.py: new cmd record-dead writes one record 'send job ended <conclusion>, run <url>' on h['ticket'] once per head via refusal_key; record_target sends a ticket that left build-requests.json (or a support id) through support_move.py record, not queue.py, and marks the head as told so it is not sent again until a push; the record lands where the Project Manager sees it; (3) .github/workflows/run-failures.yml / tools/pm-run/run_failure.py: add 'Release send' to LANE only as fallback to the default lane, no per-cooldown loss (leave as is if (1) covers it). Tests in tools/page-audit/release_send_test.py: (a) a send job that dies leaves exactly one record naming its run (run twice: still one); (b) a handover whose ticket left the list is recorded once, via support_move, and next does not pick its head again until a new push. Run: python3 tools/page-audit/release_send_test.py. Tier 1 stands; it is machinery (the release pipeline), so the build goes to the CTO's Tier 4 review if it touches send.py's PIPELINE files (release-send.yml counts as a pipeline file).",
+   "actions": [],
+   "session": "st-3990-270102040930"
   }
  ]
 }
