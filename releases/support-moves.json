@@ -100071,6 +100071,23 @@
    "run": "53298148257",
    "evidence": "Actions run 53298148257 started (call st-5135-270102123503)",
    "session": "st-5135-270102123503"
+  },
+  {
+   "n": 7602,
+   "task": 649,
+   "ticket": 146,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in live code (read: site/website/js/tv-ask.js:653, site/website/js/admin-kit.js:82, site/website/api/spell.php:11,14). tv-ask.js's spell check (the one that sends a draft's text, up to 600 chars) does fetch('/api/spell.php?t=' + encodeURIComponent(text)): a GET with the draft text in the URL, so it lands in server logs. spell.php reads only $_GET['t'] (line 11; k=1 fit check at line 14), so it has no POST path. admin-kit.js:82 does the same for item-name fit checks (t sliced to 160, k=1). No spell-post-test exists in tools/ (ls tools | grep spell empty). Fix needed: (1) spell.php accepts POST body t (and k), keeping GET for compatibility only until the JS is switched, per R32 the text travels wrapped via tv-ask/tvSafe conventions; (2) tv-ask.js:653 and admin-kit.js:82 send method POST with the text in the body; (3) add tools/spell-tests/spell-post-test asserting no request URL to /api/spell.php carries draft text; (4) R16 FAQ only if it mentions it. Category Issue, area config/control, Tier 1 confirmed by the data: a small transport change in two JS callers and one endpoint.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: send spell requests by POST (spell.php, tv-ask.js:653, admin-kit.js:82) and add spell-post-test",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-649-270102123047"
   }
  ]
 }
