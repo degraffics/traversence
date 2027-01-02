@@ -95541,6 +95541,22 @@
    "run": "53285642181",
    "evidence": "Actions run 53285642181 started (call st-4907-270102103716)",
    "session": "st-4907-270102103716"
+  },
+  {
+   "n": 7233,
+   "task": 592,
+   "ticket": 128,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in live-mirror code (site/app). The #st-wait Review step (admin/support-ticket-console.php tv_support_founder box, ~l.181-205) renders only the brief's one line: SupportQueue::founderQuote() of the CEO task's next_step, via SupportQueue::openBriefs() (lib/SupportQueue.php:2359, q = support_tasks.next_step of a No-go CEO task; line 2367) and SupportRun::founderAsks() (lib/SupportRun.php:3114). Output: h2 short question (first sentence, max 220 chars) + 'What the CEO asks' with tv_support_links() of that text, 'Why it's yours' (line/time), then Decide. The data model has no parts: a brief is a single free-text string, with no evidence/options/recommendation fields; no code checks for them (matches move 21903). Links: tv_support_links() only links text already written as URLs, so repo paths like claude-docs/support-queue-playbooks.md stay plain text (ticket 5's case). Fix is in the Review step plus a parts check on a brief's text/structure; grep found no existing four-part brief renderer or test in site/app or tools/*support*-tests. Ticket fields confirmed (tier 1 stands per PM ruling).",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 592,
+     "evidence": "Cause: waiting-brief Review step shows only founderQuote(next_step) one line; brief has no structured parts; tv_support_links links only URLs, not repo paths (support-ticket-console.php ~181-205; SupportQueue.php:2359-2370)"
+    }
+   ],
+   "session": "st-592-270102103352"
   }
  ]
 }
