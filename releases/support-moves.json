@@ -97487,6 +97487,16 @@
    "evidence": "Read the packet (request, 17-line thread, 3 earlier results) and tools/batch/release_job.py, decisions/0184 \u00a71. Category Alert confirmed: a failure the site found in itself is an Alert (0184 \u00a71; Intake's rule). Area config/releases confirmed: the raising component (ReleaseJob/Batch lane, build job rel-st4986-270102112943) is the releases section. Priority 3 (Due) and tier 1 confirmed as stored: the stated error is a send refused at the API balance floor ($1.98 vs $2.00, decisions/0183 \u00a74.3 api_floor_usd), which is a guard rail working as designed, not a defect in release_job.py (which only builds the job dict). No field changed. Cause for the diagnosing tasks: the balance is under the floor, so the fix is a top-up/waiting, not code; any spend decision is the CFO/Tier 5 money line, not decided here.",
    "actions": [],
    "session": "st-4991-270102112949"
+  },
+  {
+   "n": 7388,
+   "task": 4989,
+   "ticket": 755,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), task #4988 result, tools/batch/release_job.py and decisions/0184. Cause: the alert's own text says build job rel-st4986-270102112943 (ticket TRV-20261225-00082, task #4986) was 'not sent: the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'; AI and Batch sends wait for a new balance. The re-send by code hit the same floor. So this is not a defect in the job's packet, release_job.py (it only builds the job JSON; no send logic) or ReleaseJob: it is the money guard working as designed. The fix is a balance above $2.00 (a top-up, a money-line matter for the CFO/Tier 5 per 0180/0183), after which task #4986 is re-run from its ticket. No code change is indicated; the alert is a symptom of the balance. I did not change any thresholds.",
+   "actions": [],
+   "session": "st-4989-270102112946"
   }
  ]
 }
