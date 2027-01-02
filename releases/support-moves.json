@@ -91188,6 +91188,16 @@
    "run": "53275695747",
    "evidence": "Actions run 53275695747 started (call st-4674-270102090157)",
    "session": "st-4674-270102090157"
+  },
+  {
+   "n": 6875,
+   "task": 526,
+   "ticket": 107,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (read in live mirror code): app/lib/Notify.php deliverEmail() (lines 690-720) draws the branded card (Mailer::card) ONLY for kind founder.reminder (line 715: if kind === 'founder.reminder'). founder.batch, founder.decision, founder.critical and founder.message (kinds defined Notify.php:85-89; built in FounderMail::batch/decision/critical/messageOf) pass $html = '' to Mailer::send, so they go as plain text. Their plain text also carries raw addresses: the text part prints '<button>: <raw link>' (line 694) and the footer prints raw URL https://traversence.com/admin/dashboard/comms (line 697), and the reminder-only footer REMIND_FOOT is used for the card, so the other kinds have no card footer defined. Mailer::card (Mailer.php:82) returns '' unless title, button and a https://traversence.com/ url are present, so a founder.message with no url (messageOf adds a button only when url is set) would also need a fallback button. Fix scope: in deliverEmail draw Mailer::card for every founder.* kind with a per-kind footer (batch/decision/critical/message), keep a plain-text alternative without raw addresses, give message-without-link a safe fallback (plain card or link to the Pulse), and add a mail test rendering each of batch, decision, critical, message, reminder and asserting card markup present and no raw http/@ addresses in the body. Existing tests (tools/notify-founder-tests/*.php, tools/founder-tests/test_no_stale_sends.php) do not check the card, so the Done-when's mail test is new. Source: decisions/0172 note 2026-11-27; Notify.php; FounderMail.php; Mailer.php.",
+   "actions": [],
+   "session": "st-526-270102085643"
   }
  ]
 }
