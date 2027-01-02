@@ -90688,6 +90688,26 @@
    "run": "53274899678",
    "evidence": "Actions run 53274899678 started (call st-4668-270102085406)",
    "session": "st-4668-270102085406"
+  },
+  {
+   "n": 6834,
+   "task": 4614,
+   "ticket": 106,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read send.py:380-386: PIPELINE (files that trigger tools/batch-tests/e2e_chain_test.php before a send) lists 13 app/lib files and not app/lib/Database.php, so a Database.php-only zip skips the chain test, as the ticket says. Database.php is the connection every chain step opens, and its .env loader caused the 2026-12-18 outage (#2308, noted in the file itself): a live harm, so it meets R5. Tier I: a release-gate fix inside the existing rule (#1136 r5). No new decision is needed. The open question is the time-allowed overrun, not a Founder ruling.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: add app/lib/Database.php to send.py PIPELINE so a zip touching it runs the end-to-end chain test. Add a case to the release_send test (zip carrying only Database.php -> chain test runs). The Done-when stands as written. The escalation is answered, so the Diagnose tasks resume.",
+     "cite": "tools/page-audit/send.py:380-386 (#1136 r5); app/lib/Database.php (#2308 outage); CLAUDE.md R5, R20"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered within Tier I: the gap is confirmed (Database.php is missing from send.py PIPELINE). The fix is to add it and test it with a Database.php-only zip. Diagnosing continues with task 523."
+    }
+   ],
+   "session": "st-4614-270102084906"
   }
  ]
 }
