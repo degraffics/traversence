@@ -89910,6 +89910,23 @@
    "run": "53273287980",
    "evidence": "Actions run 53273287980 started (call st-4615-270102083757)",
    "session": "st-4615-270102083757"
+  },
+  {
+   "n": 6769,
+   "task": 4623,
+   "ticket": 724,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the two named files. Category Alert: the site raised it from its own record (build-job-st4618), matching 0184 \u00a71's Alert playbook, and no other ticket is affected. Area config/releases: the component is the release build job (tools/batch/release_job.py, Batch lane). Priority 3 (Due) kept: it blocks one build job and no live harm is shown. Tier 1 kept: the request names the cause as a guard rail (API balance $1.98 at or under the $2.00 floor, api_floor_usd, decisions/0183 \u00a74.3), which the code did right by refusing to send. No money is spent here. A top-up is a separate Tier 5 matter, and this ticket doesn't authorize it. Nothing was defaulted without saying so.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #4618's build job is sent and its result recorded, or the API floor block is recorded as the cause and the job is re-queued once the balance is above the floor.",
+     "cite": "decisions/0183 \u00a74.3; decisions/0184 \u00a71"
+    }
+   ],
+   "session": "st-4623-270102083322"
   }
  ]
 }
