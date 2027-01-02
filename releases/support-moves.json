@@ -86406,6 +86406,23 @@
    "run": "53265349640",
    "evidence": "Actions run 53265349640 started (call st-4420-270102071915)",
    "session": "st-4420-270102071915"
+  },
+  {
+   "n": 6477,
+   "task": 4466,
+   "ticket": 682,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Fix = a code/plan fix (machinery, no site data or setting change). Checked: the batch answer research/ai-results/site-build-rel-st2789-270102053256/rel-st2789-270102053256.md says CANNOT: no files carried and release 2 too big. All four named files exist in the repo: traverse-3way-sync/sync-app/lib/SupportQueue.php (287016 bytes, too large to carry whole in one answer), traverse-3way-sync/sync-app/admin/support-console.php, design/mockups/2487/build-notes.md (2246 bytes), tools/support-step5-tests/support-list-status-test.php (562 bytes). PLAN: split release 2 of #2526 into four releases, each naming its files and carrying only those whole: (A) status row and split line + priority-then-tier ordering; (B) folding sections kept per login + first 5 and See all; (C) search and filters + waiting line; (D) phone rows at 390 and short titles. Because SupportQueue.php is ~287KB, release A first moves the list-building functions into a new small file app/lib/SupportList.php (SupportQueue.php keeps thin delegating stubs, a minimal edit carried as a targeted excerpt or patch), so B-D edit only SupportList.php, support-console.php, build-notes.md and the test. Files per release: SupportList.php (new in A), support-console.php, design/mockups/2487/build-notes.md, tools/support-step5-tests/support-list-status-test.php extended per release (status row, ordering, folding, filters, phone rows); run with php tools/support-step5-tests/support-list-status-test.php \"$SITE_APP\". Each job request must list these files in its task so they are carried in full.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Release 2 of ticket #2526 is split into four releases (status row and ordering; folding and per-login state; search, filters and waiting line; phone rows and short titles), each requested with the files it names carried in full (SupportList.php split out of the 287KB SupportQueue.php, support-console.php, design/mockups/2487/build-notes.md, support-list-status-test.php), and each builds.",
+     "cite": "Batch answer rel-st2789-270102053256 and results #4195/#4196"
+    }
+   ],
+   "session": "st-4466-270102071501"
   }
  ]
 }
