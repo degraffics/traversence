@@ -91822,6 +91822,21 @@
    "run": "53276920516",
    "evidence": "Actions run 53276920516 started (call st-4718-270102091330)",
    "session": "st-4718-270102091330"
+  },
+  {
+   "n": 6930,
+   "task": 4709,
+   "ticket": 107,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read: support-packet, decisions/0172 note 2026-11-27, site/app/lib/Notify.php deliverEmail ~l.690-720 and REMIND_FOOT l.478, Mailer::card l.82, FounderMail l.572-594, tools/notify-founder-tests/founder.php). Scope: FounderMail kinds founder.batch/decision/critical/message/reminder; Done-when stands unchanged (ticket; Tier I ruling st-4627; Prior Ruling Check PASS by CIO, task 4688). Nothing dropped (R3): extend in place. CHANGES: (1) app/lib/Notify.php deliverEmail: draw Mailer::card for every kind starting 'founder.' (not only reminder), using a new private const FOUNDER_FOOT (kind => footer sentence, link label, https://traversence.com/admin/dashboard/comms) named for what each email is; REMIND_FOOT kept for the reminder. If the card returns '' call FounderMail::broke as the reminder does. (2) Plain-text part for founder.* kinds: no raw addresses: print the button label only (the card carries the link), footer without URLs; non-founder kinds unchanged. (3) founder.message with no url: Mailer::card needs title+button+ours-url, so messageOf (FounderMail.php ~l.572) falls back to the button 'Open your Pulse' -> https://traversence.com/user/dashboard.php#pulse (staff: /admin/dashboard/comms). (4) FounderMail::tokenExpiry (l.~593): remove the raw https://traversence.com/admin/config/preflight#pf-svc-github from the words; make it the button (withButton 'Open the token page' already targets github.com, which Mailer::card refuses as not ours, so the card's button for that kind becomes the preflight link and the GitHub settings page is named in words without its URL). Also check batch/decision/critical bodies for raw URLs/emails and move any to the button. CLAIMS (files to claim via checkout.py before writing): app/lib/Notify.php, app/lib/FounderMail.php; plus one new test; FAQ entry under app/ui/faq/ if visitor-visible wording changes (R16; these go to the Founder only, so likely none), zip-check clean, R37 PHP 8.0 syntax. TEST (new): tools/notify-founder-tests/card.php, run as php tools/notify-founder-tests/card.php \"$SITE_APP\": renders each of batch, decision, critical, message (with and without url), reminder through the real Notify::deliverEmail with Mailer::send stubbed to capture $text and $html; asserts: html non-empty and contains the Traversence header, exactly one button, no raw 'http' text outside href attributes (strip tags/hrefs then regex https?:// and @), text part has no http(s):// or email address; a card failure opens the FounderMail::broke ticket. Existing tests to keep green: tools/notify-founder-tests/founder.php, messages-direct.php, nodevice.php, sent-push.php, tools/founder-tests/test_no_stale_sends.php. Integration map: messages -> Notify::send -> comms_messages -> deliverEmail -> Mailer::send (html beside text); push/Pulse views read title/body, unchanged. Risk: Tier 1, Founder-only recipients; staging holds mail, so no live send is needed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: draw Mailer::card for all founder.* kinds via FOUNDER_FOOT, strip raw addresses from the text part and tokenExpiry body, fallback button for messages without a link, and a new mail test tools/notify-founder-tests/card.php renders each kind and checks card markup and no raw addresses."
+    }
+   ],
+   "session": "st-4709-270102090839"
   }
  ]
 }
