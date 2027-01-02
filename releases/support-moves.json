@@ -93475,6 +93475,21 @@
    "evidence": "Prior Ruling Check (Tier IV, R3): this ticket asks for no removal or reshaping of anything. Per task #544 it is a fragment of task #2449's proposal cut at 200 characters ('0182 (The sy'), and 'Deleting or reshaping major data' is only a boundary label (GaugeTasks::BOUNDARIES), not a record to delete. Checked decisions/0184 (supporting file) and git grep 0182: 0182 is replaced by 0183, and 0184 governs the queue. No prior ruling is breached and no drop needs --drops. Rulings on the thread (#4685, #4746) are agent notes, not Jason's own words; nothing here claims his approval. Plan: no file changes and no tests, because there is nothing to build or remove. The ADR manager's check stays open: no decision sets this text. Tier 1 as mapped stays unless the ADR manager rules otherwise. Suggest closing as a fragment with no work, or merging it into task #2449 from Related tickets.",
    "actions": [],
    "session": "st-4785-270102094407"
+  },
+  {
+   "n": 7066,
+   "task": 4786,
+   "ticket": 735,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes. The job rel-st4757-270102093118 was refused by the api_floor_usd guard (balance $1.98 <= $2.00 floor; decisions/0183 \u00a74.3), not broken. Files touched: none (ApiBalance.php, release_job.py, ReleaseJob and app/lib/Mailer.php stay as they are; Mailer::sendCode is task #4757's payload on TRV-20261225-00059, not this ticket's). Steps: (1) CFO lane (R36, 0183 \u00a74.3; money is never a session move): the API balance is funded, or a new console reading above $2.00 is recorded, which lifts the stop at once. (2) Re-run task #4757 from TRV-20261225-00059. (3) Done-when check: the balance reads above $2.00 and the job sends without the floor refusal. Tests: tools/batch-tests/e2e_chain_test.php covers the floor ('the floor is a Thresholds setting, $2 by default' step, line 879). I ran it: 34/36 steps pass, 7 checks failed. I did not check whether the floor step was among the failures, and the run is not proof of the fix. The real proof is the accepted send of task #4757's job. Done-when already set on the ticket; unchanged.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan: no code, data or setting change. Waiting on the CFO lane to fund the API balance above the $2.00 floor (decisions/0183 \u00a74.3, R36); then task #4757 is re-run from TRV-20261225-00059. Done when the balance is above the floor and the job sends without the floor refusal."
+    }
+   ],
+   "session": "st-4786-270102094409"
   }
  ]
 }
