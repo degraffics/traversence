@@ -74498,6 +74498,55 @@
    "evidence": "Read the packet, rulings and tools/session-hooks/align.py. Cause: align.py line 37 (cloud = CLAUDE_CODE_REMOTE=='true' and not GITHUB_ACTIONS) and line 41 (session id from CLAUDE_CODE_REMOTE_SESSION_ID) read the hook's env, but the checked command text is not scanned, so 'GITHUB_ACTIONS=true send.py --door-only' or 'CLAUDE_CODE_REMOTE_SESSION_ID= queue.py --as ...' passes pre. No --door-only refusal exists (grep finds none). Confirmed: fields are right (tier 1, Done-when items 1 and 3 build now, item 2 is a Suggest a change to TeamRunner::TERRITORIES for its Tier 4 executive, per the recorded ruling). Baseline: python3 tools/rules-tests/test_session_hooks.py = 51 tests OK. Next: a build task that adds the prefix and --door-only refusals in align.pre and tests for the five surviving mutations.",
    "actions": [],
    "session": "st-259-270102030016"
+  },
+  {
+   "n": 5526,
+   "task": 3879,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet+thread: build-batch job returns CANNOT on tasks #3865/#3866/#3867 (ticket mismatch in release.json; SupportRun.php ~337KB not given; ReleaseJob has no PATCH handling), so a 'build' action (Batch lane) cannot make its own fix; earlier session task #3630 timed out twice at 90 min because scope was too big. BuildFiles.php and build_files_outline.php do not exist in main yet. Ruling: expedited machinery fix by session (R0 / 0184 s8), split into three small session tasks run in order.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The Batch build lane cannot build its own fix (tasks #3865-#3867 all returned CANNOT; same packet gives the same answer). The fix is run as session tasks (action task), not build, in three small steps, each committed to main before the next: (1) new files only: app/lib/BuildFiles.php::given + tools/batch-tests/build_files_outline.php, test PASS; (2) SupportRun::sendBuildJob calls BuildFiles::given, reading only that method by line range (grep -n, sed -n), plus release_job.py prompt; (3) ReleaseJob PATCH blocks (old text exactly once, else CANNOT) with its test, then send.py as one release naming this ticket TRV-20270101-00086 (release.json ticket must match), byte-checked, then re-run #2254. Each step ends within 60 minutes; never open SupportRun.php whole.",
+     "cite": "CLAUDE.md R0 (only machinery bypasses the site, 0184 s8); decisions/0184-the-support-queue.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3865,
+     "reason": "Batch lane returned CANNOT; replaced by a session task."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3866,
+     "reason": "Batch lane returned CANNOT; replaced by a session task."
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3867,
+     "reason": "Batch lane returned CANNOT; replaced by a session task."
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 1 of 3 (session): create NEW files only: app/lib/BuildFiles.php with given(path, txt, room, slices) (whole file if it fits, else outline with line numbers plus named slices path#Class::method and slices the task text names) and tools/batch-tests/build_files_outline.php. Do not open SupportRun.php or ReleaseJob.php. Run php tools/batch-tests/build_files_outline.php \"$SITE_APP\"; cite PASS lines; commit to main.",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 2 of 3 (after 1, session): in SupportRun::sendBuildJob replace the drop-whole-file branch with BuildFiles::given (read paths also from task text and request; keep the 150000 total); update tools/batch/release_job.py prompt for outline plus slices. Read only sendBuildJob by line range (grep -n then sed -n), never the whole file. Extended build_job tests PASS; commit to main.",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 3 of 3 (after 2, session): add ReleaseJob PATCH-block handling (old text must occur exactly once, else CANNOT; never a partial file) with its test; ship BuildFiles.php, SupportRun.php, ReleaseJob.php, release_job.py and the test with send.py as one release whose release.json ticket names this ticket (TRV-20270101-00086); when live and byte-checked, re-run task #2254 (TRV-20261226-00062).",
+     "action": "task",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3879-270102030011"
   }
  ]
 }
