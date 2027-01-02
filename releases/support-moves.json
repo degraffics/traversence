@@ -69582,6 +69582,20 @@
    "evidence": "Jason's example (verbatim, relayed): 'example would be we need to change https://traversence.com/listing/view.php?id=8807 which would stop the original link on the go code from working.' Added to Done when: when a page's address changes (new URL scheme, merge, move), every code pointing at the old address keeps working. CTO chooses: (a) a page code for a listing/place stores the record (entity type + id) and resolves to its current URL at scan time (preferred, survives any future change), or (b) the URL change repoints every affected code (Undo) and the old path redirects. Test with listing 8807's code trvgo.us/596fw5.",
    "key": "sm-go-codes-dynamic",
    "at": "2027-01-02T00:59:27Z"
+  },
+  {
+   "n": 5134,
+   "event": "record",
+   "kind": "result",
+   "note": "ADR reading: confirmed (1)-(4) against 0094, 0096, 0098 4a, ShortCodes.php, QrIssue.php and FAQ 0020/0060/0070/0080/0137; 4a already says every code may go dynamic, so this extends it to every kind (page, go, url, vcard, ours), Wi-Fi (QrIssue::DIRECT) excepted. Replaces 0094 'page: never edited', the stored static/saved split and C2c's 'issueGo dynamic 0'. Corrections for the build: (a) business listing codes on a lapsed plan go to the listing page (0094, ShortCodes::resolve), not locked to last destination: that stands; (b) bought GO Codes have no owner edit path today (owner is qr_issued's buyer, only staff Fix): the gated owner edit must reuse QrIssue::fix; (c) refund/chargeback switch-off must stay beyond the owner (setActive guard like staff:); (d) repointing a page code must clear/move target_key so forPage doesn't hand it out for the old page; (e) guests have no gate: staff only. Money: no new charge or spend (R36, R29, 0178 unchanged); nothing sold as static loses anything (CS Fix already allowed). CFO to weigh: QR plan now opens editing of bought 4.95 USD codes, invoice/Terms wording. Nothing needs Jason. Decision note on PR #3187, head 94cfc85c68c79a1758311e4f74cc6a8596fde5df.",
+   "role": "ADR manager",
+   "session": "session_01CXLi5hcmLLfembT1P5K9xa",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3187"
+   ],
+   "evidence": "ADR reading: confirmed (1)-(4) against 0094, 0096, 0098 4a, ShortCodes.php, QrIssue.php and FAQ 0020/0060/0070/0080/0137; 4a already says every code may go dynamic, so this extends it to every kind (page, go, url, vcard, ours), Wi-Fi (QrIssue::DIRECT) excepted. Replaces 0094 'page: never edited', the stored static/saved split and C2c's 'issueGo dynamic 0'. Corrections for the build: (a) business listing codes on a lapsed plan go to the listing page (0094, ShortCodes::resolve), not locked to last destination: that stands; (b) bought GO Codes have no owner edit path today (owner is qr_issued's buyer, only staff Fix): the gated owner edit must reuse QrIssue::fix; (c) refund/chargeback switch-off must stay beyond the owner (setActive guard like staff:); (d) repointing a page code must clear/move target_key so forPage doesn't hand it out for the old page; (e) guests have no gate: staff only. Money: no new charge or spend (R36, R29, 0178 unchanged); nothing sold as static loses anything (CS Fix already allowed). CFO to weigh: QR plan now opens editing of bought 4.95 USD codes, invoice/Terms wording. Nothing needs Jason. Decision note on PR #3187, head 94cfc85c68c79a1758311e4f74cc6a8596fde5df.",
+   "key": "sm-go-codes-dynamic",
+   "at": "2027-01-02T01:01:00Z"
   }
  ]
 }
