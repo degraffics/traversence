@@ -87706,6 +87706,29 @@
     }
    ],
    "session": "st-4484-270102074955"
+  },
+  {
+   "n": 6588,
+   "task": 4514,
+   "ticket": 714,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: channel System, category Alert (0184 \u00a71: a failure the site found in itself; Alert playbook), area config/releases (the component that raised it, one admin section). Priority 3 (Due) and tier 1 kept: the named cause is the API balance ($1.98) under its $2.00 floor (Thresholds api_floor_usd, 0183 \u00a74.3), so the build job was correctly held; it is not a code defect in release_job.py, and needs no higher authority than Tier 1 now. Fields were stored provisionally by Intake; confirmed here. Cause for later tasks: the Batch/AI sends wait for a balance top-up; then re-run task #4510 from TRV-20270101-00235.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (badge: tier set at intake, confirmed in Diagnosing); cause is the 0183 \u00a74.3 api floor hold"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The build job for task #4510 (ticket TRV-20270101-00235) is sent and answered once the API balance is above its floor, or the task is built by session, and task #4510 is re-run from its ticket.",
+     "cite": "ticket request; decisions/0183 \u00a74.3"
+    }
+   ],
+   "session": "st-4514-270102075021"
   }
  ]
 }
