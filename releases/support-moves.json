@@ -99640,6 +99640,23 @@
    "run": "53297061862",
    "evidence": "Actions run 53297061862 started (call st-5113-270102122512)",
    "session": "st-5113-270102122512"
+  },
+  {
+   "n": 7566,
+   "task": 5103,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Category Alert is right (a failure the site found in itself, 0184 \u00a71 note: Alert). Area config/releases is right: the error names the release build job (ReleaseJob/Batch lane), one admin section. Priority 3 (Due) and tier 1 are confirmed as stored: the cause is the guard rail 'API balance $1.98 at or under floor $2.00' (decisions/0183 \u00a74.3), not a fault in release_job.py, so the job needs no code fix; it re-runs once the balance is above the floor. No other open ticket shares the cause (duplicate check, run 1). Nothing was changed in the files.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its floor (api_floor_usd, decisions/0183 \u00a74.3) and build job rel-st5098 for TRV-20261225-00089 task #5098 has been re-sent and accepted, or the ticket records why it was not needed.",
+     "cite": "decisions/0183 \u00a74.3; support-packet request text"
+    }
+   ],
+   "session": "st-5103-270102122005"
   }
  ]
 }
