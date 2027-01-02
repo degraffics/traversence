@@ -72589,6 +72589,21 @@
    "verdict": "go",
    "sha": "ea8aa7dab68128dba29ae26d8acf9c15d26f5ee899961e1d0db0c3d829d49ff3",
    "at": "2027-01-02T02:17:57Z"
+  },
+  {
+   "n": 5368,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. 5253 fixed: market/codes act now reads the row first and refuses repoint/undo on any non-OwnCodes code with OwnCodeOffers::staffLine (sold or offered), before ShortCodes::staffRepoint/staffUndo; sold codes carry an owner so OwnCodes::is is false and the guard applies. Other act keys on a sold code stay as live: title/off/on/subtract go through OwnCodes::get (refuses non-ours), unassign refuses an offer grant (NO_UNDO). Owner paths (api/go-codes.php fix, QrIssue::fix) touch only the buyer's own GO Code orders under the paid gate, not a sold OwnCodes link, unchanged since 5206. r2 to r3 zip differs only in tools.php act and release.json; offers.php adds the direct-POST check; php -l clean; diffed against live mirror 4f0d303.",
+   "role": "CTO",
+   "session": "session_01CXLi5kJKuVXwRCuibWQofo",
+   "links": [],
+   "evidence": "Gate tier4: Go. 5253 fixed: market/codes act now reads the row first and refuses repoint/undo on any non-OwnCodes code with OwnCodeOffers::staffLine (sold or offered), before ShortCodes::staffRepoint/staffUndo; sold codes carry an owner so OwnCodes::is is false and the guard applies. Other act keys on a sold code stay as live: title/off/on/subtract go through OwnCodes::get (refuses non-ours), unassign refuses an offer grant (NO_UNDO). Owner paths (api/go-codes.php fix, QrIssue::fix) touch only the buyer's own GO Code orders under the paid gate, not a sold OwnCodes link, unchanged since 5206. r2 to r3 zip differs only in tools.php act and release.json; offers.php adds the direct-POST check; php -l clean; diffed against live mirror 4f0d303.",
+   "ticket": 649,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "ea8aa7dab68128dba29ae26d8acf9c15d26f5ee899961e1d0db0c3d829d49ff3",
+   "at": "2027-01-02T02:18:07Z"
   }
  ]
 }
