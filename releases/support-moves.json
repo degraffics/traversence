@@ -88560,6 +88560,16 @@
     }
    ],
    "session": "st-4555-270102080642"
+  },
+  {
+   "n": 6657,
+   "task": 4558,
+   "ticket": 719,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and tools/batch/release_job.py. Cause: build job rel-st4554-270102080642 (ticket TRV-20261225-00039, task #4554) was refused at send by the API-balance guard: the balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, 0183 \u00a74.3; default $2.00 confirmed in tools/batch-tests/e2e_chain_test.php:879). The automatic re-send failed for the same reason. Not a defect in release_job.py, the job packet or the Batch lane: release_job.py only builds the job dict (id, ticket, model, files) and has no balance logic. Resolution is a balance top-up (money, so the CFO/Tier 5 hold per 0183/R36), then re-run task #4554 from its ticket. Nothing was changed.",
+   "actions": [],
+   "session": "st-4558-270102080645"
   }
  ]
 }
