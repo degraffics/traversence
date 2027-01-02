@@ -99594,6 +99594,16 @@
    "evidence": "Cause read: the build job rel-st5098 was refused by the API-balance guard, not by a code fault. The alert says the balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). ApiBalance.php (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:12,115) sets that floor, never spends it, and pauses the site's AI and Batch sends until a new console reading is above it. The re-send failed for the same reason. tools/batch/release_job.py only builds the job record and has no balance logic, so it needs no fix. Next step: a new API balance reading above $2.00, which is in the CFO's lane (money, Thresholds & gates \u2192 API balance). Then re-run task #5098 on TRV-20261225-00089. Not run: no test was named for this step, and I did not read the live balance.",
    "actions": [],
    "session": "st-5101-270102122002"
+  },
+  {
+   "n": 7562,
+   "task": 5108,
+   "ticket": 713,
+   "event": "started",
+   "call": "st-5108-270102122503",
+   "run": "53297045458",
+   "evidence": "Actions run 53297045458 started (call st-5108-270102122503)",
+   "session": "st-5108-270102122503"
   }
  ]
 }
