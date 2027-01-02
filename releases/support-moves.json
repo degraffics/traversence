@@ -100756,6 +100756,16 @@
    "evidence": "Plan (read site/website/js/admin-search.js lines 60-100; no admin-search-focus-test exists yet in tools/). SCOPE: one file changes in place, website/js/admin-search.js (no drops, R3; prior ruling #5144). CHANGES: (1) line 96, remove the bar 'focusin' handler (it blanks and blurs the input and calls open(v)), so Tab from the search moves on to page content. (2) Keep bar 'click' [data-tva] -> open(''); widen it to the header input click; add a bar 'keydown' for Enter/Space on the input -> open(input.value); Ctrl/Cmd+K stays in the document keydown. (3) open(): remember document.activeElement as 'opener'; add a panel keydown Tab/Shift+Tab trap over the panel's focusables (input, Admin/Site, x, result links). (4) close(): after panel.remove(), focus the opener (header search input) so the next Tab goes on to content. site() unchanged. INTEGRATION MAP: shared admin header only (admin-search.js loaded by every admin page via the header); TvAdminSearch.open API unchanged for callers; no PHP, DB, migration or FAQ change (admin only, R16 n/a); ADR 0152/0172 Ctrl K kept. TESTS: new tools/admin-search-tests/admin-search-focus-test.mjs (Playwright, run as node tools/admin-search-tests/admin-search-focus-test.mjs \"$SITE_APP\"): at 1280x800 (a) Tab from the search lands on the first page-content focusable with no dialog opened; (b) Enter opens panel, Tab/Shift+Tab stay inside; (c) Esc closes and focus returns to the search, next Tab reaches content; (d) Ctrl+K still opens; plus 390 width no sideways scroll (R17). Done-when unchanged: admin-search-focus-test passes. CLAIMS: checkout.py claim of website/js/admin-search.js and the new test file before writing; start from newest live copy; ship by send.py release naming ticket 147; one release; 3-way sync by ReleaseWatch. Tier I stays.",
    "actions": [],
    "session": "st-5149-270102124354"
+  },
+  {
+   "n": 7657,
+   "task": 658,
+   "ticket": 149,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Understood: ask is (1) tickets 1 and 11 show no task named 'the crawler assigns only Open hubs' (withdraw with data_reason) and (2) find what made the example a task. Cause, from the thread ruling and repo: playbook part issue.r0 (research/ai-results/batch-2026-12-18e/src/support-queue-playbooks.json:590) carried example wording 'Fix the cause: the crawler assigns only Open hubs'; it was expanded into tasks #81 (ticket 11) and #83 (ticket 1), whose build answers were CANNOT (support-moves n95, n117). Playbook fixed by release 959 (deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json). Withdrawals issued in support-moves n1697 (#83) and n1822 (#81). Not checkable from this repo: live ticket rows of 1 and 11, and example-task-test (no such file in tools/); Resolving must confirm both live and withdraw any task left with a data_reason.",
+   "actions": [],
+   "session": "st-658-270102124427"
   }
  ]
 }
