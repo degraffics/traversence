@@ -87645,6 +87645,22 @@
    "evidence": "Read the request and thread: build job rel-st4510-270102075016 (ticket TRV-20270101-00235, task #4510) was refused at send with 'API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3)'; the code's single re-send hit the same refusal. Confirmed the floor is a Thresholds setting, $2 default (tools/batch-tests/e2e_chain_test.php:879, 'flow r3'). Cause: a guard rail working as designed (API balance under floor, $0.02 short), not a defect in the job packet, tools/batch/release_job.py or ReleaseJob/Batch lane, so no code fix applies; the re-run will fail again until the API balance is above $2.00 (a top-up, a money decision outside this role) or the task is built by a session, as the task's own title already allows (Releases.php exceeds the 150000-byte cap).",
    "actions": [],
    "session": "st-4512-270102075018"
+  },
+  {
+   "n": 6584,
+   "task": 4505,
+   "ticket": 88,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Thread: task #4504 (Fix the cause) was not sent twice (rel-st4504-270102074910 and ...912): API balance 1.98 USD is at or under the 2.00 USD floor (api_floor_usd, decisions/0183 s4.3). A third run would hit the same refusal until the balance is topped up, which is not within this role's authority. Machinery ticket TRV-20270102-00065 is already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job for #4504 refused twice: API balance 1.98 USD is under the 2.00 USD floor (decisions/0183 s4.3); a rerun fails the same way until the balance is raised. Machinery ticket TRV-20270102-00065 is open."
+    }
+   ],
+   "session": "st-4505-270102074912"
   }
  ]
 }
