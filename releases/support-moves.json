@@ -73789,6 +73789,16 @@
    "evidence": "Not requested: no job id exists. tools/batch/batch.py key() (lines 38-42) needs BATCH_API_KEY, which is not set in this session. Only the session runtime's own ANTHROPIC_API_KEY is present. batch.py falls back to it, but the code comment says the runtime keeps it for itself. It isn't the key set aside for Batch spend, so I did not bill a job to it. The packet also holds only session_door.php and batch.py. GaugeTasks.php, SupportRun.php and SupportQueue.php are not in it, so the job's files list could not be built from this session. The earlier try failed the same way. Needed: Jason adds BATCH_API_KEY in the cloud environment's settings (batch.py's own message), then the task is re-queued with those three files read from the live mirror. The job is built with release_job.py --ticket 2380 and the four files, and submitted with batch.py.",
    "actions": [],
    "session": "st-3857-270102024253"
+  },
+  {
+   "n": 5466,
+   "task": 307,
+   "ticket": 30,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Item 1 GO. Live mirror app/lib/SupportRun.php: DONE_WHEN_MAX=8000; doneWhenProblem() (line 2139) returns 'the Done-when is N characters; the limit is 8,000: shorten it or split the ticket (nothing was cut)'; set_field done_when (line 3307) throws that before any write, so a longer value is refused with the limit named, never cut (the first branch of the item; the raise-to-TEXT option is not needed). Also per-item (1,000) and 20-item limits refuse likewise. python3 tools/support-step5-tests/test_donewhen_whole.py: all PASS, 0 failed, incl. test_a_set_field_action_over_a_limit_is_refused_before_it_is_sent, test_session_door_refuses_over_a_limit_and_names_it, test_limits_match_the_site_constants. The PHP done_when_whole.php could not connect to the DB (access denied, no password reached Database), so not counted as evidence.",
+   "actions": [],
+   "session": "st-307-270102024326"
   }
  ]
 }
