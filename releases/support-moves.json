@@ -85376,6 +85376,23 @@
    "evidence": "Not done: a top-up spends real money and records a console reading I cannot observe. Checked the packet: the cause (tasks 4356/4357) is the balance $1.97 under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3), not a code defect. No tool or file in my packet tops up the API balance or reads the Anthropic console, so any balance figure from me would be invented. R19/R36 hold the money line at $0 spend with Tier 5. I did not lower the floor (task 4356 said not to). Needed: Tier 5 (through the CEO) decides the top-up and someone with console access makes it and records the new reading. Then re-run task 4353 on TRV-20261225-00022.",
    "actions": [],
    "session": "st-4403-270102065553"
+  },
+  {
+   "n": 6392,
+   "task": 4405,
+   "ticket": 698,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix; no data fix or setting). Cause: release job rel-st4350-270102064147 (#2430) answered CANNOT because it was given only live PHP files; the fix is in Python tooling. Checked in repo: tools/page-audit/support_move.py:359 gate_fields(); queue.py:114 GATES and record branch at ~289-305; release_send.py:442 gates(); support_gates.py (no Planning-record helper yet); tools/support-tests has 5 PHP tests (test_support_pause.php as model). CHANGES: (1) support_gates.py: add planning_record(gate, verdict, sha, role, session, builder) that validates and normalises a gate record (gate in GATES, verdict go|nogo, sha is 64 hex or empty, recorder is not the builder's own session via existing builder_problem). (2) support_move.py gate_fields() and queue.py record branch: call that helper so both refuse and record identically. (3) release_send.py gates(): read the Planning record through the same helper; keep the existing missing-line wording. TESTS: add tools/support-tests/test_planning_gate_record.py covering planning Go recorded then read by gates(); nogo blocks; bad sha refused; builder's own session refused; run with python3 tools/support-tests/test_planning_gate_record.py, and re-run the 5 existing support-tests. NEXT: re-request release job for #2430 with files = support_move.py, queue.py, release_send.py, support_gates.py and test_support_pause.php as the layout model. No tests run in this step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A Planning Go recorded through support_move.py or queue.py is read by release_send.py gates() through one shared support_gates.py helper; a nogo, a bad sha and a builder-own session are refused; test_planning_gate_record.py and the 5 existing support-tests pass.",
+     "cite": "decisions/0184 stage checks; support_move.py gate_fields, release_send.py gates()"
+    }
+   ],
+   "session": "st-4405-270102065625"
   }
  ]
 }
