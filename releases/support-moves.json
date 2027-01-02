@@ -78109,6 +78109,16 @@
    "evidence": "Cause: batch build job rel-st4038-270102042913 (ticket #2402) answered CANNOT. It was asked to change tools/page-audit/donewhen.py (run_tests line 475, test_env line 429), but its request carried no source file and an empty live-files list. The release format needs the whole file back byte-identical, which can't be done from the plans alone. The target is also Python tooling, outside the PHP 8.0 app/lib and website/ files that format covers. Checked: donewhen.py exists in the repo and is now supplied in this step's files. tools/support-step3-tests exists, so the required test is present. Fix: re-request the job with donewhen.py in the task's files, or build it as a tooling change through the normal session path. Nothing on the live site is affected; it is a build-input gap, not a live fault.",
    "actions": [],
    "session": "st-4044-270102043107"
+  },
+  {
+   "n": 5815,
+   "task": 329,
+   "ticket": 48,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the old pipeline_check accepted a zip whose chain test stopped early if it had printed only failures live also has (no 'whole run' test). Already fixed in main by #2423: donewhen.chain_compare (tools/page-audit/donewhen.py:569) reads the run's own last line (mine['whole']); a zip run that stops early is refused ('with this zip it <end>') unless live stops too (then ok=None, could not check). send.py:389 pipeline_check calls it. A full run with only live's failures passes (said as 'not this zip's'). Ran python3 tools/workflow-tests/chain_compare_test.py: Ran 14 tests, OK (test_the_zip_stops_it, test_both_whole, test_only_the_tests_own_last_line_proves_it_finished). No data cause left; nothing new to build; Verifying can check it.",
+   "actions": [],
+   "session": "st-329-270102043029"
   }
  ]
 }
