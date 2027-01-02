@@ -82547,6 +82547,29 @@
     }
    ],
    "session": "st-4272-270102055629"
+  },
+  {
+   "n": 6167,
+   "task": 4277,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. Category Alert: the site's own code raised it (release-job-cannot-2425), per 0184 \u00a71. Area config/releases: the Batch release job rel-st4270-270102055501 answered CANNOT because tools/page-audit/rules_registry.py and tools/rules-tests/test_rules_registry.py were not supplied to it. Both files are in the repo (rules_registry.py is named in this step's files). The fix is to give the job those files, not a site defect. Priority 3 and tier 1 confirmed: no live harm, a Python tooling job, no money, no high-risk area. The ADR check found it already set (faq.md), and the duplicate check found none. Done-when was empty, so I set one.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71; no live harm, tooling only"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch release job for ticket #2425 is requested again with tools/page-audit/rules_registry.py and tools/rules-tests/test_rules_registry.py supplied, and it builds or gives a new specific reason.",
+     "cite": "ticket #2425 request: supply what it names in the task files and request the job again"
+    }
+   ],
+   "session": "st-4277-270102055711"
   }
  ]
 }
