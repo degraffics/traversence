@@ -91645,6 +91645,16 @@
    "evidence": "Read the ticket and its files. Cause: build job rel-st4693-270102090536 was refused by ApiBalance, not by a defect in release_job.py or the job packet. The error reads 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. Source: app/lib/ApiBalance.php (FLOOR = api_floor_usd, $2 default). At the floor, AiClient::allow and BatchRun::send refuse, which is why the automatic re-send failed too. Resolution: a new console API balance reading above $2 (Thresholds & gates, API balance) lifts the stop at once. That is the CFO lane (accounting-manager), a money matter and not a code fix. Then re-run task #4693 on TRV-20261225-00048. tools/batch/release_job.py needs no change. No tests run; this step only reads.",
    "actions": [],
    "session": "st-4697-270102090542"
+  },
+  {
+   "n": 6914,
+   "task": 4629,
+   "ticket": 109,
+   "event": "started",
+   "call": "st-4629-270102091056",
+   "run": "53276643259",
+   "evidence": "Actions run 53276643259 started (call st-4629-270102091056)",
+   "session": "st-4629-270102091056"
   }
  ]
 }
