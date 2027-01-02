@@ -80722,6 +80722,22 @@
     }
    ],
    "session": "st-4177-270102052031"
+  },
+  {
+   "n": 6022,
+   "task": 4178,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #4153 stopped twice with the same No-go: the 15 waiting tickets' tier, status, pending_kind and threads are not in the packet, and the job's test MariaDB is not the live queue. A third run would fail the same way. It is not a duplicate and not already set (the ADR check found no ruling). Cause is not yet found. Escalating so an owner with live queue access can read the 15 tickets.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4153 needs the live support queue (15 waiting tickets), which sessions cannot read. It failed twice with the same No-go, so a re-run would not help."
+    }
+   ],
+   "session": "st-4178-270102052311"
   }
  ]
 }
