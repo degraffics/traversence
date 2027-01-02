@@ -71,3 +71,11 @@ Same Sync (2027-01-02 03:24 UTC, mirror b86d127): no shared file went live since
 
 Schema: `biz_subscribers.resend_hash` (unique) and the `biz_sub_tries` table, in Subscribers::DDL and the add-only migration (both safe twice),
 and `biz_sub_tries` in staging-tables.php. The tables were never live (R1 didn't ship), so no ALTER is needed.
+
+### r2, second zip (Tier 4 CIO move 6240, Privacy & 0066 Guard move 6239; the reviewer's wording note)
+- `save()` is one transaction: the row, the tables' first use and the words' versions are read before it (MySQL commits on DDL), the confirmation
+  email goes after commit. A refused save (no topic, no phone) writes no consent event and changes nothing. r1-flow: three checks, failing on 270f5af1.
+- At the day's send limit, Save's words no longer point to "the newest one in your email" (stopping Email cleared it): "none was sent: untick
+  Email, save, and tick it again tomorrow for a new one". r1-flow checks it.
+- Zip sha256 88d943cd3dc715c4b7c363750cf83a456b15aa03896cfdee7aac3cc639668a61 (replaces 270f5af1). r1-flow 78 pass (4 fail on 270f5af1,
+  19 on dcc179f3), r1-render 59 pass.

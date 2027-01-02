@@ -171,7 +171,7 @@ refused(fn () => Subscribers::confirm($pdo, $kc, ''), 'confirm only a waiting em
 // No-go 6134 (5): save() says "check your email" only when the link went
 $pdo->exec("UPDATE biz_subscribers SET sends_day = UTC_DATE(), sends_n = 3 WHERE id = {$kr['id']}");
 $said = Subscribers::save($pdo, $ks, ['ways' => ['email'], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
-ok(!str_contains($said, 'check your email') && str_contains($said, 'most links for today'), 'save at the day\'s send limit: ' . $said);
+ok(!str_contains($said, 'check your email') && str_contains($said, 'most links for today') && !str_contains($said, 'newest one'), 'save at the day\'s send limit says no link was sent (stopping Email cleared the old one): ' . $said);
 Subscribers::save($pdo, $ks, ['ways' => [], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
 $pdo->exec("UPDATE biz_subscribers SET sends_n = 0 WHERE id = {$kr['id']}");
 $GLOBALS['mailfail'] = true;
