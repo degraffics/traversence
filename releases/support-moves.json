@@ -73779,6 +73779,16 @@
    "run": "53237852666",
    "evidence": "Actions run 53237852666 started (call st-3629-270102024713)",
    "session": "st-3629-270102024713"
+  },
+  {
+   "n": 5465,
+   "task": 3857,
+   "ticket": 655,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Not requested: no job id exists. tools/batch/batch.py key() (lines 38-42) needs BATCH_API_KEY, which is not set in this session. Only the session runtime's own ANTHROPIC_API_KEY is present. batch.py falls back to it, but the code comment says the runtime keeps it for itself. It isn't the key set aside for Batch spend, so I did not bill a job to it. The packet also holds only session_door.php and batch.py. GaugeTasks.php, SupportRun.php and SupportQueue.php are not in it, so the job's files list could not be built from this session. The earlier try failed the same way. Needed: Jason adds BATCH_API_KEY in the cloud environment's settings (batch.py's own message), then the task is re-queued with those three files read from the live mirror. The job is built with release_job.py --ticket 2380 and the four files, and submitted with batch.py.",
+   "actions": [],
+   "session": "st-3857-270102024253"
   }
  ]
 }
