@@ -89513,6 +89513,23 @@
    "run": "53272487943",
    "evidence": "Actions run 53272487943 started (call st-508-270102083014)",
    "session": "st-508-270102083014"
+  },
+  {
+   "n": 6735,
+   "task": 4600,
+   "ticket": 701,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code or data fix. Tasks #4379, #4380 and #4381 agree on the cause. Build job rel-st4376-270102064725 was refused at send because the API balance was $1.94, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). AiClient::allow and BatchRun::send refuse by design at the floor. I read tools/batch/release_job.py: it only builds the job dict and has no balance logic, so it needs no change. It has no files or tests to change. The fix is a setting of money: a top-up, or a new console balance reading above $2.00, in the CFO lane (accounting-manager; R36, 0183 \u00a74.3). After that, task #4376 on TRV-20261225-00024 is re-run, which meets the Done-when. If the balance stays at or under the floor, the ticket records why the floor still holds. I did not check the live balance from here.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Raise the API balance above the api_floor_usd floor (top-up or a new console reading), then re-run task #4376 on TRV-20261225-00024",
+     "action": "fix",
+     "agent": "accounting-manager"
+    }
+   ],
+   "session": "st-4600-270102082546"
   }
  ]
 }
