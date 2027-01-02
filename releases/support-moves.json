@@ -101013,6 +101013,16 @@
    "evidence": "Read the request, thread and the two named files. Cause: build job rel-st5159-270102124900 was refused at send with 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. The refusal is ApiBalance's money guard (ApiBalance.php: available<=0 sets stop; Thresholds.php api_floor_usd default 2.0, 'at the floor the site's AI and Batch sends wait... A new reading above it lifts the stop at once'). tools/batch/release_job.py only builds the job dict (job(), SYSTEM) and has no balance logic, so it is not at fault; the re-send failed identically because the balance did not change. So this is not a code defect: the job resumes when the API balance reading rises above the $2.00 floor (CFO lane, 0183 \u00a74.3); no code change needed. Related: ticket TRV-20261225-00095 task #5159 should be re-run after the balance is restored. Source: thread line 'Detail' in the request; handoffs/*/build/app/lib/ApiBalance.php line 115 and Thresholds.php line 144.",
    "actions": [],
    "session": "st-5162-270102124903"
+  },
+  {
+   "n": 7681,
+   "task": 3952,
+   "ticket": 659,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Understood and confirmed from the packet and files. Ask: a GO Code signup with no account for a business's marketing news and events (text, email, phone, mail; topics the business chooses; export; email from Core, texts from Strategic). Done-when's two parts are already recorded: (1) ADR check 'already set: 0141'; the 0141 \u00a72.6 subscriber kind was approved by Jason 2027-01-02 and applied (decisions/0141-market-360-architecture.md line 44, PR #3193); (2) build order split into releases R1-R4 (research/2027-01-02-listing-crm-prospects.md \u00a710 line 196, tickets line 286). Fields confirmed: category Request, area growth/customers, tier 3, priority 4. Nothing further to diagnose; R1 (#661) goes first, and R4 waits on attorney wording and the Twilio registry entry.",
+   "actions": [],
+   "session": "st-3952-270102124734"
   }
  ]
 }
