@@ -68579,6 +68579,18 @@
    "run": "53220085227",
    "evidence": "Actions run 53220085227 started (call st-3418-270102000153)",
    "session": "st-3418-270102000153"
+  },
+  {
+   "n": 5055,
+   "task": 3740,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Change: new private buildPlans() (the plans/paths gathering lifted from sendBuildJob, behaviour unchanged) and a check at the top of toBuildJob: staff ticket, no open transaction, and no named path that is_file under the site root -> toSession. php -l clean. Baseline (live mirror copy): build_job_cannot 13/0 failed, build_place 23/23, build_job_retry 30/1 failed. With the change: build_job_cannot 3 failed, build_job_retry 17 failed, build_place 4 of 23 failed; all because fixtures name no file, so the tasks now go to a session (as the task requires). Not delivered: I reverted the edit in the working copy so nothing breaks, and no release was sent until the fixtures are allowed to change.",
+   "actions": [],
+   "session": "st-3740-270101235910",
+   "to": "Project Manager",
+   "question": "Machinery fix B (toBuildJob routes a build task naming no existing app/website/trvgo file to toSession) is written and lints, but 3 build-job tests (tools/support-step5-tests build_job_cannot, build_job_retry, others) build tasks with no file named, so they now go to a session and fail (build_job_cannot 3 fail, build_job_retry 17 fail); may their fixtures name a live file in the evidence (tests outside the task's 'SupportRun.php only')?"
   }
  ]
 }
