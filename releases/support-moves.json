@@ -71715,6 +71715,21 @@
    "evidence": "Read the ticket request, thread and intake mapping. Category Alert: the site's own code raised it (a failure it found in itself, 0184 \u00a71). Area config/releases: the Batch release job rel-st2787-270102015721 answered CANNOT, and the component that raised it is releases. Priority 3 and tier 1 confirmed as stored. The job needs files it wasn't given, so it is an ordinary fix with no money or policy ruling and no Tier 5 ruling. Cause as recorded: the fix lives in app/lib/TaskCall.php (start, liveGap, skippedByGate, onAsked), which wasn't supplied, and there is no failing output from tools/pm-run-tests/verify-repeat-gate-2160-test.py or tools/deciding-pm-tests/r6h_2067_db.php. Next: supply those files and outputs, then request the job again. I did not run the two named tests in this step.",
    "actions": [],
    "session": "st-3801-270102020017"
+  },
+  {
+   "n": 5301,
+   "task": 3606,
+   "ticket": 19,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Open question (allow-list for the pause) is moot: site app/data/support-paused.json has off:true (Jason 2026-12-31, support #399 move 1398: lift the pause, run any ticket in queue order, max 6). Ticket 19 needs no allow-list entry; its Verify runs in queue order. Checked Done-when: CLAUDE.md R7 reads 'passes the design gate first (DesignGate: ...)'; git grep 'standing Design reviewer' finds only handoffs/design-reviewer-2026-11-24.md (history) plus ticket/request records, no rule text; builder-playbook has no 'standing Design reviewer' match.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Answer (Project Manager, Tier I): the pause allow-list question is moot. The pause is off (Jason, 2026-12-31, #399 move 1398), so #19 runs in queue order with no allow-list entry. Done-when 1-3 read as met on main; Verify can run by code."
+    }
+   ],
+   "session": "st-3606-270102020126"
   }
  ]
 }
