@@ -93500,6 +93500,23 @@
    "run": "53280640964",
    "evidence": "Actions run 53280640964 started (call st-4774-270102094926)",
    "session": "st-4774-270102094926"
+  },
+  {
+   "n": 7068,
+   "task": 4784,
+   "ticket": 734,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes. tools/batch/release_job.py only builds the packet (SYSTEM prompt + job()) and never reads the balance; the refusal is the intended api_floor_usd guard (decisions/0183 s4.3, R36), balance $1.98 vs floor $2.00. Scope: money only. (1) The CFO lane restores the API console balance above $2.00 (no code, no test to write). (2) Re-run task #4748 on TRV-20261225-00056 from its ticket. Proof/test: the re-run's build job is sent with no balance refusal; the only repo file naming the floor is tools/batch-tests/e2e_chain_test.php (not run; nothing changes). Done-when already set on the ticket and matches this scope.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Restore the API balance above the 2.00 USD floor, then re-run task 4748 on TRV-20261225-00056",
+     "action": "A top-up or new console balance (money, R36, decisions/0183 s4.3); then re-run task 4748 from its ticket and confirm its build job sends without the balance refusal",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4784-270102094333"
   }
  ]
 }
