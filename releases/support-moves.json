@@ -76560,6 +76560,16 @@
    "at": "2027-01-02T03:59:24Z",
    "work": 40,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 5693,
+   "task": 3956,
+   "ticket": 39,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no ADR forbids design/<id>/ in a handover PR. release_send.py:76-78 EXTRA_OK comment bars only tools that judge the release, workflows, site paths and the inbox; design/ is none of these, and R7 requires DesignGate mockups. Ticket ruling (task 3883) already allows design/<its id>/ only. Plan: (1) release_send.py: add DESIGN_OK regex ^design/<ticket>/[^/]+\\.(png|jpg|webp)$ and pass the handover json's ticket into handover_pair() (lines ~134-137) so only that id's files are extra-OK; other ids or file types stay refused; check the candidate caller at ~863. (2) tools/workflow-tests/release_send_test.py (near lines 34-38, handover_pair tests): add cases: only-extra design/<its id>/x.png passes; design/<other id>/x.png refused; design/<id>/x.php refused. Done-when met when those pass. No removal, so R3 drop rule not triggered.",
+   "actions": [],
+   "session": "st-3956-270102035501"
   }
  ]
 }
