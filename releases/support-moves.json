@@ -97543,6 +97543,16 @@
    "evidence": "Fix set: nothing needed in code, data or settings. Read the packet, tools/batch/release_job.py and decisions/0184. Tasks 4975/4976/4977 found the cause: build job rel-st4972-270102112309 was refused at send because the API balance is $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). release_job.py job() only builds the packet and never reads the balance, so a code fix would not help. The floor is not to be lowered. The job is held by design until a new balance reading is above $2.00, which the Done-when allows. That top-up is a money matter (R36, CFO lane, decisions/0178), so it goes up by tier and not to Jason directly. Once the balance is above the floor, task #4972 re-runs from TRV-20261225-00081. No files change, so no test applies and none was run.",
    "actions": [],
    "session": "st-4984-270102112916"
+  },
+  {
+   "n": 7392,
+   "task": 4995,
+   "ticket": 364,
+   "event": "started",
+   "call": "st-4995-270102113505",
+   "run": "53291689740",
+   "evidence": "Actions run 53291689740 started (call st-4995-270102113505)",
+   "session": "st-4995-270102113505"
   }
  ]
 }
