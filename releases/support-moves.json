@@ -95622,6 +95622,31 @@
    "evidence": "Read the packet and its thread. The only balance reading is $1.98, against api_floor_usd $2.00 (decisions/0183 \u00a74.3). The CFO's top-up task #4884 stopped with a question to the CEO: a top-up is a Tier 5 money-line step (R36, decisions/0180 \u00a74.1), so no one has topped up and no one has confirmed the balance. Re-running #4850 now would be refused by the same floor guard. Nothing was re-run or changed. Once a person tops up and the balance reads above $2.00, re-run task #4850 (TRV-20261225-00068).",
    "actions": [],
    "session": "st-4885-270102103519"
+  },
+  {
+   "n": 7239,
+   "task": 4905,
+   "ticket": 436,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: task #1790 stopped only because its duplicate check flagged TRV-20270101-00023 (now Resolving, no finding key); its ADR check was Go (already set, faq.md). This ticket is the one for finding release-job-cannot-2263: 30+ same-finding tickets are already merged into it and 230+ repeats count on it (one ticket per finding, #516). A heuristic duplicate flag does not outrank that, and a stopped Diagnostic must not hold a Tier I ticket. Decision: withdraw #1790, Diagnose goes on with #1791 and #1792.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 1790,
+     "reason": "ADR check was Go; the duplicate flag (TRV-20270101-00023) is a heuristic, and this ticket already holds the release-job-cannot-2263 finding by the one-ticket-per-finding rule (#516). Diagnose continues with tasks 1791 and 1792."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: this ticket is the single record of finding release-job-cannot-2263. TRV-20270101-00023 is not merged in; if its own Diagnostic shows the same key, the system folds it here.",
+     "cite": "decisions/0184 (one ticket per finding, intake map rule #516); thread lines 4-11"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: withdrew stopped task #1790; the ADR check was Go and the duplicate flag is not confirmed. Diagnose continues with #1791 and #1792."
+    }
+   ],
+   "session": "st-4905-270102103503"
   }
  ]
 }
