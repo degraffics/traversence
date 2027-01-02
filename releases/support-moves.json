@@ -87361,6 +87361,16 @@
    "run": "53267906465",
    "evidence": "Actions run 53267906465 started (call st-4501-270102074455)",
    "session": "st-4501-270102074455"
+  },
+  {
+   "n": 6558,
+   "task": 4498,
+   "ticket": 89,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: no ruling blocks this fix. Rulings on the ticket are agent rulings (#4422) citing R17 (no sideways scroll) and decisions/0080 (no sideways-scrolling rows); both require the fix. Nothing is dropped (R3): a CSS addition only, so no --drops or Prior Ruling exception. 0184 sets no tasks-table layout. PLAN. File: app/admin/support-ticket-console.php (CSS near line 389, live mirror sync-app/admin/). Change 1: add overflow-wrap:anywhere to '.st table.g tr.tdet td' and '.st .tdet p' (the Evidence and agent lines have no wrap, so one long string widens the table-layout:auto table). Change 2: add min-width:0;max-width:100% to the tasks table's wrap so it cannot exceed the page. Tier I, Done-when unchanged. Tests: new tools/support-tests/test_ticket_no_sideways.mjs (Playwright). It renders the ticket console with a task whose evidence is a long unbreakable string, opens every fold (details.grp, .tg toggles, tdet rows), and asserts document.documentElement.scrollWidth <= window.innerWidth at 1280 and 390. It fails before the CSS change and passes after. Also re-run tools/support-tests/*.php to confirm no regression. Ship as one release with an FAQ check (R16: no visitor-facing change, so none needed). Sources: task 470's result, decisions/0080 and 0184, support-ticket-console.php lines 380-395.",
+   "actions": [],
+   "session": "st-4498-270102074107"
   }
  ]
 }
