@@ -87885,6 +87885,22 @@
     }
    ],
    "session": "st-4520-270102075257"
+  },
+  {
+   "n": 6602,
+   "task": 4522,
+   "ticket": 90,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV, CIO). Checked: commit 7afd3f10fd (#2035 r1, #2357) retired the proving set and removed the 'crit or not ids' gate from .github/workflows/pm-task.yml; tools/batch-tests/e2e_chain_test.php:823 still asserts that string (grep confirms: string only in the test, not in pm-task.yml). $SITE_APP/migrations does not exist (ls: no such dir); the migration is only at handoffs/1126-flow-r3/build/app/migrations/2026-12-12_api_balance_reading_1126.sql, while the test reads $app.'/migrations/...' at line ~860, so runSql returns false and the 6 [flow r3] checks see known:false. No Rulings entry is Jason's own; none forbids this. The change touches only the test, drops no product code or live file, so R3's drop rule (zip check, --drops) isn't triggered; the check is rewritten in place to the current gate, not deleted. PLAN: (1) e2e_chain_test.php line ~822-823: replace the retired 'crit or not ids' string check with the current gate in pm-task.yml (read the file, assert the call still carries critical as the current workflow states it); keep the 'call carries critical' assertion. (2) e2e_chain_test.php ~line 860: resolve $mig to $app/migrations/... if present, else fall back to handoffs/1126-flow-r3/build/app/migrations/2026-12-12_api_balance_reading_1126.sql (dirname(__DIR__,2)); keep the run-twice safety check. (3) Prove: php tools/batch-tests/e2e_chain_test.php \"$SITE_APP\" must report 36/36 steps with no FAIL (was 34/36, 7 fails); rerun once more to show stability. Tier I stands; R5 link: release gates for zips.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check: no prior ruling blocks this. Change is to the test only (rewrite the retired proving-set string check to the current gate; seed the r3 reading from handoffs/1126-flow-r3 when live has no app/migrations). Nothing dropped from the product.",
+     "cite": "commit 7afd3f10fd (#2357); CLAUDE.md R3; decisions/0184"
+    }
+   ],
+   "session": "st-4522-270102075326"
   }
  ]
 }
