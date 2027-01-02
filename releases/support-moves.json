@@ -80337,6 +80337,32 @@
    "run": "53253129186",
    "evidence": "Actions run 53253129186 started (call st-4170-270102051714)",
    "session": "st-4170-270102051714"
+  },
+  {
+   "n": 5995,
+   "task": 4097,
+   "ticket": 60,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Diagnostic ran twice: ADR check Go (open, cites decisions/0184-the-support-queue.md and the faq.md entries on a ticket's ADR check and its check before a release) and duplicate check No-go (00001/2/3/7/9, same split family from task #2400). releases/support-moves.json shows sibling split-offs of this family were closed 'already set' on the same basis; the request restates R20 and 0184. Nothing new to build (R3/R20). Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close, already set: the ADR manager check asked on a queued ticket is set by R20 and decisions/0184; this ticket is a trimmed split of task #2400, sibling to TRV-20261225-00001/2/3/7/9, which were closed on the same basis. Nothing to build.",
+     "cite": "decisions/0184-the-support-queue.md; CLAUDE.md R20"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 365,
+     "reason": "Cause location not needed: already set, nothing to build."
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Already set: R20 and decisions/0184"
+    }
+   ],
+   "session": "st-4097-270102051259"
   }
  ]
 }
