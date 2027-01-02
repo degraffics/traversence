@@ -95069,6 +95069,29 @@
    "run": "53284754635",
    "evidence": "Actions run 53284754635 started (call st-4883-270102102857)",
    "session": "st-4883-270102102857"
+  },
+  {
+   "n": 7195,
+   "task": 4878,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix, no data fix, no setting change. Cause (tasks 4853/4854/4855, release_job.py read): build job rel-st4850-270102101801 was refused by the send gate because the API balance is 1.98 USD, at or under api_floor_usd 2.00 USD (decisions/0183 \u00a74.3). tools/batch/release_job.py only builds the job dict (job(), SYSTEM) and has no balance logic, so no file or test changes. The floor stays as set. Fix = money step: API credit rises above 2.00 USD (CFO's, under the money line and R36), then task #4850 on TRV-20261225-00068 is re-run so its job is sent. Proof at Verify: balance above floor and the re-sent job accepted. Nothing was changed or re-run here.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Top up the API credit above its floor (api_floor_usd 2.00 USD), then confirm the balance",
+     "action": "action",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #4850 (TRV-20261225-00068) so its build job is sent, once the balance is above the floor",
+     "action": "action",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4878-270102102343"
   }
  ]
 }
