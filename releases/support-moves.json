@@ -77261,6 +77261,22 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO). Searched decisions/0183 (note 2026-12-12 \u00a71: priority is its own field; Critical/Urgent/Due/Routine; queue.py priority live, #609), 0184 (\u00a71 badge; 2026-12-23 note: clock raises priority, never tier; one applier for typed actions), 0179 (urgent path), 0181. No ruling sets a new ticket's level to Routine, drops the move's level, or forbids copying it; the fix carries out 0183's four-level definition and Jason's 2026-12-24 direction quoted in the request (machinery urgency must hold). No conflict, no Jason OK needed. PLAN (from task 314's located cause): (1) app: in the session-way branch of GaugeTasks (~1631, after TicketIntake::fromSession) or in TicketIntake after GaugeTasks::add (~536-538), pass the move's level/priority, due_on and asked_by through GaugeTasks::edit -> QueueTruth::set, as the plain branch does (~1645-1647); QueueTruth::onNew (271-278) stays as is (it already returns early when a level is set). Only for a ticket just created by that move; existing tickets untouched, so levels set by hand stay. (2) Tests: a php test per level (critical, urgent, due, routine) that opens a ticket through queue.py new style move with and without --type and asserts the priority in the ticket and in build-requests.json, and that urgent sorts ahead of routine; plus one that an existing ticket with a hand-set level is unchanged. Not run: plan only; no code changed.",
    "actions": [],
    "session": "st-4002-270102041451"
+  },
+  {
+   "n": 5748,
+   "task": 250,
+   "ticket": 31,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause confirmed, Done-when unchanged (1 gate/verdict/sha kept on the ticket record; 2 release-send counts a gate only once the site applied it). Read: (a) $SITE_APP/lib/SupportRun.php onSessionRecord (l.3661-3671) passes SupportIntake::record only kind, role, session, note, links, cost_usd, context_k: a support move's gate, verdict and sha (written by queue.py/support_move.py record --gate/--verdict/--sha) are dropped. SupportIntake::record (l.455-474) stores only those in the thread line's event JSON (no gate/verdict/sha fields). The ticket's named QueueDispatch::record/GaugeTasks::fromGit path is the older Work-queue route (GaugeTasks l.1677 passes only context_k,cost_usd,etype,eby,link,why; QueueDispatch::record l.464 refuses Corrections::unverifiedCause, so a refused decision stays Go in git). (b) tools/page-audit/support_gates.py reads gates straight from releases/support-moves.json in git (record.gate/verdict/sha), with no check the site applied the move; the only site write-back is releases/support-numbers.json (SupportQueue::publishNumbers), which carries ticket numbers/keys, not applied moves. Fix shape for Planning: (1) pass gate/verdict/sha through onSessionRecord into SupportIntake::record's event JSON and thread line; (2) the site writes back the applied move n's (and refusals) beside support-numbers.json, and support_gates.py counts a gate only when its n is applied. Not run: no test named by the task. ADR manager to confirm at Planning that nothing already sets this (open ADR check, R3a).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause: SupportRun::onSessionRecord drops gate, verdict and sha, and support_gates.py reads gates from git without the site having applied the move. Fix: keep the three on the thread record; the site writes back applied move numbers; release-send counts only applied gates.",
+     "cite": "SupportRun.php onSessionRecord; SupportIntake::record; tools/page-audit/support_gates.py"
+    }
+   ],
+   "session": "st-250-270102041505"
   }
  ]
 }
