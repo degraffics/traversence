@@ -100238,6 +100238,16 @@
    "run": "53298456484",
    "evidence": "Actions run 53298456484 started (call st-5143-270102123757)",
    "session": "st-5143-270102123757"
+  },
+  {
+   "n": 7616,
+   "task": 5127,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change and no test to write. Files read: tools/batch/release_job.py (job() only builds the job dict; no balance logic, so no change) and decisions/0184 (ticket scope). Cause per tasks 5101/5102/5114: the ApiBalance guard holds AiClient::allow and BatchRun::send while the balance ($1.98) is at or under api_floor_usd ($2.00, decisions/0183 \u00a74.3); the re-send failed for that reason. Scope: (1) task 5125, CFO: enter a new API balance reading in Thresholds & gates, API balance, or record why none is due; R36 means no top-up is assumed and no floor change is proposed. (2) task 5126, Operations & Reconciliation Manager: once the reading is above the floor, re-send build job rel-st5098 for TRV-20261225-00089 task #5098 from its ticket. (3) If the CFO records that no reading is due, the ticket records why the job was not needed. Done-when (already set on the ticket, kept): balance above floor and rel-st5098 re-sent and accepted, or why it was not needed. Proof is the balance reading above the floor plus the accepted job; the CFO-lane ticket closes by itself. I did not read the live balance and ran no test.",
+   "actions": [],
+   "session": "st-5127-270102123238"
   }
  ]
 }
