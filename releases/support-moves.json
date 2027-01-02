@@ -86313,6 +86313,23 @@
     }
    ],
    "session": "st-4455-270102071351"
+  },
+  {
+   "n": 6470,
+   "task": 4453,
+   "ticket": 705,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: fix type = a setting/money matter, no code or data change. Checked the four earlier results (tasks 4426, 4427, 4431, 4432) and tools/batch/release_job.py: it only builds the job dict and has no balance logic. The send of rel-st4424-270102070715 was refused by the ApiBalance guard (balance 1.98 USD is at or under api_floor_usd 2.00 USD, decisions/0183 s4.3), and the code's one re-send hit the same guard. No files change and no test is needed. Steps: (1) the CFO lane tops up the API credit above 2.00 USD (R36, 0183 s4), and a new API-balance reading goes in under Thresholds & gates -> API balance; (2) re-run task #4424 from TRV-20270102-00054. I did not read the live balance, so it is unverified.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reading is above the 2.00 USD floor (Thresholds api_floor_usd) and task #4424 on TRV-20270102-00054 has been re-run and its build job sent.",
+     "cite": "decisions/0183 s4.3; results of tasks 4427 and 4431"
+    }
+   ],
+   "session": "st-4453-270102071314"
   }
  ]
 }
