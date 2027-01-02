@@ -78176,6 +78176,16 @@
    "run": "53249107077",
    "evidence": "Actions run 53249107077 started (call st-4054-270102043653)",
    "session": "st-4054-270102043653"
+  },
+  {
+   "n": 5821,
+   "task": 4043,
+   "ticket": 671,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from research/ai-results/site-build-rel-st4038-270102042913/rel-st4038-270102042913.md (Batch msgbatch_01WdidGtUmq5sbrzVjoVa1oH, answered CANNOT, 1850 in / 221 out, $0.003). The job was the build for task 4038 (a different ticket's fix: donewhen.run_tests runs unittest suites with the app path as argv, and test_env drops GIT_CONFIG_* wrongly; support-moves.json n~77732). Two gaps in the job's inputs, not a fault in the site: (1) no source file was given and the live-files list was empty, yet the release format needs the whole file output byte-identical; tools/page-audit/donewhen.py was never attached; (2) that file is Python tooling, outside the app/ website/ trvgo/ files the release format covers. The test it must add, tools/support-step3-tests/unittest_runner_test.py, does not exist (git ls-files: none; it is only named in the Done-when in site-audit/results/build-requests.json). The same class as the earlier silence.php no-go (task 3859). Re-sending the identical job would repeat the CANNOT. Fix above this role: the source task for 4038's ticket must attach donewhen.py in its files and state that Python tooling is in scope (or route it as a machinery fix by session, R0), then the job is requested again. No release sent, nothing changed on the site.",
+   "actions": [],
+   "session": "st-4043-270102043106"
   }
  ]
 }
