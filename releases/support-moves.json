@@ -90906,6 +90906,16 @@
    "run": "53275152274",
    "evidence": "Actions run 53275152274 started (call st-526-270102085643)",
    "session": "st-526-270102085643"
+  },
+  {
+   "n": 6851,
+   "task": 4661,
+   "ticket": 723,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no files, functions or tests change. Packet read (ticket, 36-line thread, results of tasks #4608-#4611 and #4624). Cause: build job rel-st4592-270102082820 for task #4592 on TRV-20261225-00046 was refused because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the automatic re-send hit the same refusal. It is a funding gate, not a fault in the job packet, release_job.py, ReleaseJob or the Batch lane. Scope: (1) a top-up above $2.00 in the CFO lane (R36, 0183 \u00a74.3); (2) re-run task #4592 from TRV-20261225-00046 so its build job is sent. Done-when (already set, from the ticket) stands: the API balance is above the $2.00 floor and task #4592 has been re-run and its build job sent. Tests: none to run, since no code changes. tools/rules-tests/test_session_hooks.py belongs to task #4592's own work.",
+   "actions": [],
+   "session": "st-4661-270102085229"
   }
  ]
 }
