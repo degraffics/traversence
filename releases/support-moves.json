@@ -77791,6 +77791,16 @@
    "run": "53248328720",
    "evidence": "Actions run 53248328720 started (call st-3992-270102042917)",
    "session": "st-3992-270102042917"
+  },
+  {
+   "n": 5789,
+   "task": 4026,
+   "ticket": 669,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert's source: research/ai-results/site-build-rel-st4022-270102042327/rel-st4022-270102042327.md (batch msgbatch_012L7LMo9pQwcQa3aH6QuoKe, ticket #2400) and tools/page-audit/package_gate.py. Cause: the batch job for #2400 was a tooling fix (package_gate.py sync_log()/stale_base(), Python, in tools/page-audit/) but was sent as a site-release build (PHP 8.0, php CLI tests, scope app/lib + website). The job was given no source for package_gate.py, stale_base_test.py or test_package_gate.py, so it answered CANNOT rather than guess. The gap is in how the job was made (wrong kind, no files), not a fault in the site. Fix: re-request as a repo-tooling change with the full text of package_gate.py and tools/support-step3-tests/stale_base_test.py + test_package_gate.py supplied, not as a site release zip. Both files exist in the tree. Ticket tier 1 and priority 3 look right. Not a duplicate (Diagnostic run 1).",
+   "actions": [],
+   "session": "st-4026-270102042512"
   }
  ]
 }
