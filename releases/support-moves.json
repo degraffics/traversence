@@ -99657,6 +99657,16 @@
     }
    ],
    "session": "st-5103-270102122005"
+  },
+  {
+   "n": 7567,
+   "task": 5102,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read: the job's error is the API-balance floor, not a code fault. Balance $1.98 is at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3); ApiBalance (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115) makes AiClient::allow and BatchRun::send refuse and wait until a new console reading is above the floor; the same code opens a CFO-lane ticket and it closes by itself when the balance is above the floor. tools/batch/release_job.py only builds the job dict (no balance logic), so nothing there needs fixing. The re-send failed for the same reason, so retrying before a new reading above the floor will fail again. Resolution belongs to the CFO/accounting lane (enter a new API balance reading in Thresholds & gates \u2192 API balance), then re-run task #5098 from TRV-20261225-00089; R36 bars spending without revenue, so no top-up is assumed here.",
+   "actions": [],
+   "session": "st-5102-270102122004"
   }
  ]
 }
