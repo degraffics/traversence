@@ -97808,6 +97808,16 @@
    "evidence": "Plan: nothing needed in code, data or settings. Read the packet (request, 30-line thread, 4 results) and tools/batch/release_job.py. release_job.py only builds the job dict (job()); it has no send logic, so the packet, ReleaseJob and the Batch lane are not at fault. The send of rel-st4986-270102112943 was refused by the API balance guard: $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3), and the code re-send hit the same stop. Changing the threshold or the guard would break a designed money guard, and spending is the money line (0180/0183), not decided here. No files change, so no new test is needed. The only step: once a new console API balance reading above $2.00 is recorded (Thresholds & gates, API balance), re-run task #4986 from ticket TRV-20261225-00082. The guard lifts at once on that reading. Tier 1 and priority 3 stay as stored.",
    "actions": [],
    "session": "st-4997-270102113556"
+  },
+  {
+   "n": 7414,
+   "task": 4998,
+   "ticket": 753,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes. Read the packet, tools/batch/release_job.py and decisions/0184. release_job.py job() only builds the packet and never reads the API balance, so a code fix would not help. Build job rel-st4972-270102112309 was refused because the balance is $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); the floor stays. Scope: the job is held by design until a balance reading above $2.00 is recorded (a top-up is a money matter, CFO lane, R36 and decisions/0178, so it goes up by tier, not to Jason directly). Then task #4972 re-runs from TRV-20261225-00081. The Done-when already set fits this scope and stays unchanged. Tests: none apply because no file changes. The proof is the balance reading above $2.00 and the re-run of #4972 being accepted.",
+   "actions": [],
+   "session": "st-4998-270102113558"
   }
  ]
 }
