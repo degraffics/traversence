@@ -95574,6 +95574,22 @@
     }
    ],
    "session": "st-4895-270102103246"
+  },
+  {
+   "n": 7235,
+   "task": 4660,
+   "ticket": 104,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Read handoffs/2456-plan.md (2b rows B1-B16, tests) and decisions/0184 (\u00a72; notes of 2026-12-25 ~11:35 UTC and #2445/#2456). RESULT: the request's '7-day close' conflicts with a set ruling. Jason's ruling, 2026-12-25 ~11:35 UTC (0184 note): 'A Tier 5 decision should not close by time out.' A wait on Jason (Requester reply (Jason)) never closes by time; he is reminded at 2 days then weekly; 2a's note item 5/6 says no close at 7 days is due from #2460 and nothing goes to him before day 7. Live SupportQueue.php:1576-1609,1848 still closes only pending_kind='requester' at CLOSE_AFTER, so live code never times out a founder wait. PLAN (the check's outcome): (1) B1 is built as a guard, not a close: closed_no_reply for a founder wait is refused on every path (tick and direct) in SupportQueue::apply under the row lock; other requesters keep 2-day reminder and 7-day close unchanged; no approval is ever implied. (2) Weekly reminders after the 2-day one (0184 2a note item 5) go with it, in FounderMail.php/founder_remind.php, with no closing date in words. (3) B2-B14 as planned: SupportRun::founderBriefState, question_withdraw, Undo of his ruling (his login), late-result check, Reopen, ask_pm in website/api/support.php, box in app/admin/support-ticket-console.php; FAQ 0020/0040/0050/0080/0120/030/3050 and words.php round 3 reworded with no close by time (FAQ 0080 'close is coming' is removed). (4) B16 record: the 0184 note names this as 'no timed close' (carrying out Jason's ruling), no \u00a72 change needed, so no Founder question and the 2026-12-30 lateness report is moot for the close. Tests: tools/support-step5-tests/founder_life.php (new; one per row, plus founder wait never closes by tick at day 7/30, and a non-founder wait still closes at 7), founder_wait.php and founder_remind.php pass, queue_turn, tier_true, no_dead_ends no worse. Each run with its code removed. Not run here: the 2b code does not exist yet (task #517).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check: 2b builds no timed close for a wait on Jason. His ruling of 2026-12-25 (0184 note ~11:35 UTC: A Tier 5 decision should not close by time out) governs; B1 becomes a refusal of closed_no_reply for a founder wait on every path, weekly reminders follow the 2-day one, other requesters keep the 7-day close. The request text 7-day close is read as that.",
+     "cite": "decisions/0184-the-support-queue.md notes of 2026-12-25 (~11:35 UTC; #2456 item 5); handoffs/2456-plan.md B1"
+    }
+   ],
+   "session": "st-4660-270102103403"
   }
  ]
 }
