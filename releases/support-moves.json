@@ -73116,6 +73116,22 @@
    "run": "53236090545",
    "evidence": "Actions run 53236090545 started (call st-3617-270102023011)",
    "session": "st-3617-270102023011"
+  },
+  {
+   "n": 5412,
+   "task": 3843,
+   "ticket": 654,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3833's two No-gos: release_job.py only builds a PHP site-file job line, so the tooling/CI deliverables (json_gate.py, queue-json-gate.yml, support-task.yml line) cannot be built by a Batch release job however the files are named. A third run would fail the same way, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3833 failed twice: the Batch release job (release_job.py) cannot build tooling/CI deliverables; the #1715 plan needs a different route, which needs a higher tier to choose."
+    }
+   ],
+   "session": "st-3843-270102022543"
   }
  ]
 }
