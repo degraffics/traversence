@@ -86933,6 +86933,16 @@
    "run": "53266545148",
    "evidence": "Actions run 53266545148 started (call st-4478-270102073109)",
    "session": "st-4478-270102073109"
+  },
+  {
+   "n": 6520,
+   "task": 4481,
+   "ticket": 710,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file, function or test changes. Read tools/batch/release_job.py: job() only builds the job dict and has no balance logic, so the packet and script are not the fault. Tasks 4457, 4458, 4459 and 4476 agree on the cause. The Batch lane's money guard refused the send because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The guard worked as designed, and the automatic re-send failed the same way. Scope: top up the API balance above $2.00 (money line, CFO/Tier 5), then re-run task #4454 on TRV-20261225-00029 from its ticket. The floor setting stays as it is, because lowering a money guard is a Tier 5 ruling. Done-when is already set on the ticket and stands: balance above the floor, and #4454 re-run with its job sent without a balance refusal. Its proof is that send. No tests apply, as no code changes. A retry before the top-up fails identically.",
+   "actions": [],
+   "session": "st-4481-270102072622"
   }
  ]
 }
