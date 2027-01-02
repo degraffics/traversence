@@ -84991,6 +84991,29 @@
    "run": "53262826943",
    "evidence": "Actions run 53262826943 started (call st-437-270102065406)",
    "session": "st-437-270102065406"
+  },
+  {
+   "n": 6366,
+   "task": 4385,
+   "ticket": 702,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: channel System, category Alert (raised by the site's own code, 0184 \u00a71), area config/releases (the releases component). The request is a Batch release job (rel-st4364-270102064554, ticket #2432) that answered CANNOT because SupportRun.php's watchdog() was not supplied. That is routine machinery with no money, no people-facing page and no Founder ruling, so tier 1 and priority 3 are confirmed as stored. The ADR check (task 4382) found it already set and the duplicate check found no other open ticket with the same cause. The Done-when was empty, so I set one.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: a failure the site found in itself is an Alert; release-job input gap is routine machinery"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch job for ticket #2432 is re-requested with app/lib/SupportRun.php (watchdog() and the Escalated queue-order SQL) supplied, and it returns a build instead of CANNOT.",
+     "cite": "the request: Next: supply what it names in the task files and request the job again"
+    }
+   ],
+   "session": "st-4385-270102064908"
   }
  ]
 }
