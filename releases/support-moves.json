@@ -80072,6 +80072,22 @@
    "evidence": "Read: research/ai-results/site-build-rel-st4139-270102050322/rel-st4139-270102050322.md (Batch answer to release job rel-st4139, ticket #2409): CANNOT, no files were attached (GaugeTasks, TaskCall, DecidingPm, TicketIntake, SupportRun). Raised by ReleaseJob.php line 79 (component releases). Cost 0.0125 USD, 11,340 input tokens, so the job carried only prompt and system text. Cause: the job was built with no --files (tools/batch/release_job.py). Attaching them whole is not workable: sizes are GaugeTasks 171,542 B, TaskCall 310,232 B, DecidingPm 171,166 B, TicketIntake 65,912 B, SupportRun 372,099 B, about 1.09 MB (roughly 270k tokens), and the job must output each changed file whole (16000 max_tokens). Fix: split #2409 into one release per path (GaugeTasks::edit, TaskCall, DecidingPm, TicketIntake), each requested with only its own file plus the SupportRun::doneWhenProblem signature (SupportRun.php:2139, public static function doneWhenProblem(string $dw): string, returns a problem text, empty when fine) quoted in the prompt, or built by a session as a machinery fix. Do not re-request as is.",
    "actions": [],
    "session": "st-4150-270102050526"
+  },
+  {
+   "n": 5972,
+   "task": 4147,
+   "ticket": 675,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and task 4137 No-go: the Batch release job answered CANNOT twice (rel-st4092 and rel-st4137). The fix is in tools/page-audit/donewhen.py (chain_compare, run(over)), send.py pipeline_check and test_r12_sends.py. A release scope cannot list tools/ paths, so the job never receives those files, and the system says the same packet gets the same answer. Running 4137 again would fail the same way. Baseline from 4124: test_r12_sends.py fails on chain r11 and verify broken. This is a machinery gap, so I escalate it.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "The Batch release job cannot be given tools/ files (a release scope cannot list tools/ paths), so the tooling fix for chain_compare/run(over) cannot be built through it. Re-running 4137 would get the same CANNOT. It needs a machinery fix route for tools/page-audit/donewhen.py, send.py and test_r12_sends.py."
+    }
+   ],
+   "session": "st-4147-270102050511"
   }
  ]
 }
