@@ -76818,6 +76818,27 @@
    "run": "53245955825",
    "evidence": "Actions run 53245955825 started (call st-3983-270102040609)",
    "session": "st-3983-270102040609"
+  },
+  {
+   "n": 5713,
+   "task": 3907,
+   "ticket": 43,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the only open item is the Diagnostic's ADR check (open, for the ADR manager). No ruling on the ticket conflicts. The request fixes an existing stale-base check that passes when it can't read the mirror or the sync time isn't real. That is a fix in place under R3 and R8 (send.py's refusals fixed at the cause), not a new setting, and it sits inside Tier I. It guards releases against overwriting newer live files, which is the money and harm line R5 allows. The FAQ entry the check found covers what a ticket's check reads. It doesn't set this behaviour, so no Suggest-a-change is needed. Decision: the ticket goes on as Tier I; Diagnose step 3 (locate the cause) runs next.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager. The stale-base check is fixed in place so that a mirror it cannot read, or a base time that names no real sync, is refused with the step that fixes it. No new decision is needed, and nothing goes to Jason. The FAQ hit is related context only. Carry it by updating the FAQ entry on what a ticket check reads, if its words change (R16).",
+     "cite": "CLAUDE.md R3, R5, R8, R16; ticket request and Done-when"
+    },
+    {
+     "type": "move",
+     "event": "escalation_answered",
+     "reason": "ADR check open item decided at Tier I; resume Diagnose step 3"
+    }
+   ],
+   "session": "st-3907-270102040218"
   }
  ]
 }
