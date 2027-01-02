@@ -88524,6 +88524,16 @@
    "run": "53270558836",
    "evidence": "Actions run 53270558836 started (call st-4497-270102081125)",
    "session": "st-4497-270102081125"
+  },
+  {
+   "n": 6654,
+   "task": 4557,
+   "ticket": 719,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request (raised by build-job-st4554, config/releases): build job rel-st4554-270102080642 for TRV-20261225-00039 task #4554 was not sent because 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait'. The re-send by code hit the same guard and failed again. So it is a funds-floor hold, not a fault in the job's packet, tools/batch/release_job.py (its prompt and door rules are intact) or ReleaseJob. Fix: the API balance must rise above $2.00 (a money matter under 0183 \u00a74, not a code change); then re-run task #4554 from TRV-20261225-00039. Related: ticket thread lists 79 other tickets matched on words only, so other sends may be held by the same floor.",
+   "actions": [],
+   "session": "st-4557-270102080643"
   }
  ]
 }
