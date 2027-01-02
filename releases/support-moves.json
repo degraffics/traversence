@@ -94117,6 +94117,23 @@
    "run": "53282051940",
    "evidence": "Actions run 53282051940 started (call st-4776-270102100315)",
    "session": "st-4776-270102100315"
+  },
+  {
+   "n": 7118,
+   "task": 4819,
+   "ticket": 737,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no code, data or setting change; files changed: none; tests: none new (the floor guard is already asserted at tools/batch-tests/e2e_chain_test.php:879). Scope: the build job rel-st4791 was refused at the send gate (API balance $1.98, at or under the $2.00 floor, Thresholds api_floor_usd, 0183 \u00a74.3); release_job.py only builds the job dict and has no balance logic. Resolution is an API balance top-up above $2.00 (money line, CFO; R36 means nothing spends without cover), then task #4791 on TRV-20261225-00060 re-run from its ticket. Done-when set below so Verify can check it by code.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the $2.00 floor (Thresholds api_floor_usd), and build job task #4791 on TRV-20261225-00060 is re-run from its ticket and sent without the balance-floor refusal.",
+     "cite": "decisions/0183 \u00a74.3; tasks #4794, #4795, #4807 on this ticket"
+    }
+   ],
+   "session": "st-4819-270102095920"
   }
  ]
 }
