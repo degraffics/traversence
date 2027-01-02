@@ -84654,6 +84654,22 @@
    "run": "53262331743",
    "evidence": "Actions run 53262331743 started (call st-4384-270102064907)",
    "session": "st-4384-270102064907"
+  },
+  {
+   "n": 6341,
+   "task": 4354,
+   "ticket": 74,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4353's No-go on the thread: the build job was not sent because the API balance is 1.97 USD, at or under the 2.00 USD floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). It already retried once with the same result, and machinery ticket TRV-20270102-00049 is open. A rerun would hit the same floor. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4353 is blocked by the API balance floor (1.97 USD vs 2.00 USD, decisions/0183 \u00a74.3). It already failed on retry, and a rerun cannot pass until the balance changes."
+    }
+   ],
+   "session": "st-4354-270102064414"
   }
  ]
 }
