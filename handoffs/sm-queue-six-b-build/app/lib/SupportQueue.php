@@ -272,7 +272,7 @@ SQL;
             $pdo->exec('CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
             $q = $pdo->prepare('SELECT COUNT(*) FROM site_release_settings WHERE k = ?'); $q->execute([self::PLACE_S8_KEY]);
             if ((int) $q->fetchColumn() > 0) return;
-        } catch (Throwable $x) { error_log('support place step: ' . $x->getMessage()); return; }
+        } catch (Throwable $x) { error_log('support place step: ' . $x->getMessage()); self::placeStepTicket($pdo, 'read its marker', $x); return; }
         require_once __DIR__ . '/SupportRun.php';
         $own = !$pdo->inTransaction(); if ($own) $pdo->beginTransaction();
         try {
@@ -291,7 +291,20 @@ SQL;
             $q->execute([$line]); $lined = $q->rowCount();
             $pdo->prepare('INSERT IGNORE INTO site_release_settings (k, v) VALUES (?, ?)')->execute([self::PLACE_S8_KEY, (string) json_encode(['at' => gmdate('Y-m-d H:i:s') . ' UTC', 'held' => (int) $held, 'in_line' => $lined])]);
             if ($own) $pdo->commit();
-        } catch (Throwable $x) { if ($own && $pdo->inTransaction()) $pdo->rollBack(); error_log('support place step: ' . $x->getMessage()); }
+        } catch (Throwable $x) { if ($own && $pdo->inTransaction()) $pdo->rollBack(); error_log('support place step: ' . $x->getMessage()); self::placeStepTicket($pdo, 'move today\'s work to ticket-held places', $x); }
+    }
+
+    /**
+     * sm-queue-six-tickets (release-send 5edb8ae694e5, failure-no-ticket): §8's step failed; one system ticket, keyed (support-run-place-s8), so the
+     * step failing again on the next request counts a repeat on the open ticket and never opens a second. Never throws.
+     */
+    private static function placeStepTicket(PDO $pdo, string $doing, Throwable $x): void
+    {
+        try {
+            require_once __DIR__ . '/SupportIntake.php';
+            if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-run-place-s8', 'what' => 'The support queue could not ' . $doing . ' (the one-time step to ticket-held places)',
+                'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support place step) and fixes its cause (support #644, move 4747 §8); until then the marker is not written, the step runs again on the next request, and the 6 places count only tickets already holding one.', 'component' => 'support-queue'], $pdo);
+        } catch (Throwable $y) { error_log('support place step ticket: ' . $y->getMessage()); }
     }
 
     /** Forget that the tables were made (tests that drop them). */
