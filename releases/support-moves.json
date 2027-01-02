@@ -91499,6 +91499,28 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO): PASS, nothing is dropped or reversed. Carries out decisions/0172's note of 2026-11-27 (every email uses the branded template: Traversence header + title, 2-3 short lines, one named button to link/task, no raw addresses, right sender, footer named for what the email is) and the Tier I ruling already on the thread (st-4627: in scope, Done-when stands). R3 extends in place; no ADR is contradicted (0167 system email in one place, 0184 \u00a72 reminder words untouched).\nCAUSE (read in the live mirror, site/app/lib): Notify::deliverEmail (Notify.php ~l.715) calls Mailer::card() ONLY for kind 'founder.reminder'. founder.batch, founder.decision, founder.critical and founder.message go to Mailer::send with $html='' = plain text alone. Their text part prints the raw link (\"<button>: <url>\") and the footer has raw URLs (https://traversence.com/admin/dashboard/comms). FounderMail::tokenExpiry's body (l.593) also writes a raw https://traversence.com/admin/config/preflight#pf-svc-github into the words.\nPLAN (files/functions):\n1. app/lib/Notify.php deliverEmail: draw the card for every kind starting 'founder.' (not just reminder): $html = Mailer::card(title, $mbody, $btn, $link, ...footer). Footer per kind by a new private const FOUNDER_FOOT (kind => [sentence, link label, link]) named for what the email is (batch: 'You get this email because a batch of releases waits for your OK.'; decision; critical; message: 'A message the site sends you'), REMIND_FOOT kept for the reminder; never 'the session manager'. Keep the existing FounderMail::broke('card',\u2026) alert when card() returns ''. When $btn is '' (a message with no url) use the Pulse link as button 'Open it in Pulse' so the card always has its one button (card() returns '' without a button).\n2. Raw addresses: the card shows none (button and footer link carry them). Strip raw URLs from $mbody before the card and text are built: a small Notify::noRaw() that removes bare https:// addresses from body lines (and 'Or reply to this email.' stays). FounderMail::tokenExpiry l.593: drop the raw URL line (the button already links it). The plain-text part keeps the link only on its button line, footer links given as named lines 'Change them (Communications settings)' where a URL is unavoidable in text.\n3. Sender unchanged (CommsSetup prefix 'notices'); push unchanged.\n4. Do not touch FounderMail::batch/decision/critical wording except through noRaw; FounderMail::withButton/buttonOf format unchanged.\nTESTS (prove it):\n- New tools/founder-tests/founder_card_kinds.php (pattern of tools/support-step5-tests/founder_remind.php: real Notify/Mailer/FounderMail on the test MariaDB, local SMTP sink, SAMPLE DATA, copy of the site root): for each kind (batch via FounderMail::batch with a seeded latestBatch, decision via ::decision with a seeded brief, critical via ::critical, message via ::messageOf/once, reminder via the existing path, plus tokenExpiry) read the sent .eml and assert: html part present; contains the 'Traversence' header cell and the title; exactly one button anchor (the kind's label, href https://traversence.com/...); no visible raw 'https?://' or 'www.' text in the html body outside href attributes; no raw http text in the visible card text; a kind with no url still gets one button; sender is the notices sender. Prints PASS/FAIL per kind.\n- Rerun tools/support-step5-tests/founder_remind.php and founder_remind_without.py (reminder unchanged) and tools/notify-founder-tests/*.php and tools/founder-tests/test_no_stale_sends.php (no regression, still once per thing).\n- A negative check: Mailer::card returning '' for a kind raises FounderMail::broke and the plain text still goes.\nFAQ (R16): no visitor-facing change, none. Release: one zip via send.py, files Notify.php, FounderMail.php, the new test; Tier 1, checks on staging, live read of the mail not needed (staging never mails the Founder, so the test's SMTP sink is the proof).",
    "actions": [],
    "session": "st-4688-270102090250"
+  },
+  {
+   "n": 6902,
+   "task": 4628,
+   "ticket": 108,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question: the escalation is only the Unread verify (code found no selector/test in the Done-when). The fix (release #855, signin-code-email-2464) is live: Mailer.php sendCode card is width=480 attr + style width:100%;max-width:480px, button padding on the link (44 high), Outlook 480 frame. Ran node tools/notify-tests/signin_code_email.mjs $SITE_APP: 23/23 PASS incl. 1280 card 480 wide and unchanged pixel for pixel, button 44 px high, the 390 checks, and the check sees the old fault. ADR check: already set 0172 (Tier I, no Jason).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The sign-in code email renders 390 wide at 390 with a button at least 44 px high, and unchanged at 1280; tools/notify-tests/signin_code_email.mjs passes (23/23)",
+     "cite": "tools/notify-tests/signin_code_email.mjs run 2027-01-02, 23/23 PASS; decisions/0172"
+    },
+    {
+     "type": "ruling",
+     "text": "Fix is live and its mail render test passes at 390 and 1280; Verify should read Done-when item via that test and Go.",
+     "cite": "release #855; tools/notify-tests/signin_code_email.mjs"
+    }
+   ],
+   "session": "st-4628-270102090009"
   }
  ]
 }
