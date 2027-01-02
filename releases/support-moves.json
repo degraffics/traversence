@@ -88070,6 +88070,16 @@
    "evidence": "Cause located in code (no data row involved). (1) .github/workflows/live-read.yml already has a 'call' input (#2067 r5) and run-name 'Live read <read> <call>', but it is empty for by-hand runs, so by-hand runs carry no caller id. (2) tools/page-audit/live_read_words.py takes a bare numeric run id (run 'digits' only, lines 105-107) and deletes the run's log at lines 113-116 (gh -X DELETE .../runs/<id>/logs) with no check of who started the run: it never reads the run's name/display_title, so a session that picks 'the newest run' reads and deletes another session's log. Only --keep/--log skip the delete. (3) README.md:58 and tools/README.md:32 document 'live_read_words.py <run id>' with no caller match. (4) tools/liveread-words-tests/test_live_read_words.py has no test of a refused delete. Fix (matches PM ruling, R3 in place, no new input): live_read_words.py gets a required --call <id>; it reads the run's display_title via gh api runs/<id>, and refuses the read-and-delete (exit 2, nothing deleted) unless the title ends with that call (empty/missing call refused unless --keep/--log); the workflow docs/comment say by-hand runs must pass call=<session id>; update README.md:58, tools/README.md:32, add refusal tests to test_live_read_words.py (no network, stubbed gh). Not run: no test executed in this diagnose step.",
    "actions": [],
    "session": "st-479-270102075535"
+  },
+  {
+   "n": 6617,
+   "task": 4539,
+   "ticket": 92,
+   "event": "started",
+   "call": "st-4539-270102080224",
+   "run": "53269638133",
+   "evidence": "Actions run 53269638133 started (call st-4539-270102080224)",
+   "session": "st-4539-270102080224"
   }
  ]
 }
