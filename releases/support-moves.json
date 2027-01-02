@@ -84150,6 +84150,22 @@
    "run": "53261113834",
    "evidence": "Actions run 53261113834 started (call st-4346-270102063705)",
    "session": "st-4346-270102063705"
+  },
+  {
+   "n": 6297,
+   "task": 4339,
+   "ticket": 695,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (data only, no PHP): re-request the release job for ticket #2428 adding 3 new files: app/ui/faq/140-how-the-site-works/topic.md = '## How the site works'; app/ui/faq/170-team/topic.md = '## Team'; app/ui/faq/180-work-queue/topic.md = '## Work queue' (sentence-case folder name, as 150-pulse-and-notifications/topic.md is '## Pulse and notifications'). Checked: live mirror has the 3 folders with entries and no topic.md; app/ui/faq-source.php:27-28 skips a folder with no '## ' line, so their entries are hidden today. No change to tv_faq_markdown() needed. Tests: tools/faq-tests (run with $SITE_APP) must show tv_faq_markdown() outputs the 3 topics with their entries and every existing faq.php# anchor kept (R16); zip check lists only the 3 added files; FAQ page loads at 1280 and 390 with no sideways scroll. Done-when on the ticket is already set and matches.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4339,
+     "evidence": "Plan recorded: 3 data files (topic.md in 140, 170, 180), tests named."
+    }
+   ],
+   "session": "st-4339-270102063311"
   }
  ]
 }
