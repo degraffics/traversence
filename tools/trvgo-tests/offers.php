@@ -296,6 +296,16 @@ $said2 = $TC['act']($pdo, (int) $dc['id'], 'withdraw', [], 5);
 $t('act withdraw: withdrawn, nothing charged; Offer and Assign are back', str_starts_with($said2, 'Withdrawn') && str_contains($said2, 'Nothing was charged') && $act($TC['get']($pdo, (int) $dc['id']), 'offer') !== null);
 $ds = $TC['get']($pdo, (int) $h['id']);   // brew-fair: sold to the business, still theirs
 $t('a sold code\'s drawer: Sold first, with no Undo, and its order to open (refunds there)', ($ds['fields'][0][0] ?? '') === 'Sold' && str_contains($ds['fields'][0][1], 'no Undo here') && $ds['acts'] === [] && in_array('Its order (refunds there)', array_column($ds['links'], 0), true), $ds);
+$hp = (string) $pdo->query('SELECT payload FROM short_codes WHERE id = ' . (int) $h['id'])->fetchColumn();   // #649 r2 (Release & QA, move 5209): a sold link code with a Repoint behind it
+$pdo->prepare('UPDATE short_codes SET payload = ? WHERE id = ?')->execute([json_encode(['history' => [['at' => '2027-01-01 10:00:00', 'by' => 5, 'to' => 'https://example.com/was']]] + (json_decode($hp, true) ?: [])), (int) $h['id']]);
+$ds2 = $TC['get']($pdo, (int) $h['id']);
+$t('a sold code\'s drawer offers no Repoint and no Undo, even with a Repoint in its history (support #649 r2)', $act($ds2, 'repoint') === null && $act($ds2, 'undo') === null && $ds2['acts'] === [], $ds2['acts']);
+$tg0 = (string) $pdo->query('SELECT target FROM short_codes WHERE id = ' . (int) $h['id'])->fetchColumn();   // #649 r3 (CTO, move 5253): a direct act POST
+$rp = $thrown(fn () => $TC['act']($pdo, (int) $h['id'], 'repoint', ['link' => 'https://example.com/elsewhere'], 5));
+$ru = $thrown(fn () => $TC['act']($pdo, (int) $h['id'], 'undo', [], 5));
+$t('a direct act POST to Repoint or Undo a sold code is refused, saying it was sold and where refunds go; nothing moves (support #649 r3)', str_starts_with($rp, 'Not changed: Sold to ') && str_contains($rp, 'no Undo here') && str_contains($ru, 'no Undo here')
+    && (string) $pdo->query('SELECT target FROM short_codes WHERE id = ' . (int) $h['id'])->fetchColumn() === $tg0, [$rp, $ru]);
+$pdo->prepare('UPDATE short_codes SET payload = ? WHERE id = ?')->execute([$hp === '' ? null : $hp, (int) $h['id']]);
 if ($out = getenv('RENDER_OUT')) {   // the renders' data (handoffs/322-c2e): the drawer's own output, the page's view(), the email
     $TC['act']($pdo, (int) $dc['id'], 'offer', ['email_or_number' => 'pat@example.com', 'offer_kind' => 'once', 'price' => '25', 'last_day' => '', 'why' => 'Asked at the Chamber fair'], 5);
     $oid = (int) OwnCodeOffers::open($pdo, (int) $dc['id'])['id'];
