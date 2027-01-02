@@ -81214,6 +81214,22 @@
    "run": "53255379811",
    "evidence": "Actions run 53255379811 started (call st-4220-270102053955)",
    "session": "st-4220-270102053955"
+  },
+  {
+   "n": 6062,
+   "task": 4187,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4186's No-go (rel-st4186-270102053251): the release job again lacks app/lib/SupportRun.php (3736 lines, over its 150000-byte file limit); the CEO's ruling (#4181) already said the job cannot carry it and a builder session must build by hand. #4186 was still sent to the release job, so it answers CANNOT every time ('the same packet gets the same answer'); a rerun would repeat it. Not a duplicate, not already set; cause already found (#4133/#4134). It needs a machinery fix: a builder session, not the job.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#4186 went to the release job, which cannot carry SupportRun.php (size limit); a rerun gives the same No-go. Needs a builder session started by hand, per the CEO ruling on #4181."
+    }
+   ],
+   "session": "st-4187-270102053458"
   }
  ]
 }
