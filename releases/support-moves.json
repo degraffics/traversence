@@ -74801,6 +74801,22 @@
    "run": "53239853238",
    "evidence": "Actions run 53239853238 started (call st-3898-270102030648)",
    "session": "st-3898-270102030648"
+  },
+  {
+   "n": 5548,
+   "task": 3888,
+   "ticket": 30,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN + PRIOR RULING CHECK. Prior Ruling Check (Tier IV): nothing in this plan removes or reverses a set ruling. It extends SupportRun's existing limits (DONE_WHEN_MAX 8000, VERIFY_ITEMS_MAX 20, VERIFY_ITEM_MAX 1000; doneWhenProblem/doneWhenHeld/heldOver, release donewhen-whole-2387 #850) in place (R3). grep of decisions/0184 finds no ruling fixing a 2000 or 600 cut; 0184's ticket-thread notes are only extended. The ticket stays Tier I, so the Project Manager (Tier I) may authorise it. No Tier IV sign-off or Jason OK is needed, and the zip check sees no drop. Cause of the open Item 2 (task 308 No-go), read in the live mirror: items 1 and 3 are Go (tests: 10 PASS in tools/support-step5-tests/test_donewhen_whole.py). Two cuts still say nothing on the ticket. (a) sync-app/lib/SupportIntake.php takeDoneWhen() line 241 does mb_substr(done_when,0,2000) when it takes a Work ticket's Done-when, so a Work ticket's 9-item Done-when is still cut silently at intake and again on each re-look. (b) The same function's thread line is mb_substr($dw,0,600) with no 'cut' mark. The packet builder (SupportRun ~2964) already carries the Done-when whole; the 6000 cut there is on the request, not the Done-when. PLAN, files and functions: 1. app/lib/SupportIntake.php takeDoneWhen(): replace the 2000 cut with SupportRun::doneWhenProblem($dw). Over a limit, write nothing, keep the ticket's current Done-when, and add one keyed thread line, 'Work #N's Done-when is N characters/items; the limit is \u2026; not taken; nothing was cut', once per md5 as heldOver does. Otherwise take it whole. The thread line shows the whole Done-when up to 600 characters, then '\u2026 (first 600 of N characters; the Done-when on the ticket is whole)'. 2. app/lib/SupportRun.php: add a one-line 'cut' note to the packet's 'Done when' line only if a future size cut is ever applied; add a class comment naming the one limit table. Any change here is additive. 3. Raise nothing; the limits stay. TESTS: extend tools/support-step5-tests/test_donewhen_whole.py and done_when_whole.php with (i) a 9-item Done-when (~3000 characters) taken whole by takeDoneWhen, (ii) an over-limit one refused with the limit named and the prior value kept, (iii) the thread line's 'first 600 of N' mark, (iv) a re-look is idempotent. done_when_whole.php needs the test DB (tv/tv, lv_main) instead of its empty password, so it is pointed at DB_* from the environment. Run: python3 tools/support-step5-tests/test_donewhen_whole.py and php tools/support-step5-tests/done_when_whole.php \"$SITE_APP\"; then Verify reads item 2 with those named as its tests.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, the CTO): the plan for ticket 30 item 2 extends SupportRun and SupportIntake::takeDoneWhen in place; it drops nothing and reverses no ruling, so no Tier IV sign-off or Jason OK is needed. Tier I stays; the Project Manager may authorise it.",
+     "cite": "CLAUDE.md R3; decisions/0184 (no ruling sets a 2000 or 600 cut); SupportIntake.php takeDoneWhen line 241"
+    }
+   ],
+   "session": "st-3888-270102030337"
   }
  ]
 }
