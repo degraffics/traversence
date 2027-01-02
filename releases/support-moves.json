@@ -82590,6 +82590,16 @@
    "evidence": "Cause: batch job rel-st4270-270102055501 (ticket #2425) answered CANNOT because its task targeted tools/page-audit/rules_registry.py (line 57, the TRIMMED-source error message) and tools/rules-tests/test_rules_registry.py, Python files outside the batch release format (PHP 8.0 whole files under app/lib, website; test run as php <test> <root>/app), and neither source was supplied. Not a site fault. Read both files: rules_registry.py line 57 is the TRIMMED refusal text added by #2392; python3 tools/rules-tests/test_rules_registry.py ran: Ran 11 tests, OK. So nothing is broken live; the alert is a mis-routed job. Next: the change to the Python tool goes as a session/PR build (not the Batch PHP release path), or the job is re-requested with both files in its files list and a python release format.",
    "actions": [],
    "session": "st-4275-270102055708"
+  },
+  {
+   "n": 6170,
+   "task": 4276,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and both files the step names (tools/page-audit/rules_registry.py line 57 is the TRIMMED-source error text in registry_errors; tools/rules-tests/test_rules_registry.py exists). Ran python3 tools/rules-tests/test_rules_registry.py: Ran 11 tests, OK. Cause: not a site fault. Ticket #2425's Batch release job (rel-st4270-270102055501) was given no source for the two Python files it had to change and answered CANNOT by design: ReleaseJob builds whole files only for the PHP 8.0 site release format (app/lib, website, tested as php <test> <root>/app), and this change is repo tooling (Python, tested with python3). Nothing on the live site is affected; the fix belongs to #2425's owner as a tools change built from these two files (now supplied in this packet), not as a site release job.",
+   "actions": [],
+   "session": "st-4276-270102055710"
   }
  ]
 }
