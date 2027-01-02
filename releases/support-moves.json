@@ -71844,6 +71844,26 @@
    "evidence": "Read the packet and the files it names. Cause: Batch job rel-st2786-270102015727 (ticket #2161) answered CANNOT because its task named TaskCall.php and pm-task.yml but neither reached it. The packet carries TaskCall.php cut at 30000 of 310232 bytes, and pm-task.yml as 'not carried: packet at its size limit'. Site mirror copy: site/app/lib/TaskCall.php is 310232 bytes, far over the job's size limit, so a whole-file replacement can't be written by a Batch job however the files are supplied. .github/workflows/pm-task.yml exists in the repo. Fix: re-scope #2161 into releases that each fit, or hand the TaskCall.php change to a session as a machinery fix (0184 \u00a78, R6 split big tickets); supplying the same files and requesting the job again will fail the same way. Category Alert / area config/releases is right; the provisional tier 1, priority 3 stand (no live harm found).",
    "actions": [],
    "session": "st-3805-270102020148"
+  },
+  {
+   "n": 5309,
+   "task": 3609,
+   "ticket": 23,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the ticket is Tier I and was Escalated only because Diagnosing passed its 1440 allowed minutes (clock line 2027-01-01 19:55). It holds no open question for a person. Task 215 (ADR and duplicate check) is Done: no duplicate, and the ADR check found R23 and the design-review FAQ entries, which cover the work. Tasks 216 (locate cause) and 217 (confirm category/area) are queued behind this answer. It fits R5 as a live UI defect (R23 and R27). The work goes on.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: this is not a Founder question. The time-allowed breach alone escalated it. The fix is in scope (R23: task lines have no \u00d7; a changes row gets its own tone) and continues through Diagnose tasks 216 and 217, then Resolving. The R27 note (Sessions on it shows UTC) is the same Design review area and is folded into this ticket.",
+     "cite": "CLAUDE.md R23, R27, R20 (Tier I decided in its lane); ticket thread 2027-01-01 19:55"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: no question for Jason. Time in Diagnosing ran out, nothing else. Continue with Locate the cause (task 216), then Confirm category and area (task 217)."
+    }
+   ],
+   "session": "st-3609-270102020230"
   }
  ]
 }
