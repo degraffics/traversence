@@ -91587,6 +91587,18 @@
    "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no files change and no tests are needed. Tasks 4666, 4667 and 4683 agree on the cause. Job rel-st4663-270102085401 was refused by the send gate because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). release_job.py job() only builds the payload dict and has no balance logic, so its packet is sound. Scope: a credit top-up (task 4690, CFO, a money matter; R36 forbids an agent spending) and a re-run of task #4663 on TRV-20261225-00050 (task 4691). Done-when, already set on the ticket: the API balance is above the $2.00 floor and task #4663 has re-run with its build job sent. Verify by reading the balance and seeing #4663's job accepted for send. Nothing was run; this is a plan step.",
    "actions": [],
    "session": "st-4692-270102090510"
+  },
+  {
+   "n": 6909,
+   "task": 4690,
+   "ticket": 728,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Checked decisions/0183 \u00a74.2-4.3: the API balance is the Founder's dated console reading minus logged spend; the floor is $2 (api_floor_usd), never spent. Tasks 4666/4667 found the send gate refused at $1.98; the job packet and release_job.py are fine. I cannot confirm a balance above $2.00: no newer dated console reading is in the packet, and a top-up is a purchase of Anthropic credit, which is a Founder (Tier 5) money action under R36 and the $0-spend hold. An agent cannot buy credit or invent a reading. Nothing was changed.",
+   "actions": [],
+   "session": "st-4690-270102090506",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): will the Founder top up the Anthropic API/Batch credit above the $2.00 floor and record a new dated console reading (decisions/0183 \u00a74.2), so task #4663 on TRV-20261225-00050 can be re-run? Console: https://console.anthropic.com/settings/billing"
   }
  ]
 }
