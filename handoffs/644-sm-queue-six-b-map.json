@@ -1,0 +1,174 @@
+{
+ "ticket": 644,
+ "release": "sm-queue-six-b-644",
+ "checked_against": "degraffics/traverse-3way-sync main 3146ab7 (Sync: 2027-01-01 23:25 UTC; SupportRun.php, SupportQueue.php and the FAQ unchanged since ee76377, Release A sm-queue-six-a2-644 live as #974)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:inPlace"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:freed"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:startReady"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sweep"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:block"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:waiting"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:noRunner"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:sendBuildJob"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:applyActions"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:answeredBy"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:ensureTaskColumns"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:after"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_tasks",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "site_release_settings",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "One add-only column, support_tickets.run_place DATETIME NULL (ensureTaskColumns, information_schema guard, addOnly: R34, safe twice). Once, keyed on the site_release_settings row support_run_place_s8 (not on the column), in one transaction: each open ticket with a task at work (inFlight's terms) gets run_place = that task's start; other ready paid tasks of tickets with no place get next_step PLACE; then the marker. data_reason: tickets worked before the ticket-held place (#407 move 4747 §8).",
+ "reuse": [
+  "app/lib/SupportRun.php:inFlight",
+  "app/lib/SupportRun.php:aiHeld",
+  "app/lib/SupportRun.php:holdAs",
+  "app/lib/SupportRun.php:pauseSql",
+  "app/lib/SupportRun.php:codeReady",
+  "app/lib/SupportRun.php:handOff",
+  "app/lib/SupportQueue.php:addOnly",
+  "app/lib/SupportQueue.php:line",
+  "app/lib/SupportQueue.php:passTurn"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/SupportRun.php:placesHeld",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "run_place",
+     "placesHeld",
+     "nextInLine",
+     "ticket-held place",
+     "Holds one of the 6 places"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "handoffs/sm-queue-six-tickets-B.md:52",
+     "tools/support-step5-tests/run_place.php:6",
+     "tools/support-step5-tests/late_priority.php:92",
+     "tools/support-step5-tests/founder_wait.php:151"
+    ],
+    "none": "the live mirror (3146ab7, Sync 2027-01-01 23:25 UTC) returns nothing for any term: the cap counted tasks (inFlight); no per-ticket place, line or release existed. decisions/ and .github/ return nothing; the hits are the approved design (the function's definition, line 52) and this release's own tests under tools/support-step5-tests/ (re-run 2027-01-02 ~01:20 UTC)"
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "a ticket thread after its first paid task starts, and the Support list",
+   "expected": "the thread shows 'Holds one of the 6 places'; at most 6 tickets hold places; a waiting task says 'in line for a free place: 6 tickets are worked at once … ticket N of M in line'",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "the same ticket's thread",
+   "expected": "the same lines, whole, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

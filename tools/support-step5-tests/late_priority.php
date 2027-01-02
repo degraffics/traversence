@@ -89,19 +89,31 @@ try {
     $o = $order();
     $ok('(1) A still has its next task in line, no call', $aNow > 0, $q("SELECT GROUP_CONCAT(CONCAT(id, ' ', status) SEPARATOR ', ') FROM support_tasks WHERE ticket_id = $a"));
     $aNext = $aNow;
+    $one = method_exists($R, 'placesHeld');   // sm-queue-six-tickets (#407 move 4747): the places are tickets (below)
     $ok('(1) now the old stopped task A is ahead of the newer task B in the queue\'s order', array_search($aNext, $o, true) < array_search($bNext, $o, true), $o);
     $ok('(2) the clock sent nothing and the places stay six', count($sent) === 6 && $cap() === 6, [$sent, $R::inFlight($pdo)]);
 
     // a place frees: on that event (R38) the first in the queue's order is taken first: A's, not B's
-    $R::applyResult($pdo, ['task' => $run[1], 'outcome' => 'done', 'evidence' => 'Checked the decisions: it is set in 0184 §1.'], 'test');
+    // sm-queue-six-tickets (#407 move 4747 §1-§3): the places are tickets, held start to finish: a holder's run ending starts its own next task, and a
+    // place frees when its ticket lets go (Resolved, Closed, Escalated, Pending, merged, or nothing left to run). So here a holder is Resolved (the
+    // committed move's after(), as run_place.php's $resolve); before it, its run's end, and still six, nothing of A, B, C or E sent
+    $resolve = function (int $tid) use ($pdo, $S, $task) { $k = (int) $task($tid)['ticket_id']; $no = (string) $S::ticket($pdo, $k)['ticket_no']; $pdo->exec("UPDATE support_tasks SET status = 'Done', done_at = NOW() WHERE ticket_id = $k AND status IN ('Queued', 'Running')"); $pdo->exec("UPDATE support_tickets SET status = 'Resolved' WHERE id = $k"); $S::after($pdo, ['ok' => true, 'from' => 'Verifying', 'to' => 'Resolved', 'line' => '', 'no' => $no, 'id' => $k, 'event' => 'verify_pass'], 'test'); };
+    if ($one) {
+        // the raise made A Escalated, which lets no place be held: it is in line again for its "Answer the escalation" task (move 4929), which the
+        // clock's own watchdog makes; that task, Due, is first in line, ahead of B (A's decide task waits for it on A's place, one at a time)
+        $R::watchdog($pdo); $aNext = (int) $q("SELECT id FROM support_tasks WHERE ticket_id = $a AND status = 'Queued' AND call_id = '' AND task LIKE 'Answer the escalation%' ORDER BY id LIMIT 1"); $aDecide = $aNow;
+        $ok('(1) the raise made A Escalated: the watchdog\'s "Answer the escalation" task is A\'s in line, and A is first in line', $aNext > 0 && $R::nextInLine($pdo) === $a, [$aNext, $R::nextInLine($pdo)]);
+        $R::applyResult($pdo, ['task' => $run[1], 'outcome' => 'done', 'evidence' => 'Checked the decisions: it is set in 0184 §1.'], 'test'); $ok('(1) a holder\'s run ends: its own next task may run, no place frees, A, B, C and E still wait', !in_array($aNext, $sent, true) && !in_array($bNext, $sent, true) && $R::placesHeld($pdo) === 6, [$sent, $R::placesHeld($pdo)]); $resolve($run[1]); }
+    else $R::applyResult($pdo, ['task' => $run[1], 'outcome' => 'done', 'evidence' => 'Checked the decisions: it is set in 0184 §1.'], 'test');
     $aT = $task($aNext);
     $ok('(1) a place frees: A\'s task is taken first, ahead of the newer B (sent, or answered by code at $0 with no place)', in_array($aNext, $sent, true) || $aT['status'] === 'Done', [$aT['status'], $aT['next_step'], $sent]);
-    $aThen = (int) $q("SELECT id FROM support_tasks WHERE ticket_id = $a AND status = 'Queued' AND call_id = '' ORDER BY id LIMIT 1");   // what A's answer made next (the escalation's one question, Due)
+    $aThen = (int) $q("SELECT id FROM support_tasks WHERE ticket_id = $a AND status = 'Queued' AND call_id = '' ORDER BY id LIMIT 1");
+    if ($one) $ok('(1) A holds the freed place; its decide task waits for its answer on that place (one paid task at a time)', $R::placesHeld($pdo) === 6 && $tk($a)['run_place'] !== null && ($aThen === 0 || ($aThen === $aDecide && strpos((string) $task($aThen)['next_step'], 'Queued: waits for its ticket\'s task #' . $aNext) === 0)), [$tk($a)['run_place'], $aThen, $aThen ? $task($aThen)['next_step'] : '']);   // what A's answer made next (the escalation's one question, Due)
     $o = $order();
     $ok('(1) ...and what A waits on next is first in the queue\'s order, ahead of every Routine task', $aThen === 0 || ($o[0] ?? 0) === $aThen, [$aThen, $o]);
     $ok('(2) six run again, never seven', $cap() === 6, $R::inFlight($pdo));
-    $R::applyResult($pdo, ['task' => $run[2], 'outcome' => 'done', 'evidence' => 'Checked the decisions: it is set in 0184 §1.'], 'test');
-    $ok('(1) the next free place goes to A\'s next task, ahead of C and E (Routine)', ($aThen === 0 || in_array($aThen, $sent, true)) && !in_array($cNext, $sent, true) && !in_array($eNext, $sent, true), $sent);
+    if ($one) $resolve($run[2]); else $R::applyResult($pdo, ['task' => $run[2], 'outcome' => 'done', 'evidence' => 'Checked the decisions: it is set in 0184 §1.'], 'test');
+    $ok($one ? '(1) the next free place goes to B, ahead of C and E (Routine); A\'s next task runs on A\'s own place once its answer ends' : '(1) the next free place goes to A\'s next task, ahead of C and E (Routine)', ($one || $aThen === 0 || in_array($aThen, $sent, true)) && !in_array($cNext, $sent, true) && !in_array($eNext, $sent, true), $sent);
     $ok('(2) ...six, never seven', $cap() === 6, $R::inFlight($pdo));
     $ok('(3) among the rest the order is as before: B (tier II) goes before C and E (tier I, the same priority)', in_array($bNext, $sent, true) && !in_array($cNext, $sent, true) && !in_array($eNext, $sent, true), $sent);
 
@@ -112,9 +124,9 @@ try {
     $ok('(3) safe twice: another run starts no clock and writes no line', method_exists($S, 'stoppedClocks') && $S::stoppedClocks($pdo) === 0 && (int) $q("SELECT COUNT(*) FROM support_thread WHERE evidence LIKE '%\"clock\":\"stopped_start\"%'") === 2);
     $r2 = $S::tick($pdo);
     $ok('(3) the next clock run raises nothing more (Due\'s window counts from the raise\'s own period, as before)', !$r2['errors'] && (int) $tk($a)['priority'] === 3 && (int) $tk($e)['priority'] === 4 && (int) $tk($c)['priority'] === 4, [$r2['errors'], $tk($a)['priority']]);
-    $ok('(3) the queue\'s order is as it was (startReady: priority, tier, soonest due, oldest)', strpos($srcR, "ORDER BY k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT \" . (int) \$limit)->fetchAll(PDO::FETCH_COLUMN);\n        \$n = 0;") !== false);
+    $ok('(3) the queue\'s order is as it was (startReady: priority, tier, soonest due, oldest)', strpos($srcR, ($one ? "ORDER BY k.run_place IS NULL, " : "ORDER BY ") . "k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT \" . (int) \$limit)->fetchAll(PDO::FETCH_COLUMN);\n        \$n = 0;") !== false);   // sm-queue-six-tickets: the holders' next tasks first, then the queue's order as before
     $ok('(3) the clock still waits for an import\'s first runner (capacity_wait) and raises the priority, never the tier', strpos($srcQ, "if ((int) \$t['capacity_wait'] === 1) continue;") !== false && strpos($srcQ, "if ((int) \$r['priority'] > 1) \$set['priority'] = (int) \$r['priority'] - 1;") !== false);
-    $ok('(3) no share of the places is reserved: one cap, RUN_CAP, and the one door counts every run alike', $R::RUN_CAP === 6 && strpos($srcR, 'private static function cap(): int { return self::$capSeam ?? self::RUN_CAP; }') !== false && substr_count($srcR, "if (\$lock === '0' || \$n >= self::cap()) {") === 1);
+    $ok('(3) no share of the places is reserved: one cap, RUN_CAP, and the one door counts every run alike', $R::RUN_CAP === 6 && strpos($srcR, 'private static function cap(): int { return self::$capSeam ?? self::RUN_CAP; }') !== false && ($one ? substr_count($srcR, 'if ($held >= self::cap()) {') === 1 && strpos($srcR, "if (\$untilFull && !\$holders && self::placesHeld(\$pdo) >= self::cap()) break;") !== false : substr_count($srcR, "if (\$lock === '0' || \$n >= self::cap()) {") === 1));   // sm-queue-six-tickets: the one door counts every ticket alike (placesHeld)
     $ok('(2) the places never went past six in this test', $maxSeen === 6, $maxSeen);
 } catch (Throwable $x) { $ok('no exception', false, $x->getMessage() . ' @' . $x->getFile() . ':' . $x->getLine()); }
 finally { if ($kept !== null) file_put_contents($pf, $kept); else @unlink($pf); }
