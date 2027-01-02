@@ -70019,6 +70019,21 @@
    "evidence": "Read the alert from the packet request: support move 4514 (task #2673, session st-2673-270101193439) on TRV-20270101-00138 was refused with 'task_done: TRV-20270101-00138 is closed'. Cause: the agent's task_done arrived after the ticket had already reached Closed, and a closed ticket takes no task status changes. Nothing is lost: the ticket is closed and the move has nothing left to apply. Not a defect in the support-move path. Only the packet was read; no live data was touched.",
    "actions": [],
    "session": "st-3441-270102011237"
+  },
+  {
+   "n": 5168,
+   "task": 3770,
+   "ticket": 632,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed; no files or tests change. Move 4509 (task #2631, st-2631-270101193128, ticket 545 = TRV-20270101-00133 per releases/support-moves.json n=4477) sent task_done after that ticket was Closed, and the site refused it by design (decisions/0184: status moves only by code). Tasks #3437, #3438 and #3723 found the same cause and the Tier I ruling says no code change. A closed ticket's tasks cannot be worked, so #2631 is not left open as live work. The Done-when's remaining step is recording the by-design refusal, which the reply action does.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Recorded: move 4509 (task_done for #2631 on TRV-20270101-00133) was refused because that ticket was already Closed. This is by design (decisions/0184). No fix needed; task #2631 is not live work on a closed ticket."
+    }
+   ],
+   "session": "st-3770-270102011321"
   }
  ]
 }
