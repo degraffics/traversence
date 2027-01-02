@@ -77489,6 +77489,22 @@
    "run": "53247748560",
    "evidence": "Actions run 53247748560 started (call st-3979-270102042331)",
    "session": "st-3979-270102042331"
+  },
+  {
+   "n": 5766,
+   "task": 4013,
+   "ticket": 31,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (CTO, Tier IV: release-send gating). Read SupportRun::onSessionRecord (l.3661-3671), SupportIntake::record (l.455-474), SupportQueue::numbersText/publishNumbers (l.554-585), support_gates.py (header, GRACE_UNTIL, gates shape {n,id,session,at,record:{kind,body,role,gate,verdict,sha}}). PLAN (additive only, nothing dropped, R3; no --drops): (1) SupportRun.php onSessionRecord: pass gate, verdict, sha from $m into SupportIntake::record. (2) SupportIntake.php record(): validate gate in planning|adr|build|tier4|design and verdict in go|nogo|approve|notpage|changes|reopen, keep gate/verdict/sha(<=64 chars) in the thread line's event JSON and append them to the body; a refused decision (Corrections::unverifiedCause) throws before any line is written so it is never kept as applied. (3) SupportQueue.php: add appliedText()/publishApplied() writing releases/support-applied.json (applied support move n's only, no words), called beside publishNumbers after each fromGit run; DocsRepo gets saveSupportApplied beside saveSupportNumbers. (4) tools/page-audit/support_gates.py: gates() counts a record decision only when its n is in support-applied.json (missing file = nothing counts after a grace day, so an old move is not silently trusted; Work-queue moves in grace unchanged); release_send.py preflight names the refused/unapplied move. TESTS: new tools/support-tests/test_gate_kept.php (gate/verdict/sha on thread event JSON; refused decision leaves no line) run as php tools/support-tests/test_gate_kept.php \"$SITE_APP\"; new tools/workflow-tests/test_gate_applied_only.py (Go in git but not in applied file does not count; applied Go counts; unapplied No-go still blocks); existing tools/workflow-tests/test_support_only_gates.py, test_gate_per_sha.py, test_gate_role_accepted.py, gates_test.py and tools/support-numbers-tests must still PASS. PRIOR RULING CHECK: no ADR removal is carried out; 0184 (support queue, gates on the thread), 0179 rule 1 and 0183 (release-send, claims) are extended, not replaced; R3a says gates are checked by code not the builder, which this enforces. Result: PASS, no Jason OK needed (the check fails only on a drop). WHO MAY AUTHORISE: the Tier 4 executive (CTO) records this check on the ticket, and the Tier 4 gate Go on the release is the CTO's own; Jason only if the check fails. Open for Planning: the ADR manager confirms nothing already sets an applied-moves file (ADR check was 'open'). Not run: no test exists yet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CTO): PASS. The change is additive (gate/verdict/sha kept on the thread; release-send counts a gate only when the site applied its move); no decision is removed or replaced, so no --drops and no OK from Jason. The Tier 4 executive (CTO) authorises; Jason only if this check fails.",
+     "cite": "CLAUDE.md R3, R3a, R20; decisions/0184; decisions/0179 rule 1; decisions/0183"
+    }
+   ],
+   "session": "st-4013-270102042015"
   }
  ]
 }
