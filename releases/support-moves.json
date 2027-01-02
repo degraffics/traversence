@@ -74025,6 +74025,16 @@
    "evidence": "release-send pushed e5796b0c83f9538f0f61ed82a1cf6f2f55b08837 for PR #3189 sm-queue-six-a3-644.zip (sha256 37949cc73c22d2a18984af350de9fef20f24bf15cd242d3f77fc3849389d1f44): send.py passed; merging.",
    "ticket": 644,
    "at": "2027-01-02T02:54:58Z"
+  },
+  {
+   "n": 5485,
+   "task": 3860,
+   "ticket": 26,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, no drops, no new rule; builds on #2383's code and the CTO's Prior Ruling Check, task 3855). Checked: tools/page-audit/no_person.py, support_gates.py, release_send.py, tools/workflow-tests/ and tools/rules-tests/test_session_hooks.py exist (tools/page-audit/land.py does not; the merge lives in release_send.py's land step, so no land.py file is planned). Done-when 1 (read-only mirror, single-repo session): no code change. Prove it with tools/rules-tests/test_session_hooks.py (ReleaseSendOnly) by adding a refused-rule case that a builder session's mirror fetch is refused and the hand-over goes by claude/ PR and release-send.yml. Done-when 2 (test DB from repo config): no code change. tools/test-db.json + testdb.py already exist; re-run tools/workflow-tests/test_db_config_test.py and cite its OK. Done-when 3 (gated PR merged by code): no code change. Re-run tools/workflow-tests/release_send_test.py and gates_test.py, and cite OK (land merges only when support_gates.py reads every gate as Go). Done-when 4 (one full release, no person): the only change. In tools/page-audit/no_person.py, function moves/main (and pure verdict()), read the support ticket's thread and gate moves through support_gates.py, since no_person.py 2380 says 'Not yet' now that support moves replaced the Work-queue records. Add a test tools/workflow-tests/no_person_support_test.py (a thread with the release-send record, a merge by github-actions[bot], a Live byte-checked record and the no-person record gives ok; each missing piece gives its named gap). Then run one real release through release-send.yml and run no_person.py on its ticket as the proof. Order: (a) no_person.py support reading + its test, (b) the refused-rule case for item 1, (c) re-run the four existing tests, (d) the end-to-end release and no_person.py. Files: tools/page-audit/no_person.py, tools/workflow-tests/no_person_support_test.py, tools/rules-tests/test_session_hooks.py. Authority: 0182 Settled 3 (PM approves Tier 1-2); no question for any person.",
+   "actions": [],
+   "session": "st-3860-270102023944"
   }
  ]
 }
