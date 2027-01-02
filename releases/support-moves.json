@@ -89612,6 +89612,22 @@
    "run": "53272671423",
    "evidence": "Actions run 53272671423 started (call st-4617-270102083153)",
    "session": "st-4617-270102083153"
+  },
+  {
+   "n": 6743,
+   "task": 4605,
+   "ticket": 717,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4579 no-go'd twice (st-4579-270102081554, st-4579-270102082115) for the same cause: the only balance on the ticket is the alert's 1.98 dollars vs the 2.00 floor (api_floor_usd, 0183 s4.3); the job cannot read the live API balance. A third run has the same inputs. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 4579 failed twice for the same cause: the job cannot read the live API balance, and the only known balance (1.98 dollars) is under the 2.00 floor. A rerun cannot change that."
+    }
+   ],
+   "session": "st-4605-270102082653"
   }
  ]
 }
