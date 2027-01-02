@@ -74879,6 +74879,16 @@
     }
    ],
    "session": "st-3893-270102030508"
+  },
+  {
+   "n": 5554,
+   "task": 3891,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Task is 'after 1': its prerequisite is not in main. git fetch + git ls-tree origin/main (head 08269b2b9) show no app/lib/BuildFiles.php and no tools/batch-tests/build_files_outline.php; the live mirror at $SITE_APP/lib has no BuildFiles.php either. Fix 1 (task #3890, session st-3890-270102030503) has not landed. sendBuildJob (SupportRun.php lines 1760-1806) still has the drop-whole-file branch at the 150000 check. Replacing it with BuildFiles::given now would call a missing class and break every build job, and the required 'extended build_job tests PASS' cannot be shown. I did not create BuildFiles.php myself, to avoid clashing with task 3890's own files. No code changed.",
+   "actions": [],
+   "session": "st-3891-270102030505"
   }
  ]
 }
