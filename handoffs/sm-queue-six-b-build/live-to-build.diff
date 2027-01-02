@@ -1,0 +1,516 @@
+--- traverse-3way-sync/sync-app/lib/SupportRun.php	2027-01-02 01:10:55.656125484 +0000
++++ traversence/handoffs/sm-queue-six-b-build/app/lib/SupportRun.php	2027-01-02 01:18:25.836948324 +0000
+@@ -26,6 +26,8 @@
+     public static $runnerState = null;
+     /** sm-start-closed-ticket (#418): tests' seam, run just before a send or a start takes the ticket's lock (claimCall, onStarted): fn (PDO, int $taskId). Nothing on the live site. */
+     public static $beforeClaim = null;
++    /** sm-queue-six-tickets (#407 move 4747, test (c)): tests' seam, called first in sweep(), so a test proves a freed place goes on its event, never the clock. Nothing on the live site. */
++    public static $sweepSeam = null;
+     /** The workflows a support dispatch starts: a task's session and a ticket's Verify by code. */
+     public const TASK_RUNNER = 'support-task.yml';
+     public const VERIFY_RUNNER = 'support-live-read.yml';
+@@ -581,6 +583,7 @@
+         $pdo->prepare("UPDATE support_tasks SET status = 'Queued', call_id = '', next_step = ? WHERE id = ?")->execute([mb_substr('waiting for ' . $for, 0, 400), (int) $t['id']]);   // #2263 A2: nothing runs for it: Queued, with what it waits for
+         self::ran($pdo, $ticket);
+         SupportQueue::derive($pdo, (int) $ticket['id'], 'the system', $tz);
++        self::parkIfIdle($pdo, (int) $ticket['id'], 'its task waits for an event, and nothing else of it is ready to run', $tz);   // sm-queue-six-tickets (#407 move 4747 §3)
+         return 'waiting';
+     }
+ 
+@@ -601,7 +604,9 @@
+             return 'retried: ' . self::onTask($pdo, (int) $t['id'], $tz);
+         }
+         if (self::isDiagnostic($t)) self::ran($pdo, SupportQueue::ticket($pdo, (int) $ticket['id']) ?: $ticket);   // #407 r4 (0184 §5's note of 2027-01-01, 4): from here it waits on a question, not on capacity: an import's clock starts (its tier never changes by time, §2)
+-        return 'stopped; ' . self::handOff($pdo, $t, $ticket, $why . ($next !== '' ? ' (suggested: ' . $next . ')' : ''), $tz);
++        $h = self::handOff($pdo, $t, $ticket, $why . ($next !== '' ? ' (suggested: ' . $next . ')' : ''), $tz);
++        self::parkIfIdle($pdo, (int) $ticket['id'], 'its task stopped with its one question, and nothing else of it is ready to run', $tz);   // sm-queue-six-tickets (#407 move 4747 §3): its decide task, if one was made, keeps it
++        return 'stopped; ' . $h;
+     }
+ 
+     /** A role with no runner: the task says so, and the runner is a ticket opened through intake (Jason, move 20484: never a stand-in, never the Senior CEO). */
+@@ -632,7 +637,9 @@
+         if ($no === '') { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::noGo($pdo, 'no runner for ' . $t['agent'] . ' (' . $t['action'] . ')', 'open its runner ticket through intake (the system source, r5e)'); }
+         // #2263 A2: a run again finds no runner either: straight to its one question (the stop rule's retry would change nothing)
+         SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', mb_substr($line, 0, 400) . ' (task #' . (int) $t['id'] . ': ' . $t['task'] . ')', '', '', $tz);
+-        return 'no runner; ' . self::handOff($pdo, $t, $ticket, 'no runner for ' . $t['agent'] . ' (' . $t['action'] . ')' . ($why !== '' ? ': ' . $why : '') . ($no !== '' ? ', runner ticket ' . $no : ''), $tz, $owner);
++        $h = self::handOff($pdo, $t, $ticket, 'no runner for ' . $t['agent'] . ' (' . $t['action'] . ')' . ($why !== '' ? ': ' . $why : '') . ($no !== '' ? ', runner ticket ' . $no : ''), $tz, $owner);
++        self::parkIfIdle($pdo, (int) $ticket['id'], 'its task has no runner and asks its one question, and nothing else of it is ready to run', $tz);   // sm-queue-six-tickets (#407 move 4747 §3)
++        return 'no runner; ' . $h;
+     }
+ 
+     /** A No-go task run again (the Run button: its owner's answer to its question). It gets the stop rule's one retry afresh. */
+@@ -651,14 +658,20 @@
+     /** Catch-up: tasks still Queued and not sent (made before their runner existed, or a retry queued in a transaction) are run now. */
+     public static function sweep(PDO $pdo, int $limit = 50): int
+     {
++        if (self::$sweepSeam !== null) (self::$sweepSeam)();
+         $pz = self::pause($pdo); if ($pz !== null && !$pz['allow']) return 0;
+         SupportQueue::ensure($pdo);
++        // sm-queue-six-tickets (#407 move 4747 §3): the backstop for a missed release call (counted, so the caller is found and fixed), and a walk
++        // owed by a release made inside a transaction that no later event paid
++        $idle = self::idleHolders($pdo);
++        if (self::$freeOwed) { try { ControlLog::add($pdo, 'control', '', 'Support queue: a place released inside a transaction was filled by the sweep (no later event did; support #407 move 4747 §3)', 'the system'); } catch (Throwable $x) {} self::freed($pdo); }
+         // sm-sweep-starve (#399, Release & QA move 1442, ticket move 1443): a task held only by RUN_CAP (PLACE) starts on the event that ends a run
+         // (freed, R38), so the clock never spends its $limit on it again: while the places are free, the first in line take them (startReady until
+         // full); then the rest of the $limit goes to the tasks not held by the cap (code-ready work further down the backlog first comes to its $0 run).
+-        $first = self::inFlight($pdo) < self::cap() ? self::startReady($pdo, 0, $limit, true) : 0;
++        // sm-queue-six-tickets: the places are tickets (placesHeld); a holder's next task is never held by a full house, so the second pass reaches it
++        $first = self::placesHeld($pdo) < self::cap() ? self::startReady($pdo, 0, $limit, true) : 0;
+         $rest = $first < $limit ? self::startReady($pdo, 0, $limit - $first, false, true) : 0;
+-        return $first + $rest + self::codeReady($pdo) + self::reclaim($pdo) + self::lostCalls($pdo) + self::lostBuilds($pdo) + self::watchdog($pdo);
++        return $idle + $first + $rest + self::codeReady($pdo) + self::reclaim($pdo) + self::lostCalls($pdo) + self::lostBuilds($pdo) + self::watchdog($pdo);
+     }
+ 
+     /** #399: what a held task's next step says once code has looked at it and can't settle it (codeReady leaves it to its turn). */
+@@ -704,13 +717,20 @@
+      * and leave the rest to the next event or the sweep. Returns how many were looked at.
+      * $notInLine (the sweep, sm-sweep-starve, #399 move 1443): leave out the tasks held only by the cap (PLACE: they start on the next finish event)
+      * and, outside the tests, test tickets' (they start nothing here), so the sweep's $limit is spent on work that can run.
++     * sm-queue-six-tickets (#407 move 4747 §5): the tickets holding a place first (ORDER BY k.run_place IS NULL); $untilFull stops once all of
++     * RUN_CAP's places are held (placesHeld, tickets), never on tasks; $holders (freed's first pass): only those tickets' tasks, never stopped by a
++     * full house (a holder's next task needs no new place; Release & QA move 4840). startReady never grants a place: inPlace does, at the door.
+      */
+-    public static function startReady(PDO $pdo, int $ticket = 0, int $limit = 50, bool $untilFull = false, bool $notInLine = false): int
++    public static function startReady(PDO $pdo, int $ticket = 0, int $limit = 50, bool $untilFull = false, bool $notInLine = false, bool $holders = false): int
+     {
++        SupportQueue::ensure($pdo);
+         $skip = $notInLine ? ' AND t.next_step NOT LIKE ' . $pdo->quote(self::PLACE . '%') . (getenv('TV_TEST') !== '1' && self::testCol($pdo) ? ' AND k.is_test = 0' : '') : '';
+-        $ids = $pdo->query("SELECT t.id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND k.status <> 'Closed' AND k.merged_into IS NULL" . $skip . self::pauseSql('k.id', $pdo) . ($ticket > 0 ? ' AND k.id = ' . $ticket : '') . " ORDER BY k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT " . (int) $limit)->fetchAll(PDO::FETCH_COLUMN);
++        // builder 2 (r5f, the sm-sweep-starve rule for the new hold): a holder's task whose sibling is at work starts on that sibling's end (freed's holders
++        // pass), so no pass spends its $limit on it; an Alert or a ticket with no place is never held this way
++        $skip .= ' AND NOT (k.run_place IS NOT NULL AND EXISTS (SELECT 1 FROM support_tasks w WHERE w.ticket_id = k.id AND w.id <> t.id AND ' . self::holdsWorkSql($pdo, 'w') . '))';
++        $ids = $pdo->query("SELECT t.id FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %' AND k.status <> 'Closed' AND k.merged_into IS NULL" . $skip . ($holders ? ' AND k.run_place IS NOT NULL' : '') . self::pauseSql('k.id', $pdo) . ($ticket > 0 ? ' AND k.id = ' . $ticket : '') . " ORDER BY k.run_place IS NULL, k.priority, k.tier DESC, k.due_at, k.id, t.id LIMIT " . (int) $limit)->fetchAll(PDO::FETCH_COLUMN);
+         $n = 0;
+-        foreach ($ids as $id) { if ($untilFull && self::inFlight($pdo) >= self::cap()) break; self::onTask($pdo, (int) $id); $n++; }
++        foreach ($ids as $id) { if ($untilFull && !$holders && self::placesHeld($pdo) >= self::cap()) break; self::onTask($pdo, (int) $id); $n++; }
+         return $n;
+     }
+ 
+@@ -718,17 +738,25 @@
+      * #399 (Jason, 2026-12-31 ~19:00 UTC, the ruling recorded on #399 as move 1398: "lift the 12-25 pause and run session work on any ticket in queue
+      * order, at most 6 at once, inside the AI cap"): the most runs under way at once, a session, a Batch call or a build job alike, each drawing on the
+      * plan or the AI budget. Code's own $0 checks are never counted or held. The one number for it.
++     * sm-queue-six-tickets (Jason, move 4735: "6 tickets at a time should allow for those tickets to be processed completely start to finish and as
++     * one is completed the next is pickup by the queue"; the CTO's ruling, moves 4747, 4750, 4758): the unit is the TICKET. A ticket takes one of the
++     * RUN_CAP places at its first paid start (inPlace) and keeps it until it is Resolved, Closed, Escalated, Pending or merged (release), or until
++     * nothing of it runs or is ready to run (parkIfIdle); its tasks run one at a time while it holds it. A freed place goes to the next ticket in the
++     * queue's order (freed's walk, nextInLine). A system Alert needs no place (isAlert).
+      */
+     public const RUN_CAP = 6;
+     /** Tests only: another cap for a test about something else that sends more than six at once (null: RUN_CAP). */
+     public static ?int $capSeam = null;
+     private static function cap(): int { return self::$capSeam ?? self::RUN_CAP; }
+-    /** #399: what a task waiting for one of RUN_CAP's places says (plain words; never "waiting for …", so startReady selects it again). */
++    /** #399: what a task waiting for one of RUN_CAP's places says (plain words; never "waiting for …", so startReady selects it again). Since
++     *  sm-queue-six-tickets the places are tickets': the line goes on "N tickets are worked at once … ticket N of M in line". */
+     public const PLACE = 'Queued: in line for a free place';
+     /** #399 (R36): what a task held because neither the plan nor the AI budget can pay for it now says. */
+     public const AI_HELD = 'Queued: held until the plan or the AI budget is back';
+ 
+     /**
++     * sm-queue-six-tickets (#407 move 4747 §1): a REPORT only since the places became tickets' (placesHeld is what the cap tests); flightNow still
++     * reads it to see that a run ended (the event that starts a holder's next task and the line's walk).
+      * #399: the runs under way now: Running with its call (a session whose start is confirmed, a Batch call), and sent to its session
+      * but not yet confirmed (SENT), so a burst never overshoots. A Closed or merged ticket's are not counted (nothing finishes them).
+      * sm-queue-stalled-1111 (#572, support move 3532): a build job (call rel-st…) waits at the Batch service, which may take up to 24 hours, and
+@@ -756,27 +784,206 @@
+ 
+     /**
+      * #399: the door of every paid start (toSession, which sends to toBatch while the plan is out, and toBuildJob; startTask reaches them only once
+-     * code can't settle the task). Under one lock, so two processes never both take the last place: a full house holds the task Queued in line
+-     * (PLACE); a run the plan and the AI budget can't pay for is held (AI_HELD, R36); otherwise $start sends it. A restricted ticket's task goes
+-     * straight on: its own hold says why, and it starts nothing.
++     * code can't settle the task). sm-queue-six-tickets (#407 move 4747 §2, revision 2 for Release & QA's No-go 4817): the place is granted here,
++     * at the moment a paid task is really sent, and only here, in this order:
++     *   1. a restricted ticket goes straight on: its own hold (PRIVATE_HOLD) says why; it is never granted a place and never picked (nextInLine);
++     *   2. under one lock (tv-st-cap-), so two processes never both take the last place;
++     *   3. a system Alert (isAlert): inside the AI cap (R36), then it starts; no place, never counted (move 4758);
++     *   4. a run the plan and the AI budget can't pay for is held (AI_HELD, R36): nothing is granted to it, holder or not;
++     *   5. a ticket holding a place runs one paid task at a time: another of its tasks at work (busyTask) holds this one, else it starts;
++     *   6. all RUN_CAP places held: in line (PLACE, ticket N of M);
++     *   7. a place free and this ticket is freed's pick, or (outside the walk) first in line: the place is granted, one thread line, and it starts
++     *      (a start that sends nothing gives it back in the same request: parkIfIdle in block, waiting and noRunner);
++     *   8. a place free but another ticket is first: in line (PLACE), then the line's walk (freed) starts from its head, so nobody waits on a head
++     *      that can't run and this ticket is reached in the same request unless the places fill first.
+      */
+     private static function inPlace(PDO $pdo, array $t, array $ticket, callable $start): string
+     {
+         if ((string) ($ticket['visibility'] ?? 'restricted') !== 'staff') return $start();
++        $kid = (int) $ticket['id']; $walk = false;
+         $lock = null; $name = "CONCAT('tv-st-cap-', LEFT(MD5(DATABASE()), 12))";
+         try { $lock = (string) $pdo->query('SELECT GET_LOCK(' . $name . ', 10)')->fetchColumn(); } catch (Throwable $x) { /* no such lock here (a test's own database) */ }
+         try {
+-            $n = self::inFlight($pdo);
+-            if ($lock === '0' || $n >= self::cap()) {
+-                self::holdAs($pdo, $t, self::PLACE . ': ' . self::cap() . ' tasks run at once and ' . ($lock === '0' ? 'another is starting now' : $n . ' are running now') . '; it starts by itself, in the queue\'s order, as soon as one ends (Jason\'s ruling, support #399 move 1398).');
+-                return 'in line: ' . ($lock === '0' ? 'another start holds the count' : $n . ' of ' . self::cap() . ' running');
++            if (self::isAlert($ticket)) {
++                if (($why = self::aiHeld($pdo, (string) $t['action'])) !== '') { self::holdAs($pdo, $t, self::AI_HELD . ': ' . $why . '. It starts by itself when either is back (R36: nothing is spent that the budget does not cover).'); return 'held: ' . $why; }
++                return $start();   // move 4758: a machinery Alert needs no place and is never counted
+             }
+             if (($why = self::aiHeld($pdo, (string) $t['action'])) !== '') {
+                 self::holdAs($pdo, $t, self::AI_HELD . ': ' . $why . '. It starts by itself when either is back (R36: nothing is spent that the budget does not cover).');
+                 return 'held: ' . $why;
+             }
+-            return $start();
++            if (self::holdsPlace($pdo, $kid)) {
++                if (($w = self::busyTask($pdo, $kid, (int) $t['id'])) > 0) {
++                    self::holdAs($pdo, $t, 'Queued: waits for its ticket\'s task #' . $w . ' (one paid task at a time while it holds its place; support #407, move 4747)');
++                    return 'waits for its ticket\'s task #' . $w;
++                }
++                return $start();
++            }
++            if ((string) ($ticket['status'] ?? '') === 'Escalated' && stripos((string) $t['task'], 'Answer the escalation') !== 0) {   // builder 2: the line holds an Escalated ticket only for its answer (move 4929); say so, never "the tickets before it"
++                self::holdAs($pdo, $t, 'Queued: its ticket is Escalated, so it holds no place: this task runs by itself once the escalation is answered (the ticket\'s "Answer the escalation" task goes first; support #407, moves 4747, 4929).');
++                return 'waits for its escalation\'s answer';
++            }
++            if ($lock === '0') {
++                self::holdAs($pdo, $t, self::PLACE . ': ' . self::RUN_CAP . ' tickets are worked at once and another start holds the count now; it starts by itself, in the queue\'s order, as soon as a place is free (support #407, move 4747).');
++                return 'in line: another start holds the count';
++            }
++            $held = self::placesHeld($pdo);
++            if ($held >= self::cap()) {
++                self::holdAs($pdo, $t, self::PLACE . ': ' . self::RUN_CAP . ' tickets are worked at once, each start to finish, and all ' . self::cap() . ' places are held' . self::lineWords($pdo, $kid) . '; it starts by itself, in the queue\'s order, as soon as a place is free (support #407, move 4747).');
++                return 'in line: ' . $held . ' of ' . self::cap() . ' places held';
++            }
++            if (self::$pick === $kid || (self::$pick === 0 && !self::$freeing && self::nextInLine($pdo) === $kid)) {
++                $q = $pdo->prepare('UPDATE support_tickets SET run_place = ? WHERE id = ? AND run_place IS NULL'); $q->execute([self::now(), $kid]);
++                if ($q->rowCount() === 1) SupportQueue::line($pdo, $kid, 'action', 'the system', 'Holds one of the ' . self::RUN_CAP . ' places: its tasks run one at a time until it is Resolved, Closed, Escalated or Pending (support #407, move 4747).');
++                return $start();
++            }
++            self::holdAs($pdo, $t, self::PLACE . ': ' . self::RUN_CAP . ' tickets are worked at once, each start to finish; a place is free and the tickets before it in the queue\'s order take it first' . self::lineWords($pdo, $kid) . '; it starts by itself as soon as its turn comes (support #407, move 4747).');
++            $walk = !self::$freeing;
+         } finally { if ($lock === '1') { try { $pdo->query('SELECT RELEASE_LOCK(' . $name . ')'); } catch (Throwable $x) { /* it ends with the connection */ } } }
++        if (!$walk) return 'in line: a ticket before it takes the free place first';
++        self::freed($pdo);   // the line's walk, head first, down to this ticket (R38)
++        $now = self::task($pdo, (int) $t['id']) ?: $t;
++        return (string) $now['call_id'] !== '' || (string) $now['status'] !== 'Queued' ? 'started by the line\'s walk (' . $now['status'] . ')' : 'in line: the tickets before it took the free places';
++    }
++
++    /** sm-queue-six-tickets (#407 moves 4750, 4758): a machinery Alert (the system channel's Alert category) needs no place and is never counted. */
++    public static function isAlert(array $ticket): bool { return (string) ($ticket['category'] ?? '') === 'Alert' && (string) ($ticket['channel'] ?? '') === 'System'; }
++
++    /** sm-queue-six-tickets (#407 move 4747 §1): the places held now: tickets with run_place set, open, not merged, not an Alert. What RUN_CAP tests. */
++    public static function placesHeld(PDO $pdo): int
++    {
++        SupportQueue::ensure($pdo);
++        return (int) $pdo->query("SELECT COUNT(*) FROM support_tickets WHERE run_place IS NOT NULL AND status <> 'Closed' AND merged_into IS NULL AND NOT (category = 'Alert' AND channel = 'System')")->fetchColumn();
++    }
++
++    /** sm-queue-six-tickets: the ticket holds a place now (read afresh). */
++    private static function holdsPlace(PDO $pdo, int $kid): bool
++    {
++        $q = $pdo->prepare('SELECT run_place FROM support_tickets WHERE id = ?'); $q->execute([$kid]); $v = $q->fetchColumn();
++        return $v !== false && $v !== null;
++    }
++
++    /** sm-queue-six-tickets (#407 move 4747 §2): a task of the ticket's own at work: inFlight's terms for one ticket (a build confirmed at Batch is not, #574). */
++    private static function holdsWorkSql(PDO $pdo, string $t = 't'): string
++    {
++        return "(($t.status = 'Running' AND $t.call_id <> '' AND $t.call_id NOT LIKE 'rel-st%') OR ($t.status = 'Queued' AND $t.call_id <> '' AND $t.call_id NOT LIKE 'rel-st%' AND $t.next_step LIKE " . $pdo->quote(self::SENT . '%') . ") OR ($t.status = 'Queued' AND $t.call_id LIKE 'rel-st%'))";
++    }
++
++    /** sm-queue-six-tickets: the id of another of the ticket's tasks at work (holdsWorkSql), else 0. */
++    private static function busyTask(PDO $pdo, int $kid, int $not = 0): int
++    {
++        $q = $pdo->prepare('SELECT t.id FROM support_tasks t WHERE t.ticket_id = ? AND t.id <> ? AND ' . self::holdsWorkSql($pdo) . ' ORDER BY t.id LIMIT 1'); $q->execute([$kid, $not]);
++        return (int) $q->fetchColumn();
++    }
++
++    /**
++     * sm-queue-six-tickets (#407 move 4747 §5): a task that can start now and is not code's own $0 check (so a ticket whose only Queued task is the
++     * code-settled Diagnostic or Confirm is never in line): Queued, unsent, not waiting for an event, not AI-held, not a test ticket's hold, not by
++     * codeReady's own names; while a pause is on, not one code has already looked at (CODE_TRIED: it waits for its turn). "t" and "k" are bound.
++     */
++    private static function startableSql(PDO $pdo, bool $paused, bool $line = false): string
++    {
++        // AI_HELD: out of the line only while its hold still holds (build jobs and the rest apart), so the event after the plan or the budget is back
++        // reaches them; inPlace checks aiHeld again at the door. Outside the line (parkIfIdle, the backstop) an AI-held task is never startable.
++        $ai = ' AND t.next_step NOT LIKE ' . $pdo->quote(self::AI_HELD . '%');
++        if ($line) {
++            $hb = self::aiHeld($pdo, 'build') !== ''; $hs = self::aiHeld($pdo, 'plan') !== '';
++            $ai = $hb && $hs ? $ai : ($hb ? " AND NOT (t.action = 'build' AND t.next_step LIKE " . $pdo->quote(self::AI_HELD . '%') . ')' : ($hs ? " AND NOT (t.action <> 'build' AND t.next_step LIKE " . $pdo->quote(self::AI_HELD . '%') . ')' : ''));
++        }
++        return "t.status = 'Queued' AND t.call_id = '' AND t.next_step NOT LIKE 'waiting for %'" . $ai
++            . ($paused ? ' AND t.next_step NOT LIKE ' . $pdo->quote('%' . self::CODE_TRIED . '%') : '')
++            . " AND t.next_step NOT LIKE 'Queued: a test ticket%'"
++            . " AND NOT (t.action = 'diagnose' AND (t.task LIKE 'ADR check%' OR t.task LIKE 'ADR and duplicate check%' OR (t.task LIKE 'Confirm category%' AND (t.task NOT LIKE '%needs mapping%' OR COALESCE(k.legacy_task_id, 0) > 0))))";   // COALESCE: a new ticket's legacy_task_id is NULL, and NOT (… NULL) would leave its flagged Confirm out of the line (r5h)
++    }
++
++    /** sm-queue-six-tickets: the line's SQL (nextInLine's predicate), its tickets in the queue's order. */
++    private static function lineSql(PDO $pdo, array $skip = []): string
++    {
++        $paused = self::pause($pdo) !== null;
++        return "SELECT k.id FROM support_tickets k WHERE k.run_place IS NULL AND k.merged_into IS NULL AND k.status NOT IN ('Closed', 'Resolved', 'Pending')"   // an Escalated ticket let its place go: it is in line again only for its answer (the watchdog's "Answer the escalation" task), or that would never run (no dead end)
++            . " AND k.visibility = 'staff' AND NOT (k.category = 'Alert' AND k.channel = 'System')"
++            . (getenv('TV_TEST') !== '1' && self::testCol($pdo) ? ' AND k.is_test = 0' : '')
++            . self::pauseSql('k.id', $pdo)
++            . ($skip ? ' AND k.id NOT IN (' . implode(',', array_map('intval', $skip)) . ')' : '')
++            . ' AND EXISTS (SELECT 1 FROM support_tasks t WHERE t.ticket_id = k.id AND ' . self::startableSql($pdo, $paused, true) . " AND (k.status <> 'Escalated' OR t.task LIKE 'Answer the escalation%'))"
++            . ' ORDER BY k.priority, k.tier DESC, k.due_at, k.id';
++    }
++
++    /** sm-queue-six-tickets (#407 move 4747 §5): the next ticket in line for a free place (0: none). $skip: the walk's tickets already tried. */
++    public static function nextInLine(PDO $pdo, array $skip = []): int
++    {
++        SupportQueue::ensure($pdo);
++        return (int) $pdo->query(self::lineSql($pdo, $skip) . ' LIMIT 1')->fetchColumn();
++    }
++
++    /** sm-queue-six-tickets (admin's test): "; it is ticket N of M in line" for a waiting task's words, '' when it can't be read. */
++    private static function lineWords(PDO $pdo, int $kid): string
++    {
++        try { $ids = array_map('intval', $pdo->query(self::lineSql($pdo) . ' LIMIT 1000')->fetchAll(PDO::FETCH_COLUMN)); } catch (Throwable $x) { return ''; }
++        $at = array_search($kid, $ids, true);
++        return $at === false ? '' : '; it is ticket ' . ($at + 1) . ' of ' . count($ids) . ' in line';
++    }
++
++    /**
++     * sm-queue-six-tickets (#407 move 4747 §3): the ticket lets its place go (it is Resolved, Closed, Escalated or Pending, merged, or has nothing
++     * to run: parkIfIdle, the backstop): one thread line, and the line's walk (freed, R38) gives the place to the next ticket now. Inside a
++     * transaction the column and the line go with the caller's commit and the walk is owed ($freeOwed: the next freed outside one pays it).
++     * $line: the thread line in place of the usual one (the backstop's). True when a place was released. Never throws.
++     */
++    public static function release(PDO $pdo, int $ticket, string $why, string $tz = '', string $line = ''): bool
++    {
++        try {
++            $q = $pdo->prepare('UPDATE support_tickets SET run_place = NULL WHERE id = ? AND run_place IS NOT NULL'); $q->execute([$ticket]);
++            if ($q->rowCount() < 1) return false;
++            SupportQueue::line($pdo, $ticket, 'action', 'the system', $line !== '' ? $line : 'Its place is free (' . $why . '): the next ticket in line takes it now.', '', '', $tz);
++        } catch (Throwable $x) { error_log('support release: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
++            try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-run-place-release', 'A support ticket\'s run place was not let go', 'Support ticket #' . $ticket . ' (' . mb_substr($why, 0, 80) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support release) and fixes its cause (support #644); until then the support queue\'s sweep frees a place held with nothing at work after ' . self::HOLD_IDLE_MIN . ' minutes. One ticket for every such failure (keyed support-run-place-release, never per ticket or per move): a repeat counts on it.'), $pdo); }
++            catch (Throwable $y) { self::$lastError = $y->getMessage(); }
++            return false;
++        }
++        if ($pdo->inTransaction()) self::$freeOwed = true;
++        else self::freed($pdo);
++        return true;
++    }
++
++    /** sm-queue-six-tickets (#407 move 4747 §3): a holder with no task at work (busyTask) and none startable lets its place go. */
++    public static function parkIfIdle(PDO $pdo, int $ticket, string $why, string $tz = ''): bool
++    {
++        try {
++            if (!self::holdsPlace($pdo, $ticket) || self::busyTask($pdo, $ticket) > 0) return false;
++            $q = $pdo->prepare('SELECT COUNT(*) FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.ticket_id = ? AND ' . self::startableSql($pdo, false)); $q->execute([$ticket]);
++            if ((int) $q->fetchColumn() > 0) return false;
++        } catch (Throwable $x) { error_log('support park: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
++            try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', self::failPayload('support-run-place-park', 'An idle support ticket\'s run place could not be read', 'Support ticket #' . $ticket . ' (' . mb_substr($why, 0, 80) . '): ' . mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support park) and fixes its cause (support #644); until then the support queue\'s sweep frees a place held with nothing at work after ' . self::HOLD_IDLE_MIN . ' minutes. One ticket for every such failure (keyed support-run-place-park, never per ticket or per move): a repeat counts on it.'), $pdo); }
++            catch (Throwable $y) { self::$lastError = $y->getMessage(); }
++            return false;
++        }
++        return self::release($pdo, $ticket, $why, $tz);
++    }
++
++    /** sm-queue-six-tickets (#407 move 4747 §3): the backstop's minutes: a place held this long with nothing at work or ready is a missed release call. */
++    public const HOLD_IDLE_MIN = self::LOST_CALL_MIN;
++
++    /** sm-queue-six-tickets (#407 move 4747 §3): the sweep's backstop: each idle holder past HOLD_IDLE_MIN is released, in words naming the session manager, and counted. */
++    public static function idleHolders(PDO $pdo, string $tz = ''): int
++    {
++        $n = 0;
++        try {
++            $q = $pdo->prepare('SELECT id, ticket_no FROM support_tickets WHERE run_place IS NOT NULL AND run_place < ? ORDER BY id LIMIT 50'); $q->execute([gmdate('Y-m-d H:i:s', time() - self::HOLD_IDLE_MIN * 60)]);
++            $rows = $q->fetchAll(PDO::FETCH_ASSOC);
++        } catch (Throwable $x) { return 0; }
++        foreach ($rows as $r) {
++            $id = (int) $r['id'];
++            try {
++                if (self::busyTask($pdo, $id) > 0) continue;
++                $q = $pdo->prepare('SELECT COUNT(*) FROM support_tasks t JOIN support_tickets k ON k.id = t.ticket_id WHERE t.ticket_id = ? AND ' . self::startableSql($pdo, false)); $q->execute([$id]);
++                if ((int) $q->fetchColumn() > 0) continue;
++            } catch (Throwable $x) { continue; }
++            if (!self::release($pdo, $id, 'the backstop', $tz, 'Released by the sweep\'s backstop: it held a place with nothing running for ' . self::HOLD_IDLE_MIN . ' minutes (a missed release call: tell the session manager).')) continue;
++            $n++;
++            try { ControlLog::add($pdo, 'control', '', 'Support ticket ' . $r['ticket_no'] . ': its place was released by the sweep\'s backstop (a missed release call; support #407 move 4747 §3)', 'the system', '', $tz); } catch (Throwable $x) {}
++        }
++        return $n;
+     }
+ 
+     /** #399: a held task's next step (kept as it is when it carries a resolving task's answer, "after …", which its brief reads); call_id stays ''. */
+@@ -808,26 +1015,45 @@
+ 
+     /** #399: the guard that keeps a finish event's start from running inside another. */
+     private static bool $freeing = false;
++    /** sm-queue-six-tickets (#407 move 4747 §5): the ticket freed's walk is starting now (inPlace grants it the free place); 0 outside the walk. */
++    private static int $pick = 0;
++    /** sm-queue-six-tickets (#407 move 4747 §3): a place was released inside a transaction, so the walk is owed: the next freed outside one pays it. */
++    public static bool $freeOwed = false;
+ 
+     /**
+-     * #399 (R38: events, not a timer): a run has ended (its result, a stop, a build job's or a Batch call's answer, a timeout), so a place may be free:
+-     * the next ready tasks in the queue's order start now (startReady until the places are full), never waiting for the clock's sweep. Not inside a
+-     * caller's transaction (the sweep does those) and never during a full stop. Returns how many were looked at. Never throws.
++     * #399 (R38: events, not a timer): a run has ended (its result, a stop, a build job's or a Batch call's answer, a timeout) or a place was let go:
++     * sm-queue-six-tickets (#407 move 4747 §5): under the cap lock, (1) the tickets holding a place start their next task (never stopped by a full
++     * house, Release & QA move 4840), then (2) the walk: while a place is free, the next ticket in line (nextInLine) is this walk's pick and its
++     * tasks are started; a pick whose task takes a place (inPlace) fills it, one settled by code, AI-held or stopped takes none and the next is
++     * tried. freed never writes run_place. Not inside a caller's transaction (the owed flag) and never during a full stop. Returns how many tasks
++     * were looked at. Never throws.
+      */
+     public static function freed(PDO $pdo): int
+     {
+         if (self::$freeing || $pdo->inTransaction()) return 0;
++        $lock = null; $name = "CONCAT('tv-st-cap-', LEFT(MD5(DATABASE()), 12))";
+         try {
+             $pz = self::pause($pdo); if ($pz !== null && !$pz['allow']) return 0;
+-            if (self::inFlight($pdo) >= self::cap()) return 0;
+             self::$freeing = true;
+-            return self::startReady($pdo, 0, 50, true);
++            try { $lock = (string) $pdo->query('SELECT GET_LOCK(' . $name . ', 10)')->fetchColumn(); } catch (Throwable $x) { /* no such lock here (a test's own database) */ }
++            if ($lock === '0') return 0;   // another process holds the count: its own walk fills the places
++            $n = self::startReady($pdo, 0, 50, false, false, true);   // 1. holders first
++            $skip = [];
++            while (self::placesHeld($pdo) < self::cap() && count($skip) < 50 && ($k = self::nextInLine($pdo, $skip)) > 0) {   // 2. the walk
++                $skip[] = $k; self::$pick = $k;
++                try { $n += self::startReady($pdo, $k, 5); } finally { self::$pick = 0; }
++            }
++            self::$freeOwed = false;
++            return $n;
+         } catch (Throwable $x) {   // no dead end: one ticket event (a repeat finds the open one); the clock's sweep still starts the next in line
+             error_log('support freed: ' . $x->getMessage());
+             try { require_once __DIR__ . '/SupportIntake.php'; SupportIntake::receive('system', ['id' => 'support-run-cap-freed', 'what' => 'A finished support run did not start the next in line', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads SupportRun::freed\'s error and fixes it (support #399); until then the support queue\'s 5-minute sweep starts the next in line, within the hour.', 'component' => 'support-queue'], $pdo); }
+             catch (Throwable $y) { self::$lastError = $y->getMessage(); }
+             return 0;
+-        } finally { self::$freeing = false; }
++        } finally {
++            self::$freeing = false; self::$pick = 0;
++            if ($lock === '1') { try { $pdo->query('SELECT RELEASE_LOCK(' . $name . ')'); } catch (Throwable $x) { /* it ends with the connection */ } }
++        }
+     }
+ 
+     /** #399: inFlight for a finish event's before-and-after, or -1 when it isn't wanted (inside freed) or can't be read. */
+@@ -847,7 +1073,7 @@
+     // as a 'question' action: the task is No-go with the question as its next step, the thread says it, and no task is made (the "Resolve task
+     // #N: …" chains end; ones made before A2 still run their parent again when done). The owner's answer is the Run button (rerun) or a typed
+     // action. If the question cannot be applied, an alarm is raised on the Control board. The watchdog finds a No-go that asks no question and a
+-    // wait past WAIT_HOURS. tools/support-step5-tests/no_dead_ends.php and stop_rule.php check every state's exit.
++    // wait past WAIT_HOURS. tools/support-step5-tests/no_dead_ends.php checks every state's exit.
+ 
+     /** The named owner of a stopped task's one question: the Project Manager owns each ticket from start to Closed (0184 §5's note). */
+     public const HAND_OFF = ['Project Manager'];
+@@ -1414,6 +1640,10 @@
+     {
+         if ((string) $t['action'] !== 'decide') return null;
+         $esc = stripos((string) $t['task'], 'Answer the escalation') === 0;   // the ticket's open question; any other decide task: only the stopped task its words name
++        // sm-queue-six-tickets (#407 move 4747 §2.5; founder_wait): one paid task at a time means a brief's task Jason answered can come after another
++        // decide task's result; his own answer to this task, still counting, is its own to run with his words, never closed by another's
++        $own = self::ownRulings($pdo, (int) $t['ticket_id']);
++        foreach ($own as $x) if ($x['brief'] === (int) $t['id'] && self::rulingCounts($pdo, (int) $t['ticket_id'], $own, $x)) return null;
+         return self::answerOf($pdo, (int) $t['ticket_id'], (int) $t['id'], (string) $t['task'] . ' ' . (string) $t['next_step'], $esc);
+     }
+ 
+@@ -1561,6 +1791,7 @@
+         $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = ?, next_step = 'Running: built by the site\'s release job (Batch)' WHERE id = ?")->execute([$call, (int) $t['id']]);
+         SupportQueue::line($pdo, (int) $ticket['id'], 'action', 'the system', 'Building by the site\'s release job: ' . $t['task'] . ' (call ' . $call . '). The build job is running at the Batch service since ' . gmdate('Y-m-d H:i') . ' UTC; the site acts on the service\'s answer when it ends.', '', '', $tz);   // #2523: the one line while it runs
+         self::ran($pdo, $ticket);
++        self::parkIfIdle($pdo, (int) $ticket['id'], 'its build job waits at the Batch service, which needs no place (#574)', $tz);   // sm-queue-six-tickets (#407 move 4747 §3)
+         return 'build job ' . $call;
+     }
+ 
+@@ -3181,7 +3412,8 @@
+                 }
+             } catch (Throwable $x) { $out[] = self::said($pdo, $ticketId, $who, $source, $type !== '' ? $type : '(no type)', false, mb_substr($x->getMessage(), 0, 300)); }
+         }
+-        if ($flight > 0 && self::flightNow($pdo) < $flight) self::freed($pdo);   // #399 (R38): a run ended here: the next in line starts now
++        if ($flight > 0 && !$pdo->inTransaction() && !in_array('question', array_column($actions, 'type'), true) && self::flightNow($pdo) < $flight) self::parkIfIdle($pdo, $ticketId, 'its run ended and nothing else of it is ready to run', $tz);   // sm-queue-six-tickets (#407 move 4747 §3): a holder whose last run ended with nothing next (derive added none) lets its place go now, not at the backstop; a question's caller (block, noRunner) parks after its decide task is made
++        if (($flight > 0 && self::flightNow($pdo) < $flight) || (self::$freeOwed && !$pdo->inTransaction())) self::freed($pdo);   // #399 (R38): a run ended here: the next in line starts now; sm-queue-six-tickets: or a place let go inside a transaction is owed its walk
+         return $out;
+     }
+ 
+--- traverse-3way-sync/sync-app/lib/SupportQueue.php	2027-01-02 01:10:55.652125484 +0000
++++ traversence/handoffs/sm-queue-six-b-build/app/lib/SupportQueue.php	2027-01-02 01:19:24.144453227 +0000
+@@ -247,6 +247,62 @@
+             $pdo->exec("UPDATE support_tasks SET next_step = LEFT(CONCAT('Queued: sent to its session (call ', call_id, ') before A2; its start was never confirmed'), 400) WHERE status = 'Working' AND call_id LIKE 'st-%'");
+             foreach (self::TASK_STATUS_WAS as $was => $now) $pdo->prepare('UPDATE support_tasks SET status = ? WHERE status = ?')->execute([$now, $was]);
+         }
++        // sm-queue-six-tickets (#407 move 4747 §1; R34, add-only, guarded, safe twice): the moment a ticket took one of SupportRun::RUN_CAP's places;
++        // NULL: it holds none. Then §8's one-time step (placeStep), keyed on its marker, not on the column.
++        $q = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'support_tickets' AND COLUMN_NAME = 'run_place'"); $q->execute();
++        if ((int) $q->fetchColumn() === 0) self::addOnly($pdo, 'ALTER TABLE support_tickets ADD COLUMN run_place DATETIME NULL');
++        self::placeStep($pdo);
++    }
++
++    /** sm-queue-six-tickets (#407 move 4747 §8): the site_release_settings row that says today's state was moved to ticket-held places (UTC time and counts). */
++    public const PLACE_S8_KEY = 'support_run_place_s8';
++    /** Tests only: called inside §8's transaction before its writes (a throw there leaves no marker, so the next request runs it). Nothing on the live site. */
++    public static $placeSeam = null;
++    /** The last error the place step's own ticket could not be opened with (failure-no-ticket's fallback; read by tests). */
++    public static string $lastError = '';
++    /** True while the place step's failure opens its ticket. */
++    private static $placing = false;
++
++    /**
++     * sm-queue-six-tickets (#407 move 4747 §8; data_reason: "tickets worked before the ticket-held place (#407 move 4747 §8)"): once, while
++     * site_release_settings has no PLACE_S8_KEY row, in one transaction: each open ticket with a task at work today (SupportRun::inFlight's terms)
++     * holds a place from that task's start (all keep theirs, even past RUN_CAP: no run is killed, and nothing more is granted until below it); every
++     * other paid task of a ticket with no place, ready to start, waits in line (PLACE); then the marker. Safe twice: the marker, run_place IS NULL
++     * and the next_step guards. A failure leaves no marker (the next request runs it) and never breaks the request.
++     */
++    private static function placeStep(PDO $pdo): void
++    {
++        if (self::$placing) return;   // its failure's ticket (SupportIntake::receive → ensure → here) never runs the step again inside itself
++        try {
++            $pdo->exec('CREATE TABLE IF NOT EXISTS site_release_settings (k VARCHAR(40) NOT NULL PRIMARY KEY, v TEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
++            $q = $pdo->prepare('SELECT COUNT(*) FROM site_release_settings WHERE k = ?'); $q->execute([self::PLACE_S8_KEY]);
++            if ((int) $q->fetchColumn() > 0) return;
++        } catch (Throwable $x) { error_log('support place step: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
++            self::$placing = true; try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-run-place-s8', 'what' => 'The support queue\'s one-time step to ticket-held places failed (reading its marker)', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support place step) and fixes its cause (support #644, move 4747 §8); until then the marker is not written, the step runs again on the next request (a repeat counts on this ticket, keyed support-run-place-s8), and the 6 places count only tickets already holding one.', 'component' => 'support-queue'], $pdo); }
++            catch (Throwable $y) { self::$lastError = $y->getMessage(); } finally { self::$placing = false; }
++            return; }
++        require_once __DIR__ . '/SupportRun.php';
++        $own = !$pdo->inTransaction(); if ($own) $pdo->beginTransaction();
++        try {
++            if (self::$placeSeam !== null) (self::$placeSeam)($pdo);
++            $sent = $pdo->quote(SupportRun::SENT . '%');
++            $open = "k.run_place IS NULL AND k.merged_into IS NULL AND k.status NOT IN ('Pending', 'Escalated', 'Resolved', 'Closed') AND NOT (k.category = 'Alert' AND k.channel = 'System')";
++            $held = $pdo->exec("UPDATE support_tickets k JOIN (SELECT t.ticket_id, MIN(t.at) AS a FROM support_tasks t WHERE t.call_id <> ''"
++                . " AND ((t.call_id NOT LIKE 'rel-st%' AND (t.status = 'Running' OR (t.status = 'Queued' AND t.next_step LIKE " . $sent . "))) OR (t.call_id LIKE 'rel-st%' AND t.status = 'Queued'))"
++                . " GROUP BY t.ticket_id) f ON f.ticket_id = k.id SET k.run_place = f.a WHERE " . $open);
++            $acts = "'" . implode("', '", array_merge(SupportRun::SESSION_ACTIONS, ['build'])) . "'";
++            $line = mb_substr(SupportRun::PLACE . ': ' . SupportRun::RUN_CAP . ' tickets are worked at once, each start to finish; it starts by itself, in the queue\'s order, as soon as a place is free (support #407, move 4747 §8).', 0, 400);
++            $q = $pdo->prepare("UPDATE support_tasks t JOIN support_tickets k ON k.id = t.ticket_id SET t.next_step = ? WHERE " . $open . " AND k.visibility = 'staff'"
++                . " AND t.status = 'Queued' AND t.call_id = '' AND t.action IN (" . $acts . ")"
++                . " AND t.next_step NOT LIKE 'waiting for %' AND t.next_step NOT LIKE 'after %' AND t.next_step NOT LIKE " . $pdo->quote(SupportRun::AI_HELD . '%') . " AND t.next_step NOT LIKE " . $pdo->quote(SupportRun::PLACE . '%')
++                . " AND NOT (t.action = 'diagnose' AND (t.task LIKE 'ADR check%' OR t.task LIKE 'ADR and duplicate check%' OR (t.task LIKE 'Confirm category%' AND (t.task NOT LIKE '%needs mapping%' OR k.legacy_task_id > 0))))");
++            $q->execute([$line]); $lined = $q->rowCount();
++            $pdo->prepare('INSERT IGNORE INTO site_release_settings (k, v) VALUES (?, ?)')->execute([self::PLACE_S8_KEY, (string) json_encode(['at' => gmdate('Y-m-d H:i:s') . ' UTC', 'held' => (int) $held, 'in_line' => $lined])]);
++            if ($own) $pdo->commit();
++        } catch (Throwable $x) { if ($own && $pdo->inTransaction()) $pdo->rollBack(); error_log('support place step: ' . $x->getMessage());   // failure-no-ticket: one keyed ticket, a repeat counts on it
++            self::$placing = true; try { require_once __DIR__ . '/SupportIntake.php'; if (isset((SupportIntake::map()['sources'] ?? [])['system'])) SupportIntake::receive('system', ['id' => 'support-run-place-s8', 'what' => 'The support queue\'s one-time step to ticket-held places failed (moving today\'s work)', 'detail' => mb_substr($x->getMessage(), 0, 300) . '. Next: the session manager reads the error (support place step) and fixes its cause (support #644, move 4747 §8); until then the marker is not written, the step runs again on the next request (a repeat counts on this ticket, keyed support-run-place-s8), and the 6 places count only tickets already holding one.', 'component' => 'support-queue'], $pdo); }
++            catch (Throwable $y) { self::$lastError = $y->getMessage(); } finally { self::$placing = false; }
++        }
+     }
+ 
+     /** Forget that the tables were made (tests that drop them). */
+@@ -1104,6 +1160,7 @@
+         } catch (Throwable $x) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $x; }
+         if ((string) ($o['visibility'] ?? 'restricted') !== 'staff') self::publishPrivate($pdo);
+         ControlLog::add($pdo, 'control', '', 'Support ticket ' . $o['ticket_no'] . ' merged into ' . $n['ticket_no'], $who, '', $tz);
++        require_once __DIR__ . '/SupportRun.php'; SupportRun::release($pdo, $old, 'it was merged into ' . $n['ticket_no'], $tz);   // sm-queue-six-tickets (#407 move 4747 §3): after the commit, so the next ticket takes it now
+         require_once __DIR__ . '/FounderMail.php'; FounderMail::supportSync($pdo, $old, $tz, false);   // #2456: nobody has to tell Jason about its question any more
+         self::passTurn($pdo);   // #2426: a merged ticket's turn is over
+         return 'Merged into ' . $n['ticket_no'] . '.';
+@@ -1824,6 +1881,7 @@
+             try { require_once __DIR__ . '/SupportRun.php'; SupportRun::nextVerify($pdo, (int) $res['id'], 'the system', 'the ticket is back in ' . $res['to'] . ' and its Done-when changed after its last Verify', $tz); }
+             catch (Throwable $x) { self::stopped($pdo, 'The queued Verify of ticket #' . (int) $res['id'] . ' was not sent: ' . mb_substr($x->getMessage(), 0, 160), 'the Project Manager presses Verify now; the clock\'s catch-up tries again'); }
+         }
++        if (in_array((string) $res['to'], ['Resolved', 'Closed', 'Escalated', 'Pending'], true)) { require_once __DIR__ . '/SupportRun.php'; SupportRun::release($pdo, (int) $res['id'], 'it is ' . $res['to'], $tz); }   // sm-queue-six-tickets (#407 move 4747 §3): after the move's commit, so the next ticket in line takes it now
+         if (in_array((string) $res['to'], ['Resolved', 'Closed', 'Pending'], true)) self::passTurn($pdo);   // #2426: its turn is over (last: everything of this move is done)
+     }
+ 
+--- traverse-3way-sync/sync-app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md	2027-01-02 01:10:55.685540731 +0000
++++ traversence/handoffs/sm-queue-six-b-build/app/ui/faq/180-work-queue/0115-support-queue-six-at-once.md	2027-01-02 01:10:40.973031410 +0000
+@@ -1,8 +1,8 @@
+ ### How many support tasks run at once, and why is mine "in line for a free place"?
+-Since 31 December 2026 (Jason's ruling on support ticket #399) the support queue isn't paused: every ticket's tasks run, at most 6 at once. A run is a session, a Batch call or a build job, the work that draws on the Claude plan or the AI budget. The site's own checks (the Diagnostic, Confirm category and area, an answer already on the thread) aren't runs, so they're never held, and they never wait behind the tasks in line: the queue's 5-minute catch-up leaves those to the next run that ends and spends its time on work that can go now.
++Since 1 January 2027 (Jason's direction on support ticket #644, move 4735, and the CTO's ruling on #407, move 4747) the support queue works 6 tickets at once, each from start to finish, one paid task of each at a time. A ticket takes one of the 6 places when its first paid task starts (a session, a Batch call or a build job, the work that draws on the Claude plan or the AI budget) and keeps it until it is Resolved, Closed, Escalated or Pending, or merged into another, or until nothing of it is running or ready to run. While it holds its place its tasks run one at a time, in order: the next one says it waits for the ticket's task that is running. Its thread says "Holds one of the 6 places" when it takes one and "Its place is free" when it lets it go.
+ 
+-A build job, which the site's own builder sends to the Batch service, holds a place only while it is being sent: as soon as the Batch service confirms it has the job, the place is free, and a task in line for it starts within 5 minutes. The Batch service can take up to a day to answer, and the job waits there without a place; when its answer comes, it's applied as usual. If a send never hears back, the job keeps its place for 90 minutes at most, and then the queue checks whether the Batch service took it (it goes on waiting there) or not (it is sent once more, or stops with one question).
++When a place is free, the next ticket in the queue's order takes it at once, with no one passing it on and no wait for the clock: Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest. A ticket that comes back from Pending, or whose work is run again, goes back into the line like any other. An Escalated ticket is in line only for its "Answer the escalation" task: its other tasks say they wait for the escalation's answer, and run once it is answered. When Jason answers a brief on his own login, that brief's task runs with his words, even when another task of the ticket finished first. A task waiting for a place stays Queued and its line says it is in line for a free place, that 6 tickets are worked at once, and which ticket in line it is ("ticket 3 of 9 in line").
+ 
+-When 6 are under way, the next task stays Queued and its line says it is in line for a free place, how many run at once and how many are running now. It starts by itself as soon as one of the 6 ends, with no one passing it on and no wait for the clock. Tasks in line start in the queue's order: Critical first, then Urgent, Due and Routine; within each, highest tier, then soonest due, then oldest.
++The site's own checks (the Diagnostic, Confirm category and area, an answer already on the thread) never take a place and never wait: a new ticket still moves from Incoming to Diagnosing at once. A system Alert (the site's own machinery telling the team something is wrong) needs no place either: it starts at once, inside the AI budget. A build job holds its ticket's place only while it is being sent: once the Batch service confirms it has the job, the place is free; when its answer comes the ticket's next task goes into the line. If a place is ever held for 90 minutes with nothing running, the queue's 5-minute check frees it and says so on the thread, and the session manager is told.
+ 
+-A task can also say it is held until the plan or the AI budget is back. That means the Claude plan is out and the Batch lane can't take it either, because it is held or its month is spent. Nothing is spent that the budget doesn't cover, and the task starts by itself once either is back. Staff only: this is the team's page (Dashboard & Pulse, Support queue).
++A task can also say it is held until the plan or the AI budget is back. That means the Claude plan is out and the Batch lane can't take it either, because it is held or its month is spent. Nothing is spent that the budget doesn't cover, a held task takes no place, and it starts by itself once either is back. Staff only: this is the team's page (Dashboard & Pulse, Support queue).

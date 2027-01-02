@@ -36,15 +36,22 @@ $mk = function (string $subject) use ($pdo, $S, $area) { $id = $S::open($pdo, ['
 $task = fn (int $id) => $pdo->query("SELECT * FROM support_tasks WHERE id = $id")->fetch(PDO::FETCH_ASSOC);
 $add = function (int $tk, string $what, string $action = 'diagnose') use ($pdo, $S, &$sent) { $was = $sent; $S::$follow = false; $id = $S::addTask($pdo, $tk, $what, $action, 'Project Manager', 'Code'); $S::$follow = true; $sent = $was; $pdo->exec("UPDATE support_tasks SET status = 'Queued', call_id = '', next_step = '', done_at = NULL, evidence = NULL WHERE id = $id"); return $id; };
 // only this test's own tasks are under way: a new ticket's own first steps (its Diagnostic and the rest) are set aside as Done
-$mine = []; $quiet = function () use ($pdo, &$mine) { $pdo->exec("UPDATE support_tasks SET status = 'Done', call_id = '', next_step = '' WHERE id NOT IN (" . implode(',', $mine ?: [0]) . ")"); };
+$mine = []; $quiet = function () use ($pdo, &$mine, &$places) { $pdo->exec("UPDATE support_tasks SET status = 'Done', call_id = '', next_step = '' WHERE id NOT IN (" . implode(',', $mine ?: [0]) . ")"); $places(); };
 $ago = fn (int $min) => gmdate('ymdHis', time() - $min * 60);
+// sm-queue-six-tickets (#407 move 4747): the places are tickets'. A case that sets a task's state by hand sets its ticket's place as the real path
+// would leave it: held while one of its tasks is at work (a session's run, a build job not yet confirmed), let go once none is (sendBuildJob's park)
+$places = function () use ($pdo) {
+    $work = "SELECT t.ticket_id FROM support_tasks t WHERE (t.status = 'Running' AND t.call_id <> '' AND t.call_id NOT LIKE 'rel-st%') OR (t.status = 'Queued' AND t.call_id <> '')";
+    $pdo->exec("UPDATE support_tickets SET run_place = NULL WHERE id NOT IN ($work)");
+    $pdo->exec("UPDATE support_tickets SET run_place = UTC_TIMESTAMP() WHERE run_place IS NULL AND id IN ($work)");
+};
 // a build job at the Batch service, as sendBuildJob leaves it: Running on its rel-st call, sent $min minutes ago
-$building = function (int $id, int $min) use ($pdo, $ago) { $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = ?, next_step = 'Running: built by the site''s release job (Batch)' WHERE id = ?")->execute(['rel-st' . $id . '-' . $ago($min), $id]); };
+$building = function (int $id, int $min) use ($pdo, $ago, &$places) { $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = ?, next_step = 'Running: built by the site''s release job (Batch)' WHERE id = ?")->execute(['rel-st' . $id . '-' . $ago($min), $id]);  $places(); };
 
 // a build job claimed on its call but not yet confirmed by Batch, as claimCall leaves it: Queued on its rel-st call, sent $min minutes ago
-$claimed = function (int $id, int $min) use ($pdo, $ago) { $pdo->prepare("UPDATE support_tasks SET status = 'Queued', call_id = ?, next_step = '' WHERE id = ?")->execute(['rel-st' . $id . '-' . $ago($min), $id]); };
+$claimed = function (int $id, int $min) use ($pdo, $ago, &$places) { $pdo->prepare("UPDATE support_tasks SET status = 'Queued', call_id = ?, next_step = '' WHERE id = ?")->execute(['rel-st' . $id . '-' . $ago($min), $id]);  $places(); };
 // a session's run under way: Running on its st- call
-$session = function (int $id, int $min) use ($pdo, $ago) { $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = ?, next_step = 'Running: its session' WHERE id = ?")->execute(['st-' . $id . '-' . $ago($min), $id]); };
+$session = function (int $id, int $min) use ($pdo, $ago, &$places) { $pdo->prepare("UPDATE support_tasks SET status = 'Running', call_id = ?, next_step = 'Running: its session' WHERE id = ?")->execute(['st-' . $id . '-' . $ago($min), $id]);  $places(); };
 $ledger = function (string $call, string $status) use ($pdo) { $pdo->prepare("INSERT INTO ai_batches (ticket, name, jobs_path, jobs, batch_id, status, created_at) VALUES (1, ?, ?, '{}', ?, ?, UTC_TIMESTAMP())")->execute(['site:build-' . $call, 'site:build-' . $call, $status === 'sent' || $status === 'done' ? 'msgbatch_t' : '', $status]); };
 
 // no test call ever leaves: the Batch API is this fake (a refusal unless a case sets its own), and the test key is set only while a case sends
@@ -117,14 +124,14 @@ try {
     for ($i = 1; $i <= 6; $i++) { $k = $mk('Run ' . $i); $s6[$i] = $add($k, 'Answer ' . $i); $mine[] = $s6[$i]; $quiet(); }
     for ($i = 1; $i <= 5; $i++) $session($s6[$i], 5);
     $claimed($s6[6], 1); $pdo->exec("UPDATE support_tasks SET action = 'build' WHERE id = " . (int) $s6[6]);
-    $ok('five session runs and one unconfirmed build job are six', $R::inFlight($pdo) === 6, $R::inFlight($pdo));
+    $ok('five session runs and one unconfirmed build job are six, each its own ticket\'s place', $R::inFlight($pdo) === 6 && $R::placesHeld($pdo) === 6, [$R::inFlight($pdo), $R::placesHeld($pdo)]);
     $k8 = $mk('The seventh'); $s7 = $add($k8, 'The seventh answer'); $mine[] = $s7; $quiet();
     $sent = []; $R::onTask($pdo, $s7);
     $ok('the seventh waits in line for a free place', $sent === [] && $task($s7)['status'] === 'Queued' && (string) $task($s7)['call_id'] === '' && strpos((string) $task($s7)['next_step'], $R::PLACE) === 0, $task($s7));
     $building($s6[6], 1);
-    $ok('once the build is confirmed its place is free (five)', $R::inFlight($pdo) === 5, $R::inFlight($pdo));
+    $ok('once the build is confirmed its place is free (five)', $R::inFlight($pdo) === 5 && $R::placesHeld($pdo) === 5, [$R::inFlight($pdo), $R::placesHeld($pdo)]);
     $sent = []; $R::sweep($pdo);
-    $ok('...and the sweep starts the seventh, filling the cap and not past it', in_array($s7, $sent, true) && $R::inFlight($pdo) === 6, [$sent, $R::inFlight($pdo)]);
+    $ok('...and the sweep starts the seventh, filling the cap and not past it', in_array($s7, $sent, true) && $R::inFlight($pdo) === 6 && $R::placesHeld($pdo) === 6, [$sent, $R::inFlight($pdo), $R::placesHeld($pdo)]);
     $ok('a session call (st-…) still counts as a run whatever its age here', (function () use ($session, $s6, $R, $pdo) { $session($s6[1], 80); return $R::inFlight($pdo) === 6; })());
 
     // 7. the source says why (the ticket and its move), so the rule is never taken for a mistake
