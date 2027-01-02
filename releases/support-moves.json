@@ -88755,6 +88755,16 @@
    "run": "53271100777",
    "evidence": "Actions run 53271100777 started (call st-488-270102081643)",
    "session": "st-488-270102081643"
+  },
+  {
+   "n": 6674,
+   "task": 4573,
+   "ticket": 721,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a defect in tools/batch/release_job.py or its packet. The job rel-st4569-270102081246 was refused at send by ApiBalance's stop: the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3), so the site's AI and Batch sends wait. The code re-sent once and the same stop applied. release_job.py only builds the job dict (SYSTEM prompt, files) and has no balance check. Read: the ticket request and thread, the packet's release_job.py, and the api_floor_usd and ApiBalance definitions (ApiBalance.php stop text matches the error word for word). Resolves when a new console balance reading above the floor is entered (Thresholds & gates \u2192 API balance), which lifts the stop at once. It is a money matter in the CFO's lane, not a code fix; then task #4569 is re-run from TRV-20261225-00040. Priority 3, tier 1 stand as stored; the category and area confirmation is task #4574.",
+   "actions": [],
+   "session": "st-4573-270102081248"
   }
  ]
 }
