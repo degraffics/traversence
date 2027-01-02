@@ -92259,6 +92259,18 @@
    "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Plan: no files and no tests change. release_job.py's job() only builds the packet and doesn't send it. The refusal came from the balance guard: API balance $1.98 is at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3). Scope: task #4733 (CFO) tops up the API balance above $2.00 (money, R36; the floor is not lowered), then task #4700 on TRV-20261225-00053 is re-run. Done-when, already set on the ticket, stands: the balance reads above $2.00 and the re-run's build job is sent and not refused by the guard. Proof: the re-run's send passes the guard. No test is needed.",
    "actions": [],
    "session": "st-4734-270102091844"
+  },
+  {
+   "n": 6965,
+   "task": 4733,
+   "ticket": 731,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet: no ruling on the ticket approves a top-up (Rulings is empty), and none of my tools can add funds or read the console balance. Adding money to the API balance is spending; R36 (no income, no expense) and the Tier 5 money hold mean it needs a Founder ruling. The floor (decisions/0183 \u00a74.3) must not be lowered. Tasks 4703 and 4704 found no code fault in release_job.py or the Batch lane. I did not re-run #4700, because it would be refused again at $1.98. Once the balance reads above $2.00, re-run #4700 from TRV-20261225-00053.",
+   "actions": [],
+   "session": "st-4733-270102091843",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): may the API balance (now $1.98, floor $2.00, Thresholds api_floor_usd) be topped up by a Founder-approved amount, so task #4700 on TRV-20261225-00053 can be re-run?"
   }
  ]
 }
