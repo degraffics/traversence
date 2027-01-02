@@ -78388,6 +78388,29 @@
     }
    ],
    "session": "st-4055-270102043706"
+  },
+  {
+   "n": 5839,
+   "task": 4058,
+   "ticket": 671,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (code fix, machinery, by a session not a Batch job; R0 'only machinery bypasses the site'). Cause of this alert: Batch job rel-st4038-270102042913 answered CANNOT because the release format covers only app/, website/, trvgo/ files and the job got no source. Re-requesting it would repeat the CANNOT, so it is not re-sent. Nothing on the live site is affected. FILES: tools/page-audit/donewhen.py (read in full at lines 429-520 of the packet copy) and a new tools/support-step3-tests/unittest_runner_test.py (absent: ls shows gate.php, no_live_upload.py, page.mjs, page.php, stale_base_test.py, test_package_gate.py). CHANGES: (1) run_tests (line 475): for a .py test, pass the app path by the TV_APP/SITE_APP environment that test_env already sets, not as argv, when the file is a unittest suite (it contains unittest.main). Otherwise unittest.main() reads the path as a test name and fails, as reproduced in task 4038 (AttributeError on '/tmp/x'). Also read the 'Ran N tests' and OK/FAILED lines for the verdict, and give a zero-test run a fail. (2) test_env (line 429): the filter's own comment says GIT_CONFIG_* goes as a set. As written, SECRET or startswith('GIT_CONFIG_') drops every GIT_CONFIG_* variable, COUNT included. So first write the test and see whether it fails. Fix only what it shows, and keep the set whole or drop it whole. TESTS: unittest_runner_test.py runs a tiny passing suite and a failing suite through run_tests and expects ok True and ok False with the suite's failure line; it checks the app folder is readable by env and that a test_env result with GIT_CONFIG_COUNT has all its KEY_n/VALUE_n or none; it also runs test_package_gate.py and stale_base_test.py. Run: python3 tools/support-step3-tests/unittest_runner_test.py, plus the existing donewhen tests under tools/*-tests/. Review: R3 extend in place; a Tier 4 check applies because it is release-check code, which the ticket's tier 1 rests on as machinery.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "unittest_runner_test passes; the test_package_gate and stale_base_test suites run through donewhen.run_tests with their real pass and fail result",
+     "cite": "support-moves.json n~77413 and 77732 (the source ticket's Done-when); this plan"
+    },
+    {
+     "type": "task_add",
+     "task": "Build the machinery fix: donewhen.run_tests runs unittest suites with the app path by environment and reads their real result, test_env keeps git config whole or drops it whole, and add tools/support-step3-tests/unittest_runner_test.py",
+     "action": "build",
+     "agent": "Release & QA Manager"
+    }
+   ],
+   "session": "st-4058-270102043734"
   }
  ]
 }
