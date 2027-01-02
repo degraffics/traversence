@@ -76963,6 +76963,29 @@
    "evidence": "Read the request, thread, 3 earlier results and the two named files. Cause: Batch job rel-st\u2026 for Work ticket #2396 was built without its files: the model said CANNOT because tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py were not in the job's prompt, and it must return whole files byte-identical elsewhere. Not a defect in release_send.py: EXTRA_OK (line 78) and handover_pair() (lines 134-137) exist as the job describes (handover PR may change only its pair, handoffs/, tools/*-tests/, declared records; never tools/page-audit/). So a handover cannot carry a change to tools/page-audit/release_send.py; that fix is a machinery fix for a session, not a PHP site release. Next step: re-request the job with those two files in its task files, or hand #2396's follow-up to a machinery-fix session. The related ADR note (decision 0421 not in register) is a false match from the masked text, not a real ADR reference. No duplicate open ticket in config/releases.",
    "actions": [],
    "session": "st-3982-270102040607"
+  },
+  {
+   "n": 5724,
+   "task": 3984,
+   "ticket": 664,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: Intake mapped channel System, category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (the raising component, Batch release job #2396, whose named files tools/page-audit/release_send.py and its test are in that area). Confirmed as mapped. Tier 1 kept: a tooling/release-job input gap, no money, no people-facing page, no Tier 4 high-risk area touched. Priority 3 kept: one job stopped, no live harm; its retry needs only the named files supplied. ADR check left an open note (decision 0421 is not in the register), which concerns the ADR manager and does not change these fields.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "0184 \u00a71 intake mapping confirmed at Diagnose step 4"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The Batch release job for ticket #2396 is requested again with the files it named (tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py) supplied, and it returns a build instead of CANNOT.",
+     "cite": "ticket request, Detail: Next step"
+    }
+   ],
+   "session": "st-3984-270102040610"
   }
  ]
 }
