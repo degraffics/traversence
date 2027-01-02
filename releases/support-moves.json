@@ -78777,6 +78777,21 @@
    "run": "53250270131",
    "evidence": "Actions run 53250270131 started (call st-4050-270102044841)",
    "session": "st-4050-270102044841"
+  },
+  {
+   "n": 5871,
+   "task": 4076,
+   "ticket": 672,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the Batch release job rel-st4069-270102044250 answered CANNOT because ticket #2403's fix (commit 257788de8, verified in git: 'the test database starts without a container registry') touches only CI/tooling (.github/actions/site-test-setup/action.yml, .github/workflows/*, tools/page-audit/test-db-start.sh, tests, handoffs). It has no whole PHP 8.0 site file under app/lib or website/, so a release job, which needs a whole site file plus a CLI test, has nothing to build. The plans' 'no code change' conclusion is correct for the site. The release job was mis-ticketed as a site release, not failed. The named file action.yml already carries the #2403 change, and test-db-start.sh exists on main. Next: no site release is needed. Close as already shipped (tooling, in main).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: #2403 shipped as tooling in commit 257788de8 (already in main). It has no site file, so the release job correctly answered CANNOT. No release is needed. Suggest closing as already resolved."
+    }
+   ],
+   "session": "st-4076-270102044420"
   }
  ]
 }
