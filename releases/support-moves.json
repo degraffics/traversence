@@ -100726,6 +100726,16 @@
    "run": "53299481981",
    "evidence": "Actions run 53299481981 started (call st-3952-270102124734)",
    "session": "st-3952-270102124734"
+  },
+  {
+   "n": 7654,
+   "task": 655,
+   "ticket": 148,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read tools/page-audit/queue.py. Cause: move_of(), cmd 'new' (now line 169, the ticket's 159 has shifted): n = {'what': a.what[:400], 'why': a.why[:400], ...} slices silently with no warning and no refusal, so any longer what/why loses its tail. The same cut is at line 536 (audit plan step: what[:400], why[:400]) and line 538. Line 171 (goal_words[:400]) and 435/437 (terms_why/note[:400]) also cut silently. Other fields are longer (done_when 2000, scope/brief 4000) but also unwarned. Line 201 (m['what']=a.what) does not cut. No queue-length-test exists under tools/*-tests (checked find/ls), so the Done-when test must be written at Resolving. Fix direction: in move_of, if len(what or why)>limit raise SystemExit naming the field and length (refuse with reason), or raise the limit to keep 2,000 whole; apply the same helper to lines 171, 536-541. Check the site-side applier (which reads these moves) for its own cut too. Tier 1 stands; area config/control stands.",
+   "actions": [],
+   "session": "st-655-270102124319"
   }
  ]
 }
