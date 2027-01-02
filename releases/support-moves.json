@@ -93953,6 +93953,22 @@
    "run": "53281727476",
    "evidence": "Actions run 53281727476 started (call st-567-270102100019)",
    "session": "st-567-270102100019"
+  },
+  {
+   "n": 7104,
+   "task": 4813,
+   "ticket": 113,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #4812 No-go twice because API balance $1.98 is under the $2.00 floor (decisions/0183 s4.3); a third run fails the same way; machinery ticket TRV-20270102-00092 already open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4812 failed twice: API balance is under its $2.00 floor (decisions/0183 s4.3), so a rerun cannot send. The Done-when needs no build, so escalate by tier rather than retry."
+    }
+   ],
+   "session": "st-4813-270102095621"
   }
  ]
 }
