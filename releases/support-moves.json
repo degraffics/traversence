@@ -78068,6 +78068,27 @@
     }
    ],
    "session": "st-4003-270102043030"
+  },
+  {
+   "n": 5812,
+   "task": 4041,
+   "ticket": 669,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed from the batch lane, and no re-request. Checked: research/ai-results/site-build-rel-st4022-270102042327/rel-st4022-270102042327.md is a CANNOT because a Python tooling fix (tools/page-audit/package_gate.py sync_log()/stale_base()) was sent as a PHP 8.0 site-release build with no source files; that lane can't ship Python (out of scope by the package gate's own rule). The current package_gate.py already carries the sync_log()/stale_base() work (9ec1804a1 #2398 stale base only when a later sync changed a file the zip carries; 6b6826f33/f45d96187 #2397 reasons). Ran tools/support-step3-tests/stale_base_test.py: 11 tests OK; test_package_gate.py: 15 tests OK. No defect is named in the job's request, so any further change to these two functions is a machinery fix by a session (R0, 0184 s8) opened as its own ticket with a stated defect, files package_gate.py + stale_base_test.py + test_package_gate.py, tests those two.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The mis-routed batch job is closed as nothing needed: package_gate.py sync_log()/stale_base() already carry #2398/#2397 and both test files pass (11 and 15 tests); any new change to them is ticketed separately as a machinery fix with its defect named.",
+     "cite": "ticket 669; tools/support-step3-tests/stale_base_test.py and test_package_gate.py pass"
+    },
+    {
+     "type": "reply",
+     "body": "No re-request of the batch job: it was a Python tooling change sent down the PHP site-release lane. package_gate.py already has the stale-base work (#2398, #2397) and its tests pass. A new change needs its own machinery-fix ticket that names the defect."
+    }
+   ],
+   "session": "st-4041-270102043104"
   }
  ]
 }
