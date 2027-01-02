@@ -94786,6 +94786,16 @@
    "evidence": "Read the request, the thread (17 lines) and tools/batch/release_job.py. Cause: the alert is not a code fault. Build job rel-st4850-270102101801 (ticket TRV-20261225-00068, task #4850) was refused at send by the API-balance guard: balance $1.98 is at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so the site's AI and Batch sends wait. The code's one automatic resend hit the same refusal. release_job.py only builds the job dict (job(), SYSTEM prompt) and has no balance logic, so it needs no fix. Resolution: API balance must rise above $2.00 (a top-up under the money line/R36), then task #4850 is re-run from its ticket. Nothing was changed or re-run here.",
    "actions": [],
    "session": "st-4853-270102101804"
+  },
+  {
+   "n": 7172,
+   "task": 4873,
+   "ticket": 122,
+   "event": "started",
+   "call": "st-4873-270102102214",
+   "run": "53284065632",
+   "evidence": "Actions run 53284065632 started (call st-4873-270102102214)",
+   "session": "st-4873-270102102214"
   }
  ]
 }
