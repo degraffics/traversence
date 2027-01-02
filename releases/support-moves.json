@@ -77022,6 +77022,21 @@
    "run": "53246546916",
    "evidence": "Actions run 53246546916 started (call st-3997-270102041154)",
    "session": "st-3997-270102041154"
+  },
+  {
+   "n": 5728,
+   "task": 311,
+   "ticket": 43,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in tools/page-audit/package_gate.py, stale_base() and sync_log(). Read both and ran tools/support-step3-tests/stale_base_test.py (11 tests OK); unread_base_test.py does not exist yet (the Done-when's test is still to be written). (1) Unreadable mirror: sync_log returns ([], False) when the folder is not a git checkout or git log fails; stale_base then hits 'if not syncs: return []' before it looks at 'complete', so it passes. The too-shallow refusal fires only when syncs were listed. (2) No real sync: the base time is parsed by BUILT_ON but never compared with the mirror's Sync: commits, so a time later than the newest sync, or one matching no sync, gives no later syncs and passes. (3) Only commits whose subject matches SYNC_SUBJECT count; a later non-Sync commit that changed a carried file is dropped. (4) The filter is a strict '> base' on the subject's minute, so a second sync in the base's own minute is treated as the base and ignored. Fix in place (R3): check mirror readable/complete before the empty-syncs return, refusing with the step (clone or fetch degraffics/traverse-3way-sync, rebuild); require the base to equal a Sync: subject time in the mirror; count non-Sync commits touching carried files; tell same-minute syncs apart by commit order; keep the depth-1 case (only commit is the base's own sync) going. Then add tools/support-step3-tests/unread_base_test.py and list it in release.json tests. Update the FAQ entry on what a ticket check reads only if its words change (R16).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: stale_base() in tools/page-audit/package_gate.py returns [] on an empty sync list before checking the mirror was readable, never checks the note's base time is a real sync in the mirror, ignores non-Sync commits, and excludes same-minute syncs with a strict >. The fix and unread_base_test.py are the next build step."
+    }
+   ],
+   "session": "st-311-270102040720"
   }
  ]
 }
