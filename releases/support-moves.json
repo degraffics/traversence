@@ -86603,6 +86603,29 @@
    "run": "53265800480",
    "evidence": "Actions run 53265800480 started (call st-461-270102072337)",
    "session": "st-461-270102072337"
+  },
+  {
+   "n": 6493,
+   "task": 4469,
+   "ticket": 705,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read the packet, tasks 4426/4427/4431/4432/4453, tools/batch/release_job.py, decisions/0184). Cause: send of rel-st4424-270102070715 refused by the ApiBalance guard (balance 1.98 USD at or under api_floor_usd 2.00 USD, decisions/0183 s4.3); the one code re-send hit the same guard. Files changed: none. release_job.py only builds the job dict and has no balance logic; no function changes. Tests: none to write or run; the proof is the Done-when itself: (1) a new API-balance reading above 2.00 USD under Thresholds & gates -> API balance (CFO lane, R36/0183 s4; money, not for a session to work around); (2) task #4424 on TRV-20270102-00054 re-run from its ticket, and its build job rel-st4424-270102070715 shows as sent. Done-when is already set on the ticket and stays as is. I did not read the live balance (unverified).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Top up the API credit above 2.00 USD and record a new API-balance reading",
+     "action": "Fund the API credit (R36, 0183 s4.3), then enter the new reading under Thresholds & gates -> API balance",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #4424 on TRV-20270102-00054 once the balance reading is above the floor",
+     "action": "Re-run the task from its ticket and confirm its build job is sent",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4469-270102071916"
   }
  ]
 }
