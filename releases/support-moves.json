@@ -87181,6 +87181,22 @@
    "evidence": "Cause located in markup/CSS, not data: site/app/admin/support-ticket-console.php line ~389 styles the tasks table's hidden detail row (.st table.g tr.tdet td, colspan=5) with padding and font-size only. The row prints each task's Evidence and agent line ('<p><b>Evidence</b> ' . $iso(...)) with no overflow-wrap or min-width:0, unlike .st .tw, .st td.ag and .st .tdet .raw, which have overflow-wrap:anywhere. The table is table-layout:auto at width:100%. One unbreakable string (a path, URL or JSON in a task's evidence) sets the column's min-content width, so the table, and the page, grow past the window. Ticket 2 has many tasks with long evidence, which fits its 1404px width; that fold is open in the 'every fold open' case. Reproduced the mechanism in Chromium: a 900px container at an 800px viewport with one long unbreakable string in a colspan td gave document scrollWidth 1158. I did not load ticket 2's live data, so the exact offending task is unconfirmed. Fix: add 'overflow-wrap:anywhere' to '.st table.g tr.tdet td' and '.st .tdet p', and 'min-width:0;max-width:100%' to the table wrap, then add a page test asserting scrollWidth <= window at 1280 and 390 with every fold open and a long-evidence task. Sources read: support-ticket-console.php lines 364-419 and 490-525, decisions/0184 and 0080. No tier or Done-when change needed.",
    "actions": [],
    "session": "st-470-270102073530"
+  },
+  {
+   "n": 6543,
+   "task": 4489,
+   "ticket": 705,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #4478's two No-gos and question on the thread. The API balance reading is 1.98 USD, under api_floor_usd 2.00 (decisions/0183 s4.3). The fix is a real-money top-up, and task #4477 (CFO) stopped on a question about it. The ticket has no rulings approving spend (R36). Running #4478 again would fail on the same precondition, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4478 cannot run until the API credit is topped up above the 2.00 USD floor. That is a spend decision, and no ruling on the ticket approves it (R36, decisions/0183 s4.3). A rerun would hit the same No-go."
+    }
+   ],
+   "session": "st-4489-270102073611"
   }
  ]
 }
