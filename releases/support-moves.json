@@ -76390,6 +76390,22 @@
    "run": "53244713054",
    "evidence": "Actions run 53244713054 started (call st-3955-270102035343)",
    "session": "st-3955-270102035343"
+  },
+  {
+   "n": 5681,
+   "task": 3895,
+   "ticket": 41,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Decided at Tier I. The ADR check's 'open' is only a routing note: no decision sets stale-base behaviour. 0089/0125/the FAQ entry are unrelated matches, and 0183 and 0184 stage checks govern the package gate. This is a defect fix inside package_gate.py's stated purpose, so no Suggest-a-change is needed. Read package_gate.py sync_log(): it now asks separately, via git log -1 --until=<base>, whether history reaches the base, which is the fix the request describes. python3 tools/support-step3-tests/stale_base_test.py: Ran 11 tests, OK. These cover the reaching shallow copy, the non-reaching copy and a later sync that changed a carried file. Escalation answered: task #302 (locate the cause) can run and should confirm the fix is in the live tool. No Jason input needed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Stale-base fix is within Tier I: no ADR sets this behaviour; proceed on the ticket Done-when. stale_base_test passes (11 OK) on the current package_gate.py.",
+     "cite": "tools/support-step3-tests/stale_base_test.py; tools/page-audit/package_gate.py sync_log"
+    }
+   ],
+   "session": "st-3895-270102034915"
   }
  ]
 }
