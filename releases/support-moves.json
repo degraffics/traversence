@@ -92491,6 +92491,22 @@
    "run": "53278327811",
    "evidence": "Actions run 53278327811 started (call st-4744-270102092652)",
    "session": "st-4744-270102092652"
+  },
+  {
+   "n": 6983,
+   "task": 4715,
+   "ticket": 110,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: the duplicate check's candidate list changed between runs (00001-00008, then 00028-00057), so it is keyword noise, not a single named duplicate; no candidate could be confirmed as the same request. ADR hit 0123 (files on S3) is unrelated; the real source is decisions/0184 Planning/Verifying (Done-when as a defined check), which this ticket asks the release-check message to show. It is a distinct, buildable UI request, so no duplicate or already-set close; it proceeds.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Distinct request; duplicate candidates unconfirmed and ADR 0123 unrelated; proceed to Done-when check display per decisions/0184."
+    }
+   ],
+   "session": "st-4715-270102092356"
   }
  ]
 }
