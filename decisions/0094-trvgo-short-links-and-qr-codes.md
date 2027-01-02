@@ -201,3 +201,53 @@ Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call
 - Code: `app/lib/OwnCodes.php`, `app/lib/ShortCodes.php`, `trvgo/index.php`, `website/api/qr.php`,
   `app/migrations/2026-12-30-own-code-words.sql`; tests `tools/trvgo-tests/word-codes.php`, `own-codes.php`,
   `claim-word.php`; FAQ `0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md`.
+
+## Note, 2027-01-02: every short code is dynamic; the paid gate unlocks the owner's editing (support #649)
+
+Jason, 00:57 UTC 2027-01-02 (Tier 5, R20; move 5129), support #649 (key sm-go-codes-dynamic): "make all go codes dynamic and use
+the paid for gate to unlock dynamic access. That way any code other than wifi can be modified if needed."
+
+Read by the ADR manager against this decision, 0096, 0098 4a, the live code (`ShortCodes.php`, `QrIssue.php` on
+traverse-3way-sync `main`), the FAQ (`080-go-codes-and-short-links/0020`, `0060`, `0070`, `0080`, `0137`) and the
+queue's past rulings. It carries 4a's own words ("They will all have the ability to be dynamic, but only if the code is
+set to offer access to editing") to every kind of code, and replaces what below says otherwise.
+
+- **Every short code is stored dynamic** (`short_codes.dynamic` 1), whatever its kind: a page's Share code, a bought or
+  free GO Code (`issueGo`, today dynamic 0), a member's link, a contact card, our own codes. Only **Wi-Fi** is excepted
+  (`QrIssue::DIRECT`): it holds the network itself, has no trvgo.us address, and can't be changed once printed.
+- **Who may change where one goes.** Staff always (`market/codes.edit`, with Undo, as the 2026-12-30 note); the owner
+  only while the **paid gate** is open: the QR plan for a person, or a listing on Core and up (`ShortCodes::DYNAMIC_TIERS`,
+  `canRoute`). Without it the code keeps working and its destination is locked (renaming and recoloring stay open).
+  "Dynamic" and "static" (C2c note above) now describe **whether editing is open to the owner right now**, not two kinds
+  of stored code: a code is *static* to its owner while the gate is shut, *dynamic* while it's open; the printed QR
+  never changes either way.
+- **When the gate shuts, nothing printed breaks** (this decision's "if a plan ends" stands): a person's codes keep their
+  last destination; a business's listing codes go to its listing page, as now (`ShortCodes::resolve`).
+- **Existing codes:** one migration sets `dynamic = 1` on every code that isn't a Wi-Fi GO Code, safe twice, with a
+  `data_reason` (R11, R34); no code's letters, destination or printed QR change.
+- **Replaced here:** "page: … never edited" (Codes, above): a page's code can now be repointed by staff only (it has no
+  owner); "Static is free for anyone; saved codes need a plan" and the stored static/saved split, already replaced for
+  GO Codes by 0098 4a, now for every kind; the C2c note's "Bought GO Codes, static ones included (`issueGo`, dynamic 0)".
+- **What the build must keep (ADR manager's reading, for the CTO and the build's Planning gate):**
+  - A bought GO Code's owner is its `qr_issued` row's buyer (the `go` row has no `owner_user_id`), and what it does lives
+    on `qr_issued`; the owner's edit under the gate goes through the same path as customer service's Fix
+    (`QrIssue::fix`), so there is one way to change a GO Code. Today no owner path exists for it (only staff's Fix).
+  - A refund or chargeback still switches the code off (0098 4) and the owner can't switch it back on, dynamic or not
+    (`setActive` keeps refusing a code our side switched off; a refund's switch-off needs the same guard as `staff:`).
+  - Repointing a page's code must not leave the Share button handing out that code for its old page (`forPage` finds
+    codes by `target_key`): a repoint clears or moves the key.
+  - Guest codes (no account) have no paid gate, so only staff can change them.
+- **When a page's address changes, its codes follow the record.** Jason's example (move 5133): "example would be we
+  need to change https://traversence.com/listing/view.php?id=8807 which would stop the original link on the go code from
+  working." When a page's address changes (a listing moved, renamed or given a new path), its codes follow the record,
+  not the old address: the code keeps its letters and printed QR, goes to the new address, and stays the page's Share
+  code (`target` and `target_key` move with it). Today a page code stores the literal path and `target_key = sha1(path)`,
+  so the build must resolve page codes from the record (entity type + id) at scan time, or repoint them when the address
+  changes; the CTO chooses. trvgo.us/596fw5 for /listing/view.php?id=8807 is the test.
+- **Money (R36, R29, 0178):** nothing new is charged, spent or refunded; the gate's prices (QR plan $14.95 a month or
+  $119.40 a year; Core and up, commercial.md §1) are unchanged; nothing sold as "static" loses anything (customer service
+  could already correct one at any time, 0098 4a). **For the CFO to weigh:** the QR plan now also opens editing of the
+  GO Codes a person bought at $4.95 (4a's upgrade path, made real); whether that changes the plan's or the code's
+  description on invoices and the Terms' GO Codes section.
+- FAQ to reword (R16, a visitor's view): 0060 "What's a Dynamic GO Code?", 0070, 0080, 0137, and commercial.md §1.2's
+  "Static codes can become Dynamic later by adding the QR plan" (now true of every code but Wi-Fi).

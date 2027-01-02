@@ -209,3 +209,12 @@ disconnect, the Intuit addresses folded away), Health (the `QB_ENV` setting, the
 last one accepted or refused, and the QuickBooks log with its latest errors and download), This month, Orders, In
 carts. Every call into the libraries is checked first, so an older library file on the server shows a note instead of
 breaking the page. Checked at 390px: no sideways scroll.
+
+## Note, 2027-01-02: every GO Code is dynamic (support #649)
+
+Jason's ruling of 2027-01-02 (recorded on 0094, note of that date): every code but Wi-Fi is stored dynamic, and the paid
+gate (the QR plan, or a listing on Core and up) is what opens editing to the owner. The table's "Dynamic GO Codes" row
+now reads: **editing where a code goes** needs an account and the QR plan or a listing on Core and up; a guest's codes
+and a member's without the plan keep working, changed only by customer service. Manage GO Codes shows every code's
+edit action, greyed with the reason while the gate is shut (R14, R23).
+

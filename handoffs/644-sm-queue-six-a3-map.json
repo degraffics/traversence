@@ -1,0 +1,90 @@
+{
+ "ticket": 644,
+ "release": "sm-queue-six-a3-644",
+ "checked_against": "degraffics/traverse-3way-sync main 4f0d303 (Sync: 2027-01-02 01:58 UTC, Release B #975 live)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "dashboard/support"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:fromGit"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportRun.php:foldAlertTickets"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:merge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:unmerge"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/SupportQueue.php:line"
+  },
+  {
+   "kind": "render",
+   "name": "app/ui/faq/180-work-queue/0188-support-move-not-applied-own-ticket.md"
+  },
+  {
+   "kind": "table",
+   "name": "support_tickets"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "support_tickets",
+   "access": "write",
+   "where": "live-code"
+  },
+  {
+   "kind": "table",
+   "name": "support_thread",
+   "access": "write",
+   "where": "live-code"
+  }
+ ],
+ "data_note": "No new table or column. SupportQueue::merge gains a trailing code-only parameter bool $intoClosed = false; only SupportRun::foldAlertTickets passes true, so an open system:support-move-* Alert ticket is merged (support_tickets.merged_into/merged_at, one thread line on each) into its Closed source, whose status is not written (stays Closed). Undone by SupportQueue::unmerge; a ticket with a 'Merge undone:' line is never folded again (A2, CTO 4812). website/api/support.php's merge call passes six arguments, so a person's merge into a Closed ticket is still refused.",
+ "reuse": [
+  "app/lib/SupportRun.php:foldAlertTickets",
+  "app/lib/SupportQueue.php:merge",
+  "app/lib/SupportQueue.php:unmerge",
+  "app/lib/SupportQueue.php:line"
+ ],
+ "new": [],
+ "done_when": [
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 1280,
+   "element": "the Support list's open 'A support move was not applied' tickets (626-641)",
+   "expected": "none open after the next support-moves ping; each shows 'Merged into TRV-…' naming its source, and that source still shows Closed",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  },
+  {
+   "page": "/admin/dashboard/support",
+   "account": "executive",
+   "width": 390,
+   "element": "a Closed source ticket's thread",
+   "expected": "the line 'TRV-… merged into this ticket: a support move that is not applied is told on its own ticket (#644); Undo of merge brings it back', whole, no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:support"
+  }
+ ],
+ "placement": {
+  "module": "dashboard",
+  "aos_workspace": 1,
+  "quote": "Real-time operational task queues, urgent platform alerts"
+ }
+}

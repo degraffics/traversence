@@ -136,6 +136,9 @@ storefront build; either way the money is theirs.
    - **No old-style codes kept** (Jason: only 2 exist, both his sandbox tests): the build converts every issued code
      (Wi-Fi aside) into a trvgo.us code with the same content and look; their QR images change, nothing printed is
      affected. From then on there is one kind of GO Code.
+   - **Note, 2027-01-02 (support #649; 0094's note of that date):** every code but Wi-Fi is now stored dynamic; the
+     buyer's editing opens with the QR plan or Core and up and locks again without it. "Static" below means the gate
+     is shut, not a kind of code. A refund or chargeback still switches the code off, beyond the owner's reach.
    - Codes now depend on trvgo.us being up ("works while trvgo.us is up", replacing "never depends on us"): the router
      stays tiny (no session, one count write) so it's the most reliable thing we run.
    - The Terms, FAQ and commercial.md change with the build, so they describe what the site does.
