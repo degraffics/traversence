@@ -100669,6 +100669,23 @@
    "run": "53299282078",
    "evidence": "Actions run 53299282078 started (call st-5147-270102124541)",
    "session": "st-5147-270102124541"
+  },
+  {
+   "n": 7649,
+   "task": 5148,
+   "ticket": 772,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no data fix, no code fix, no setting change. Cause (tasks 5131/5132/5133, checked against tools/batch/release_job.py): job rel-st5128-270102123352 was refused at send because the API balance is 1.98 USD, at or under the 2.00 USD floor (api_floor_usd, decisions/0183 \u00a74.3). release_job.py's job() only builds the packet and has no balance or send logic, so it isn't at fault. The floor is the guard rail working, so it stays at 2.00 (R36). Fix is money: a top-up or a new console balance reading above 2.00 USD (CFO lane, not Tier 1). Then re-run task #5128 on TRV-20261225-00092. No files change and no tests apply; the proof is the re-run's send succeeding.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Top up the API balance above the 2.00 USD floor, then re-run task #5128 on TRV-20261225-00092",
+     "action": "funding",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-5148-270102124049"
   }
  ]
 }
