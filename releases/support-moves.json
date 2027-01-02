@@ -85463,6 +85463,18 @@
    "evidence": "Cause located in code (read live-read-dw.mjs, live-read.mjs, support_verify.py). (1) live-read-dw.mjs:38 evalChecks txt() reads innerText first; for an element inside a closed <details>/folded section at 390 innerText is empty/hidden text, so 'begins'/'lacks' report 'every element is empty' (ok null, not read, line 58) and 'has' compares against empty text. Fix: txt() should use textContent (whitespace-collapsed). (2) live-read.mjs:173/200 checkLines(EXPECT.checks, ..., read.text) runs on body.innerText (live-read-dw.mjs:10 look()), which omits folded text: expect checks on folded text need the DOM textContent of the selector instead. (3) support_verify.py:165-214 has no exact-equals op (only has/begins/lacks, case-insensitive substring), so 'exact text I' on #st-tierv cannot be stated: has 'i' would pass on any word containing i. Need an 'equals' op (op in support_verify.py PRED, evalChecks in live-read-dw.mjs). Log stays words-free: checks print only passed/FAILED/not read (line 195 prints c.why/c.saw, which can hold page words: for 'has'/'begins' why/saw include element text; must be blanked for expect checks per sm-liveread-words). Tier I, config/control, no data change; Resolving should patch those three places and extend tools/verify-reads-tests/live-read-dw.test.mjs with a folded <details> case. Not run: no code changed in this step.",
    "actions": [],
    "session": "st-444-270102065820"
+  },
+  {
+   "n": 6400,
+   "task": 4406,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet and 4367's refusal: API balance $1.94 is at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3); ApiBalance lifts the stop only on a new console reading above the floor. I can't record one: no reading above $2.00 exists in the packet, and inventing one would be false. Only a real top-up makes it true. A top-up spends money (R36, 0180 money line, Tier 5), and nothing in this task's authority or tools moves it. I changed nothing. Next: once the console shows a balance above $2.00, record that reading, then task 4407 re-runs 4367.",
+   "actions": [],
+   "session": "st-4406-270102065821",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): does Jason approve topping up the Anthropic API balance above the $2.00 floor (amount his call), so the CFO can record the new console reading and the held AI and Batch sends, including TRV-20261225-00025 task 4367, can go?"
   }
  ]
 }
