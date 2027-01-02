@@ -87661,6 +87661,21 @@
     }
    ],
    "session": "st-4505-270102074912"
+  },
+  {
+   "n": 6585,
+   "task": 4507,
+   "ticket": 713,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4504-270102074912 for task #4504 (TRV-20261225-00036) was refused because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). AiClient/BatchRun refuse by design at the floor; the code re-send failed for the same reason. Not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane; same cause as earlier tickets (#4353, #4376). No code change needed; do not lower the floor. Fix: a top-up or new console balance reading above $2.00 (money, CFO lane, R36), then re-run task #4504 from TRV-20261225-00036. Priority 3 / tier 1 look right (one build job blocked, no live harm); category Alert and area config/releases hold.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause read: build job refused because the API balance (1.98 USD) is under the 2.00 USD floor (api_floor_usd, 0183 s4.3), not a job or Batch-lane defect. Needs the CFO lane to add API credit and enter a new balance reading above the floor; then re-run task 4504 on TRV-20261225-00036."
+    }
+   ],
+   "session": "st-4507-270102074914"
   }
  ]
 }
