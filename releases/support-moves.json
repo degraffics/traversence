@@ -84760,6 +84760,16 @@
    "evidence": "Read the alert (ticket request and thread) and the named files tools/batch/release_job.py and decisions/0184. Cause: build job rel-st4353-270102064414 for task #4353 was not sent because the API balance was $1.97, at or under the floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3). The site's AI and Batch sends wait for a new balance. The re-send by code failed with the same reason. This is not a defect in the job packet or release_job.py: job() only builds the packet (id, ticket, model, max_tokens, system, prompt, files) and nothing in it touches the balance. So nothing needs fixing in code. Next step: the API balance has to be topped up above $2.00 (a money matter, for the CFO/Tier 5 lane under the money line), then task #4353 re-run from TRV-20261225-00022. No test was run; none was named.",
    "actions": [],
    "session": "st-4357-270102064420"
+  },
+  {
+   "n": 6349,
+   "task": 4334,
+   "ticket": 80,
+   "event": "started",
+   "call": "st-4334-270102064955",
+   "run": "53262410599",
+   "evidence": "Actions run 53262410599 started (call st-4334-270102064955)",
+   "session": "st-4334-270102064955"
   }
  ]
 }
