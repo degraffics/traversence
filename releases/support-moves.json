@@ -72245,6 +72245,16 @@
    "evidence": "Read: request, Done-when, thread, pw-install.sh, live-read.yml, .github/actions/site-test-setup/action.yml. Cause confirmed: pw-install.sh bounds only npm install (timeout 150); 'npx playwright install-deps chromium' (apt, line ~28) and 'npx playwright install chromium' (3 tries) have no timeout. The composite action calls pw-install.sh at action.yml:103 as a plain step with no step timeout (composite steps can't take timeout-minutes; the bound must sit in the script or on the calling step in live-read.yml:110). Job limit was 15 min (runs 51625869870, 51456176808); now timeout-minutes 40 at live-read.yml:72, so a hang still eats the whole job. Fields confirmed: Tier 1, Done-when set by task 3613 and matches the request. Build plan: wrap install-deps in 'timeout -s TERM <generous>' (no KILL, never mid-dpkg), wrap each Chromium try in timeout, emit ::error:: naming the step and limit on expiry; test with bash -n plus a simulated slow step (stub npx/sleep) asserting the error line and exit code. No code changed in this step.",
    "actions": [],
    "session": "st-219-270102020738"
+  },
+  {
+   "n": 5341,
+   "task": 216,
+   "ticket": 23,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause in code (live mirror), not data. (1) app/admin/design-review.php:19 $tone = ['ok'=>'ok','wait'=>'info','held'=>'info']: DesignGate::lines (app/lib/DesignGate.php:491) gives 'held' for a role that 'asked for changes', 'wait' for 'review to come'; both map to 'info', so they draw identically. Fix: map 'held' to 'bad' (red, labelled) with a data-tv-label such as 'Changes asked:' / per-state labels instead of the default 'Note:'. (2) design-review.php:28 emits <p data-tv-status=...> without data-tv-keep; website/js/tv-ask.js:222 removes the \u00d7 only when data-tv-keep is present, so every line gets \u00d7 and the 'Note:'/'Success:' label (R23 forbids \u00d7). Fix: add data-tv-keep to each line (and the 'Couldn't read it' line at :14). Also R27 note: 'Sessions on it' times use UTC; that's in control-console.php's ticket page, to be switched to <time data-tv-time>, folded in per the PM ruling. Files read: design-review.php, DesignGate.php:488-498, tv-ask.js:12,209-225. No tests run (diagnosis only).",
+   "actions": [],
+   "session": "st-216-270102020825"
   }
  ]
 }
