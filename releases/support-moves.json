@@ -89036,6 +89036,16 @@
    "evidence": "Cause located in code (no data fault). (1) Brief to Jason is a CEO task set No-go with next_step 'Question to Jason: \u2026'. Its only gate is the 'question' case in app/lib/SupportRun.php (~l.3395-3406): it requires just an owner and a question (<=300 chars); it checks neither an ADR manager result nor the four parts (area/rule; options+trade-offs; recommendation; Jason's choices). SupportQueue::asksFounder (app/lib/SupportQueue.php ~l.2351) only tests the 'Question to <Jason>:' form; openBriefs/founderQuestions/founderAsks then treat it as a brief. Tier V escalation path (SupportRun ~l.1626-1731, TaskCall ~l.2918-2965 via PmCommand::ask) likewise sends 'needs a Founder ruling' with no ADR/four-part check. (2) Answer button: the ticket page already has a Review/Decide/Send my answer flow with Approve/Change choices (admin/support-ticket-console.php ~l.107-241, action ruling with choice); what is missing is the brief's options being code-built as A/B buttons from the four parts, since a brief carries only free text. (3) No test covers refusals: tools/support-tests has none for brief parts. Fix sites: add a brief validator called from the 'question' case (when isCeo and asksFounder) and from the Tier V path, naming the missing part; render choices from parsed parts; add a test per refusal. Tier 1 and Done-when stand as written.",
    "actions": [],
    "session": "st-488-270102081643"
+  },
+  {
+   "n": 6697,
+   "task": 4591,
+   "ticket": 95,
+   "event": "started",
+   "call": "st-4591-270102082211",
+   "run": "53271668972",
+   "evidence": "Actions run 53271668972 started (call st-4591-270102082211)",
+   "session": "st-4591-270102082211"
   }
  ]
 }
