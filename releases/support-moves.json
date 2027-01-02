@@ -98030,6 +98030,23 @@
    "evidence": "Cause located in the live mirror's app/lib/SupportRun.php (the cited line 2045 is stale). Applier case 'ruling' (~line 3342): the ruling text is written as mb_substr($txt, 0, 1500) with no refusal or notice, so any ruling over 1,500 characters is cut silently. A second, lower cut is in said() (~line 3273): mb_substr($line, 0, 2000) on the whole thread line (head + text + cite + because + end), which also clips a ruling kept under 1,500 once its wrapper text is added. Storage is not the limit: support_thread.body is TEXT, and SupportQueue::line does no length cap on body. Contrast: founderRuling (line 3143) already refuses >1,500 with a reason shown. Also line 1769 (mb_substr($ev,0,1500)) cuts agent evidence in a packet; it is not a ruling, so out of scope. Fix: in case 'ruling', either refuse mb_strlen($txt) > a stated limit with 'over N characters, not recorded', or keep it whole and raise/remove the said() 2000 cap for type ruling. I did not run ruling-length-test: no such file exists in tools/ yet, so the fix ticket must add it (a 4,000-character ruling kept whole or refused with reason).",
    "actions": [],
    "session": "st-625-270102114325"
+  },
+  {
+   "n": 7433,
+   "task": 5015,
+   "ticket": 136,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change, no files to change, no new tests. Scope: the ticket's need (release-send.yml runs started by a handover PR end in startup_failure) is already fixed by #2522, commit f46e451465 (handoffs/2522-plan.md:11). I checked that .github/workflows has no pull_request_target trigger (only comments at release-send.yml:27,88), and that release-send-kick.yml exists and dispatches release-send on main from a pull_request run. Earlier note of the fault: handoffs/2445-build.md:20. Integration map: handover PR push -> release-send-kick.yml (pull_request) -> workflow_dispatch of release-send.yml on main; release-send.yml keeps push (main), workflow_dispatch and schedule. Nothing else touches it. Claims: none (no file is written, so no checkout.py claim). Done-when: the next handover PR's kick starts a release-send run that reaches a job (not startup_failure), read from the Actions runs; then close as already fixed by #2522. Not verified: that post-#2522 handover-PR runs start (no runs inspected here). The five named duplicates' subjects were not read, so no merge.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The next handover PR starts a release-send.yml run through release-send-kick.yml that reaches a job (not startup_failure); then the ticket closes as already fixed by #2522.",
+     "cite": "handoffs/2522-plan.md:11; commit f46e451465"
+    }
+   ],
+   "session": "st-5015-270102114251"
   }
  ]
 }
