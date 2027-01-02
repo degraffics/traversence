@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T06:06:29.087Z",
+ "at": "2027-01-02T06:47:42.262Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -2091,8 +2091,8 @@
    "tier": null,
    "build_brief": "Billing.php: PLANS gets 'qr_plan' (user, 1495/mo; planPrice yearly = 11940 as an override, not 10x); ADDONS gets 'maps_location' (5000/mo, qty = locations, listing plans Basic and up only); addonPrice unchanged per qty; addAddon charges the 12500 x locations setup as its own line once at first add (key sub<id>-maps-setup-<aid>), renew never repeats it; current() gets an optional plan-kind arg so the QR plan is read apart from personal_plus/pro (a user may hold both; subscriptions has no unique key on owner, current() only takes the newest row, so QR rows are selected by plan key). All charges via QuickBooksPay guardReal (R29). ShortCodes.php: memberPlan keeps reading member_plans; start/renew of a paid QR plan writes member_plans active, end writes canceled; trial path stays. CartPlans.php: add/groups/pay accept QR plan (month/year) and Maps lines (qty=locations, setup as a due-now line), reusing the cart_plans ON DUPLICATE KEY qty stacking. shop/index.php and qr/manage.php: show the QR plan and Maps add-on with price, Buy button, honest state; plans.php: quote/start/addAddon for the two items. Draft questions: location = the add-on qty on the listing's subscription (no separate location table is needed for the sale; per-location setup is qty x 12500); QR plan lives as its own subscriptions row (owner_type user), read by plan key. Which items sell Jan 1 is Brief D's, left out. Follow-up: Maps feature gating by locations. Test the apply session adds: tools/order-tests/test_plans_qr_maps.php (sandbox month, year, Maps setup once, renewal without setup, both plans held, no real money).",
    "done_when": "Each priced item (the QR plan, monthly and yearly, and the Maps add-on) completes a sandbox purchase on the live site as a test account, with no real money moved (R29), and the order shows in the records. Which items sell on Jan 1 is Brief D's (F.3), not this ticket's.",
-   "session": "PM task call (90-270101180708)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 06:07 UTC: PM task call (90-270101180708) was silent on it.",
    "help": [
     "Help request (escalation): 2 draft checks on this ticket failed since its last resolution (Draft check: questions or stale). By the escalation flow (decisions/0180, note of 2026-12-02) a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request); the count starts again from there and the drafts and calls resume by themselves (decisions/0182 §2.4; #628 R2)."
    ],
@@ -3514,8 +3514,8 @@
    "tier": null,
    "build_brief": "Task #200: Sessions only for building and judgement calls: one-shot Builders per release; routine agent work runs in the site's runner or as batch\nWhy: Jason, 2026-12-03 (CEO session, 'Yes'): sessions are for building and judgement calls only, each one short; everything routine runs as background work in the site or as batch. Rests on R0 (agents never do what the code should), R6 (one session per release, handoff points), R38, 0179 Piece 2 / 0180 (TeamRunner), README tools/batch. Money protected: Builders reached 478k-636k context and $44-$79 eac\nGoal: Protects money: Builders reached 478k-636k context and $44-$79 each; sessions run only for building and judgement calls (one-shot Builder per release, R6), routine agent work runs in the site (R0, R38) or as batch (0182 §4, §6; Jason, 2026-12-03).\nDone when: Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.\nDecisions: 0180 The organization and five-tier governance: who decides what, and the hard money line; 0182 The system runs the work; the PM is in full command and calls sessions for tasks",
    "done_when": "Builders are started per release and archived at its handoff point by the system; the hourly check trigger and the session manager's routine checks run as site jobs or batch, not sessions; R6 and handoffs/session-manager.md match; session spend per release is recorded on its ticket.",
-   "session": "PM task call (200-270101180703)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 06:07 UTC: PM task call (200-270101180703) was silent on it.",
    "help": [
     "Help request (escalation): 2 apply or verify calls on this ticket failed since its last resolution, the latest 200-261213025310 (failed). By the escalation flow (decisions/0180, note of 2026-12-02) the COO approves by rule, then a session clears the obstacle and records \"Escalation done: <what it cleared>\" on this ticket (or answers this request): the count starts again and the next call (verify included) starts by itself. Until then the Project Manager calls no more sessions on it (decisions/0182 §2.4)."
    ],
@@ -14139,7 +14139,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
-   "status": "Queued",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -14423,7 +14423,7 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning",
-   "status": "Queued",
+   "status": "Delayed",
    "late": false
   },
   {
@@ -21450,7 +21450,7 @@
    "item": "Alarm: Guides on demand (job) keeps flapping",
    "what": "Alarm: Guides on demand (job) keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 6 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand (job) failed (Stopped: ran past its 18 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
+   "why": "It keeps flapping: raised 7 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: Guides on demand (job) failed (Stopped: ran past its 12 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (job:guide_ondemand_tick)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21620,14 +21620,14 @@
    "late": false
   },
   {
-   "id": 2681,
-   "at_utc": "2027-01-02T06:05:50Z",
+   "id": 2683,
+   "at_utc": "2027-01-02T06:47:05Z",
    "gauge": "area:alarms",
    "build": "",
    "item": "Guard rail: the API balance is at its floor",
    "what": "Guard rail: the API balance is at its floor",
    "was": "task",
-   "why": "The API balance is $2.00 (promotional $0.00, expired, purchased $2.00) by the reading of 2026-12-12 10:15 UTC less $33.68 logged since; its floor $2.00. The site's AI and Batch sends are paused until a new console reading above the floor (https://traversence.com/admin/config/thresholds#api-balance) or the floor changes. The site's own AI this month (Thresholds ai_month_usd): $39.12 left of $40.00;",
+   "why": "The API balance is $1.94 (promotional $0.00, expired, purchased $1.94) by the reading of 2026-12-12 10:15 UTC less $33.74 logged since; its floor $2.00. The site's AI and Batch sends are paused until a new console reading above the floor (https://traversence.com/admin/config/thresholds#api-balance) or the floor changes. The site's own AI this month (Thresholds ai_month_usd): $39.12 left of $40.00;",
    "source": "The system: a guard rail (guard:m:floor, decisions/0183 §5)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21635,21 +21635,21 @@
    "stage": "planning",
    "tier": null,
    "build_brief": "",
-   "done_when": "",
+   "done_when": "The balance is above its floor and the allocations fit it; this ticket closes by itself.",
    "session": "",
    "returned": "",
    "help": [],
-   "lane": "project-manager",
+   "lane": "accounting-manager",
    "ready": false,
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: a goal, Done when",
+   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The balance is above its floor and the allocations fit it\": it names no page, quoted words, test or live-read read the verifier can read; \"this ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<",
    "design_due": [
     {
      "role": "adr-manager",
      "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2681 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
+     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2683 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
     }
    ],
    "offered_utc": "",
@@ -22099,6 +22099,30 @@
    "count": 163,
    "last_day": [
     {
+     "record": 49604,
+     "ticket": 2263,
+     "kind": "incident",
+     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 06:24 UTC · A fetched batch answer (Jan 2, 06:07 UTC) not applied: no file…"
+    },
+    {
+     "record": 49591,
+     "ticket": 90,
+     "kind": "incident",
+     "words": "R6: PM task call (90-270101180708) · task #90 · 2027-01-02 06:07 UTC · claim held with no sign of work since Jan 1, 18:…"
+    },
+    {
+     "record": 49588,
+     "ticket": 200,
+     "kind": "incident",
+     "words": "R6: PM task call (200-270101180703) · task #200 · 2027-01-02 06:07 UTC · claim held with no sign of work since Jan 1, 1…"
+    },
+    {
+     "record": 49587,
+     "ticket": 200,
+     "kind": "incident",
+     "words": "0182: ticket #200 · task #200 · 2027-01-02 06:07 UTC · No activity for 11.3 hours at Confirmation (Priority 2: its stal…"
+    },
+    {
      "record": 49583,
      "ticket": 2263,
      "kind": "incident",
@@ -22193,30 +22217,6 @@
      "ticket": 218,
      "kind": "incident",
      "words": "R6: PM task call (218-270101173015) · task #218 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1, 1…"
-    },
-    {
-     "record": 49511,
-     "ticket": 745,
-     "kind": "incident",
-     "words": "R6: PM task call (745-270101172809) · task #745 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1, 1…"
-    },
-    {
-     "record": 49510,
-     "ticket": 877,
-     "kind": "incident",
-     "words": "R6: PM task call (877-270101172810) · task #877 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1, 1…"
-    },
-    {
-     "record": 49509,
-     "ticket": 950,
-     "kind": "incident",
-     "words": "R6: PM task call (950-270101172810) · task #950 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1, 1…"
-    },
-    {
-     "record": 49508,
-     "ticket": 1136,
-     "kind": "incident",
-     "words": "R6: PM task call (1136-270101172817) · task #1136 · 2027-01-02 05:30 UTC · claim held with no sign of work since Jan 1,…"
     }
    ]
   },
@@ -22249,13 +22249,13 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4843,
+   "agent": 4858,
    "escalation": 0,
    "substitution": 1693,
    "person": 574,
    "governance": 0
   },
-  "agent_share": 0.741,
+  "agent_share": 0.742,
   "days": [
    {
     "day": "2026-12-20",
@@ -22363,7 +22363,7 @@
    },
    {
     "day": "2027-01-02",
-    "agent": 194,
+    "agent": 209,
     "escalation": 0,
     "substitution": 0,
     "person": 4,
@@ -22373,7 +22373,7 @@
   "roles": [
    {
     "role": "ADR check",
-    "agent": 367,
+    "agent": 368,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -22461,7 +22461,7 @@
    },
    {
     "role": "Project Manager",
-    "agent": 2055,
+    "agent": 2068,
     "escalation": 0,
     "substitution": 1114,
     "person": 332,
@@ -22501,7 +22501,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 410,
+    "agent": 411,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23412,7 +23412,7 @@
    {
     "day": "2027-01-02",
     "role": "ADR check",
-    "agent": 2,
+    "agent": 3,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23421,7 +23421,7 @@
    {
     "day": "2027-01-02",
     "role": "Project Manager",
-    "agent": 145,
+    "agent": 158,
     "escalation": 0,
     "substitution": 0,
     "person": 1,
@@ -23448,7 +23448,7 @@
    {
     "day": "2027-01-02",
     "role": "the deciding PM (#2035)",
-    "agent": 12,
+    "agent": 13,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23641,6 +23641,6 @@
   "implementation": 0,
   "confirmation": 135,
   "stuck": 49,
-  "done": 46
+  "done": 48
  }
 }
