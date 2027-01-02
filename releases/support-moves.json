@@ -83256,6 +83256,16 @@
    "evidence": "Cause is the data: a missing topic.md, not a deliberate rule. Checked the live mirror ($SITE_APP/ui/faq): of 18 folders, only 140-how-the-site-works (25 files), 170-team (10) and 180-work-queue (31) lack topic.md; the other 15 have one (e.g. 150 has '## Pulse and notifications'). Code: sync-app/ui/faq-source.php:27 does 'if (!preg_match(/^## (.+)$/m, topic.md)) continue' with the comment 'a folder without its topic line is no topic', so every entry there is skipped. decisions/0057 \u00a72 sets the format as '## Topic' then '### Question' and says nothing about skipping; nothing in it makes the skip deliberate. tools/faq-tests has only faq_split_test.php, with no check for a folder with entries but no topic, or for entries failing to render. Fix per the earlier ruling: add topic.md with a '## ' line to the 3 folders, add that test.",
    "actions": [],
    "session": "st-398-270102061425"
+  },
+  {
+   "n": 6226,
+   "task": 401,
+   "ticket": 72,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet thread (runs 1-4), rulings, decisions 0182/0183/0184. Cause: not a data fault. Diagnostic's ADR check returns 'open' because its full-text hits (0182, 0184, two FAQ entries) are related, not a single 'set' answer, so 0184 \u00a7settle rule 3 (closed_set) can't fire; also the ticket's author is the Agent 'Cognitive Load Guardian' so it qualifies, but no 'set' result exists. The duplicate No-go matches sibling splits of #2420 (TRV-20261225-00001/2/3/7/8, later -26/27/28/32/35). Substance already set: R20 (ADR manager checks before any question), 0184 Diagnose steps 1-2, 0184 line 140; 0182 remains in force, refined by 0183 line 17 (replaced only on spending, 0183 \u00a74-5). Category Issue/area config/control confirmed by task #402. Recommend: close as already set citing CLAUDE.md R20 and decisions/0184 (Diagnose steps 1-2, closed_set); nothing to build (R3, R5).",
+   "actions": [],
+   "session": "st-401-270102061525"
   }
  ]
 }
