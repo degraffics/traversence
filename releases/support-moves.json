@@ -69876,6 +69876,317 @@
     }
    ],
    "session": "st-3766-270102010304"
+  },
+  {
+   "n": 5157,
+   "task": 3769,
+   "ticket": 631,
+   "event": "started",
+   "call": "st-3769-270102011102",
+   "run": "53227680206",
+   "evidence": "Actions run 53227680206 started (call st-3769-270102011102)",
+   "session": "st-3769-270102011102"
+  },
+  {
+   "n": 5158,
+   "task": 3439,
+   "ticket": 632,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert and area dashboard/support fit: the site's own support-move code raised a failure in itself (0184 \u00a71). Tier I confirmed: a refused task_done on a closed ticket (TRV-20270101-00133) is by design, with no money, data or visitor harm. Priority: the provisional 3 stands as the cause; the Urgent flag came only from the clock (241 of 240 min). Task #3437 found no machinery fault.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Task #2631 is confirmed not left open on TRV-20270101-00133 (withdrawn there if it is), and this ticket records that the refusal was by design (task_done on a closed ticket).",
+     "cite": "task #3437 result; decisions/0184 \u00a71"
+    },
+    {
+     "type": "task_done",
+     "task_id": 3439,
+     "evidence": "Category Alert, area dashboard/support and tier I confirmed from the thread and task #3437; Done-when set."
+    }
+   ],
+   "session": "st-3439-270102010730"
+  },
+  {
+   "n": 5159,
+   "task": 3723,
+   "ticket": 632,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question; the alert is move 4509 (task #2631, st-2631-270101193128) refused task_done because TRV-20270101-00133 was already Closed. Task #3437 confirmed cause: refused by design, nothing lost or corrupted, no machinery fault. Tier I decision: no fix needed, the late result on a closed ticket is correctly refused. Work goes on with the remaining diagnose tasks.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I: a support move refused because its ticket is already Closed is the correct behaviour, not a machinery fault. No code change or new ticket. The late task_done on TRV-20270101-00133 is not re-applied.",
+     "cite": "task #3437 result; decisions/0184 (status moves only by code)"
+    }
+   ],
+   "session": "st-3723-270102010834"
+  },
+  {
+   "n": 5160,
+   "task": 3441,
+   "ticket": 633,
+   "event": "started",
+   "call": "st-3441-270102011237",
+   "run": "53227858458",
+   "evidence": "Actions run 53227858458 started (call st-3441-270102011237)",
+   "session": "st-3441-270102011237"
+  },
+  {
+   "n": 5161,
+   "event": "record",
+   "kind": "decision",
+   "note": "Planning: one release go-codes-dynamic. ShortCodes: issueGo and forPage store dynamic 1; page codes for a listing or landmark resolve from the record (type+id) at scan time (record resolution, not repoint+redirect); staffRepoint/staffUndo for page and link codes (market/codes.edit), a page repoint moves target_key. QrIssue: fix() opens to the owner of an issued non-Wi-Fi code while the gate is open (memberDynamic, or listingDynamic for a business's), never for a guest, a revoked or our-team-paused code; listFor gives can_fix and the lock reason. Migration UPDATE dynamic=1 (safe twice, data_reason). FAQ 0020, 0060, 0080 reworded. Sources: 0094 note 2027-01-02 (PR #3187), moves 5129, 5133, 5134.",
+   "role": "builder",
+   "session": "session_01CXLi5j8NamsMLoAZkX12SK",
+   "links": [],
+   "evidence": "Planning: one release go-codes-dynamic. ShortCodes: issueGo and forPage store dynamic 1; page codes for a listing or landmark resolve from the record (type+id) at scan time (record resolution, not repoint+redirect); staffRepoint/staffUndo for page and link codes (market/codes.edit), a page repoint moves target_key. QrIssue: fix() opens to the owner of an issued non-Wi-Fi code while the gate is open (memberDynamic, or listingDynamic for a business's), never for a guest, a revoked or our-team-paused code; listFor gives can_fix and the lock reason. Migration UPDATE dynamic=1 (safe twice, data_reason). FAQ 0020, 0060, 0080 reworded. Sources: 0094 note 2027-01-02 (PR #3187), moves 5129, 5133, 5134.",
+   "key": "sm-go-codes-dynamic",
+   "context_k": 95,
+   "at": "2027-01-02T01:11:59Z"
+  },
+  {
+   "n": 5162,
+   "task": 3770,
+   "ticket": 632,
+   "event": "started",
+   "call": "st-3770-270102011321",
+   "run": "53227938606",
+   "evidence": "Actions run 53227938606 started (call st-3770-270102011321)",
+   "session": "st-3770-270102011321"
+  },
+  {
+   "n": 5163,
+   "event": "record",
+   "kind": "decision",
+   "note": "Records fold: request 20270102T011326Z-d2422e from unknown (tools/page-audit/support_move.py, at 2027-01-02T01:13:26Z) was refused when folded into main, so it did not land: its --session is not this job's own (st-3768-270102011009). Run the command again if it still applies.",
+   "role": "Records fold",
+   "session": "records-fold",
+   "links": [],
+   "evidence": "Records fold: request 20270102T011326Z-d2422e from unknown (tools/page-audit/support_move.py, at 2027-01-02T01:13:26Z) was refused when folded into main, so it did not land: its --session is not this job's own (st-3768-270102011009). Run the command again if it still applies.",
+   "ticket": 498,
+   "at": "2027-01-02T01:13:26Z"
+  },
+  {
+   "n": 5164,
+   "task": 3769,
+   "ticket": 631,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json only. Fix set by task 3766: nothing needed. Cause (tasks 3433/3434/3722): move 4508 (task #3144) was a late task_done on ticket TRV-20270101-00135, already closed, refused by design. Plan: no files change and no tests are needed, so scope is nil. Done-when: the alert is recorded as a late result on a closed ticket, with no re-record and no site change.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Recorded that support move 4508 (task #3144) was a late result on closed ticket TRV-20270101-00135, refused by design; no code, data or setting change; nothing to re-apply.",
+     "cite": "tasks 3433, 3434, 3722, 3766; decisions/0184 status rules"
+    }
+   ],
+   "session": "st-3769-270102011102"
+  },
+  {
+   "n": 5165,
+   "event": "record",
+   "kind": "start",
+   "note": "Taking over Release B (PR #3186) on release-send's refusal of head 5edb8ae694e5: the map's new placesHeld search, and failure-no-ticket at SupportQueue.php 275/294 and SupportRun.php 939/952",
+   "role": "Builder (sm-queue-six-tickets Release B,",
+   "session": "session_01CXLi5goGaap9HrSohdJBza",
+   "links": [],
+   "evidence": "Taking over Release B (PR #3186) on release-send's refusal of head 5edb8ae694e5: the map's new placesHeld search, and failure-no-ticket at SupportQueue.php 275/294 and SupportRun.php 939/952",
+   "key": "sm-queue-six-tickets",
+   "context_k": 60,
+   "at": "2027-01-02T01:15:36Z"
+  },
+  {
+   "n": 5166,
+   "task": 3442,
+   "ticket": 633,
+   "event": "started",
+   "call": "st-3442-270102011601",
+   "run": "53228229274",
+   "evidence": "Actions run 53228229274 started (call st-3442-270102011601)",
+   "session": "st-3442-270102011601"
+  },
+  {
+   "n": 5167,
+   "task": 3441,
+   "ticket": 633,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert from the packet request: support move 4514 (task #2673, session st-2673-270101193439) on TRV-20270101-00138 was refused with 'task_done: TRV-20270101-00138 is closed'. Cause: the agent's task_done arrived after the ticket had already reached Closed, and a closed ticket takes no task status changes. Nothing is lost: the ticket is closed and the move has nothing left to apply. Not a defect in the support-move path. Only the packet was read; no live data was touched.",
+   "actions": [],
+   "session": "st-3441-270102011237"
+  },
+  {
+   "n": 5168,
+   "task": 3770,
+   "ticket": 632,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed; no files or tests change. Move 4509 (task #2631, st-2631-270101193128, ticket 545 = TRV-20270101-00133 per releases/support-moves.json n=4477) sent task_done after that ticket was Closed, and the site refused it by design (decisions/0184: status moves only by code). Tasks #3437, #3438 and #3723 found the same cause and the Tier I ruling says no code change. A closed ticket's tasks cannot be worked, so #2631 is not left open as live work. The Done-when's remaining step is recording the by-design refusal, which the reply action does.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Recorded: move 4509 (task_done for #2631 on TRV-20270101-00133) was refused because that ticket was already Closed. This is by design (decisions/0184). No fix needed; task #2631 is not live work on a closed ticket."
+    }
+   ],
+   "session": "st-3770-270102011321"
+  },
+  {
+   "n": 5169,
+   "task": 3443,
+   "ticket": 633,
+   "event": "started",
+   "call": "st-3443-270102011751",
+   "run": "53228431738",
+   "evidence": "Actions run 53228431738 started (call st-3443-270102011751)",
+   "session": "st-3443-270102011751"
+  },
+  {
+   "n": 5170,
+   "task": 3771,
+   "ticket": 632,
+   "event": "started",
+   "call": "st-3771-270102011831",
+   "run": "53228501877",
+   "evidence": "Actions run 53228501877 started (call st-3771-270102011831)",
+   "session": "st-3771-270102011831"
+  },
+  {
+   "n": 5171,
+   "task": 3442,
+   "ticket": 633,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request: support move 4514 (task #2673, session st-2673-270101193439) on TRV-20270101-00138 was refused because its task_done action hit a ticket already Closed. Cause: the result was returned after the ticket closed, so the move was refused. Nothing is lost: the ticket is closed and needs no further move. The packet has no rulings and no named files; I read only the packet. Fields: category Alert, area dashboard/support and tier 1 are consistent with a system-raised finding. No code fault found from this packet.",
+   "actions": [],
+   "session": "st-3442-270102011601"
+  },
+  {
+   "n": 5172,
+   "task": 3772,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-3772-270102012039",
+   "run": "53228743934",
+   "evidence": "Actions run 53228743934 started (call st-3772-270102012039)",
+   "session": "st-3772-270102012039"
+  },
+  {
+   "n": 5173,
+   "task": 3771,
+   "ticket": 632,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing changes; no files or tests. Move 4509 (task #2631, st-2631-270101193128) is on ticket 545 = TRV-20270101-00133 (releases/support-moves.json n=4477). Its task_done was refused because that ticket was already Closed, which is by design (decisions/0184: status moves only by code). Tasks #3437, #3438, #3723 and the Tier I ruling agree: no machinery fault, no code change. Move 4499 shows the same ticket's diagnosis finished under other tasks, and task_done/task_withdraw cannot be applied to a closed ticket, so #2631 cannot be worked there. Done-when is met by recording this: the refusal was by design (task_done on a closed ticket). The ticket has no account to reply to, so no reply action.",
+   "actions": [],
+   "session": "st-3771-270102011831"
+  },
+  {
+   "n": 5174,
+   "event": "record",
+   "kind": "files",
+   "note": "app/lib/SupportRun.php (release, parkIfIdle: keyed system tickets support-run-place-release / -park), app/lib/SupportQueue.php (placeStep: keyed support-run-place-s8, re-entry guard), handoffs/644-sm-queue-six-b-map.json (placesHeld search by path:line), tools/support-step5-tests/place_fail_ticket.php (new, 6/6); suite re-run all pass",
+   "role": "Builder (sm-queue-six-tickets Release B,",
+   "session": "session_01CXLi5goGaap9HrSohdJBza",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3186"
+   ],
+   "evidence": "app/lib/SupportRun.php (release, parkIfIdle: keyed system tickets support-run-place-release / -park), app/lib/SupportQueue.php (placeStep: keyed support-run-place-s8, re-entry guard), handoffs/644-sm-queue-six-b-map.json (placesHeld search by path:line), tools/support-step5-tests/place_fail_ticket.php (new, 6/6); suite re-run all pass",
+   "key": "sm-queue-six-tickets",
+   "context_k": 95,
+   "at": "2027-01-02T01:22:05Z"
+  },
+  {
+   "n": 5175,
+   "task": 3724,
+   "ticket": 633,
+   "event": "started",
+   "call": "st-3724-270102012323",
+   "run": "53229038667",
+   "evidence": "Actions run 53229038667 started (call st-3724-270102012323)",
+   "session": "st-3724-270102012323"
+  },
+  {
+   "n": 5176,
+   "event": "record",
+   "kind": "release",
+   "note": "sm-queue-six-b-644.zip rebuilt (sha256 ff67eeb836831b6a78d6e8915a94afcfd5c4390ec47b937aa39f83a237e567e6), head 45848c0f, main merged; map_check Go; preflight's only refusal left: the three files' claims are held by session_01CXLi5jxjSAwxtmy4CVDxmN for this same release until 02:41 UTC (its check-in from here was refused). Gates needed again: planning, design, build, CTO tier4, Guard tier4",
+   "role": "Builder (sm-queue-six-tickets Release B,",
+   "session": "session_01CXLi5goGaap9HrSohdJBza",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3186"
+   ],
+   "evidence": "sm-queue-six-b-644.zip rebuilt (sha256 ff67eeb836831b6a78d6e8915a94afcfd5c4390ec47b937aa39f83a237e567e6), head 45848c0f, main merged; map_check Go; preflight's only refusal left: the three files' claims are held by session_01CXLi5jxjSAwxtmy4CVDxmN for this same release until 02:41 UTC (its check-in from here was refused). Gates needed again: planning, design, build, CTO tier4, Guard tier4",
+   "key": "sm-queue-six-tickets",
+   "context_k": 96,
+   "at": "2027-01-02T01:23:43Z"
+  },
+  {
+   "n": 5177,
+   "task": 3772,
+   "ticket": 14,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task 3772 is a repeat overrun (121 of 120 minutes in Resolving); no question is open and no task is blocked. Same answer as tasks 3332, 3569, 3692. Tier stays IV, within my authority; nothing goes to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): no Decision Brief to Jason. The Resolving overrun (121 of 120 minutes) is a late flag, shown as late and handled within Tier IV. It is not an escalation. Ticket 14 stays Tier IV. Build work goes on in Resolving: time_exceeded must not change tier, re-tier TRV-20261218-00002..00008 by their real condition, test, verify at 1280 and 390, and every tier change names who set it and why. Standing answer as on tasks 3332, 3569, 3692: repeat overrun tasks need no new ruling.",
+     "cite": "CEO, Tier IV authority; ticket Done-when; decisions/0184 section 2; R20"
+    }
+   ],
+   "session": "st-3772-270102012039"
+  },
+  {
+   "n": 5178,
+   "task": 3445,
+   "ticket": 634,
+   "event": "started",
+   "call": "st-3445-270102012559",
+   "run": "53229317544",
+   "evidence": "Actions run 53229317544 started (call st-3445-270102012559)",
+   "session": "st-3445-270102012559"
+  },
+  {
+   "n": 5179,
+   "event": "record",
+   "kind": "end",
+   "note": "Both refusal reasons fixed in one push (head 45848c0f, zip ff67eeb8\u2026). Handoff: handoffs/sm-queue-six-tickets-B-build.md, Builder 3. Not merged; waiting on the gates and the claim move.",
+   "role": "Builder (sm-queue-six-tickets Release B,",
+   "session": "session_01CXLi5goGaap9HrSohdJBza",
+   "links": [
+    "https://github.com/degraffics/traversence/pull/3186"
+   ],
+   "evidence": "Both refusal reasons fixed in one push (head 45848c0f, zip ff67eeb8\u2026). Handoff: handoffs/sm-queue-six-tickets-B-build.md, Builder 3. Not merged; waiting on the gates and the claim move.",
+   "key": "sm-queue-six-tickets",
+   "context_k": 97,
+   "at": "2027-01-02T01:25:28Z"
+  },
+  {
+   "n": 5180,
+   "task": 3724,
+   "ticket": 633,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: no open question is pending. The alert is move 4514 (task #2673) on TRV-20270101-00138, refused because its task_done arrived after that ticket was Closed. Tasks #3441 and #3442 both found the same cause, with nothing lost and no fault in the support-move path. Decision: a task_done refused on an already Closed ticket needs no re-application. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A task_done refused because its ticket is already Closed is benign: the ticket is closed and the move has nothing left to apply. No re-record and no code change. This alert can be closed.",
+     "cite": "thread: results of tasks #3441 and #3442, 2027-01-02"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Closed: move 4514 was refused only because TRV-20270101-00138 was already Closed; nothing is left to apply.",
+     "cite": "results of tasks #3441, #3442"
+    }
+   ],
+   "session": "st-3724-270102012323"
   }
  ]
 }
