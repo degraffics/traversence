@@ -1,0 +1,28 @@
+{
+ "id": "20270102T022349Z-6bdf8e",
+ "session": "session_01CXLi5jXMwwXhZBeCRY8nbh",
+ "at": "2027-01-02T02:23:49Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "build",
+  "--verdict",
+  "go",
+  "--sha",
+  "ea8aa7dab68128dba29ae26d8acf9c15d26f5ee899961e1d0db0c3d829d49ff3",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5jXMwwXhZBeCRY8nbh",
+  "--note",
+  "r3 Go. Zip sha256 matches (PR #3188 head 0a472bb). vs r2: only tools.php's act guard (a sold code's Repoint/Undo throws 'Not changed: <sale> NO_UNDO + order link', before any move, same staffLine test as the drawer) and release.json's done_when/replaces/evidence; vs r1: tools.php and release.json only. vs live mirror 4f0d303 (the built-on Sync): 11 files, removed lines are rewrites (QrIssue::fix extended, can_fix kept, ShortCodes header/canRoute reworded), no drops; unassign on a sold code already refused in takeBack (how=offer). On mirror+zip with MariaDB: offers.php 85/85 (r2 tools.php: 84/85, the direct-POST check fails), go-codes-dynamic.php 50/50, claim-word, end-dates 56, ledger 60, own-codes 97, unexpire-lock 10 all pass; word-codes.php and order-tests/test_plans_qr_maps.php (24/26) fail identically on live alone (pre-existing: used-once migration gone). map_check.py --zip Go; release_send.py preflight passed (waits only on this build record)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jXMwwXhZBeCRY8nbh"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jXMwwXhZBeCRY8nbh)"
+}
