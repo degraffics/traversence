@@ -89953,6 +89953,21 @@
     }
    ],
    "session": "st-4619-270102083315"
+  },
+  {
+   "n": 6772,
+   "task": 4622,
+   "ticket": 724,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, release_job.py and decisions/0184. Cause: job rel-st4618-270102083315 was refused by the send guard, not by a defect in its packet or release_job.py. The API balance was 1.98 USD, under the 2.00 USD floor (Thresholds api_floor_usd, decisions/0183 4.3), so the site's AI and Batch sends wait. The automatic re-send hit the same floor and failed again. release_job.py only builds the job JSON and has no balance check, so no code fix is needed. The job can be re-run once the API balance is topped up above the floor. That top-up is a money decision (R36), not for this role. Not run: no test applies, since nothing in the repo is broken. Not checked: the live balance, which this job cannot read.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the build job was refused because the API balance (1.98 USD) is under its 2.00 USD floor (api_floor_usd, 0183 4.3). The job packet and release_job.py are fine. Next: the balance is raised above the floor by whoever holds the money line, then task 4618 is re-run from TRV-20261225-00043."
+    }
+   ],
+   "session": "st-4622-270102083320"
   }
  ]
 }
