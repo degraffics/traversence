@@ -86151,6 +86151,22 @@
    "run": "53264929175",
    "evidence": "Actions run 53264929175 started (call st-4466-270102071501)",
    "session": "st-4466-270102071501"
+  },
+  {
+   "n": 6458,
+   "task": 4441,
+   "ticket": 697,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #4413 no-go twice (no console balance reading above the $2.00 floor; CFO task #4403 no-go because a top-up spends real money and the console can't be read from a session, R36). Re-running #4413 would fail the same way; the top-up needs a Tier 5 / funding decision.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4413 cannot run until the API balance is topped up above the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3) and a console reading is recorded. Both no-go runs found no reading, and CFO task #4403 could not spend money or read the console. A retry would fail again, so this needs a funding decision."
+    }
+   ],
+   "session": "st-4441-270102071051"
   }
  ]
 }
