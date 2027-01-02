@@ -85897,6 +85897,22 @@
    "evidence": "Read the request, thread, tools/batch/release_job.py and decisions/0184. Cause: not a code fault. The build job rel-st4424-270102070715 was refused by the API-balance guard (ApiBalance, decisions/0183 \u00a74.3): the balance is $1.98, at or under the floor api_floor_usd $2.00, so the site's AI and Batch sends wait. release_job.py only builds the job dict and never sends. The resend failed for the same reason, so the second failure is expected. Fix: a new console API-balance reading above $2.00 (Thresholds & gates -> API balance) lifts the stop at once. Funding is the CFO's lane (R36, 0183 \u00a74); no code change is needed. Then re-run task #4424 from TRV-20270102-00054. Not verified live: I had no read access to the live balance.",
    "actions": [],
    "session": "st-4431-270102070719"
+  },
+  {
+   "n": 6436,
+   "task": 4425,
+   "ticket": 702,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4424's No-go on the thread: the build job was not sent because the API balance is 1.98 USD, at or under the 2.00 USD floor (api_floor_usd, decisions/0183 s4.3). It failed twice, so a third run would fail the same way. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build task #4424 is blocked by the API balance (1.98 USD, under the 2.00 USD floor, decisions/0183 s4.3), so a retry cannot succeed. It needs a balance top-up by its owner."
+    }
+   ],
+   "session": "st-4425-270102070715"
   }
  ]
 }
