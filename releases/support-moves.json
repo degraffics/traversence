@@ -72894,6 +72894,21 @@
    "key": "sm-queue-six-tickets",
    "context_k": 95,
    "at": "2027-01-02T02:24:08Z"
+  },
+  {
+   "n": 5393,
+   "task": 3833,
+   "ticket": 654,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked: tools/batch/release_job.py only builds a job line (job(ticket,id,prompt,files)); its SYSTEM prompt ships whole PHP site files plus a PHP CLI test, so a tooling/CI deliverable (json_gate.py, queue-json-gate.yml, a support-task.yml edit) is the wrong shape and would answer CANNOT a fourth time (earlier runs -270101011916, -013504 and rel-st1715-270102020254). The original #1715 prompt and file list live in the site's ReleaseJob, not in this repo, so the job cannot be rebuilt here. support-task.yml and support_move.py are in the packet; checkout.py is not. json_gate.py and queue-json-gate.yml do not exist yet.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Not re-requested: a Batch job cannot build this tooling/CI deliverable (release_job.py ships site PHP only) and the original #1715 prompt is not in this repo. Next: build #1715 in a session or tooling-release path with support-task.yml, support_move.py and checkout.py supplied; do not resend the Batch job blind."
+    }
+   ],
+   "session": "st-3833-270102022015"
   }
  ]
 }
