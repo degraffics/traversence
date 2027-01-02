@@ -79290,6 +79290,34 @@
    "run": "53250970947",
    "evidence": "Actions run 53250970947 started (call st-350-270102045558)",
    "session": "st-350-270102045558"
+  },
+  {
+   "n": 5911,
+   "task": 4109,
+   "ticket": 675,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the request and thread: category Alert (a site-raised failure, 0184 \u00a71); area config/releases (Batch release job rel-st4092-270102045 answered CANNOT because tools/page-audit/donewhen.py and tools/page-audit/test_r12_sends.py were not supplied; app/lib/ReleaseWatch.php, the only file given, is unrelated). Priority 3 and tier 1 stand: a tooling-only fix with no live harm and no money or high-risk area. Done-when was empty; set it so the fix can be checked.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 intake mapping; tooling fix, no high-risk area"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A Batch release job for ticket #2406 is given the current contents of tools/page-audit/donewhen.py and tools/page-audit/test_r12_sends.py (as a tooling release), fixes chain_compare/run(over), and tools/page-audit/test_r12_sends.py passes.",
+     "cite": "request of ticket 675 (job rel-st4092-270102044947 answer)"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4109,
+     "evidence": "Category Alert, area config/releases, priority 3, tier 1 confirmed from the request and thread."
+    }
+   ],
+   "session": "st-4109-270102045150"
   }
  ]
 }
