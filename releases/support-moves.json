@@ -99531,6 +99531,16 @@
    "run": "53296891943",
    "evidence": "Actions run 53296891943 started (call st-646-270102122338)",
    "session": "st-646-270102122338"
+  },
+  {
+   "n": 7557,
+   "task": 5095,
+   "ticket": 768,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), earlier results and the two named files (tools/batch/release_job.py, decisions/0184). Cause: the build job rel-st5092-270102121938 was refused at send, not failed in its packet or in release_job.py. The refusal text is 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new...'. release_job.py only builds the job dict (system prompt, files, max_tokens) and has no balance logic, so the code is not at fault. The automatic re-send failed for the same reason, which is why it failed twice. Fix: the API credit needs a top-up, a money-line matter (R36, 0183 \u00a74.3) that only the owner of that line can do. Then task #5092 on TRV-20261225-00088 is re-run from its ticket. No code change is needed. Priority 3 and tier 1 stay provisional; task #5097 confirms them.",
+   "actions": [],
+   "session": "st-5095-270102121939"
   }
  ]
 }
