@@ -100808,6 +100808,16 @@
    "session": "st-5150-270102124356",
    "to": "CEO",
    "question": "Decision (nothing changes on the site yet): does the Founder approve a top-up of the API balance to above its $2.00 floor (api_floor_usd) so TRV-20261225-00091 task #5119's build job can be re-sent, or should that ticket record that the job isn't needed?"
+  },
+  {
+   "n": 7662,
+   "task": 5152,
+   "ticket": 771,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read the packet and the 2 named files, tools/batch/release_job.py and decisions/0184). Scope: no file, function, setting or data changes. release_job.py only builds the job (SYSTEM prompt, files, model, max_tokens) and has no balance logic. The send was refused by the money guard: the API balance was 1.98 USD, at or under api_floor_usd 2.00 USD (decisions/0183 s4.3), and the code re-send failed for the same reason. Tests: none needed, because no code changes. Proof is on the ticket when task #5150 (CFO) confirms the balance is above 2.00 USD, then task #5151 re-runs task #5119 of TRV-20261225-00091 and confirms its build job is sent. Done-when stays as set: the API balance is above its floor and #5119 has re-run its build job and sent it, or the ticket records why it is not needed. Not verified: the live balance now (packet only).",
+   "actions": [],
+   "session": "st-5152-270102124359"
   }
  ]
 }
