@@ -93839,6 +93839,16 @@
    "evidence": "Read the packet, the thread (46 lines) and decisions/0184. No data fault exists: the ticket is a trimmed split of task #2452 whose text is the ADR check's own output ('already set: 0184'). All four Diagnostic runs gave ADR check Go (already set: 0184) and duplicate check No-go (possible duplicates TRV-20261225-00002/-00007/-00012/-00031/-00044, later -00063/-00078/-00103/-00112/-00113). The Project Manager's ruling (task #4740) is Close, already set by decisions/0184. Cause: the Cognitive Load guardian's proposal repeated a line that 0184 already sets, so nothing in the data needs fixing. Recommend closing as already set (0184) or duplicate.",
    "actions": [],
    "session": "st-563-270102095209"
+  },
+  {
+   "n": 7095,
+   "task": 4805,
+   "ticket": 118,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: no decision removes or forbids the PR trigger. release-send.yml on: now has only push (main, queue-moves/support-moves.json), workflow_dispatch and schedule; the startup_failure pull_request_target trigger was removed by #2522 (37/37 runs startup_failure, no job). release-send-kick.yml (pull_request on releases/handover/**, claude/ branches only, actions:write only, no checkout/secrets/PR code) dispatches release-send on main; this satisfies the Done-when's 'PR trigger removed, reason recorded' (reason in both workflow headers). R3 ok: a replacement in place, no drop of function; no ADR conflicts found in the files named. Plan: no code change needed. Files: .github/workflows/release-send.yml, release-send-kick.yml. Test: Verifying step reads the next ten release-send.yml runs (gh run list --workflow release-send.yml -L 10) for zero startup_failure; the kick workflow's runs should also be green.",
+   "actions": [],
+   "session": "st-4805-270102095208"
   }
  ]
 }
