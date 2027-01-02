@@ -78693,6 +78693,16 @@
    "run": "53250177173",
    "evidence": "Actions run 53250177173 started (call st-338-270102044740)",
    "session": "st-338-270102044740"
+  },
+  {
+   "n": 5865,
+   "task": 4075,
+   "ticket": 672,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a site failure. Batch job rel-st4069-270102044250 was asked to build a release for #2403, but #2403's fix already shipped as commit 257788de8 (tools/page-audit/test-db-start.sh, .github/actions/site-test-setup/action.yml: test DB starts via apt, no container registry). Verified both files exist in main and the commit touches only CI/tooling paths. A release needs a whole PHP 8.0 site file under app/ or website/ plus a CLI test; #2403 has none, so the job rightly answered CANNOT. Nothing is needed from the site. Remedy: no release; close as already fixed (ADR check: already set). Do not re-request the job.",
+   "actions": [],
+   "session": "st-4075-270102044419"
   }
  ]
 }
