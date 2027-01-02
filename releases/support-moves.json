@@ -89556,6 +89556,16 @@
    "evidence": "Fix kind: nothing needed in code, data or settings. The send gate refused job rel-st4583-270102081940 because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). Tasks 4586 and 4587 confirm this, and tools/batch-tests/e2e_chain_test.php flow r3 asserts the floor. tools/batch/release_job.py only builds the job dict (job(), SYSTEM) and has no send or balance logic, so the packet, ReleaseJob and the Batch lane are not at fault. No files change and no test is added. Plan: (1) the money line (CFO under 0178 / Tier 5 hold) tops up the API balance above $2.00. Nothing below Tier 5 spends or raises it, and the floor stays as is. (2) Once the balance is above the floor, re-run task #4583 on TRV-20261225-00042 so the build job is re-sent. (3) Confirm the Batch lane accepts it, then close this ticket. Proof is the job accepted and the balance above $2.00. I ran no test because no code changes.",
    "actions": [],
    "session": "st-4602-270102082549"
+  },
+  {
+   "n": 6738,
+   "task": 4615,
+   "ticket": 701,
+   "event": "started",
+   "call": "st-4615-270102083116",
+   "run": "53272607342",
+   "evidence": "Actions run 53272607342 started (call st-4615-270102083116)",
+   "session": "st-4615-270102083116"
   }
  ]
 }
