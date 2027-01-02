@@ -96698,6 +96698,23 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO). Checked: request, thread, rulings, results 595/4832/4922, decisions/0172. No prior ruling removes or reverses anything: this ticket carries out no removal (R3 drops not involved). Only Tier I rulings exist (4832, 4922: not a duplicate, cause found; none is Jason's own). git grep for #2463 in decisions/handoffs/research finds nothing but the move log, so no ADR rules on this split. decisions/0172 (communications) is the only cited ADR and is a reference, not a closure. Plan: the ticket is a stub (request only 'Needs:' plus the ADR note; no outcome or Done-when), carried by parent #2463. No files or functions change and no tests apply; next step is to set a Done-when and close it as a split stub carried by #2463 (or merge from Related tickets if a sibling proves the same stub). Nothing goes to Jason.",
    "actions": [],
    "session": "st-4948-270102110300"
+  },
+  {
+   "n": 7324,
+   "task": 4949,
+   "ticket": 751,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Checked support-packet.json and app/lib/ApiBalance.php (handoffs/1126-flow-r3): the site cannot read the balance (Anthropic has no balance endpoint); it is only a dated console reading or top-up entered on Thresholds & gates -> API balance (ApiBalance::addReading). Last recorded state: 1.98 USD, at or under the 2.00 USD floor (Thresholds api_floor_usd, 0183 s4.3), so BatchRun::send refuses and re-running #4935 would be refused again. I have no console access and will not invent a reading (R36). No site or file change made. The ticket Done-when allows recording that the send waits for a top-up.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Balance is at or under its floor (1.98 USD vs 2.00 USD). Task #4935 of TRV-20261225-00074 cannot be re-sent until a new console reading above 2.00 USD or a top-up is entered on Thresholds & gates -> API balance. The send waits for that."
+    }
+   ],
+   "session": "st-4949-270102110403",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): can someone with console access enter a new API balance reading above 2.00 USD (or approve a top-up) at Thresholds & gates -> API balance, so task #4935 of TRV-20261225-00074 can be re-run?"
   }
  ]
 }
