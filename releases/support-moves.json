@@ -90708,6 +90708,29 @@
     }
    ],
    "session": "st-4614-270102084906"
+  },
+  {
+   "n": 6835,
+   "task": 4658,
+   "ticket": 708,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, tools/batch/release_job.py and 0184. Fix kind: a setting/data reading, not code. Job rel-st4442-270102071221 was refused by the API-balance guard rail (balance 1.98 dollars <= floor 2.00, Thresholds api_floor_usd, 0183 \u00a74.3); release_job.py only builds the job dict and needs no change (no files or tests to change). Plan: (1) CFO lane tops up the API credit and enters a new console reading of the API balance above 2.00 dollars in Thresholds & gates, API balance (lifts the stop at once; money line and Tier 5 hold apply to the top-up itself); (2) re-run task #4442 on TRV-20261225-00030 so its build job is sent and its release built and sent. Proof of done: the re-run job is accepted by the Batch lane, not refused by ApiBalance.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Enter a new API balance reading above the 2.00 dollar floor (after the top-up)",
+     "action": "setting",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #4442 on TRV-20261225-00030 once the balance is above the floor, and confirm the build job is sent",
+     "action": "rerun",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4658-270102084935"
   }
  ]
 }
