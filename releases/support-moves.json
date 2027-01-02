@@ -96085,6 +96085,16 @@
     }
    ],
    "session": "st-4916-270102104549"
+  },
+  {
+   "n": 7277,
+   "task": 4918,
+   "ticket": 749,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the named files. Cause: task #4915's build job (ticket TRV-20261225-00052) was refused by the API-balance guard, not by a code fault. Balance $1.98 is at or under api_floor_usd $2.00 (0183 \u00a74.3; ApiBalance::FLOOR in site/app/lib/ApiBalance.php; e2e_chain_test.php r3 confirms the $2 default). The floor pauses AI and Batch sends, and the re-send failed for the same reason. tools/batch/release_job.py only builds the job payload and has no balance logic, so it needs no fix. Resolving means a CFO-lane balance top-up or a new reading above the floor, then re-running #4915. 96+ related tickets were matched by words only, and the related-ticket note says they may share this cause.",
+   "actions": [],
+   "session": "st-4918-270102104552"
   }
  ]
 }
