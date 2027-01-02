@@ -74349,6 +74349,22 @@
    "evidence": "Cause confirmed in tools/session-hooks/align.py release_problem (lines ~587-605): for 'gh pr merge' and 'gh api .../pulls/N/merge' it calls branch_adds_release(where), which runs 'git diff --name-only --diff-filter=A origin/main...HEAD' in the hook's cwd. So it reads the checked-out branch, not PR N's files; a merge run from another checkout passes. Fix: parse N from the command (pr merge N, pulls/N/merge), read PR N's added files (gh api repos/{owner}/{repo}/pulls/N/files or gh pr diff N --name-only), refuse when any starts with releases/inbox/ or releases/handover/; short timeout inside the 15 s, fail open with a stderr message saying so (as handover_preflight does); fall back to the current-branch check when N is not given. Tests to add in tools/rules-tests/test_session_hooks.py beside test_merging_a_release_pr_is_refused_and_a_docs_pr_still_merges: release PR refused from a clone on an unrelated branch (PR files stubbed), docs PR passes, slow/failed lookup fails open saying so. Tier 1, config/control, Done-when unchanged; decisions/0089 unrelated (ruled on task 3633).",
    "actions": [],
    "session": "st-256-270102025617"
+  },
+  {
+   "n": 5513,
+   "task": 3871,
+   "ticket": 361,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. The clock escalation (240 of 240 min in Evaluating) is again only the wait for task #1930, the by-hand compare of place_guides town:228 and town:223. It needs a person with the Editor role and admin sign-in, which agent sessions lack. Same as the rulings on #2897, #3316 and #3680; nothing new to decide.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The clock escalation changes nothing. Task #1930 stays open for a person with the Editor role to compare place_guides town:228 and town:223 by hand, keep what is worth keeping and record kept and set-aside on the ticket. No agent session reruns it; code never merges or edits the words. Time passing while it waits is not a fault. Tier III, decided here, not sent to Jason.",
+     "cite": "decisions/0164 R2; rulings on tasks #2897, #3316, #3680"
+    }
+   ],
+   "session": "st-3871-270102025503"
   }
  ]
 }
