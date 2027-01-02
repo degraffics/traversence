@@ -78186,6 +78186,23 @@
    "evidence": "Cause read from research/ai-results/site-build-rel-st4038-270102042913/rel-st4038-270102042913.md (Batch msgbatch_01WdidGtUmq5sbrzVjoVa1oH, answered CANNOT, 1850 in / 221 out, $0.003). The job was the build for task 4038 (a different ticket's fix: donewhen.run_tests runs unittest suites with the app path as argv, and test_env drops GIT_CONFIG_* wrongly; support-moves.json n~77732). Two gaps in the job's inputs, not a fault in the site: (1) no source file was given and the live-files list was empty, yet the release format needs the whole file output byte-identical; tools/page-audit/donewhen.py was never attached; (2) that file is Python tooling, outside the app/ website/ trvgo/ files the release format covers. The test it must add, tools/support-step3-tests/unittest_runner_test.py, does not exist (git ls-files: none; it is only named in the Done-when in site-audit/results/build-requests.json). The same class as the earlier silence.php no-go (task 3859). Re-sending the identical job would repeat the CANNOT. Fix above this role: the source task for 4038's ticket must attach donewhen.py in its files and state that Python tooling is in scope (or route it as a machinery fix by session, R0), then the job is requested again. No release sent, nothing changed on the site.",
    "actions": [],
    "session": "st-4043-270102043106"
+  },
+  {
+   "n": 5822,
+   "task": 4048,
+   "ticket": 668,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (machinery fix only, R0/0184 \u00a78; no PHP site change; done_when already set to the two gaps). Read release-send.yml, release_send.py (cmd_land 1298-1316, record_refusal 1222, cmd_send 1257-1296), send.py fence_check 340-364, refusal_reasons.py:80. Findings: GAP 1 root cause: in release-send.yml the land job has needs: [pick, send] with if: needs.pick.outputs.pr != '' and no always(), so when the send job dies, times out (40 min) or is cancelled, land is SKIPPED and cmd_land's 'the send step left no verdict' record (release_send.py:1311) never runs. GAP 2: send.py fence_check refuses 'team-ticket' when the ticket is not in build-requests.json; the refusal should reach record_refusal via the refused marker, but a ticket absent from the request list may fail in looked_up/resolved/rel_of (facts lookup) or in record(); reproduce first, then make it record once. PLAN: (1) .github/workflows/release-send.yml land job: if: always() && needs.pick.result == 'success' && needs.pick.outputs.pr != '' so land runs after a failed/cancelled send; the existing continue-on-error 'sent' download already handles a missing artifact. (2) tools/page-audit/release_send.py cmd_land: keep the no-verdict branch, make its text name the send job's result via a new env/arg (SEND_RESULT from needs.send.result, passed in the workflow, reason code only, never mirror contents, public repo) and key it (refusal_key on head + 'no-verdict') so it is recorded once per head, using recorded(key) before record(). record_refusal/looked_up/rel_of: tolerate a ticket missing from build-requests.json (facts default empty, no exception) so the team-ticket refusal always reaches record(), with text from refusal_reasons.py code 'team-ticket' (already at line 80, next_step.py:244). (3) tools/pm-run/run_failure.py: no change unless the test shows a failed release-send run is not noted; if so, note() it with its cooldown so a dead job also opens a ticket. queue.py: no change expected (record goes through release_send.record); touch only if the test shows it refuses the result. TESTS: extend tools/release-tests/release-send-refusal-test.py (uses release_send_test's git fixture and CommentingGH): (a) handover with no sent/refused/send.txt and SEND_RESULT=cancelled: cmd_land records one result on the ticket naming the send job's result, and a second run records nothing more; (b) refused marker team-ticket for a ticket absent from build-requests.json: cmd_land records exactly one result, and again nothing on repeat; (c) a workflow text check (tools/workflow-tests style) that land's if: contains always() and needs.pick.result. Run: python3 tools/release-tests/release-send-refusal-test.py, python3 tools/page-audit/release_send_test.py, and tools/pm-run-tests' three tests, all must PASS. Then the fix goes to main by the machinery-fix session, PR merged per R2. Tier 1 stays (machinery, no live harm).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build the machinery fix for #2399 gaps",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-4048-270102043319"
   }
  ]
 }
