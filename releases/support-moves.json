@@ -97828,6 +97828,23 @@
    "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184 \u00a71. Category Alert is right: the site's own code raised it (build-job-st5001). Area config/releases is right: the build job and Batch lane sit in the releases component. Priority 3 (Due) and tier 1 stay as stored. The cause is not a code fault: the error says the API balance is $1.98, under its $2.00 floor (Thresholds api_floor_usd, 0183 \u00a74.3), so Batch sends wait for a top-up. release_job.py only builds the job and has no fault that matches. The resolver should confirm the balance, and re-run #5001 once it is above the floor. Nothing was changed on the site.",
    "actions": [],
    "session": "st-5006-270102113628"
+  },
+  {
+   "n": 7416,
+   "task": 5000,
+   "ticket": 752,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change, so no files or tests. Checked tools/batch/release_job.py: it only builds the job packet (job(), SYSTEM) and has no send gate. Checked decisions/0184: a build job is one task kind. Tasks #4959, #4960 and #4992 read the cause as ApiBalance's stop: the balance of 1.98 USD is at or under api_floor_usd 2.00 (0183 \u00a74.3), so the send waited and the automatic re-send failed for the same reason. The refusal is correct (R36). Change: a setting/data step only, task #4999 (CFO), which tops up the API balance and enters a new console reading above 2.00 under Thresholds & gates > API balance. Then task #4956 on TRV-20261225-00077 is re-run. Proof: the reading is recorded above the floor and the re-run build job is sent. Tier 1 stands.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A new API balance console reading above the 2.00 USD floor is recorded (Thresholds & gates, API balance), and task #4956 on TRV-20261225-00077 is re-run with its build job sent (not refused at the floor).",
+     "cite": "decisions/0183 \u00a74.3; task #4992 plan"
+    }
+   ],
+   "session": "st-5000-270102113601"
   }
  ]
 }
