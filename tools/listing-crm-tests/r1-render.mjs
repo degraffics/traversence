@@ -44,6 +44,7 @@ try {
     await p.goto(`${base}/listing/news.php?id=10`); await wide('signup');
     ok(await p.locator('input[name="ways"]:checked').count() === 0 && await p.locator('input[name="topics"]:checked').count() === 0, `nothing ticked for them (${w})`);
     ok(await p.locator('.nw-disc').count() === 4, `each way shows its words (${w})`);
+    ok(!(await p.isVisible('[data-nw-after]')), `no empty card under the form before Sign up (${w}; No-go 6129 (3))`);
     await p.fill('#nw-name', 'Rae Quinn ' + w);
     await p.check('input[name="ways"][value="email"]'); await p.fill('input[name="email"]', `rae${w}@example.com`);
     await p.check('input[name="ways"][value="call"]'); await p.fill('.nw-more[data-for="call"] input[name="phone"]', '(928) 555-0100');
@@ -54,13 +55,18 @@ try {
     await p.click('[data-nw-signup] .nw-b.go');
     await p.waitForSelector('[data-nw-after]:not([hidden])');
     ok((await p.textContent('[data-nw-after]')).includes(`rae${w}@example.com`), `Sign up: check your email (${w})`);
+    ok(!(await p.isVisible('[data-nw-signup]')), `the form is gone after Sign up (${w}; No-go 6129 (2))`);
+    const newText = (await p.textContent('[data-nw-after]')).replaceAll(`rae${w}@example.com`, '@');
+    ok(!(await p.locator('[data-nw-after] a[href*="?s="]').count()), `an email signup shows no settings link before confirming (${w})`);
     await wide('sent'); await shot('sent');
     await p.click('[data-nw-again]'); await p.waitForTimeout(500);
     ok((fs.readFileSync(mails, 'utf8').match(new RegExp(`Hi Rae Quinn ${w}`, 'g')) || []).length === 2, `Send the link again sent one more (${w})`);
     // confirm by the press, never the GET
     const ck = lastLink('confirm'), sk = lastLink('s');
-    await p.goto(`${base}/listing/news.php?confirm=${ck}`); await wide('confirm');
+    await p.goto(`${base}/listing/news.php?confirm=${ck}`); await wide('confirm'); await shot('confirm');
+    ok(!(await p.isVisible('[data-nw-confirmed]')) && !(await p.isVisible('[data-nw-cm]')), `"Confirmed:" isn't shown before the press (${w}; No-go 6129 (1))`);
     await p.click('[data-nw-yes]'); await p.waitForSelector('[data-nw-confirmed]:not([hidden])');
+    ok(await p.isVisible('[data-nw-confirmed]') && !(await p.isVisible('[data-nw-confirm]')), `Confirmed shows after the press, the question goes (${w})`);
     ok(await p.isVisible('[data-nw-cm]'), `Confirm my email: calls on too (${w})`);
     // the settings link
     await p.goto(`${base}/listing/news.php?s=${sk}`); await wide('settings'); await shot('settings');
@@ -73,6 +79,17 @@ try {
     const yes = p.locator('button:has-text("Stop everything")'); if (await yes.count() > 1) await yes.last().click();
     await p.waitForTimeout(800);
     ok(!(await p.locator('input[name="ways"]:checked').count()), `Stop everything: every way off (${w})`);
+    // No-go 6134 (3): an email already signed up gets the same page as a new one
+    await p.goto(`${base}/listing/news.php?id=10`);
+    await p.fill('#nw-name', 'Someone Else'); await p.check('input[name="ways"][value="email"]'); await p.fill('input[name="email"]', `rae${w}@example.com`);
+    await p.check('input[name="ways"][value="call"]'); await p.fill('.nw-more[data-for="call"] input[name="phone"]', '(928) 555-0111');
+    await p.check('input[name="topics"] >> nth=1');
+    { const q2 = await p.textContent('label[for="nw-q"]'); const [, b1, b2] = q2.match(/(\d+) \+ (\d+)/); await p.fill('#nw-q', String(+b1 + +b2)); }
+    await p.waitForTimeout(4200); await p.click('[data-nw-signup] .nw-b.go'); await p.waitForSelector('[data-nw-after]:not([hidden])');
+    ok((await p.textContent('[data-nw-after]')).replaceAll(`rae${w}@example.com`, '@') === newText, `a known email: the same page as a new signup (${w})`);
+    // No-go 6156 (3): a suppressed listing reads as not found
+    await p.goto(`${base}/listing/news.php?id=12`);
+    ok((await p.textContent('.nw')).includes('couldn\'t find that business') && !(await p.textContent('.nw')).includes('Hidden Theater') && !(await p.locator('[data-nw-signup]').count()), `a suppressed listing: not found (${w})`);
     // the portal
     await p.goto(`${base}/business/10/subscribers`); await wide('portal'); await shot('portal');
     ok((await p.textContent('#sb-list')).includes('Dana Reyes') && (await p.textContent('#sb-calls')).includes('(602) 555-0142') && (await p.textContent('#sb-labels')).includes('Lee Park'), `portal: list, call list, labels (${w})`);

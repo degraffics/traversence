@@ -57,3 +57,17 @@ The zip is `releases/handover/2027-01-02-661-listing-crm-r1-subscribers.zip`. It
 - `send.py --check` is refused for sessions by the hook; `release_send.py preflight --mirror <mirror>` runs the same checks and prints them.
 - A handover PR can't carry `site-audit/pages.md` or `design/`: a new public page needs its pages.md row on main first (its own PR), and the
   mockups live under `handoffs/<ticket>/`.
+
+## r2: the review's No-go fixed (Builder r2, session_01CXLi5ieHtZmzU19HGBLPTK, 2027-01-02; support moves 6122-6162)
+Same Sync (2027-01-02 03:24 UTC, mirror b86d127): no shared file went live since r1. Each fix has checks that fail on zip dcc179f3
+(r1-flow 16 of 73, r1-render 12 of 59) and pass on the new zip.
+| No-go | Fix | Checks |
+|---|---|---|
+| 6134 (1), 6156 (1): a stopped email restarts from its old confirm link | `byConfirm()` accepts only a `waiting` email (confirm and its page); `save()` (and so Stop everything) clears `confirm_hash`/`confirm_until` when email stops | r1-flow "Stop everything clears the confirm link", "the old confirm link after Stop everything", "confirm only a waiting email" |
+| 6129: `.nw-card{display:block}` overrode `[hidden]` | `.nw [hidden]{display:none!important}` | r1-render: no empty card before Sign up, the form gone after it, "Confirmed:" hidden until the press (1280, 390); shots re-taken, with the confirm page added |
+| 6134 (3), 6156 (2): known-email signups escape the limits and answer differently; the settings key reaches the browser | every try is a row in the new `biz_sub_tries` (hashes only, kept 2 days), which the 3-a-device and 6-a-network limits count; a known email answers with the same fields and values as a new one (`calls_mail` from the ways ticked); an email signup returns no settings key (it travels only in the email); Send again uses its own token (`resend_hash`), which only asks for one more email to the address (the second-signup path, within 3 a day) | r1-flow "the same answer's shape", "a 4th try with a known email from one device", "a 7th … from one network", "never hands the settings key", "Send again takes its own token"; r1-render "a known email: the same page as a new signup" |
+| 6134 (4), 6156 (3): news.php `?id=` showed any entity's name | `Subscribers::listed()`: view.php's filter (`is_suppressed = 0`, its PUBLIC_STATUSES); news.php's `?id=` and `signup()` read "couldn't find that business" otherwise | r1-flow "listed", "a suppressed listing", "a non-public listing"; r1-render "a suppressed listing: not found" |
+| 6134 (also): Save said "check your email" after a refused send | the email's line is written after the send: `limit` and `failed` say so, with the way to get a new link | r1-flow "save at the day's send limit", "save when the mail failed", "save when the link went" |
+
+Schema: `biz_subscribers.resend_hash` (unique) and the `biz_sub_tries` table, in Subscribers::DDL and the add-only migration (both safe twice),
+and `biz_sub_tries` in staging-tables.php. The tables were never live (R1 didn't ship), so no ALTER is needed.

@@ -17,7 +17,8 @@ register_shutdown_function(function () use ($pdo, $db) { try { $pdo->exec("DROP 
 // a copy of app/lib with SesMail caught
 $tmp = sys_get_temp_dir() . '/r1-' . getmypid(); @mkdir("$tmp/lib", 0777, true);
 foreach (glob("$app/lib/*.php") as $f) copy($f, "$tmp/lib/" . basename($f));
-file_put_contents("$tmp/lib/SesMail.php", '<?php final class SesMail { public static function send(PDO $p, array $m): array { $GLOBALS["mails"][] = $m; return ["status" => "sent", "id" => count($GLOBALS["mails"])]; } }');
+file_put_contents("$tmp/lib/SesMail.php", '<?php final class SesMail { public static function send(PDO $p, array $m): array { if (!empty($GLOBALS["mailfail"])) return ["status" => "failed"]; $GLOBALS["mails"][] = $m; return ["status" => "sent", "id" => count($GLOBALS["mails"])]; } }');
+file_put_contents("$tmp/lib/Mailer.php", '<?php final class Mailer { public static function send(string $to, string $s, string $t, string $n = ""): void { if (!empty($GLOBALS["mailfail"])) throw new RuntimeException("mail down"); $GLOBALS["mails"][] = ["to" => $to, "text" => $t]; } }');
 register_shutdown_function(function () use ($tmp) { foreach (glob("$tmp/lib/*") as $f) @unlink($f); @rmdir("$tmp/lib"); @rmdir($tmp); });
 
 $fail = 0; $n = 0;
@@ -25,12 +26,12 @@ function ok(bool $c, string $what): void { global $fail, $n; $n++; if (!$c) { $f
 function refused(callable $f, string $what, string $like = ''): void { try { $f(); ok(false, "$what (not refused)"); } catch (InvalidArgumentException $x) { ok($like === '' || stripos($x->getMessage(), $like) !== false, "$what: " . $x->getMessage()); } }
 
 $_SESSION = []; $_SERVER['REMOTE_ADDR'] = '203.0.113.9'; $_COOKIE['tv_gd'] = str_repeat('a', 32);
-$pdo->exec('CREATE TABLE entities (id INT PRIMARY KEY, name VARCHAR(120), category_id INT NULL)');
+$pdo->exec("CREATE TABLE entities (id INT PRIMARY KEY, name VARCHAR(120), category_id INT NULL, status VARCHAR(30) NOT NULL DEFAULT 'unclaimed', is_suppressed TINYINT(1) NOT NULL DEFAULT 0)");
 $pdo->exec('CREATE TABLE categories (id INT PRIMARY KEY, name VARCHAR(80), parent_id INT NULL)');
 $pdo->exec('CREATE TABLE listing_access (entity_id INT, user_id INT)');
 $pdo->exec('CREATE TABLE guest_devices (device_hash CHAR(64) PRIMARY KEY, blocked_at DATETIME NULL)');
 $pdo->exec("INSERT INTO categories VALUES (1, 'Movie Theaters', NULL), (2, 'Bakeries', NULL)");
-$pdo->exec("INSERT INTO entities VALUES (10, 'Hometown Theater', 1), (11, 'Pine Bakery', 2)");
+$pdo->exec("INSERT INTO entities VALUES (10, 'Hometown Theater', 1, 'verified', 0), (11, 'Pine Bakery', 2, 'unclaimed', 0), (12, 'Hidden Theater', 1, 'verified', 1), (13, 'Merged Theater', 1, 'merged', 0)");
 require "$tmp/lib/Subscribers.php";
 
 // tables: made twice without harm (R11, R34)
@@ -78,10 +79,14 @@ refused(fn () => Subscribers::signup($pdo, 10, $form(['name' => 'A B', 'ways' =>
 
 // email and calls: email waits for its link, calls with it
 $r = Subscribers::signup($pdo, 10, $form(['name' => 'Dana Reyes', 'ways' => ['email', 'call'], 'email' => 'Dana@Example.com', 'phone' => '(602) 555-0142', 'topics' => [$T['Movie Schedule'], $T['Special Events']]]));
-ok($r['sent'] === 'sent' && $r['email'] === 'dana@example.com' && $r['calls_mail'] === 'after_email' && strlen($r['key']) === 48, 'signup answer');
+ok($r['sent'] === 'sent' && $r['email'] === 'dana@example.com' && $r['calls_mail'] === 'after_email' && strlen($r['resend'] ?? '') === 48, 'signup answer');
+ok($r['key'] === '', 'an email signup never hands the settings key to the browser (No-go 6156 (2))');
 ok(count($mails) === 1 && $mails[0]['account'] === 'personal' && $mails[0]['sender'] === 'traversence' && str_contains($mails[0]['text'], 'Hometown Theater'), 'confirmation is system mail, personal account');
 $ck = $link('confirm'); $sk = $link('s');
-ok($ck !== '' && $sk === $r['key'], 'the email carries the confirm link and the settings link');
+ok($ck !== '' && $sk !== '' && $sk !== ($r['resend'] ?? ''), 'the email carries the confirm link and the settings link');
+refused(fn () => Subscribers::resend($pdo, $sk), 'Send again takes its own token, not the settings key', 'sign up again');
+$nm = count($mails); ok((function () use ($pdo, $r) { try { return Subscribers::resend($pdo, $r['resend'] ?? ''); } catch (InvalidArgumentException $x) { return ''; } })() === 'sent' && count($mails) === $nm + 1 && $link('s') !== '', 'Send again by its token emails one more link');
+$ck = $link('confirm'); $sk = $link('s');
 $row = $pdo->query("SELECT * FROM biz_subscribers WHERE email = 'dana@example.com'")->fetch(PDO::FETCH_ASSOC);
 ok($row['email_state'] === 'waiting' && $row['call_state'] === 'waiting' && $row['text_state'] === '' && $row['tz'] === 'America/Phoenix', 'states before confirming');
 ok(!str_contains(json_encode($row), $sk) && $row['key_hash'] === hash('sha256', $sk), 'keys kept only as hashes');
@@ -98,6 +103,7 @@ ok(count(Subscribers::callList($pdo, 10)) === 1 && Subscribers::mailList($pdo, 1
 $before = (int) $pdo->query('SELECT COUNT(*) FROM biz_subscribers')->fetchColumn();
 $r2 = Subscribers::signup($pdo, 10, $form(['name' => 'Someone Else', 'ways' => ['email', 'mail'], 'email' => 'dana@example.com', 'postal' => '9 Elm Ct, Sedona AZ 86336', 'topics' => [$T['Special Offers']]]));
 ok($r2['again'] === true && $r2['key'] === '' && (int) $pdo->query('SELECT COUNT(*) FROM biz_subscribers')->fetchColumn() === $before, 'a second signup for the email changes nothing');
+ok(array_keys($r2) === array_keys($r) && $r2['sent'] === 'sent' && $r2['calls_mail'] === 'after_email' && strlen($r2['resend'] ?? '') === 48, 'the same answer\'s shape as a new signup (No-go 6134 (3))');
 $sk2 = $link('s'); ok($sk2 !== '' && $sk2 !== $sk, 'it emails that address a fresh settings link');
 refused(fn () => Subscribers::byKey($pdo, $sk), 'the older settings link is replaced', 'newer');
 $sk = $sk2;
@@ -116,8 +122,9 @@ ok(Subscribers::callList($pdo, 10) === [], 'paused: off the call list');
 Subscribers::pause($pdo, $sk, false, 'America/Denver');
 
 // phone only (no email): calls on at once, staff Stop calling
+$_COOKIE['tv_gd'] = str_repeat('c', 32); $_SERVER['REMOTE_ADDR'] = '203.0.113.20';
 $p = Subscribers::signup($pdo, 10, $form(['name' => 'Sam Okafor', 'ways' => ['call', 'text'], 'phone' => '480-555-0199', 'topics' => [$T['Special Offers']]]));
-ok($p['calls_mail'] === 'now' && $p['email'] === '', 'phone only: calls now');
+ok($p['calls_mail'] === 'now' && $p['email'] === '' && strlen($p['key']) === 48 && ($p['resend'] ?? '') === '', 'phone only: calls now, the settings key (no email to send it to)');
 $sid = (int) $pdo->query("SELECT id FROM biz_subscribers WHERE name = 'Sam Okafor'")->fetchColumn();
 $sr = $pdo->query("SELECT call_state, text_state FROM biz_subscribers WHERE id = $sid")->fetch(PDO::FETCH_ASSOC);
 ok($sr['call_state'] === 'confirmed' && $sr['text_state'] === 'waiting', 'texts wait for their YES');
@@ -136,6 +143,7 @@ $cn = Subscribers::counts($pdo, 10);
 ok($cn['total'] === 3 && $cn['email_confirmed'] === 1 && $cn['waiting'] === 1 && $cn['stopped'] === 1, 'counts: ' . json_encode($cn));
 
 // the bot limits: a 4th signup from this device today is refused (the question form's 3)
+Subscribers::signup($pdo, 10, $form(['name' => 'Third One', 'ways' => ['mail'], 'postal' => '2 Main St, Flagstaff AZ 86001', 'topics' => [$T['Special Events']]]));
 refused(fn () => Subscribers::signup($pdo, 10, $form(['name' => 'Fourth One', 'ways' => ['mail'], 'postal' => '1 Main St, Flagstaff AZ 86001', 'topics' => [$T['Special Events']]])), 'a 4th signup from one device', 'this device');
 $_COOKIE['tv_gd'] = str_repeat('b', 32);
 $pdo->prepare('INSERT INTO guest_devices VALUES (?, NOW())')->execute([GuestInquiries::deviceHash()]);
@@ -145,6 +153,54 @@ refused(fn () => Subscribers::signup($pdo, 10, $form(['name' => 'Blocked One', '
 Subscribers::stopAll($pdo, $sk, 'America/Denver');
 $d = $pdo->query("SELECT email_state, call_state FROM biz_subscribers WHERE email = 'dana@example.com'")->fetch(PDO::FETCH_ASSOC);
 ok($d === ['email_state' => 'stopped', 'call_state' => 'stopped'], 'stop everything');
+
+// No-go 6134 (1): a stopped email never restarts from its old confirm link
+$_COOKIE['tv_gd'] = str_repeat('e', 32); $_SERVER['REMOTE_ADDR'] = '203.0.113.30';
+Subscribers::signup($pdo, 10, $form(['name' => 'Kim Stone', 'ways' => ['email', 'mail'], 'email' => 'kim@example.com', 'postal' => '5 Oak St, Flagstaff AZ 86001', 'topics' => [$T['Special Events']]]));
+$kc = $link('confirm'); $ks = $link('s');
+Subscribers::stopAll($pdo, $ks, 'America/Phoenix');
+$kr = $pdo->query("SELECT id, email_state, mail_state, confirm_hash, confirm_until FROM biz_subscribers WHERE email = 'kim@example.com'")->fetch(PDO::FETCH_ASSOC);
+ok($kr['email_state'] === 'stopped' && $kr['confirm_hash'] === null && $kr['confirm_until'] === null, 'Stop everything clears the confirm link');
+refused(fn () => Subscribers::confirm($pdo, $kc, ''), 'the old confirm link after Stop everything', 'used already');
+refused(fn () => Subscribers::pending($pdo, $kc), 'the old confirm page after Stop everything', 'used already');
+ok((string) $pdo->query("SELECT email_state FROM biz_subscribers WHERE id = {$kr['id']}")->fetchColumn() === 'stopped'
+   && (int) $pdo->query("SELECT COUNT(*) FROM biz_sub_consent WHERE subscriber_id = {$kr['id']} AND event = 'confirm'")->fetchColumn() === 0, 'email stays stopped, no confirm event');
+$pdo->exec("UPDATE biz_subscribers SET confirm_hash = '" . hash('sha256', $kc) . "', confirm_until = '2099-01-01' WHERE id = {$kr['id']}");   // even a link left on a stopped row
+refused(fn () => Subscribers::confirm($pdo, $kc, ''), 'confirm only a waiting email', 'used already');
+
+// No-go 6134 (5): save() says "check your email" only when the link went
+$pdo->exec("UPDATE biz_subscribers SET sends_day = UTC_DATE(), sends_n = 3 WHERE id = {$kr['id']}");
+$said = Subscribers::save($pdo, $ks, ['ways' => ['email'], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
+ok(!str_contains($said, 'check your email') && str_contains($said, 'most links for today'), 'save at the day\'s send limit: ' . $said);
+Subscribers::save($pdo, $ks, ['ways' => [], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
+$pdo->exec("UPDATE biz_subscribers SET sends_n = 0 WHERE id = {$kr['id']}");
+$GLOBALS['mailfail'] = true;
+$said = Subscribers::save($pdo, $ks, ['ways' => ['email'], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
+$GLOBALS['mailfail'] = false;
+ok(!str_contains($said, 'check your email') && str_contains($said, 'couldn\'t send'), 'save when the mail failed: ' . $said);
+Subscribers::save($pdo, $ks, ['ways' => [], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
+$said = Subscribers::save($pdo, $ks, ['ways' => ['email'], 'topics' => [$T['Special Events']], 'tz' => 'America/Phoenix']);
+ok(str_contains($said, 'check your email'), 'save when the link went: ' . $said);
+
+// No-go 6134 (3): an email already here counts toward the device limit, with the same answer
+$_COOKIE['tv_gd'] = str_repeat('f', 32); $_SERVER['REMOTE_ADDR'] = '203.0.113.40';
+for ($i = 0; $i < 3; $i++) { $a = Subscribers::signup($pdo, 10, $form(['name' => 'Probe ' . $i, 'ways' => ['email'], 'email' => 'dana@example.com', 'topics' => [$T['Special Events']]])); }
+ok($a['again'] === true && $a['key'] === '', 'three tries with a known email accepted');
+refused(fn () => Subscribers::signup($pdo, 10, $form(['name' => 'Probe 4', 'ways' => ['email'], 'email' => 'dana@example.com', 'topics' => [$T['Special Events']]])), 'a 4th try with a known email from one device', 'this device');
+// and toward the network's 6
+$_SERVER['REMOTE_ADDR'] = '203.0.113.50';
+foreach (['1', '2', '3', '4', '5', '6'] as $i => $h) { $_COOKIE['tv_gd'] = str_repeat($h, 32); Subscribers::signup($pdo, 10, $form(['name' => 'Net ' . $i, 'ways' => ['email'], 'email' => 'dana@example.com', 'topics' => [$T['Special Events']]])); }
+$_COOKIE['tv_gd'] = str_repeat('7', 32);
+refused(fn () => Subscribers::signup($pdo, 10, $form(['name' => 'Net 7', 'ways' => ['email'], 'email' => 'dana@example.com', 'topics' => [$T['Special Events']]])), 'a 7th try with a known email from one network', 'network');
+
+// No-go 6156 (3): a suppressed or non-public listing reads as not found
+$_COOKIE['tv_gd'] = str_repeat('9', 32); $_SERVER['REMOTE_ADDR'] = '203.0.113.60';
+$pdo->exec('INSERT INTO listing_access VALUES (12, 7), (13, 7)');
+$pdo->exec("INSERT INTO biz_sub_topics (entity_id, name, position, created_at) VALUES (12, 'News', 0, NOW()), (13, 'News', 0, NOW())");
+$h12 = (int) $pdo->query('SELECT id FROM biz_sub_topics WHERE entity_id = 12')->fetchColumn(); $h13 = (int) $pdo->query('SELECT id FROM biz_sub_topics WHERE entity_id = 13')->fetchColumn();
+ok(method_exists('Subscribers', 'listed') && Subscribers::listed($pdo, 10) === 'Hometown Theater' && Subscribers::listed($pdo, 12) === '' && Subscribers::listed($pdo, 13) === '', 'listed: view.php\'s filter');
+refused(fn () => Subscribers::signup($pdo, 12, $form(['name' => 'A B', 'ways' => ['mail'], 'postal' => '1 Main St, Flagstaff AZ 86001', 'topics' => [$h12]])), 'a suppressed listing', 'find');
+refused(fn () => Subscribers::signup($pdo, 13, $form(['name' => 'A B', 'ways' => ['mail'], 'postal' => '1 Main St, Flagstaff AZ 86001', 'topics' => [$h13]])), 'a non-public listing', 'find');
 
 // the consent record is never edited or deleted, and only inserted by the code
 $src = file_get_contents("$app/lib/Subscribers.php");
