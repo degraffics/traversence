@@ -93465,6 +93465,16 @@
    "evidence": "Cause located in the records, not in data: the ticket asks for something already set. CLAUDE.md R20 makes the ADR manager check every ticket once queued; decisions/0184-the-support-queue.md line 8 and \u00a7(already-set questions, line 140) set the Diagnostic's ADR check and closing 'already set' with sources; faq.md:535 has the entry 'What is the ADR check on my ticket?'. The Diagnostic's 'Go: open' just lists those sources; the duplicate check flags 00001/2/3/7/8 as likely duplicates. The PM already ruled this (Tier I, already set, nothing new to build). Nothing to fix in data; suggest closing as already set citing R20, 0184, faq.md#i-m-on-the-traversence-team-what-is-the-adr-check-on-my-tick.",
    "actions": [],
    "session": "st-550-270102094242"
+  },
+  {
+   "n": 7065,
+   "task": 4785,
+   "ticket": 113,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV, R3): this ticket asks for no removal or reshaping of anything. Per task #544 it is a fragment of task #2449's proposal cut at 200 characters ('0182 (The sy'), and 'Deleting or reshaping major data' is only a boundary label (GaugeTasks::BOUNDARIES), not a record to delete. Checked decisions/0184 (supporting file) and git grep 0182: 0182 is replaced by 0183, and 0184 governs the queue. No prior ruling is breached and no drop needs --drops. Rulings on the thread (#4685, #4746) are agent notes, not Jason's own words; nothing here claims his approval. Plan: no file changes and no tests, because there is nothing to build or remove. The ADR manager's check stays open: no decision sets this text. Tier 1 as mapped stays unless the ADR manager rules otherwise. Suggest closing as a fragment with no work, or merging it into task #2449 from Related tickets.",
+   "actions": [],
+   "session": "st-4785-270102094407"
   }
  ]
 }
