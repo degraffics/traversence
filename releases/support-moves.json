@@ -88264,6 +88264,16 @@
    "run": "53270037565",
    "evidence": "Actions run 53270037565 started (call st-4549-270102080617)",
    "session": "st-4549-270102080617"
+  },
+  {
+   "n": 6632,
+   "task": 4538,
+   "ticket": 714,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read only the packet, tasks 4512/4513/4514/4532, tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4510-270102075016 for task #4510 (ticket TRV-20270101-00235) was refused at send because the API balance was $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). That is a guard rail working as designed. Files changed: none. release_job.py's job() only builds the job dict (system prompt, files, max_tokens) and has no fault. Tests: none to add or run; none were named, and no code changes. Done-when (already set, kept): the build job for #4510 is sent and answered once the balance is above the floor, or #4510 is built by a session, and #4510 is re-run from its ticket. Route: (1) the API balance rises above $2.00 (a top-up is a money decision under R36 for the CFO/Tier 5, not done here), or a session takes the #4510 build (the task's own title says Releases.php exceeds the 150000-byte cap for a Batch job, so the session route is the likely one). (2) Re-run task #4510 from TRV-20270101-00235. (3) Verify: the job is sent and answered, or the session's release is live and synced.",
+   "actions": [],
+   "session": "st-4538-270102080122"
   }
  ]
 }
