@@ -76739,6 +76739,16 @@
    "run": "53245776900",
    "evidence": "Actions run 53245776900 started (call st-3911-270102040425)",
    "session": "st-3911-270102040425"
+  },
+  {
+   "n": 5706,
+   "task": 3959,
+   "ticket": 41,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: git grep of decisions/ for 'stale base/stale_base' hits only 0183 (operating model), which requires the stale-base refusal when a later sync changed a carried file; it sets no rule that a shallow copy or an unrelated later sync must be refused. The fix keeps that rule. No removal is planned, so no prior_ruling ADR is needed (R3). Plan: file tools/page-audit/package_gate.py, function sync_log() (asks 'git log -1 --until=<base>' whether history reaches the base) and stale_base() (refuse only when a later sync changed a zip file or reach cannot be shown); already in place per commit 9ec1804a1 / f45d96187. Tests: python3 tools/support-step3-tests/stale_base_test.py ran 11 tests, OK (both Done-when halves); tools/support-step3-tests/test_package_gate.py for regression. Tier I stands.",
+   "actions": [],
+   "session": "st-3959-270102035918"
   }
  ]
 }
