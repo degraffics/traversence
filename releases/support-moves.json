@@ -71221,6 +71221,29 @@
    "run": "53232811126",
    "evidence": "Actions run 53232811126 started (call st-3795-270102015925)",
    "session": "st-3795-270102015925"
+  },
+  {
+   "n": 5261,
+   "task": 3460,
+   "ticket": 636,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Confirmed from the packet: category Alert (raised by the site's own code for a refused support move 4517; 0184 \u00a71 maps a self-found failure to Alert). Area dashboard/support (the Support queue section; component support-queue). Tier 1: the cause (task #3458 ruling, git 11efc63e5) is the closed-ticket guard refusing task_done on already-closed TRV-20270101-00138; no money, private data, auth or content removal, no Tier 5 trigger. Priority: imported provisional 3, now shown Urgent only because the clock passed 240 min; the work is already done, so it needs no new build, only closing. Not checked: app/admin/manifests.php (not in this repo).",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "task #3458 ruling: guard working as designed; decisions/0184 \u00a71"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The cause is recorded (move 4517 refused because TRV-20270101-00138 was already closed) and no re-apply is needed; the ticket is Resolved.",
+     "cite": "task #3458 ruling; releases/support-moves.json move 4517"
+    }
+   ],
+   "session": "st-3460-270102015501"
   }
  ]
 }
