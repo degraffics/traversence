@@ -101003,6 +101003,16 @@
    "run": "53300144917",
    "evidence": "Actions run 53300144917 started (call st-5175-270102125352)",
    "session": "st-5175-270102125352"
+  },
+  {
+   "n": 7680,
+   "task": 5162,
+   "ticket": 774,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the two named files. Cause: build job rel-st5159-270102124900 was refused at send with 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. The refusal is ApiBalance's money guard (ApiBalance.php: available<=0 sets stop; Thresholds.php api_floor_usd default 2.0, 'at the floor the site's AI and Batch sends wait... A new reading above it lifts the stop at once'). tools/batch/release_job.py only builds the job dict (job(), SYSTEM) and has no balance logic, so it is not at fault; the re-send failed identically because the balance did not change. So this is not a code defect: the job resumes when the API balance reading rises above the $2.00 floor (CFO lane, 0183 \u00a74.3); no code change needed. Related: ticket TRV-20261225-00095 task #5159 should be re-run after the balance is restored. Source: thread line 'Detail' in the request; handoffs/*/build/app/lib/ApiBalance.php line 115 and Thresholds.php line 144.",
+   "actions": [],
+   "session": "st-5162-270102124903"
   }
  ]
 }
