@@ -100956,6 +100956,23 @@
    "run": "53299962798",
    "evidence": "Actions run 53299962798 started (call st-5174-270102125205)",
    "session": "st-5174-270102125205"
+  },
+  {
+   "n": 7676,
+   "task": 5157,
+   "ticket": 772,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no files change, no tests apply): cause read in tasks 5131/5132/5133/5148 and tools/batch/release_job.py: job() only builds the packet, no balance or send logic. Job rel-st5128-270102123352 was refused because the API balance is 1.98 USD, at or under the 2.00 USD floor (api_floor_usd, decisions/0183 \u00a74.3). The floor stays (R36). Scope: the funding top-up (task #5156, CFO), then re-run task #5128 on TRV-20261225-00092. Done-when set below; proof is the re-run's send being accepted.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above the 2.00 USD floor, and task #5128 on TRV-20261225-00092 is re-run and its build job is sent (accepted by the Batch lane) without the floor refusal. No code, data or setting changes; api_floor_usd stays 2.00.",
+     "cite": "decisions/0183 \u00a74.3 (api_floor_usd); R36; tasks 5131, 5132, 5148 results"
+    }
+   ],
+   "session": "st-5157-270102124648"
   }
  ]
 }
