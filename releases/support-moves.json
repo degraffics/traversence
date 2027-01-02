@@ -83246,6 +83246,16 @@
    "run": "53259269456",
    "evidence": "Actions run 53259269456 started (call st-4293-270102061858)",
    "session": "st-4293-270102061858"
+  },
+  {
+   "n": 6225,
+   "task": 398,
+   "ticket": 71,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause is the data: a missing topic.md, not a deliberate rule. Checked the live mirror ($SITE_APP/ui/faq): of 18 folders, only 140-how-the-site-works (25 files), 170-team (10) and 180-work-queue (31) lack topic.md; the other 15 have one (e.g. 150 has '## Pulse and notifications'). Code: sync-app/ui/faq-source.php:27 does 'if (!preg_match(/^## (.+)$/m, topic.md)) continue' with the comment 'a folder without its topic line is no topic', so every entry there is skipped. decisions/0057 \u00a72 sets the format as '## Topic' then '### Question' and says nothing about skipping; nothing in it makes the skip deliberate. tools/faq-tests has only faq_split_test.php, with no check for a folder with entries but no topic, or for entries failing to render. Fix per the earlier ruling: add topic.md with a '## ' line to the 3 folders, add that test.",
+   "actions": [],
+   "session": "st-398-270102061425"
   }
  ]
 }
