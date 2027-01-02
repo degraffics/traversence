@@ -97299,6 +97299,16 @@
     }
    ],
    "session": "st-4977-270102112313"
+  },
+  {
+   "n": 7371,
+   "task": 4965,
+   "ticket": 135,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): decisions/0184 read (\u00a71 notes 2026-12-25 #2445 item 3 and 6, #2456 items 1-5, Jason's ruling ~11:35 UTC: no close by time on a wait on him). The work only ADDS new FAQ files; no rule, page or file is removed or replaced, so R3 (no drops) and the 'never invent' rule are met and no Jason OK is needed. Live mirror: app/ui/faq/180-work-queue/ has 0010-0188 (last 0188-support-move-not-applied-own-ticket.md); none of the six topics has its own entry (task 615). Caution from the rulings: FAQ must state only what is live. 0184 says 'Undo of his ruling is refused to everyone until #2460' and weekly reminders are #2460's build; grep of site/app/lib finds no live Undo-of-ruling or weekly-reminder code, so those entries say 'coming' (R16). PLAN. Files (each its own file, numbers free after 0188, visitor-view wording, format as 0188: '### question' then plain answer): app/ui/faq/180-work-queue/0190-support-reminder-delivery-wait.md (one reminder after 2 days for a question waiting on Jason, by email and push; thread says accepted/held/failed; not delivered gives the CEO a task to tell him another way; weekly reminders and no close by time coming); 0192-support-who-may-withdraw-finish-merge-a-brief.md (only Jason may withdraw the undelivered-reminder task by hand; only the CEO finishes it with how, when UTC and a reference; a brief is answered only by Jason's own login; others' words approve nothing; merge keeps Undo of merge; check exact roles in decisions/0184 and Access::can() before wording); 0194-support-undo-of-a-ruling.md (Undo of Jason's ruling coming with #2460; refused to all today; newer answer replaces older for unstarted work); 0196-support-reopen.md (Closed reopens only if same problem reported again; a person reopens; Work ticket reopen reopens by itself; a close with no answer from Jason may be reopened; check live SupportQueue reopen action); 0198-support-ask-the-project-manager.md (how it is asked on the ticket thread, PM answers or escalates by tier, R20; verify live button label in admin support page before wording). Also fix any existing entry contradicting these (0050, 0080) in place only if they differ. Tests: php tools/faq-tests/faq_split_test.php \"$SITE_APP\" (one file per entry, anchors unique); check faq.php# anchors before rewording (R16); grep each claim against live lib code (SupportQueue, SupportRun, SupportSettle). Package: one release zip via python3 tools/page-audit/send.py containing only the five new files (and any in-place fix), ticket 135 named, zip check passing, then verify live and byte-check.",
+   "actions": [],
+   "session": "st-4965-270102111641"
   }
  ]
 }
