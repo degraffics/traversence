@@ -98328,6 +98328,23 @@
    "evidence": "Cause read from the ticket request and ApiBalance (api_floor_usd, decisions/0183 \u00a74.3; handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115): build job rel-st5031-270102115222 for TRV-20261225-00085 task #5031 was not sent because the API balance was $1.98, at or under the $2.00 floor, so the site's AI and Batch sends pause. Not a bug in release_job.py, the job packet or the Batch lane (release_job.py only builds the job dict; nothing in it refuses on balance). The code auto-resent once and hit the same stop. Fix is a new console API balance reading above the floor (Thresholds & gates -> API balance), which lifts the stop at once; that is the CFO's lane per the floor rule. Then re-run task #5031 from TRV-20261225-00085. Category Alert / area config/releases fit; tier 1 and priority 3 are left for task #5036.",
    "actions": [],
    "session": "st-5035-270102115225"
+  },
+  {
+   "n": 7459,
+   "task": 5036,
+   "ticket": 760,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Category Alert confirmed: the site raised it about itself (0184 \u00a71 note: Alert = system-raised notice). Area config/releases confirmed: the build job rel-st5031-270102115222 was refused at the Batch send. Cause in the request: API balance $1.98 is at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3), so the send waits for a new balance. release_job.py only builds the job and has no fault that this error names. Priority 3 (Due) and tier 1 kept as stored. Diagnosing found no reason to raise either. Topping up the API balance is a money step, so it goes to the tier that holds the money line (0180, 0183 \u00a74), not to a code fix. Not checked: the live balance.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its floor (api_floor_usd), the build job for TRV-20261225-00085 task #5031 is re-sent and accepted, and that ticket's task continues.",
+     "cite": "ticket request; 0183 \u00a74.3 (api_floor_usd)"
+    }
+   ],
+   "session": "st-5036-270102115227"
   }
  ]
 }
