@@ -68543,6 +68543,22 @@
    "run": "53219990121",
    "evidence": "Actions run 53219990121 started (call st-3745-270102000106)",
    "session": "st-3745-270102000106"
+  },
+  {
+   "n": 5052,
+   "task": 3731,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3730's No-go: the release job CANNOT build the fix because SupportRun.php (over the 150000-byte cap, the very bug) was not carried; thread says the same packet gets the same answer, so a rerun cannot succeed. Needs a session-managed machinery fix. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3730 (build job) stopped with CANNOT: SupportRun.php is over the 150000-byte cap being fixed, so the job cannot carry it; a rerun gets the same packet and answer. Needs a machinery session, not a rerun."
+    }
+   ],
+   "session": "st-3731-270101235649"
   }
  ]
 }
