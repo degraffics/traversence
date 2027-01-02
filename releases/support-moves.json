@@ -69067,6 +69067,16 @@
    "run": "53222835809",
    "evidence": "Actions run 53222835809 started (call st-3752-270102002657)",
    "session": "st-3752-270102002657"
+  },
+  {
+   "n": 5093,
+   "task": 3751,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Checked the live mirror ($SITE_APP/lib/SupportRun.php) and the whole repo: buildFitsJob() and buildPlans() do not exist. In run() every action 'build' goes straight to toBuildJob() (line ~323); toSession is reached only for SESSION_ACTIONS, so no route sends a file-less build task to toSession. A test that a build task with no files goes to toSession would fail against the code 'as written', and the task says to keep the routing unchanged. Also tools/batch/test_release_job_files.py (named in the packet) is not found. Test state: build_job_cannot 13/0 failed, build_job_retry 30/0 failed, build_job_finish passes; build-job-retry-test.php shows 2 FAILs (checks 1 and 9: thread text carries a masked 'rel-st[card ending 5651, masked]' call id; task stops with a different question line), not caused by file-less fixtures. No files changed.",
+   "actions": [],
+   "session": "st-3751-270102002118"
   }
  ]
 }
