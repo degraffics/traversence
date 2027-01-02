@@ -72714,6 +72714,22 @@
    "run": "53235045620",
    "evidence": "Actions run 53235045620 started (call st-3839-270102022013)",
    "session": "st-3839-270102022013"
+  },
+  {
+   "n": 5379,
+   "task": 3835,
+   "ticket": 653,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #3831's No-go on the thread: the Batch job rel-st3831-270102021452 answered CANNOT. TaskCall.php is 310,232 bytes (about 77k tokens), which is over a Batch answer's size and isn't given to the job. The site says the same packet gets the same answer and doesn't re-send it, so running #3831 again would fail the same way. It needs a session release split into pieces, which is outside this step's authority. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3831 (build the #2161 change to TaskCall.php and pm-task.yml) stopped with a CANNOT No-go: TaskCall.php is 310,232 bytes, too big for a Batch whole-file answer, and the same packet gets the same answer, so a re-run would fail again. It needs a session release split into pieces that each fit (R6), a machinery fix under 0184 section 8."
+    }
+   ],
+   "session": "st-3835-270102021605"
   }
  ]
 }
