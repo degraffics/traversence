@@ -68959,6 +68959,16 @@
    "evidence": "Cannot finish: buildFitsJob()/buildPlans() do not exist in this job's live mirror (grep of site/app, traverse-3way-sync, tools finds them only in releases/support-moves.json, move 5047). The #3740 edit was made to a mirror copy that was never released. SupportRun.php here still routes every build action to toBuildJob (line ~323). So no fixtures need changing, and a 'no files goes to toSession' test would fail. Ran with SITE_APP set: build_job_cannot 13/13 PASS, build_job_retry 30/30 PASS, build_place 23/23 PASS. Unrelated: build-job-retry-test.php check 2 FAIL (11-minute-old ended batch, task Running, got tries 1 not re-sent) and build_job_finish shows a missing support_tasks table in the test DB. Did not run tools/batch/test_batch_*.py. Next: re-apply #3740's routing change and release it with send.py, then rerun this task.",
    "actions": [],
    "session": "st-3751-270102001631"
+  },
+  {
+   "n": 5084,
+   "task": 3750,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Edited in the live-mirror copy (site/app/lib): GaugeTasks::supportClosed now require_once SupportQueue.php before SupportRun.php; SupportRun::onWork and wakeFollowers start with a class_exists-guarded SupportQueue load. Added tools/support-tests/test_gauge_closed_loads_queue.php. php -l clean on both files. Test: PASS (ok supportClosed loads SupportQueue before SupportRun; ok onWork; ok wakeFollowers); test_support_run_loads_queue.php still ok. The app files are not tracked in this repo, so they still need a release zip (send.py) to reach main/live; only the test is committed here.",
+   "actions": [],
+   "session": "st-3750-270102001549"
   }
  ]
 }
