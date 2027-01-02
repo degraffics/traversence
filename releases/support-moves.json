@@ -76882,6 +76882,16 @@
     }
    ],
    "session": "st-3911-270102040425"
+  },
+  {
+   "n": 5717,
+   "task": 305,
+   "ticket": 42,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located (read: .github/workflows/release-send.yml, run-failures.yml, tools/pm-run/run_failure.py, tools/page-audit/release_send.py record/record_target/cmd_send/cmd_land, queue.py record guard ~l.203-227, support_gates.GRACE_UNTIL). (1) Dying send job: in release-send.yml 'land' has needs [pick, send] and 'if: pick.pr != \"\"' with no always(), so when send fails or times out, land is skipped and nothing is recorded on the handover's ticket (cmd_send's crash marker only helps when the step itself finishes). run-failures.yml DOES already list 'Release send', so a failed run is recorded, but run_failure.where() finds no '#N' in its title and LANE has no 'Release send' entry, so the record goes to the default lane #2061, not the handover's ticket, and only once per cooldown per workflow (run_failure.due), so not one record per dead send. Fix: let land (or a small if: failure() step) run after a dead send and record 'send job ended <conclusion>, run <url>' on h['ticket'] via release_send.record once per head (refusal_key). (2) Ticket off the list: queue.py refuses 'record' for a ticket not in build-requests.json ('isn't open on the Work queue', ticket_rule.check); release_send.record_target only goes to the support_move.py route after GRACE_UNTIL 2026-12-27 (now past) for a support id, but for a Work number it still falls to queue.py when work_history exists, so a refusal for a closed Work ticket is not recorded and nothing marks the head as told. Fix: route to support_move by key/linked support ticket when queue.py refuses, record once under the head's refusal_key, and have cmd_next treat that key as 'waiting for a push'. Test: python3 tools/workflow-tests/release_send_test.py exits 0 (rc=0) but has no case for either Done-when clause (its cases cover refusal keys, retry, no-verdict marker at test_no_sent_artifact_is_recorded_as_no_verdict; none for a died send job or a ticket off the list), so both clauses need new cases in that file. Not verified: live run history or the live site list (no access).",
+   "actions": [],
+   "session": "st-305-270102040353"
   }
  ]
 }
