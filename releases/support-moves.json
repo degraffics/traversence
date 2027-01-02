@@ -81604,6 +81604,16 @@
    "evidence": "Cause read from the request and app/data/support-paused.json: batch job rel-st4218-270102053857 for ticket #2532 answered CANNOT because (1) the request is already delivered and live (release #864, byte-checked, Verify Go at run 51842478821); (2) the allow list in support-paused.json still lists 178 (#2532) and the pause is off (Jason's ruling, move 1398, 2026-12-31), so nothing needs changing; (3) the job's request text was cut off at 'SupportRun::ad' and SupportRun's source wasn't supplied. So the alert is a no-op refusal, not a live harm: no build is needed and no release should be re-requested. Tier 1/priority 3 left for task 4232 to confirm.",
    "actions": [],
    "session": "st-4230-270102054009"
+  },
+  {
+   "n": 6092,
+   "task": 4231,
+   "ticket": 687,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert and app/data/support-paused.json. Cause: Batch job rel-st4218-270102053857 answered CANNOT for ticket #2532, for two reasons. (1) The work it was asked to build is already delivered and live (release #864, byte-checked, Verify Go at run 51842478821 as the job reports; I did not re-read the release record). (2) Its request text was cut off at 'SupportRun::ad' and SupportRun's source was not supplied. The support-paused.json file now has off:true (Jason, 2026-12-31, move 1398), so the allow list the job compared against is no longer the ruling, and a change to it would contradict the current ruling. The alert is a stale, self-answered CANNOT and needs no build. No defect in site code is shown. Note for the Project Manager: the job's truncated-request input is an intake gap, and the ticket can be closed as already delivered.",
+   "actions": [],
+   "session": "st-4231-270102054010"
   }
  ]
 }
