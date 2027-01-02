@@ -88765,6 +88765,21 @@
    "evidence": "Cause: not a defect in tools/batch/release_job.py or its packet. The job rel-st4569-270102081246 was refused at send by ApiBalance's stop: the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3), so the site's AI and Batch sends wait. The code re-sent once and the same stop applied. release_job.py only builds the job dict (SYSTEM prompt, files) and has no balance check. Read: the ticket request and thread, the packet's release_job.py, and the api_floor_usd and ApiBalance definitions (ApiBalance.php stop text matches the error word for word). Resolves when a new console balance reading above the floor is entered (Thresholds & gates \u2192 API balance), which lifts the stop at once. It is a money matter in the CFO's lane, not a code fix; then task #4569 is re-run from TRV-20261225-00040. Priority 3, tier 1 stand as stored; the category and area confirmation is task #4574.",
    "actions": [],
    "session": "st-4573-270102081248"
+  },
+  {
+   "n": 6675,
+   "task": 4572,
+   "ticket": 721,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request and decisions/0183 s4.3 (Thresholds api_floor_usd, 2 dollars default; ApiBalance): job rel-st4569-270102081246 was refused by the API-balance guard (balance 1.98 dollars, at or under the 2.00 floor), so AI and Batch sends wait; it failed twice because the balance did not change between the resend and the first send. tools/batch/release_job.py (read) has no fault: it only builds the job; the refusal comes before send. No code fix applies. It clears when a new console balance reading above the floor is entered (ApiBalance lifts the stop at once; the CFO lane owns it); then task #4569 on TRV-20261225-00040 is re-run. R36 forbids spending below the floor, so no override.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the API balance (1.98 dollars) is under the 2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3), so the job was refused, twice. Nothing in release_job.py or the Batch lane is broken. Next: the CFO lane enters a new console balance reading above the floor (the stop lifts at once), then re-run task #4569 on TRV-20261225-00040."
+    }
+   ],
+   "session": "st-4572-270102081247"
   }
  ]
 }
