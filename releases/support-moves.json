@@ -80748,6 +80748,16 @@
    "run": "53254225417",
    "evidence": "Actions run 53254225417 started (call st-4181-270102052809)",
    "session": "st-4181-270102052809"
+  },
+  {
+   "n": 6024,
+   "task": 368,
+   "ticket": 61,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, decisions/0184 and faq.md. Cause: the ticket's subject is a truncated question (cut at 'Does the release check test a tic'). The ADR check's cited sources do not all exist: faq.md has '### I'm on the Traversence team. What is the ADR check on my ticket?' (line 535), but grep finds NO faq.md entry for 'Does the release check test a ticket's Done when before a release goes live?' nor for 'What does a ticket's check read before it says whether a live release did its job?'. The anchors quoted in diagnostic runs 1-4 are therefore generated from the question text, not from real entries, so the ADR check returns 'open' each time. Duplicate check lists other TRV-20261225 split tickets from task #2405 (same parent), matching the PM's ruling. 0184 only mentions Done-when as a field/owner (lines 241, 293), not the release-check-tests-Done-when question. So the gap is real: no FAQ entry answers that question (R16 candidate); no data error to correct.",
+   "actions": [],
+   "session": "st-368-270102052439"
   }
  ]
 }
