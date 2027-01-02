@@ -94360,6 +94360,21 @@
    "evidence": "Prior Ruling Check: the fix removes nothing, so --drops and Jason's OK are not needed (R3). The list's status cell and the page test are extended in place. Already set: R17 (no sideways scroll on any page, check at 390), decisions/0080 \u00a72 (no sideways scroll; one scroll bar) and #2590 (release support-list-wrap-2590, handoffs/2590-build.md). #2590 fixed the same kind of overflow in this list: Date and Due wrap their second line, and the table fits beside the admin rail at 1280. Tests already there: tools/support-step5-tests/list_status.php and list_status.mjs (browser half, rail at 240px) and support-list-wrap-test.php (PHP half, since release-send's runner has no Chromium). Plan: (1) in tv_support_status_list's style in app/admin/support-console.php, let .sq-t td.c-st wrap (white-space:normal, a min-width) the way #2590 did for c-d/c-du, and keep the Pending \u00b7 Requester reply (Jason) text in full. (2) Extend list_status.php so it seeds the longest status (#2445's Pending \u00b7 Requester reply) and checks that c-st has no nowrap, which also works without Chromium. (3) Extend list_status.mjs so that at 1280 (beside the 240px rail) and 390, with sq_st=all, document scrollWidth <= innerWidth. (4) Wire the PHP half into support-list-wrap-test.php. (5) Add an FAQ line only if the visitor view changes (R16; it does not). Tier I, no Jason. Note: the checked-in mirror's CSS shows no explicit nowrap on c-st, so the builder must first measure which rule or content (for example tv_support_wheel) keeps the cell on one line. The plan names its files and tests.",
    "actions": [],
    "session": "st-4837-270102100614"
+  },
+  {
+   "n": 7137,
+   "task": 573,
+   "ticket": 122,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in website/faq.php faq_load(): each item's search text is built from mb_strtolower(strip_tags($html)), where $html was already escaped by faq_inline() (tv_e), so it holds entities like &#039; &amp; &quot;. The page then writes data-text=\"<?= tv_e($it['text']) ?>\", escaping a second time (&amp;#039;). The JS reads the attribute via dataset, so it gets the literal text '&#039;' and a search typed with an apostrophe never matches. Reproduced by including faq.php on the test mirror: 3011 '&amp;#039;' and 1413 '&amp;amp;|&amp;quot;|&amp;lt;' occurrences in the output. Only the answer part is affected; the question part ($text) is raw. Fix: build the search text from decoded text (html_entity_decode(strip_tags($html), ENT_QUOTES) and the raw question) so tv_e encodes once; add a page test that checks no '&amp;#039;' in data-text and that an apostrophe entry matches. No ADR sets this (see ruling). Data files are not at fault.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: faq.php builds data-text from already-escaped answer HTML, then tv_e escapes it again. Fix in place: html_entity_decode the stripped text before storing it, plus a page test."
+    }
+   ],
+   "session": "st-573-270102100711"
   }
  ]
 }
