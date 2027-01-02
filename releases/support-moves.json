@@ -83630,6 +83630,21 @@
    "evidence": "Cause: Batch job rel-st4308-270102062012 (ticket #2428) answered CANNOT because the fix adds topic.md for app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue, each needing a '## Topic' title line matching its entries, and the job was given only code, not those folders. Checked: the packet names 0 files (140-how-the-site-works/topic.md not found, as expected for a new file). The live mirror (traverse-3way-sync/sync-app/ui/faq/) has all three folders with their entries (140: 0010-1010 entries on how the site works, ticket/fix/check behaviour; 170: team/ticket-question/diagnosis entries; 180: support-queue entries) and sibling topic.md files in 010-160 to follow (e.g. 160-guides/topic.md is '## Guides', 150 is '## Pulse and notifications'). Fix: re-request the job with those three folders' entry filenames/titles listed in its task files so it can write topic names (suggested: 'How the site works', 'The team', 'The work queue'), matching sibling format. No site change made.",
    "actions": [],
    "session": "st-4320-270102062208"
+  },
+  {
+   "n": 6256,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. r2 zip: r1-flow 73 and r1-render 59 pass (MariaDB 10.11); my probes: old confirm link refused after Stop everything and email stays stopped; known-email tries stop at the 3/device limit; no settings key returned for an email signup; news.php and signup() use listed(); migration matches code; php -l clean; mirror still b86d127, changes since r1 in 5 files only. Follow-up, not blocking: save()'s 'limit' words say 'use the newest one in your email', but stopping Email cleared that link; reword to 'tick Email again tomorrow'.",
+   "role": "Release & QA Engineering Lead",
+   "session": "session_01CXLi5jJ8xt5M4wdFez2CWG",
+   "links": [],
+   "evidence": "Gate build: Go. r2 zip: r1-flow 73 and r1-render 59 pass (MariaDB 10.11); my probes: old confirm link refused after Stop everything and email stays stopped; known-email tries stop at the 3/device limit; no settings key returned for an email signup; news.php and signup() use listed(); migration matches code; php -l clean; mirror still b86d127, changes since r1 in 5 files only. Follow-up, not blocking: save()'s 'limit' words say 'use the newest one in your email', but stopping Email cleared that link; reword to 'tick Email again tomorrow'.",
+   "ticket": 661,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "270f5af172a4d077a73241f80456b1b91894f8a0cbe933fe7bfbf8067ba6510d",
+   "at": "2027-01-02T06:25:22Z"
   }
  ]
 }
