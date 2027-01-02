@@ -82904,6 +82904,16 @@
    "evidence": "Plan: no file or function changes, no new tests. Scope: #2425's change (the TRIMMED-source refusal at tools/page-audit/rules_registry.py line 57, in registry_errors, plus tools/rules-tests/test_rules_registry.py) is already in main (#2392, commit 483f1b55a8). Tasks 4275, 4276 and 4283 each ran python3 tools/rules-tests/test_rules_registry.py (Ran 11 tests, OK), and 4283 ran python3 tools/page-audit/rules_registry.py (Go, 58 rules, 37 gaps). The Batch job rel-st4270-270102055501 answered CANNOT by design: ReleaseJob builds whole PHP 8.0 files for app/lib and website only, so a Python tool with a python3 test is outside that format and re-requesting it would refuse again. Done-when is met by closing as already in main (#2392). Any later change to these files goes as a session/PR build, not a Batch release. Verify should confirm the test and the check still pass, then close. Nothing on the live site is affected.",
    "actions": [],
    "session": "st-4287-270102060730"
+  },
+  {
+   "n": 6197,
+   "task": 456,
+   "ticket": 69,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Item 1: GO. php tools/support-step5-tests/queue_turn.php $SITE_APP: all 62 passed, 0 fail. Proof lines: 'A's line names its end, who is next and how it comes back'; 'B's line says it is its turn and why'; 'B Closed: C is next, and its line says so'; 'four processes at once ... one pass, one line on each ticket'; 'the turn passes only when both are done'; 'ticket by ticket, the whole queue runs in the list's order' (runs tickets through; the pick is the queue list's first non-Pending row). Order rule cited from decisions/0184 (note 2026-12-25, item 1: Critical first, then Urgent/Due/Routine, then highest tier, soonest due, oldest; next = first open, unmerged, not Pending). The turn passes by code on the clock's run, with a line on both threads. Note: app/data/support-paused.json now has off:true (Jason 2026-12-31, move 1398), so the one-at-a-time pause is superseded and the allow-list start at 00003 is moot; the code and its test still pass.",
+   "actions": [],
+   "session": "st-456-270102060650"
   }
  ]
 }
