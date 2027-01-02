@@ -92271,6 +92271,22 @@
    "session": "st-4733-270102091843",
    "to": "CEO",
    "question": "Decision (nothing changes on the site yet): may the API balance (now $1.98, floor $2.00, Thresholds api_floor_usd) be topped up by a Founder-approved amount, so task #4700 on TRV-20261225-00053 can be re-run?"
+  },
+  {
+   "n": 6966,
+   "task": 535,
+   "ticket": 110,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code, not data (no data rows involved). (1) The request text is truncated, but the Done-when set by task #4638 asks the release check message to show whether a ticket has a Done-when, refusing empty and passing non-empty. (2) Rule: decisions/0184 lines 152/157/243: Planning requires each Done-when written as a defined check; Verifying checks each item. (3) Code: tools/page-audit/donewhen.py problems() (line 246-250) returns '' (no refusal) when the ticket's Done-when is empty: 'if not (text or \"\").strip() or not draws: return \"\"'. So send.py line 276-280 never refuses a ticket with an empty Done-when; it only refuses a non-empty one with nothing checkable on staging. refusal_reasons.py:74 'done-when' says only 'release.json has no Done-when check that can run before live'. Empty Done-when is refused only at Planning/map_check.py:342 (map with no done_when[]), not in the release check message. Cause: the release check has no empty-Done-when refusal or message, so nothing shows expected value either way. The ADR 0123 hit is a false match (already ruled). Fix scope: add an empty-Done-when refusal (reason text cited to 0184) in donewhen.problems/refusal_reasons plus test; category Issue, area config/control, tier 1 confirmed as mapped (provisional fields unchanged). Note task #4715 (decide No-go on #4714) still queued and is a duplicate-check loop; the siblings are trims of #2447.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Cause: donewhen.problems() returns no refusal when the ticket Done-when is empty, so the release check never refuses or explains an empty Done-when; fix is in tools/page-audit/donewhen.py and refusal_reasons.py with a test.",
+     "cite": "tools/page-audit/donewhen.py:246-250; decisions/0184 lines 152,157,243"
+    }
+   ],
+   "session": "st-535-270102091735"
   }
  ]
 }
