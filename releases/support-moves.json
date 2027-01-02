@@ -77423,6 +77423,22 @@
     }
    ],
    "session": "st-3912-270102041048"
+  },
+  {
+   "n": 5760,
+   "task": 4008,
+   "ticket": 43,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read tools/page-audit/package_gate.py sync_log() l.88-117 and stale_base() l.119-143, tools/support-step3-tests/stale_base_test.py (11 tests, injects log=). Prior Ruling Check (task 4000): decisions/0183 l.120-124, 262-263 set PRE-STAGE's stale refusal; this tightens it, drops nothing, no --drops. Tier I stands (task 3907).\nSCOPE: tools/page-audit/package_gate.py (sync_log, stale_base only); tools/support-step3-tests/unread_base_test.py (new); faq entry on what a ticket's check reads only if its words change (R16, app/ui/faq/ file).\nCHANGES: (1) sync_log: return a third state, readable, so 'not a git checkout / git log failed / OSError' is told from 'no commits since'. rev-parse --git-dir or the listing's returncode decides; keep the (commits, complete) shape for stale_base_test's injected logs by adding a separate helper mirror_readable(mirror). (2) stale_base: before 'if not syncs: return []', refuse when the mirror is unreadable or the listing failed with nothing read: 'stale base: the mirror at <path> can't be read (not a git checkout, or git log failed); clone or fetch degraffics/traverse-3way-sync into it, then rebuild on the newest sync (R10)', why 'mirror-unreadable'. (3) Base must be real: among the listed commits there must be a Sync: subject whose minute == base; otherwise refuse 'the note's built-on sync time names no sync in the mirror (or is later than its newest): pull the mirror, take the time from its newest Sync: commit, rebuild', why 'base-not-a-sync'. The listing runs --since=base so the base's own sync (commit lands seconds after its minute) is in it; a depth-1 mirror whose only commit is the base's own sync therefore passes and still goes. (4) Non-Sync commits: any listed commit after the base's own sync whose subject isn't 'Sync:' and whose paths hit carried files counts in 'hit' (subject of the refusal says 'a later commit'); commits before/equal the base's own sync are ignored. (5) Same-minute syncs: the base's own sync is the OLDEST Sync: commit with subject minute == base (by commit time, then log order); a later commit with the same minute is a later sync and counts. The shallow/complete handling and 'base-not-provable' stay as they are.\nTESTS: new tools/support-step3-tests/unread_base_test.py (python3 -I unittest, real temp git repos plus injected logs): not-a-checkout dir refused with the clone/fetch step; git log failing refused; base later than newest sync refused; base matching no sync refused; non-Sync commit changing a carried file refused by name; non-Sync commit touching other files goes; second sync in the base's minute changing a carried file refused; depth-1 mirror with only the base's own sync goes; full copy with no later change goes. Keep stale_base_test.py at 11 OK (update its fixtures only where they omit the base's own sync commit). Run test_package_gate.py too.\nRELEASE: release.json names ticket 43 (TRV-20261224-00025), scope the three paths above, tests [stale_base_test.py, unread_base_test.py, test_package_gate.py], evidence from their PASS lines. Claims: checkout.py on package_gate.py (tools/, repo-only; not a site file, no sync). No outside service, no money, no UI, so no design gate; FAQ only if the wording changes.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4008,
+     "evidence": "Plan recorded: files package_gate.py (sync_log, stale_base) and unread_base_test.py; tests stale_base_test, unread_base_test, test_package_gate."
+    }
+   ],
+   "session": "st-4008-270102041805"
   }
  ]
 }
