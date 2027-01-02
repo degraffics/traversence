@@ -95023,6 +95023,22 @@
    "evidence": "Read the request, thread and the named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4872-270102102214 was refused by the reserve floor, not by a code fault. The API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3 'a reserve floor under the balance, $2 by default, never spent'). The resend failed for the same reason. release_job.py has no floor logic, so the refusal comes from the Batch lane's guard and is working as designed. Fix: the API balance needs a top-up above $2.00 (a money matter for the CFO/Tier 5 under 0183), then task #4872 is re-run from its ticket. No code change is indicated. I did not run tests.",
    "actions": [],
    "session": "st-4875-270102102216"
+  },
+  {
+   "n": 7191,
+   "task": 4873,
+   "ticket": 122,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4872's question and No-go: build job not sent because API balance is 1.98 USD, under the 2.00 floor (api_floor_usd, decisions/0183 s4.3). The retry already failed the same way, and machinery ticket TRV-20270102-00099 is open. Another run would fail again until the balance is topped up, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job for #4872 cannot be sent while the API balance (1.98 USD) is under its 2.00 floor (decisions/0183 s4.3). The retry failed identically. It needs a balance top-up, outside the PM lane; machinery ticket TRV-20270102-00099 is open."
+    }
+   ],
+   "session": "st-4873-270102102214"
   }
  ]
 }
