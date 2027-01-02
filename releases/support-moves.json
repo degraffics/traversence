@@ -80481,6 +80481,16 @@
    "run": "53253494652",
    "evidence": "Actions run 53253494652 started (call st-4146-270102052052)",
    "session": "st-4146-270102052052"
+  },
+  {
+   "n": 6006,
+   "task": 4153,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Read support-packet.json (ticket 677: request, thread of 34 lines, rulings empty, results of tasks 4126-4129 and 4154) and the files it names. Not done: the 15 waiting tickets' tier, status, pending_kind and threads are live support_tickets rows. They are not in the packet or its named files, and this job's test DB (lv_main) has no support tables. The request names only 5 of the 15 by title and gives no ticket numbers. Re-tiering or answering any of them would be a guess, so nothing was changed and no tier 5 or Pending-founder split is listed. What is established (tasks 4127/4128, SupportQueue.php standingFull/answerHolder/roleShort): a ticket reads as Jason's only when it is Pending with pending_kind founder, or Escalated at tier >= 5 with no open answer task. Per R20, none of the five named is a Founder ruling, so each belongs to its tier 3-4 owner. The cause is data: machinery reached tier 5 or Pending/founder with no ADR-checked Decision Brief. The guard is task 4154 (CTO). The per-ticket read needs a live read of SupportQueue::waitingLines, by a session or runner with live-row access, or a packet that lists the 15 rows.",
+   "actions": [],
+   "session": "st-4153-270102051559"
   }
  ]
 }
