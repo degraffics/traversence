@@ -79121,6 +79121,31 @@
    "run": "53250776292",
    "evidence": "Actions run 53250776292 started (call st-4119-270102045353)",
    "session": "st-4119-270102045353"
+  },
+  {
+   "n": 5900,
+   "task": 4050,
+   "ticket": 53,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the ADR check (Go) cited 0089 and 0125, which are already-set decisions and unrelated to each other; the ticket is only a split-off piece of task #2398 (Cognitive Load guardian's note that the ADR check lists two sources without saying which one sets the item). The duplicate check named TRV-20261225-00002/3/7/8/9 as siblings from the same split. Task #343 is withdrawn and #345 done. Nothing here is new to build: both sources exist (decisions/0089-no-session-files-for-machines.md, decisions/0125-settings-changed-from-the-admin.md) and the list of two is the ADR check's normal output. Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Already set: the ADR check cites decisions/0089 and 0125; no new decision is needed. The ticket is a split-off duplicate of its siblings (TRV-20261225-00002, 00003, 00007, 00008, 00009) from task #2398; nothing is built from it. Remaining task #344 (locate the cause) is not needed.",
+     "cite": "decisions/0089-no-session-files-for-machines.md; decisions/0125-settings-changed-from-the-admin.md"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 344,
+     "reason": "Already set (0089, 0125) and a split-off duplicate of the sibling tickets; no cause to locate."
+    },
+    {
+     "type": "reply",
+     "body": "Project Manager (Tier I): already set per the ADR check (0089, 0125); this split-off duplicates its sibling tickets from task #2398. Closing without a build."
+    }
+   ],
+   "session": "st-4050-270102044841"
   }
  ]
 }
