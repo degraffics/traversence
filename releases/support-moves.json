@@ -91655,6 +91655,22 @@
    "run": "53276643259",
    "evidence": "Actions run 53276643259 started (call st-4629-270102091056)",
    "session": "st-4629-270102091056"
+  },
+  {
+   "n": 6915,
+   "task": 4701,
+   "ticket": 105,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4700 was No-go twice: API balance 1.98 USD is at or under the 2.00 USD floor (api_floor_usd, decisions/0183 s4.3). A third run fails the same way; machinery ticket TRV-20270102-00083 is already open. Rulings say the request is already set (decisions/0184).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 4700 cannot run: the API balance is under its 2.00 USD floor (decisions/0183 s4.3). A rerun fails again, so it needs a balance top-up. Machinery ticket TRV-20270102-00083 is open."
+    }
+   ],
+   "session": "st-4701-270102090644"
   }
  ]
 }
