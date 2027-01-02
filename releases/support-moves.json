@@ -68685,6 +68685,26 @@
    "run": "53220737648",
    "evidence": "Actions run 53220737648 started (call st-3421-270102000746)",
    "session": "st-3421-270102000746"
+  },
+  {
+   "n": 5063,
+   "task": 3718,
+   "ticket": 627,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. No open question is on the thread; the escalation came only from the time allowed passing (242 of 240 min). Task #3416 found the cause: move 4498 (task #2632) was refused because TRV-20270101-00133 was already closed when its result arrived. The work itself was committed (task 2632 started/done). Re-applying would be refused again, so nothing needs redoing. Decided at Tier I: a late result on a closed ticket is a harmless race, and no code change is needed. Tasks #3417 and #3418 continue (category, area, priority and tier confirmation).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A support move refused because its ticket was already closed is a harmless late-result race: the work is in git, nothing is re-applied, no code fault. Tier I, decided by the Project Manager.",
+     "cite": "task #3416 result; support-packet thread"
+    },
+    {
+     "type": "reply",
+     "body": "Decided (Tier I): the refusal of move 4498 was a late result on an already-closed ticket. The work was recorded in git and nothing needs re-applying. The remaining tasks confirm category, area, priority and tier, then it can resolve."
+    }
+   ],
+   "session": "st-3718-270102000410"
   }
  ]
 }
