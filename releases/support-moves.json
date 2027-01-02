@@ -88200,6 +88200,23 @@
    "session": "st-4535-270102080057",
    "to": "CEO",
    "question": "Decision (nothing changes on the site yet): the API balance reads $1.98, under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3), so the build job for task #4504 can't be sent. May Traversence add API credit (a top-up) or record a new console balance reading so #4504 can be re-run? This is a Founder (Tier 5) money ruling."
+  },
+  {
+   "n": 6627,
+   "task": 482,
+   "ticket": 93,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in tools/pm-task/land.py land_branch: line 506 (open PR) reads the PR head via gh.pr(n), then line 552 merges with gh.merge(n, cur.get('head',{}).get('sha','') or tip). Just after its own push (line 536 push of tip, or the force push at 535) GitHub's API can still return the pre-push head, so the merge asks for a stale sha (refused as head branch was modified) or mergeable is read against the old head. land() already handles this (settled() at l.336-349, merge retry l.423-431, #2448) but land_branch does not. Fix: after pushing, wait with settled(gh, n, b, tip, cwd, remote, until) against git's tip (pushed_tip), merge with sha=tip (the sha this run pushed), retry 'head branch was modified' while pushed_tip()==tip, then in_main check. Existing tests: tools/pm-task/test_land.py (land_branch cases at l.440-547); add a lag-replay case there. Ruling on thread already: proceed (Tier I).",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: make land_branch settle on git tip after its push (settled(), merge at tip, retry head-modified) and add a test in tools/pm-task/test_land.py replaying the API lag",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-482-270102080033"
   }
  ]
 }
