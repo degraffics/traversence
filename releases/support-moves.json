@@ -92517,6 +92517,21 @@
    "run": "53278523115",
    "evidence": "Actions run 53278523115 started (call st-4747-270102092850)",
    "session": "st-4747-270102092850"
+  },
+  {
+   "n": 6985,
+   "task": 541,
+   "ticket": 112,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, thread (44 lines), decisions/0083 and 0133 heads. Cause in the data: the ticket's request is a truncated copy of an ADR-check sentence (task #2448's text, trimmed by the Cognitive Load Guardian), not a new request; 'Tier 4 ... money' and '0083 ... merge several at once; rebuild an organization' are quotes of the check's own output. The check flags 'the site can't tell which sets it' because 0083 says it is superseded by 0133, but 0133 itself is closed (2026-11-14) and superseded by 0164 (0164 \u00a73.1 amends 0083), so the chain is 0083 -> 0133 -> 0164; the flag goes stale on that unresolved hop. The duplicate No-go lists similar tickets only by subject prefix; PM ruled not a duplicate. Fields: category Issue, area config/control as mapped; tier 1 stays provisional; no code change needed. Sources: decisions/0083-nexus-website-identity-merge-several-rebuild.md lines 3-5; decisions/0133-the-intelligence-and-publishing-engine.md lines 5-9.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause located: the ADR check stalls because 0083 points to 0133, which is closed and superseded by 0164 (0164 3.1 amends 0083). 0164 governs. The ADR manager should cite 0164 at Planning."
+    }
+   ],
+   "session": "st-541-270102092438"
   }
  ]
 }
