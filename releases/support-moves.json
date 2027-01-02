@@ -71798,6 +71798,32 @@
     }
    ],
    "session": "st-3608-270102020228"
+  },
+  {
+   "n": 5306,
+   "task": 3613,
+   "ticket": 24,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question; ticket is Tier I, escalated only for lack of a Done-when. Checked tools/page-audit/pw-install.sh: npm install has timeout 150, but install-deps (apt, no timeout) and the Chromium download (no timeout) can hang; live-read.yml timeout is now 40 min. Suggestion (step timeouts so a slow runner fails with its reason) is within R5: it unblocks the live read gate, no new tooling. apt must not be killed mid-dpkg (script header), so timeout on install-deps must be generous and not SIGKILL.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "pw-install.sh bounds install-deps (apt, SIGTERM only, never killed mid-dpkg) and each Chromium download try with a timeout, and the install step in live-read.yml has its own timeout-minutes; a slow runner fails with a named reason (::error:: line) well before the job limit; test: bash -n passes and a simulated slow step exits with the error message.",
+     "cite": "ticket request suggestion; pw-install.sh header (apt never killed)"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I decision: approved as suggested in the request; build the step timeouts in pw-install.sh and live-read.yml, apt never SIGKILLed.",
+     "cite": "ticket request; CLAUDE.md R20 (Tier I decided by the Project Manager)"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered: Done-when set, approved within Tier I; work goes on."
+    }
+   ],
+   "session": "st-3613-270102020256"
   }
  ]
 }
