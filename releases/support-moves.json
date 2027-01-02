@@ -97563,6 +97563,23 @@
    "run": "53291685751",
    "evidence": "Actions run 53291685751 started (call st-4994-270102113503)",
    "session": "st-4994-270102113503"
+  },
+  {
+   "n": 7394,
+   "task": 4992,
+   "ticket": 752,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix. Files checked: tools/batch/release_job.py (only builds the job packet; no send gate in it) and decisions/0184 (build jobs are one task kind). The job rel-st4956-270102111337 was refused by ApiBalance's stop: balance 1.98 USD is at or under api_floor_usd 2.00 USD (decisions/0183 \u00a74.3, a reserve that is never spent). The refusal is correct, and the automatic re-send failed for the same reason. No file or function changes (R36: no spend without income; the floor is a guard rail). Fix is a setting/data step in the CFO lane: once the API balance is topped up above 2.00 USD, enter a new console reading under Thresholds & gates > API balance, which lifts the stop at once. Then re-run task #4956 on TRV-20261225-00077. Proof: a new reading above the floor and the re-run build job being sent. No new test is needed, as no code changes.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Enter a new API balance console reading above the 2.00 USD floor, then re-run task #4956 on TRV-20261225-00077",
+     "action": "setting",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4992-270102112952"
   }
  ]
 }
