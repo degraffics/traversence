@@ -72464,6 +72464,22 @@
    "run": "53234606726",
    "evidence": "Actions run 53234606726 started (call st-3835-270102021605)",
    "session": "st-3835-270102021605"
+  },
+  {
+   "n": 5359,
+   "task": 3826,
+   "ticket": 650,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3820 No-go: the builder can only change site PHP, but the job needs pm-run.yml, triage.py (repo tooling) as excerpted files; the system states the same packet gets the same answer, so a re-run would fail again. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3820 cannot build: the re-request needs repo tooling files (pm-run.yml, triage.py) outside the builder scope; a re-run with the same packet gets the same No-go."
+    }
+   ],
+   "session": "st-3826-270102021106"
   }
  ]
 }
