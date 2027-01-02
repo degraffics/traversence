@@ -98278,6 +98278,16 @@
    "evidence": "Prior Ruling Check passed (Tier I; not a high-risk territory). git grep of decisions/ and the builder playbook finds no decision that sets a 1,500-character cut on rulings or permits cutting a person's words; decisions/0164 R4 and CLAUDE.md R3/R12 require that a person's words are never overwritten, so the fix carries out a set rule and needs no Suggest-a-change. Live code checked ($SITE_APP/lib/SupportRun.php): case 'ruling' line 3342 cuts with mb_substr($txt,0,1500), silently; said() line 3274 cuts the whole thread line at 2000 (head+text+cite up to 300+because+end can pass 2000, clipping a ruling that was under 1,500); founderRuling line 3143 already refuses >1,500 with a reason shown (the model to copy). PLAN. File app/lib/SupportRun.php (in the sync-app mirror). (1) In case 'ruling', right after the 'say the ruling' check, if mb_strlen($txt) > 1500 throw RuntimeException('The ruling is over 1,500 characters, so it was not recorded. Your words are unchanged: shorten them or split them into two rulings.') (same limit and wording style as line 3143, so the refusal shows on the thread as the applier's Refused line); drop the mb_substr($txt,0,1500) at 3342 since the text is now whole or refused. (2) In said(), for $type === 'ruling' raise the line cap from 2000 to 3000 so 1,500 of words plus head, cite (300), because and end are never clipped. (3) Add PHP_CONST RULING_MAX = 1500 and use it in both founderRuling and case 'ruling' so the limit is one stated number. Tests: new tools/support-tests/ruling-length-test.php (run php tools/support-tests/ruling-length-test.php \"$SITE_APP\"): a 4,000-character ruling through the applier is refused with the reason and nothing is recorded; a 1,500-character ruling with a 300-character cite and a by/at head is recorded whole (thread body contains the last character of the text and the cite); a 1,501-character one is refused; a short ruling is unchanged; founderRuling still refuses >1,500. Out of scope: line 1769 and 361 cuts of agent evidence and next_step (not rulings). No FAQ change (staff-facing behaviour already stated at line 3143). Next tasks: Design not needed (no visible page); Build the above, then Package and Release via send.py naming ticket 138.",
    "actions": [],
    "session": "st-5022-270102114832"
+  },
+  {
+   "n": 7454,
+   "task": 4964,
+   "ticket": 141,
+   "event": "started",
+   "call": "st-4964-270102115456",
+   "run": "53293762107",
+   "evidence": "Actions run 53293762107 started (call st-4964-270102115456)",
+   "session": "st-4964-270102115456"
   }
  ]
 }
