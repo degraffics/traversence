@@ -82080,6 +82080,23 @@
    "run": "53256665642",
    "evidence": "Actions run 53256665642 started (call st-4267-270102055307)",
    "session": "st-4267-270102055307"
+  },
+  {
+   "n": 6132,
+   "task": 4255,
+   "ticket": 684,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (code fix by re-requesting ticket #2530's release job in three parts; no data fix or setting). Checked: task 4237's plan, tools/batch/release_job.py (--ticket --id --prompt --files; default --max-tokens 16000), tools/releases-tests/test_release_job_cannot.php (CANNOT handling), the packet's SupportQueue.php (287 KB, too big to hand over whole) and handoffs/2530-release/ (earlier build). Release A, files: releases/support-intake-map.json and app/data/support-intake-map.json (byte-equal), app/lib/SupportIntake.php (conform/decide: the 'staff' source, its rules, provisional values). Release B, files: excerpts of app/lib/SupportQueue.php with line ranges (open() and its one-time-key dedupe and restricted-from-first-save handling only), plus app/lib/upload-targets.php only if staff needs a target; requested after A is live so it starts from A's newest copy (R10). Release C, files: the ticket-page console, support-console.php and website/api/support.php, showing the staff source. Each requested with tools/batch/release_job.py --ticket 684 and exactly its files. Tests: tools/support-tests (intake-map validator and the map byte-equality test), tools/releases-tests/test_release_job_cannot.php (no CANNOT), and a new test that a staff-source ticket opens restricted on first save and a repeated one-time key returns the same ticket. Proof of done: each job's answer has no CANNOT line and its release passes the zip check. I ran no tests here; this is the plan.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2530 is requested again as three releases (A: intake map and SupportIntake.php; B: the SupportQueue.php excerpt for one-time-key dedupe and restricted-from-first-save, plus upload-targets.php if needed; C: the consoles), each with the files it names, and none answers CANNOT; the staff-source tests pass.",
+     "cite": "task 4237 plan; tools/batch/release_job.py; decisions/0184"
+    }
+   ],
+   "session": "st-4255-270102054900"
   }
  ]
 }
