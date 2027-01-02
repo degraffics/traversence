@@ -75856,6 +75856,22 @@
     }
    ],
    "session": "st-3930-270102033146"
+  },
+  {
+   "n": 5639,
+   "task": 3934,
+   "ticket": 37,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, PM ruling task 3881 stands; supports R38, decisions/0182 Settled 1). Read: packet, .github/workflows/gauge-requests.yml, site/app/lib/GaugeTasks.php (add() ~l.76-110, exportNow() ~l.920), AuditClock::dispatch, tools/page-audit/queue.py (move_of l.166-235), ticket.py (_load/listed/pending/check). Cause confirmed: gauge-requests.yml already takes repository_dispatch[gauge-requests]; GaugeTasks::exportNow (r10) asks it on stage moves/Done and QueueDispatch on 'newly ready', but GaugeTasks::add() (the one door for queue.py new moves and the site's Create ticket) never asks, so a new ticket waits for the hourly cron; meanwhile ticket.check refuses queue.py record on an id absent from main's build-requests.json. No integration clash: workflow has concurrency group + 5s de-dupe in exportNow.\nCHANGES: (1) site/app/lib/GaugeTasks.php add(): after the ticket row, QueueTruth/QueueReview and the Work-lane/dispatch block, and before SupportIntake::linkWork returns, call self::exportNow(,'new ticket') for every ticket type (inside the existing try/catch style, never throws); only when self::$lastInserted===$id (not for the 'already open' early returns). Done-when 1 (covers queue.py new and the site, both go through add()). (2) tools/page-audit/ticket.py: new helper export_wait(id, docs) returning, for an id that is in pending moves (queue-moves.json 'new') or newer than the list's written-at, the text 'made after the last export of build-requests.json (<commit time>); its creation already asked the export (gauge-requests.yml); git pull in ~1 min, then retry' ; check() uses it in place of the bare \"isn't open\" refusal, and best-effort triggers the export via 'gh workflow run gauge-requests.yml' when GH_TOKEN/gh is present (silent no-op otherwise). queue.py move_of l.204-215 keeps its own-call and verifier exemptions and passes the new wording through. Done-when 2. (3) Hourly cron stays only as backstop (0182 Settled 1); no workflow change needed.\nTESTS (Done-when 3): add to tools/control-board-tests a php test 'new-ticket-export.php' run as php tools/control-board-tests/new-ticket-export.php \"$SITE_APP\" (sets GaugeTasks::$exportFn as in tools/batch-tests/e2e_chain_test.php l.122; asserts GaugeTasks::add records '<id>:new ticket' once, none for a duplicate open ticket, and none when exportFn throws-free failure path); add tools/page-audit/test_new_ticket_export.py (unittest, TICKET_DOCS temp folder like test_send_ticket.py): record on an id in pending moves is refused with wording naming the export and the retry, an unknown id keeps the plain refusal, a listed id passes; re-run tools/page-audit/test_send_ticket.py, test_checkout.py and tools/batch-tests/e2e_chain_test.php (export r10) to prove no regression. Release goes through send.py with the site mirror file app/lib/GaugeTasks.php only plus tests (R10, R16 FAQ n/a: team-only wording unchanged).",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 3934,
+     "evidence": "Plan recorded: files GaugeTasks.php add(), ticket.py check/export_wait, queue.py pass-through; tests new-ticket-export.php and test_new_ticket_export.py"
+    }
+   ],
+   "session": "st-3934-270102033224"
   }
  ]
 }
