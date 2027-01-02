@@ -100098,6 +100098,21 @@
    "evidence": "Read the request and thread (packet). Cause: the build job rel-st5119-270102123212 (ticket TRV-20261225-00091, task #5119) was not sent because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The guard rail holds the site's AI and Batch sends until the balance is topped up. The code in tools/batch/release_job.py only builds the job (system prompt, files, model, max_tokens) and has no balance logic. I found no packet or code defect, so the failure is the money floor working as designed. The re-send failed for the same reason. Fix: top up the API balance above the floor (a money matter for the CFO/Tier 5 under the money line, not a code change), then re-run task #5119 from its ticket. Priority and tier are still provisional (3 / 1) and go to the confirm-category task #5124. Not verified: the live balance now; I read only the packet.",
    "actions": [],
    "session": "st-5123-270102123216"
+  },
+  {
+   "n": 7604,
+   "task": 5122,
+   "ticket": 771,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and the 2 named files. Cause: task #5119's job rel-st5119-270102123212 was refused at send: the API balance is 1.98 USD, at or under its floor of 2.00 USD (Thresholds api_floor_usd; decisions/0183 s4.3 reserve floor, never spent). The retry failed for the same reason. This is the money guard working, not a defect in the job packet, tools/batch/release_job.py or ReleaseJob. Fix is a topped-up API balance (money, Tier 5), not for a session to route around. No code change. Re-running before the balance rises would fail the same way.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch/AI send was refused by the API-balance floor (1.98 USD vs 2.00 USD, api_floor_usd, 0183 s4.3). The job and tools are fine. Next: once the API balance is above the floor, re-run task #5119 from TRV-20261225-00091; until then it fails the same way."
+    }
+   ],
+   "session": "st-5122-270102123215"
   }
  ]
 }
