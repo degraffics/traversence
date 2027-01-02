@@ -86282,6 +86282,21 @@
    "evidence": "Read the packet (request, thread, 3 earlier results) and 0184 \u00a71. Category Alert: a failure the site raised about itself (build-job-st4448, System channel), per 0184 \u00a71's Alert meaning; no other ticket is affected, so no escalation instead of a new ticket. Area config/releases: the component that raised it (build job send / ReleaseJob lane), one admin section. Priority 3 (Due) and tier 1 confirmed as stored: the request names the cause, the API balance ($1.98) at or under its floor of $2.00 (Thresholds api_floor_usd, 0183 \u00a74.3), so the send was refused by design. tools/batch/release_job.py needs no fix; the build task #4448 re-runs once the balance is restored above the floor. Any top-up is a money matter for its owner under 0183/0180, not decided here.",
    "actions": [],
    "session": "st-4452-270102071255"
+  },
+  {
+   "n": 6468,
+   "task": 4446,
+   "ticket": 708,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: build job rel-st4442-270102071221 was refused by the guard rail, not by a code fault. The API balance is 1.98 dollars, at or under the 2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3). At the floor ApiBalance stops the site's AI and Batch sends (ApiBalance.php line 115 in handoffs/1126-flow-r3/build). The code re-sent once and got the same refusal. tools/batch/release_job.py only builds the job dict and needs no fix. Resolves with a new console reading of the API balance above 2.00 (Thresholds & gates, API balance), which lifts the stop at once; then re-run task 4442 on TRV-20261225-00030. The CFO lane owns the top-up. No file or setting changed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the job was not sent because the API balance (1.98 dollars) is at or under its 2.00 floor (decisions/0183 s4.3). Fix: the CFO lane tops up or records a new balance reading above the floor, then task 4442 is re-run from TRV-20261225-00030. No code change is needed."
+    }
+   ],
+   "session": "st-4446-270102071223"
   }
  ]
 }
