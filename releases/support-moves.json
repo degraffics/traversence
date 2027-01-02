@@ -77571,6 +77571,22 @@
     }
    ],
    "session": "st-3929-270102042133"
+  },
+  {
+   "n": 5773,
+   "task": 4014,
+   "ticket": 664,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #4005's Batch build job answered CANNOT: the change is to Python tools (release_send.py, release_send_test.py) whose source sendBuildJob does not attach, and a handover release may not touch tools/page-audit. Re-running sends the same packet and gets the same answer (thread, 04:21:06). It needs a machinery-fix session, not the Batch job, so I escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4005 cannot be built by the Batch release job: it does not attach tools/ files, and re-running gives the same CANNOT. It needs a machinery-fix session."
+    }
+   ],
+   "session": "st-4014-270102042106"
   }
  ]
 }
