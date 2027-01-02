@@ -81320,6 +81320,29 @@
    "run": "53255462134",
    "evidence": "Actions run 53255462134 started (call st-4176-270102054043)",
    "session": "st-4176-270102054043"
+  },
+  {
+   "n": 6070,
+   "task": 4202,
+   "ticket": 683,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: system-raised Alert for config/releases (release job rel-st2791-270102053258 answered CANNOT; plans say release 4 already live, #872). Category Alert and area config/releases match intake's rule (0184 \u00a71). Tier 1 and priority 3 confirmed: the ticket is a missing-input notice for a build job, with no live harm, and touches no money or high-risk area. Done-when was empty, so one is set.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: system-found Alert, no live harm, no high-risk area"
+    },
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The release job for ticket #2528 is either supplied the files it names and re-requested, or closed as already live (release #872) with the evidence recorded.",
+     "cite": "ticket request and plans record of release #872"
+    }
+   ],
+   "session": "st-4202-270102053707"
   }
  ]
 }
