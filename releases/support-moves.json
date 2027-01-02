@@ -93849,6 +93849,16 @@
    "evidence": "Prior Ruling Check: no decision removes or forbids the PR trigger. release-send.yml on: now has only push (main, queue-moves/support-moves.json), workflow_dispatch and schedule; the startup_failure pull_request_target trigger was removed by #2522 (37/37 runs startup_failure, no job). release-send-kick.yml (pull_request on releases/handover/**, claude/ branches only, actions:write only, no checkout/secrets/PR code) dispatches release-send on main; this satisfies the Done-when's 'PR trigger removed, reason recorded' (reason in both workflow headers). R3 ok: a replacement in place, no drop of function; no ADR conflicts found in the files named. Plan: no code change needed. Files: .github/workflows/release-send.yml, release-send-kick.yml. Test: Verifying step reads the next ten release-send.yml runs (gh run list --workflow release-send.yml -L 10) for zero startup_failure; the kick workflow's runs should also be green.",
    "actions": [],
    "session": "st-4805-270102095208"
+  },
+  {
+   "n": 7096,
+   "task": 4790,
+   "ticket": 119,
+   "event": "started",
+   "call": "st-4790-270102095722",
+   "run": "53281435284",
+   "evidence": "Actions run 53281435284 started (call st-4790-270102095722)",
+   "session": "st-4790-270102095722"
   }
  ]
 }
