@@ -84528,6 +84528,22 @@
    "evidence": "PLAN (Plan steps 2-7), checked against live code at $SITE_APP (lines confirmed). SCOPE: three pre-existing faults on /admin/dashboard/support/<id>; Tier I, area config/control, no drops, no new setting; 0058 \u00a711 (30px actions), R17, R23, R24, R26 carried out. DONE-WHEN stands as the ticket states it. FILES AND FUNCTIONS: (1) app/admin/support-ticket-console.php: add ONE delegated document click handler (capture phase) in the page script near line 638 for [aria-disabled=true][data-why]: preventDefault, stopImmediatePropagation, TvAsk.say(why,{anchor:b}); keep the save/send handlers (94, 240) as they are; the early returns at 708/712 (title pencil, tier edit) then are reached by that handler, so the reason shows there too. Also line 638 must copy title into data-why only if data-why is empty. (2) same file: min-height:26px to 30px in CSS line 399 (.st .st-b.sm, the Undo) and the inline copies at 503 (Run) and 518 (Tasks more). (3) app/lib/SupportRun.php: threadWords (1226+) gets a rule before the generic 'Applied (page, ...)' one: '^Applied \\(([^,()]+), (.+?)\\): task_withdraw: task #N \\((.*)\\): why \\(was: S\\)' becomes '<who> withdrew <taskKind(words)>: <why> (it was S).' with no code word; the case task_withdraw (3350-3362) writes the task words cut at a word boundary with an ellipsis (new helper SupportRun::cutWords(string,int), splits at the last space before 160, never mid-word) instead of mb_substr(...,160); old lines already on threads are read by the same rule, and a truncated old tail is cut at a word boundary on display. ORDER: (2) then (1) then (3); one release, one zip via send.py, files differing byte for byte, claims through checkout.py for the three files from the newest live copy. FAQ (R16): no visitor-facing change, admin-only, no entry needed (state in release note). Phone at 390 checked by the test. TESTS (new dir tools/support-ticket-usability-tests/): usability.mjs (Playwright, 390 wide): taps each greyed [aria-disabled=true][data-why] button (Withdraw task, Undo, title pencil, Mark Done, tier) and asserts a TvAsk notice with its reason appears and no sideways scroll; asserts every .st-b.sm and Run/more button has computed height >= 30px; withdraw_words.php: feeds a withdrawal line to SupportRun::threadWords and asserts no 'task_withdraw' in output, reads in plain words, and a 200-char task is cut at a word boundary (ends at a whole word plus ellipsis); run as php tools/support-ticket-usability-tests/withdraw_words.php \"$SITE_APP\" and node .../usability.mjs \"$SITE_APP\"; also rerun existing tools/support-words-tests/thread_words.php for no regression. CLAIMS: the two files above, released on send. COMPLETION TEST met: plan names files and tests and is recorded here.",
    "actions": [],
    "session": "st-4352-270102064209"
+  },
+  {
+   "n": 6329,
+   "task": 4333,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4330's No-go: the release job can't carry app/lib/SupportQueue.php and SupportRun.php (size limit), and the thread says a rerun of the same packet gets the same answer. Ruling #4293 already sends the fix to a builder session started by hand (R0, 0184 section 8). So I escalate at tier IV, which goes to the tier owner and not to Jason (R20: only Tier 5 reaches him).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "#4330 stopped on a size-limit No-go that a rerun would repeat; the fix needs a hand-started builder session (expedited machinery fix, 0184 section 8). Tier stays IV: machinery, not a Founder ruling (R20, R0)."
+    }
+   ],
+   "session": "st-4333-270102064151"
   }
  ]
 }
