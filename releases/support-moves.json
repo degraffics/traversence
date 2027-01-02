@@ -96095,6 +96095,22 @@
    "evidence": "Read the request, thread and the named files. Cause: task #4915's build job (ticket TRV-20261225-00052) was refused by the API-balance guard, not by a code fault. Balance $1.98 is at or under api_floor_usd $2.00 (0183 \u00a74.3; ApiBalance::FLOOR in site/app/lib/ApiBalance.php; e2e_chain_test.php r3 confirms the $2 default). The floor pauses AI and Batch sends, and the re-send failed for the same reason. tools/batch/release_job.py only builds the job payload and has no balance logic, so it needs no fix. Resolving means a CFO-lane balance top-up or a new reading above the floor, then re-running #4915. 96+ related tickets were matched by words only, and the related-ticket note says they may share this cause.",
    "actions": [],
    "session": "st-4918-270102104552"
+  },
+  {
+   "n": 7278,
+   "task": 4832,
+   "ticket": 129,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet. The ADR check is Go (already set: decisions/0172, cited). The duplicate check only flagged 5 possible matches (00015, 00080, 00084, 00102, 26-00027). Their content isn't in my packet: releases/support-numbers.json has only their numbers and statuses (00015 Resolving; the others Escalated). A fuzzy match alone isn't enough to close, so I'm not closing as a duplicate. The Diagnostic is already withdrawn, and task 596 (category and area) is done. Decision: keep open and let task 595 (locate the cause in the data) run. If it finds the same cause as a sibling, it merges the ticket from Related tickets.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: not closed as a duplicate. The possible-duplicate list (TRV-20261225-00015, 00080, 00084, 00102, TRV-20261226-00027) is a fuzzy match with no content proof. The ADR check is already set (0172). Task 595 (locate the cause) goes on. If it finds the same cause as a sibling, merge from Related tickets.",
+     "cite": "decisions/0172-communications-who-reaches-whom.md; decisions/0184 \u00a71 (Diagnose)"
+    }
+   ],
+   "session": "st-4832-270102104646"
   }
  ]
 }
