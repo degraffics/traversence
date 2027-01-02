@@ -95049,6 +95049,16 @@
    "evidence": "Read the alert (ticket request, thread, tools/batch/release_job.py, decision 0184). Cause: build job rel-st4872-270102102214 was not sent because the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3). The site's AI and Batch sends wait for a top-up. The automatic re-send hit the same check. This is not a defect in release_job.py: job() only builds the packet and has no balance logic. Fix: raise the API balance above $2.00 (a money matter, for the CFO or Tier 5 under the money line). Then re-run task #4872 on TRV-20261225-00070. Fields: priority 3 and tier 1 are stored provisionally and left for the confirm task #4877. The ADR check in the thread is open and lists 0183 and 0184; I did not resolve it. Not run: no test applies to this read.",
    "actions": [],
    "session": "st-4876-270102102218"
+  },
+  {
+   "n": 7193,
+   "task": 4831,
+   "ticket": 128,
+   "event": "started",
+   "call": "st-4831-270102102833",
+   "run": "53284716033",
+   "evidence": "Actions run 53284716033 started (call st-4831-270102102833)",
+   "session": "st-4831-270102102833"
   }
  ]
 }
