@@ -72171,6 +72171,21 @@
    "run": "53234075057",
    "evidence": "Actions run 53234075057 started (call st-3826-270102021106)",
    "session": "st-3826-270102021106"
+  },
+  {
+   "n": 5335,
+   "task": 3815,
+   "ticket": 652,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: code fix in the test only; no TaskCall change. Ran both tests against $SITE_APP: tools/pm-run-tests/verify-repeat-gate-2160-test.py passes (6 of 6, incl. test_taskcall_records_the_same_gap); tools/deciding-pm-tests/r6h_2067_db.php 12 of 13, one FAIL 'live: and counts as no failure, incident or help request' (line 58). TaskCall already does the 2160 fix (outcome() parks the gate-skipped verify; start() refuses verify while liveGap is open; liveGap, skippedByGate, onAsked exist). The FAIL comes from PmCommand.php:110 (wrong-stage): case (a) fixture $a (r6h_2067_db.php ~line 55) is stage=confirmation with ticket=work, no rel and no 'Landed on main' record, so an incident 'At Confirmation with no release named...' is counted by $fails(). Change: in tools/deciding-pm-tests/r6h_2067_db.php, give fixture $a a 'Landed on main' record via the existing $rec helper (same args as the $s case: id, time, 'system \u00b7 Project Manager', 'project-manager', 'decision', 'Landed on main: test fixture') right after $mk for $a (leave $fails and PmCommand untouched, so the test still catches real incidents). Same check for the $g fixture (stage confirmation) if $fails is ever used on it. Files: tools/deciding-pm-tests/r6h_2067_db.php only. Proof tests: php tools/deciding-pm-tests/r6h_2067_db.php \"$SITE_APP\" must show 13 of 13; python3 tools/pm-run-tests/verify-repeat-gate-2160-test.py must stay 6 of 6. Build job needs only that one test file.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Fix set: test fixture only. In tools/deciding-pm-tests/r6h_2067_db.php add a Landed on main record to fixture $a (stage confirmation, no release) so PmCommand wrong-stage raises no incident; no TaskCall change. Proof: r6h_2067_db.php 13 of 13, verify-repeat-gate-2160-test.py 6 of 6."
+    }
+   ],
+   "session": "st-3815-270102020602"
   }
  ]
 }
