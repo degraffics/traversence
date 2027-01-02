@@ -75082,6 +75082,16 @@
    "evidence": "Read packet, tools/session-hooks/align.py (held() l.35-37, session_id() l.40, commands() l.375 drops leading VAR= words, release_problem() l.586, check() l.782), send.py --door-only guards (l.514-562), TeamRunner::TERRITORIES (site/app/lib/TeamRunner.php l.145-160), ReleaseKind. PLAN. Scope: Done-when items 1 and 3 build now (Tier I ruling st-3634); item 2 is a 'Suggest a change to TeamRunner::TERRITORIES' for its Tier 4 executive (CTO recorded the Prior Ruling Check; CFO line for /admin/backoffice/orders). Item 1, tools/session-hooks/align.py: (a) new env_spoof_problem(seg) run in check() before commands(): reads leading VAR=value words plus env/export/exec/VAR= inside bash -c and refuses GITHUB_ACTIONS and CLAUDE_CODE_REMOTE(_SESSION_ID) set in the command text, with an sm-hook-env-prefix message and next step; (b) release_problem(): refuse any '--door-only' token in a session command for send.py (also via python/env wrappers), under release_send_only. Item 3: in tools/rules-tests/test_session_hooks.py add tests: prefix forms (GITHUB_ACTIONS=true send.py --door-only, CLAUDE_CODE_REMOTE_SESSION_ID= queue.py --as x, env VAR=, export, bash -c, && chains) refused; plain --door-only refused; legit commands still pass; plus one test per surviving mutation (the five listed on #2383 r10 reviews 21235/21236; first step of build: reproduce them by mutating align.py lines 37/41/586-600 and confirm each test fails), and pick's territory-wait tests. Item 2 (suggestion, not applied here): in TeamRunner::TERRITORIES add section names to 'paths' (e.g. 'app/admin/sections.php#tv_admin_mod_dbupdates', '#tv_admin_mod_testaccounts', orders section) or name sections.php, and have ReleaseKind/tier() match a changed function name; test in tools/rules-tests or the ReleaseKind tests. Integration: align.py is used only by .claude/settings.json hooks; no site code touched for items 1/3. Tests to run: python3 tools/rules-tests/test_session_hooks.py (baseline 51 OK). No code changed in this step.",
    "actions": [],
    "session": "st-3905-270102031034"
+  },
+  {
+   "n": 5572,
+   "task": 3891,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Prerequisite missing: task #3890 (fix 1, creates app/lib/BuildFiles.php and tools/batch-tests/build_files_outline.php) is still Running; neither file exists in main or at $SITE_APP/lib (ls/find: none; packet not_found lists both). sendBuildJob (SupportRun.php lines 1760-1800 read) cannot call BuildFiles::given, and the named test cannot be run. Not edited, to avoid a call to a missing class. Re-run #3891 after #3890 is Done and its files are in main.",
+   "actions": [],
+   "session": "st-3891-270102031036"
   }
  ]
 }
