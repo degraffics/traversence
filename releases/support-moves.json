@@ -90995,6 +90995,18 @@
    "evidence": "Read the packet: request says build job rel-st4663-270102085401 was not sent because API balance $1.98 is at/under the $2.00 floor (api_floor_usd, 0183 \u00a74.3), re-sent once and failed again. A failure the site found in itself is an Alert (0184 \u00a71); the raiser is releases/Batch lane, so area config/releases confirmed. Priority 3 (Due) and tier 1 kept: the cause is a balance threshold waiting on top-up, not a code fault in release_job.py (its job() only builds the payload, nothing it names is broken); no Tier 5 ruling is asked here. Category Alert, area config/releases, priority Due, tier I confirmed; no field defaulted silently. Next: the Operations & Reconciliation tasks 4666/4667 read the alert and the balance.",
    "actions": [],
    "session": "st-4668-270102085406"
+  },
+  {
+   "n": 6858,
+   "task": 4669,
+   "ticket": 708,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Checked the packet, ApiBalance.php and the thread. The balance is not readable by the site (no Anthropic balance endpoint, ApiBalance.php lines 4-13). It is only Jason's own dated console reading, entered on Thresholds & gates \u2192 API balance (ApiBalance::addReading). Nothing in the packet or Rulings (none) holds a top-up or a new console figure; the last known balance is $1.98, under the $2.00 floor. Entering a number I have not been given would be invented, and a top-up is a money step that only the Founder can take.",
+   "actions": [],
+   "session": "st-4669-270102085542",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): has the API credit been topped up? If so, what is the new console balance (promo, purchased, auto-reload), so it can be entered as the new reading above the $2.00 floor?"
   }
  ]
 }
