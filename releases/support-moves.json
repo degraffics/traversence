@@ -81166,6 +81166,34 @@
    "evidence": "Cause located: not in the data, the fix is already built. release_send.py public() now returns refusal_reasons.log_lines (#2397), no longer hiding reasons. With TV_RECORDS_OUT unset, tools/workflow-tests/refusal_reasons_test.py passes: 'PASS a refused handover's record states each reason with no file line'; 'PASS the replayed #2393 in-flight case names #2387's claim'; 'PASS an unknown reason reads reason not classified and opens a ticket' (61 of 61 ran). The replay prints 'in-flight/claim: app/lib/SupportRun.php, part (top), held by donewhen-whole-2387 (session ...)'. Caveat: in a job that sets TV_RECORDS_OUT (this one does), World.step() in that test (line ~127) strips GITHUB_/TV_REFUSALS/TICKET/KIND/CLAUDE/QUEUE_AS/DB_/SITE_/TV_APP but not TV_RECORDS_OUT. The release_send records then queue to that folder, not to the test world's main, so 4 tests fail with '0 != 1 : one record'. The fix is to add TV_RECORDS_OUT to the stripped prefixes in that regex. My failing runs queued fake #2393 records there; I deleted those files (only the run-time ones).",
    "actions": [],
    "session": "st-296-270102052613"
+  },
+  {
+   "n": 6058,
+   "event": "new",
+   "key": "sm-work-682",
+   "subject": "Work #682: its run records (pm-run, pm-task, run-failures)",
+   "request": "The run records of Work-queue ticket #682, written by the pm-run, pm-task and run-failures workflows. Since decisions/0184 (2026-12-18) the support queue is the only lane, so they land on this thread (support move 494); the Work ticket's earlier records stay in releases/queue-moves.json.",
+   "category": "machinery",
+   "area": "config/control",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Session #2061 (system \u00b7 failed runs) opens a support ticket: Work #682: its run records (pm-run, pm-task, run-failures)",
+   "work": 682
+  },
+  {
+   "n": 6059,
+   "event": "record",
+   "kind": "result",
+   "note": "Workflow run failed (#2061 r2e): support-task #682 task 4195 st-4195-270102053648 run 53255087237 (attempt 1) ended failure: \"support-task #682 task 4195 st-4195-270102053648\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53255087237",
+   "role": "system \u00b7 failed runs",
+   "session": "#2061",
+   "links": [],
+   "evidence": "Workflow run failed (#2061 r2e): support-task #682 task 4195 st-4195-270102053648 run 53255087237 (attempt 1) ended failure: \"support-task #682 task 4195 st-4195-270102053648\". Recorded here because GitHub's failure emails are off (Jason); its log: https://github.com/degraffics/traversence/actions/runs/53255087237",
+   "key": "sm-work-682",
+   "at": "2027-01-02T05:39:39Z",
+   "work": 682,
+   "as": "system \u00b7 failed runs (#2061)"
   }
  ]
 }
