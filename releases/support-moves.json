@@ -71921,6 +71921,27 @@
    "run": "53233741350",
    "evidence": "Actions run 53233741350 started (call st-3818-270102020756)",
    "session": "st-3818-270102020756"
+  },
+  {
+   "n": 5315,
+   "task": 3607,
+   "ticket": 20,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question beyond the clock: the escalation was the Diagnosing time allowed passing. Item (2) is the only decision: a system-made Work ticket's support ticket waits for the Work ticket's run (its non-code tasks Queued 'waiting for Work #N'), no second agent run; this is what the shipped code and session_door.php check 2 already do (0184: a ticket is the request, development a task; 0182). Ran php tools/support-step5-tests/session_door.php $SITE_APP: 124 of 124 pass (log notes only a missing control_ticket_sessions table in the test DB, not a check). Done-when met; live Verify run 51658099586 was Go.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "A system-made Work ticket's support ticket does not run its own agent tasks: its non-code tasks wait for the Work ticket's run (no second run per system ticket).",
+     "cite": "decisions/0184-the-support-queue.md; decisions/0182; tools/support-step5-tests/session_door.php check 2"
+    },
+    {
+     "type": "task_done",
+     "task_id": 3607,
+     "evidence": "ruling recorded; session_door.php 124 of 124 pass"
+    }
+   ],
+   "session": "st-3607-270102020155"
   }
  ]
 }
