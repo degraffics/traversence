@@ -74698,6 +74698,22 @@
     }
    ],
    "session": "st-3886-270102030114"
+  },
+  {
+   "n": 5540,
+   "task": 3885,
+   "ticket": 28,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read task #275's two No-gos. Re-ran both tests named by Done-when item 3: tools/support-step5-tests/live_rederive.php passes (55 checks, 0 failed). tools/release-watch-tests/watch.php fails: 51/54 here, 48/54 in the earlier runs. The failures are the incident-record checks: 'an incident on it: rule, release, ticket, time, evidence, action', 'a later tick records no second incident' and 'with its incident'. So item 3 can't be Go until watch.php passes. Not a duplicate or already set (the duplicate check found none). Cause is a test or incident-recording fault in the release-watch area, not a missing read. Re-running #275 would fail the same way.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Done-when item 3 needs tools/release-watch-tests/watch.php to pass. It fails its incident-record checks (51/54 on re-run, 48/54 earlier) while live_rederive.php passes 55/0. The fault is in watch.php or the incident recording. It needs a fix, and re-running #275 would not help."
+    }
+   ],
+   "session": "st-3885-270102030112"
   }
  ]
 }
