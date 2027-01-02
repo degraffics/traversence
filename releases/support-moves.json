@@ -80311,6 +80311,22 @@
    "run": "53253069651",
    "evidence": "Actions run 53253069651 started (call st-4161-270102051638)",
    "session": "st-4161-270102051638"
+  },
+  {
+   "n": 5993,
+   "task": 4164,
+   "ticket": 679,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: a process fix, no data or setting change. Cause (tasks 4149, 4150): batch job rel-st4139-270102050322 for #2409 was built with no --files and answered CANNOT; bundling all five sources is ~1.09 MB (~270k tokens) and the job must return each changed file whole (16000 max_tokens), so re-requesting as is will fail again. Verified: SupportRun::doneWhenProblem is at traverse-3way-sync/sync-app/lib/SupportRun.php:2139, signature public static function doneWhenProblem(string $dw): string (empty string = fine); tools/batch/release_job.py takes --ticket --id --prompt --files --max-tokens. Steps: (1) split #2409 into one release job per path: GaugeTasks::edit (app/lib/GaugeTasks.php), TaskCall.php, DecidingPm.php, TicketIntake.php; (2) each job passes only its own file via --files and quotes the doneWhenProblem signature and return meaning in the prompt (no SupportRun.php attached); (3) where a file's whole output exceeds 16000 tokens (TaskCall 310 KB, GaugeTasks 171 KB, DecidingPm 171 KB) the release is built by a session as a machinery fix instead of the batch job. Tests that prove it: tools/support-step5-tests/build_job_cannot.php and build-job-retry-test.php (job refusal/retry path), tools/support-step5-tests/test_donewhen_whole.py (doneWhenProblem rules), plus the per-file tests each release names. Nothing is live-changed by this ticket; it resolves when each per-path release is requested with its file.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan set: code fix by process. Do not re-request #2409 as is. Split it into one release per path (GaugeTasks::edit, TaskCall, DecidingPm, TicketIntake), each with only its own file attached and the doneWhenProblem signature quoted; files too large for the batch output cap go to a session as a machinery fix.",
+     "cite": "tasks 4149, 4150"
+    }
+   ],
+   "session": "st-4164-270102051156"
   }
  ]
 }
