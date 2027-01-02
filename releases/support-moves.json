@@ -99259,6 +99259,21 @@
    "evidence": "Done-when item (balance above Thresholds api_floor_usd, then re-run #5049): No-go. The only balance reading in the packet and thread is the ticket's own: $1.98, at or under the $2.00 floor (decisions/0183 \u00a74.3). This session has no live balance reading and no top-up record, so it cannot confirm the balance is above the floor. Re-running #5049 now would be refused again at the same check. Nothing was re-run.",
    "actions": [],
    "session": "st-5085-270102121355"
+  },
+  {
+   "n": 7534,
+   "task": 5087,
+   "ticket": 140,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change, no files claimed, no release. Cause (task 631): tools/support-step5-tests/next_step.php predated #644 (commit 5edb8ae694, confirmed ancestor of main) which updated its two expectations to SupportRun::placesHeld's one-paid-task-at-a-time behaviour. Proof rerun now: php tools/support-step5-tests/next_step.php $SITE_APP on empty lv_main -> '26 checks, 0 failed'. Scope: the test only; integration map: none touched (live code unchanged). Done-when 'next_step-test passes on an empty database' is met as stated; next step is Verify/close.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan (Tier I): no change needed. next_step.php on an empty database passes 26 of 26 (rerun 2027-01-02); the two old failures were the test expecting tasks sent at once, fixed by #644 (5edb8ae694, in main). Files: none. Proof: tools/support-step5-tests/next_step.php. Done-when unchanged. Move to Verifying."
+    }
+   ],
+   "session": "st-5087-270102121427"
   }
  ]
 }
