@@ -98913,6 +98913,22 @@
    "run": "53295226493",
    "evidence": "Actions run 53295226493 started (call st-5077-270102120835)",
    "session": "st-5077-270102120835"
+  },
+  {
+   "n": 7505,
+   "task": 5066,
+   "ticket": 139,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #5065's build job was refused twice (rel-st5065-270102120525 and 0526): API balance is $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 s4.3). A rerun hits the same refusal until funds are added. Machinery ticket TRV-20270102-00117 is open. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build #5065 cannot be sent: API balance is under the 2.00 dollar floor (decisions/0183 s4.3); a rerun fails the same way until funds are added."
+    }
+   ],
+   "session": "st-5066-270102120526"
   }
  ]
 }
