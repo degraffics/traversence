@@ -83022,6 +83022,21 @@
    "run": "53258720081",
    "evidence": "Actions run 53258720081 started (call st-4292-270102061340)",
    "session": "st-4292-270102061340"
+  },
+  {
+   "n": 6207,
+   "task": 4296,
+   "ticket": 692,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: rel-st4288-270102060833 answered CANNOT because no site file (app/ or website/) is named or needed. The varying chain result came from tools/batch-tests/e2e_chain_test.php reading the decisions list from GitHub via DocsRepo; that was fixed in tools only by PR #2910 (merge 5c49d5f7de, in main, verified with git merge-base --is-ancestor). No site release applies, so the job's ask for a site file can't be met. Fields: category Alert, area config/releases, as intake mapped; priority 3 and tier 1 stay (tools-only, no live harm).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch job cannot build because the fix was tools-only (PR #2910, merge 5c49d5f7de, already in main); there is no app/ or website/ change to release. Next: verify the chain test passes, then close. Do not request the job again."
+    }
+   ],
+   "session": "st-4296-270102061014"
   }
  ]
 }
