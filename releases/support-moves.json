@@ -71301,6 +71301,22 @@
    "evidence": "release-send live ff67eeb83683: sm-queue-six-b-644.zip (#644, PR #3186) is live: its 3 synced files are byte-equal on the mirror at Sync 2027-01-02 01:58 UTC (4f0d303). Claims returned: 0. Told: its builder session_01CXLi5goGaap9HrSohdJBza on PR #3186; next in line: none.",
    "ticket": 644,
    "at": "2027-01-02T02:01:06Z"
+  },
+  {
+   "n": 5267,
+   "task": 2856,
+   "ticket": 10,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #1636 (crawler Open-hubs fix) is unrelated to this ticket (audit-team routing of unreadable pages); its build job failed twice with no release (rel-st1636-261231235012 and the retry), machinery ticket TRV-20270101-00003 is open. Earlier rulings (tasks 102/104/123/431) already delivered the work (#2162/release #757) and replaced the build plan with one Verifying task; the same mismatched crawler task #173 was withdrawn. A third rerun would fail the same way, so escalate to an owner who can withdraw it (no Jason/Tier 5 question).",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #1636 is the crawler Open-hubs fix, mismatched to this ticket; its build failed twice with no release (machinery ticket TRV-20270101-00003). A rerun would fail again; it needs withdrawing by its next owner, and the ticket continues to its Verifying task. No Tier 5 question; nothing goes to Jason."
+    }
+   ],
+   "session": "st-2856-270102015719"
   }
  ]
 }
