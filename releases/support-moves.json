@@ -97351,6 +97351,16 @@
    "evidence": "Cause located in code and records, not data. The request (release-send.yml runs started by a handover PR end in startup_failure) traces to the pull_request_target trigger: handoffs/2522-plan.md:11 records 37 of 37 runs in startup_failure with 0 jobs (Actions API, 2026-12-25), and it was the only workflow here on that event. The startup error text is only on the run page, which sessions can't reach, so the exact platform reason stays unread. It is already fixed: commit f46e451465 (#2522) removed that trigger. .github/workflows/release-send.yml:26-27,33-38 now has on: push (main, queue-moves and support-moves paths), workflow_dispatch and schedule only. A handover PR's push reaches it through .github/workflows/release-send-kick.yml, which is a pull_request run that dispatches it on main. handoffs/2445-build.md:20 is the earlier note of the same fault ('cause not looked into'). I did not read the five named possible duplicates' subjects, so I'm not merging on this check. The Project Manager can merge from Related tickets if one covers the same 'Needs:' trim. Not confirmed: that post-#2522 handover-PR runs start. I did not inspect any runs.",
    "actions": [],
    "session": "st-618-270102112446"
+  },
+  {
+   "n": 7375,
+   "task": 4961,
+   "ticket": 752,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert is right: the site's own code raised it (0184 \u00a71 playbook: a system-raised notice with no affected ticket to escalate). Area config/releases is right: the failing parts are ReleaseJob and the Batch lane (tools/batch/release_job.py). The error names the cause: the API balance of $1.98 is at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3), so the send waited. It is not a bug in release_job.py. Priority 3 (Due) and tier 1 stand: one build job is blocked and nothing live is harmed. Escalate only if the balance is not topped up.",
+   "actions": [],
+   "session": "st-4961-270102111342"
   }
  ]
 }
