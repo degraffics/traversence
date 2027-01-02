@@ -92812,6 +92812,16 @@
     }
    ],
    "session": "st-4752-270102093007"
+  },
+  {
+   "n": 7009,
+   "task": 4747,
+   "ticket": 110,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV). Read decisions/0184 (lines 145-160, 243: Planning 'each Done-when item written as a defined check'; Verifying 'each Done-when item Go/No-go'), tools/page-audit/donewhen.py:246-275 problems(), send.py:278-312 (its only caller). Rulings on the thread (#4638, #535) are agent rulings, not Jason's; both consistent with 0184. 0123 (S3) is a false ADR hit, unrelated. No prior decision forbids or already sets a refusal for an empty Done-when: donewhen.problems() returns '' when text is empty (line 246-247) so nothing is refused or explained; that is the gap. No removal is involved (R3 zip-drop check not triggered; extend in place). R5: ticks a gate - 0184 \u00a73 Planning/Package 'refusal with the reason'; not new tooling. PLAN: (1) tools/page-audit/donewhen.py problems(): when the ticket Done-when text is empty/whitespace, return a refusal reason naming 0184 Planning/Verifying and the defined-check form (page, account, width, element, expected value); keep the existing draws-based branch unchanged for non-empty text; a non-empty Done-when still returns '' when it names checks. (2) tools/page-audit/refusal_reasons.py: add/adjust the entry so the message shows on the ticket page with expected value (empty refused, non-empty passes), cited to decisions/0184. (3) send.py:278 caller: pass through unchanged; confirm it refuses via refuse() with reason. (4) Tests: new tools/page-audit-tests or existing donewhen test file (locate with ls tools/*-tests | grep donewhen): cases empty->refusal text contains '0184', whitespace->refusal, non-empty with named check->'' ; run as python3 tools/<x>-tests/<t>.py and cite PASS lines. (5) FAQ/ticket-page wording at 1280 and 390 passes the design gate before Build if the message surface changes. Tier I stays; no Tier V ruling needed.",
+   "actions": [],
+   "session": "st-4747-270102092850"
   }
  ]
 }
