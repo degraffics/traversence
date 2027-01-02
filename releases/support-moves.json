@@ -84023,6 +84023,16 @@
    "key": "ses-4941993ad5c2",
    "context_k": 160,
    "at": "2027-01-02T06:33:02Z"
+  },
+  {
+   "n": 6285,
+   "task": 410,
+   "ticket": 75,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code (live count of Escalated not checked; no live data read). site/app/lib/SupportRun.php watchdog() line ~1622: SELECT * FROM support_tickets WHERE status='Escalated' AND merged_into IS NULL LIMIT $limit (default 30, line 1589), with no ORDER BY, so the engine returns an arbitrary, usually id-stable first 30. Each row is then filtered in PHP (questionOpen false, an Answer-the-escalation task already Queued/Running/No-go, Tier 5 brief sent, answered already: all 'continue'), so tickets that get skipped still use up the 30 slots: with >30 Escalated, later ones are never read on any run, and the allowed ticket (lowest priority number/run_place) is not favoured. Other watchdog selects use ORDER BY t.id; the queue order used elsewhere is 'ORDER BY k.priority, k.tier DESC, k.due_at, k.id' (SupportRun.php:707, 731, 909). Fix for the builder: order that select by the queue order (allowed ticket k.run_place IS NULL first as at line 731), and make the window advance: exclude tickets already holding an open Answer-the-escalation task in the SQL (NOT EXISTS) or page past skipped ones, so every Escalated ticket is read within two runs; test with 40 Escalated tickets. Done-when unchanged; ADR check found nothing conflicting.",
+   "actions": [],
+   "session": "st-410-270102062825"
   }
  ]
 }
