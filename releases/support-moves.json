@@ -82954,6 +82954,16 @@
    "run": "53258575450",
    "evidence": "Actions run 53258575450 started (call st-4307-270102061210)",
    "session": "st-4307-270102061210"
+  },
+  {
+   "n": 6202,
+   "task": 442,
+   "ticket": 70,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Item 1, three parts. (a) Code sets tier from real condition, thread line naming who and why: GO on the code read. SupportQueue::trueTier/clockRaises/wrongTierTasks/timeOnly (app/lib/SupportQueue.php:2699) replays the thread, takes back only clock raises, a person's tier is final, and writes one system line; released in #851 (byte-checked per the thread). (c) Test that a clock escalation never raises the tier: GO. php tools/support-step5-tests/tier_true.php $SITE_APP: 90 checks, 0 failed, including the clock-escalation cases. Ticket 70's own thread also shows 'Time allowed passed ... the tier stays I'. (b) Tickets 00002-00008 read their correct tier on live: NO-GO, not verified. This session has no live read (the live-read run had no selector, so it was Unread), and the records only show the tier changes: support move 233 (00002 back to I), moves 327-331 (00004 to II, 00005/00006/00007 to IV, ticket 14 to IV, each with cite). I found no record of 00003 or 00008 being re-tiered or read on live after #851. Needed: a live-read run that names the tier badge of each of 00002-00008 as the expected words, or a thread line from the PM with their live tiers; then re-verify item 1.",
+   "actions": [],
+   "session": "st-442-270102060809"
   }
  ]
 }
