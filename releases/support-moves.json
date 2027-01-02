@@ -78099,6 +78099,16 @@
    "run": "53248999068",
    "evidence": "Actions run 53248999068 started (call st-335-270102043545)",
    "session": "st-335-270102043545"
+  },
+  {
+   "n": 5814,
+   "task": 4044,
+   "ticket": 671,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: batch build job rel-st4038-270102042913 (ticket #2402) answered CANNOT. It was asked to change tools/page-audit/donewhen.py (run_tests line 475, test_env line 429), but its request carried no source file and an empty live-files list. The release format needs the whole file back byte-identical, which can't be done from the plans alone. The target is also Python tooling, outside the PHP 8.0 app/lib and website/ files that format covers. Checked: donewhen.py exists in the repo and is now supplied in this step's files. tools/support-step3-tests exists, so the required test is present. Fix: re-request the job with donewhen.py in the task's files, or build it as a tooling change through the normal session path. Nothing on the live site is affected; it is a build-input gap, not a live fault.",
+   "actions": [],
+   "session": "st-4044-270102043107"
   }
  ]
 }
