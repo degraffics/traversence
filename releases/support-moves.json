@@ -93106,6 +93106,22 @@
    "run": "53279814556",
    "evidence": "Actions run 53279814556 started (call st-4780-270102094119)",
    "session": "st-4780-270102094119"
+  },
+  {
+   "n": 7036,
+   "task": 4771,
+   "ticket": 733,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 4742 (CFO) returned No-go twice (09:32, 09:37): no live site or console access; the only balance reading is the alert's 1.98 USD (at or under the 2.00 floor, api_floor_usd, 0183 s4.3). A third run hits the same limit; a top-up is a money decision.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 4742 failed twice with the same No-go: no access to read the live API balance, and the only reading (1.98 USD) is under the 2.00 floor (0183 s4.3). A rerun cannot change that; the top-up decision needs escalation (R36)."
+    }
+   ],
+   "session": "st-4771-270102093700"
   }
  ]
 }
