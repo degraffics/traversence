@@ -82122,6 +82122,23 @@
    "verdict": "nogo",
    "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
    "at": "2027-01-02T05:52:56Z"
+  },
+  {
+   "n": 6135,
+   "task": 389,
+   "ticket": 68,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in tools/page-audit/rules_registry.py:57: the refusal tests os.path.normpath(src['file']) in TRIMMED, a string compare against the literal 'releases/queue-moves.json'. normpath keeps an absolute path absolute, so '<root>/releases/queue-moves.json' is not equal and skips the refusal; os.path.join(root, abs) then resolves to the same file, so the quote is read from it and passes. Checked in Python: relative, './releases/../releases/queue-moves.json' and 'releases//queue-moves.json' all match (True); the absolute form does not (False); realpath(join(root, s)) equals the file's realpath for all four. Fix (per the Tier I ruling): compare realpath(join(root,f)) with realpath(join(root,t)) for t in TRIMMED, in rules_registry.py:57 (also catches symlinks and ../ out-and-back). Test: add to tools/rules-tests/test_rules_registry.py next to test_a_trimmed_source_is_refused_while_the_quote_is_still_there a case passing file=os.path.join(d, QUEUE) (absolute sandbox path) and expecting the one 'is trimmed' error with 'Next: '. Note the sandbox-root path must be the root passed to registry_errors(d), not ROOT. No other file affects this. Evidence is read-only; no code changed by this task.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix rules_registry.py TRIMMED compare by realpath against root and add absolute-path refusal test in test_rules_registry.py; run python3 tools/rules-tests/test_rules_registry.py",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-389-270102054939"
   }
  ]
 }
