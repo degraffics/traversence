@@ -84670,6 +84670,21 @@
     }
    ],
    "session": "st-4354-270102064414"
+  },
+  {
+   "n": 6342,
+   "task": 4356,
+   "ticket": 697,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a defect in the job packet, release_job.py, ReleaseJob or the Batch lane. Job rel-st4353-270102064414 was refused by design: the API balance is $1.97, under the reserve floor of $2.00 (Thresholds api_floor_usd, Thresholds.php line 144; ApiBalance; decisions/0183 \u00a74.3: at the floor the odd AI and Batch sends wait and a ticket opens in the CFO lane). The code re-send failed for the same reason. Fix: a new console balance reading above the floor lifts the stop at once; that is the CFO lane (money, R36), then re-run task 4353 from TRV-20261225-00022. No code change needed; do not lower the floor.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause read: the build job was refused because the API balance (1.97 USD) is under the 2.00 USD floor (api_floor_usd, 0183 4.3), not a job or Batch-lane defect. Needs the CFO lane to add API credit and enter a new balance reading above the floor; then re-run task 4353 on TRV-20261225-00022."
+    }
+   ],
+   "session": "st-4356-270102064418"
   }
  ]
 }
