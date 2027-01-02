@@ -73173,6 +73173,22 @@
    "run": "53236323972",
    "evidence": "Actions run 53236323972 started (call st-238-270102023218)",
    "session": "st-238-270102023218"
+  },
+  {
+   "n": 5416,
+   "task": 3850,
+   "ticket": 20,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #3844's No-go on the thread: the build job says the work is already built and ruled (session_door.php 124 of 124 pass, ruling from #3607 recorded), so no code defect remains and the same packet gets the same answer. Running it again once would repeat the No-go, so it is escalated to the tier above.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3844 stopped with a No-go: session_door.php is 124 of 124 pass and the work is already built and ruled (#3607), so there is nothing for a code fix to change. A rerun gets the same answer; the next tier should decide whether to withdraw #3844 and verify the ticket."
+    }
+   ],
+   "session": "st-3850-270102022822"
   }
  ]
 }
