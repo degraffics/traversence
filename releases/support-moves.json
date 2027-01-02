@@ -73531,6 +73531,16 @@
    "run": "53237080656",
    "evidence": "Actions run 53237080656 started (call st-3860-270102023944)",
    "session": "st-3860-270102023944"
+  },
+  {
+   "n": 5443,
+   "task": 3856,
+   "ticket": 25,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read checkout.py and zipcheck.py. Already in place: checkout.take()/clashes() refuse a claim overlapping another ticket's function or whole-file claim, naming the holder (checkout.py:370,425); zip_review() blocks a zip whose changed functions another holder claims (checkout.py:831); zipcheck.others_pending uses claim_clash + touched() (zipcheck.py:341,371,436). GAP 1 (Done-when 2): two different unit extractors. checkout.zip_review uses changed_names(), which only sees removed or replaced lines, so a zip that only ADDS lines inside a function another ticket holds is kind 'add' and skipped (no block), while zipcheck.touched() counts it and blocks that holder's zip. That is the #2380/#2379 mismatch. GAP 2 (Done-when 1): a claim with no functions named that is taken as 'add' is never checked against others' change claims, and the caller_notes 'build against the live version' is a Note, not a refusal. PLAN. FILES: tools/page-audit/checkout.py, tools/page-audit/zipcheck.py, tests. (1) Move touched()/claim_clash/TOP/WHOLE into checkout.py as the one unit extractor (zipcheck re-exports them, no drop). (2) checkout.zip_review: use touched() for every changed file (kinds add and change); block via clashes(d, session, path, names) with the holder named; keep the unclaimed warning/block for own claims. (3) checkout.take: for change kind a whole-file claim (no fns) refuses when any other active change claim holds functions in that path (already via overlap; add a test), and an add claim in a file is left shared per 0161. (4) A claim checkout accepts must not block another zip: others_pending and zip_review both call claim_clash on touched() names. TESTS: extend tools/page-audit/test_checkout.py (refusal names the holder for function vs function, whole vs function, function vs whole) and add tools/page-audit/test_checkout_unit.py (zip that only adds lines inside a held function is blocked by zip_review and by others_pending alike; a zip changing an unheld function of the same file passes both; TOP change clashes). Run test_checkout.py, test_checkout_unit.py, test_zipcheck_inflight.py, test_zipcheck_lost.py, test_checkout_blocks_php.py, test_checkout_hooks.py. Baseline: test_zipcheck_inflight.py OK (10); test_checkout.py 19 run, 1 error (test_push_and_race, records.emit in this job, unrelated to units).",
+   "actions": [],
+   "session": "st-3856-270102023526"
   }
  ]
 }
