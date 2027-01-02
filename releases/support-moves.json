@@ -94973,6 +94973,16 @@
     }
    ],
    "session": "st-4808-270102102014"
+  },
+  {
+   "n": 7186,
+   "task": 4859,
+   "ticket": 744,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread (17 lines), rulings (none), tools/batch/release_job.py and decisions/0184. Cause: job rel-st4856-270102101826 (ticket TRV-20261225-00069, task #4856) was refused at the door by the API-balance guard: 'the API balance is $1.98, at or under its floor of $2.00 (api_floor_usd; decisions/0183 \u00a74.3)'. The retry failed identically. release_job.py only builds the job (system prompt, files, model); it has no balance logic, so the packet and the Batch job are not at fault. The guard is working as designed; the fix is funding, not code. The API credit needs a top-up above the floor (or a ruling on it), then task #4856 re-runs from its ticket. The balance itself is not visible from this packet, so the current figure is not re-verified.",
+   "actions": [],
+   "session": "st-4859-270102101827"
   }
  ]
 }
