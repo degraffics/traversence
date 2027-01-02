@@ -97518,6 +97518,21 @@
     }
    ],
    "session": "st-4993-270102113006"
+  },
+  {
+   "n": 7390,
+   "task": 4990,
+   "ticket": 755,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and the two named files. Cause: build job rel-st4986-270102112943 (task 4986, ticket TRV-20261225-00082) was refused at send by ApiBalance: balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3; ApiBalance.php \"paused\" stop). Not a defect in release_job.py, the job packet or ReleaseJob; the refusal is the designed guard, and the code re-send hit the same stop. Fix: a new console API balance reading above the floor (Thresholds & gates, API balance) lifts the stop at once; that is the CFO lane (money), then re-run task 4986 from its ticket. No code change needed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: API balance $1.98 is at or under the $2.00 floor (api_floor_usd, 0183 s4.3), so AI and Batch sends wait. Not a bug in release_job.py. Needs a new console balance reading above the floor (CFO lane), then re-run task 4986."
+    }
+   ],
+   "session": "st-4990-270102112947"
   }
  ]
 }
