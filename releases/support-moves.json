@@ -95932,6 +95932,23 @@
     }
    ],
    "session": "st-4903-270102104358"
+  },
+  {
+   "n": 7263,
+   "task": 4914,
+   "ticket": 748,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code or data change. Read tools/batch/release_job.py: job() only builds the job JSON (SYSTEM, prompt, files, model); it has no balance check. Tasks #4890, #4891 and #4907 traced the refusal to ApiBalance (sync-app/lib/ApiBalance.php floor; Thresholds api_floor_usd; decisions/0183 \u00a74.3). The balance of 1.98 USD is at or under the 2.00 USD floor, so AI and Batch sends are held by design, and the automatic re-send failed for the same reason. Files changed: none. Tests: none needed, since no code changes. I ran no test. Scope: (1) the money line/CFO enters a new API balance reading above the floor, or tops up, under Thresholds & gates, API balance (R36: no spend without revenue; money is not a session's call). (2) Then task #4887 is re-run from TRV-20261225-00072 and the job is sent. Done-when stays as set.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Enter a new API balance reading above the 2.00 USD floor, or top up the credit, then re-run task #4887 on TRV-20261225-00072",
+     "action": "decide",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4914-270102104428"
   }
  ]
 }
