@@ -97911,6 +97911,22 @@
    "evidence": "Prior Ruling Check (Tier IV): no prior ruling blocks and nothing is left to plan. The need (handover-PR release-send.yml runs ending in startup_failure) is already fixed by #2522 (commit f46e451465): handoffs/2522-plan.md:11 records 37 of 37 pull_request_target runs in startup_failure; I checked that .github/workflows has no pull_request_target trigger now (only a comment mention at release-send.yml:88) and that release-send-kick.yml exists (pull_request run dispatching release-send on main), per handoffs/2522-plan.md 'The fix (c)'. handoffs/2445-build.md:20 is the earlier note of the same fault. No drop or new decision is needed (R3). Plan: no code change; verify by stated assumption A1 (the kick's dispatched release-send run starts, from github-actions[bot]) on the next handover PR, then close this ticket as already fixed by #2522. Duplicates not merged (subjects unverified).",
    "actions": [],
    "session": "st-5007-270102113630"
+  },
+  {
+   "n": 7423,
+   "task": 4947,
+   "ticket": 138,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "No open question for Jason: the ticket is Tier I and was escalated only because its time allowed passed (thread, 2027-01-01 21:40). The ADR check's 'open' result only lists two FAQ entries on Founder rulings, and none of them sets a 1,500-character cut. Checked the live mirror: SupportRun.php has several mb_substr(...,0,1500) cuts (lines 1769, 3342) and a 1,500-character refusal with a reason at line 3143. Ruling: a person's words are never cut (R12/R3); a 4,000-character ruling is kept whole, or refused with the reason shown, as the Done-when says. Task #625 (locate the cause) proceeds.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: a Founder ruling must never be silently cut. Keep it whole up to a stated limit, or refuse it with the reason shown (as line 3143 does). The fix is measured by ruling-length-test. Task #625 goes on.",
+     "cite": "CLAUDE.md R3 and R12 (a person's words are never overwritten); ticket Done-when"
+    }
+   ],
+   "session": "st-4947-270102113702"
   }
  ]
 }
