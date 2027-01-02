@@ -98318,6 +98318,16 @@
    "run": "53293860724",
    "evidence": "Actions run 53293860724 started (call st-5039-270102115554)",
    "session": "st-5039-270102115554"
+  },
+  {
+   "n": 7458,
+   "task": 5035,
+   "ticket": 760,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request and ApiBalance (api_floor_usd, decisions/0183 \u00a74.3; handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115): build job rel-st5031-270102115222 for TRV-20261225-00085 task #5031 was not sent because the API balance was $1.98, at or under the $2.00 floor, so the site's AI and Batch sends pause. Not a bug in release_job.py, the job packet or the Batch lane (release_job.py only builds the job dict; nothing in it refuses on balance). The code auto-resent once and hit the same stop. Fix is a new console API balance reading above the floor (Thresholds & gates -> API balance), which lifts the stop at once; that is the CFO's lane per the floor rule. Then re-run task #5031 from TRV-20261225-00085. Category Alert / area config/releases fit; tier 1 and priority 3 are left for task #5036.",
+   "actions": [],
+   "session": "st-5035-270102115225"
   }
  ]
 }
