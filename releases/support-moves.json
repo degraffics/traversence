@@ -77323,6 +77323,23 @@
    "run": "53247497678",
    "evidence": "Actions run 53247497678 started (call st-4014-270102042106)",
    "session": "st-4014-270102042106"
+  },
+  {
+   "n": 5753,
+   "task": 4004,
+   "ticket": 666,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed. The fix #2398 asked for (sync_log()/stale_base() in tools/page-audit/package_gate.py) is already in main: git merge-base --is-ancestor confirms 9ec1804a1 and f45d96187 are in HEAD; python3 tools/support-step3-tests/stale_base_test.py: Ran 11 tests, OK. No data fix, setting or code change; no release (release jobs write only PHP site files, so the job answered CANNOT correctly). Do not re-request the Batch job.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Nothing to build: package_gate.py sync_log()/stale_base() is in main (9ec1804a1, f45d96187) and stale_base_test.py passes 11 tests.",
+     "cite": "git merge-base --is-ancestor; tools/support-step3-tests/stale_base_test.py"
+    }
+   ],
+   "session": "st-4004-270102041702"
   }
  ]
 }
