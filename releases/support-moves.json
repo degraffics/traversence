@@ -83448,6 +83448,38 @@
    "evidence": "Read the packet: request, 30-line thread, results of tasks 4302-4305 (task 4303/4304 read batch msgbatch_01QuLT1Qo6tHDeY6KTfE7U6M, cost $0.0153, stop end_turn). Fix decision: NOTHING NEEDED in site code, data or settings. The job's CANNOT rule worked as written; the cause was an incomplete job packet (bare 'Needs:' from plan task #2403, and its named files absent), not a fault in the site. No file or test changes, so no tests to run. Plan: (1) no edit to app/ui/admin-crawler.php, app-shell.php, FAQ or tools/search-tests; (2) the only follow-up is to re-request the release job for #2424 once task #2403's Needs text is filled in with a concrete fault and the files it names are in the task's files; re-sending the same batch as is would repeat the CANNOT. Tier 1, priority 3 unchanged; no Done-when set since no change ships from this ticket.",
    "actions": [],
    "session": "st-4314-270102061820"
+  },
+  {
+   "n": 6242,
+   "task": 4293,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json: thread, 5 rulings, 13 results and the named files (SupportQueue.php and SupportRun.php are now in the packet). Cause already found (tasks 4127/4128): standingFull()/answerHolder()/roleShort() name Jason for Pending/founder or Escalated at tier>=5 with no answer task; escalateWhy only blocks going past 5, so machinery reaches tier 5. None of the 14 listed tickets is a Founder ruling (build-job failures, release-path, queue and verify fixes), so by R20 and R0 none goes to Jason in a Decision Brief. This ticket was put at tier V only by the stop-twice hand-off, not by a Founder question. The blocker is the build: the release job's packet cannot carry SupportQueue.php and SupportRun.php (size limit), so it returns the same No-go; a rerun changes nothing. No test run: no live DB in this job.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision (CEO): this ticket is machinery, not a Founder ruling; it does not go to Jason. Re-tier to IV. The 14 other listed tickets are each decided in their own tier lane; any at tier 5 or Pending/founder with no ADR-checked Decision Brief is re-tiered to IV and answered by its tier owner. The code fix (SupportQueue refuses entry to tier 5 or Pending/founder without a recorded Decision Brief, plus the test) is too large for the release job, so it goes to a builder session started by hand as an expedited machinery fix (R0, 0184 section 8), the same route as the ruling on #4181 and ticket 678.",
+     "cite": "CLAUDE.md R20, R0; decisions/0184 sections 1-2 and 8"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 4,
+     "cite": "CLAUDE.md R20: only a Founder ruling is Tier 5; this is machinery"
+    },
+    {
+     "type": "task_add",
+     "task": "Build by hand (expedited machinery fix): in app/lib/SupportQueue.php and app/lib/SupportRun.php, refuse entry to tier 5 or Pending/founder unless an ADR-checked Decision Brief is recorded on the ticket; re-tier existing machinery tickets at tier 5 or Pending/founder to IV citing R20; add the test that a machinery ticket is never put to Jason",
+     "action": "build",
+     "agent": "CTO"
+    },
+    {
+     "type": "reply",
+     "body": "Decision: nothing changes on the site yet. None of the 15 is a Founder ruling, so none is put to Jason. They are re-tiered to IV and answered in their own lanes. The code fix needs a builder session started by hand because the release job cannot carry the two files."
+    }
+   ],
+   "session": "st-4293-270102061858"
   }
  ]
 }
