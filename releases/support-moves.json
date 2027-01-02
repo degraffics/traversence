@@ -88544,6 +88544,22 @@
    "evidence": "Read the request and thread. Cause: build job rel-st4548-270102080617 for task #4548 (TRV-20261225-00041) was not sent because the API balance was $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The site holds AI and Batch sends until the balance is topped up. The code retried once and hit the same refusal. This is not a defect in the job's packet, tools/batch/release_job.py or tools/pm-task/test_land.py. The fix is a balance top-up (money, Tier 5 hold per R19/R36), then re-run task #4548 from its ticket. No code change is needed. Not run: I ran no tests, since the cause is the balance and not the code.",
    "actions": [],
    "session": "st-4551-270102080619"
+  },
+  {
+   "n": 6656,
+   "task": 4555,
+   "ticket": 91,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #4554 was not sent twice (original and its one retry): API balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 s4.3). A rerun cannot pass until the balance is topped up, a money matter held at Tier 5. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build job for task #4554 refused twice: API balance $1.98 is under the $2.00 floor (decisions/0183 s4.3); a retry cannot succeed without a top-up, a Tier 5 money matter."
+    }
+   ],
+   "session": "st-4555-270102080642"
   }
  ]
 }
