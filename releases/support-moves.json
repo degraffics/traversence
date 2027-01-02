@@ -73829,6 +73829,40 @@
    "run": "53237941576",
    "evidence": "Actions run 53237941576 started (call st-3864-270102024808)",
    "session": "st-3864-270102024808"
+  },
+  {
+   "n": 5470,
+   "task": 3768,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and thread. Task #3630 (PATCH blocks + four files + send.py + re-run #2254) timed out twice at 90 min with no result; #3503 had already written the plan but nothing is in main (app/lib/BuildFiles.php and tools/batch-tests/build_files_outline.php do not exist). The cause is scope, not the design: one run cannot do it all. Tier III, machinery fix by a session (R0/0184 \u00a78), no Jason approval. Decision: split into three small tasks, each under 20 turns, in order.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Task #3630 is not run a third time: it was too big for one run. Split in order: (1) new files only: app/lib/BuildFiles.php::given (whole file if it fits, else outline with line numbers plus named slices path#Class::method) and tools/batch-tests/build_files_outline.php, test PASS, commit to main; (2) SupportRun::sendBuildJob calls BuildFiles::given (read only that slice of SupportRun.php; keep the 150000 total) and release_job.py prompt updated, extended build_job tests PASS; (3) ReleaseJob PATCH blocks (old text exactly once, else CANNOT; never a partial file), send.py the release, then re-run #2254. Each task commits before ending. Not Jason approval; Tier III, decided here.",
+     "cite": "decisions/0184 s8; CLAUDE.md R0, R6 (big ticket split into releases that each fit)"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 1 of 3: create app/lib/BuildFiles.php with given(path, txt, room, slices) (whole file if it fits, else outline with line numbers plus named slices path#Class::method and slices the task text names) and tools/batch-tests/build_files_outline.php; run the test with php tools/batch-tests/build_files_outline.php \"$SITE_APP\"; commit to main. New files only; do not open SupportRun.php or ReleaseJob.php.",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 2 of 3 (after 1): in SupportRun::sendBuildJob replace the drop-whole-file branch with BuildFiles::given (also read paths named in the task text and request; keep the 150000 total); update tools/batch/release_job.py prompt for outline plus slices; extended build_job tests PASS; commit to main. Read only sendBuildJob by line range, not the whole file.",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix 3 of 3 (after 2): add ReleaseJob PATCH-block handling (old text must occur exactly once, else CANNOT; never a partial file) with its test; ship BuildFiles.php, SupportRun.php, ReleaseJob.php, release_job.py and the test with send.py as one release naming this ticket; when live and byte-checked, re-run task #2254 (TRV-20261226-00062).",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3768-270102024503"
   }
  ]
 }
