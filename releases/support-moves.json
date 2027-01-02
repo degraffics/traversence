@@ -99979,6 +99979,22 @@
    "run": "53297886443",
    "evidence": "Actions run 53297886443 started (call st-5127-270102123238)",
    "session": "st-5127-270102123238"
+  },
+  {
+   "n": 7594,
+   "task": 5116,
+   "ticket": 144,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, Resolving; builds on CIO's Prior Ruling Check #5105, no ruling conflicts, nothing dropped, so no --drops). SCOPE: SupportQueue::privacy() refuses cards, government IDs and a third person's contact details, and the reply's email subject goes through the same check. Out of scope: intake storage masking (maskCards stays), admin UI, other decisions. FILES AND FUNCTIONS (live mirror app/lib): (1) SupportQueue.php privacy() (l.1416): keep every existing rule; add (a) card refusal: digit runs of 13-19 (spaces/dashes allowed) that pass Luhn, reusing maskCards' run pattern and Luhn (l.817) via a shared private helper, message 'It has a card number: ...'; (b) government-ID refusal: SSN ddd-dd-dddd or 9 digits after ssn/social security, and passport/driver licence/national ID/ITIN number after its keyword, message 'It has a government ID number: ...'; (c) third person's contact: keep email/phone rules, also refuse a contact after 'my neighbour/his/her/their phone|email|number' is not needed beyond email/phone, so wording 'leave other people's details out' stays. (2) SupportQueue.php l.1056 (replyEmail) and l.1497 (respond): build $title first, then privacy($pdo, $title) (for replyEmail with the contact address removed as the body is); a refusal throws, so it is held and never sent. (3) replyHeld() l.1436: add branches 'Not sent yet: it includes a card number / a government ID number. Remove it, then send.' and a subject branch ('the subject line of the email'); replyHeld gets an optional $subject argument checked the same way and its callers pass the ticket's subject. (4) SupportIntake.php heldKind() l.345: map 'card number' => 'a card number', 'government ID' => 'a government ID number'. TESTS: new tools/support-step5-tests/reply_check_test.php (the Done-when's reply-check-test), run as php tools/support-step5-tests/reply_check_test.php \"$SITE_APP\": the audit's sample sentences each refused, with PASS/FAIL lines: 'Card [card ending 1111, masked]' style real Luhn 4111 1111 1111 1111 and 4111-1111-1111-1111; 'My SSN is 123-45-6789'; 'Passport number X12345678'; maria@gmail.com and 555-123-4567; each placed in the SUBJECT of a ticket so the title is refused by replyEmail and respond; negatives that must pass (ordinary sentence, @traversence.com address, a 16-digit non-Luhn number, ticket numbers TRV-20261225-00092, order/ZIP numbers); replyHeld wording per kind. Regression: php tools/support-step5-tests/reply_step.php \"$SITE_APP\" stays 57 checks 0 failed. INTEGRATION MAP: privacy() callers are recordReply/replyEmail (l.1056), respond (l.1497), replyHeld (l.1436) and SupportIntake::heldKind (l.345); all ride the one function, so intake holds of requests also gain card and ID kinds (intended, 0184 s1 'sensitive details are held'); the false-positive risk (long order numbers) is covered by the Luhn and keyword requirements and the negative tests. FAQ (R16): add/update a faq entry under app/ui/faq/ saying a staff reply is held if it has a card, ID or other person's contact. PHP 8.0 syntax (R37). CLAIMS: claim by checkout.py app/lib/SupportQueue.php, app/lib/SupportIntake.php, the new test, the faq file; start from the newest live copy; one release, shipped via send.py with ticket 144; Done-when unchanged: reply-check-test passes on the audit's sample sentences with the subject included. Code read at the named lines to confirm.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 5116,
+     "evidence": "Plan names its files, functions and tests; recorded as the evidence."
+    }
+   ],
+   "session": "st-5116-270102122737"
   }
  ]
 }
