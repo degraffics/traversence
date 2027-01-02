@@ -90483,6 +90483,16 @@
    "run": "53274494225",
    "evidence": "Actions run 53274494225 started (call st-4659-270102085002)",
    "session": "st-4659-270102085002"
+  },
+  {
+   "n": 6817,
+   "task": 520,
+   "ticket": 105,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json, decisions/0184, faq.md and the mirror's app/ui/faq/. Cause in the data: 134 of faq.md's 134 'I'm on the Traversence team.' questions share that opening, and the ADR check's anchors are cut at ~60 characters (faq.md#i-m-on-the-traversence-team-how-do-we-know-the-project-manag), so it matches on the shared prefix and lists near-identical entries as competing; the duplicate check matches the same way (runs 1-2 vs 3-4 list different ticket sets). Correction to task 4613's ruling and the earlier diagnosis: the third cited entry DOES exist, as its own file site/app/ui/faq/030-the-directory-get-local/2940-i-m-on-the-traversence-team-how-do-we-know-the-project-manag.md (FAQ entries are per-file under app/ui/faq/, #2035 r3d); faq.md (lines 513, 535) lacks it, so a grep of faq.md alone misses it. Its content (rescue counting, #2061) differs from 513 (how the PM decides) and 535 (what the ADR check is), so the three are distinct questions and none sets the others. Fix direction, not built (R5): match the ADR check on the whole question text, not the truncated prefix slug, and search app/ui/faq/ as well as faq.md. Ticket fields (category Issue, area config/control, tier 1) stay as confirmed by task 521. No code changed, no test run.",
+   "actions": [],
+   "session": "st-520-270102084516"
   }
  ]
 }
