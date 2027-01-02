@@ -89688,6 +89688,22 @@
    "evidence": "Cause read from the ticket request: build job rel-st4592-270102082820 (task #4592 on TRV-20261225-00046) was not sent because the API balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3; ApiBalance.php: at the floor the site's AI and Batch sends wait and a ticket opens in the CFO's lane). The automatic re-send hit the same refusal. It is a funding condition, not a defect in the job packet, tools/batch/release_job.py or the Batch lane, so no code fix is needed. Fix: the balance must rise above $2.00 (a top-up, CFO lane, R36), then task #4592 is re-run from its ticket. Category Alert / area config/releases stand. Not run: no tests, since no code is involved.",
    "actions": [],
    "session": "st-4610-270102082824"
+  },
+  {
+   "n": 6750,
+   "task": 4607,
+   "ticket": 98,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #4592 failed twice (original + its one retry) with the same No-go: API balance $1.98 is at/under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3), so the build job was never sent. Its fix is already ruled (#4525, align.py release_problem); only the build send is blocked, and a third identical run would fail the same way. Topping up the balance is beyond Tier I; machinery ticket TRV-20270102-00075 is open. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build task #4592 cannot be sent: API balance is under the floor (decisions/0183 s4.3); retried once, same No-go. Needs a balance top-up above the floor; the fix itself is already ruled."
+    }
+   ],
+   "session": "st-4607-270102082820"
   }
  ]
 }
