@@ -93332,6 +93332,16 @@
    "run": "53280297581",
    "evidence": "Actions run 53280297581 started (call st-4724-270102094603)",
    "session": "st-4724-270102094603"
+  },
+  {
+   "n": 7054,
+   "task": 4782,
+   "ticket": 736,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread, 3 earlier results and tools/batch/release_job.py. Category Alert and area config/releases confirmed: the site's own code raised it (0184 \u00a71), and the failing component is the releases build-job lane. Priority 3 and tier 1 confirmed as provisionally stored. The error is 'API balance $1.98, at or under its floor of $2.00 (api_floor_usd; 0183 \u00a74.3)'. The floor guard refused the send, so release_job.py and the packet are not at fault. Re-running the task will fail again until the API balance is topped up above the floor; that is a money matter for the CFO/Tier 5 lane, not a code fix. The ADR check is open for 0184, and the duplicate check found none.",
+   "actions": [],
+   "session": "st-4782-270102094122"
   }
  ]
 }
