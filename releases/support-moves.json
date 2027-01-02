@@ -82731,6 +82731,27 @@
    "evidence": "Cause located in the data, not a defect in the code. (1) app/data/support-paused.json: off=true, off_why records Jason's 2026-12-31 ruling (move 1398) lifting the pause; allow list kept per R3, so the 'allow list starts at TRV-20261218-00003' item is moot. (2) Thread: release support-queue-turn-2426 live and byte-checked 2026-12-25 06:31; the ticket went Escalated/Due only because Diagnosing ran 1445 of 1440 min; no open question (task #4192 ruling). (3) php tools/support-step5-tests/queue_turn.php $SITE_APP: 'all 62 passed', incl. ticket-by-ticket queue order and a turn passed at a queue-code release's Live event. Order rule is decisions/0184 (queue order; run cap 6, RUN_CAP). Verify's 'Unread' came from Done-when lacking a selector/test the code could read; task #456 needs a person to read it against that test and 0184.",
    "actions": [],
    "session": "st-392-270102060112"
+  },
+  {
+   "n": 6182,
+   "task": 4283,
+   "ticket": 691,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or site code fix). Checked: tools/page-audit/rules_registry.py line 57 already carries the TRIMMED-source refusal (commit 483f1b55a8, #2392); python3 tools/rules-tests/test_rules_registry.py: Ran 11 tests, OK; python3 tools/page-audit/rules_registry.py: Go, 58 rules, 37 gaps. The Batch job rel-st4270-270102055501 answered CANNOT by design: ReleaseJob builds whole PHP 8.0 files for app/lib and website only, and a Python tool with a python3 test is outside that format, so re-requesting it with the files supplied would refuse again. Any further change to these two files goes as a session/PR build, not a Batch release. No files change in this step; no test to add.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2425 names a build lane that fits a Python tools change (a session/PR build, not the PHP Batch release job), or is closed as already in main (#2392, rules_registry check Go, 11 tests OK).",
+     "cite": "task 4275/4276 results: ReleaseJob is PHP-only; commit 483f1b55a8"
+    },
+    {
+     "type": "reply",
+     "body": "Nothing needed on the site. The Batch job refused correctly: it builds PHP 8.0 site files only, and this change is Python tooling. The change it names is already in main (#2392) and its check and tests pass. Re-requesting the job with these files would refuse again, so ticket #2425 should go to a session/PR build if anything more is needed, or close."
+    }
+   ],
+   "session": "st-4283-270102060240"
   }
  ]
 }
