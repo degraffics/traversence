@@ -77801,6 +77801,22 @@
    "evidence": "Read the alert's source: research/ai-results/site-build-rel-st4022-270102042327/rel-st4022-270102042327.md (batch msgbatch_012L7LMo9pQwcQa3aH6QuoKe, ticket #2400) and tools/page-audit/package_gate.py. Cause: the batch job for #2400 was a tooling fix (package_gate.py sync_log()/stale_base(), Python, in tools/page-audit/) but was sent as a site-release build (PHP 8.0, php CLI tests, scope app/lib + website). The job was given no source for package_gate.py, stale_base_test.py or test_package_gate.py, so it answered CANNOT rather than guess. The gap is in how the job was made (wrong kind, no files), not a fault in the site. Fix: re-request as a repo-tooling change with the full text of package_gate.py and tools/support-step3-tests/stale_base_test.py + test_package_gate.py supplied, not as a site release zip. Both files exist in the tree. Ticket tier 1 and priority 3 look right. Not a duplicate (Diagnostic run 1).",
    "actions": [],
    "session": "st-4026-270102042512"
+  },
+  {
+   "n": 5790,
+   "task": 3991,
+   "ticket": 48,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked tools/page-audit/donewhen.py chain_compare (send.py pipeline_check calls it): a zip whose chain test does not finish (mine['whole'] false, or a non-zero exit with no failures named) is refused with ok False; a whole run with only live's failures passes. tools/workflow-tests/chain_compare_test.py: Ran 14 tests, OK. test_the_zip_stops_it replays an early stop that names only live's failures (comment '#2405') and is refused. A full run with only live's failures passes (test_both_whole, say line 'fails the same N check(s) on the live copy'). So the Done-when appears already met by #2423 on main. Tier I decision: no new build. The Data & Ingestion task #329 (locate the cause) is not needed for code; verify and close.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "#2405 is already fixed in main by #2423 (donewhen.chain_compare): an early stop is refused, and a full run with only live failures passes. Nothing new to build; Verifying checks chain_compare_test.py.",
+     "cite": "tools/page-audit/donewhen.py chain_compare; tools/workflow-tests/chain_compare_test.py (14 tests OK, test_the_zip_stops_it)"
+    }
+   ],
+   "session": "st-3991-270102042552"
   }
  ]
 }
