@@ -75515,6 +75515,23 @@
    "evidence": "Request understood. Cause: gauge-requests.yml already accepts repository_dispatch [gauge-requests] and stage moves/Done already ask for it (tools/batch-tests/e2e_chain_test.php export r10, #224), but creating a Work ticket (queue.py new / the site) does not, so build-requests.json waits for the hourly cron. tools/page-audit/queue.py:204-211 (ticket.check refuses 'isn't open on the Work queue') only exempts a PM task call's own ticket, so queue.py record on a just-made ticket is refused until the export. Fix per PM ruling (task 3881): trigger the export on ticket creation; make record on a ticket newer than the last export trigger it or name the export it waits for; add tests. Tier 1 stays; supports CLAUDE.md R38, decisions/0182 Settled 1. Read: support-packet.json, gauge-requests.yml, queue.py.",
    "actions": [],
    "session": "st-280-270102032137"
+  },
+  {
+   "n": 5611,
+   "task": 3916,
+   "ticket": 658,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: the Batch job rel-st... answered CANNOT because tools/release-watch-tests/watch.php was not in its inputs; it is a test-only edit. The file exists at tools/release-watch-tests/watch.php (line 12 requires QueueDispatch, line 51 $records selects kind, body, rule with no kind filter). QueueDispatch::ensureRecords($pdo) exists (site/app/lib/QueueDispatch.php:352) and adds the 'rule' and 'role' columns. Ran php tools/release-watch-tests/watch.php \"$SITE_APP\": 51/54 passed. The 3 FAILs are 'and an incident on it', 'a later tick records no second incident' and 'with its incident'. They fail because $records counts non-incident records, such as the ADR-check rows the task adds. So the fix needs two edits: call QueueDispatch::ensureRecords($pdo) at setup, and add AND kind='incident' to $records. Next: re-request the job with tools/release-watch-tests/watch.php named in its files. Tier 1, priority 3 look right for a test-only change.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request the release job for tools/release-watch-tests/watch.php: call QueueDispatch::ensureRecords($pdo) at setup and add AND kind='incident' to $records, with the file named in its inputs. A test-only change needs a site file to ship with it, so the builder must pick one.",
+     "action": "build",
+     "agent": "Release & QA Engineering Lead"
+    }
+   ],
+   "session": "st-3916-270102032307"
   }
  ]
 }
