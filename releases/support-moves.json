@@ -100993,6 +100993,16 @@
    "evidence": "Read the alert (request + thread, sourced from system record build-job-st5159). Cause: build job rel-st5159-270102124900 for TRV-20261225-00095 task #5159 was not sent: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. Code re-sent it once and it failed the same way. It is a funds-floor guard working as designed, not a defect in the job packet, tools/batch/release_job.py, ReleaseJob or the Batch lane (release_job.py only builds the job; the refusal is the balance floor). Fix: the API balance must rise above $2.00 (a money matter held at the money line/Tier 5 under 0183 \u00a74; no session tops up), then re-run task #5159 from its ticket. No code change needed. Related tickets (119 others) likely share this same cause: worth checking if they are all the balance floor.",
    "actions": [],
    "session": "st-5163-270102124905"
+  },
+  {
+   "n": 7679,
+   "task": 5175,
+   "ticket": 148,
+   "event": "started",
+   "call": "st-5175-270102125352",
+   "run": "53300144917",
+   "evidence": "Actions run 53300144917 started (call st-5175-270102125352)",
+   "session": "st-5175-270102125352"
   }
  ]
 }
