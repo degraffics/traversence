@@ -99584,6 +99584,16 @@
    "evidence": "No-go. The only API balance reading available to me is the ticket's own: $1.98 (from the request), at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 \u00a74.3). No newer reading exists in the packet, thread (46 lines, earlier 5085 no-go too) or named files, and a session can't top up or read the live balance. Re-running #5049 now would be refused again at the door, so I did not re-run it. Next: a new balance reading above $2.00 (top-up or the site's balance gauge), then re-run task #5049 from TRV-20261225-00086.",
    "actions": [],
    "session": "st-5085-270102121902"
+  },
+  {
+   "n": 7561,
+   "task": 5101,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read: the build job rel-st5098 was refused by the API-balance guard, not by a code fault. The alert says the balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). ApiBalance.php (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:12,115) sets that floor, never spends it, and pauses the site's AI and Batch sends until a new console reading is above it. The re-send failed for the same reason. tools/batch/release_job.py only builds the job record and has no balance logic, so it needs no fix. Next step: a new API balance reading above $2.00, which is in the CFO's lane (money, Thresholds & gates \u2192 API balance). Then re-run task #5098 on TRV-20261225-00089. Not run: no test was named for this step, and I did not read the live balance.",
+   "actions": [],
+   "session": "st-5101-270102122002"
   }
  ]
 }
