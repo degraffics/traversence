@@ -77970,6 +77970,16 @@
     }
    ],
    "session": "st-4037-270102042819"
+  },
+  {
+   "n": 5805,
+   "task": 326,
+   "ticket": 47,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: not a data fault; the ask is already built. site/app/admin/support-ticket-console.php:508 renders each task row as <span class=tw>words</span><span class=tu>#<id> \u00b7 started <time></span> (#2527 r3b, t6-running), open rows and the Done/Withdrawn folds alike. tools/support-step5-tests/ticket_layout.php PASS 'the open task is a row: its words, #id \u00b7 started' (18 checks, 0 failed). tools/support-step5-tests/ticket.mjs line 32 checks the #N under each row at both widths (w loops 1280 and 390; 390 also checks row height); I did not run it. Gap left: the live read (tools/page-audit/live-read.mjs support read) only takes page text via the same DOM, so #N is present there if the page renders it, but no live-read expect checks it. The ticket's request (on ticket 2, move 326) predates the page change. Suggest: confirm on the live page, then close as already done, or add one live-read expect for #N.",
+   "actions": [],
+   "session": "st-326-270102042841"
   }
  ]
 }
