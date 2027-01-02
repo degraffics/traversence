@@ -88570,6 +88570,22 @@
    "evidence": "Read the request, thread and tools/batch/release_job.py. Cause: build job rel-st4554-270102080642 (ticket TRV-20261225-00039, task #4554) was refused at send by the API-balance guard: the balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, 0183 \u00a74.3; default $2.00 confirmed in tools/batch-tests/e2e_chain_test.php:879). The automatic re-send failed for the same reason. Not a defect in release_job.py, the job packet or the Batch lane: release_job.py only builds the job dict (id, ticket, model, files) and has no balance logic. Resolution is a balance top-up (money, so the CFO/Tier 5 hold per 0183/R36), then re-run task #4554 from its ticket. Nothing was changed.",
    "actions": [],
    "session": "st-4558-270102080645"
+  },
+  {
+   "n": 6658,
+   "task": 4560,
+   "ticket": 92,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (extends in place, R3; no drops, no new input; ruling #4484 and CIO check #4539 cover it). SCOPE: tools/page-audit/live_read_words.py (main ~l.95-116, run_log), .github/workflows/live-read.yml (l.47-48 call description, comment l.7), tools/liveread-words-tests/test_live_read_words.py, README.md:58, tools/README.md:32. Not touched: verifier_read.py (already matches by call). CHANGES: (1) live_read_words.py: new --call <id>; new function run_owner_ok(run, call) does gh api REPO/runs/<id> --jq .display_title and requires the title to end with ' '+call; in main, before run_log, for a run (not --log/--open): empty --call refused unless --keep; mismatch or gh failure refused, exit 2, stderr says whose run it is, no read and no DELETE issued; --log/--open unchanged; --keep (read without delete) allowed without --call. (2) live-read.yml: reword call input description/comment: by-hand runs must pass call=<session id> so the run name carries it; empty only for legacy; no new input, run-name unchanged. (3) README.md:58 and tools/README.md:32: document 'live_read_words.py <run id> --call <session id>' and that the run is matched by its name, never 'the newest run'. TESTS (test_live_read_words.py, stubbed gh, no network): delete refused with no --call (exit 2, no DELETE); refused with mismatched call, no DELETE and no log read; allowed and DELETE issued when title ends with call; --keep without --call still reads, never deletes; --log path unchanged; suffix check not fooled by a call that is a substring of another id. Run: python3 tools/liveread-words-tests/test_live_read_words.py. INTEGRATION MAP: callers of live_read_words.py = sessions by hand and the documented Confirm-call step (0182 2026-12-04 note); both must pass --call. CLAIMS: checkout.py claim of the 5 files above, start from newest live copy, one release; release.json names ticket 92. DONE-WHEN unchanged: call input in the run name (exists), documented steps match by id (README x2, workflow), refusal of delete without it (code plus tests). Not run: no test executed in this planning step.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4560,
+     "evidence": "plan recorded with files, functions and tests"
+    }
+   ],
+   "session": "st-4560-270102080742"
   }
  ]
 }
