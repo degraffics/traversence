@@ -78471,6 +78471,22 @@
    "run": "53249748475",
    "evidence": "Actions run 53249748475 started (call st-4071-270102044323)",
    "session": "st-4071-270102044323"
+  },
+  {
+   "n": 5846,
+   "task": 4061,
+   "ticket": 49,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no prior ruling blocks this. 0069 (app/ is the never-served backend: lib, data, ui, migrations) and 0110 (data realms) say nothing against laying a zip's app/ files over a copy of live for a test; the PM's ruling (Tier I, CLAUDE.md R3/R5) and the Done-when agree. Cause confirmed in tools/page-audit/donewhen.py chain_compare (line ~608): run([n for n in names if n.startswith('app/lib/')]) drops the zip's other app/ files; send.pipeline_check only calls it. Handoffs 1136-chain-r12, 2397, 2423 describe chain_compare's live-baseline comparison (new/missing/skipped vs run([])); it must stay unchanged. PLAN. (1) tools/page-audit/donewhen.py chain_compare: change the zip run to run([n for n in names if n.startswith('app/')]), so every app/ file in the zip (lib, data, admin, ui, migrations) is written over the copy of live's sync-app/lib and sync-app/admin, as layover.py does; in run() also copy live's sync-app/data when present (before the overlay) so a lib file needing an existing live data file is not refused either; keep live baseline run([]), the new/missing/skipped comparison, and the docstring (update 'app/lib/ files' wording). Do not touch website/ or trvgo/ names. Nothing removed (R3). (2) tools/page-audit/test_r12_sends.py, class Gate708 (or new Gate2406 beside it): add test (a) zip with app/lib/ReleaseWatch.php that requires app/data/New.php, both in the zip, e2e stub checks the data file exists under $argv[1]/data and passes (pipeline_check returns ''); test (b) same zip minus the data file, or a zip with 'bad' lib, still returns a refusal containing 'new with this zip'; keep the existing two Gate708 tests passing. (3) Run: python3 -m pytest -q tools/page-audit/test_r12_sends.py and the donewhen/send tests in tools/page-audit; cite PASS lines. (4) FAQ: no visitor-facing change, so no entry. Release through send.py with ticket 49's release.json; tier I.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (CIO, Tier IV): no conflict with 0069, 0110 or the 1136/2397/2423 chain-test handoffs; plan: donewhen.chain_compare lays every app/ file of the zip (and live app/data) over the live copy; tests added in test_r12_sends.py for pass and fail cases.",
+     "cite": "decisions/0069; decisions/0110; handoffs/2423-plan.md; CLAUDE.md R3, R5"
+    }
+   ],
+   "session": "st-4061-270102043923"
   }
  ]
 }
