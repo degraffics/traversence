@@ -3,6 +3,8 @@
 Ticket: R4, texts to subscribers (support key `ses-944d2edee547`; parent `ses-41a0fe6eaa5d`). Asked for by Jason on
 2027-01-02 ("Brief the attorney review"). Prepared from `research/2027-01-02-listing-crm-prospects.md` §8 and §10.
 
+**Ruled: A** (Jason, 2027-01-02): advised, not required. Recorded in 0141 as a note before §9. The rest of this brief is kept as it was.
+
 **Decision (nothing changes on the site yet).** It holds only R4. R1 to R3 (subscribers, export, email) don't wait on it.
 
 ## 1. The area and the rule

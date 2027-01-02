@@ -68,8 +68,8 @@ business, and each consent stands on its own.
    - **Topics:** the business's own list, each unticked. We suggest a starter set by kind of business; a theater gets
      Movie Schedule, Special Events, Donation Info & Mission Programs, Special Offers. The business can rename, add or
      retire topics; a retired topic is never reused for something else.
-   - Each way shows its own disclosure, in plain words, next to its box (wording reviewed by an attorney before
-     launch, as 0141 §8 requires).
+   - Each way shows its own disclosure, in plain words, next to its box (our own wording from the carriers' templates; an
+     attorney's review is advised, not required: Jason, 2027-01-02, 0141's note).
 3. **Confirming, before anything is sent:**
    - **Email:** a confirmation link by email (double opt-in). No campaign mail until it's clicked.
    - **Text:** one confirmation text: "Reply YES to get texts from Hometown Theater. Msg & data rates may apply.
@@ -152,7 +152,7 @@ it is the bot limits in §3.6, not a cap.
 without texts, the Text box still collects numbers and their consent. The YES text goes out when the business turns
 texts on, and nothing is texted to a number before its YES.
 
-## 8. Laws to check with the attorney before launch
+## 8. Laws the wording and the build must meet (an attorney's review advised, not required: Jason, 2027-01-02)
 
 - **CAN-SPAM:** sender named, postal address, working unsubscribe honored within 10 business days (ours is at once).
 - **TCPA:**
@@ -212,7 +212,7 @@ Every release: its own support ticket; the design gate before anything people se
 - **The signup page:** a public page for each listing, with no session needed (like the Gallery's guest link, 0126).
   - The same form key and limits as the business's question form, for bots.
   - Four unticked ways, each with its disclosure; topics, unticked.
-  - The wording is a versioned `LegalTexts` template, **marked draft until the attorney reviews it**.
+  - The wording is a versioned `LegalTexts` template; a later attorney's change is a new version (Jason, 2027-01-02, ruling A).
   - "Make a GO Code for this page" uses `QrIssue` (the listing's free codes) and the short link `ShortCodes`.
 - **Email confirmation** (double opt-in) through `SesMail` `personal`, as free system mail (§7).
 - **The settings link**, no account: change ways and topics, pause or stop; a stopped way is stopped at once.
@@ -266,9 +266,10 @@ Every release: its own support ticket; the design gate before anything people se
 ### R4. Texts (Strategic and up; a text top-up on Core)
 
 **Waits on:**
-- the attorney-reviewed wording (0141 §8; hiring one is spend, so the money line and Tier 5 hold decide when);
-- the updated Twilio entry in `OutsideServices.php`, with each business's 10DLC brand and campaign costs covered by
-  the plan or charged first (R36).
+- the updated Twilio entry in `OutsideServices.php`, with each business's 10DLC brand and campaign costs covered by the
+  plan or charged first (R36).
+- **Not on an attorney** (Jason, 2027-01-02, ruling A: advised, not required; 0141's note). The wording is built from
+  the carriers' published opt-in templates; a later attorney's change is a new version.
 
 - **Per-business 10DLC registration** from the portal (the business's legal name and tax ID from Business
   Identification, 0141 §3; sample messages).
@@ -283,7 +284,7 @@ Every release: its own support ticket; the design gate before anything people se
   - a Core listing without a top-up is refused with the reason.
 
 **Tickets** (support queue; parent `ses-41a0fe6eaa5d`): R1 `ses-4941993ad5c2`, R2 `ses-211d7511b649`, R3
-`ses-4867a77692b2`, R4 `ses-944d2edee547`. In order: R2 and R3 need R1; R4 needs R1 and its two waits.
+`ses-4867a77692b2`, R4 `ses-944d2edee547`. In order: R2 and R3 need R1; R4 needs R1 and the Twilio cost entry.
 
 ### Later, not in these releases
 
