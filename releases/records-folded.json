@@ -1,18 +1,6 @@
 {
- "last": "e9412f47c519e1286c7936219ed21339d3f9d859",
+ "last": "0ff11100c71af6de3c23902df10355d62d6945f8",
  "folded": [
-  {
-   "id": "20270101T114004Z-3b36a8",
-   "session": "session_01CXLi5i9BvotZMgLbweXvpN",
-   "at": "2027-01-01T11:40:04Z",
-   "tool": "tools/page-audit/support_move.py",
-   "results": [
-    [
-     3474,
-     "sm-diagnosing-late-priority"
-    ]
-   ]
-  },
   {
    "id": "20270101T114109Z-c633c7",
    "session": "session_01CXLi5hgusLdQozcA9qgnrN",
@@ -6307,6 +6295,176 @@
    "tool": "tools/page-audit/support_move.py",
    "results": [
     5473
+   ]
+  },
+  {
+   "id": "20270102T025557Z-3d2825",
+   "session": "session_01CXLi5hSqHTUdMV2hLqXXwx",
+   "at": "2027-01-02T02:55:57Z",
+   "tool": "tools/page-audit/checkout.py",
+   "results": [
+    [
+     {
+      "path": "app/admin/tools.php",
+      "functions": [
+       "'market/codes'"
+      ],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the act handler refuses Repoint/Undo on a sold code (CTO move 5253)",
+      "since": "2027-01-02T02:03:05Z",
+      "expires": "2027-01-02T06:03:05Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "tools/trvgo-tests/offers.php",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the act handler refuses Repoint/Undo on a sold code (CTO move 5253)",
+      "since": "2027-01-02T02:03:05Z",
+      "expires": "2027-01-02T06:03:05Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "app/ui/faq/080-go-codes-and-short-links/0060-what-s-a-dynamic-go-code.md",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "app/ui/faq/080-go-codes-and-short-links/0020-what-do-go-codes-cost.md",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "app/ui/faq/080-go-codes-and-short-links/0137-what-s-the-difference-between-a-short-code-a-go-code-and-a-plain-qr.md",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "app/ui/faq/080-go-codes-and-short-links/0080-why-does-my-go-code-go-through-trvgo-us.md",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "app/lib/ShortCodes.php",
+      "functions": [
+       "canRoute",
+       "forPage",
+       "issueGo",
+       "resolve",
+       "update"
+      ],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {
+       "canRoute": [
+        "website/user/api/qr.php"
+       ],
+       "update": [
+        "website/user/api/qr.php"
+       ],
+       "forPage": [
+        "app/lib/Blocks.php",
+        "app/ui/gallery-ui.php",
+        "website/api/qr.php",
+        "website/api/short.php"
+       ],
+       "issueGo": [
+        "app/lib/QrIssue.php"
+       ],
+       "resolve": [
+        "app/lib/OwnCodes.php",
+        "app/lib/Promotions.php",
+        "trvgo/index.php"
+       ]
+      }
+     },
+     {
+      "path": "app/lib/QrIssue.php",
+      "functions": [
+       "fix",
+       "listFor"
+      ],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {
+       "fix": [
+        "website/api/go-codes.php"
+       ],
+       "listFor": [
+        "website/api/go-codes.php"
+       ]
+      }
+     },
+     {
+      "path": "website/qr/index.php",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "website/qr/manage.php",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     },
+     {
+      "path": "website/api/go-codes.php",
+      "functions": [],
+      "kind": "change",
+      "session": "session_01CXLi5gzU2J5uTMwJVH5Eu6",
+      "why": "#649 · support #649 r3: the r2 release's files, rebuilt unchanged as go-codes-dynamic-3 (CTO move 5253)",
+      "since": "2027-01-02T02:07:14Z",
+      "expires": "2027-01-02T06:07:14Z",
+      "release": "go-codes-dynamic-3",
+      "callers": {}
+     }
+    ]
    ]
   }
  ],
