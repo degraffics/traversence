@@ -83286,6 +83286,22 @@
    "run": "53259448538",
    "evidence": "Actions run 53259448538 started (call st-4291-270102062042)",
    "session": "st-4291-270102062042"
+  },
+  {
+   "n": 6229,
+   "task": 4312,
+   "ticket": 692,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed on the site. Checked: git merge-base --is-ancestor 5c49d5f7de HEAD = yes (PR #2910 is in main). Its diff (git show --stat) touches only tools/, handoffs/2423-plan.md and design/2397/words.md; no app/ or website/ file. Fix was e2e_chain_test.php (tools/batch-tests) made deterministic, proven by tools/batch-tests/chain_repeat_test.py and tools/workflow-tests/chain_compare_test.py. So no data fix, setting, code fix or release is needed; do not request the batch job again. Next: Release & QA verifies no app/ or website/ file is left to change, then Verifying.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "verifying",
+     "reason": "Fix is tools-only, already in main (PR #2910, 5c49d5f7de); no site release needed; Release & QA to verify per Done-when."
+    }
+   ],
+   "session": "st-4312-270102061607"
   }
  ]
 }
