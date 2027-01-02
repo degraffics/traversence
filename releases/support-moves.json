@@ -85047,6 +85047,27 @@
     }
    ],
    "session": "st-4399-270102065037"
+  },
+  {
+   "n": 6369,
+   "task": 4334,
+   "ticket": 80,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. The ADR check's 'open' line lists 0062, 0184 and two FAQ entries as candidates for a question about whether the release check tests something; none sets it. decisions/0062 (identities, sources, verification) opens with notes that 0133 then 0164 amend/supersede it (0164 R4, R6, R11, \u00a74.1), and it covers crawler identity records, not the release/support check. 0184 is the support queue itself. The duplicate check's list changed between runs (00001-00008, then 00026-00050), so it is not a reliable duplicate finding. Ruling: no existing decision sets this, so it is not 'already set' and not a duplicate; the ticket is an ordinary Tier I question, and the Diagnostic should go on to its remaining steps (task #440), with 0062 noted as not applicable.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "0062 (superseded by 0133, then 0164) does not set the question about what the release check tests; it is not the governing decision. The ticket is not already set and not a confirmed duplicate (the duplicate list changed between runs). Tier I: proceed with Diagnose step 3.",
+     "cite": "decisions/0062-identities-sources-and-verification.md notes; decisions/0164; decisions/0184"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 4390,
+     "reason": "Answered by the Project Manager decision on task #4334: the No-go was a non-matching ADR candidate list, not a blocker."
+    }
+   ],
+   "session": "st-4334-270102064955"
   }
  ]
 }
