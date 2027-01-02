@@ -87447,6 +87447,28 @@
    "run": "53268337376",
    "evidence": "Actions run 53268337376 started (call st-4507-270102074914)",
    "session": "st-4507-270102074914"
+  },
+  {
+   "n": 6566,
+   "task": 4502,
+   "ticket": 647,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and app/lib/SupportRun.php sendBuildJob (~1770-1783): the Batch job gets only files named by path in Done tasks' evidence, capped at 150000 bytes total; app/lib/Releases.php is 235852 bytes (site/app/lib/Releases.php), so it is always skipped ('not given: size limit') and the job answers CANNOT whatever files are named; Access is app/admin/Access.php. Re-requesting the job with a files list (3921, 3926) cannot work. Tier I stays: machinery matter, decided in the PM lane.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The Batch release job cannot build a change to app/lib/Releases.php: the file (235852 bytes) exceeds the job's 150000-byte file cap in SupportRun::sendBuildJob, so it is never supplied. Do not re-request the job. The Releases::pages() fix and the checks_ok retry tick are built by a session as an expedited machinery fix (R0, 0184 \u00a78), editing the file in place from the live copy, with Access.php, the Permissions seed migration and AuditClock/ReleaseEnv read directly.",
+     "cite": "app/lib/SupportRun.php sendBuildJob; CLAUDE.md R0"
+    },
+    {
+     "type": "task_add",
+     "task": "Build by session (not the Batch job, Releases.php exceeds its 150000-byte cap): fix Releases::pages() so it no longer falls back to / and /faq.php, and add the retry tick for checks_ok null releases; edit app/lib/Releases.php in place, read app/admin/Access.php, the Permissions seed migration and AuditClock/ReleaseEnv directly; ship as one release naming this ticket, with tests",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-4502-270102074507"
   }
  ]
 }
