@@ -81434,6 +81434,16 @@
    "evidence": "Cause: rel-st2794-270102053304 answered CANNOT because its file packet was cut. The packet gave app/lib/SupportQueue.php as 30000 of 287016 bytes ('cut at 30000 bytes... read the rest from the mirror'), and website/api/support.php as a 71-byte stub ('not carried: the packet is at its size limit'). The job must return whole files, so it could not build safely. The files exist in full on the mirror (traverse-3way-sync/sync-app/lib/SupportQueue.php 287016 bytes; sync-storage/api/support.php 18279 bytes), so nothing is missing from the repo. The cause is a size limit in the packet builder, not an absent file. The ADR check found this already set (faq.md team entry); no duplicate open ticket. Fix: the job needs a narrower scope, e.g. split by function or an edit-based return for a file over the limit, or a Batch input that carries the whole named file; the release job should not be re-requested with the same files. Tier 1 and priority 3 stay as provisional; Project Manager confirms them in task 4213.",
    "actions": [],
    "session": "st-4212-270102053807"
+  },
+  {
+   "n": 6078,
+   "task": 4216,
+   "ticket": 65,
+   "event": "started",
+   "call": "st-4216-270102054240",
+   "run": "53255652866",
+   "evidence": "Actions run 53255652866 started (call st-4216-270102054240)",
+   "session": "st-4216-270102054240"
   }
  ]
 }
