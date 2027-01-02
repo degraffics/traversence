@@ -100258,6 +100258,22 @@
    "run": "53298493602",
    "evidence": "Actions run 53298493602 started (call st-5144-270102123817)",
    "session": "st-5144-270102123817"
+  },
+  {
+   "n": 7618,
+   "task": 5129,
+   "ticket": 144,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #5128's No-go: build job rel-st5128-270102123352 not sent because the API balance is 1.98 USD, under the 2.00 USD floor (api_floor_usd, decisions/0183 \u00a74.3). The retry already ran once and failed the same way; machinery ticket TRV-20270102-00124 is open. Running again cannot succeed until the balance is topped up, which is above the PM's authority, so I chose Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 5128 cannot run: the API balance (1.98 USD) is under its 2.00 USD floor (0183 \u00a74.3). The retry failed the same way, and only a balance top-up fixes it, which is not the PM to decide."
+    }
+   ],
+   "session": "st-5129-270102123352"
   }
  ]
 }
