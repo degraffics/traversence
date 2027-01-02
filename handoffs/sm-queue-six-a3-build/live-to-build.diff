@@ -1,0 +1,58 @@
+--- live/app/lib/SupportRun.php
++++ build/app/lib/SupportRun.php
+@@ -3603,8 +3603,8 @@
+     /**
+      * #644 Release A's data fix (CTO ruling, moves 4747/4750; support key sm-queue-six-tickets): each open 'A support move was not applied'
+      * ticket the old alertMove opened (intake_key 'system:support-move-…') is merged into the ticket its detail names, following a chain of
+-     * them to the first real ticket; merge only, never a delete, each undone with the ticket's Undo of merge (SupportQueue::unmerge). One that
+-     * names no open ticket stays as it is, and one whose merge was undone ("Merge undone:" on its thread) is never folded again (CTO No-go
++     * them to the first real ticket, open or Closed (a Closed one stays Closed: #644 A3, decision 4990); merge only, never a delete, each undone with
++     * the ticket's Undo of merge (SupportQueue::unmerge). One that names no ticket stays as it is, and one whose merge was undone ("Merge undone:" on its thread) is never folded again (CTO No-go
+      * 4812). Read 200 at a time by id, so ones that stay never hide later ones; a chain is followed past that window (Release & QA, 4813).
+      * Runs after each ping's moves; once none is open it reads one row and does nothing. Returns how many merged.
+      */
+@@ -3627,8 +3627,8 @@
+                     if ($to === '' || isset($seen[$to])) continue;
+                     $q2 = $pdo->prepare("SELECT id, merged_into, status FROM support_tickets WHERE ticket_no = ?"); $q2->execute([$to]); $k = $q2->fetch(PDO::FETCH_ASSOC);
+                     if ($k && $k['merged_into'] !== null) { $q2 = $pdo->prepare('SELECT id, merged_into, status FROM support_tickets WHERE id = ?'); $q2->execute([(int) $k['merged_into']]); $k = $q2->fetch(PDO::FETCH_ASSOC); }
+-                    if (!$k || $k['merged_into'] !== null || (string) $k['status'] === 'Closed') continue;
+-                    try { if (SupportQueue::merge($pdo, (int) $r['id'], (int) $k['id'], 'the system', '', 'a support move that is not applied is told on its own ticket (#644); Undo of merge brings it back') !== '') { $n++; $alert[(string) $r['ticket_no']] = false; } }
++                    if (!$k || $k['merged_into'] !== null) continue;   // #644 A3 (decision 4990): a Closed source takes its Alert tickets too, and stays Closed (the Alerts 626-641 each named one)
++                    try { if (SupportQueue::merge($pdo, (int) $r['id'], (int) $k['id'], 'the system', '', 'a support move that is not applied is told on its own ticket (#644); Undo of merge brings it back', null, true) !== '') { $n++; $alert[(string) $r['ticket_no']] = false; } }
+                     catch (Throwable $x) { self::$lastError = $x->getMessage(); }
+                 }
+                 if (count($rows) < 200) break;
+--- live/app/lib/SupportQueue.php
++++ build/app/lib/SupportQueue.php
+@@ -1131,10 +1131,12 @@
+     /**
+      * Merge a duplicate into a keeper (the Work queue's consolidate semantics and wording, on support_tickets.merged_into; QueueReview::consolidate itself is
+      * keyed to control_gauge_tasks and is not called). The old ticket leaves the active queue; its status and history stay; one thread line on each.
+-     * Refused: into itself, into a ticket that is itself merged, a closed one, one that others are merged into. Returns the words for the line.
++     * Refused: into itself, into a ticket that is itself merged, a closed one (but for the Alert fold's code-only $intoClosed, #644 A3), one that others are merged into. Returns the words for the line.
+      */
+-    public static function merge(PDO $pdo, int $old, int $new, string $who, string $tz = '', string $why = '', ?callable $within = null): string
++    public static function merge(PDO $pdo, int $old, int $new, string $who, string $tz = '', string $why = '', ?callable $within = null, bool $intoClosed = false): string
+     {   // $within (#407, SupportSettle): run inside the merge's transaction before its commit; false rolls the merge back ('' returned), a throw rolls it back and is thrown
++        // $intoClosed (#644 Release A3, decision 4990): code only, passed by SupportRun::foldAlertTickets alone (an Alert ticket folded into its Closed source,
++        // which stays Closed); no person's path (website/api/support.php, the admin) passes it, so a person still reopens a Closed ticket first
+         self::ensure($pdo);
+         if ($old === $new) throw new RuntimeException('A ticket can\'t be merged into itself.');
+         $pdo->beginTransaction();
+@@ -1147,7 +1149,7 @@
+             if ($n['merged_into'] !== null) { $k = self::ticket($pdo, (int) $n['merged_into']); throw new RuntimeException('Ticket ' . $n['ticket_no'] . ' is itself merged into ' . ($k ? $k['ticket_no'] : '#' . (int) $n['merged_into']) . ': name that one.'); }
+             if ($o['merged_into'] !== null) { $pdo->rollBack(); $k = self::ticket($pdo, (int) $o['merged_into']); return 'already merged into ' . ($k ? $k['ticket_no'] : '#' . (int) $o['merged_into']); }
+             if ((string) $o['status'] === 'Closed') throw new RuntimeException('Ticket ' . $o['ticket_no'] . ' is already closed.');
+-            if ((string) $n['status'] === 'Closed') throw new RuntimeException('Ticket ' . $n['ticket_no'] . ' is closed: reopen it, or name another to merge into.');
++            if ((string) $n['status'] === 'Closed' && !$intoClosed) throw new RuntimeException('Ticket ' . $n['ticket_no'] . ' is closed: reopen it, or name another to merge into.');
+             $c = $pdo->prepare('SELECT COUNT(*) FROM support_tickets WHERE merged_into = ?'); $c->execute([$old]);
+             if ((int) $c->fetchColumn() > 0) throw new RuntimeException('Ticket ' . $o['ticket_no'] . ' has tickets merged into it: undo those first, or merge them into ' . $n['ticket_no'] . '.');
+             $pdo->prepare('UPDATE support_tickets SET merged_into = ?, merged_at = ? WHERE id = ?')->execute([$new, self::now(), $old]);
+--- live/faq0188
++++ build/faq0188
+@@ -1,4 +1,4 @@
+ ### What happens when a support move isn't applied?
+-Since 1 January 2027 (support ticket #644) a move that the site refuses (a session's or an agent's recorded result it can't apply) is told on its own ticket only: one line on the thread under "What has happened" says which move, why it was refused, and asks the Project Manager to record the result again (a new move) or withdraw the task. It no longer opens a separate "A support move was not applied" ticket: those tickets took places in the run, and a move on one of them could fail and open yet another, so real tickets waited. The ones it had already opened are merged into the ticket each one names (nothing is deleted; each keeps Undo of merge, and one brought back with it stays on its own).
++Since 1 January 2027 (support ticket #644) a move that the site refuses (a session's or an agent's recorded result it can't apply) is told on its own ticket only: one line on the thread under "What has happened" says which move, why it was refused, and asks the Project Manager to record the result again (a new move) or withdraw the task. It no longer opens a separate "A support move was not applied" ticket: those tickets took places in the run, and a move on one of them could fail and open yet another, so real tickets waited. The ones it had already opened are merged into the ticket each one names, a Closed one too since 2 January 2027 (it stays Closed; only this clean-up can merge into a Closed ticket, a person still reopens it first). Nothing is deleted; each keeps Undo of merge, and one brought back with it stays on its own.
+ 
+ The session manager still sees it: the Control board keeps one open alarm per ticket ("A support move was not applied"), however many of its moves were refused, naming the ticket to open. The same refusal seen again on a later push adds no second line. Staff only: this is the team's page (Dashboard & Pulse, Support queue).

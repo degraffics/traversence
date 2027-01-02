@@ -73,6 +73,22 @@ $ok('(6) the fold says where its merge note points: #644', $lines($a1, '%(#644)%
 $before = $tickets();
 SupportRun::fromGit($pdo, json_encode(['moves' => [['n' => 7900, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'v', 'session' => 'st-g']]]));
 $ok('(7) a failed move with no ticket takes noGo (a control log line) and opens no ticket', $tickets() === $before && (int) $pdo->query("SELECT COUNT(*) FROM control_log WHERE proc = 'support intake' AND what LIKE 'No-go: support move 7900 %'")->fetchColumn() === 1);
+// (8) #644 A3 (diagnosis move 4987, decision 4990): the live Alert tickets 626-641 each name a Closed source, and the fold skipped a Closed
+// target, so nothing folded. Now the fold merges into its Closed source (code only: merge's $intoClosed); the source stays Closed; Undo holds
+$cs = $mk('Closed source'); $csNo = (string) $S::ticket($pdo, $cs)['ticket_no']; $pdo->exec("UPDATE support_tickets SET status = 'Closed' WHERE id = " . (int) $cs);
+SupportIntake::receive('system', ['id' => 'support-move-cccccccccccc', 'what' => 'A support move was not applied', 'detail' => 'support move 21 (task #3) on ' . $csNo . ': refused: z', 'component' => 'support-queue'], $pdo);
+$a3 = (int) $pdo->query('SELECT MAX(id) FROM support_tickets')->fetchColumn();
+$ok('(8) an open Alert ticket names a Closed source before the fold', $a3 !== $cs && $S::ticket($pdo, $a3)['merged_into'] === null && (string) $S::ticket($pdo, $cs)['status'] === 'Closed');
+$move(['task' => $ta, 'ticket' => $a, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'c', 'session' => 'st-c8']);   // any ping's moves run the fold
+$ok('(8) the Alert ticket is merged into its Closed source (never deleted)', (int) $S::ticket($pdo, $a3)['merged_into'] === $cs, [$S::ticket($pdo, $a3)['merged_into'], $cs, SupportRun::$lastError ?? null]);
+$ok('(8) the source stays Closed, and its thread says the Alert was merged in', (string) $S::ticket($pdo, $cs)['status'] === 'Closed' && $lines($cs, '% merged into this ticket%') === 1, [$S::ticket($pdo, $cs)['status']]);
+$px = ''; $b3 = $mk('A person\'s ticket'); try { $S::merge($pdo, $b3, $cs, 'test'); } catch (Throwable $x) { $px = $x->getMessage(); }
+$ok('(8) a person\'s merge into a Closed ticket is still refused (no person\'s path has the flag)', strpos($px, 'is closed: reopen it') !== false && $S::ticket($pdo, $b3)['merged_into'] === null, $px);
+$ok('(8) Undo of merge brings the Alert ticket back', $S::unmerge($pdo, $a3, 'test', '', 'checking the Undo') === 'Restored.' && $S::ticket($pdo, $a3)['merged_into'] === null && (string) $S::ticket($pdo, $cs)['status'] === 'Closed');
+$move(['task' => $ta, 'ticket' => $a, 'event' => 'result', 'outcome' => 'maybe', 'evidence' => 'c2', 'session' => 'st-c9']);
+$ok('(8) the Undo sticks: the next ping does not fold it back into the Closed source', $S::ticket($pdo, $a3)['merged_into'] === null && $lines($cs, 'TRV-________-_____ merged into this ticket%') === 1, [$S::ticket($pdo, $a3)['merged_into']]);
+$fsrc = (string) file_get_contents($app . '/lib/SupportRun.php') . (string) file_get_contents($app . '/lib/SupportQueue.php');
+$ok('(8) merge\'s $intoClosed is passed by the fold alone (one caller passes it true)', preg_match_all('/SupportQueue::merge\(.*, true\)/', $fsrc) === 1 && strpos($fsrc, 'bool $intoClosed = false') !== false);
 // (5) the code: alertMove opens no intake ticket
 $src = (string) file_get_contents($app . '/lib/SupportRun.php');
 $i = strpos($src, 'private static function alertMove'); $body = $i === false ? '' : substr($src, $i, (int) strpos($src, "\n    }\n", $i) - $i);

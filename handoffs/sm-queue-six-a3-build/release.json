@@ -1,0 +1,41 @@
+{
+  "title": "Release A3: the open 'support move not applied' Alert tickets fold into their Closed source tickets",
+  "ticket": 644,
+  "why": "Support #644 (key sm-queue-six-tickets), Release A3; diagnosis move 4987, decision 4990; expedited machinery fix (0184 §8), every stage kept. SupportRun::foldAlertTickets (live since #974) runs after every ping's moves and matches the open system:support-move-* Alert tickets 626-641 (e.g. TRV-20270101-00214..00218), but each names a Closed source ticket, and the fold skipped a Closed target on purpose (SupportQueue::merge refuses one too), so none folded and they still take queue places. (1) SupportQueue::merge gains a trailing code-only parameter bool $intoClosed = false: with it, the 'is closed: reopen it' refusal is skipped; nothing else in merge changes, and the kept ticket's status is never written, so the source stays Closed. (2) foldAlertTickets no longer skips a Closed source and passes $intoClosed = true; it is the only caller that does (website/api/support.php, SupportIntake's and SupportSettle's merges pass six or seven arguments: a person's merge into a Closed ticket is still refused). Undo of merge still works, and A2's 'Merge undone:' skip still holds (the fold never folds an undone one back). Doc comments of merge and foldAlertTickets, and FAQ 180-work-queue/0188, say so.",
+  "proposals": "",
+  "switch": "",
+  "changes": [
+    {
+      "what": "The open 'A support move was not applied' tickets whose source ticket is Closed are merged into that ticket on the next support-moves ping; the source stays Closed",
+      "where": "Support queue"
+    },
+    {
+      "what": "A Closed source ticket's thread says 'TRV-… merged into this ticket: a support move that is not applied is told on its own ticket (#644); Undo of merge brings it back'",
+      "where": "The ticket's thread"
+    },
+    {
+      "what": "FAQ: the clean-up merges into a Closed ticket too; a person still reopens a Closed ticket before merging into it",
+      "where": "FAQ (Work queue)"
+    }
+  ],
+  "done_when": [
+    {
+      "test": "tools/support-tests/test_move_fail_no_ticket.php",
+      "what": "(8): an open Alert ticket naming a Closed source is merged into it by the next ping's fold, the source stays Closed and its thread says so; a person's merge into a Closed ticket is still refused; Undo of merge brings it back and the next ping does not fold it back; only the fold passes merge's $intoClosed. 5 of its 7 checks FAIL on live; 26/26 on the build"
+    }
+  ],
+  "map": "handoffs/644-sm-queue-six-a3-map.json",
+  "scope": [
+    "app/lib/SupportRun.php",
+    "app/lib/SupportQueue.php",
+    "app/ui/faq/180-work-queue/0188-support-move-not-applied-own-ticket.md"
+  ],
+  "tests": [
+    "tools/support-tests/test_move_fail_no_ticket.php"
+  ],
+  "evidence": "Built on Sync 4f0d303 (2027-01-02 01:58 UTC, Release B #975 live), the whole live SupportRun.php, SupportQueue.php and FAQ 0188 with the change (handoffs/sm-queue-six-a3-build/live-to-build.diff). MariaDB 10.11 (tools/test-db.json): tools/support-tests/test_move_fail_no_ticket.php 26/26 on the build, 5 FAIL on live (the new case (8)); cases (1)-(7) pass on both. Every support test that reads merge or the fold, live vs build, the same fail count on both (support-step5 api, close_then_done, dup_shots, founder_remind, late_priority, list_*, no_dead_ends, one_line, page, queue_turn, r5, r5t, related, reply_step, run_place, settle_by_code, support_title_edit, system_ticket_key, test_support_allow_list, test_support_visibility, tier_true, test_support_batch_lane, test_support_pause, thread_words: 0 and 0; engine, r4a, r4b 1 and 1; session_door 2 and 2; support-create-ticket-test 4 and 4: pre-existing, not this release). php -l clean on both files (PHP 8.0 syntax: a trailing default parameter only).",
+  "data_reason": "on live, the fold (live code, no migration) merges each open system:support-move-* Alert ticket (626-641) whose source ticket is Closed into that source: support_tickets.merged_into/merged_at set on the Alert ticket (UPDATE), one thread line on each; the source's status is not written. Nothing deleted; each is undone by its own Undo of merge (SupportQueue::unmerge), after which it is never folded again. Safe twice: a merged ticket is no longer open to the fold.",
+  "tier4_roles": [
+    "cto"
+  ]
+}
