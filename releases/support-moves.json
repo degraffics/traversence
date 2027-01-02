@@ -94663,6 +94663,22 @@
    "run": "53283664200",
    "evidence": "Actions run 53283664200 started (call st-4860-270102101829)",
    "session": "st-4860-270102101829"
+  },
+  {
+   "n": 7162,
+   "task": 579,
+   "ticket": 124,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code and playbook data (read, not run; live site not read; ticket 6's category not confirmed from the repo). (1) SupportQueue::load (app/lib/SupportQueue.php ~1940-1975) is the one place code adds a status's playbook steps, and it skips any step with a condition ('a person adds it', line 'condition !== \"\"' continue) and any step whose words already match a task (stepTask; not 'fresh' outside Verifying). (2) releases/support-queue-playbooks.json: only Issue has an unconditional Resolving build step (issue.r0 'Fix the cause', depends on issue.e2). The build steps of Request (request.r3) and Alert (alert.r3) carry a condition, so load() never adds them: a Request or Alert ticket at Resolving with Scope done has phaseWhy '' only if some other Resolving task exists, else 'no step of Resolving applies on its own: add the task the request needs' (phaseWhy, SupportQueue ~2141), which waits for a person: the PM. That is the gap ticket 6 hit (move 348: the PM added the build task by hand, action build, agent Builder). (3) The Scope task's Done never tells load() which build step is next, so no code reads 'Scope done, next step Build' from the playbook for conditional steps; also Issue r0's words are generic and a Done r0 from an earlier round blocks a new one (no '(again)' outside Verifying). (4) The PM's ruling text on ticket 6 (support move 346) says 'The Project Manager dispatches the Resolving build task now': that text is in the PM task's wording; no site file under app/ holds it. Fix for Evaluating/Resolving: in load(), when status is Resolving, Scope (the Evaluating plan step) is Done, no Resolving task is open, and the playbook's next Resolving step by dependency is action build, add it even if conditional (its task words built from the Scope result and the Done-when), then SupportRun::onTask sends it to toBuildJob; add a test in tools/support-step5-tests running a Request and an Issue from Scope done to the Build task sent; change the PM task brief words so it no longer asks the PM to dispatch it. Tier 1 stays; Done-when stands.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision (nothing changes on the site yet): cause located. SupportQueue::load never pulls a conditional playbook step, and the Request and Alert playbooks make their Resolving build step conditional, so a ticket at Resolving with Scope done waits on a person (phaseWhy: add the task the request needs). Fix: load() adds the next build step once Scope is Done and no Resolving task is open, sent to SupportRun::toBuildJob; a test runs Scope done to Build sent; the PM brief stops asking the PM to dispatch it.",
+     "cite": "app/lib/SupportQueue.php load() and phaseWhy; releases/support-queue-playbooks.json request.r3, alert.r3, issue.r0; decisions/0184 \u00a78"
+    }
+   ],
+   "session": "st-579-270102101402"
   }
  ]
 }
