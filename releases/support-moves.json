@@ -87807,6 +87807,16 @@
    "run": "53268958317",
    "evidence": "Actions run 53268958317 started (call st-479-270102075535)",
    "session": "st-479-270102075535"
+  },
+  {
+   "n": 6596,
+   "task": 4513,
+   "ticket": 714,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket request and thread plus tools/batch/release_job.py and decisions/0184. Cause: job rel-st4510-270102075016 was not sent because the API balance was $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The site's AI and Batch sends wait for a new balance. release_job.py only builds the job dict (system prompt, files, max_tokens) and has no fault that would cause this. The re-send by code failed for the same reason. The fix is not in the job packet, ReleaseJob or the Batch lane. The balance has to rise above the floor, or task #4510 has to go through the session-build route the ticket names, and then it can be re-run from TRV-20270101-00235. I ran no site tests: none were named.",
+   "actions": [],
+   "session": "st-4513-270102075019"
   }
  ]
 }
