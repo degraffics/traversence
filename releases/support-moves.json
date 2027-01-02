@@ -97957,6 +97957,23 @@
    "run": "53292562207",
    "evidence": "Actions run 53292562207 started (call st-625-270102114325)",
    "session": "st-625-270102114325"
+  },
+  {
+   "n": 7427,
+   "task": 5013,
+   "ticket": 755,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code, data or setting change; no files change, so no new test. Read the packet (request, 35-line thread, 5 results), tools/batch/release_job.py and decisions/0184. release_job.py only builds the job dict via job(); it has no send logic, so the packet, ReleaseJob and the Batch lane are not at fault. The send of rel-st4986-270102112943 was refused by the API balance guard ($1.98 at or under the $2.00 floor, Thresholds api_floor_usd, decisions/0183 \u00a74.3), and the code re-send hit the same stop. Changing the guard would break a designed money guard; spending is the money line (0180/0183), not decided here. Only step: once a new console API balance reading above $2.00 is recorded (Thresholds & gates, API balance), re-run task #4986 from ticket TRV-20261225-00082; the guard lifts at once on that reading. Files named: none changed. Tests: none new; proof is task #4986 sending after the reading.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A console API balance reading above the $2.00 floor is recorded (Thresholds & gates, API balance), and task #4986 on TRV-20261225-00082 is re-run from its ticket and its build job rel-st4986-270102112943 sends without the floor refusal. No code changes.",
+     "cite": "decisions/0183 \u00a74.3 (api_floor_usd); ApiBalance guard; tools/batch/release_job.py has no send logic"
+    }
+   ],
+   "session": "st-5013-270102114149"
   }
  ]
 }
