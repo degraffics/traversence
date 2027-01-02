@@ -75459,6 +75459,16 @@
    "evidence": "Prerequisite task #3890 not landed: after git pull on main, no class BuildFiles and no BuildFiles.php or build_files_outline.php exist anywhere in the repo or $SITE_APP/lib (only research notes mention the name). #3891 needs BuildFiles::given, so nothing can be built or tested yet. Per the PM's ruling this is an ordering wait; re-run after #3890 lands in main.",
    "actions": [],
    "session": "st-3891-270102032043"
+  },
+  {
+   "n": 5606,
+   "task": 3892,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Prerequisites still absent from main (fetched/pulled 2027-01-02): no BuildFiles.php or build_files_outline test anywhere in the tree; site/app/lib/SupportRun.php has 0 references to BuildFiles; ReleaseJob.php has no PATCH-block handling (only a reject at line 38). Task #3890 shows Done on the thread but left no BuildFiles.php in main, and #3891 is Running again (st-3891-270102032043). Shipping ReleaseJob/PATCH alone would not be the one release this task names, and no re-run of #2254 can succeed. Nothing changed.",
+   "actions": [],
+   "session": "st-3892-270102032020"
   }
  ]
 }
