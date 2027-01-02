@@ -81120,6 +81120,32 @@
    "key": "ses-4941993ad5c2",
    "context_k": 175,
    "at": "2027-01-02T05:37:49Z"
+  },
+  {
+   "n": 6055,
+   "task": 4183,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json. Its waiting_for_you line names 13 open tickets (#365, 5, 6, 7, 253, 677, 437, 454, 482, 1, 9, 10, 12): build-job failures, release-path, queue and verify fixes; none is a Founder ruling, so R20 and R0 say none reaches Jason. Tasks 4127/4128 found the cause in SupportQueue.php: standingFull() names Jason for Pending/founder or for Escalated at tier>=5 with no answer task, and escalateWhy only blocks going past tier 5. Not done here: I cannot read the live rows (no live DB in the job), so the per-ticket split (tier 5 vs Pending founder) is not read. No test run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV decision (CEO): every machinery ticket on the support list (build-job failures, release-path, queue and verify fixes) is decided in its own tier lane and never goes to Jason. A ticket at tier 5 or Pending/founder with no ADR-checked Decision Brief is re-tiered to IV and answered by the CEO; only a Founder ruling keeps tier 5. The fix is in code: SupportQueue must refuse entry to tier 5 or Pending/founder without a recorded Decision Brief, with a test.",
+     "cite": "CLAUDE.md R20 and R0; decisions/0184 section 1-2"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix in code: in app/lib/SupportQueue.php (escalateWhy, the set_field tier, escalate and pend entry points; standingFull ~2260, answerHolder ~2200, roleShort ~2194), refuse entry to tier 5 or Pending/founder unless an ADR-checked Decision Brief is recorded on the ticket. Re-tier any existing tier-5 or Pending/founder machinery ticket to IV with the cite R20. Add a test that a machinery ticket is never put to Jason. The live file app/lib/SupportQueue.php must be in the build packet; if it is not, say so and name it as the one missing input.",
+     "action": "build",
+     "agent": "CTO"
+    },
+    {
+     "type": "reply",
+     "body": "CEO: the 13 tickets named as waiting are machinery, not Founder rulings (R20, R0). Each is answered in its own tier lane; a build task now names SupportQueue.php so the code refuses to put machinery to Jason. The live rows could not be read in this job, so the per-ticket re-tier rides on that build."
+    }
+   ],
+   "session": "st-4183-270102053405"
   }
  ]
 }
