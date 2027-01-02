@@ -93393,6 +93393,28 @@
    "run": "53280458574",
    "evidence": "Actions run 53280458574 started (call st-4740-270102094738)",
    "session": "st-4740-270102094738"
+  },
+  {
+   "n": 7059,
+   "task": 4783,
+   "ticket": 112,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (steps 2-7). Scope: none to build. The request (ask the ADR manager's check on a ticket once queued, R20) is already set: decisions/0184 Planning row (line 152: 'ADR and governance check (cited)') and the Diagnostic's ADR check by code (0184 note 2026-12-31, line 140); CLAUDE.md R20 and R3 (every new ticket is ADR-checked). The 0083/0133 flag is a stale chain (0083->0133->0164), per task #541 and the Prior Ruling Check #4765 (no contradiction, no drop, no Jason OK). Files changed: none. Integration map: no code, migration, FAQ or admin manifest touched; nothing to claim via checkout.py. Tests: none new; the existing tools/adr-check-tests/check.php covers the check (not run: it needs a build root argument this step lacks). Done-when: the ADR manager's Planning check cites 0164 and 0184 Planning/R20, records 'already set', and the ticket closes as already set; any residual wish goes as 'Suggest a change to 0184'.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The ADR manager records at Planning that the queued-ticket ADR check is already set (decisions/0184 Planning row, R20), citing 0164 and 0184 (0083/0133 is a stale chain, not a conflict); no code changes; the ticket closes as already set.",
+     "cite": "decisions/0184-the-support-queue.md; R20"
+    },
+    {
+     "type": "ruling",
+     "text": "Plan: no build. The request is already set by 0184 Planning and R20; no files to claim, no tests to add.",
+     "cite": "decisions/0184-the-support-queue.md line 152; CLAUDE.md R20"
+    }
+   ],
+   "session": "st-4783-270102094151"
   }
  ]
 }
