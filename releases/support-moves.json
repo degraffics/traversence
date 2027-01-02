@@ -89805,6 +89805,16 @@
    "run": "53273006500",
    "evidence": "Actions run 53273006500 started (call st-4630-270102083506)",
    "session": "st-4630-270102083506"
+  },
+  {
+   "n": 6760,
+   "task": 4616,
+   "ticket": 701,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code change): files named are tools/batch/release_job.py (only builds the job dict via job(); no balance logic, no change) and decisions/0184-the-support-queue.md (no change). Tests: none needed, as nothing in code changes. The cause is the API balance of $1.94, at or under Thresholds api_floor_usd $2.00 (decisions/0183 \u00a74.3; AiClient::allow and BatchRun::send refuse by design at the floor). Scope: task #4615 (accounting-manager, CFO lane, money per R36) raises the balance above $2.00 by a top-up or a new console reading; task #4376 on TRV-20261225-00024 is then re-run. Done-when (set by #4381, unchanged): #4376 re-runs and its build job is sent, or the ticket records why the floor still holds. Proof: re-run sent with no floor refusal; if the balance stays at or under the floor, record that on the ticket. I did not check the live balance from here.",
+   "actions": [],
+   "session": "st-4616-270102083118"
   }
  ]
 }
