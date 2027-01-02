@@ -72804,6 +72804,26 @@
    "run": "53235404272",
    "evidence": "Actions run 53235404272 started (call st-3841-270102022338)",
    "session": "st-3841-270102022338"
+  },
+  {
+   "n": 5386,
+   "task": 3614,
+   "ticket": 25,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: the only open item is the diagnostic's ADR check ('open', for the ADR manager at Planning); its two FAQ hits are about ticket lanes and triage, not claim granularity. git grep of decisions/ and handoffs/ finds no decision on function-level claims in checkout.py. So nothing set conflicts. The ticket is a Tier I fix to release tooling. It answers a live harm: on 2026-12-24 #2380's builder edited functions #2379 held, and the whole-file zip check blocked #2379's send (move 21087). Decided here; it does not go to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: proceed as written. checkout.py refuses overlapping function or file claims, naming the holder, and checkout.py and the zip check judge the same unit. The ADR manager records at Planning that no decision sets claim granularity. This is a new behaviour, not a change to a decision. Nothing goes to Jason.",
+     "cite": "support-packet.json ticket 25 (request, Done-when, thread); git grep of decisions/ found no claim-granularity decision; CLAUDE.md R3, R10, R20"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered at Tier I: the ADR check found no decision on claim granularity, so this proceeds as a tooling fix for the 2026-12-24 harm (move 21087). Done-when stands. The ADR manager confirms at Planning."
+    }
+   ],
+   "session": "st-3614-270102021943"
   }
  ]
 }
