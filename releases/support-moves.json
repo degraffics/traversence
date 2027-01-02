@@ -89068,6 +89068,23 @@
     }
    ],
    "session": "st-4525-270102081819"
+  },
+  {
+   "n": 6699,
+   "task": 4582,
+   "ticket": 721,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet, tools/batch/release_job.py (it only builds the job dict; no balance check, so no file or function changes and no new test) and decisions/0184. Tasks 4572/4573 traced the refusal to the ApiBalance stop: balance $1.98 is at or under api_floor_usd $2.00 (0183 s4.3); it failed twice because the balance did not change between sends. Threshold stays at $2.00 (R36: no spend below the floor). Fix = a new console balance reading above the floor (Thresholds & gates, API balance), which lifts the stop at once; that is the CFO lanes money matter. Then re-run task 4569 on TRV-20261225-00040 from its ticket; its build job sends. Proof: task 4569 job sends and the API balance reads above $2.00.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Enter a new API balance reading above the $2.00 floor, then re-run task #4569 on TRV-20261225-00040",
+     "action": "setting",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4582-270102081818"
   }
  ]
 }
