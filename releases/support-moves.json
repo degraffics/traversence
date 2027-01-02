@@ -78119,6 +78119,23 @@
    "evidence": "Cause: the old pipeline_check accepted a zip whose chain test stopped early if it had printed only failures live also has (no 'whole run' test). Already fixed in main by #2423: donewhen.chain_compare (tools/page-audit/donewhen.py:569) reads the run's own last line (mine['whole']); a zip run that stops early is refused ('with this zip it <end>') unless live stops too (then ok=None, could not check). send.py:389 pipeline_check calls it. A full run with only live's failures passes (said as 'not this zip's'). Ran python3 tools/workflow-tests/chain_compare_test.py: Ran 14 tests, OK (test_the_zip_stops_it, test_both_whole, test_only_the_tests_own_last_line_proves_it_finished). No data cause left; nothing new to build; Verifying can check it.",
    "actions": [],
    "session": "st-329-270102043029"
+  },
+  {
+   "n": 5816,
+   "task": 4045,
+   "ticket": 671,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and donewhen.py. Category Alert and area config/releases confirmed: the site's own release job (rel-st4038-270102042913) answered CANNOT because the task's files list was empty, so it is a release-pipeline failure, not a visitor issue. Priority 3 kept: no live harm, and the job can be requested again with the file supplied. Tier 1 kept: a tooling and config fix on the ticket's own release path, with no money, data or high-risk area. Done-when is empty and is set in the next step.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71 (Diagnose confirms the provisional mapping); request text of ticket 671"
+    }
+   ],
+   "session": "st-4045-270102043108"
   }
  ]
 }
