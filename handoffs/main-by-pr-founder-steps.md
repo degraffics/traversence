@@ -1,5 +1,11 @@
 # "main by PR": the Founder's steps, in order
 
+> **Declined by the Founder (Tier 5), ~03:1x UTC 2027-01-02, support move 5509 on #562:** "github was implemented to allow
+> claude to function directly with the site and act as an admin so I dont see the issue of admin priviliges." None of the
+> steps below are done, and they are not raised to him again. Sessions keep connecting as degraffics (admin); the merged code
+> (records fold, site-app-token-562, main-writer) stays and is harmless while the app IDs are unset; the sessions' own
+> safeguards (align.py, the permission rules) remain the control, and `sm-hook-script-gap` stays in the queue.
+
 Support ticket `sm-main-writer-apps` (#562, move 3425). Builder, session `session_01CXLi5hgusLdQozcA9qgnrN`, 2027-01-01. The plan is
 the CTO's: move 2664 (the finding), move 3229 (C) (the revised order and the bypass list), move 3308 (the switch advisory, closed by
 `sm-queue-switch-fold`, move 3423). Nothing here has been changed by an agent. Each step is a GitHub or `.env` setting only the
