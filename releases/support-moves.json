@@ -92552,6 +92552,16 @@
    "run": "53278603110",
    "evidence": "Actions run 53278603110 started (call st-4738-270102092942)",
    "session": "st-4738-270102092942"
+  },
+  {
+   "n": 6988,
+   "task": 4521,
+   "ticket": 715,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184 \u00a71. Category Alert is right: the site's own code raised it (0184 \u00a71: a failure the site finds in itself is an Alert). Area config/releases is right: it came from the releases build job, and tasks 4519 and 4520 read the same cause. Priority 3 (Due) stays: the failure is a money-guard wait, not a live harm. Tier 1 stays: no code fix is needed, because release_job.py only builds the job packet and never touches the balance. What clears it is a new API balance reading above the $2.00 floor (decisions/0183 \u00a74.3), which is a money call under R36. If that reading is not made, the ticket escalates by tier; this move does not raise it. No test was named or run.",
+   "actions": [],
+   "session": "st-4521-270102092503"
   }
  ]
 }
