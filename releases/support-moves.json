@@ -71133,6 +71133,24 @@
    "verdict": "go",
    "sha": "e58c0e3fcd8e2dd7b5797cd0b4cb398cffcc2134da506f78cb10354b5f33a652",
    "at": "2027-01-02T01:59:00Z"
+  },
+  {
+   "n": 5253,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: No-go. No-go: r2 vs r1 zip differs only in tools.php:1522 (sold ? [] : staffActs) plus release.json; tests/handover edits are harness-only; 5206's review of the rest stands (unchanged bytes). Blocker: the fix is UI-only and can be bypassed. admin/api.php act=act (live mirror 4f0d303, line 645) dispatches any key to the tool's act after only Access::can(market/codes.edit), never checking the drawer's acts; tools.php:1567 runs ShortCodes::staffRepoint/staffUndo for any non-OwnCodes row with no sold check, so a POST act=repoint or undo on a sold code's id still repoints it. Fix in place: in the act handler, before line 1568, refuse repoint/undo when OwnCodeOffers::staffLine($pdo, $id) is set (the same words as the drawer: refunds on its order, no Undo), and add an offers.php check that a direct act repoint/undo on the sold code throws and leaves target and payload unchanged. Hand-off for the session manager: builder session_01CXLi5j8NamsMLoAZkX12SK is at 155k context, past 150k, so no further round from that session: it writes handoffs/649-<release>.md and the session manager starts a fresh builder from it.",
+   "role": "CTO",
+   "session": "session_01CXLi5jXnF3Qg8Y9X5TRQUH",
+   "links": [],
+   "evidence": "Gate tier4: No-go. No-go: r2 vs r1 zip differs only in tools.php:1522 (sold ? [] : staffActs) plus release.json; tests/handover edits are harness-only; 5206's review of the rest stands (unchanged bytes). Blocker: the fix is UI-only and can be bypassed. admin/api.php act=act (live mirror 4f0d303, line 645) dispatches any key to the tool's act after only Access::can(market/codes.edit), never checking the drawer's acts; tools.php:1567 runs ShortCodes::staffRepoint/staffUndo for any non-OwnCodes row with no sold check, so a POST act=repoint or undo on a sold code's id still repoints it. Fix in place: in the act handler, before line 1568, refuse repoint/undo when OwnCodeOffers::staffLine($pdo, $id) is set (the same words as the drawer: refunds on its order, no Undo), and add an offers.php check that a direct act repoint/undo on the sold code throws and leaves target and payload unchanged. Hand-off for the session manager: builder session_01CXLi5j8NamsMLoAZkX12SK is at 155k context, past 150k, so no further round from that session: it writes handoffs/649-<release>.md and the session manager starts a fresh builder from it.",
+   "ticket": 649,
+   "gate": "tier4",
+   "verdict": "nogo",
+   "sha": "e58c0e3fcd8e2dd7b5797cd0b4cb398cffcc2134da506f78cb10354b5f33a652",
+   "handoff_for": [
+    "session_01CXLi5j8NamsMLoAZkX12SK"
+   ],
+   "at": "2027-01-02T01:59:03Z"
   }
  ]
 }
