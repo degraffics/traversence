@@ -90437,6 +90437,16 @@
     }
    ],
    "session": "st-4647-270102084350"
+  },
+  {
+   "n": 6813,
+   "task": 4649,
+   "ticket": 724,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes. Read the packet and tools/batch/release_job.py and decisions/0184. release_job.py's job() only builds the job dict and has no balance check. The send guard refused job rel-st4618-270102083315 because the API balance (1.98 USD) was at or under the 2.00 USD floor (api_floor_usd, decisions/0183 \u00a74.3), which is the guard working as designed. No test applies, because nothing in the repo is broken. Scope: task #4648 re-runs task #4618 once the balance is above the floor. Any top-up is a money matter (R36, 0183 \u00a74), not for this ticket. The Done-when stays as set: the job is sent and its result recorded, or the floor block is recorded as the cause and the job re-queued once the balance is above the floor. Not checked: the live balance, which this job can't read.",
+   "actions": [],
+   "session": "st-4649-270102084449"
   }
  ]
 }
