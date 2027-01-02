@@ -78263,6 +78263,16 @@
    "evidence": "Cause located in tools/page-audit/donewhen.py chain_compare (send.py:389 pipeline_check only calls it). run(over) copies live sync-app/lib to tmp/app/lib and live sync-app/admin to tmp/app/admin, then writes only the zip's names passed in 'over'. The call is mine, out = run([n for n in names if n.startswith('app/lib/')]) (about line 611), so every other app/ file in the zip is dropped: app/data/*, app/admin/* (zip's new or changed versions), app/ui, app/migrations. Live's app/data is never copied at all. So a zip lib file that requires a new app/data or admin file from the same zip fails on a missing require, and the chain test is run on a tree that is not mirror+zip. The no-zip baseline run([]) is correct and needs no change. Not read from data: no live data was involved; this is code-only. Fix: in run(), pass every non-directory zip name under app/ (names starting 'app/', not only app/lib/) as over for the zip run, laid over live's lib+admin copy (as layover.py does); keep the live baseline run([]) and the new/missing/skipped comparison unchanged. Tests needed: (1) zip with app/lib/<pipeline file> requiring a new app/data file in the same zip passes; (2) zip that breaks the chain still fails; tools/page-audit/test_r12_sends.py:132-135 already covers the pass/fail pair for lib-only zips and is the place to extend. Caveat: 103 of 296 figure is the reporter's; not re-counted.",
    "actions": [],
    "session": "st-332-270102043437"
+  },
+  {
+   "n": 5829,
+   "task": 4060,
+   "ticket": 47,
+   "event": "started",
+   "call": "st-4060-270102043839",
+   "run": "53249275993",
+   "evidence": "Actions run 53249275993 started (call st-4060-270102043839)",
+   "session": "st-4060-270102043839"
   }
  ]
 }
