@@ -95351,6 +95351,18 @@
    "evidence": "Checked the thread: the only balance reading is $1.98 against api_floor_usd $2.00 (decisions/0183 \u00a74.3). The CFO's top-up task #4884 is queued and has no result, so nothing confirms the balance is above the floor. Re-running task #4850 now would be refused again at the same check. I don't top up money and I have no tool here that sets the balance. Re-run #4850 once #4884 is done and confirms the balance.",
    "actions": [],
    "session": "st-4885-270102102935"
+  },
+  {
+   "n": 7218,
+   "task": 4884,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the packet and decisions/0180 \u00a74.1: any external spend above $0 is never autonomous; agents have no path to a payment key; a top-up is a person's press (Tier 5). R36: no spend unless revenue covers it. I cannot top up or read the live balance from here, so the balance is not confirmed. Last known: 1.98 USD vs api_floor_usd 2.00 (decisions/0183 \u00a74.3). Nothing was changed. After a person tops up, confirm the balance, then task #4885 re-runs #4850.",
+   "actions": [],
+   "session": "st-4884-270102102933",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): may the API credit be topped up above the 2.00 USD floor (Tier 5 money line) so task #4850's build job can be sent? Balance is 1.98 USD."
   }
  ]
 }
