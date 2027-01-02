@@ -83140,6 +83140,23 @@
    "evidence": "Prior Ruling Check (Tier IV): no prior ruling blocks this ticket and none is overridden. Order rule is set in decisions/0184 \u00a71 note of 2026-12-25 (#2426) items 1-4 (Critical first, then tier, soonest due, oldest; passTurn by code, no session picks the next ticket). Release support-queue-turn-2426 is live and byte-checked (thread 2026-12-25 06:31). Ran php tools/support-step5-tests/queue_turn.php $SITE_APP: 'all 62 passed' (ticket-by-ticket queue order; turn passed at a queue-code release's Live event). Jason's 2026-12-31 ruling (move 1398, app/data/support-paused.json off_why) lifted the pause (run cap 6 in queue order), so the Done-when's 'allow list starts at TRV-20261218-00003' is moot; the file is kept per R3 and nothing is dropped. Plan: no file or function changes, nothing removed, no --drops; the tests that prove it are tools/support-step5-tests/queue_turn.php (62/62) and tools/support-step5-tests/test_support_allow_list.php. The work is done; it goes on to Verify.",
    "actions": [],
    "session": "st-4307-270102061210"
+  },
+  {
+   "n": 6216,
+   "task": 4305,
+   "ticket": 694,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Category Alert (a failure the site raised in itself, 0184 \u00a71) and area config/releases (the releases component raised it) match the intake mapping. Tier 1 and priority 3 confirmed: a batch release job answered CANNOT for lack of input, with no live harm and no money or Tier 5 question. The ADR check found the area already set by 0164. The cause is a request that is a bare 'Needs:' fragment with missing named files. Tasks #4303 and #4304 read the alert next.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: Alert in config/releases, no live harm, provisional tier confirmed"
+    }
+   ],
+   "session": "st-4305-270102061153"
   }
  ]
 }
