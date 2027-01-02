@@ -100848,6 +100848,22 @@
    "run": "53299709626",
    "evidence": "Actions run 53299709626 started (call st-5165-270102124944)",
    "session": "st-5165-270102124944"
+  },
+  {
+   "n": 7666,
+   "task": 5153,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: #5126 stopped twice (No-go 12:38, 12:44) because no new API balance reading exists; balance 1.98 USD is under api_floor_usd 2.00 (decisions/0183 s4.3). CFO #5125 asked the CEO for a top-up (spend, Tier 5). A third run would fail again, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #5126 cannot re-send rel-st5098 until the API balance is above the 2.00 USD floor; a credit top-up or floor change is a Founder (Tier 5) decision already raised by CFO task #5125."
+    }
+   ],
+   "session": "st-5153-270102124426"
   }
  ]
 }
