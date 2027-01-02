@@ -78243,6 +78243,16 @@
    "run": "53249142015",
    "evidence": "Actions run 53249142015 started (call st-4056-270102043713)",
    "session": "st-4056-270102043713"
+  },
+  {
+   "n": 5827,
+   "task": 4049,
+   "ticket": 47,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: PM ruling on this ticket (task 3979, Tier I, cite decisions/0184 typed actions, R0/R3/R17) says show #N on task rows. No decision forbids it; removal/ADR conflict none. Already built: site/app/admin/support-ticket-console.php:508 renders <span class=tu>#id \u00b7 started time</span> on every task row; tools/support-step5-tests/ticket.mjs:32 checks it at 1280 and 390 (390 also row height<=96px); ticket_layout.php PASS per task 326. PLAN: no code change to the page (R3: build on what's there). Only gap: live read has no expect for #N. Plan = add one expect pattern '#\\d+ \u00b7 started' for the support ticket page in the live-read.yml/tools/page-audit/live-read.mjs expect list, proven by tools/support-step5-tests/ticket.mjs (1280 and 390) and ticket_layout.php; then close as already done. Not run by me: ticket.mjs.",
+   "actions": [],
+   "session": "st-4049-270102043348"
   }
  ]
 }
