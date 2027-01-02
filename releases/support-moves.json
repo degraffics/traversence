@@ -96978,6 +96978,28 @@
    "evidence": "Prior Ruling Check (Tier IV). Checked: decisions/0184 (git grep playbook_check: only its 2026-12-18 note, line 190 \u2014 every No-go names a next step, enforced by playbook_check; it neither forbids nor replaces these 48 checks). 0021 (No Split Loops / launch line) and 0007 (paid tiers) set nothing on rule-check tools; keyword matches only. No decision or handoff mentions 'GAP (tool to build)'; only tools/page-audit/playbook_check.py:186 prints it. python3 tools/page-audit/playbook_check.py prints exactly 48 GAP lines. python3 tools/playbook-tests/test_playbook_check.py: 20 tests, OK. Not a drop or replacement (R3): nothing is removed, so no --drops / Jason OK. Binding constraint found: CLAUDE.md R5 \u2014 no new tooling unless it blocks a gate or ticks a Launch Checklist item; so each child ticket must name its R5 basis (checklist item, live harm, revenue/money protected) or be logged, not built. Also R3 (ADR manager checks each child ticket first; R20) and R0 (the platform's code does routine checks). PLAN: (1) tools/page-audit/playbook_check.py: add a function that emits the 48 GAP lines as structured records (id, kind step/rule, playbook steps unblocked); no behaviour change to existing output; (2) one Work ticket per GAP line via tools/ticket.py, each with R5 basis, ordered by count of playbook steps unblocked (group shared tools: issue.r1/r3, correction.r1, billing.r2, alert.r1 = one data-correction action; issue.d2/correction.d2 = one read-only diagnosis; request.r3/alert.r3 = one integration-map test, so ~6 tool builds for 11 step lines + 37 rule lines); (3) tests: extend tools/playbook-tests/test_playbook_check.py to assert the structured list has 48 entries and each has a ticket id in a register file; playbook_check-test must pass; per-check tests added with each child ticket. Files: tools/page-audit/playbook_check.py, tools/playbook-tests/test_playbook_check.py, tools/ticket.py usage. Go.",
    "actions": [],
    "session": "st-4954-270102111050"
+  },
+  {
+   "n": 7346,
+   "task": 4955,
+   "ticket": 131,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code in this ticket; #2487's design is taken as is, per the CIO's Prior Ruling Check 4951). SCOPE: the Done-when's three clauses. (1) Corrected mockup at 1280 and 390: design/mockups/2487/ v5, approved (move 22411, PM 22429, ADR manager 22381), result.json 'All pass', 87 states; nothing is redrawn (R3). (2) Each fault mapped (README.md lines 212-219): F1 changed (brief as Review/Decide/Done on the ticket, t5-review); F2 changed (list 1139px, list-staff); F3 changed (no sideways scroll, t2-long, check.mjs); F4 page half changed (t5-staff), tool half stays on #2438 (live-read.yml); F5 changed (t6-greyed, t5-withdrawn); F6 changed (t5-staff); F7 changed (t5-two); F8 changed (list-staff). Build follows design/mockups/2487/build-notes.md where it differs from the drawing (0184 \u00a71 note, 22429); PM ruling 23160 (no CEO page view) replaces v5's list-escalated-ceo view. (3) Release split, each its own ticket: #2525 (release 1, who can see it), #2530 (release 6, form source and sensitive check), #2563 (3c, title pencil B15/C4), #2569 (CEO ask line), #2587 then #2593 (empty-tasks words), #2590 (F3 Date/Due wrap CSS). FILES the releases touch: sync-app/admin/support-console.php, support-ticket-console.php, sync-app/lib/SupportQueue.php, SupportRun.php; app/ui/faq/ entries (R16). TESTS: design/mockups/2487/check.mjs (states, no sideways scroll at 1280 and 390); build-notes tests (statuses unmixed after press and sort, rows read as words, folds persist per login, heading matches rows and count); support_empty_words-test. INTEGRATION: no migration, no drop (no --drops), folds store only status names per login (privacy 22414). CLAIMS: none taken; every release ticket claims its own files by checkout.py. NOT RUN: tests and live-read (plan only). GAP: queue-moves.json holds only the latest 400 moves, so I could not re-read each release ticket's own body; F1 (the 4-step brief), F5-F8 have no release ticket named in this packet, so the next task checks that each has one and opens any missing.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Plan (Project Manager): Planning takes #2487 mockup v5 as the design; the Done-when clauses 1 and 2 are met by design/mockups/2487/ (result.json All pass; README.md faults F1-F8 mapped to changes, F4 tool half stays on #2438). Remaining is clause 3: each fault F1-F8 must sit in a release ticket; named so far: #2525, #2530, #2563, #2569, #2587/#2593, #2590. Builds follow build-notes.md.",
+     "cite": "design/mockups/2487/README.md; build-notes.md; decisions/0184-the-support-queue.md \u00a71 note 2026-12-25"
+    },
+    {
+     "type": "task_add",
+     "task": "Map each fault F1-F8 to its release ticket and open a ticket for any fault with none (F1 brief steps, F5, F6, F7 first)",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4955-270102111118"
   }
  ]
 }
