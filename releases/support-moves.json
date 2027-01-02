@@ -84925,6 +84925,21 @@
    "run": "53262686155",
    "evidence": "Actions run 53262686155 started (call st-4392-270102065235)",
    "session": "st-4392-270102065235"
+  },
+  {
+   "n": 6361,
+   "task": 4383,
+   "ticket": 702,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket and the files. Job rel-st4364-270102064554 (ticket #2432) answered CANNOT: its fix is in SupportRun::watchdog() (app/lib/SupportRun.php line 1589 on the live mirror, site/app/lib/SupportRun.php and traverse-3way-sync/sync-app/lib/SupportRun.php, identical), but the job was not given the file. The file is 372,099 bytes and 3,736 lines, and the release-job door needs whole files as output. The job is already at its size limit, so it cannot be sent, and the builder cannot return the file whole either. The packet's copy of SupportRun.php is cut off at 30,052 bytes and 329 lines and has no watchdog(), so a slice of it does not help. watchdog() (lines 1589-1640) holds the Escalated SELECT (LIMIT $limit, then questionOpen) and the Answer-the-escalation task loop. Not a duplicate: Diagnostic run 1's duplicate check found none, and its ADR check found nothing new to set. Nothing was changed on the site.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch release job for #2432 cannot build because its target, SupportRun.php, is 372 KB and 3,736 lines, too large to supply or to return as a whole file within the job size limit. The fix is in watchdog() at line 1589 of that file. Next: resend #2432 as a slice or patch job (watchdog() lines 1589-1640 and its helper signatures, with the result merged by code), or split SupportRun.php first. Resending the same job with the same file list will fail the same way."
+    }
+   ],
+   "session": "st-4383-270102064906"
   }
  ]
 }
