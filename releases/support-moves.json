@@ -86943,6 +86943,16 @@
    "evidence": "Plan: no file, function or test changes. Read tools/batch/release_job.py: job() only builds the job dict and has no balance logic, so the packet and script are not the fault. Tasks 4457, 4458, 4459 and 4476 agree on the cause. The Batch lane's money guard refused the send because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The guard worked as designed, and the automatic re-send failed the same way. Scope: top up the API balance above $2.00 (money line, CFO/Tier 5), then re-run task #4454 on TRV-20261225-00029 from its ticket. The floor setting stays as it is, because lowering a money guard is a Tier 5 ruling. Done-when is already set on the ticket and stands: balance above the floor, and #4454 re-run with its job sent without a balance refusal. Its proof is that send. No tests apply, as no code changes. A retry before the top-up fails identically.",
    "actions": [],
    "session": "st-4481-270102072622"
+  },
+  {
+   "n": 6521,
+   "task": 467,
+   "ticket": 88,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located: no defect remains in the data or code. The turn-holding fault was fixed by #2445 (Release #854, live and byte-checked; handoffs/2445-build.md; SupportQueue::founderWait/endFounderWait). Ticket 5 showed Pending \u00b7 Requester reply (Jason) and the turn passed to TRV-20261218-00006 at 09:15 UTC on 2026-12-25 (Release & QA, move 22143). I ran tools/support-step5-tests/founder_wait.php against $SITE_APP: 'all 158 passed' (live mirror run was 157/0). What is left is the person-read Verify of the Done-when (task 552, Unread by code). Fields confirmed as stored: area config/control, tier I.",
+   "actions": [],
+   "session": "st-467-270102072535"
   }
  ]
 }
