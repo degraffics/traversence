@@ -77759,6 +77759,28 @@
    "run": "53248269671",
    "evidence": "Actions run 53248269671 started (call st-326-270102042841)",
    "session": "st-326-270102042841"
+  },
+  {
+   "n": 5787,
+   "task": 4028,
+   "ticket": 669,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket and tools/page-audit/package_gate.py. Category Alert and area config/releases confirmed: a Batch release job (#2400) answered CANNOT because the fix is in package_gate.py (sync_log(), stale_base(); Python) and no source or tests were supplied; the component is the releases tooling. Tier 1 confirmed (internal release-check tooling, not a high-risk area, no money or public page); priority 3 confirmed. Next: re-request the job with package_gate.py, stale_base_test.py, test_package_gate.py and the FAQ entry named in its files.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The re-requested job is given package_gate.py, its two tests and the FAQ entry, builds the sync_log()/stale_base() fix with the tests passing, and the release goes live.",
+     "cite": "ticket 669 request; tools/page-audit/package_gate.py"
+    },
+    {
+     "type": "task_done",
+     "task_id": 4028,
+     "evidence": "Category Alert, area config/releases, tier 1, priority 3 confirmed from the request and package_gate.py."
+    }
+   ],
+   "session": "st-4028-270102042514"
   }
  ]
 }
