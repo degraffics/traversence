@@ -70951,6 +70951,39 @@
    "evidence": "Sent and merged by code (release-send): PR #3186 sm-queue-six-b-644.zip (sha256 ff67eeb836831b6a78d6e8915a94afcfd5c4390ec47b937aa39f83a237e567e6): sm-queue-six-b-644.zip is in main (99a1a5b7d, PR #3186), run https://github.com/degraffics/traversence/actions/runs/53231290458.",
    "ticket": 644,
    "at": "2027-01-02T01:56:04Z"
+  },
+  {
+   "n": 5239,
+   "task": 3781,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. #3677 (two-part machinery fix to SupportRun.php plus build_job_retry.php test) timed out twice at 90 min with no result; the same single task would time out again. Cause of the original failure is settled (sendBuildJob attaches only files named in Done-task evidence; a tools-only task has no site file). Decision: split #3677 into two small session tasks, each naming its files by path, and withdraw #3677. Live file is at $SITE_APP/lib/SupportRun.php (not in this repo's tree).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier III decision: task #3677 is withdrawn and replaced by two smaller machinery-fix session tasks, each finishing in one run: (1) guard only: toBuildJob/sendBuildJob send no task without an app/, website/ or trvgo/ file to the Batch release-job lane (tools-only tasks take the pm-task commit path), with one new case in tools/support-step5-tests/build_job_retry.php that fails on old code; (2) after (1) is merged, sendBuildJob also takes app/, website/ and trvgo/ paths named in the build task text, with its own case. Each names app/lib/SupportRun.php (live copy under the site root) and tools/support-step5-tests/build_job_retry.php, and runs build_job_retry.php, build_job_cannot.php and test_release_job_cannot.php. Not sent to Jason.",
+     "cite": "thread: #3677 timed out twice; #3671 ruling; CLAUDE.md R0 (machinery fixes by session), R6 (size to finish under limits)"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 3677,
+     "reason": "Timed out twice at 90 min; split into two smaller tasks."
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix 1 of 2 (session, machinery): in app/lib/SupportRun.php (live copy) make toBuildJob/sendBuildJob send no task that names no app/, website/ or trvgo/ file to the Batch release-job lane (tools-only tasks take the pm-task commit path). Add one case to tools/support-step5-tests/build_job_retry.php that fails on the old code. Run build_job_retry.php, build_job_cannot.php and test_release_job_cannot.php. Keep it to this guard only; send via send.py.",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "task_add",
+     "task": "Code fix 2 of 2 (session, machinery, after fix 1 is live): in app/lib/SupportRun.php sendBuildJob also takes app/, website/ and trvgo/ paths named in the build task text, so the release job is given those files. Add one case to tools/support-step5-tests/build_job_retry.php that fails on the old code; run the three tests named in fix 1.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3781-270102015216"
   }
  ]
 }
