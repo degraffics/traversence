@@ -90747,6 +90747,29 @@
     }
    ],
    "session": "st-4636-270102085107"
+  },
+  {
+   "n": 6837,
+   "task": 4659,
+   "ticket": 726,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change. Tasks 4645/4646 traced the refusal to ApiBalance (stops AI/Batch sends at or under Thresholds api_floor_usd = 2.00 USD, decisions/0183 4.3) against a 1.98 USD balance; the guard worked as designed and the auto re-send failed for the same reason. No fault in the job packet, release_job.py, ReleaseJob or the Batch lane. Fix type: a setting/data entry, not code. Step 1 (money line, CFO): enter a new API-balance reading above 2.00 USD in Thresholds & gates -> API balance after the top-up, which lifts the stop at once. Step 2: re-run task 4642 of TRV-20261225-00051 from its ticket so rel-st4642 is sent. Tests: none to add; proof is the console showing balance above floor and the job sent. The draftcheck_test.php change named in task 4642 belongs to that ticket's build, not this one.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Top up the API balance above the 2.00 USD floor and record the new reading (Thresholds & gates -> API balance)",
+     "action": "setting",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task 4642 of TRV-20261225-00051 from its ticket and confirm its build job was sent",
+     "action": "verify",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4659-270102085002"
   }
  ]
 }
