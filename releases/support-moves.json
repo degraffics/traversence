@@ -85453,6 +85453,16 @@
    "evidence": "Read the packet (request, 43-line thread, 7 earlier results) and tools/batch/release_job.py. Plan: no file or function changes and no new tests. release_job.py only builds the job (SYSTEM prompt and job()) and has no balance logic. Task #4367's job rel-st4367-270102064719 was refused by the API-balance floor ($1.94 at or under api_floor_usd $2.00, decisions/0183 \u00a74.3), not by a fault in the packet or ReleaseJob. Scope: one data/setting step, with no release. Task #4406 (CFO) records a new console balance reading above $2.00. A top-up is money, so it is not a session's call (R36). Task #4407 then re-runs #4367 from TRV-20261225-00025. The Done-when already on the ticket stands and needs no change. It is checked by reading the new balance reading above $2.00 and by the re-sent build job going out without the balance refusal. Nothing was run: no test applies to this plan.",
    "actions": [],
    "session": "st-4408-270102065824"
+  },
+  {
+   "n": 6399,
+   "task": 444,
+   "ticket": 81,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in code (read live-read-dw.mjs, live-read.mjs, support_verify.py). (1) live-read-dw.mjs:38 evalChecks txt() reads innerText first; for an element inside a closed <details>/folded section at 390 innerText is empty/hidden text, so 'begins'/'lacks' report 'every element is empty' (ok null, not read, line 58) and 'has' compares against empty text. Fix: txt() should use textContent (whitespace-collapsed). (2) live-read.mjs:173/200 checkLines(EXPECT.checks, ..., read.text) runs on body.innerText (live-read-dw.mjs:10 look()), which omits folded text: expect checks on folded text need the DOM textContent of the selector instead. (3) support_verify.py:165-214 has no exact-equals op (only has/begins/lacks, case-insensitive substring), so 'exact text I' on #st-tierv cannot be stated: has 'i' would pass on any word containing i. Need an 'equals' op (op in support_verify.py PRED, evalChecks in live-read-dw.mjs). Log stays words-free: checks print only passed/FAILED/not read (line 195 prints c.why/c.saw, which can hold page words: for 'has'/'begins' why/saw include element text; must be blanked for expect checks per sm-liveread-words). Tier I, config/control, no data change; Resolving should patch those three places and extend tools/verify-reads-tests/live-read-dw.test.mjs with a folded <details> case. Not run: no code changed in this step.",
+   "actions": [],
+   "session": "st-444-270102065820"
   }
  ]
 }
