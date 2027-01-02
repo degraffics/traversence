@@ -80825,6 +80825,33 @@
    "run": "53254572106",
    "evidence": "Actions run 53254572106 started (call st-3852-270102053138)",
    "session": "st-3852-270102053138"
+  },
+  {
+   "n": 6031,
+   "task": 4181,
+   "ticket": 678,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and #4162's two No-gos: the release job (line 1776 of SupportRun.php) gives a build only 150000 bytes of files, and app/lib/SupportRun.php (3736 lines) does not fit, so the job answers CANNOT and always will, since the same packet gets the same answer. The cause (tasks #4133, #4134) is settled. The blocker is the job's size, not the plan. Decision (Tier IV, CEO): a builder session does this release by hand against the live SupportRun.php, as for #661 R1, under Jason's ruling on #659 (move 5907). Every stage and gate stays recorded on this ticket.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 4162,
+     "reason": "The build job cannot carry SupportRun.php (150000-byte file limit); it answers CANNOT every time. Replaced by a builder session task."
+    },
+    {
+     "type": "task_add",
+     "task": "Build by a builder session (the job cannot carry app/lib/SupportRun.php): add isFounderRuled(pdo,ticket) (a recorded Jason-own ruling on the ticket or its parent/source ticket, via ownRulings/rulingCounts); call it in inPlace() beside isAlert() keeping the AI-cap check (R36); exclude marked tickets in placesHeld(), freed/nextInLine/lineSql so they are neither counted nor queued behind; add tools/support-tests test (6 places held: marked starts, unmarked waits); send through send.py as one release naming ticket 678",
+     "action": "build",
+     "agent": "Builder"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided here: the build job is at its 150000-byte file limit and cannot carry SupportRun.php, so task #4162 is withdrawn and a builder session builds this release by hand from the live file, as for #661 R1. Nothing new is decided: the design is tasks #4133/#4134, carrying out Jason's ruling on #659 (move 5907).",
+     "cite": "support move 5907 on #659; tasks #4133, #4134; SupportRun.php l.1776"
+    }
+   ],
+   "session": "st-4181-270102052809"
   }
  ]
 }
