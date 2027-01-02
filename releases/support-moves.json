@@ -100410,6 +100410,22 @@
    "run": "53298760282",
    "evidence": "Actions run 53298760282 started (call st-5148-270102124049)",
    "session": "st-5148-270102124049"
+  },
+  {
+   "n": 7629,
+   "task": 5138,
+   "ticket": 146,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #5137's No-go on the thread: the build job was not sent because the API balance is 1.98 USD, under its 2.00 floor (decisions/0183 \u00a74.3). The one retry already failed the same way, and machinery ticket TRV-20270102-00125 is open. Not a duplicate, not already set, no new cause in the code. A rerun would fail again until the balance is topped up, a money matter. Escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Build task #5137 is blocked by the API balance floor (1.98 USD vs 2.00, decisions/0183 \u00a74.3). The retry is used up and a rerun fails until funds are added. The top-up is a money decision above this tier; machinery ticket TRV-20270102-00125 tracks the failed send."
+    }
+   ],
+   "session": "st-5138-270102123706"
   }
  ]
 }
