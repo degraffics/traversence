@@ -89678,6 +89678,16 @@
    "run": "53272817903",
    "evidence": "Actions run 53272817903 started (call st-4621-270102083318)",
    "session": "st-4621-270102083318"
+  },
+  {
+   "n": 6749,
+   "task": 4610,
+   "ticket": 723,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the ticket request: build job rel-st4592-270102082820 (task #4592 on TRV-20261225-00046) was not sent because the API balance is $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3; ApiBalance.php: at the floor the site's AI and Batch sends wait and a ticket opens in the CFO's lane). The automatic re-send hit the same refusal. It is a funding condition, not a defect in the job packet, tools/batch/release_job.py or the Batch lane, so no code fix is needed. Fix: the balance must rise above $2.00 (a top-up, CFO lane, R36), then task #4592 is re-run from its ticket. Category Alert / area config/releases stand. Not run: no tests, since no code is involved.",
+   "actions": [],
+   "session": "st-4610-270102082824"
   }
  ]
 }
