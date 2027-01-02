@@ -77597,6 +77597,22 @@
    "run": "53247990353",
    "evidence": "Actions run 53247990353 started (call st-3991-270102042552)",
    "session": "st-3991-270102042552"
+  },
+  {
+   "n": 5775,
+   "task": 4016,
+   "ticket": 666,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no files or functions change. tools/page-audit/package_gate.py sync_log() (line ~88) and stale_base() (~119) already carry the #2398 fix; 9ec1804a1 and f45d96187 are in main (earlier tasks 3995/3996/4004 confirmed by git merge-base --is-ancestor). Test that proves it: python3 tools/support-step3-tests/stale_base_test.py (11 tests, OK, run in earlier tasks). Release jobs write only PHP site files, so the Batch job correctly answered CANNOT; no release, do not re-request. Scope: nothing; Done-when already set on the ticket. Next: move ticket to Resolved/Closed as already fixed.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4016,
+     "evidence": "Plan: nothing to change; fix already in main (9ec1804a1, f45d96187), proven by tools/support-step3-tests/stale_base_test.py (11 tests OK)."
+    }
+   ],
+   "session": "st-4016-270102042150"
   }
  ]
 }
