@@ -83686,6 +83686,26 @@
     }
    ],
    "session": "st-4319-270102062208"
+  },
+  {
+   "n": 6260,
+   "task": 4247,
+   "ticket": 74,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: no open question on the thread. The ticket went Escalated only because its Diagnosing time allowed passed (1445 of 1440 min); 0184 \u00a72 says time alone never changes a tier, and the tier stays I. The defect is already set as a real issue (ADR check Go, no duplicate), and the Done-when is clear and testable. Nothing needs a higher tier to decide, so Tier I decides it here and the work goes on: task 407 (locate the cause) runs next.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Escalation answered at Tier I: the ticket was escalated by the clock only (Diagnosing time allowed passed); time alone never changes a tier. Tier stays I; Diagnosing resumes with task 407. The fix must make afterAnswered refuse an answer from a role below the ticket current tier and record why on the thread, with a test that raises the tier mid-task.",
+     "cite": "decisions/0184-the-support-queue.md \u00a72 (time alone never changes a tier)"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered by the Project Manager (Tier I): no question needed a higher tier. It was escalated only because time allowed passed, which never changes a tier (0184 \u00a72). Work continues with the locate-the-cause task."
+    }
+   ],
+   "session": "st-4247-270102062244"
   }
  ]
 }
