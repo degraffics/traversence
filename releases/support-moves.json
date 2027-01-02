@@ -96300,6 +96300,16 @@
     }
    ],
    "session": "st-4940-270102105025"
+  },
+  {
+   "n": 7293,
+   "task": 4941,
+   "ticket": 749,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Files named: tools/batch/release_job.py only builds the job dict (job()) and has no balance logic; decisions/0184 sets no change here. Tasks #4918/#4919/#4920 found the cause: task #4915's build job (TRV-20261225-00052) was refused by the API-balance guard (balance $1.98 at or under Thresholds api_floor_usd $2.00, decisions/0183 \u00a74.3), working as designed; the code re-send failed for the same reason. No code change, so no test to add. Resolution: the API balance rises above the floor (a top-up, or a fresh reading above $2.00, in the CFO lane under the money line and R36), then task #4915 is re-run from TRV-20261225-00052. The floor and the 96 words-matched related tickets may share this cause; none needs a code fix. Not changing api_floor_usd: it is a 0183 guard rail, a change is a 'Suggest a change to 0183 \u00a74.3' by its tier.",
+   "actions": [],
+   "session": "st-4941-270102105229"
   }
  ]
 }
