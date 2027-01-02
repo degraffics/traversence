@@ -94816,6 +94816,23 @@
    "run": "53284073927",
    "evidence": "Actions run 53284073927 started (call st-4877-270102102219)",
    "session": "st-4877-270102102219"
+  },
+  {
+   "n": 7175,
+   "task": 4855,
+   "ticket": 743,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Category Alert and area config/releases confirmed: the site raised this about itself (build job rel-st4850-270102101801), and the releases section owns the build job. Priority 3 (Due) stays: one build job is blocked, with no live harm. Tier 1 stays: the error is the API balance ($1.98) at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). release_job.py builds a valid job and the send was refused by the floor guard, so no code fix is named. It resolves when the balance rises above the floor, then task #4850 is re-run. Any top-up is the CFO's under the money line, not this ticket's. Fields confirmed, none defaulted.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its floor (api_floor_usd) and task #4850 (TRV-20261225-00068) is re-run so its build job is sent.",
+     "cite": "decisions/0183 \u00a74.3; error text in the ticket request"
+    }
+   ],
+   "session": "st-4855-270102101806"
   }
  ]
 }
