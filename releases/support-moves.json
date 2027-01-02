@@ -82363,6 +82363,23 @@
    "run": "53257046569",
    "evidence": "Actions run 53257046569 started (call st-4275-270102055708)",
    "session": "st-4275-270102055708"
+  },
+  {
+   "n": 6153,
+   "task": 4266,
+   "ticket": 690,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and tools/workflow-tests/refusal_reasons_test.py (World.step(), line 135). Cause: rel-st... answered CANNOT because the release job was not given that file; it is a test file, not a site file, and was absent from the task's files. The named change is real and small: line 135's stripped-env regex r'GITHUB_|TV_REFUSALS|TICKET|KIND|CLAUDE|QUEUE_AS|DB_|SITE_|TV_APP' lacks TV_RECORDS_OUT (records.py:37 OUT_ENV; support_move.py:206 treats it as an agent-job marker), so a session that sets it leaks into the world's release_send.py steps. The job's other file, app/lib/SupportRun.php, is unrelated. Fix: re-request #2397's job with refusal_reasons_test.py in its files, and add TV_RECORDS_OUT to that regex.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request #2397 release job with tools/workflow-tests/refusal_reasons_test.py supplied in its files; add TV_RECORDS_OUT to the env-strip regex in World.step() (line 135)",
+     "action": "build",
+     "agent": "Release & QA"
+    }
+   ],
+   "session": "st-4266-270102055306"
   }
  ]
 }
