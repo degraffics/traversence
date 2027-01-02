@@ -85219,6 +85219,35 @@
     }
    ],
    "session": "st-4335-270102065305"
+  },
+  {
+   "n": 6380,
+   "task": 4401,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code. Read the request, thread and 4 earlier results: task #4367's job rel-st4367-270102064719 was refused by the API-balance floor ($1.94 at or under api_floor_usd $2.00, decisions/0183 \u00a74.3), not by a fault in tools/batch/release_job.py or the packet. No file or test changes. The fix is a setting/data step in the CFO lane: a new console balance reading above $2.00 lifts the stop at once. A top-up is money, so it is not a session's call (R36). Then task #4367 is re-run from TRV-20261225-00025.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "A new API balance reading above the $2.00 floor is recorded, and task #4367 of TRV-20261225-00025 is re-run and its build job is sent without the balance refusal.",
+     "cite": "decisions/0183 \u00a74.3; Thresholds api_floor_usd"
+    },
+    {
+     "type": "task_add",
+     "task": "Record a new API balance reading above the $2.00 floor (top-up per the money line)",
+     "action": "data fix",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #4367 from TRV-20261225-00025 once the balance reading is above the floor",
+     "action": "verify",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4401-270102065304"
   }
  ]
 }
