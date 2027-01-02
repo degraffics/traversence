@@ -94566,6 +94566,21 @@
    "run": "53283561761",
    "evidence": "Actions run 53283561761 started (call st-4849-270102101731)",
    "session": "st-4849-270102101731"
+  },
+  {
+   "n": 7153,
+   "task": 4845,
+   "ticket": 121,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Tier I, config/control; Prior Ruling Check #4838 done, no --drops). Scope: only the clock's time_exceeded line at Tier V after a Founder answer; a person's escalate, unanswered Tier V questions and Tier I-IV behave as now. FILES: (1) lib/SupportQueue.php apply() ~line 1864: for event time_exceeded with tier>=5 and founderAsked($pdo,$id) non-null and not open (Jason already answered), stamp the status line {\"question\":\"answered\",\"to\":role} instead of open; keep the status line, Escalated/Due move and timeOnly()/late_step path (ADR A, move 22470) unchanged, so questionOpen() (last mark) is false and no Answer-the-escalation task is added. (2) lib/SupportRun.php watchdog ~1625: defensive guard after questionOpen(): skip when tier>=5 and founderAsked() non-null and not open. briefSent/answerOf left alone. TESTS: extend tools/support-step5-tests/founder_wait.php case 2 (currently stops after S::apply): after the clock escalates post-answer, run SupportRun::watchdog() and assert count of 'Answer the escalation' tasks stays 1 (was 1->2, reproduced in #570) and the ticket is still Escalated; add regression cases: unanswered Tier V question still gets its one task/brief; Tier I-IV time_exceeded still gets its task; a person's escalate after an answer still opens a question. Run: php tools/support-step5-tests/founder_wait.php \"$SITE_APP\" plus founder_answer_flow.php, founder_answer_guard.php, r5t.php, and test_r5t_move.py; all PASS required. DONE-WHEN unchanged (already testable: a test answers a Tier V question and runs the clock, no task added). INTEGRATION: no migration, no UI, no FAQ change (staff-internal clock behaviour; check faq.md for the Tier V wait entry wording only). CLAIMS: checkout.py claim lib/SupportQueue.php and lib/SupportRun.php from newest live copy; release via send.py naming ticket 121; one release.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: stop the clock stamping question:open on a Tier V escalation already answered by Jason (SupportQueue::apply ~1864), plus a watchdog guard (SupportRun ~1625); test: founder_wait.php case 2 extended to run the watchdog."
+    }
+   ],
+   "session": "st-4845-270102101229"
   }
  ]
 }
