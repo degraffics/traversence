@@ -73754,6 +73754,21 @@
     }
    ],
    "session": "st-3859-270102024025"
+  },
+  {
+   "n": 5463,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate build: Go. Build Go, PR #3189 head 060a313: zip sha256 37949cc7 verified; 3 files (SupportQueue.php, SupportRun.php, FAQ 180-work-queue/0188) diffed vs live mirror Sync 4f0d303 and newest 210e795 (02:33; none of the three changed): only the trailing bool $intoClosed=false on merge (Closed-target refusal skipped only with it, status never written) and foldAlertTickets dropping its Closed skip and passing null,true; Release B (#975) lines intact, no drops; PHP 8.0 syntax (trailing default param only), php -l clean. Only caller passing $intoClosed: SupportRun::foldAlertTickets (api/support.php, SupportIntake:656, SupportSettle:132/816 pass 6-7 args; grep intoClosed finds none on live). MariaDB 10.11: test_move_fail_no_ticket.php 26/26 build, 5 FAIL live (case 8); run_place 0/0 and place_fail_ticket 0/0 fails on both; support-step5 suite (97 php) same fail count live vs build except build-job-retry-test and build_job_retry, time-dependent flakes that vary run to run on both trees and never touch merge or the fold. map_check.py Go; release_send.py preflight passed (waits only on this record).",
+   "role": "Release & QA",
+   "session": "session_01CXLi5imyzGAGmjtTVx2PNa",
+   "links": [],
+   "evidence": "Gate build: Go. Build Go, PR #3189 head 060a313: zip sha256 37949cc7 verified; 3 files (SupportQueue.php, SupportRun.php, FAQ 180-work-queue/0188) diffed vs live mirror Sync 4f0d303 and newest 210e795 (02:33; none of the three changed): only the trailing bool $intoClosed=false on merge (Closed-target refusal skipped only with it, status never written) and foldAlertTickets dropping its Closed skip and passing null,true; Release B (#975) lines intact, no drops; PHP 8.0 syntax (trailing default param only), php -l clean. Only caller passing $intoClosed: SupportRun::foldAlertTickets (api/support.php, SupportIntake:656, SupportSettle:132/816 pass 6-7 args; grep intoClosed finds none on live). MariaDB 10.11: test_move_fail_no_ticket.php 26/26 build, 5 FAIL live (case 8); run_place 0/0 and place_fail_ticket 0/0 fails on both; support-step5 suite (97 php) same fail count live vs build except build-job-retry-test and build_job_retry, time-dependent flakes that vary run to run on both trees and never touch merge or the fold. map_check.py Go; release_send.py preflight passed (waits only on this record).",
+   "ticket": 644,
+   "gate": "build",
+   "verdict": "go",
+   "sha": "37949cc73c22d2a18984af350de9fef20f24bf15cd242d3f77fc3849389d1f44",
+   "at": "2027-01-02T02:45:59Z"
   }
  ]
 }
