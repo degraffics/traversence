@@ -89937,6 +89937,22 @@
    "run": "53273335666",
    "evidence": "Actions run 53273335666 started (call st-4604-270102083827)",
    "session": "st-4604-270102083827"
+  },
+  {
+   "n": 6771,
+   "task": 4619,
+   "ticket": 95,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4618's No-go on the thread: the build job was not sent because the API balance is 1.98 USD, at or under its 2.00 USD floor (Thresholds api_floor_usd; decisions/0183 s4.3). Running it again once hits the same floor, and a top-up is a money decision outside this role, so it is escalated.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4618 cannot send its build job while the API balance (1.98 USD) is at or under its 2.00 USD floor (decisions/0183 s4.3). A rerun fails the same way until the balance is topped up, which is a money decision above Project Manager."
+    }
+   ],
+   "session": "st-4619-270102083315"
   }
  ]
 }
