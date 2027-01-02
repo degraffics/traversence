@@ -75026,6 +75026,22 @@
    "run": "53240544903",
    "evidence": "Actions run 53240544903 started (call st-3635-270102031323)",
    "session": "st-3635-270102031323"
+  },
+  {
+   "n": 5567,
+   "task": 3898,
+   "ticket": 656,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread and results. Cause already found (#3876/#3877): the re-send answered CANNOT after prose, ReleaseJob::cannot() (app/lib/ReleaseJob.php:15) only matches CANNOT at the start; #3853 was already live as Release #976. Task #3896's build job stopped because its packet named no files, so the live ReleaseJob source was not given. A re-run would get the same answer (the thread says so). It needs the task to name app/lib/ReleaseJob.php and a test file, which is not my choice to make here. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3896 cannot build: its packet omits app/lib/ReleaseJob.php, and a re-run gets the same CANNOT. It needs the file named on the task, or a machinery fix by the session manager."
+    }
+   ],
+   "session": "st-3898-270102030648"
   }
  ]
 }
