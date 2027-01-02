@@ -96421,6 +96421,22 @@
    "run": "53287824979",
    "evidence": "Actions run 53287824979 started (call st-601-270102105851)",
    "session": "st-601-270102105851"
+  },
+  {
+   "n": 7303,
+   "task": 598,
+   "ticket": 130,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in the request text, not in data: the ticket is an auto-split (from task #2457, Cognitive Load guardian's trim) whose subject is the ADR-manager-check line itself. It cites 0184 as the decision that 'can't be told' as setting it; decisions/0184-the-support-queue.md (line 8, ADR check under R3/R20; Diagnose steps 1-2) already sets it. ADR check Go on 4 runs, all 'already set: 0184'. Duplicate check No-go each run with different candidates (00001/2/3/7/8, then 00028/32/50/53/58): the trimmed split repeats the same text as sibling splits, so it matches by construction. No data fault found; nothing new to build. Confirms the PM ruling on task #4842 (already set: 0184, R20).",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 598,
+     "evidence": "Cause: duplicate-by-construction split of #2457, already set by decisions/0184 (R20); no data defect."
+    }
+   ],
+   "session": "st-598-270102105528"
   }
  ]
 }
