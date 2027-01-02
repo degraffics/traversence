@@ -73219,6 +73219,21 @@
    "verdict": "go",
    "sha": "37949cc73c22d2a18984af350de9fef20f24bf15cd242d3f77fc3849389d1f44",
    "at": "2027-01-02T02:31:57Z"
+  },
+  {
+   "n": 5419,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Tier 4 Go, A3: zip sha matches; diff vs live mirror is only the trailing bool $intoClosed=false on SupportQueue::merge (skips just the Closed-target refusal) and foldAlertTickets passing it. No request or person's path reaches it: api/support.php merge passes 6 args from fixed positions, SupportIntake/SupportSettle pass 7, no other caller. merge never writes the kept ticket's status (source stays Closed); release() frees only the old ticket's place, so a Closed ticket takes none; Undo (unmerge) clears merged_into on the Alert only; Merge-undone skip and 'already closed' old-ticket refusal kept; idempotent (merged_into set leaves the open set); bounded 50x200 pages unchanged. PHP 8.0-safe, php -l clean; tests per build evidence 26/26 (not rerun: no DB here).",
+   "role": "CTO",
+   "session": "session_01CXLi5m4H65PpBwimoRsyA2",
+   "links": [],
+   "evidence": "Gate tier4: Go. Tier 4 Go, A3: zip sha matches; diff vs live mirror is only the trailing bool $intoClosed=false on SupportQueue::merge (skips just the Closed-target refusal) and foldAlertTickets passing it. No request or person's path reaches it: api/support.php merge passes 6 args from fixed positions, SupportIntake/SupportSettle pass 7, no other caller. merge never writes the kept ticket's status (source stays Closed); release() frees only the old ticket's place, so a Closed ticket takes none; Undo (unmerge) clears merged_into on the Alert only; Merge-undone skip and 'already closed' old-ticket refusal kept; idempotent (merged_into set leaves the open set); bounded 50x200 pages unchanged. PHP 8.0-safe, php -l clean; tests per build evidence 26/26 (not rerun: no DB here).",
+   "ticket": 644,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "37949cc73c22d2a18984af350de9fef20f24bf15cd242d3f77fc3849389d1f44",
+   "at": "2027-01-02T02:32:11Z"
   }
  ]
 }
