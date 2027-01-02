@@ -77160,6 +77160,35 @@
    "evidence": "Cause: release job rel-st3993-270102041046 (ticket #2398) answered CANNOT because the fix it was asked for is a Python tool change (tools/page-audit/package_gate.py: sync_log() line 88, stale_base() line 119), and release jobs write only PHP site files (app/lib, website) with a PHP CLI test. The fix is already in main (commit 9ec1804a1 is an ancestor of main; f45d96187 follows). python3 tools/support-step3-tests/stale_base_test.py: Ran 11 tests, OK. So the alert is a mis-routed job, not a missing fix: nothing is left to build. Nothing was supplied in the task's files for a PHP release. Next: close the ticket as already fixed in main (cite 9ec1804a1, f45d96187) and do not re-request the Batch release job.",
    "actions": [],
    "session": "st-3996-270102041153"
+  },
+  {
+   "n": 5740,
+   "task": 3999,
+   "ticket": 664,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan. Checked the packet: tasks 3982/3983 found the #2396 build job answered CANNOT because SupportRun::sendBuildJob (app/lib/SupportRun.php ~1770) attaches only app|website|trvgo files from the site mirror, so tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py were never in the prompt (1708 input tokens). I read release_send.py in the packet; EXTRA_OK (line 78) and handover_pair() (lines 134-137) exist as described, so there is no defect in that file. Fix kind: a code fix, in two parts. (1) Unblock #2396's change: a machinery-fix session makes it in tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py from the repo, and it is tested with python3 tools/workflow-tests/release_send_test.py. It is not a PHP batch job, and a handover PR can't carry it because handover_pair() bars tools/page-audit/. (2) Stop the repeat: separate ticket to extend sendBuildJob in app/lib/SupportRun.php to attach named tools/ files from the repo (a Suggest a change, not applied here). Re-requesting the job unchanged would give the same CANNOT, so the current Done-when is revised. No data fix or setting needed; no test was run, since this step only plans.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "Ticket #2396 change to tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py is made by a machinery-fix session and merged to main with release_send_test.py passing, and a separate ticket exists to make SupportRun::sendBuildJob attach named tools/ files so a Batch job no longer answers CANNOT for tooling paths.",
+     "cite": "tasks 3982/3983 results; ruling on this ticket (SupportRun.php sendBuildJob)"
+    },
+    {
+     "type": "task_add",
+     "task": "Make the #2396 change to tools/page-audit/release_send.py and tools/workflow-tests/release_send_test.py (machinery fix)",
+     "action": "build",
+     "agent": "Operations & Reconciliation Manager"
+    },
+    {
+     "type": "task_add",
+     "task": "Open a ticket: extend SupportRun::sendBuildJob to attach named tools/ files from the repo (Suggest a change)",
+     "action": "plan",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-3999-270102041240"
   }
  ]
 }
