@@ -92892,6 +92892,16 @@
    "evidence": "Read the packet: request names a build job (task #4757) not sent because the API balance $1.98 is at/under its $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3); re-sent once by code, failed again. Confirmed: channel System, category Alert (a failure the site found in itself, 0184 \u00a71), area config/releases (component releases). Priority 3 and tier 1 kept as stored: a held send with no live harm, the guard works as designed, and it needs no Founder ruling; the fix is a topped-up API balance (or the Batch lane), after which task #4757 re-runs from its ticket. Duplicate check (task 4759) found no same-cause open ticket; ADR check open for 0183/0184 only.",
    "actions": [],
    "session": "st-4762-270102093123"
+  },
+  {
+   "n": 7017,
+   "task": 4742,
+   "ticket": 733,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "No-go on both Done-when items. (1) Balance: the only reading available is the alert's $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). This job has no live site or console access, so it cannot read a newer balance, and no top-up decision is recorded in the packet or thread. (2) Re-run of task #4725 from TRV-20261225-00055: not done, because the send is refused while the balance is at or under the floor and this job cannot trigger the re-run on the live site. Needed: the site's balance reading above $2.00 (a top-up under R36 backed by revenue, or a recorded Founder decision), then re-run #4725 from its ticket.",
+   "actions": [],
+   "session": "st-4742-270102093212"
   }
  ]
 }
