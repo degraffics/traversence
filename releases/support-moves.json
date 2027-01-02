@@ -87171,6 +87171,16 @@
    "run": "53267361443",
    "evidence": "Actions run 53267361443 started (call st-4494-270102073924)",
    "session": "st-4494-270102073924"
+  },
+  {
+   "n": 6542,
+   "task": 470,
+   "ticket": 89,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in markup/CSS, not data: site/app/admin/support-ticket-console.php line ~389 styles the tasks table's hidden detail row (.st table.g tr.tdet td, colspan=5) with padding and font-size only. The row prints each task's Evidence and agent line ('<p><b>Evidence</b> ' . $iso(...)) with no overflow-wrap or min-width:0, unlike .st .tw, .st td.ag and .st .tdet .raw, which have overflow-wrap:anywhere. The table is table-layout:auto at width:100%. One unbreakable string (a path, URL or JSON in a task's evidence) sets the column's min-content width, so the table, and the page, grow past the window. Ticket 2 has many tasks with long evidence, which fits its 1404px width; that fold is open in the 'every fold open' case. Reproduced the mechanism in Chromium: a 900px container at an 800px viewport with one long unbreakable string in a colspan td gave document scrollWidth 1158. I did not load ticket 2's live data, so the exact offending task is unconfirmed. Fix: add 'overflow-wrap:anywhere' to '.st table.g tr.tdet td' and '.st .tdet p', and 'min-width:0;max-width:100%' to the table wrap, then add a page test asserting scrollWidth <= window at 1280 and 390 with every fold open and a long-evidence task. Sources read: support-ticket-console.php lines 364-419 and 490-525, decisions/0184 and 0080. No tier or Done-when change needed.",
+   "actions": [],
+   "session": "st-470-270102073530"
   }
  ]
 }
