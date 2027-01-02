@@ -92922,6 +92922,18 @@
    "run": "53279266277",
    "evidence": "Actions run 53279266277 started (call st-4767-270102093556)",
    "session": "st-4767-270102093556"
+  },
+  {
+   "n": 7020,
+   "task": 4764,
+   "ticket": 732,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Checked the packet: the ticket's Rulings are empty, so no Founder ruling approves a top-up. The balance is $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 s4.3; line 87). tools/batch/release_job.py only builds the packet and never reads the balance, so code is not at fault. I have no console access here and no authority to add money: a top-up is money-line spending (R36, Tier 5 hold), and I won't lower the floor or fake a balance reading. So the balance was not raised and task #4717 was not re-run. The Done-when is not met.",
+   "actions": [],
+   "session": "st-4764-270102093153",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): does Jason approve a top-up of the API balance above the $2.00 floor, or will someone enter a new console balance reading above $2.00? Once the balance reads above the floor, task #4717 on TRV-20261225-00054 can be re-run."
   }
  ]
 }
