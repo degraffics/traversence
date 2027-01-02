@@ -81518,6 +81518,22 @@
     }
    ],
    "session": "st-4175-270102053859"
+  },
+  {
+   "n": 6084,
+   "task": 4182,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read #4154's No-go: the release job could not build because app/lib/SupportQueue.php was not given (only manifests.php). Tasks 4127/4128 already found the cause in SupportQueue (standingFull/waitingLines name Jason for Pending/founder or tier>=5 with no CEO answer) and #4183's Tier IV ruling says the fix is in code. Not a duplicate, not already set (ADR check found no ruling). A rerun would send the same packet and get the same answer, so the cause is recorded and the fix moves on.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Cause: SupportQueue standingFull/waitingLines name Jason for tier 5 or Pending/founder machinery tickets with no ADR-checked Decision Brief; SupportQueue.php needs a guard at set_field tier, escalate and pend, plus a test. The fix task must be given app/lib/SupportQueue.php."
+    }
+   ],
+   "session": "st-4182-270102053930"
   }
  ]
 }
