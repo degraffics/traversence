@@ -70759,6 +70759,22 @@
    "run": "53231695701",
    "evidence": "Actions run 53231695701 started (call st-3780-270102014828)",
    "session": "st-3780-270102014828"
+  },
+  {
+   "n": 5223,
+   "task": 3779,
+   "ticket": 577,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3677 (SupportRun.php machinery fix) timed out twice at 90 minutes (calls st-3677-270101223825 and st-3677-270102001006) with no result. A third identical run would likely time out again, so it goes up the ticket's escalation path.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3677 timed out twice (90 min each, no result); a rerun is unlikely to differ, so it needs the next tier to split or change it."
+    }
+   ],
+   "session": "st-3779-270102014524"
   }
  ]
 }
