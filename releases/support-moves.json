@@ -82964,6 +82964,22 @@
    "evidence": "Item 1, three parts. (a) Code sets tier from real condition, thread line naming who and why: GO on the code read. SupportQueue::trueTier/clockRaises/wrongTierTasks/timeOnly (app/lib/SupportQueue.php:2699) replays the thread, takes back only clock raises, a person's tier is final, and writes one system line; released in #851 (byte-checked per the thread). (c) Test that a clock escalation never raises the tier: GO. php tools/support-step5-tests/tier_true.php $SITE_APP: 90 checks, 0 failed, including the clock-escalation cases. Ticket 70's own thread also shows 'Time allowed passed ... the tier stays I'. (b) Tickets 00002-00008 read their correct tier on live: NO-GO, not verified. This session has no live read (the live-read run had no selector, so it was Unread), and the records only show the tier changes: support move 233 (00002 back to I), moves 327-331 (00004 to II, 00005/00006/00007 to IV, ticket 14 to IV, each with cite). I found no record of 00003 or 00008 being re-tiered or read on live after #851. Needed: a live-read run that names the tier badge of each of 00002-00008 as the expected words, or a thread line from the PM with their live tiers; then re-verify item 1.",
    "actions": [],
    "session": "st-442-270102060809"
+  },
+  {
+   "n": 6203,
+   "task": 4285,
+   "ticket": 15,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: request, Done-when, thread (189 lines), rulings and earlier results. No question is open and no task is blocked. The only trigger is the clock notice 'Time allowed passed: 123 minutes in Resolving, 120 allowed' (2027-01-02 06:00 UTC), ruled the same way at 03:56 UTC (task 3954) and earlier. Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174 stand; decisions/0184 sets nothing on list layout, so there is no conflict. Decision step, no tests run.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Decision: no question is open. The Resolving clock notice (06:00 UTC) is not a blocker; the build goes on per Jason's direction of 2026-12-19 12:40 UTC (Work #2330) and plan #174. R17 phone check at 390 and R7 apply. Tier I, decided here, not sent to Jason.",
+     "cite": "CLAUDE.md R20; decisions/0184 \u00a72; Work #2330"
+    }
+   ],
+   "session": "st-4285-270102060834"
   }
  ]
 }
