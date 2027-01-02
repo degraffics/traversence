@@ -1,0 +1,28 @@
+{
+ "id": "20270102T015903Z-f6edd1",
+ "session": "session_01CXLi5jXnF3Qg8Y9X5TRQUH",
+ "at": "2027-01-02T01:59:03Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "e58c0e3fcd8e2dd7b5797cd0b4cb398cffcc2134da506f78cb10354b5f33a652",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5jXnF3Qg8Y9X5TRQUH",
+  "--note",
+  "No-go: r2 vs r1 zip differs only in tools.php:1522 (sold ? [] : staffActs) plus release.json; tests/handover edits are harness-only; 5206's review of the rest stands (unchanged bytes). Blocker: the fix is UI-only and can be bypassed. admin/api.php act=act (live mirror 4f0d303, line 645) dispatches any key to the tool's act after only Access::can(market/codes.edit), never checking the drawer's acts; tools.php:1567 runs ShortCodes::staffRepoint/staffUndo for any non-OwnCodes row with no sold check, so a POST act=repoint or undo on a sold code's id still repoints it. Fix in place: in the act handler, before line 1568, refuse repoint/undo when OwnCodeOffers::staffLine($pdo, $id) is set (the same words as the drawer: refunds on its order, no Undo), and add an offers.php check that a direct act repoint/undo on the sold code throws and leaves target and payload unchanged."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jXnF3Qg8Y9X5TRQUH"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jXnF3Qg8Y9X5TRQUH)"
+}
