@@ -98771,6 +98771,16 @@
     }
    ],
    "session": "st-5053-270102120142"
+  },
+  {
+   "n": 7494,
+   "task": 634,
+   "ticket": 141,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located (read site/app/lib/SupportRun.php and site/website/privacy.php; no tests run). (1) SupportRun::packet() (line ~2884) builds every step's packet from the whole ticket: subject, request, the full thread (each line's 'by' and body), all rulings, all earlier task results, plus any file named anywhere in those words. It has no per-step field list keyed by action (STEPS only gives output, size, minutes and test), so a step gets all of it, not only what it needs. (2) Nothing in packet() or packetJson() removes contact details or held places (R33). unmark() only strips Jason's marker, and the one guard is packetFor()'s block on restricted tickets. (3) site/website/privacy.php has no line on AI processing of support requests. Its AI lines (77-79) cover only AI Assist and linking. (4) tools/ has no support-packet-test (only support-create, -numbers, -step3, -step5, -tests and -words), so the Done-when cannot pass yet. The fix: add a per-action field map, a scrub for contact details and held places, a privacy.php paragraph and tools/support-packet-tests/. Ticket fields (tier 1, area config/control) are confirmed as they stand.",
+   "actions": [],
+   "session": "st-634-270102120055"
   }
  ]
 }
