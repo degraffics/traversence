@@ -99886,6 +99886,29 @@
    "run": "53297778315",
    "evidence": "Actions run 53297778315 started (call st-652-270102123137)",
    "session": "st-652-270102123137"
+  },
+  {
+   "n": 7586,
+   "task": 5114,
+   "ticket": 769,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code fix and no data fix. Read tools/batch/release_job.py: job() only builds the job dict and has no balance logic, so it needs no change. Tasks 5101 and 5102 both found the cause is the ApiBalance guard (balance 1.98 dollars at or under api_floor_usd 2.00, decisions/0183 \u00a74.3), which holds AiClient::allow and BatchRun::send until a new console reading is above the floor; the re-send failed for the same reason. The fix is a setting/reading in the CFO lane: enter a new API balance reading in Thresholds & gates, API balance. R36 bars spending without revenue, so no top-up is assumed, and no floor change is proposed. Once the reading is above the floor, re-run build job rel-st5098 for TRV-20261225-00089 task #5098 from its ticket. Tests: none to write; proof is the balance reading above the floor and the re-sent job accepted (the CFO-lane ticket closes by itself). I did not read the live balance.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Enter a new API balance reading (or record why none is due)",
+     "action": "Thresholds & gates, API balance: enter the console reading; if still at or under the 2.00 dollar floor, record it and keep the job waiting (R36: no spend without revenue)",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-send build job rel-st5098 once the balance is above the floor",
+     "action": "Re-run task #5098 from TRV-20261225-00089 and confirm the job is accepted",
+     "agent": "Operations & Reconciliation Manager"
+    }
+   ],
+   "session": "st-5114-270102122648"
   }
  ]
 }
