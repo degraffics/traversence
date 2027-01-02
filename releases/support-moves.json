@@ -93554,6 +93554,27 @@
     }
    ],
    "session": "st-4787-270102094539"
+  },
+  {
+   "n": 7072,
+   "task": 4724,
+   "ticket": 118,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket thread: no open question, it escalated only when its time allowed passed (move at 2027-01-01 21:35). Read .github/workflows/release-send.yml: its on: block has only push (main, queue-moves/support-moves), workflow_dispatch and schedule. The pull_request_target trigger that ended in startup_failure was already replaced by release-send-kick.yml (header comment, #2522: 37 of 37 runs startup_failure). So the PR trigger is removed with its reason recorded in the file, which is the Done-when's second branch. Tier I decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I decision: the handover-PR trigger on release-send.yml was removed in #2522 (it never started; 37 of 37 runs startup_failure) and PR pushes reach it through release-send-kick.yml. The cause is known; no further diagnosis needed. Remaining check: no startup_failure in the next ten runs of release-send.yml, read by the Verifying step.",
+     "cite": ".github/workflows/release-send.yml header (#2522)"
+    },
+    {
+     "type": "task_done",
+     "task_id": 560,
+     "evidence": "Cause located in the workflow file: pull_request_target trigger never started; already replaced by release-send-kick.yml (#2522)."
+    }
+   ],
+   "session": "st-4724-270102094603"
   }
  ]
 }
