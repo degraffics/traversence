@@ -76030,6 +76030,37 @@
     }
    ],
    "session": "st-3938-270102033800"
+  },
+  {
+   "n": 5653,
+   "task": 3937,
+   "ticket": 21,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "TRV-20261224-00003 was opened in error (thread 2026-12-24 16:23: the builder says it is the duplicate of the silence.php defect ticket, key silence-php-8-live = TRV-20261224-00004, id 22, in releases/support-numbers.json; the builder asked to withdraw this one). The Diagnostic's duplicate check said the same. Ran silence.php here with no build folder: exit 2 usage, the same as the Verify No-go; the defect itself is worked on #22.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close #21 (TRV-20261224-00003) as a duplicate of TRV-20261224-00004 (id 22, key silence-php-8-live): the silence.php fix and its Done-when are worked there. Tier I, decided by the Project Manager.",
+     "cite": "thread 2026-12-24 16:23:23 (Builder: opened in error, withdraw); Diagnostic run 1 and 2 duplicate check; releases/support-numbers.json"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 210,
+     "reason": "Duplicate of TRV-20261224-00004, which carries the work"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 224,
+     "reason": "Duplicate of TRV-20261224-00004, which carries the work"
+    },
+    {
+     "type": "move",
+     "event": "close",
+     "reason": "Closed as a duplicate of TRV-20261224-00004"
+    }
+   ],
+   "session": "st-3937-270102033742"
   }
  ]
 }
