@@ -80419,6 +80419,21 @@
    "run": "53253379297",
    "evidence": "Actions run 53253379297 started (call st-4145-270102051946)",
    "session": "st-4145-270102051946"
+  },
+  {
+   "n": 6001,
+   "task": 4169,
+   "ticket": 680,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (tasks 4156/4157): the release job rel-st4140-270102050329 answered CANNOT because its sources lacked SupportRun.php and support_move.py; no code fault. Fix = a code fix, re-requesting the Batch job (ticket #2408) with the files named. PLAN. (1) app/lib/SupportIntake.php, SupportIntake::takeDoneWhen (line 241): replace mb_substr(trim(done_when),0,2000) with: $dw=trim(...); if $dw==='' return; if (($p=SupportRun::doneWhenProblem($dw))!=='') throw new RuntimeException($p) so the existing catch logs it and opens the intake-done-when system alert, never a silent cut (SupportRun::doneWhenProblem(string):string exists at SupportRun.php:2139; '' when fine; DONE_WHEN_MAX 8000, 20 items, 1000 per item, #21221). Add require_once __DIR__.'/SupportRun.php' if not autoloaded. (2) tools/page-audit/support_move.py: remove SESSION_DONE_WHEN_MAX (line 126) and its refusal (lines 346-348), leaving done_when_problem() (line 132) as the only limit; this is not a site file, so the release must ship it in the zip. Job files to name: app/lib/SupportRun.php (lines 2100-2180 only, it is 372 KB and was truncated at 30000 bytes last time), app/lib/SupportIntake.php, tools/page-audit/support_move.py. TESTS: php tools/support-step5-tests/done_when_whole.php \"$SITE_APP\" and python3 tools/support-step5-tests/test_donewhen_whole.py (extend them: a 5000-char Done-when is kept whole through takeDoneWhen and through support_move.py new; a 9000-char one is refused with the limit text, nothing cut), plus task_contract.php to confirm no regression. Tier 1, priority 3 confirmed; no money, nothing live harmed.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan: a code fix. SupportIntake::takeDoneWhen stops cutting at 2000 and uses SupportRun::doneWhenProblem (limit 8000); support_move.py drops SESSION_DONE_WHEN_MAX. Re-request the Batch job naming SupportRun.php (lines 2100-2180), SupportIntake.php and support_move.py, shipping support_move.py in the zip. Tests: done_when_whole.php and test_donewhen_whole.py."
+    }
+   ],
+   "session": "st-4169-270102051531"
   }
  ]
 }
