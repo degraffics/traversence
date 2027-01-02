@@ -204,7 +204,7 @@ Jason, 2026-12-30, ~16:15 to ~16:21 UTC (support moves 655 and 668, and his call
 
 ## Note, 2027-01-02: every short code is dynamic; the paid gate unlocks the owner's editing (support #649)
 
-Jason, ~00:xx UTC 2027-01-02 (Tier 5, R20), support #649 (key sm-go-codes-dynamic): "make all go codes dynamic and use
+Jason, about 00:56 UTC 2027-01-02 (Tier 5, R20; move 5129), support #649 (key sm-go-codes-dynamic): "make all go codes dynamic and use
 the paid for gate to unlock dynamic access. That way any code other than wifi can be modified if needed."
 
 Read by the ADR manager against this decision, 0096, 0098 4a, the live code (`ShortCodes.php`, `QrIssue.php` on
@@ -237,6 +237,13 @@ set to offer access to editing") to every kind of code, and replaces what below 
   - Repointing a page's code must not leave the Share button handing out that code for its old page (`forPage` finds
     codes by `target_key`): a repoint clears or moves the key.
   - Guest codes (no account) have no paid gate, so only staff can change them.
+- **When a page's address changes, its codes follow the record.** Jason's example (move 5133): "example would be we
+  need to change https://traversence.com/listing/view.php?id=8807 which would stop the original link on the go code from
+  working." When a page's address changes (a listing moved, renamed or given a new path), its codes follow the record,
+  not the old address: the code keeps its letters and printed QR, goes to the new address, and stays the page's Share
+  code (`target` and `target_key` move with it). Today a page code stores the literal path and `target_key = sha1(path)`,
+  so the build must resolve page codes from the record (entity type + id) at scan time, or repoint them when the address
+  changes; the CTO chooses. trvgo.us/596fw5 for /listing/view.php?id=8807 is the test.
 - **Money (R36, R29, 0178):** nothing new is charged, spent or refunded; the gate's prices (QR plan $14.95 a month or
   $119.40 a year; Core and up, commercial.md §1) are unchanged; nothing sold as "static" loses anything (customer service
   could already correct one at any time, 0098 4a). **For the CFO to weigh:** the QR plan now also opens editing of the
