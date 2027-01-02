@@ -1,0 +1,28 @@
+{
+ "id": "20270102T001017Z-b1f4ef",
+ "session": "session_01CXLi5jgj1KAAobbohNs1SA",
+ "at": "2027-01-02T00:10:17Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "03bf005ffe1b595a61ededb84a04000acadec2fd8effbcca91533bb542844aac",
+  "--role",
+  "Privacy & 0066 Guard",
+  "--session",
+  "session_01CXLi5jgj1KAAobbohNs1SA",
+  "--note",
+  "Go: zip sha matches; diffed vs traverse-3way-sync sync-app (SupportRun, SupportQueue, FAQ 0115). 0066/R33: no landmark or Nations read/write touched, nothing sensitive exposed. Privacy: restricted tickets still go straight to start (inPlace), never in nextInLine/lineSql (visibility=staff), so 'ticket N of M' counts only staff tickets; new thread lines and ControlLog lines carry only ticket numbers and fixed words, no ticket text; FAQ 0115 names no private ticket; migration is add-only (run_place column, UPDATEs with data_reason, marker row), nothing deleted. Non-blocking note for the CTO: placeStep's run_place UPDATE lacks k.visibility='staff', so a restricted ticket at work at step 8 could hold a place (a count, no words shown); suggest adding the guard in a later release."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jgj1KAAobbohNs1SA"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jgj1KAAobbohNs1SA)"
+}
