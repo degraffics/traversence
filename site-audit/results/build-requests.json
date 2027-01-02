@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T07:08:14.769Z",
+ "at": "2027-01-02T08:49:32.331Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -6680,7 +6680,7 @@
    "fence": "backend",
    "shown": "building",
    "shown_stage": "Building",
-   "status": "In progress",
+   "status": "Stalled",
    "late": false
   },
   {
@@ -9238,8 +9238,8 @@
    "tier": null,
    "build_brief": "",
    "done_when": "catcher-chain-test.php passes; readiness-line-test.php passes; browser-error-test.php passes; research/ai-results/2109/inventory.md's NOBODY count re-run falls to the expected-user-error rows",
-   "session": "PM task call (2125-270101200902)",
-   "returned": "",
+   "session": "",
+   "returned": "Returned to the queue Jan 2, 08:10 UTC: PM task call (2125-270101200902) was silent on it.",
    "help": [
     "Help request: task call 2125-261217194518 ended (failed) and is not retried (decisions/0182 §2.4). An answer here lets the Project Manager start one fresh call; a second failure since the last resolution goes to the escalation flow."
    ],
@@ -10538,7 +10538,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,445 ms for 5 records (usual 22 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-68",
+   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (3,440 ms for 25 records (usual 13 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-6",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21443,45 +21443,6 @@
    "late": false
   },
   {
-   "id": 2666,
-   "at_utc": "2027-01-01T07:45:05Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: Guides on demand (job) keeps flapping",
-   "what": "Alarm: Guides on demand (job) keeps flapping",
-   "was": "task",
-   "why": "It stays down: open since Jan 2, 07:06 UTC, past the system's own 3 tries or 60 minutes (control_fix_tries, control_fix_minutes). Now: Guides on demand set aside by the scheduler (2 overruns in a row) (overrun). What to do: Open its job for its runs and notes; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-alarm-6895. Opened by the system; it closes by its",
-   "source": "The system: an alarm (job:guide_ondemand_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2666 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2671,
    "at_utc": "2027-01-01T17:28:05Z",
    "gauge": "area:alarms",
@@ -21644,7 +21605,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"The balance is above its floor and the allocations fit it\": it names no page, quoted words, test or live-read read the verifier can read; \"this ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -21657,13 +21618,46 @@
    "shown_stage": "Planning · design",
    "status": "Queued",
    "late": false
+  },
+  {
+   "id": 2687,
+   "at_utc": "2027-01-02T08:35:09Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 08:30 UTC: a change on #47: a proposal needs approval) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 332 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its recor",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
+   "status": "Queued",
+   "late": false
   }
  ],
  "corrections": {
-  "audit_last_run": "2027-01-01 01:00:51",
+  "audit_last_run": "2027-01-02 01:00:17",
   "audit_days": [
-   "2027-01-01",
-   "2026-12-31"
+   "2027-01-02",
+   "2027-01-01"
   ],
   "repeat_opens_ticket": 2,
   "types": [
@@ -22096,8 +22090,26 @@
   "drafts_returned_last_day": [],
   "checks_refused_last_day": [],
   "untyped": {
-   "count": 172,
+   "count": 170,
    "last_day": [
+    {
+     "record": 49637,
+     "ticket": 2033,
+     "kind": "incident",
+     "words": "0182: ticket #2033 · task #2033 · 2027-01-02 08:15 UTC · No activity for 4.1 hours at Confirmation (Priority 2: its sta…"
+    },
+    {
+     "record": 49636,
+     "ticket": 1014,
+     "kind": "incident",
+     "words": "0182: ticket #1014 · task #1014 · 2027-01-02 08:10 UTC · No activity for 12 hours at Planning (Priority 4: its stall ti…"
+    },
+    {
+     "record": 49635,
+     "ticket": 2125,
+     "kind": "incident",
+     "words": "R6: PM task call (2125-270101200902) · task #2125 · 2027-01-02 08:10 UTC · claim held with no sign of work since Jan 1,…"
+    },
     {
      "record": 49627,
      "ticket": 90,
@@ -22199,24 +22211,6 @@
      "ticket": 1126,
      "kind": "incident",
      "words": "R6: PM task call (1126-270101174602) · task #1126 · 2027-01-02 05:46 UTC · claim held with no sign of work since Jan 1,…"
-    },
-    {
-     "record": 49559,
-     "ticket": 2263,
-     "kind": "incident",
-     "words": "0182: ticket #2263 · task #2263 · 2027-01-02 05:44 UTC · A fetched batch answer (Jan 2, 05:34 UTC) not applied: no file…"
-    },
-    {
-     "record": 49553,
-     "ticket": 2532,
-     "kind": "incident",
-     "words": "0182: ticket #2532 · task #2532 · 2027-01-02 05:38 UTC · A fetched batch answer (Dec 31, 05:57 UTC) not applied: no fil…"
-    },
-    {
-     "record": 49540,
-     "ticket": 1321,
-     "kind": "incident",
-     "words": "0182: ticket #1321 · task #1321 · 2027-01-02 05:36 UTC · No activity for 12.1 hours at Planning (Priority 4: its stall …"
     }
    ]
   },
@@ -22249,7 +22243,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4864,
+   "agent": 4865,
    "escalation": 0,
    "substitution": 1693,
    "person": 575,
@@ -22363,7 +22357,7 @@
    },
    {
     "day": "2027-01-02",
-    "agent": 215,
+    "agent": 216,
     "escalation": 0,
     "substitution": 0,
     "person": 5,
@@ -22501,7 +22495,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 414,
+    "agent": 415,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23448,7 +23442,7 @@
    {
     "day": "2027-01-02",
     "role": "the deciding PM (#2035)",
-    "agent": 16,
+    "agent": 17,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23641,6 +23635,6 @@
   "implementation": 0,
   "confirmation": 135,
   "stuck": 49,
-  "done": 50
+  "done": 52
  }
 }
