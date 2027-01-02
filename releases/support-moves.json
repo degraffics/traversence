@@ -92602,6 +92602,23 @@
    "run": "53278645161",
    "evidence": "Actions run 53278645161 started (call st-4751-270102093006)",
    "session": "st-4751-270102093006"
+  },
+  {
+   "n": 6993,
+   "task": 538,
+   "ticket": 111,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in app/lib/Mailer.php, Mailer::sendCode() (lines 51-73), the one template for the sign-in code email. (1) Contrast: the small text (line 63 button note, line 70 'Tap or click the code\u2026', line 73 footer; all 12px) uses color #8A7355 on the card #FFFBF2. I computed the WCAG ratio as 4.36:1, matching the ticket. Mailer::card() already uses #6B5638 for its 12px footer (6.75:1 on #FFFBF2), so the fix is #8A7355 -> #6B5638 in those three places (body text #5C4632 is 8.55:1, fine). (2) Off-centre digits: line 69, the code cell has letter-spacing:10px. CSS adds the spacing after every glyph, including the last, so the text's right edge carries a trailing 10px gap and the digits sit 5px left of centre. Fix: padding-left equal to the letter-spacing (e.g. padding:14px 26px 14px 36px) or a wrapped span with margin-right:-10px. (3) Sideways scroll at doubled text: line 69 has a fixed font-size:34px, letter-spacing:10px and 26px side padding, and the cell has no wrap or shrink rule. At 2x text that is 6 digits x (about 41px glyph + 20px spacing) + 52 padding, about 420px+, inside a 480 frame with 28px side padding in a 390 viewport, so it overflows by the reported 28px. Fix: let the code scale with the width (font-size in em/vw-safe small size, letter-spacing in em so it shrinks with the text, e.g. 0.3em, and max-width:100%;box-sizing:border-box on the cell), and check at 390 with text doubled. Not yet run: a mail render test (none exists; the fix task should add one measuring the three Done-when values). Sources read: app/lib/Mailer.php and the ticket packet.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Fix Mailer::sendCode() in app/lib/Mailer.php: small text #8A7355 -> #6B5638 (lines 63, 70, 73); centre the code digits (compensate the trailing letter-spacing, within 1px); make the code cell shrink with doubled text (em letter-spacing, max-width:100%) so there is no sideways scroll at 390; add a mail render test measuring all three Done-when values",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-538-270102092515"
   }
  ]
 }
