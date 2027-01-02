@@ -84846,6 +84846,21 @@
    "evidence": "Read the request, thread and the 2 named files. Category Alert (a site-raised failure is an Alert, 0184 \u00a71) and area config/releases (the component that raised it) confirmed. Priority 3 (Due) and tier 1 confirmed as stored. The job was refused by the API-balance floor ($1.94 at or under api_floor_usd $2.00, 0183 \u00a74.3). tools/batch/release_job.py only builds the job. The cause is the balance floor, not a defect in the packet or ReleaseJob. It clears when the API balance is topped up. Tier stays 1 because no tier-5 decision is needed for the confirmation.",
    "actions": [],
    "session": "st-4375-270102064724"
+  },
+  {
+   "n": 6356,
+   "task": 4373,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and decisions/0184. Cause: task 4367's build job rel-st4367-270102064719 was refused by ApiBalance, not a code fault: API balance 1.94 USD is at or under its floor of 2.00 USD (Thresholds api_floor_usd; decisions/0183 s4.3). The floor is never spent; AI and Batch sends wait until a new console reading above it (source: handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115, Thresholds.php:144). The automatic re-send failed for the same reason. release_job.py and the packet need no fix. Remedy: the CFO lane records a new API balance reading above 2 USD (a top-up is money, not for a session), which lifts the stop at once; then re-run task 4367 from TRV-20261225-00025.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the API balance (1.94 USD) is under its 2.00 USD floor (api_floor_usd, decisions/0183 s4.3), so Batch sends wait. Not a code fault. Next: the CFO lane records a new console balance reading above the floor; then re-run task 4367 on TRV-20261225-00025."
+    }
+   ],
+   "session": "st-4373-270102064720"
   }
  ]
 }
