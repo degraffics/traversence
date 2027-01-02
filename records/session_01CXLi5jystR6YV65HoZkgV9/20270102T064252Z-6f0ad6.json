@@ -1,0 +1,26 @@
+{
+ "id": "20270102T064252Z-6f0ad6",
+ "session": "session_01CXLi5jystR6YV65HoZkgV9",
+ "at": "2027-01-02T06:42:52Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--key",
+  "ses-4941993ad5c2",
+  "--role",
+  "Privacy & 0066 Guard",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "88d943cd3dc715c4b7c363750cf83a456b15aa03896cfdee7aac3cc639668a61",
+  "--note",
+  "Privacy & 0066 Guard Tier 4 GO on #661 R1 zip 88d943cd (PR #3198 head 4f38dc90; sha checked). Move 6239 fixed: save() is one transaction, disclosures read before it, mail after commit; refused saves write no consent event (r1-flow, run independently on mirror b86d127 + zip on MariaDB 10.11: PASS 78). Reviewed: all ways and topics unticked; versioned news_signup words stored on signup events; email double opt-in, confirmed only by a press, a stopped email not restarted by an old link; a stopped way stops at once; consent rows never edited or deleted; known email answers in a new one's shape, tries limited; suppressed or non-public listings not found (view.php filter), 0066 unaffected (no location data); Privacy Policy signup and tv_gd lines, v2027.1 reword hashes match the seed; portal gated on Customers view/edit, queries scoped to the listing. Non-blocking, for R2: (1) same-day resend counts can reveal that an email signed up that day; (2) the typed name goes into the confirmation email to an unverified address (bounded by the limits; strip links); (3) calls/mail left waiting stay so if email is stopped before confirming; (4) DDL names no ENGINE: rollback relies on InnoDB default; (5) data access/deletion request from the settings link (research 8)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5jystR6YV65HoZkgV9"
+ },
+ "msg": "Support move: decision record (session_01CXLi5jystR6YV65HoZkgV9)"
+}
