@@ -1,0 +1,232 @@
+{
+ "ticket": 649,
+ "release": "go-codes-dynamic",
+ "checked_against": "degraffics/traverse-3way-sync main 3146ab7 (Sync: 2027-01-01 23:25 UTC)",
+ "path": [
+  {
+   "kind": "manifest",
+   "name": "market/codes"
+  },
+  {
+   "kind": "file",
+   "name": "app/admin/tools.php"
+  },
+  {
+   "kind": "endpoint",
+   "name": "website/api/go-codes.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/qr/manage.php"
+  },
+  {
+   "kind": "file",
+   "name": "website/qr/index.php"
+  },
+  {
+   "kind": "file",
+   "name": "trvgo/index.php"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:resolve"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:forPage"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/ShortCodes.php:staffRepoint"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QrIssue.php:fix"
+  },
+  {
+   "kind": "library",
+   "name": "app/lib/QrIssue.php:listFor"
+  },
+  {
+   "kind": "table",
+   "name": "short_codes"
+  },
+  {
+   "kind": "table",
+   "name": "qr_issued"
+  }
+ ],
+ "data": [
+  {
+   "kind": "table",
+   "name": "short_codes",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "qr_issued",
+   "access": "write",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "member_plans",
+   "access": "read",
+   "where": "live-db"
+  },
+  {
+   "kind": "table",
+   "name": "entities",
+   "access": "read",
+   "where": "live-db"
+  }
+ ],
+ "reuse": [
+  "app/lib/QrIssue.php:fix",
+  "app/lib/QrIssue.php:revoke",
+  "app/lib/QrIssue.php:pause",
+  "app/lib/ShortCodes.php:canRoute",
+  "app/lib/ShortCodes.php:memberDynamic",
+  "app/lib/ShortCodes.php:listingDynamic",
+  "app/lib/ShortCodes.php:sitePath",
+  "app/lib/ShortCodes.php:target",
+  "app/lib/OwnCodes.php:repoint"
+ ],
+ "new": [
+  {
+   "ref": "app/lib/ShortCodes.php:recordOf",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "recordOf",
+     "listing/view.php?id=",
+     "slug",
+     "target_key"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "website/listing/view.php:5: /listing/view.php?id=123 is the canonical lookup; the slug is cosmetic and never looked up",
+     "app/lib/ShortCodes.php:forPage keyed page codes by sha1 of the path as shared, so no record lookup existed"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/ShortCodes.php:staffRepoint",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "repoint",
+     "staffOff",
+     "history"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/OwnCodes.php:277: repoint() with a payload history and Undo, for our own codes only; its shape reused for members' and pages' codes",
+     "website/admin/short-codes.php:20: switches a code off or on, never repoints"
+    ]
+   }
+  },
+  {
+   "ref": "app/lib/QrIssue.php:gateOpen",
+   "kind": "library",
+   "search": {
+    "terms": [
+     "memberDynamic",
+     "listingDynamic",
+     "DYNAMIC_TIERS",
+     "can_fix"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ShortCodes.php:canRoute: the gate for members' and listings' codes; GO Codes had no owner path (can_fix only in the cart, QrIssue.php:262)"
+    ]
+   }
+  },
+  {
+   "ref": "app/migrations/2027-01-02-go-codes-dynamic.sql",
+   "kind": "other",
+   "search": {
+    "terms": [
+     "dynamic = 0",
+     "issueGo"
+    ],
+    "over": [
+     "decisions/",
+     "tools/",
+     ".github/",
+     "live mirror"
+    ],
+    "found": [
+     "app/lib/ShortCodes.php:issueGo inserted GO Codes with dynamic 0 (live mirror 3146ab7)",
+     "decisions/0098-order-system.md:118: they will all have the ability to be dynamic, but only if the code is set to offer access to editing (4a; carried to every code by Jason's move 5129)"
+    ]
+   }
+  }
+ ],
+ "done_when": [
+  {
+   "page": "/qr/manage.php",
+   "account": "executive",
+   "width": 1280,
+   "element": "every code but Wi-Fi dynamic; owner edits under the paid gate; 596fw5 opens listing 8807 from its record; staff repoint with Undo; the migration safe twice",
+   "expected": "50 checks pass",
+   "stage": "Build",
+   "tool": "tools/trvgo-tests/go-codes-dynamic.php"
+  },
+  {
+   "page": "/admin/market/codes",
+   "account": "executive",
+   "width": 1280,
+   "element": "a shared page's code (kind Shared pages) opened in its drawer",
+   "expected": "Changeable says by our team (Repoint, with Undo) and the record it opens; Repoint and, after one, Undo: back to \u2026",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/qr/manage.php",
+   "account": "executive",
+   "width": 390,
+   "element": "a bought GO Code's pencil",
+   "expected": "open with the QR plan (Change what it does); greyed with its reason without it; Wi-Fi greyed; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  },
+  {
+   "page": "/faq.php",
+   "account": "none",
+   "width": 390,
+   "element": "What's a Dynamic GO Code?",
+   "expected": "says every GO Code except Wi-Fi is dynamic, our team can correct any, the QR plan or Core and up opens changing one yourself; no sideways scroll",
+   "stage": "Verify",
+   "tool": "live-read:verify"
+  }
+ ],
+ "public_page_note": "No new page: the pencil and its lock are on /qr/manage.php's code cards, the change is /qr/?fix= (the existing Fix flow), staff Repoint is in /admin/market/codes's drawer; the router (trvgo/index.php) is unchanged and reads ShortCodes::resolve.",
+ "placement": {
+  "module": "market",
+  "aos_workspace": "5",
+  "quote": "Marketplace & Storefronts (Market 360\u00b0 Workspace)"
+ },
+ "public_page": {
+  "pages_entry": "/qr/manage.php",
+  "menu": "none",
+  "quote": "Pages outside a section** (FAQ, Privacy, Terms, the 404, our own pages)"
+ },
+ "migration": "app/migrations/2027-01-02-go-codes-dynamic.sql"
+}
