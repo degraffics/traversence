@@ -79477,6 +79477,16 @@
    "evidence": "Prior Ruling Check: git grep of decisions/ for Done-when finds 0179, 0182, 0183, 0184; none sets a 2,000 or 4,000 character limit on a Work-queue Done-when, so no ruling is carried out by the current cuts and none is contradicted by the fix. The rule is already set by #2387 (handoffs/2387-build.md: Done-when kept whole up to SupportRun::DONE_WHEN_MAX 8000 or refused naming the limit via doneWhenProblem; Work-queue cuts named there as open). Ticket rulings (PM, Tier I) agree. Plan: replace the mb_substr cuts with a call to SupportRun::doneWhenProblem, refusing and naming the limit and never dropping existing text, in GaugeTasks::edit (line 136/154, plus scope call ~1707), TaskCall (~1920), DecidingPm reopen (~1794) and TicketIntake (293, 445). Add one test per path that reads a long Done-when back whole and one that checks a refusal past the limit, modelled on tools/support-tests/test_donewhen_whole.py. No removal, so no --drops.",
    "actions": [],
    "session": "st-4119-270102045353"
+  },
+  {
+   "n": 5924,
+   "task": 4125,
+   "ticket": 51,
+   "event": "started",
+   "call": "st-4125-270102045756",
+   "run": "53251153119",
+   "evidence": "Actions run 53251153119 started (call st-4125-270102045756)",
+   "session": "st-4125-270102045756"
   }
  ]
 }
