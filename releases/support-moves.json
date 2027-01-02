@@ -93342,6 +93342,21 @@
    "evidence": "Read the request, thread, 3 earlier results and tools/batch/release_job.py. Category Alert and area config/releases confirmed: the site's own code raised it (0184 \u00a71), and the failing component is the releases build-job lane. Priority 3 and tier 1 confirmed as provisionally stored. The error is 'API balance $1.98, at or under its floor of $2.00 (api_floor_usd; 0183 \u00a74.3)'. The floor guard refused the send, so release_job.py and the packet are not at fault. Re-running the task will fail again until the API balance is topped up above the floor; that is a money matter for the CFO/Tier 5 lane, not a code fix. The ADR check is open for 0184, and the duplicate check found none.",
    "actions": [],
    "session": "st-4782-270102094122"
+  },
+  {
+   "n": 7055,
+   "task": 4780,
+   "ticket": 736,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and the two named files. Cause: build job rel-st4777-270102094116 was refused before sending because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The refusal is the guard working. The automatic re-send failed for the same reason. tools/batch/release_job.py only builds the job dict (job() and SYSTEM) and has no balance logic, so no code fault was found there. Nothing in the packet shows a defect in the ReleaseJob or Batch lane. Fix: the API balance has to rise above the floor, or the floor has to be changed by its own tier. After that, re-run task #4777 from TRV-20261225-00058. No release is needed. I did not run tests, since none was named.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnosis: the build job was not sent because the API balance ($1.98) is at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). The job code is not at fault. Next step: when the balance is restored above the floor, re-run task #4777 on TRV-20261225-00058. Topping up API credit is a money decision for its tier (R36, R20)."
+    }
+   ],
+   "session": "st-4780-270102094119"
   }
  ]
 }
