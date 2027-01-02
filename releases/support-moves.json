@@ -91238,6 +91238,35 @@
    "run": "53275854116",
    "evidence": "Actions run 53275854116 started (call st-4689-270102090328)",
    "session": "st-4689-270102090328"
+  },
+  {
+   "n": 6880,
+   "task": 4683,
+   "ticket": 728,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, tools/batch/release_job.py and decisions/0184. Tasks 4666/4667 agree: job rel-st4663-270102085401 was refused by the send gate (API balance $1.98 <= floor $2.00, Thresholds api_floor_usd, decisions/0183 \u00a74.3). release_job.py job() only builds the payload dict and has no balance logic, so the packet is sound and the retry failed the same way. Fix kind: nothing in code or data. It is a money matter (credit top-up above $2.00, CFO under the money line; R36 forbids an agent spending). Plan: no files changed, no tests needed. 1) The CFO confirms or tops up the API/Batch credit above the floor. 2) Task #4663 is re-run from TRV-20261225-00050. 3) Verify the job is sent and this alert clears.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the $2.00 floor (api_floor_usd) and task #4663 on TRV-20261225-00050 has re-run with its build job sent.",
+     "cite": "decisions/0183 \u00a74.3; task 4666 result"
+    },
+    {
+     "type": "task_add",
+     "task": "Confirm or top up the API/Batch credit above the $2.00 floor",
+     "action": "decision",
+     "agent": "CFO"
+    },
+    {
+     "type": "task_add",
+     "task": "Re-run task #4663 on TRV-20261225-00050 once the balance is above the floor",
+     "action": "verify",
+     "agent": "Project Manager"
+    }
+   ],
+   "session": "st-4683-270102090011"
   }
  ]
 }
