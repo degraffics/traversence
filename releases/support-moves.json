@@ -84130,6 +84130,16 @@
    "evidence": "Cause located in live mirror app/lib/SupportRun.php: briefSent() (line ~1651) returns true for ANY Done task 'Answer the escalation%' whose 'Task added' thread line is newer than the open question's line. It never checks the tier the task was made at. The caller (line ~1626, tier>=5 && briefSent) then skips creating the Tier V Decision Brief task. Here: task #4311 was added at Tier I (text '...Tier I: decided here, never sent to Jason', agent Project Manager), finished Done after the ticket rose to V, so briefSent is true and Jason is never asked. Tier isn't stored on the task, but the words differ: a Tier V task carries 'a Founder ruling, sent to Jason as a Decision Brief' (line ~1629); agent can't tell them apart (answerer(5)=CEO same as III-IV). Fix: in briefSent only count Done tasks whose task text contains 'sent to Jason as a Decision Brief' (or store the tier on the task). Same class as answerOf (line ~1701), where authority($who) < ($tier>=3?3:1) lets any PM/CEO ruling after the question count, so the 21764 authority check belongs in the same build. Test: raise ticket to V with open question, add a Tier I-worded Done answer task after it, assert briefSent false and a Decision Brief task is added; a Tier V-worded Done task still gives true. Read only; no test run (code read, not executed).",
    "actions": [],
    "session": "st-416-270102063125"
+  },
+  {
+   "n": 6295,
+   "task": 4345,
+   "ticket": 76,
+   "event": "started",
+   "call": "st-4345-270102063639",
+   "run": "53261069360",
+   "evidence": "Actions run 53261069360 started (call st-4345-270102063639)",
+   "session": "st-4345-270102063639"
   }
  ]
 }
