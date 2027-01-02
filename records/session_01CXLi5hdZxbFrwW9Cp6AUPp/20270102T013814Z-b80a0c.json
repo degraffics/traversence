@@ -1,0 +1,28 @@
+{
+ "id": "20270102T013814Z-b80a0c",
+ "session": "session_01CXLi5hdZxbFrwW9Cp6AUPp",
+ "at": "2027-01-02T01:38:14Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "tier4",
+  "--verdict",
+  "go",
+  "--sha",
+  "d1334fb1594ffe8b4eae10e404bd908fabc90a7286dde81c6e362bb0b13cd836",
+  "--role",
+  "CTO",
+  "--session",
+  "session_01CXLi5hdZxbFrwW9Cp6AUPp",
+  "--note",
+  "CTO Tier 4 go: zip sha verified; diffed vs live mirror. Page codes resolve by record (payload rec/id, else parsed path) to a site-relative RECORDS path at scan time, no query, no open redirect (page repoint takes sitePath only, url via target()); visibility (private/closed, R33 Landmarks::visibleSql) stays with the record pages, router unchanged so a deleted record falls back per 0094. Owner gate holds: canRoute excludes page/go, DYNAMIC_TIERS/QR plan; QrIssue::fix gated by lockedWhy (Wi-Fi DIRECT, unowned/refunded, paused), listing owner via Billing::canManage; staff Repoint/Undo under market/codes.edit, GO codes only via order Fix. Migration: flag + payload UPDATEs, offsets checked, data_reason, safe twice, R34-clean. PHP 8.0 clean (php -l). tools/trvgo-tests/go-codes-dynamic.php on MariaDB over the mirror: 50/50 incl. router 596fw5 to listing 8807. Note: a legacy static business url/vcard row (entity_id, dynamic=0) would now follow the free-listing fallback when its plan is off; live create() already saves all dynamic, so expected none."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5hdZxbFrwW9Cp6AUPp"
+ },
+ "msg": "Support move: decision record (session_01CXLi5hdZxbFrwW9Cp6AUPp)"
+}
