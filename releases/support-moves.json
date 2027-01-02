@@ -88100,6 +88100,23 @@
     }
    ],
    "session": "st-4486-270102075841"
+  },
+  {
+   "n": 6619,
+   "task": 4533,
+   "ticket": 90,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (test-only; nothing dropped, R3 satisfied per Prior Ruling Check #4522). Verified: tools/batch-tests/e2e_chain_test.php:822-823 asserts pm-task.yml contains 'crit or not ids'; pm-task.yml lines 23-24 say the proving-set gate is retired (#2035 move 13497, #2357) so every call runs; the string is gone. Line 861 reads $app/migrations/2026-12-12_api_balance_reading_1126.sql; live has no app/migrations, so $runSql returns false and the 6 [flow r3] checks see known:false. The file exists at handoffs/1126-flow-r3/build/app/migrations/. FILES/CHANGES: (1) e2e_chain_test.php ~822-823: keep !empty($sc1[0]['critical']); replace the retired string check with the current gate: pm-task.yml still exists and states the proving-set gate is retired (contains 'proving set' and 'every call runs'); label reworded to 'the call carries critical, and pm-task.yml runs every call'. (2) e2e_chain_test.php ~861: $mig = is_file($app.'/migrations/...') ? that : dirname(__DIR__,2).'/handoffs/1126-flow-r3/build/app/migrations/2026-12-12_api_balance_reading_1126.sql'; keep the run-twice safety check. No other files; no product code, no zip/--drops. CLAIMS: checkout.py claim on tools/batch-tests/e2e_chain_test.php only. INTEGRATION: test-only, no migration, FAQ or UI change (R16 n/a); ships via send.py release naming ticket TRV-20261225-00038; R5 link: release gate for zips. TESTS: php tools/batch-tests/e2e_chain_test.php \"$SITE_APP\" must give 36/36 steps, 0 FAIL (was 34/36, 7 fail), run twice for stability; also php -l on the file. Done-when unchanged: e2e_chain_test passes on the live copy with no failing check.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: fix e2e_chain_test.php (current-gate check at ~822; migration fallback to handoffs/1126-flow-r3 at ~861)",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4533-270102075915"
   }
  ]
 }
