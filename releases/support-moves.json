@@ -84805,6 +84805,21 @@
    "run": "53262520617",
    "evidence": "Actions run 53262520617 started (call st-4400-270102065058)",
    "session": "st-4400-270102065058"
+  },
+  {
+   "n": 6353,
+   "task": 4379,
+   "ticket": 701,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and packet. Cause: build job rel-st4376-270102064725 was refused at send because the Claude API balance is $1.94, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 s4.3; ApiBalance.php). At the floor AiClient::allow and BatchRun::send refuse by design until the balance is above it; the code resend failed the same way. release_job.py is not at fault. Fix: a top-up or a new console balance reading above $2.00 (lifts the stop at once); that is money, so the CFO lane (accounting-manager). No code change needed. Then re-run task #4376 on TRV-20261225-00024. Tier 1/priority 3 remain provisional for task #4381 to confirm.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the Batch send was refused because the API balance ($1.94) is under the $2.00 floor (api_floor_usd, 0183 s4.3). Not a defect in release_job.py. Needs a balance top-up or new console reading in the CFO lane; then re-run task #4376 on TRV-20261225-00024."
+    }
+   ],
+   "session": "st-4379-270102064726"
   }
  ]
 }
