@@ -69308,6 +69308,16 @@
    "run": "53224767639",
    "evidence": "Actions run 53224767639 started (call st-3429-270102004423)",
    "session": "st-3429-270102004423"
+  },
+  {
+   "n": 5112,
+   "task": 3757,
+   "ticket": 508,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Cap fix written and tested, not released. SupportRun::buildFiles and filePart (app/lib/SupportRun.php; the over-cap file goes in part: header, constants and the functions the plans name, with a PART marker giving bytes given of total; under 2000 bytes of room it is named as not given). tools/support-step5-tests/build_job_part.php: 11 PASS, ALL PASS. no_dead_ends.php: 152 checks, 0 failed. tools/batch/test_batch_records.py: exit 0. build_job_retry.php: the same 2 FAILs with and without the change. release-job-system.txt and release_job.py SYSTEM untouched. Committed to main: the test, handoffs/508-build-job-part.patch (diff against mirror 3146ab7, Sync 2027-01-01 23:25 UTC) and handoffs/508-build-job-part-map.json. The zip is built but send.py --check refuses it: session_01CXLi5jxjSAwxtmy4CVDxmN holds sendBuildJob for #644 Release B until 2027-01-02T02:41:52Z, and its zip sm-queue-six-b-644 carries app/lib/SupportRun.php whole and is not live yet. I did not route around the claim. The Sync time is the local clone's HEAD: git fetch failed with no credential, so I could not confirm it is the newest. Not released, so Live and synced are unconfirmed, and #2283 is not re-run.",
+   "actions": [],
+   "session": "st-3757-270102003945"
   }
  ]
 }
