@@ -89370,6 +89370,16 @@
    "evidence": "Read tools/session-hooks/align.py release_problem() lines 586-602. Cause confirmed: runs(name,path) at lines 592-593 returns true when argv[0] is python/env/uv/exec/nohup/timeout and ANY later token ends with the path or equals the name (any(t.endswith(path) or t==name for t in tk[1:])). So 'python3 tools/page-audit/checkout.py release tools/pm-task/land.py' matches on the argument and is refused as 'land.py run by a session', though land.py isn't executed. Same flaw applies to send.py. Fix: match only the executed script (first non-option token after the interpreter/wrapper, skipping wrappers' own args like timeout's duration and env's VAR=x), so direct/python runs of land.py and send.py stay refused while arguments naming them are allowed. Edits to land.py are governed by a separate rule in the hook and are untouched. Test goes in tools/rules-tests/test_session_hooks.py (allowed: checkout.py release tools/pm-task/land.py; refused: python3 tools/pm-task/land.py, send.py). Matches the PM's ruling on task #4525; next is build task #4592.",
    "actions": [],
    "session": "st-498-270102082301"
+  },
+  {
+   "n": 6724,
+   "task": 4594,
+   "ticket": 721,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file, function or test changes. Read the packet, tools/batch/release_job.py (it only builds the job dict; no balance check) and decisions/0184; tasks 4572/4573/4582 traced the refusal to the ApiBalance stop (balance $1.98 at or under api_floor_usd $2.00, 0183 \u00a74.3). Scope: the new console balance reading (Thresholds & gates, API balance), the CFO's task #4593, then re-running task #4569 on TRV-20261225-00040. Done-when stands as set (API balance above $2.00, task #4569 re-run and its build job sent, or a ruling records why not). Proof when done: #4569's job sends and the API balance reads above $2.00. R36 forbids spending below the floor, so no override and no tests apply.",
+   "actions": [],
+   "session": "st-4594-270102082329"
   }
  ]
 }
