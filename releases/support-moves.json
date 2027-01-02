@@ -72964,6 +72964,16 @@
    "evidence": "Prior Ruling Check (Tier IV): reran php tools/queue-dispatch-tests/silence.php $SITE_APP $SITE_ROOT: 41 passed, 8 failed (same 8 as #213). Prior rulings: R7 (test failing on live is a defect, fixed at the cause), R3 (build on what's there: change the test in place; nothing on live dropped, so no --drops and no Jason OK), 0184 stage rules; the PM's rulings on this ticket (not a duplicate; cause = test drift from #200 r2) stand and conflict with nothing. Live behaviour (sweep #434 silence rule, #709 context on any record, #612 incident needs --etype/--eby, preflight option in live-read.yml) was set later by decisions, so the live code must not be reverted. PLAN (task #3837, file tools/queue-dispatch-tests/silence.php only, tools-only, no release/zip): (1) section 2 lines ~56-60,'its line names the session' / 'not with a release named': QueueDispatch::sweep() returns no-sign claims before silent(); assert on sweep()+silent() combined lines / the end record and R6 incident 'claim held with no sign of work', and for session_C accept sweep's extra R6 incidents (adjust counts: R6 total and session_C per-who counts) or give C a sign (a git move or record) so only the release-named rule is exercised; (2) section 3 line 73-75: spend() peak_k now counts MAX(context_k) over any record kind (#709): expect peak_k 999, or drop the B3 context_k so 'hand-offs only' still tests n and usd; (3) section 4 lines ~88-90: update 'incident counts what came before it, per rule and who', 'history per rule', 'history per session' to the counts after sweep's R6 incidents (derive from the real records, not literals); (4) section 8 line 163: queue.py record 200 incident add --etype and --eby per Corrections item 9 (#612), and keep 'no rule' refused check; (5) line 166: match the preflight option by regex on the options list (no literal ', preflight]'), keep the live-read.mjs line-61 check. Tests that prove it: silence.php on the live mirror, Done-when: 0 failed (PASS 49 of 49), plus the neighbouring tools/queue-dispatch-tests/*.php suites still pass.",
    "actions": [],
    "session": "st-3841-270102022338"
+  },
+  {
+   "n": 5399,
+   "task": 3842,
+   "ticket": 19,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code or file change; no test to run. Files checked in main: CLAUDE.md:33 (R7) reads 'anything people see passes the design gate first (DesignGate: ...)' = Done-when 2; handoffs/builder-playbook.md:322 names the design gate's panel (UI/UX designer mockup, specialists, PM approval, Tier 4 high-risk) = Done-when 1; git grep 'standing Design reviewer' -- CLAUDE.md handoffs/builder-playbook.md finds nothing (rc=1) = Done-when 3 (remaining hits are history/ticket records only). Scope: verify the 3 Done-when items by code; no integration map needed (no code touched). Done-when unchanged. Tier I stays (CTO Prior Ruling Check: wording fix, no --drops).",
+   "actions": [],
+   "session": "st-3842-270102022432"
   }
  ]
 }
