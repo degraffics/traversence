@@ -73630,6 +73630,16 @@
    "evidence": "Read the packet, decisions/0184 \u00a71 and the live mirror. Confirmed: ticket 30 is a Request (area config/control, tier I, kept). Its ask is three Done-when items: (1) set_field done_when refused with the limit named, never cut; (2) every place that cuts a Done-when says so on the ticket; (3) tests, and ticket 2's 9-item Done-when set and read whole by Verify. Source: sync-app/lib/SupportRun.php has DONE_WHEN_MAX=8000, VERIFY_ITEMS_MAX=20, VERIFY_ITEM_MAX=1000 and doneWhenProblem(), called in set_field done_when (line ~3307), which refuses with the limit named and 'nothing was cut'. Ran python3 tools/support-step5-tests/test_donewhen_whole.py: 7 PASS, 0 failed (includes test_verify_reads_every_item_whole and test_the_merged_done_when_is_whole_so_reads_sees_item_9). The PHP test done_when_whole.php failed at the DB connect (PDO access denied, no password reached the site's Database class), so I did not read it as a result. Item 2's other cut places (packet, thread line) are for tasks 307-309 to read as a person.",
    "actions": [],
    "session": "st-245-270102023733"
+  },
+  {
+   "n": 5452,
+   "task": 3857,
+   "ticket": 655,
+   "event": "started",
+   "call": "st-3857-270102024253",
+   "run": "53237406855",
+   "evidence": "Actions run 53237406855 started (call st-3857-270102024253)",
+   "session": "st-3857-270102024253"
   }
  ]
 }
