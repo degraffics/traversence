@@ -95694,6 +95694,16 @@
    "evidence": "Read the packet and the 198-line thread. No question is open: tasks 422, 1687, 1758, 2069, 2345, 2628, 2817, 3099, 3345, 3589, 3695, 3773, 3949, 4281 and 4578 already ruled so. Nothing is decided here. The clock keeps re-queuing this escalation while nothing is asked, and it should stop. The last run's move to Verifying was refused as an unknown event, so the ticket's status has to be moved by code.",
    "actions": [],
    "session": "st-4904-270102103645"
+  },
+  {
+   "n": 7244,
+   "task": 4906,
+   "ticket": 126,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no prior ruling blocks the three rewordings. design/mockups/2487/adr-planning.md \u00a75 (lines 76-78) marks all three Free: (1) the Tier V label is free if a question and a brief stay told apart (0180 'Founder ruling' beside Tier 5); (2) the already-answered words are free but must say both facts, 'you have answered' and 'a new answer replaces it' (build lists 2 and 5); (3) the 'No task is made' line is free but must not offer Run as his answer (move 22058, 'Run isn't his answer'). 0184's founder-wait note (lines 374-396): a Tier V question never closes by time, his own ruling closes it, and replies and emails approve nothing; no wording here changes that. Thread rulings of tasks #4808 and #4867: not a duplicate, not already set; Tier I. PLAN. Code: (a) app/admin/support-ticket-console.php tv_support_ask (line 122): the Tier V question (id 0) reads 'Founder ruling: the question, as <by> escalated it' and a brief reads 'Task #n, the CEO asks:', so the two stay told apart. (b) The $had closure (line 264): one sentence saying both facts, for a brief 'You have answered this. Task #n still needs your answer; a new one replaces it until the task starts', and for the question 'You have answered this. A new answer replaces it'. (c) app/lib/SupportRun.php line 3405: the default 'No task is made: the answer is its Run, a change or its withdrawal.' stays for others; when the question is to the Founder (SupportQueue::asksFounder) the line says 'No task is made: only Jason's own ruling, on his own login, answers it' and never names Run as his answer. The stripping regex at SupportRun.php:1209 is updated to match the new line. Words first pass the design gate (content editor, mockup at 1280 and 390). Tests: update tools/support-step5-tests/founder_wait.php (lines 297, 301), founder_page.php (line 99), founder_page.mjs (line 46) to assert the new words; add assertions that the label differs between a question and a brief, that the answered line has both facts, and that the no-task line never contains 'Run' for a Founder question; run them with php tools/support-step5-tests/<t>.php \"$SITE_APP\". Also add the FAQ wording if any entry repeats these lines (R16). Not run here: this step plans only. Caveat: the literal label 'The Tier V question (task #n), the CEO asks' is not in live code (task #586), so the builder matches the live strings above.",
+   "actions": [],
+   "session": "st-4906-270102103643"
   }
  ]
 }
