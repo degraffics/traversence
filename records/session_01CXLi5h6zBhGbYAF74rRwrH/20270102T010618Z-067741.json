@@ -1,0 +1,28 @@
+{
+ "id": "20270102T010618Z-067741",
+ "session": "session_01CXLi5h6zBhGbYAF74rRwrH",
+ "at": "2027-01-02T01:06:18Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "649",
+  "--gate",
+  "build",
+  "--verdict",
+  "nogo",
+  "--sha",
+  "5d8b611413555f565cbdb9fd4b29c18f2119c4b5",
+  "--role",
+  "Release & QA",
+  "--session",
+  "session_01CXLi5i1aeDnfMyZpfyqYW6",
+  "--note",
+  "No-go, PR #3187 head 5d8b6114 (re-review of move 5143). Passes: the new 0094 bullet quotes move 5133 exactly ('example would be we need to change https://traversence.com/listing/view.php?id=8807 which would stop the original link on the go code from working.'), carries 5143's text (codes follow the record, keep letters and printed QR, stay the Share code, target and target_key move), states today's literal-path/sha1 storage, leaves the resolve-from-record vs repoint choice to the CTO as 5133 says, and names trvgo.us/596fw5 for /listing/view.php?id=8807 as the test; 94cfc85c..5d8b6114 changes only decisions/0094 (8 lines added, 1 changed); PR total still only decisions/ (0094, 0096, 0098); everything 5143 passed is unchanged. Wrong: the time. The note says 'about 00:56 UTC 2027-01-02 ... move 5129', but move 5129 was recorded at 00:57:02Z (releases/records-folded.json 20270102T005702Z-f40227; commit 78faf6c 00:58:50) and no record gives 00:56. Fix: 'Jason, relayed before 00:57 UTC 2027-01-02 (Tier 5, R20; move 5129 at 00:57:02Z)' or simply '00:57 UTC (move 5129)'. Nothing else needed."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5h6zBhGbYAF74rRwrH"
+ },
+ "msg": "Support move: decision record (session_01CXLi5i1aeDnfMyZpfyqYW6)"
+}
