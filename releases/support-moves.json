@@ -91085,6 +91085,16 @@
    "run": "53275482743",
    "evidence": "Actions run 53275482743 started (call st-4628-270102090009)",
    "session": "st-4628-270102090009"
+  },
+  {
+   "n": 6866,
+   "task": 4671,
+   "ticket": 708,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no code change. Files changed: none (tools/batch/release_job.py only builds the job dict via job(); SYSTEM and job() need no edit). Cause: job rel-st4442-270102071221 was refused by the ApiBalance guard rail (balance $1.98 at or under the $2.00 floor, Thresholds api_floor_usd, decisions/0183 \u00a74.3). Steps: (1) task #4669 (CFO): top up and enter a new API balance reading above $2.00 in Thresholds & gates, API balance; (2) task #4670 (Operations & Reconciliation Manager): re-run task #4442 on TRV-20261225-00030 only after the reading is above the floor. Tests: none to add or change; the proof is the re-run job accepted by the Batch lane (not refused by ApiBalance), then its release built and sent. The current Done-when already matches this and is kept.",
+   "actions": [],
+   "session": "st-4671-270102085546"
   }
  ]
 }
