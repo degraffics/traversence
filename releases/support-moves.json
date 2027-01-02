@@ -77817,6 +77817,22 @@
     }
    ],
    "session": "st-3991-270102042552"
+  },
+  {
+   "n": 5791,
+   "task": 4030,
+   "ticket": 31,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read: SupportRun::onSessionRecord/fromGit, SupportIntake::record, QueueDispatch::record, SupportQueue::numbersText/publishNumbers, support_gates.py as_gate_move/read_main, support_move.py gate_fields). Tier 1 stands; additive, Prior Ruling Check passed (task 4013).\nSCOPE: (a) the site keeps gate, verdict, sha (plus tier4_roles, voids) on a support record; (b) release-send counts a support gate only if the site APPLIED its move. Note fromGit claims n in support_moves_applied BEFORE applying, so that table also holds refused moves: it cannot serve as the applied proof. The Work-queue path (GaugeTasks::fromGit -> QueueDispatch::record, which takes only kind, body, role, context_k, cost_usd, etype, eby, link, why) is the same drop; its gate fields go in the x array the same way, and Corrections::unverifiedCause refusals there likewise must not count.\nCHANGES BY FILE/FUNCTION:\n1. site/app/lib/SupportRun.php onSessionRecord: pass gate, verdict, sha, tier4_roles, voids from $m to SupportIntake::record. fromGit: after a move's apply succeeds record its n as applied (new column ok on support_moves_applied, guarded by information_schema per R34, or a table support_moves_ok); a thrown/refused move leaves it unset.\n2. site/app/lib/SupportIntake.php record: accept and validate gate (planning|adr|build|tier4|design), verdict, sha (64/40 hex); keep them in the $ev JSON on the thread line (same shape as support_move.py gate_fields) and add them to the body text.\n3. site/app/lib/SupportQueue.php numbersText/publishNumbers: add \"applied\": sorted list of applied move n (no words); publishNumbers runs after each move already, so it is written back at once (R38).\n4. tools/page-audit/support_gates.py: numbers() also returns applied n; read_main drops any record move whose n is not in applied (a record with no n is already never a record); keep the old key-link behaviour. as_gate_move unchanged. If numbers file has no \"applied\" key (not yet deployed) the result is no gate counts, fail closed.\n5. site/app/lib/GaugeTasks.php fromGit + QueueDispatch::record: pass gate, verdict, sha in $x to insertRecord (store in its record row); the Work-queue gate counted only when the record was inserted (the throw keeps the move unapplied).\n6. tools/page-audit/release_send.py gates(): uses sg.read_main so change 4 covers it; add a message naming a gate move present in git but not applied.\nFAQ: none visible to visitors; add nothing (R16 n/a, staff tooling). Migration safe twice, no data UPDATE.\nTESTS (each named, must PASS): new tools/support-numbers-tests/test_applied_gates.py (a gate move with n not in applied is not counted; applied one is; missing applied key counts none; refused Go stays Go in git but release_send.gates() reports it unapplied); extend test_numbers_text.php (applied list in numbersText) and add tools/support-tests/test_record_gate.php (onSessionRecord keeps gate, verdict, sha on the line's ev; a Corrections::unverifiedCause refusal yields no applied mark); rerun existing support-numbers-tests and release-gate-tests (test_markdelivery_migration.php) for no regression.\nDone-when mapping: 1 -> changes 1,2,5; 2 -> changes 3,4,6.",
+   "actions": [
+    {
+     "type": "task_done",
+     "task_id": 4030,
+     "evidence": "Plan recorded as the result evidence; it names files, functions and tests."
+    }
+   ],
+   "session": "st-4030-270102042518"
   }
  ]
 }
