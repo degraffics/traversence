@@ -77117,6 +77117,22 @@
    "run": "53246870936",
    "evidence": "Actions run 53246870936 started (call st-250-270102041505)",
    "session": "st-250-270102041505"
+  },
+  {
+   "n": 5737,
+   "task": 3995,
+   "ticket": 666,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: batch job for #2398 (rel-st3993-270102041046) answered CANNOT because the fix is in tools/page-audit/package_gate.py (Python), already in main: commits 9ec1804a1 and f45d96187 are ancestors of HEAD (git merge-base --is-ancestor). Re-ran tools/support-step3-tests/stale_base_test.py: Ran 11 tests, OK. Release jobs only write PHP site files, so nothing is left to build; the alert is a job asking for work already done. No change needed; close as already fixed.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "#2398 fix (sync_log/stale_base in package_gate.py) is already in main (9ec1804a1, f45d96187); stale_base_test.py passes 11 tests. No release needed.",
+     "cite": "git log tools/page-audit/package_gate.py; stale_base_test.py"
+    }
+   ],
+   "session": "st-3995-270102041152"
   }
  ]
 }
