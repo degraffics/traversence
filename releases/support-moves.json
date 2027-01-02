@@ -97855,6 +97855,22 @@
    "evidence": "Read the alert (request + thread + tools/batch/release_job.py). Cause: build job rel-st5001-270102113623 for TRV-20261225-00083 task #5001 was refused at send, not a code fault: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new' balance. The code-side re-send failed the same way. release_job.py only builds the job (system prompt + job dict) and has no balance logic, so the packet/ReleaseJob need no fix. Resolution needed: API balance topped up above the $2.00 floor (a money matter for the CFO/Tier 5 per 0183 \u00a74.3/R36, not for a session), then re-run task #5001 from its ticket. Related FAQ ADR gaps (0190-0198 not in register) belong to #5001's own ticket, not this alert.",
    "actions": [],
    "session": "st-5004-270102113625"
+  },
+  {
+   "n": 7418,
+   "task": 5002,
+   "ticket": 135,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 5001's build job was refused twice (retry used): API balance 1.98 USD is at or under the 2.00 floor (decisions/0183 s4.3). A rerun fails the same way until topped up; machinery ticket TRV-20270102-00108 is open. Money matter, so escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 5001 cannot run: API balance (1.98 USD) is under the 2.00 floor (decisions/0183 s4.3). A rerun fails again; it needs a balance top-up decided by the money owner."
+    }
+   ],
+   "session": "st-5002-270102113623"
   }
  ]
 }
