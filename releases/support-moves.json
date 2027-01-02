@@ -87984,6 +87984,22 @@
    "run": "53269385837",
    "evidence": "Actions run 53269385837 started (call st-4534-270102080010)",
    "session": "st-4534-270102080010"
+  },
+  {
+   "n": 6609,
+   "task": 4527,
+   "ticket": 91,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PRIOR RULING CHECK (CIO, Tier IV): Read support-packet.json, tools/pm-task/land.py, tools/page-audit/release_send.py (retry_of l.~624, OWN_COMMIT/own_head l.~651, cmd_next l.~866-886, cmd_land l.~1340-1375), decisions/0184 (git grep release-send). Rulings that bind: (a) 0184 note 2026-12-23 + CTO build item 2: a refused head waits for a new push, with one retry only for a PASSING code; (b) CTO condition 2: after the zip's retry is spent an own_head() waits for a push; (c) PM Tier I ruling st-4479 (first Done-when branch, land not reordered); (d) R3: extend in place, no drops. The plan removes none of them and needs no --drops: it adds one narrow case and leaves (a),(b) intact. 0116 is unrelated; 0182 governs who decides. No conflict, no Tier V question, nothing goes to Jason. PLAN. Files: tools/page-audit/release_send.py: (1) new pure function land_moved(moves, head, parent_head, changed_paths, author): True only when the tip's subject matches OWN_COMMIT 'Rebuilt on main for <zip>.zip', its author is github-actions[bot], every changed path is under deliveries/ or releases/inbox/, and its parent is a head release-send recorded as verified/passed for the same zip sha256 (a 'release-send <parent12> ... PUSHED' record). (2) cmd_next: before told_again, when retry_of gives None and land_moved is True, put the PR in 'fresh' so candidate() re-runs the door on the PR's zip and merges; guard against loops with a one-time marker 'release-send rebuilt <zsha>' recorded before the re-check (like RETRIED), so a second moved head by land waits for a push as today. (3) cmd_land unchanged except that its moved-head record carries the passing code when the mover is land_moved, so the existing retry_of path also covers it. tools/pm-task/land.py: no reorder; only export OWN_PATHS=('deliveries/','releases/inbox/') beside PASSING so both sides share one list. Tests: tools/workflow-tests/release_send_test.py: add (i) test_a_head_moved_only_by_lands_rebuild_is_rechecked_and_merged_without_a_push (replays the #2899 sequence: send.py passed #2415 zip, land pushes d3fd851304 'Rebuilt on main...: deliveries/README.md regenerated', refusal 21840 recorded; next run re-checks and lands); (ii) a moved head by another author, or touching any path outside deliveries/ and releases/inbox/, or with a copied-words subject, still waits for a push; (iii) the rebuilt-head re-check happens once per zip sha (second moved head waits; ask_spent still asks once); (iv) existing retry_of/own_head tests stay green. Run: python3 tools/workflow-tests/release_send_test.py and the pm-task land tests. Build gates: release-send is Tier 4 territory, so the CTO reviews the diff (as for #2448); then #2899 must be merged by the system itself as the live proof.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (CIO): the plan (land_moved: a head moved only by land.py own rebuild commit, author github-actions[bot], files only under deliveries/ or releases/inbox/, parent verified for the same zip, is re-checked once per zip by release-send and merged with no push; every other moved head waits for a push as 0184 note 2026-12-23 and CTO conditions 1-2 say) conflicts with no standing ruling and needs no --drops; CTO reviews the build (release-send is Tier 4).",
+     "cite": "decisions/0184 (note 2026-12-23); tools/page-audit/release_send.py retry_of/own_head/cmd_next; tools/pm-task/land.py PASSING"
+    }
+   ],
+   "session": "st-4527-270102075533"
   }
  ]
 }
