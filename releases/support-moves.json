@@ -71962,6 +71962,23 @@
    "run": "53233791093",
    "evidence": "Actions run 53233791093 started (call st-216-270102020825)",
    "session": "st-216-270102020825"
+  },
+  {
+   "n": 5318,
+   "task": 3812,
+   "ticket": 650,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked the packet, the #2174 job answer (research/ai-results/site-build-rel-st2784-270102015709/: CANNOT, $0.0587) and SupportRun.php:2912/2953 + DraftCheck.php:543. Fix kind: no code or data fix; a re-request with a corrected file list. Cause: the task's files omitted the four named files, and the four total ~613 KB (TaskCall.php 310,232; DecidingPm.php 171,166; triage.py 132,628; pm-run.yml 30 KB) against the 150,000-byte files cap (SupportRun.php:1776), so even if named they would come as '(not carried)' or whole-file-less excerpts. Plan: (1) add a Builder task on #2174 (build, one release) whose task files are pm-run.yml, triage.py, DecidingPm.php, TaskCall.php and tools/deciding-pm-tests/r6h_2067_db.php, carried as excerpts (first lines + named functions: LANE step, triage answer check and 'route' line, DecidingPm::plans/resume, TaskCall::viaBatch/parseBatchAnswer and dispatch) so the packet fits (DraftCheck excerpt mechanism); (2) sequence it after ticket 11's TaskCall release is live (the job's own condition; TaskCall.php is edited only after it); (3) the release adds 'triage'/'plan' to UsageMeter::BATCH_KINDS, BatchFeeder::KINDS and TaskCall dispatch together. Tests: tools/support-step5-tests/build_job_retry.php (a no-answer job is re-sent once, stops with one question) and tools/deciding-pm-tests/r6h_2067_db.php; pass = the new job returns a draft, not CANNOT.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Re-request the #2174 Batch build job with pm-run.yml, triage.py, DecidingPm.php, TaskCall.php and r6h_2067_db.php as excerpted task files, after ticket 11 TaskCall release is live",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-3812-270102020449"
   }
  ]
 }
