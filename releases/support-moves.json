@@ -99667,6 +99667,23 @@
    "evidence": "Cause read: the job's error is the API-balance floor, not a code fault. Balance $1.98 is at or under api_floor_usd $2.00 (decisions/0183 \u00a74.3); ApiBalance (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115) makes AiClient::allow and BatchRun::send refuse and wait until a new console reading is above the floor; the same code opens a CFO-lane ticket and it closes by itself when the balance is above the floor. tools/batch/release_job.py only builds the job dict (no balance logic), so nothing there needs fixing. The re-send failed for the same reason, so retrying before a new reading above the floor will fail again. Resolution belongs to the CFO/accounting lane (enter a new API balance reading in Thresholds & gates \u2192 API balance), then re-run task #5098 from TRV-20261225-00089; R36 bars spending without revenue, so no top-up is assumed here.",
    "actions": [],
    "session": "st-5102-270102122004"
+  },
+  {
+   "n": 7568,
+   "task": 5096,
+   "ticket": 768,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the request and thread. Job rel-st5092-270102121938 was refused by ApiBalance (its stop message; Thresholds api_floor_usd default $2, decisions/0183 \u00a74.3): the API balance is $1.98, at or under its floor of $2.00. tools/batch/release_job.py only builds the job dict and never checks the balance, so nothing in it, the job packet or the Batch lane is broken. Both sends failed for the same reason. No code fix is needed. A new console reading above the floor lifts the stop at once; task #5092 can then be re-run from ticket TRV-20261225-00088. No site tests were named, so none were run.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: the job was not sent because the API balance ($1.98) is under the $2.00 floor, not because of a bug in release_job.py or the Batch lane. It needs a funds decision in the CFO lane, then task #5092 re-runs."
+    }
+   ],
+   "session": "st-5096-270102121941",
+   "to": "CFO",
+   "question": "The API balance reads $1.98, under the $2.00 floor (api_floor_usd), so Batch sends wait. Can the balance be topped up, or a new console reading above the floor entered at Thresholds & gates \u2192 API balance, so build job rel-st5092-270102121938 can be re-sent?"
   }
  ]
 }
