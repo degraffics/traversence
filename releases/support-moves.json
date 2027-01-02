@@ -90074,6 +90074,24 @@
     }
    ],
    "session": "st-4604-270102083827"
+  },
+  {
+   "n": 6782,
+   "task": 514,
+   "ticket": 103,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read: request, thread, rulings (#4599: no ADR sets this; 0021 is a false match). Code: app/lib/DraftCheck.php scopeFor() (l.487) returns TaskCall::scopeOf(planText()); scopeOf() (TaskCall.php l.2044) regex takes any app|website|tools/... path, so a folder like app/lib or app/migrations counts as a scope 'file'. DraftCheck::collect already refuses a folder ('a folder is not a file', tools/batch-tests/draftcheck_test.php l.87), so the plan is refused as questions, redrafted, and loops (corrected on #628, #2393). planText() already prefers in_scope over Brief words (2026-12-10 fix), but an in_scope that lists a folder still loops. Cause: a folder is accepted into the scope and only refused later at collect. Fix: scopeFor/scopeOf drop (or flag at the plan step) paths with no file extension and no ::fn that resolve to a directory, with a test in draftcheck_test.php; same plan refused twice already escalates (MAX_FAILS). Test run: php tools/batch-tests/draftcheck_test.php $SITE_APP/lib stops on a missing Corrections.php stub (harness stale, 1 FAIL before that), so it proves nothing yet.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: make DraftCheck::scopeFor/TaskCall::scopeOf refuse or drop a folder path at the plan step (not only at collect), with a test in tools/batch-tests/draftcheck_test.php (also fix its Corrections.php stub)",
+     "action": "build",
+     "agent": "Project Manager",
+     "cite": "DraftCheck.php scopeFor l.487; TaskCall.php scopeOf l.2044"
+    }
+   ],
+   "session": "st-514-270102083734"
   }
  ]
 }
