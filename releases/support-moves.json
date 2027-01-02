@@ -88451,6 +88451,16 @@
    "evidence": "Cause: not a code fault. The task #4540 build job (rel-st4540-270102080435) was refused by the API-balance guard: balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3; ApiBalance.php:115 sets 'stop' and the site's AI and Batch sends wait). The automatic re-send hit the same guard, hence 'failed twice'. Read: support-packet.json request and thread, tools/batch/release_job.py (no fault in it; it only builds the job), ApiBalance/Thresholds in the live mirror. Fix is not in release_job.py or the Batch lane: a new console reading above the floor (Thresholds & gates \u2192 API balance) lifts the stop at once, or the CFO lane's floor ticket handles the top-up; then re-run task #4540 from TRV-20261225-00038. No spend or floor change made here (money: Tier 5/CFO).",
    "actions": [],
    "session": "st-4543-270102080438"
+  },
+  {
+   "n": 6648,
+   "task": 4546,
+   "ticket": 14,
+   "event": "started",
+   "call": "st-4546-270102081015",
+   "run": "53270439849",
+   "evidence": "Actions run 53270439849 started (call st-4546-270102081015)",
+   "session": "st-4546-270102081015"
   }
  ]
 }
