@@ -79713,6 +79713,23 @@
    "run": "53251538323",
    "evidence": "Actions run 53251538323 started (call st-4112-270102050138)",
    "session": "st-4112-270102050138"
+  },
+  {
+   "n": 5943,
+   "task": 4130,
+   "ticket": 676,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed (no data fix, setting or code fix). Checked: e3836ac2d is an ancestor of main; tools/*/done_when_whole.php line 12 requires ../test-db.php before MYSQL_TEST_DSN is read; tools/test-db.php accepts loopback/socket only; python3 tools/workflow-tests/test_db_config_test.py: Ran 7 tests, OK. No files change, no tests to add; the release job had no site file to change. Close as already-resolved in Verify.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "No release is needed: the defect (#2387) is already fixed on main by e3836ac2d, and test_db_config_test.py passes 7/7.",
+     "cite": "task 4115/4116 results; e3836ac2d ancestor of main"
+    }
+   ],
+   "session": "st-4130-270102045820"
   }
  ]
 }
