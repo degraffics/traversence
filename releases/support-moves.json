@@ -92648,6 +92648,23 @@
    "evidence": "item 1 Unread",
    "session": "support-live-read (workflow run 53278636528)",
    "by": "the system"
+  },
+  {
+   "n": 6996,
+   "task": 4744,
+   "ticket": 732,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file or function changes, so no test. Checked tools/batch/release_job.py: job() only builds the packet and never reads the balance. Done-when is already set and correct (API balance above the $2.00 api_floor_usd, then task #4717 on TRV-20261225-00054 re-run and its job sent). Scope: (1) the balance rises above the floor by a top-up or a new console balance reading: money, so the CFO lane under R36 and the Tier 5 hold; the floor is not lowered (0183 s4.3). (2) Once the balance reads above $2.00, re-run task #4717 from TRV-20261225-00054 so its job is re-sent. Proof: the balance reading above the floor and the job send accepted.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Raise the API balance above the $2.00 floor (top-up or new console balance reading), then re-run task #4717 on TRV-20261225-00054",
+     "action": "decision",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4744-270102092652"
   }
  ]
 }
