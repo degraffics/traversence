@@ -88237,6 +88237,23 @@
    "run": "53270043368",
    "evidence": "Actions run 53270043368 started (call st-4553-270102080621)",
    "session": "st-4553-270102080621"
+  },
+  {
+   "n": 6630,
+   "task": 4536,
+   "ticket": 713,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet, tools/batch/release_job.py, decisions/0184. Scope: no file, function or test changes. Job rel-st4504-270102074912 was refused at the send door because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). release_job.py only builds the job dict (SYSTEM, job()) and isn't at fault. The floor is not lowered (R36). Remaining work is task #4535 (CFO): raise the balance above $2.00, then re-run task #4504 from TRV-20261225-00036. No test run because the cause is a balance, not code.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above the $2.00 floor (api_floor_usd), task #4504 on TRV-20261225-00036 has been re-run, and its build job is sent and not refused.",
+     "cite": "decisions/0183 \u00a74.3; task #4535"
+    }
+   ],
+   "session": "st-4536-270102080059"
   }
  ]
 }
