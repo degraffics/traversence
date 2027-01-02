@@ -85844,6 +85844,16 @@
    "run": "53264502826",
    "evidence": "Actions run 53264502826 started (call st-4441-270102071051)",
    "session": "st-4441-270102071051"
+  },
+  {
+   "n": 6432,
+   "task": 4427,
+   "ticket": 705,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request, thread and named files (tools/batch/release_job.py, decisions/0184). Cause: the build job rel-st4424-270102070715 for TRV-20270102-00054 (task #4424) was refused at send by the Batch lane's money guard, not by a defect in its packet or in release_job.py. The refusal text: API balance $1.98 is at or under the floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3), so AI and Batch sends wait for a top-up. The code's one automatic re-send hit the same guard. release_job.py only builds the job dict (system prompt, files, max_tokens) and has no balance logic, so nothing there needs fixing. Fix: the API credit must be topped up above $2.00 (a money/Tier 5 matter, not for a session to work around). Then re-run task #4424 from its ticket. I did not run any site tests or change any code.",
+   "actions": [],
+   "session": "st-4427-270102070717"
   }
  ]
 }
