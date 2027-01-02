@@ -75283,6 +75283,26 @@
    "run": "53241321814",
    "evidence": "Actions run 53241321814 started (call st-3891-270102032043)",
    "session": "st-3891-270102032043"
+  },
+  {
+   "n": 5590,
+   "task": 3881,
+   "ticket": 37,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: no open question on the thread; the ticket was Escalated only because time allowed passed in Diagnosing (1444 of 1440 min). ADR/duplicate check was Go (no duplicate); area config/control and tier I are provisional but fit the request. The request is already set by R38 (events, not timers) and decisions/0182 \u00a71 (every step runs on its event), so it is a Tier I routine fix, decided here, not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I stays. Build it as asked: creating a Work ticket (queue.py new or the site) triggers the build-requests.json export at once, and queue.py record on a ticket newer than the last export triggers it or names the export it waits for, with tests. The hourly export stays only as a backstop.",
+     "cite": "CLAUDE.md R38; decisions/0182 Settled 1"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered by the Project Manager within Tier I: the overrun was time only, no open question. The work goes on per the ruling."
+    }
+   ],
+   "session": "st-3881-270102031519"
   }
  ]
 }
