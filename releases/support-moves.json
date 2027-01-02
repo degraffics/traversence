@@ -98201,6 +98201,16 @@
    "run": "53293549212",
    "evidence": "Actions run 53293549212 started (call st-5037-270102115248)",
    "session": "st-5037-270102115248"
+  },
+  {
+   "n": 7448,
+   "task": 5027,
+   "ticket": 759,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the alert (ticket request + thread) and tools/batch/release_job.py. Cause: build job rel-st5023-270102114910 (TRV-20261225-00084 task #5023) was refused by the send guard, not by a job/packet defect: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new'. The automatic re-send failed for the same reason. release_job.py only builds the job record (job() with system prompt, files, model); it has no balance logic, so no code fix is indicated. Resolves when the API balance is topped up above $2.00 (a money action outside this role, per 0183 \u00a74.3 / R36), then task #5023 is re-run from TRV-20261225-00084. Not verified live: balance not read by me.",
+   "actions": [],
+   "session": "st-5027-270102114914"
   }
  ]
 }
