@@ -1,0 +1,28 @@
+{
+ "id": "20270102T023146Z-421e97",
+ "session": "session_01CXLi5gaGzAF6dp9QK1Xip3",
+ "at": "2027-01-02T02:31:46Z",
+ "tool": "tools/page-audit/support_move.py",
+ "argv": [
+  "record",
+  "decision",
+  "--ticket",
+  "644",
+  "--gate",
+  "planning",
+  "--verdict",
+  "go",
+  "--sha",
+  "37949cc73c22d2a18984af350de9fef20f24bf15cd242d3f77fc3849389d1f44",
+  "--role",
+  "Project Manager",
+  "--session",
+  "session_01CXLi5gaGzAF6dp9QK1Xip3",
+  "--note",
+  "Planning Go. Scope matches diagnosis 4987/decision 4990: SupportQueue::merge gains bool $intoClosed=false (last arg), skipping only the Closed-keeper refusal; SupportRun::foldAlertTickets alone passes true and drops its Closed skip; keeper status untouched (stays Closed); unmerge has no keeper-status check, so Undo of merge works and the Merge-undone skip is unchanged. Person paths checked on Sync 4f0d303: website/api/support.php:111, SupportIntake:656, SupportSettle:132/816 pass no flag. No drops: zip vs live mirror differs only by the 8+8+2 lines in live-to-build.diff. ADR: 0184 (queue, merge only, never delete), R0 (code does the routine fold). R5 link: live harm, the open system:support-move-* Alerts 626-641 take queue places and hold real tickets (#644). FAQ 0188 updated (R16)."
+ ],
+ "env": {
+  "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_01CXLi5gaGzAF6dp9QK1Xip3"
+ },
+ "msg": "Support move: decision record (session_01CXLi5gaGzAF6dp9QK1Xip3)"
+}
