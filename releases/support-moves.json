@@ -96725,6 +96725,16 @@
    "run": "53288935038",
    "evidence": "Actions run 53288935038 started (call st-4952-270102110908)",
    "session": "st-4952-270102110908"
+  },
+  {
+   "n": 7326,
+   "task": 4950,
+   "ticket": 751,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file, function or test changes. Earlier results (tasks 4938, 4939, 4945) show build job rel-st4935-270102105022 was refused by ApiBalance's stop (balance 1.98 USD, at or under the 2.00 floor; Thresholds api_floor_usd, decisions/0183 \u00a74.3). The code resend failed for the same reason. tools/release_job.py (tools/batch/release_job.py) only builds the job dict and has no balance logic, so the packet is fine and there is nothing to test. Scope: task #4949 (Operations & Reconciliation Manager) records a new console API-balance reading above 2.00 USD or the top-up (CFO lane, R36), then task #4935 of TRV-20261225-00074 is re-run from its ticket. Done-when stays as set. Its second branch (the ticket records that the balance is at or under its floor and the send waits for a top-up) is met by this thread; the first branch is met once #4935 is re-run.",
+   "actions": [],
+   "session": "st-4950-270102110404"
   }
  ]
 }
