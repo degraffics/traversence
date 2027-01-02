@@ -74682,6 +74682,22 @@
    "evidence": "Cause found. Task #3853's first build job (rel-st3853-270102023009, batch msgbatch_01TsoVfpYaKazZPpoNLf4rNp) produced a real release: app/admin/design-review.php, live as release #976, byte-checked (deliveries/rel-2263-st3853-270102023009-2701020232.json status live). The re-send (rel-st3853-270102024705, msgbatch_01S1ug2MHJRoA2AKgxg5L6Rk) answered 'CANNOT: the live design-review.php already maps held to bad, has data-tv-keep and per-state labels, so no site-file change is left' (research/ai-results/site-build-rel-st3853-270102024705/*.md; stop_reason end_turn, 260 out tokens, not blank). So the 'failed twice' is the re-send finding nothing left to change, not a fault in the packet, release_job.py or the Batch lane. Gap: a CANNOT because the fix is already live is counted as a failed job. Remaining work in the plans is only the FAQ wording (app/ui/faq/ not in the job's sources) and a 1280/390 browser check.",
    "actions": [],
    "session": "st-3877-270102030009"
+  },
+  {
+   "n": 5539,
+   "task": 3886,
+   "ticket": 33,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): nothing already set is dropped or contradicted. git grep of decisions for release_send_only/align.py finds only decisions/0184 (the support queue; no rule on how the hook finds a PR's files); 0089 was ruled unrelated on task 3633. This extends the #2383 guard in place (R3), replaces nothing, and makes the refusal stricter only for the merge path, so no --drops and no Jason OK. Who may authorise: the Tier 4 executive (CTO) records this check; the ticket is Tier 1 (config/control), so Project Manager decides it and nothing goes to Jason. PLAN. tools/session-hooks/align.py: (1) new pr_number(tk) parsing N from 'gh pr merge N' (also a URL or branch-less form returns None) and from 'pulls/N/merge'. (2) new pr_adds_release(where, n): 'gh api repos/{owner}/{repo}/pulls/N/files --paginate --jq .[]|select(.status==\"added\").filename' (fallback gh pr diff N --name-only), run in a thread with timeout 8 s (PREFLIGHT_SECONDS, inside the 15 s), returns (True/False, skip_reason); true if any added file starts with HANDED. (3) release_problem: for a merge with a known N, use pr_adds_release; refuse when true from any checkout; on error, timeout or missing gh, fail open and print to stderr that the check was skipped and why (as handover_preflight does); when N is not given (gh pr merge with no number), keep the current-branch branch_adds_release. tools/rules-tests/test_session_hooks.py (class beside test_merging_a_release_pr_is_refused_and_a_docs_pr_still_merges, gh stubbed via a fake gh on PATH): a release PR (PR files add releases/inbox/ or releases/handover/) is refused for both 'gh pr merge 5' and 'gh api -X PUT .../pulls/5/merge' from REPO (an unrelated checkout); a docs PR passes even from the release branch checkout; release_send_only off passes; a failing or slow (>8 s) gh fails open with the skip message in stderr and finishes inside 15 s; no-number merge still uses the branch diff. Run: python3 tools/rules-tests/test_session_hooks.py. Done-when 1 and 2 both covered; Done-when unchanged.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CTO): no prior decision is dropped or contradicted; the change extends the #2383 hook guard in place; Tier 1, decided by the Project Manager, not for Jason.",
+     "cite": "decisions/0184; tools/session-hooks/align.py:579-605"
+    }
+   ],
+   "session": "st-3886-270102030114"
   }
  ]
 }
