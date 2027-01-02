@@ -78048,6 +78048,26 @@
    "run": "53248878064",
    "evidence": "Actions run 53248878064 started (call st-332-270102043437)",
    "session": "st-332-270102043437"
+  },
+  {
+   "n": 5811,
+   "task": 4003,
+   "ticket": 50,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran python3 tools/workflow-tests/test_db_config_test.py on current main: Ran 7 tests, OK (incl. test_every_support_test_reads_the_config_before_its_dsn). tools/support-step5-tests/done_when_whole.php line 12 now has require_once __DIR__ . '/../test-db.php' before getenv('MYSQL_TEST_DSN'); fixed by commit e3836ac2d (#2387 fix, move 21565). Done-when is met; Tier I, decided here.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I, decided by the Project Manager: the defect was already corrected on main by e3836ac2d (done_when_whole.php loads tools/test-db.php before reading MYSQL_TEST_DSN); test_db_config_test.py passes (7 tests OK). No new work; the remaining diagnose task goes on and Verify can close it.",
+     "cite": "commit e3836ac2d; test_db_config_test.py run 2027-01-02"
+    },
+    {
+     "type": "reply",
+     "body": "Answered: the fix is already on main (e3836ac2d) and test_db_config_test.py passes, 7 tests OK. Nothing further to build; carry on to Verifying."
+    }
+   ],
+   "session": "st-4003-270102043030"
   }
  ]
 }
