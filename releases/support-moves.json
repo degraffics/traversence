@@ -87937,6 +87937,26 @@
     }
    ],
    "session": "st-4523-270102075505"
+  },
+  {
+   "n": 6606,
+   "task": 4485,
+   "ticket": 93,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. The ADR check's 'open' hits (0087 counts/crawler check-in, three unrelated FAQ entries) do not touch land.py or GitHub API lag; git grep of decisions for land_branch finds nothing. Nothing set conflicts, so this is a Tier I tooling fix for the session's own landing tool (tools/pm-task/land.py), same cause class as #2448. Done-when stands.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Proceed: land_branch should verify its own push against git (ls-remote/local branch tip), not the lagging API head; add a test replaying the lag. Tier I, decided by the Project Manager; the ADR check hits are unrelated.",
+     "cite": "decisions/0087 checked (unrelated); git grep decisions for land_branch: none; R3, R0"
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered: nothing already set covers this; it goes on to Diagnose step 3 and then the fix as written in the Done-when."
+    }
+   ],
+   "session": "st-4485-270102075511"
   }
  ]
 }
