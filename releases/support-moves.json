@@ -74163,6 +74163,22 @@
    "evidence": "Session manager: released archived r3 builder session_01CXLi5gzU2J5uTMwJVH5Eu6's 11 claims (release go-codes-dynamic-3) so the takeover builder session_01CXLi5k7JcoqD7jQZx37vuE can claim them and re-push PR #3188 with the zip unchanged (ea8aa7da).",
    "key": "sm-go-codes-dynamic",
    "at": "2027-01-02T02:57:13Z"
+  },
+  {
+   "n": 5497,
+   "task": 3869,
+   "ticket": 498,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task #3866 No-go (CANNOT): its edit is in SupportRun.php (~337 KB, not given) and needs a PATCH mechanism ReleaseJob lacks, plus BuildFiles.php, which task #3865 (fix 1) also failed to build. A re-run has the same inputs and would fail the same way.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #3866 cannot build: SupportRun.php is too large to return whole, ReleaseJob has no PATCH handling, and BuildFiles.php (task #3865) is not in main. A re-run fails the same way. The fix order needs changing."
+    }
+   ],
+   "session": "st-3869-270102025323"
   }
  ]
 }
