@@ -92084,6 +92084,29 @@
    "evidence": "Done-when item 1: GO. Ran node tools/notify-tests/signin_code_email.mjs $SITE_APP on the live mirror: 23/23 PASS, incl. '390: sign-in: the email is 390 wide, no sideways scroll', '390: the button's link is at least 44 px high', '390: the whole button can be pressed, to its corners', '1280: but for the button's line height, every box and every line of text is where it was' / 'looks the same, pixel for pixel', '1280: the card is 480 wide', and 'the check itself sees the fault: the email as it was is wider than 390'. Mailer.php uses width:100%;max-width:480px and the link carries the padding (whole button pressable).",
    "actions": [],
    "session": "st-565-270102091454"
+  },
+  {
+   "n": 6951,
+   "task": 4730,
+   "ticket": 733,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py, decisions/0184 \u00a71. Category Alert and area config/releases match the rule (a failure the site found in itself is an Alert; component releases). Priority 3 (Due) and tier 1 confirmed: the named error is a send refused because the API balance ($1.98) is at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3). That is a guard rail working, not a code fault in release_job.py. The task is a release job that waits until the balance is above the floor; no spend is decided here. Done-when was empty, so one is set.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its $2.00 floor (or the Founder has decided its top-up), task #4725 is re-run from TRV-20261225-00055, and its build job is sent without a refusal.",
+     "cite": "decisions/0183 \u00a74.3 (api_floor_usd); decisions/0184 \u00a71"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "decisions/0184 \u00a71: tier confirmed in Diagnosing; the cause is a guard-rail floor, no code change is needed to confirm it"
+    }
+   ],
+   "session": "st-4730-270102091530"
   }
  ]
 }
