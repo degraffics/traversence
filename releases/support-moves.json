@@ -97497,6 +97497,27 @@
    "evidence": "Read the request, thread (17 lines), task #4988 result, tools/batch/release_job.py and decisions/0184. Cause: the alert's own text says build job rel-st4986-270102112943 (ticket TRV-20261225-00082, task #4986) was 'not sent: the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'; AI and Batch sends wait for a new balance. The re-send by code hit the same floor. So this is not a defect in the job's packet, release_job.py (it only builds the job JSON; no send logic) or ReleaseJob: it is the money guard working as designed. The fix is a balance above $2.00 (a top-up, a money-line matter for the CFO/Tier 5 per 0180/0183), after which task #4986 is re-run from its ticket. No code change is indicated; the alert is a symptom of the balance. I did not change any thresholds.",
    "actions": [],
    "session": "st-4989-270102112946"
+  },
+  {
+   "n": 7389,
+   "task": 4993,
+   "ticket": 525,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet: task #2497 (ADR and duplicate check) stopped twice. ADR check was Go both runs (already set: decisions/0184 \u00a78, move 22459). Only the duplicate check said No-go on similarity to five older tickets; the ticket itself is the intake map's one-ticket-per-finding record (seen again 73 times, repeats add to the count, never a new ticket), so it stays the canonical ticket; a re-run would return the same No-go. Decision: withdraw #2497; #2498 (read what raised the alert) and #2499 (confirm category/area, priority and tier) carry on.",
+   "actions": [
+    {
+     "type": "task_withdraw",
+     "task_id": 2497,
+     "reason": "ADR check was Go (0184 s8); the duplicate No-go is only a similarity match and a re-run repeats it; this ticket is the one-per-finding record that counts repeats, so the work goes on with #2498 and #2499."
+    },
+    {
+     "type": "ruling",
+     "text": "Tier I, Project Manager: task #2497 withdrawn; this ticket stays the open record of the finding; diagnosis continues with #2498 and #2499.",
+     "cite": "decisions/0184-the-support-queue.md s1, s8; intake map one-ticket-per-finding rule"
+    }
+   ],
+   "session": "st-4993-270102113006"
   }
  ]
 }
