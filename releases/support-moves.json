@@ -99845,6 +99845,27 @@
    "run": "53297677192",
    "evidence": "Actions run 53297677192 started (call st-649-270102123047)",
    "session": "st-649-270102123047"
+  },
+  {
+   "n": 7583,
+   "task": 5078,
+   "ticket": 147,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and the 3 named ADRs' titles. The ADR check's 'open' was a keyword match only: 0029 (admin shared session), 0084 (crawler web-search allowance) and 0088 (search suggestions speed) do not set keyboard focus behaviour for the admin search. Line 96 of js/admin-search.js is the bar 'focusin' handler that blurs the input and opens the panel, so Tab from the search never reaches page content (confirmed in the live mirror). It is a defect in existing code, so it gets a fix in place (R3, R8), not a new decision. Tier I stands: a routine fix, decided here, nothing goes to Jason. No rulings exist that conflict.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not already set: no ADR governs keyboard focus in the admin search (0029, 0084 and 0088 matched on words only). Fix js/admin-search.js line 96 in place so Tab moves from the search on to the page content at 1280; Done-when stays admin-search-focus-test passes. Tier I, decided by the Project Manager.",
+     "cite": "decisions/0029, 0084, 0088 read; js/admin-search.js line 96; CLAUDE.md R3, R20"
+    },
+    {
+     "type": "move",
+     "event": "resume",
+     "reason": "Escalation answered; task 652 (locate the cause) goes on."
+    }
+   ],
+   "session": "st-5078-270102122618"
   }
  ]
 }
