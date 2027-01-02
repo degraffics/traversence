@@ -86037,6 +86037,22 @@
    "evidence": "PLAN (Tier I, config/control, no data change; carries out sm-liveread-words and R26; R3 extend in place, drop nothing). Scope: expect checks read a folded element (closed details at 390) through textContent; an exact-equals op exists; the public run log prints only passed/FAILED/not read, never words. Verified in code: live-read-dw.mjs:38 txt() uses innerText first (empty when folded), begins/lacks give ok null at line 58; live-read.mjs:195 summary line prints (c.why||c.saw), which holds page words; support_verify.py _pred tries (line ~205) has has/begins/lacks/count only. FILES AND FUNCTIONS: (1) tools/page-audit/live-read-dw.mjs evalChecks: txt() becomes textContent-first, whitespace-collapsed; add op 'equals' (exact, case-sensitive, trimmed; all elements must match, or at least one when c.all is false); has/begins/lacks/equals why and saw carry counts only, no element text. (2) tools/page-audit/support_verify.py: add an 'equals' predicate to PRED_START and _pred tries, e.g. \"reads exactly 'I'\", \"equals 'I'\", \"is exactly 'I'\" -> {op:'equals', words}, and pass it through item_plan and the op table. (3) tools/page-audit/live-read.mjs: the line 195 summary and the console line use only c.key plus passed/FAILED/not read; the words-bearing detail is removed from both (the artifact keeps the evaluated data only sealed). (4) Item text for Resolving to set on #2427's ticket-3 check: '#st-tierv reads exactly \"I\"' at 390. Claims (checkout.py): the three files above plus tools/verify-reads-tests/live-read-dw.test.mjs; one release, one zip, only byte-differing files; FAQ entry under app/ui/faq/ only if the live-read is described to visitors (it is not, so none); README/tools README live-read row gets one line. Integration map: support_verify.py item_plan -> live-read.yml expect JSON -> live-read.mjs readDw -> live-read-dw.mjs evalChecks -> log line -> verifier via live_read_words.py; the words-free log is also covered by tools/liveread-words-tests. TESTS that prove it: extend tools/verify-reads-tests/live-read-dw.test.mjs with a closed <details> fixture: has/begins/equals pass on folded text; wrong text FAILS; empty element is not read; output contains no fixture words; run node tools/verify-reads-tests/live-read-dw.test.mjs \"$SITE_APP\" plus php tools/verify-reads-tests/verify_reads.php, verify_schema.php, verify_unread.php and python3 tools/liveread-words-tests/test_live_read_words.py; cite their PASS lines. RELEASE PROOF (Verifying): run live-read.yml at 390 on ticket 3 with expect '#st-tierv reads exactly \"I\"'; log shows CHECK passed, no words. Time/size: one release under 200k context.",
    "actions": [],
    "session": "st-4434-270102070822"
+  },
+  {
+   "n": 6448,
+   "task": 4435,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read thread: task #4407 stopped twice (No-go) because no API balance reading above the 2.00 USD floor exists (last refusal 1.94, decisions/0183 s4.3). CFO task #4406 stopped with a question to the CEO about a top-up, which is money (R36, Tier 5). A third run would fail the same way, so the ticket escalates.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4407 cannot run until the Anthropic API balance is topped up above the 2.00 USD floor. That is a Tier 5 money decision (R36, 0180 money line), and CFO task #4406 has already asked it. A rerun would fail again."
+    }
+   ],
+   "session": "st-4435-270102070854"
   }
  ]
 }
