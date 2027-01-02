@@ -81544,6 +81544,16 @@
    "run": "53255727358",
    "evidence": "Actions run 53255727358 started (call st-4237-270102054325)",
    "session": "st-4237-270102054325"
+  },
+  {
+   "n": 6086,
+   "task": 4220,
+   "ticket": 40,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: git grep of decisions/, handoffs/ and tools/page-audit for refusal reasons, public() and 'kept private' found no decision that forbids recording a refused release's structured reason; the only rulings on the ticket are Tier I (PM, task 3884: proceed; codes, path and other claim or failing test, never file lines). Nothing is dropped (R3 zip check unaffected; no --drops). Already built: tools/page-audit/refusal_reasons.py, release_send.py public() returns refusal_reasons.log_lines, tools/workflow-tests/refusal_reasons_test.py (task 296: 61 of 61 pass with TV_RECORDS_OUT unset). PLAN: (1) tools/workflow-tests/refusal_reasons_test.py, World.step(): add TV_RECORDS_OUT to the stripped env prefixes so the test passes in jobs that set it (4 fails '0 != 1 : one record' otherwise); (2) rerun that test with and without TV_RECORDS_OUT and cite PASS lines for the 2393 in-flight case naming #2387's claim and for 'reason not classified' opening a ticket; (3) no change to release_send.py or refusal_reasons.py, except a fix if a rerun shows one. No Tier IV ruling conflict; no Jason approval needed.",
+   "actions": [],
+   "session": "st-4220-270102053955"
   }
  ]
 }
