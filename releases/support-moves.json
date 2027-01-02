@@ -85712,6 +85712,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO): no prior ruling forbids this; it carries out sm-liveread-words (support move 636 / No-go 1214: public repo, no page words in the log; tools/liveread-words-tests/) and R26 (no dead-end verify), and keeps R3 (extend in place, drop nothing). Checked README.md live-read.yml row, tools/README.md liveread-words entry, decisions 0183/0184, and the code: live-read-dw.mjs evalChecks txt() (line 38) reads innerText first, so folded (closed <details>) text reads empty: begins/lacks give ok null (line 58), has compares empty text; support_verify.py PRED/ops (lines 165-214) has has/begins/lacks only, no exact-equals. PLAN: (1) tools/page-audit/live-read-dw.mjs: txt() uses textContent (whitespace-collapsed) so folded text is read; add op 'equals' (exact, case-sensitive, trimmed); blank saw/why words for expect checks so the log holds only passed/FAILED/not read. (2) tools/page-audit/support_verify.py: add 'equals' predicate (e.g. 'reads exactly \"I\"') to PRED_START and the op table near line 214. (3) tools/page-audit/live-read.mjs ~line 195: log only passed/FAILED/not read for expect checks (no c.why/c.saw). (4) Tests: extend tools/verify-reads-tests/live-read-dw.test.mjs with a closed <details> case (begins/has/equals read and pass, wrong text FAILS, words absent from output); run tools/liveread-words-tests/test_live_read_words.py and verify_reads.php/verify_schema.php/verify_unread.php. Release proof: live-read of #2427's #st-tierv at 390 on ticket 3 reports passed for exact 'I'. No Tier V matter, nothing to Jason.",
    "actions": [],
    "session": "st-4415-270102070315"
+  },
+  {
+   "n": 6421,
+   "task": 4407,
+   "ticket": 700,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Done-when needs a new API balance reading above the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). None is recorded: the last refusal reads $1.94, and CFO task #4406 stopped with a question to the CEO about approving a top-up (money, R36, Tier 5). Re-running #4367 now would hit the same floor refusal, so I did not re-run it. Re-run once #4406 records a reading above $2.00.",
+   "actions": [],
+   "session": "st-4407-270102070338"
   }
  ]
 }
