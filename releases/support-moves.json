@@ -82015,6 +82015,16 @@
    "evidence": "Cause (handoffs/2423-handoff.md, Cause; PR #2910 merge 5c49d5f7d): e2e_chain_test.php read the decisions list from GitHub through DocsRepo, so with a network it got one answer and without one another; the same zip then gave different new failing checks (19 vs 22, move 21617). Fixed in #2423: the test now asks nothing outside (fixed copy for GitHub, closed port, no machine git settings); chain_compare() runs zip and live copy every time. I checked it here: e2e_chain_test.php run 3 times on $SITE_APP gave identical check names (7 fails each, same on the live copy; the per-run differences are only timestamps inside the detail text after ' \u2014 ', which failed_checks strips). python3 tools/batch-tests/chain_repeat_test.py $SITE_APP: run1/2/3 each 172 checks, 29 failed, 0 skipped; PASS 'run 2 gives run 1's answer, check by check', PASS 'run 3 gives run 1's answer, check by check', PASS 'nothing outside was asked, but for the probe', PASS 'each run reaches its last line', PASS 'the zip's own break is named'. That test is the Done-when's one zip three times. Remaining risk, not this ticket's: chain runs must not run side by side on the one lv_main database (it is dropped at start; GET_LOCK is server-wide), and date-bound checks like flow r3 (2026-12-27) fail on both copies so never count as new. No fix task is needed; next step is Verifying.",
    "actions": [],
    "session": "st-383-270102054406"
+  },
+  {
+   "n": 6126,
+   "task": 4263,
+   "ticket": 687,
+   "event": "started",
+   "call": "st-4263-270102055152",
+   "run": "53256544397",
+   "evidence": "Actions run 53256544397 started (call st-4263-270102055152)",
+   "session": "st-4263-270102055152"
   }
  ]
 }
