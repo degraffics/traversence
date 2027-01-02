@@ -91928,6 +91928,21 @@
    "run": "53277225204",
    "evidence": "Actions run 53277225204 started (call st-532-270102091624)",
    "session": "st-532-270102091624"
+  },
+  {
+   "n": 6939,
+   "task": 4711,
+   "ticket": 730,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or tests. Read the packet, tools/batch/release_job.py (job() only builds the packet; no balance check) and decisions/0184. Tasks 4696/4697 found the cause: build job rel-st4693-270102090536 was refused by ApiBalance (app/lib/ApiBalance.php): balance $1.98 is at or under the $2.00 floor (Thresholds api_floor_usd; decisions/0183 s4.3). The guard works as designed, so the code re-send failed the same way. Fix: no file change. A new console API balance reading above $2.00 (Thresholds & gates, API balance) lifts the stop. That is money (CFO lane, R36). Do not lower the floor. Then re-run task #4693 on TRV-20261225-00048. Files to change: none. Tests: none (no code change; none run).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "No code, data or setting change is needed. The build job was refused because the API balance (1.98 USD) is at or under the 2.00 USD floor (api_floor_usd, decisions/0183 s4.3). The guard works as designed. A new console API balance reading above 2.00 USD (CFO lane, R36) lifts the stop. Then task #4693 on TRV-20261225-00048 is re-run from its ticket."
+    }
+   ],
+   "session": "st-4711-270102091138"
   }
  ]
 }
