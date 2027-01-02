@@ -68832,6 +68832,34 @@
    "run": "53221621032",
    "evidence": "Actions run 53221621032 started (call st-3750-270102001549)",
    "session": "st-3750-270102001549"
+  },
+  {
+   "n": 5075,
+   "task": 3749,
+   "ticket": 419,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet and thread. Fix A (#3739) is done: release_job.py refuses empty --files. The #1652 re-run (#3741) went to the site release job as a build task and was handed only ReleaseJob.php, so it returned CANNOT. Fix B (#3740) is written but stopped: 3 tests in tools/support-step5-tests (build_job_cannot, build_job_retry and others) use build tasks that name no file, so the new routing sends them to a session. The job cannot be given GaugeTasks.php, SupportRun.php and SupportQueue.php until B lands, and a rerun repeats the CANNOT. Rulings already set this route: 0184 \u00a78 note 2026-12-25 (machinery fixes by a session), R0. Nothing here is new, so nothing goes to Jason. I could not check the edited SupportRun.php or the tests from this job: they are on the site mirror, and test_release_job_files.py is not in this repo checkout.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Keep fix B routing as written (a build task naming no existing app/website/trvgo file goes to a session). Do not weaken it to pass old tests. Update the 3 fixtures in tools/support-step5-tests so their build tasks name a real site file, and add one test that an empty-file build task goes to a session. Then the #1652 fix is done by a session as an action task, with the three files handed to it directly, not through the site release job.",
+     "cite": "decisions/0184 \u00a78 note 2026-12-25 (machinery fixes expedited); CLAUDE.md R0, R7; earlier rulings on this ticket (tasks #3532, #3727)"
+    },
+    {
+     "type": "task_add",
+     "task": "Machinery fix B, finish (session): in app/lib/SupportRun.php keep buildFitsJob()/buildPlans() routing as written. In tools/support-step5-tests update the fixtures in build_job_cannot, build_job_retry and the other failing tests so each build task names a real app/ file, and add a test that a build task with no files goes to toSession. Run tools/support-step5-tests and tools/batch/test_batch_*.py. Record the PASS/FAIL lines on this ticket.",
+     "action": "action",
+     "agent": "Senior Developer"
+    },
+    {
+     "type": "task_add",
+     "task": "Do the #1652 fix by a session (action task, not the site release job), after the fix B task is done: read app/lib/GaugeTasks.php, app/lib/SupportRun.php and app/lib/SupportQueue.php, make GaugeTasks::supportClosed load SupportQueue.php before SupportRun::onWork is called, add a test that closes a Work ticket with only GaugeTasks loaded, and send it as a release with send.py naming ticket TRV-20261225-00047. Record the release on this ticket.",
+     "action": "action",
+     "agent": "Senior Developer"
+    }
+   ],
+   "session": "st-3749-270102001130"
   }
  ]
 }
