@@ -99684,6 +99684,16 @@
    "session": "st-5096-270102121941",
    "to": "CFO",
    "question": "The API balance reads $1.98, under the $2.00 floor (api_floor_usd), so Batch sends wait. Can the balance be topped up, or a new console reading above the floor entered at Thresholds & gates \u2192 API balance, so build job rel-st5092-270102121938 can be re-sent?"
+  },
+  {
+   "n": 7569,
+   "task": 5104,
+   "ticket": 143,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): NO CONFLICT, nothing removed or reversed. Held places are already set: CLAUDE.md R33 (all landmark reads via Landmarks::visibleSql()/visible()), decisions/0164 R7 and section 6 (line 497), 0066's tribal-nations section (0066's crawler rules went to 0133, then 0164; the ADR check's 'replaced by 0133' flag is false ambiguity, ruled on the ticket by #5017). This ticket only extends that check's coverage; 0184's submission step 2 (move 22451) already says a held place is held before anything reads it. No --drops, no Jason OK needed (Tier I stands). PLAN (from #640's read of the live mirror; R3 extend in place): (1) app/lib/SupportIntake.php receive() ~207-225: for every source (customer, business, agent, system, audit, work_queue, not only staff), call self::heldKind(, subject . request) and, when it names 'a place we hold back (0066)', set ['sensitive'] (keeping a staff _code sensitive as is) so SupportQueue::visibilityFor (SupportQueue.php:350) makes it restricted (held in list, ticket, log); put only the KIND in the first thread line/evidence ('held' => kind), never the words, as staffFirst does (#2530). Keep fromStaff/heldKind unchanged. (2) app/lib/SupportRun.php packet() ~2884-2950: a ticket flagged sensitive/restricted for a held place has its request, subject, thread bodies and results passed through SupportQueue::privacy/Landmarks::isProtected and the held place's name masked to 'a place we hold back (0066)' before packetJson/packetText; never throw, fail closed. (3) Log: SupportQueue::line/open evidence carry only the kind. (4) Tests: new tools/support-0066-tests/support-0066-test.php (run as php tools/support-0066-tests/support-0066-test.php \"$SITE_APP\"): seed a held landmark, receive() a request naming it from customer, agent and work_queue sources, assert it is restricted/held in list (SupportQueue list read as a non-privileged viewer), on the ticket, in the thread/log, and masked in SupportRun::packet; plus a control with no held place stays 'staff' and unmasked; PASS/FAIL lines. Re-run existing tools/support-tests, support-step3/5-tests, support-create-tests for regressions. Files: SupportIntake.php, SupportRun.php, (SupportQueue.php only if a helper is needed), the new test, and an faq/decision note only if wording changes (R16). Done-when: support-0066-test passes.",
+   "actions": [],
+   "session": "st-5104-270102122020"
   }
  ]
 }
