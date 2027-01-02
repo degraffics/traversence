@@ -68755,6 +68755,21 @@
    "evidence": "Read the packet: the alert (support move 4499, task #3143 on TRV-20270101-00133) is a task_done result from session st-3143-270101193159 that the site refused because TRV-20270101-00133 was already Closed when the result came in. Cause: the ticket closed before the session's own result landed (late result on a closed ticket). It is a refusal the guard worked as designed, not a lost or failed action; no site code fault found in the packet (no files named, no test named). Nothing to re-apply: a closed ticket needs no more task_done. Tier 1 and priority stay as set; Diagnosing step 4 confirms them.",
    "actions": [],
    "session": "st-3420-270102000639"
+  },
+  {
+   "n": 5069,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate tier4: Go. Go: zip sha matches; diffed vs traverse-3way-sync sync-app (SupportRun, SupportQueue, FAQ 0115). 0066/R33: no landmark or Nations read/write touched, nothing sensitive exposed. Privacy: restricted tickets still go straight to start (inPlace), never in nextInLine/lineSql (visibility=staff), so 'ticket N of M' counts only staff tickets; new thread lines and ControlLog lines carry only ticket numbers and fixed words, no ticket text; FAQ 0115 names no private ticket; migration is add-only (run_place column, UPDATEs with data_reason, marker row), nothing deleted. Non-blocking note for the CTO: placeStep's run_place UPDATE lacks k.visibility='staff', so a restricted ticket at work at step 8 could hold a place (a count, no words shown); suggest adding the guard in a later release.",
+   "role": "Privacy & 0066 Guard",
+   "session": "session_01CXLi5jgj1KAAobbohNs1SA",
+   "links": [],
+   "evidence": "Gate tier4: Go. Go: zip sha matches; diffed vs traverse-3way-sync sync-app (SupportRun, SupportQueue, FAQ 0115). 0066/R33: no landmark or Nations read/write touched, nothing sensitive exposed. Privacy: restricted tickets still go straight to start (inPlace), never in nextInLine/lineSql (visibility=staff), so 'ticket N of M' counts only staff tickets; new thread lines and ControlLog lines carry only ticket numbers and fixed words, no ticket text; FAQ 0115 names no private ticket; migration is add-only (run_place column, UPDATEs with data_reason, marker row), nothing deleted. Non-blocking note for the CTO: placeStep's run_place UPDATE lacks k.visibility='staff', so a restricted ticket at work at step 8 could hold a place (a count, no words shown); suggest adding the guard in a later release.",
+   "ticket": 644,
+   "gate": "tier4",
+   "verdict": "go",
+   "sha": "03bf005ffe1b595a61ededb84a04000acadec2fd8effbcca91533bb542844aac",
+   "at": "2027-01-02T00:10:17Z"
   }
  ]
 }
