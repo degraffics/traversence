@@ -96493,6 +96493,23 @@
    "run": "53288048802",
    "evidence": "Actions run 53288048802 started (call st-4943-270102110054)",
    "session": "st-4943-270102110054"
+  },
+  {
+   "n": 7308,
+   "task": 4944,
+   "ticket": 749,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (read packet, tasks #4918/#4919/#4920/#4941, tools/batch/release_job.py, decisions/0184). Scope: no file, function or test changes. release_job.py job() only builds the job dict and has no balance logic; the refusal came from the API-balance guard (balance $1.98 at or under Thresholds api_floor_usd $2.00, decisions/0183 \u00a74.3), working as designed. No code change, so no new test. Not changing api_floor_usd (0183 guard rail; that would be a Suggest a change to 0183 \u00a74.3). Resolution: CFO-lane top-up or fresh balance reading above $2.00 (R36, money line), then task #4915 re-run from TRV-20261225-00052. Nothing was run: no site test applies.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reads above the $2.00 floor (Thresholds api_floor_usd), task #4915 on TRV-20261225-00052 is re-run from its ticket and its build job is sent without the balance refusal. No code, data or setting change is made.",
+     "cite": "decisions/0183 \u00a74.3 (api_floor_usd); tasks #4918, #4919, #4941 results"
+    }
+   ],
+   "session": "st-4944-270102105707"
   }
  ]
 }
