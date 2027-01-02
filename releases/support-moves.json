@@ -98797,6 +98797,16 @@
     }
    ],
    "session": "st-5050-270102120141"
+  },
+  {
+   "n": 7496,
+   "task": 631,
+   "ticket": 140,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause is the test, not the data or live code. Empty lv_main (0 tables); the test drops/creates its own tables. Current tools/support-step5-tests/next_step.php against $SITE_APP: 26 checks, 0 failed. Test as it stood before commit 5edb8ae694 (#644, 'places are now tickets'): 26 checks, 2 failed: '(b) Unread: the tasks are sent to the reader's session at once' and '(b) one reader's Go of two: ticket waits for the other'. Live's SupportRun::placesHeld exists, so a ticket holding its place runs one paid task at a time (#407 move 4747 s2.5). The old test expected both readers' tasks sent at once. #644 updated the test ($one = method_exists placesHeld), so both checks now pass. The ticket's Done-when (next_step-test passes on an empty database) is met once that commit is in main/live mirror; verify by rerunning the test.",
+   "actions": [],
+   "session": "st-631-270102120116"
   }
  ]
 }
