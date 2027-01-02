@@ -79053,6 +79053,16 @@
    "run": "53250700839",
    "evidence": "Actions run 53250700839 started (call st-4115-270102045309)",
    "session": "st-4115-270102045309"
+  },
+  {
+   "n": 5895,
+   "task": 341,
+   "ticket": 52,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in live mirror code ($SITE_APP/lib), read-only; column control_gauge_tasks.done_when is TEXT (GaugeTasks.php:42, 65,535 bytes), so every cut is in PHP mb_substr, not the data. Silent cuts of a Done-when: (1) GaugeTasks::edit line 136 table done_when=>[2000] then line 154 mb_substr($v,0,$max) with no refusal; same function also cuts goal/in_scope at 2000/4000. Callers inherit it: GaugeTasks.php:1707 (git scope call, mb_substr 2000 before edit) and TaskCall.php:1920 (PM scope call, mb_substr 2000). (2) TaskCall.php:1920 cut 2000 (path TaskCall). (3) DecidingPm.php:1794 reopen appends 'Reopened...' steps to the Done-when then mb_substr(...,0,2000): an existing Done-when near 2000 silently loses the appended reopen steps, or the tail of the original. (4) TicketIntake.php:293 (Claude intake plan fields, done_when 4000) and TicketIntake.php:445 (edit, mb_substr 4000 for done_when); line 538 hands it to GaugeTasks::edit which then cuts to 2000, so a 4000-char draft Done-when is cut in half at publish. Shared limits to use: SupportRun::DONE_WHEN_MAX 8000 (SupportRun.php:2134), VERIFY_ITEMS_MAX 20, VERIFY_ITEM_MAX 1000, with SupportRun::doneWhenProblem naming the limit (per handoffs/2387-build.md). Fix plan: one shared check (reuse doneWhenProblem) called in GaugeTasks::edit, TaskCall scope call, git scope call (1707), DecidingPm reopen (refuse/hold naming the limit rather than cut; never drop the existing text), TicketIntake 293/445; remove the 2000/4000 done_when cuts; add a test per path reading a 7,000-char Done-when back whole and a 9,000-char one refused naming 8,000. Also note handoffs/2387-build.md 'Open': SupportIntake::takeDoneWhen 2,000 and support_move.py SESSION_DONE_WHEN_MAX are separate ticket. Ticket fields confirmed: done_when and tier 1 unchanged.",
+   "actions": [],
+   "session": "st-341-270102044857"
   }
  ]
 }
