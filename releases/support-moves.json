@@ -77853,6 +77853,16 @@
    "evidence": "Read research/ai-results/site-build-rel-st4022-270102042327/rel-st4022-270102042327.md (batch msgbatch_012L7LMo9pQwcQa3aH6QuoKe, cost.json: 1 answer, stop end_turn, $0.0033, none blank). Cause: release job rel-st4022 was a site-release build (PHP 8.0, php CLI tests, scope app/lib + website) but its fix targets tools/page-audit/package_gate.py (sync_log(), stale_base(); Python, lines 88-145 present in the repo), with tests tools/support-step3-tests/stale_base_test.py and test_package_gate.py, none of which were put in the job's inputs. The builder correctly answered CANNOT. This is a mis-routed task, not a site fault: a Python machinery change cannot ship through the site-release batch lane (out of scope by the package gate's own rule). Fix route: a machinery fix (R0, 0184 s8) by a session, with the three files as inputs, not a re-sent batch job.",
    "actions": [],
    "session": "st-4027-270102042513"
+  },
+  {
+   "n": 5794,
+   "task": 322,
+   "ticket": 46,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: ECR Public's pull-data limit ('Data limit exceeded') refused the single registry site-test-setup used on every job (runs 51684491460, 51685975668). Already fixed by #2403 (commit 257788de8): .github/actions/site-test-setup/action.yml:92 runs tools/page-audit/test-db-start.sh, which tries apt MariaDB, mariadb.org archive (sha256-checked), ECR Public, mirror.gcr.io, Docker Hub, each twice with backoff; each failed source is a ::warning:: naming the cause, and a total failure emits ::error:: listing all causes. Re-ran python3 tools/release-tests/test-db-start-test.py here: the blocked-registry simulation passes (DB up via mariadb.org, tv user works, schema load, 3 dependent tests pass), PASS: 0 check(s) failed. Remaining gap to note: the cause is recorded in the job log annotations, not written onto the ticket thread by this script; no data cause beyond that.",
+   "actions": [],
+   "session": "st-322-270102042618"
   }
  ]
 }
