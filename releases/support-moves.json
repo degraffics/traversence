@@ -90731,6 +90731,22 @@
     }
    ],
    "session": "st-4658-270102084935"
+  },
+  {
+   "n": 6836,
+   "task": 4636,
+   "ticket": 105,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet. Duplicate list differs between runs 1-2 (00001..00008) and 3-4 (00028..00058), so it is a truncated-prefix false match, not a real duplicate. Task 520 found the cause: ADR check and duplicate check match on the shared \"I'm on the Traversence team.\" prefix and 60-char slug, and faq.md alone misses the per-file entries in app/ui/faq/. The ADR check's Go cites decisions/0184 (already ruled). Cause found.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Diagnostic matches on the shared FAQ prefix and truncated slug (task 520); not a duplicate."
+    }
+   ],
+   "session": "st-4636-270102085107"
   }
  ]
 }
