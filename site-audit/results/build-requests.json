@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T11:40:49.720Z",
+ "at": "2027-01-02T12:49:35.479Z",
  "ready_to_run": [
   {
    "id": 2182,
@@ -10538,7 +10538,7 @@
    "item": "Alarm: W2 Keeping listings current keeps flapping",
    "what": "Alarm: W2 Keeping listings current keeps flapping",
    "was": "task",
-   "why": "It keeps flapping: raised 4 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh is slow (1,152 ms for 2 records (usual 15 ms a record)). What to do: Open the slow call (beside this): its time and the records it carried; a slow query on the site is the usual cause Its alarm: https://traversence.com/admin/config/control#cb-alarm-69",
+   "why": "It keeps flapping: raised 21 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: /api/crawl/refresh: received 3, accounted for 1 (received 3, counted 1). What to do: Open the call (beside this): it shows what it received and how each was counted; the counting in its endpoint needs a fix Its alarm: https://traversence.com/admin/config/control#cb-ala",
    "source": "The system: an alarm (ep:crawl/refresh:count)",
    "owner": "system · Project Manager",
    "release": "",
@@ -21365,45 +21365,6 @@
    "late": false
   },
   {
-   "id": 2650,
-   "at_utc": "2026-12-29T20:25:04Z",
-   "gauge": "area:alarms",
-   "build": "",
-   "item": "Alarm: The Team's runner keeps flapping",
-   "what": "Alarm: The Team's runner keeps flapping",
-   "was": "task",
-   "why": "It keeps flapping: raised 3 times in the last day (3 or more is flapping: control_fix_tries), clearing by itself in between. Now: The Team's runner (job) failed (Stopped: ran past its 45 s limit, stopped by the dispatcher). What to do: Open its job (beside this): its note says why it stopped. Fix the cause; its next good run clears this Its alarm: https://traversence.com/admin/config/control#cb-al",
-   "source": "The system: an alarm (job:team_tick)",
-   "owner": "system · Project Manager",
-   "release": "",
-   "ticket": "work",
-   "stage": "planning",
-   "tier": null,
-   "build_brief": "",
-   "done_when": "Its alarm clears and is not raised again for a day; the ticket closes by itself.",
-   "session": "",
-   "returned": "",
-   "help": [],
-   "lane": "project-manager",
-   "ready": false,
-   "priority": 4,
-   "expedited_utc": "",
-   "expedited_why": "",
-   "hold": "",
-   "design_due": [
-    {
-     "role": "adr-manager",
-     "name": "ADR manager",
-     "ask": "Answer the ADR question on the ticket before Design (Planning, R3a): queue.py record 2650 answer --as \"ADR manager (<session>)\" --note \"already set: <source>\" or \"open: <what>\""
-    }
-   ],
-   "offered_utc": "",
-   "shown": "planning",
-   "shown_stage": "Planning · design",
-   "status": "Queued",
-   "late": false
-  },
-  {
    "id": 2652,
    "at_utc": "2026-12-30T09:45:46Z",
    "gauge": "area:preflight",
@@ -21644,7 +21605,7 @@
    "priority": 4,
    "expedited_utc": "",
    "expedited_why": "",
-   "hold": "Still missing: its verifier can't read these clauses of its Done when: \"Its alarm clears and is not raised again for a day\": it names no page, quoted words, test or live-read read the verifier can read; \"the ticket closes by itself\": it names no page, quoted words, test or live-read read the verifier can read. Write each as a page and the words it shows (\"/admin/<module>/<section> shows '<words>'\"",
+   "hold": "",
    "design_due": [
     {
      "role": "adr-manager",
@@ -21655,6 +21616,39 @@
    "offered_utc": "",
    "shown": "planning",
    "shown_stage": "Planning · design",
+   "status": "Queued",
+   "late": false
+  },
+  {
+   "id": 2694,
+   "at_utc": "2027-01-02T12:25:09Z",
+   "gauge": "area:alarms",
+   "build": "",
+   "item": "Guard rail: a PM run changed nothing (#2035)",
+   "what": "Guard rail: a PM run changed nothing (#2035)",
+   "was": "task",
+   "why": "The deciding PM's triage run (asked at 12:20 UTC: a change on #47: a proposal needs approval) ended and the same work waits, unchanged: #15, #16, #19, #21, #41, #85, #107, #137, #164, #169, #171, #187, #188, #191, #207, #214, #260, #265, #311, #667 and 332 more. No run is asked for that same work again until it changes (a new ticket, a verdict, a delivery): find why the run took nothing (its recor",
+   "source": "The system: a guard rail (guard:pm:spin, decisions/0183 §5)",
+   "owner": "system · Project Manager",
+   "release": "",
+   "ticket": "work",
+   "stage": "planning",
+   "tier": null,
+   "build_brief": "",
+   "done_when": "The cause is fixed, or recorded as a check (0183 §8); closing this ticket lifts the pause.",
+   "session": "",
+   "returned": "",
+   "help": [],
+   "lane": "project-manager",
+   "ready": false,
+   "priority": 4,
+   "expedited_utc": "",
+   "expedited_why": "",
+   "hold": "",
+   "design_due": [],
+   "offered_utc": "",
+   "shown": "planning",
+   "shown_stage": "Planning",
    "status": "Queued",
    "late": false
   }
@@ -22249,7 +22243,7 @@
    "substitution": "(c) a session with no help request open"
   },
   "totals": {
-   "agent": 4936,
+   "agent": 4937,
    "escalation": 0,
    "substitution": 1693,
    "person": 575,
@@ -22363,7 +22357,7 @@
    },
    {
     "day": "2027-01-02",
-    "agent": 287,
+    "agent": 288,
     "escalation": 0,
     "substitution": 0,
     "person": 5,
@@ -22501,7 +22495,7 @@
    },
    {
     "role": "the deciding PM (#2035)",
-    "agent": 423,
+    "agent": 424,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23466,7 +23460,7 @@
    {
     "day": "2027-01-02",
     "role": "the deciding PM (#2035)",
-    "agent": 25,
+    "agent": 26,
     "escalation": 0,
     "substitution": 0,
     "person": 0,
@@ -23659,6 +23653,6 @@
   "implementation": 0,
   "confirmation": 135,
   "stuck": 49,
-  "done": 54
+  "done": 55
  }
 }
