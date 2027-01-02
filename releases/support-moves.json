@@ -98047,6 +98047,23 @@
     }
    ],
    "session": "st-5015-270102114251"
+  },
+  {
+   "n": 7434,
+   "task": 5014,
+   "ticket": 756,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Plan: no code fix, no data fix. Checked the packet, tools/batch/release_job.py and decisions/0184. release_job.py only builds the job dict (SYSTEM prompt, files) and has no send or balance logic. The refusal comes from the API balance guard working as designed: balance $1.98 at or under its floor of $2.00. Tasks #5004 and #5005 reached the same cause. Fix: a money matter (0183 \u00a74.3, R36), which sits at Tier 5 and not with the builder. Files changed: none. Tests: none needed. After the new console reading above $2.00, re-run task #5001 from TRV-20261225-00083. Its own planning also needs the ADR gap checked (decisions 0190/0192/0194/0196/0198 are not in the register); that belongs to that ticket.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan: nothing to change in code or data. The build job was refused by the API balance guard (balance under the floor), not by a fault in release_job.py. It needs a Founder top-up and a new console reading above the floor; then #5001 re-runs from TRV-20261225-00083. Question sent to the CEO."
+    }
+   ],
+   "session": "st-5014-270102114231",
+   "to": "CEO",
+   "question": "Decision (nothing changes on the site yet): the API balance is $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so Batch and AI sends wait. Does the Founder top up the API balance and enter a new dated console reading above $2.00 at Thresholds & gates -> API balance? Once he does, the stop lifts and #5001 on TRV-20261225-00083 re-runs."
   }
  ]
 }
