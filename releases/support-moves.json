@@ -78549,6 +78549,22 @@
    "evidence": "Jason ruled A (2027-01-02): attorney's review of the texts' wording advised, not required. Recorded in decisions/0141 (note before \u00a79), the brief marked ruled, R4 in the plan updated (PR #3196, a9bf713b, in main). R4 now waits only on the Twilio cost entry in OutsideServices.php (R36).",
    "key": "ses-944d2edee547",
    "at": "2027-01-02T04:43:27Z"
+  },
+  {
+   "n": 5853,
+   "task": 4064,
+   "ticket": 668,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the No-go on task #4059: the release job can only release whole files under app/lib or website, but the fix needs .github/workflows/release-send.yml, release_send.py, queue.py and run_failure.py. The thread says the same packet gets the same answer, so a rerun would fail again. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4059 cannot be built by the release job: the machinery fix edits .github/workflows and tools/ files it cannot release. A rerun gets the same No-go, so this needs a machinery-fix session."
+    }
+   ],
+   "session": "st-4064-270102044012"
   }
  ]
 }
