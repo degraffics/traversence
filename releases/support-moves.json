@@ -93677,6 +93677,16 @@
    "evidence": "Read the request, thread and the two named files (tools/batch/release_job.py, decisions/0184). Cause: build job rel-st4791-270102094815 (TRV-20261225-00060, task #4791) was refused before sending: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new' balance. The retry failed for the same reason. release_job.py only builds the job dict (job()), has no send or balance logic, and its packet is well-formed, so there is no code defect. The alert is the API-credit floor guard working as designed. Resolution is a balance top-up (money line, Tier 5), after which task #4791 is re-run from its ticket. Priority 3 and tier 1 are provisional and are left for task #4796 to confirm.",
    "actions": [],
    "session": "st-4794-270102094816"
+  },
+  {
+   "n": 7081,
+   "task": 4795,
+   "ticket": 737,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Cause: the build job rel-st4791-270102094815 for TRV-20261225-00060 task #4791 was refused by the send gate because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, default 2.0; decisions/0183 \u00a74.3; tools/batch-tests/e2e_chain_test.php:879 asserts the floor). The gate worked as designed. tools/batch/release_job.py only builds the job dict and has no balance logic, so no code defect was found in it. The retry failed for the same reason, because the balance did not change between the two sends. Resolving needs the API balance raised above $2.00, which is a money matter for the CFO or Tier 5, not a code change. After that, re-run task #4791 from its ticket. Not run: no test, since nothing in code was at fault.",
+   "actions": [],
+   "session": "st-4795-270102094817"
   }
  ]
 }
