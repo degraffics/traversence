@@ -98630,6 +98630,23 @@
    "at": "2027-01-02T12:04:49Z",
    "work": 759,
    "as": "system \u00b7 failed runs (#2061)"
+  },
+  {
+   "n": 7483,
+   "task": 5040,
+   "ticket": 139,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (Plan steps 2-7). Scope: one function, drops nothing (R3), no new setting, no UI, so no FAQ/design gate; ticks R5 (a requester's reminder skipped silently). Read site/app/lib/SupportQueue.php: hasMarker (:1700) runs evidence LIKE '%\"clock\":\"reminder\"%' on any line; sole caller :1610; remind() writes the marker only at its three lines (no account, undelivered reply, sent), always kind 'action', evidence exactly '{\"clock\":\"reminder\"}'; stopped_start (:1693) is written, not read via hasMarker. CHANGE: app/lib/SupportQueue.php (mirror sync-app/lib/SupportQueue.php), function hasMarker only: query becomes SELECT COUNT(*) FROM support_thread WHERE ticket_id = ? AND kind = 'action' AND evidence = ? with param json_encode(['clock'=>$what]) (= {\"clock\":\"reminder\"}); no agent test ('who' varies); remind(), line() and :1610 untouched. TEST: new tools/support-tests/reminder-marker-test.php, run php tools/support-tests/reminder-marker-test.php \"$SITE_APP\" against the test DB (hasMarker is private: call through ReflectionMethod), cases: (1) finished-task/result/reply line whose evidence merely contains {\"clock\":\"reminder\"} (e.g. 'proof {\"clock\":\"reminder\"} more') does not count; (2) kind 'note' with exact evidence does not count; (3) each of remind()'s three lines counts; (4) another ticket's marker does not count; (5) clock 'stopped_start' is not matched as 'reminder'; (6) sweep still sends the reminder in case 1 and only once afterwards. DONE-WHEN unchanged: reminder-marker-test passes: only the reminder's own record counts as the reminder sent. INTEGRATION: single release via send.py (zip check: file differs, nothing dropped; fetch newest live copy of SupportQueue.php first), staging then live, byte-checked; claim SupportQueue.php with checkout.py before writing; no migration, no data change. Existing tests to rerun: tools/support-tests/* touching the reminder. Risk: an old reminder line written with other evidence shape would be missed and re-sent once; remind() has only ever written the exact text, so none expected.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: make hasMarker match only the clock's own exact record, and add reminder-marker-test (per the plan on task 5040)",
+     "action": "build",
+     "agent": "Senior Developer"
+    }
+   ],
+   "session": "st-5040-270102120014"
   }
  ]
 }
