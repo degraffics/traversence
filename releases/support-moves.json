@@ -88790,6 +88790,29 @@
    "evidence": "Plan: nothing needed in code, data or settings. Read the request, tasks 4557/4558 and tools/batch/release_job.py: release_job.py only builds the job dict (id, ticket, model, files, system prompt) and has no balance logic. The send was refused by the API-balance guard (balance $1.98, at or under the api_floor_usd floor of $2.00, 0183 \u00a74.3), and the code re-send hit the same guard. No file or function changes, so no new test is needed. The floor is a deliberate money guard (R36); lowering it would work around it, so the setting stays at $2.00. Fix: the API balance rises above $2.00 (a money matter for the CFO under 0183 \u00a74, not a change here); once it does, task #4554 on TRV-20261225-00039 is re-run from its ticket and the build job is sent again. Nothing was changed.",
    "actions": [],
    "session": "st-4568-270102081245"
+  },
+  {
+   "n": 6677,
+   "task": 4574,
+   "ticket": 721,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and release_job.py. Category Alert is right: the site's own code raised it (channel System, stable id build-job-st4569). Area config/releases is right: the failing job is a release build job from ReleaseJob and the Batch lane. Priority 3 (Due) is right: one support build job is blocked and no live harm is reported. Tier 1 is right: the send was refused by a threshold check, not by a code fault. The error says the API balance is $1.98, at or under the $2.00 floor (api_floor_usd, 0183 \u00a74.3). release_job.py only builds the job packet, so the fix is a balance top-up or waiting for the floor to clear, then re-running task #4569 from TRV-20261225-00040. Any top-up of money is a money-line decision for its tier; this step makes none.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above its $2.00 floor (api_floor_usd), task #4569 on TRV-20261225-00040 is re-run and its build job is sent, or a ruling records why not.",
+     "cite": "Error text in the ticket request; decisions/0183 \u00a74.3 (api_floor_usd)"
+    },
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "Confirmed at Diagnose step 4: a threshold refusal, no code fault and no money spent here"
+    }
+   ],
+   "session": "st-4574-270102081249"
   }
  ]
 }
