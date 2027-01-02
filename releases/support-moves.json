@@ -82422,6 +82422,16 @@
    "verdict": "nogo",
    "sha": "dcc179f3d04ddd89cb58e1672128d347097e8764f5b6d5e5f3e24425b94a7982",
    "at": "2027-01-02T05:56:58Z"
+  },
+  {
+   "n": 6157,
+   "task": 4264,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV): no decision forbids or governs this fix. decisions/0062 (identities) and the FAQ matches from task #382 don't apply; only decisions/0183 mentions the chain test, and it sets no determinism rule. The fix is already merged (PR #2910, merge 5c49d5f7d; handoffs/2423-handoff.md): e2e_chain_test.php no longer asks GitHub through DocsRepo (fixed copy, closed port, no machine git settings), and donewhen.py chain_compare() runs zip and live every time. Plan: no new files or drops. Files: tools/e2e_chain_test.php (done), tools/page-audit/donewhen.py chain_compare() (done), tools/batch-tests/chain_repeat_test.py (the Done-when's one-zip-three-times test). Re-run here: python3 tools/batch-tests/chain_repeat_test.py $SITE_APP gave PASS 'run 2 gives run 1's answer, check by check', PASS 'run 3 gives run 1's answer, check by check', PASS 'each run reaches its last line', PASS 'the zip's own break is named', PASS 'nothing outside was asked, but for the probe'. No --drops needed, so no Jason OK. Next: Verifying by Release & QA.",
+   "actions": [],
+   "session": "st-4264-270102055217"
   }
  ]
 }
