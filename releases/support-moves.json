@@ -95515,6 +95515,22 @@
    "run": "53285587047",
    "evidence": "Actions run 53285587047 started (call st-4906-270102103643)",
    "session": "st-4906-270102103643"
+  },
+  {
+   "n": 7231,
+   "task": 4894,
+   "ticket": 744,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and results. Task #4893 was refused twice because its packet has no Done-when; the ticket's Done-when is empty and task #4895 (Scope and Done-when) only runs after this step, so a re-run would fail again. The underlying block is the API balance (1.98 USD, at or under the 2.00 floor, decisions/0183 s4.3): funding is the CFO lane, and a top-up is not something this ticket can do. Choice: escalate.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task #4893 cannot start: the ticket has no Done-when, so a re-run fails again. The real block is the API balance at or under the 2.00 USD floor (decisions/0183 s4.3), a funding matter for the CFO lane."
+    }
+   ],
+   "session": "st-4894-270102103244"
   }
  ]
 }
