@@ -78346,6 +78346,22 @@
     }
    ],
    "session": "st-4056-270102043713"
+  },
+  {
+   "n": 5836,
+   "task": 4054,
+   "ticket": 48,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check: no prior ruling or ADR conflicts; #2405 is already built in main by #2423. donewhen.chain_compare (tools/page-audit/donewhen.py) is called from send.py pipeline_check (send.py:392). It refuses a zip whose chain test does not finish (mine['whole'] false) and passes a whole run that has only live's failures. I ran python3 tools/workflow-tests/chain_compare_test.py: Ran 14 tests, OK. That includes test_the_zip_stops_it (an early stop naming only live's failures is refused) and test_both_whole (a full run with only live's failures passes). Plan: no code change; no new files or functions. Tests that prove it: tools/workflow-tests/chain_compare_test.py. Next step is Verifying, which re-runs that test.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (CIO, Tier IV): nothing in the decisions conflicts. #2405 is met by #2423 (donewhen.chain_compare), so no build is needed; Verifying runs tools/workflow-tests/chain_compare_test.py.",
+     "cite": "tools/page-audit/donewhen.py chain_compare; tools/page-audit/send.py:392; tools/workflow-tests/chain_compare_test.py (14 tests OK)"
+    }
+   ],
+   "session": "st-4054-270102043653"
   }
  ]
 }
