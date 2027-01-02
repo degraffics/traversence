@@ -100196,6 +100196,16 @@
    "run": "53298414529",
    "evidence": "Actions run 53298414529 started (call st-5109-270102123732)",
    "session": "st-5109-270102123732"
+  },
+  {
+   "n": 7612,
+   "task": 652,
+   "ticket": 147,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause (read site/website/js/admin-search.js, identical to traverse-3way-sync/sync-storage/js/admin-search.js; no data/DB involved, it is client code). Line 96: bar.addEventListener('focusin', ...) opens the modal search panel (open(v)) whenever the header search input gets focus, after blanking and blurring it. So Tab from the previous control lands on the search input, which at once blurs it and opens a role=dialog aria-modal panel appended at the end of <body> with no focus trap and no return of focus on close(). Focus moves into the panel (input, Admin/Site, x, results) and then leaves the document; it never returns to the page content after the search. Esc/close() also leaves focus on body, so the next Tab restarts from the top and reaches the search again: a keyboard loop. Fix: open on click, Enter/Space or Ctrl+K (not on focusin); keep the input focusable so Tab passes on; trap Tab inside the panel while open; on close restore focus to the search input. The test tools/*/admin-search-focus-test does not exist in the repo (find/git grep found none), so it must be written as part of the fix (Tab from search at 1280 reaches first page-content focusable).",
+   "actions": [],
+   "session": "st-652-270102123137"
   }
  ]
 }
