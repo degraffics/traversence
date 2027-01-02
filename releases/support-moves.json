@@ -78421,6 +78421,16 @@
    "evidence": "Plan: NO code change (R3, build on what's there). The ask is already built: the mirror's app/admin/support-ticket-console.php:508 renders <span class=tu>#<id> \u00b7 started <time></span> on every task row (open, Done and Withdrawn folds). I ran tools/support-step5-tests/ticket_layout.php $SITE_APP: 18 checks, 0 failed; and node tools/support-step5-tests/ticket.mjs $SITE_APP: 47 checks, 0 failed, including 'Nw: each row gives its number and start under its words' at 1280 and at 390 (plus row height <=96px and no sideways scroll at 390). That test is the Done-when's test. Only gap: the live read has no expect for it. live-read.yml takes expect as a dispatch input (no committed list), so no file changes: dispatch 'support' read with expect '#\\d+ \u00b7 started' to prove it live (CHECK PASS/FAIL only). Files: none to change. Tests: ticket.mjs, ticket_layout.php (both pass). Claims: none needed. Recommend verifying then closing as already done.",
    "actions": [],
    "session": "st-4060-270102043839"
+  },
+  {
+   "n": 5841,
+   "task": 4067,
+   "ticket": 670,
+   "event": "started",
+   "call": "st-4067-270102044226",
+   "run": "53249654584",
+   "evidence": "Actions run 53249654584 started (call st-4067-270102044226)",
+   "session": "st-4067-270102044226"
   }
  ]
 }
