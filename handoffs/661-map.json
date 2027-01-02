@@ -1,0 +1,308 @@
+{
+  "ticket": 661,
+  "path": [
+    {
+      "kind": "route",
+      "name": "website/listing/news.php"
+    },
+    {
+      "kind": "endpoint",
+      "name": "website/listing/api/news.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/Subscribers.php:signup"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/GuestInquiries.php:checkForm"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/LegalTexts.php:clause"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/SesMail.php:send"
+    },
+    {
+      "kind": "route",
+      "name": "website/business/router.php"
+    },
+    {
+      "kind": "render",
+      "name": "app/business/subscribers.php:tv_biz_subscribers"
+    },
+    {
+      "kind": "endpoint",
+      "name": "website/business/api.php"
+    },
+    {
+      "kind": "library",
+      "name": "app/lib/QrIssue.php:create"
+    },
+    {
+      "kind": "table",
+      "name": "biz_subscribers"
+    },
+    {
+      "kind": "table",
+      "name": "biz_sub_topics"
+    },
+    {
+      "kind": "table",
+      "name": "biz_sub_consent"
+    }
+  ],
+  "data": [
+    {
+      "kind": "table",
+      "name": "biz_subscribers",
+      "access": "write",
+      "where": "zip"
+    },
+    {
+      "kind": "table",
+      "name": "biz_sub_topics",
+      "access": "write",
+      "where": "zip"
+    },
+    {
+      "kind": "table",
+      "name": "biz_sub_consent",
+      "access": "write",
+      "where": "zip"
+    },
+    {
+      "kind": "table",
+      "name": "guest_devices",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "listing_access",
+      "access": "read",
+      "where": "live-db"
+    },
+    {
+      "kind": "table",
+      "name": "qr_issued",
+      "access": "write",
+      "where": "live-db"
+    }
+  ],
+  "reuse": [
+    "app/lib/GuestInquiries.php:checkForm",
+    "app/lib/GuestInquiries.php:challenge",
+    "app/lib/GuestInquiries.php:deviceHash",
+    "app/lib/GuestInquiries.php:managed",
+    "app/lib/LegalTexts.php:clause",
+    "app/lib/LegalTexts.php:fill",
+    "app/lib/LegalTexts.php:md",
+    "app/lib/SesMail.php:send",
+    "app/lib/Mailer.php:send",
+    "app/lib/QrIssue.php:create",
+    "app/lib/QrIssue.php:owner",
+    "app/lib/QrIssue.php:freeLeft",
+    "app/lib/QrIssue.php:issueShort",
+    "app/business/portal.php:tv_biz_can"
+  ],
+  "new": [
+    {
+      "ref": "app/lib/Subscribers.php:signup",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "subscriber",
+          "biz_subscribers",
+          "signup page",
+          "news signup",
+          "double opt-in",
+          "confirm_hash"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "decisions/0141-market-360-architecture.md:44",
+          "research/2027-01-02-listing-crm-prospects.md:202",
+          "app/lib/Marketing.php:59",
+          "app/lib/GuestInquiries.php:134"
+        ]
+      }
+    },
+    {
+      "ref": "app/business/subscribers.php:tv_biz_subscribers",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "Subscribers",
+          "call list",
+          "mailing labels",
+          "tv_biz_linkers"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/business/trust.php:156",
+          "business-portal-architecture.md:42"
+        ]
+      }
+    },
+    {
+      "ref": "website/listing/news.php",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "news.php",
+          "signup",
+          "listing/api"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "website/gallery/drop.php:1"
+        ]
+      }
+    },
+    {
+      "ref": "website/listing/api/news.php",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "guest-inquiry.php",
+          "listing/api"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "website/api/guest-inquiry.php:1"
+        ]
+      }
+    },
+    {
+      "ref": "app/lib/GuestInquiries.php:networkHash",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "ipHash",
+          "networkHash"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/GuestInquiries.php:58"
+        ]
+      }
+    },
+    {
+      "ref": "app/lib/GuestInquiries.php:deviceBlocked",
+      "kind": "other",
+      "search": {
+        "terms": [
+          "blockedDevice",
+          "deviceBlocked"
+        ],
+        "over": [
+          "decisions/",
+          "tools/",
+          ".github/",
+          "live mirror"
+        ],
+        "found": [
+          "app/lib/GuestInquiries.php:87"
+        ]
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "page": "/listing/news.php?id=<the test owner's listing>",
+      "account": "none",
+      "width": 390,
+      "element": "the signup page, signed out",
+      "expected": "Hear from <the listing>: four unticked ways with their words, topics unticked (or Not open yet until it has a topic); no sideways scroll",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/business/<the test owner's listing>/subscribers",
+      "account": "owner",
+      "width": 1280,
+      "element": "Market 360° → Marketing → Subscribers",
+      "expected": "Your signup page, Topics, List, Call list, Mailing labels",
+      "stage": "Verify",
+      "tool": "live-read:verify"
+    },
+    {
+      "page": "/listing/news.php?id=<test listing>",
+      "account": "none",
+      "width": 390,
+      "element": "the signup form",
+      "expected": "four unticked ways, each with its words; topics unticked; no sideways scroll; Sign up shows Check your email",
+      "stage": "Build",
+      "tool": "tools/listing-crm-tests/r1-render.mjs"
+    },
+    {
+      "page": "/listing/news.php?confirm=<key>",
+      "account": "none",
+      "width": 1280,
+      "element": "Confirm my email",
+      "expected": "email confirmed, calls with it on",
+      "stage": "Build",
+      "tool": "tools/listing-crm-tests/r1-render.mjs"
+    },
+    {
+      "page": "/business/<id>/subscribers",
+      "account": "owner",
+      "width": 390,
+      "element": "list, call list, mailing labels",
+      "expected": "each as ticked; Stop calling takes them off the call list",
+      "stage": "Build",
+      "tool": "tools/listing-crm-tests/r1-render.mjs"
+    },
+    {
+      "page": "/listing/news.php?s=<key>",
+      "account": "none",
+      "width": 1280,
+      "element": "Save with a way unticked",
+      "expected": "the way stopped at once; every consent event recorded",
+      "stage": "Build",
+      "tool": "tools/listing-crm-tests/r1-flow.php"
+    },
+    {
+      "page": "/listing/news.php?id=<test listing>",
+      "account": "none",
+      "width": 1280,
+      "element": "the page answers",
+      "expected": "pages answer",
+      "stage": "Verify",
+      "tool": "smoke"
+    }
+  ],
+  "public_page": {
+    "pages_entry": "/listing/news.php?id=",
+    "menu": "none",
+    "quote": "Pages outside a section"
+  }
+}

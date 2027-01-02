@@ -1,0 +1,1 @@
+<?php final class SesMail { public static function send(PDO $p, array $m): array { $GLOBALS["mails"][] = $m; if ($f = getenv("R1_MAILS")) file_put_contents($f, $m["text"] . "\n----\n", FILE_APPEND); return ["status" => "sent", "id" => 1]; } }

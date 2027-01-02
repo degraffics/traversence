@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: Listing CRM R1, subscribers, topics and the signup page (#661)</title>
+<style>
+:root{--page:#F4EEDF;--card:#FFFBF2;--edge:#EADFC4;--edge2:#CBB98D;--ink:#3E2B1F;--mut:#8A7355;--go:#15803D;--amber:#8f5600;--amberbg:#F3E4C2;--bad:#991B1B}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+.bar{background:#3E2B1F;color:#FFFBF2;padding:.6rem 1rem;font:700 1rem Merriweather,Georgia,serif}
+.states{display:flex;gap:.3rem;flex-wrap:wrap;padding:.5rem 1rem;background:#EDE6D5;font-size:.78rem}.states b{margin-right:.3rem}
+.wrap{max-width:760px;margin:0 auto;padding:.8rem 0}.wide{max-width:1080px}
+h1{font:700 1.35rem Merriweather,Georgia,serif;margin:.2rem 1rem .5rem}h2{font:700 1.02rem Merriweather,Georgia,serif;margin:0 0 .3rem}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:.75rem;padding:.85rem 1rem;margin:0 1rem .6rem}
+.note{color:var(--mut);font-size:.88rem;margin:.25rem 0}
+.way{border-top:1px solid var(--edge);padding:.6rem 0}.way:first-of-type{border-top:0}
+.chk{display:flex;gap:.55rem;align-items:flex-start;font-weight:600}.chk input{width:1.15rem;height:1.15rem;margin-top:.15rem;flex:0 0 auto}
+.disc{font-size:.82rem;color:var(--mut);margin:.2rem 0 0 1.7rem}
+.in{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid var(--edge2);border-radius:.6rem;background:#fff;margin-top:.35rem}
+.field{margin:0 0 0 1.7rem}label.l{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-top:.6rem}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.35rem .8rem;margin-top:.4rem}.topics .chk{font-weight:500}
+.b{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--edge2);background:var(--card);color:var(--ink);border-radius:.55rem;padding:.45rem .9rem;cursor:pointer;text-decoration:none;display:inline-block}
+.b.go{background:var(--go);border-color:var(--go);color:#fff}.b.no{color:var(--bad);border-color:#FCA5A5}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.pill{font-size:.74rem;border-radius:1rem;padding:.05rem .55rem;white-space:nowrap;border:1px solid transparent}.ok{background:#DCEBE1;color:#2F6B4A}.wait{background:var(--amberbg);color:var(--amber)}.off{background:#F3E3E3;color:var(--bad)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:0 1rem .6rem}.metric{background:var(--card);border:1px solid var(--edge);border-radius:.75rem;padding:.6rem .8rem}.metric b{display:block;font-size:1.3rem}.metric span{font-size:.78rem;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--edge);border-radius:.75rem;margin:0 1rem .6rem}details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;font:700 1rem Merriweather,Georgia,serif}details>summary::-webkit-details-marker{display:none}
+summary .c{margin-left:auto;font:400 .8rem Inter,sans-serif;color:var(--mut)}details .body{padding:0 1rem .8rem}
+.tpc{display:flex;align-items:center;gap:.5rem;border-top:1px solid var(--edge);padding:.45rem 0}.tpc span{flex:1}.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--edge2);background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.4rem .3rem;border-top:1px solid var(--edge);text-align:left}th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.sub{border-top:1px solid var(--edge);padding:.55rem 0}.sub small{display:block;color:var(--mut);font-size:.82rem}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.label{border:1px dashed var(--edge2);border-radius:.4rem;padding:.5rem;font-size:.85rem}
+.link{font-family:ui-monospace,monospace;font-size:.85rem;background:#fff;border:1px solid var(--edge);border-radius:.4rem;padding:.35rem .5rem;overflow-wrap:anywhere}
+.status{border-left:4px solid var(--go);padding-left:.6rem}.status.w{border-color:#D97706}
+@media (max-width:767px){.card,details{margin:0 3px .5rem;border-radius:.5rem}.metrics{margin:0 3px .5rem;grid-template-columns:1fr 1fr}h1{margin-left:.6rem}.labels{grid-template-columns:1fr}.field,.disc{margin-left:0}}
+section[hidden]{display:none}
+</style></head><body>
+<div class="bar">Traversence</div>
+<div class="states"><b>States:</b> signup · sent · closed · settings · portal (list, topics, call list, labels)</div>
+
+<!-- STATE: signup — /listing/news.php?id=<listing> opened from its GO Code -->
+<section data-state="signup"><div class="wrap">
+<h1>Hear from Hometown Theater</h1>
+<div class="card"><p class="note" style="margin-top:0">Tick the ways you'd like to hear from Hometown Theater and the topics you want. Nothing is ticked for you, and you can change or stop it any time from the link in every message.</p>
+<label class="l" for="n">Your name</label><input class="in" id="n" value="Dana Reyes">
+<label class="l">Ways to hear from us</label>
+<div class="way"><label class="chk"><input type="checkbox" checked> Email</label><div class="field"><input class="in" type="email" value="dana@example.com" aria-label="Email address"></div>
+<p class="disc">Hometown Theater will email you about the topics you tick, sent for it by Traversence. We email you a link to confirm first; nothing else is sent until you click it. Every email has a one-click unsubscribe.</p></div>
+<div class="way"><label class="chk"><input type="checkbox"> Texts</label>
+<p class="disc">By ticking this and giving your mobile number, you agree to get recurring marketing texts from Hometown Theater about the topics you tick, sent for it by Traversence. Agreeing isn't a condition of buying anything. We text you once to confirm, and nothing else is sent until you reply YES. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to end, HELP for help. No texts before 8 a.m. or after 9 p.m. your time.</p></div>
+<div class="way"><label class="chk"><input type="checkbox" checked> Phone calls</label><div class="field"><input class="in" type="tel" value="(602) 555-0142" aria-label="Phone number"></div>
+<p class="disc">Hometown Theater's own staff may call you about the topics you tick. Live calls only: no autodialed or prerecorded calls. Ask them to stop any time, or use your settings link.</p></div>
+<div class="way"><label class="chk"><input type="checkbox"> Mail</label>
+<p class="disc">Hometown Theater may mail you about the topics you tick at the address you give. It's kept only for this.</p></div>
+<label class="l">Topics</label>
+<div class="topics"><label class="chk"><input type="checkbox" checked> Movie Schedule</label><label class="chk"><input type="checkbox" checked> Special Events</label><label class="chk"><input type="checkbox"> Donation Info &amp; Mission Programs</label><label class="chk"><input type="checkbox"> Special Offers</label></div>
+<label class="l" for="q">Quick check: what is 3 + 4?</label><input class="in" id="q" style="max-width:8rem" value="7">
+<p class="note">What you give goes to Hometown Theater for the ways and topics you tick, and is kept by Traversence to deliver them and to record your agreement. We never sell it. <a href="/privacy.php#share">Privacy Policy</a></p>
+<div class="row"><button class="b go">Sign up</button></div></div>
+</div></section>
+
+<!-- STATE: sent — after Sign up -->
+<section data-state="sent"><div class="wrap">
+<h1>Hear from Hometown Theater</h1>
+<div class="card"><p class="status w"><b>Check your email.</b> We sent a link to dana@example.com. Nothing is sent until you click it. Calls start once you confirm, too.</p>
+<div class="row"><button class="b">Send the link again</button><a class="b" href="#">Use a different email</a></div>
+<p class="note">No email in a few minutes? Look in spam, send it again, or <a href="/contact.php">ask our team</a>.</p></div>
+<div class="card"><h2>Also Link Hometown Theater on Traversence?</h2><p class="note">Linking is separate: it lets Hometown Theater message you in your Traversence inbox, and you can unlink any time. It's optional.</p><div class="row"><a class="b" href="#">Link it</a><a class="b" href="#">No thanks</a></div></div>
+</div></section>
+
+<!-- STATE: closed — no active topic yet, or listing not managed -->
+<section data-state="closed"><div class="wrap">
+<h1>Hear from Hometown Theater</h1>
+<div class="card"><p class="status w">Hometown Theater's signup isn't open yet. You can still see its listing, or ask it a question there.</p><div class="row"><a class="b" href="#">See Hometown Theater</a></div></div>
+</div></section>
+
+<!-- STATE: settings — /listing/news.php?s=<private key>, from every message -->
+<section data-state="settings"><div class="wrap">
+<h1>Your settings with Hometown Theater</h1>
+<div class="card"><p class="status">Email confirmed. You're signed up as Dana Reyes.</p>
+<label class="l">Ways</label>
+<div class="way"><label class="chk"><input type="checkbox" checked> Email · dana@example.com <span class="pill ok">Confirmed</span></label></div>
+<div class="way"><label class="chk"><input type="checkbox"> Texts <span class="pill off">Stopped Jan 2, 2027, 4:12 PM MST</span></label><p class="disc">Tick it again to start: you'll get one text to reply YES to first.</p></div>
+<div class="way"><label class="chk"><input type="checkbox" checked> Phone calls · (602) 555-0142 <span class="pill ok">On</span></label></div>
+<div class="way"><label class="chk"><input type="checkbox"> Mail</label></div>
+<label class="l">Topics</label>
+<div class="topics"><label class="chk"><input type="checkbox" checked> Movie Schedule</label><label class="chk"><input type="checkbox" checked> Special Events</label><label class="chk"><input type="checkbox"> Donation Info &amp; Mission Programs</label><label class="chk"><input type="checkbox"> Special Offers</label></div>
+<div class="row"><button class="b go">Save</button></div></div>
+<div class="card"><h2>Take a break or stop</h2><p class="note">Pause holds every way until you come back here. Stop everything ends every way at once; the business is told you stopped.</p><div class="row"><button class="b">Pause everything</button><button class="b no">Stop everything</button></div></div>
+</div></section>
+
+<!-- STATE: portal — /business/<id>/subscribers (Market 360° → Marketing → Subscribers) -->
+<section data-state="portal"><div class="wrap wide">
+<h1>Subscribers</h1>
+<div class="card"><p class="note" style="margin:0">People who signed up on Hometown Theater's signup page to hear from you, by the ways and topics they ticked. Email waits for their confirmation; texts wait for their YES, which is sent once texts are on (Strategic and up). Only you and your team see this list.</p></div>
+<div class="metrics"><div class="metric"><b>128</b><span>Subscribers</span></div><div class="metric"><b>96</b><span>Email confirmed</span></div><div class="metric"><b>31</b><span>Waiting</span></div><div class="metric"><b>6</b><span>Stopped a way</span></div></div>
+<details open><summary>Your signup page <span class="c">open</span></summary><div class="body">
+<p class="link">https://traversence.com/listing/news.php?id=4821</p>
+<div class="row"><button class="b">Copy link</button><a class="b" href="#">Open the page</a><button class="b go">Make a GO Code for this page</button></div>
+<p class="note">A GO Code uses one of your 5 free codes (3 left); it gets a trvgo.us short link too, and lives in Manage GO Codes.</p></div></details>
+<details open><summary>Topics <span class="c">4 open</span></summary><div class="body">
+<div class="tpc"><span>Movie Schedule</span><small class="note">88</small><button class="ic" title="Rename">✎</button><button class="ic" title="Retire">⋯</button></div>
+<div class="tpc"><span>Special Events</span><small class="note">71</small><button class="ic" title="Rename">✎</button><button class="ic" title="Retire">⋯</button></div>
+<div class="tpc"><span>Donation Info &amp; Mission Programs</span><small class="note">23</small><button class="ic" title="Rename">✎</button><button class="ic" title="Retire">⋯</button></div>
+<div class="tpc"><span>Special Offers</span><small class="note">64</small><button class="ic" title="Rename">✎</button><button class="ic" title="Retire">⋯</button></div>
+<div class="tpc" style="color:var(--mut)"><span>Summer Camp (retired Dec 1, 2026)</span><button class="b">Bring back</button></div>
+<div class="row"><input class="in" style="flex:1;min-width:10rem;margin:0" placeholder="A new topic"><button class="b">Add topic</button></div>
+<p class="note">A retired topic leaves the signup page and is never reused for something else; people who ticked it keep it in their record.</p></div></details>
+<details open><summary>By topic and way <span class="c">counts</span></summary><div class="body"><table><tr><th>Topic</th><th>Email</th><th>Texts</th><th>Calls</th><th>Mail</th></tr>
+<tr><td>Movie Schedule</td><td>70</td><td>22 waiting</td><td>9</td><td>12</td></tr><tr><td>Special Events</td><td>58</td><td>18 waiting</td><td>7</td><td>10</td></tr><tr><td>Donation Info &amp; Mission Programs</td><td>19</td><td>4 waiting</td><td>3</td><td>8</td></tr><tr><td>Special Offers</td><td>51</td><td>15 waiting</td><td>5</td><td>6</td></tr></table></div></details>
+<details open><summary>List <span class="c">128</span></summary><div class="body">
+<div class="sub"><b>Dana Reyes</b> <span class="pill ok">Email confirmed</span> <span class="pill ok">Calls</span><small>Movie Schedule, Special Events · signed up Jan 2, 2027, 3:58 PM MST</small></div>
+<div class="sub"><b>Sam Okafor</b> <span class="pill wait">Email waiting</span> <span class="pill wait">Texts waiting for YES</span><small>Special Offers · signed up Jan 2, 2027, 1:20 PM CST</small></div>
+<div class="sub"><b>Lee Park</b> <span class="pill ok">Mail</span> <span class="pill off">Email stopped</span><small>Donation Info &amp; Mission Programs · signed up Dec 30, 2026, 9:02 AM MST</small></div>
+<div class="row"><input class="in" style="flex:1;min-width:10rem;margin:0" placeholder="Find a name"><button class="b">Find</button></div></div></details>
+<details open><summary>Call list <span class="c">9, phone only</span></summary><div class="body">
+<div class="tpc"><span><b>Dana Reyes</b> · <a href="#">(602) 555-0142</a><br><small class="note">Movie Schedule, Special Events · live calls only</small></span><button class="b no">Stop calling</button></div></div></details>
+<details open><summary>Mailing labels <span class="c">12, mail only</span></summary><div class="body"><div class="labels">
+<div class="label">Lee Park<br>418 W Birch St<br>Flagstaff, AZ 86001</div><div class="label">Ana Ruiz<br>PO Box 77<br>Williams, AZ 86046</div><div class="label">Tom Hale<br>9 Elm Ct<br>Sedona, AZ 86336</div></div>
+<div class="row"><button class="b">Print labels</button></div></div></details>
+</div></section>
+<script>
+var st=new URLSearchParams(location.search).get('state');if(st)document.querySelectorAll('section[data-state]').forEach(function(s){s.hidden=s.getAttribute('data-state')!==st});
+</script>
+</body></html>
