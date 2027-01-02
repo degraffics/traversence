@@ -71675,6 +71675,16 @@
    "evidence": "Ran both tests the request names against $SITE_APP. tools/pm-run-tests/verify-repeat-gate-2160-test.py: all 6 ok (the gate's unread-twice and repeat-question stops, TaskCall records the same gap). tools/deciding-pm-tests/r6h_2067_db.php: 12 of 13 ok, 1 FAIL: 'live: and counts as no failure, incident or help request' (line 58). Cause of that FAIL: TaskCall::outcome() did park the skipped verify (the 'parked' check passes and TaskCall::start refuses a verify while liveGap is open, line 1301, so the restart is already stopped in TaskCall.php). The incident that trips the count is not from the parked path: it is a stage-sanity incident '0182: ticket #1 \u00b7 At Confirmation with no release named and no Landed on main record: it belongs at Building', raised because the test fixture sets stage=confirmation on a ticket with no release. So the 2160 code fix is in TaskCall.php (already present: liveGap, skippedByGate, onAsked); the remaining red is the fixture in r6h_2067_db.php line ~55 ($mk('a verify the gate skipped', ['stage'=>'confirmation'])) or its $fails counter counting any incident. The release job's CANNOT came from TaskCall.php not being supplied; it is now named. Next: request the job again with app/lib/TaskCall.php and tools/deciding-pm-tests/r6h_2067_db.php given, and the fix: give that fixture a release/Landed record (or make $fails count only incidents that name the call), so the test passes.",
    "actions": [],
    "session": "st-3799-270102020014"
+  },
+  {
+   "n": 5297,
+   "task": 3810,
+   "ticket": 654,
+   "event": "started",
+   "call": "st-3810-270102020408",
+   "run": "53233339495",
+   "evidence": "Actions run 53233339495 started (call st-3810-270102020408)",
+   "session": "st-3810-270102020408"
   }
  ]
 }
