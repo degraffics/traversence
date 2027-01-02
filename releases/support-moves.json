@@ -77251,6 +77251,16 @@
    "evidence": "Decision Brief for the CEO (Tier V, asked for by Jason 2027-01-02): handoffs/founder-briefs/listing-crm-texts-attorney.md (PR #3195, 2a6431a6, in main). ADR check: partly set (0142, 0164: attorney advised, not required), open for texts (0141 \u00a78). Options A/B/C, recommendation C (build, keep texts off, pay the review from the first text revenue). R1-R3 not held.",
    "key": "ses-944d2edee547",
    "at": "2027-01-02T04:17:55Z"
+  },
+  {
+   "n": 5747,
+   "task": 4002,
+   "ticket": 44,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (Tier IV, CIO). Searched decisions/0183 (note 2026-12-12 \u00a71: priority is its own field; Critical/Urgent/Due/Routine; queue.py priority live, #609), 0184 (\u00a71 badge; 2026-12-23 note: clock raises priority, never tier; one applier for typed actions), 0179 (urgent path), 0181. No ruling sets a new ticket's level to Routine, drops the move's level, or forbids copying it; the fix carries out 0183's four-level definition and Jason's 2026-12-24 direction quoted in the request (machinery urgency must hold). No conflict, no Jason OK needed. PLAN (from task 314's located cause): (1) app: in the session-way branch of GaugeTasks (~1631, after TicketIntake::fromSession) or in TicketIntake after GaugeTasks::add (~536-538), pass the move's level/priority, due_on and asked_by through GaugeTasks::edit -> QueueTruth::set, as the plain branch does (~1645-1647); QueueTruth::onNew (271-278) stays as is (it already returns early when a level is set). Only for a ticket just created by that move; existing tickets untouched, so levels set by hand stay. (2) Tests: a php test per level (critical, urgent, due, routine) that opens a ticket through queue.py new style move with and without --type and asserts the priority in the ticket and in build-requests.json, and that urgent sorts ahead of routine; plus one that an existing ticket with a hand-set level is unchanged. Not run: plan only; no code changed.",
+   "actions": [],
+   "session": "st-4002-270102041451"
   }
  ]
 }
