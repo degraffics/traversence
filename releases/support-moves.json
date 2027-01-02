@@ -87957,6 +87957,23 @@
     }
    ],
    "session": "st-4485-270102075511"
+  },
+  {
+   "n": 6607,
+   "task": 4526,
+   "ticket": 713,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code, data or settings. Read the packet, tools/batch/release_job.py and decisions/0184. Job rel-st4504-270102074912 was refused at the send door because the API balance was $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). release_job.py only builds the job dict (SYSTEM, job()), and the refusal comes from the AiClient/BatchRun floor guard, so no file or function changes and no test is needed. Tasks 4507 and 4508 reached the same cause. The floor is not lowered (R36). Only step left: the balance must rise above $2.00, a money matter for the CFO under the Tier 5 money line, then task #4504 is re-run from TRV-20261225-00036. No test run because the cause is a balance, not code.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Raise the API balance above the $2.00 floor (top-up or new console balance reading), then re-run task #4504 from TRV-20261225-00036",
+     "action": "decision",
+     "agent": "CFO"
+    }
+   ],
+   "session": "st-4526-270102075512"
   }
  ]
 }
