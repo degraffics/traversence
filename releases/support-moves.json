@@ -72490,6 +72490,23 @@
    "evidence": "sendBuildJob (app/lib/SupportRun.php) now sends a build task naming no app/, website/ or trvgo/ file (task, next step, plans) to sendSession (pm-task path), not the Batch release job. Added case 7 to build_job_retry.php: FAILS on old code, passes on new. build_job_retry 31/31 (one earlier run had 2 flaky fails from card-number masking of timestamp digits in call ids; rerun 0 failed), build_job_cannot 13/13, releases-tests/test_release_job_cannot.php all ok. Fixtures in build_job_retry/cannot/finish now name app/lib/Sample.php. Sent release releases/inbox/tools-only-build-3823.zip via send.py (ticket 577), committed to main.",
    "actions": [],
    "session": "st-3823-270102021031"
+  },
+  {
+   "n": 5361,
+   "task": 217,
+   "ticket": 23,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Category Issue and area config/control confirmed: the session named both from app/admin/manifests.php, and task 216 located the cause in app/admin/design-review.php:19 (tone map sends 'held' to 'info') and :28 (status lines without data-tv-keep, so tv-ask.js adds the \u00d7 and label). Both are in the config/control Design review. Tier 1 kept: a visual fix to one admin page, no money, data or high-risk area, and the Project Manager's ruling already decided it at Tier I. Priority 3 kept (the packet shows 3; the import's provisional 4 is superseded): a live R23 defect that is cosmetic and blocks no path. The R27 UTC note is folded in per the ruling.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": 1,
+     "cite": "CLAUDE.md R20 (Tier 1 publishes after BEFORE check); ruling of 2027-01-02 02:08 (Tier I)"
+    }
+   ],
+   "session": "st-217-270102021330"
   }
  ]
 }
