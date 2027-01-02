@@ -74672,6 +74672,16 @@
    "run": "53239680541",
    "evidence": "Actions run 53239680541 started (call st-3894-270102030510)",
    "session": "st-3894-270102030510"
+  },
+  {
+   "n": 5538,
+   "task": 3877,
+   "ticket": 656,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found. Task #3853's first build job (rel-st3853-270102023009, batch msgbatch_01TsoVfpYaKazZPpoNLf4rNp) produced a real release: app/admin/design-review.php, live as release #976, byte-checked (deliveries/rel-2263-st3853-270102023009-2701020232.json status live). The re-send (rel-st3853-270102024705, msgbatch_01S1ug2MHJRoA2AKgxg5L6Rk) answered 'CANNOT: the live design-review.php already maps held to bad, has data-tv-keep and per-state labels, so no site-file change is left' (research/ai-results/site-build-rel-st3853-270102024705/*.md; stop_reason end_turn, 260 out tokens, not blank). So the 'failed twice' is the re-send finding nothing left to change, not a fault in the packet, release_job.py or the Batch lane. Gap: a CANNOT because the fix is already live is counted as a failed job. Remaining work in the plans is only the FAQ wording (app/ui/faq/ not in the job's sources) and a 1280/390 browser check.",
+   "actions": [],
+   "session": "st-3877-270102030009"
   }
  ]
 }
