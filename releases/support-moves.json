@@ -88020,6 +88020,16 @@
    "evidence": "Plan: nothing needed in code, data or settings. Cause (tasks 4512, 4513, 4514): job rel-st4510-270102075016 was refused at send because the API balance was $1.98, under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). That is a guard rail working as designed. tools/batch/release_job.py only builds the job dict and has no fault, so there are no files to change and no new test. Lowering the floor or topping up the balance is a money decision, not a fix here (R36). The Done-when has two routes: the build job is sent once the balance is above the floor, or task #4510 is built by a session. Route: when the balance is above $2.00 (or a session takes the build), re-run task #4510 from TRV-20270101-00235 and verify its job is sent and answered. I ran no tests because none were named.",
    "actions": [],
    "session": "st-4532-270102075624"
+  },
+  {
+   "n": 6612,
+   "task": 4535,
+   "ticket": 713,
+   "event": "started",
+   "call": "st-4535-270102080057",
+   "run": "53269482131",
+   "evidence": "Actions run 53269482131 started (call st-4535-270102080057)",
+   "session": "st-4535-270102080057"
   }
  ]
 }
