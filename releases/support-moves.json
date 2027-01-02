@@ -82154,6 +82154,21 @@
     }
    ],
    "session": "st-4261-270102055033"
+  },
+  {
+   "n": 6137,
+   "task": 4256,
+   "ticket": 685,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no code changed). Cause (tasks 4211/4212): the Batch packet cut app/lib/SupportQueue.php at 30000 of 287016 bytes (3166 lines) and stubbed website/api/support.php; the job must return whole files, so it answered CANNOT. Checked the mirror: the #2531 scope already lives in SupportQueue.php at replyWhy ~1407, replyHeld ~1436, replyTo, NOTE_WHERE, note ~1464, reply ~1486 (2000-char draft limit), note limit 4000; support.php already has the reply act (calls replyHeld, 422 reply_held) and note act; admin/support-ticket-console.php (138 KB) uses NOTE_WHERE at line 47. PLAN: never re-request with the same files. Release A (new file, fits packet): app/lib/SupportReply.php, about 6 KB, holding replyHeld, replyTo, NOTE_WHERE, note and the draft limits as constants; the job returns that one whole new file. Release B (machinery fix, a small edit not a rewrite): in app/lib/SupportQueue.php change only the bodies of replyHeld, replyTo, note to one-line delegations to SupportReply (keep signatures and NOTE_WHERE alias so website/api/support.php and support-ticket-console.php stay unchanged), applied by a line-range patch, not whole-file return. Release C (only if UI words remain): website/api/support.php (18 KB, whole file fits) for act wiring. Any console change is a function-range excerpt job. Tests that prove it: php tools/support-step5-tests/support-reply-drafts.php \"$SITE_APP\" and node tools/support-step5-tests/support-reply-drafts.mjs \"$SITE_APP\" (held reply edit-then-send, draft limits), plus php tools/support-step5-tests/reply_step.php \"$SITE_APP\"; php -l on each file (PHP 8.0, R37). Not run here: this step is a plan.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: split #2531 into Release A (new app/lib/SupportReply.php), Release B (delegating patch in SupportQueue.php by line range, no whole-file rewrite), Release C (support.php only if needed); tests support-reply-drafts and reply_step."
+    }
+   ],
+   "session": "st-4256-270102054942"
   }
  ]
 }
