@@ -70297,6 +70297,21 @@
    "key": "sm-queue-six-tickets",
    "context_k": 100,
    "at": "2027-01-02T01:30:06Z"
+  },
+  {
+   "n": 5189,
+   "event": "record",
+   "kind": "decision",
+   "note": "Gate planning: Go. PR #3186 head 45848c0f, zip ff67eeb8 sha verified. Diff vs passed zip 03bf005f: only the four catch blocks (SupportQueue::placeStep marker read and transaction, SupportRun::release and parkIfIdle) now also open a system ticket via SupportIntake::receive('system') keyed per kind (support-run-place-s8/-release/-park), the same pattern as live's support-run-cap-freed; receive() counts a repeat on the open keyed ticket (Release A #974/#516 rule kept, never a ticket per move); placeStep has a re-entry guard ($placing) so receive->ensure->placeStep can't loop; failPayload and $lastError already live in SupportRun (Sync 3146ab7). Fits 0184 (failures become tickets). No drops: vs live mirror 3146ab7 SupportQueue.php removes nothing; SupportRun.php's removed lines are the task-count cap lines the approved design replaces (unchanged from the passed zip). FAQ 0115 unchanged.",
+   "role": "Project Manager",
+   "session": "session_01CXLi5gnUCnvuEeABbYcKJp",
+   "links": [],
+   "evidence": "Gate planning: Go. PR #3186 head 45848c0f, zip ff67eeb8 sha verified. Diff vs passed zip 03bf005f: only the four catch blocks (SupportQueue::placeStep marker read and transaction, SupportRun::release and parkIfIdle) now also open a system ticket via SupportIntake::receive('system') keyed per kind (support-run-place-s8/-release/-park), the same pattern as live's support-run-cap-freed; receive() counts a repeat on the open keyed ticket (Release A #974/#516 rule kept, never a ticket per move); placeStep has a re-entry guard ($placing) so receive->ensure->placeStep can't loop; failPayload and $lastError already live in SupportRun (Sync 3146ab7). Fits 0184 (failures become tickets). No drops: vs live mirror 3146ab7 SupportQueue.php removes nothing; SupportRun.php's removed lines are the task-count cap lines the approved design replaces (unchanged from the passed zip). FAQ 0115 unchanged.",
+   "ticket": 644,
+   "gate": "planning",
+   "verdict": "go",
+   "sha": "ff67eeb836831b6a78d6e8915a94afcfd5c4390ec47b937aa39f83a237e567e6",
+   "at": "2027-01-02T01:31:00Z"
   }
  ]
 }
