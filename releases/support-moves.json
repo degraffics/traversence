@@ -85351,6 +85351,21 @@
     }
    ],
    "session": "st-4404-270102065555"
+  },
+  {
+   "n": 6390,
+   "task": 440,
+   "ticket": 80,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause located in the source docs, not in data rows. (1) The ADR check's 'open' list names 0062 only because its text matches the request's words (identity/source/verification vocabulary); 0062's own header notes say 0133 then 0164 supersede/amend it and it covers crawler identity records, so it does not govern the release check. The same 'open' list also contains 0184 (the queue itself) and two FAQ entries about the ADR check: none answers the question. (2) What the release check tests IS already documented: faq.md line ~594 (the release check reads the pages a release touches as each test account, at 1280 and 390, and is switchable under Switches > The before-and-after check), decisions/0179 (publish authority; note 2026-12-11: the check blocks on cause, not page) and decisions/0180 line 438 (ticket #1123: described as the release check, blocks only on the release's own changed lines). So the ticket's question is likely answerable from 0179/faq.md#... and the ADR matcher's candidate list was a non-matching hit. (3) The duplicate check's list changed between runs (00001-00008, then 00026-00050), so it is not a reliable duplicate finding; consistent with the Project Manager's ruling on task #4334. Fields confirmed: category Issue, area config/control, tier 1 stay as provisionally mapped. Not run: no site test applies.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Diagnose step 3: the cause is the ADR matcher listing 0062 (superseded by 0133/0164, about crawler identities) by word overlap. The release check itself is set in decisions/0179 (note 2026-12-11) and decisions/0180 (#1123) and described in faq.md (the before-and-after check). Not already-set as a duplicate; the answer to the asked question can cite those."
+    }
+   ],
+   "session": "st-440-270102065624"
   }
  ]
 }
