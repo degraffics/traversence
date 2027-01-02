@@ -74941,6 +74941,21 @@
    "run": "53240243432",
    "evidence": "Actions run 53240243432 started (call st-3905-270102031034)",
    "session": "st-3905-270102031034"
+  },
+  {
+   "n": 5560,
+   "task": 3897,
+   "ticket": 33,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (Tier 1, extends #2383 in place; no prior ruling dropped: CTO check on ticket). Read tools/session-hooks/align.py:579-605 (branch_adds_release, release_problem): the gh merge refusal calls branch_adds_release(where) on the checked-out HEAD only, so a merge run from another checkout passes. Done-when unchanged.\nSCOPE: only the gh branch of release_problem, behind release_send_only. send.py/land.py refusals and handover_preflight stay as they are.\nCHANGES, align.py: (1) new pr_number(tk): the PR number from 'gh pr merge N' (first numeric positional after merge, or the number at the end of a github.com/.../pull/N URL) or from 'gh api .../pulls/N/merge'; None when absent (gh pr merge with no number or a branch name). (2) new pr_adds_release(tk, where): runs 'gh api repos/{owner}/{repo}/pulls/N/files --paginate --jq .[].filename' in where (or 'gh pr view N --json files' for a URL naming another repo), subprocess timeout PR_FILES_SECONDS = 6 (under the hook's 15 s, same style as PREFLIGHT_SECONDS); returns True if any filename starts with HANDED. Note: the files list also carries removals, so read each entry's status and count only 'added'. (3) release_problem gh branch: merge and PR number known -> refuse if pr_adds_release, whatever the checkout; number unknown -> today's local branch_adds_release(where) as the fallback. (4) Fail open, saying so: a gh error, missing gh, non-zero exit or timeout returns not-refused and writes to stderr 'align.py: the PR's files could not be read (<why>); the merge goes ahead.' in the style of handover_preflight; the local-branch check still applies on failure, so the old guard is never weaker. (5) Same refusal text, naming the PR: 'a merge of a release PR by a session (release-send.yml merges it once its gates are Go)'.\nTESTS, tools/rules-tests/test_session_hooks.py (a fake gh script on PATH, in a temp dir, prints canned files JSON or sleeps/exits 1; checkout = MAIN, i.e. not the release branch): a) gh pr merge 7 and gh api repos/o/r/pulls/7/merge -X PUT from the main checkout are refused (code 2) when PR 7's files add releases/inbox/x.zip, and likewise releases/handover/x.json; b) allowed (0) when the PR's files are only tools/ or docs, and when releases/inbox/ is only removed; c) release_send_only off -> allowed; d) fake gh exits 1 -> allowed, stderr says the files could not be read; e) fake gh sleeps past 6 s -> allowed within 15 s wall, stderr says so (test the timeout constant patched to 1 s so the test is fast); f) gh pr merge with no number and a release branch checked out still refused (local fallback); g) existing #2383 tests unchanged and still pass. Run: python3 tools/rules-tests/test_session_hooks.py.\nRisk: low (a hook, fails open, no site file; nothing shipped to website/ or app/). FAQ: none (not visitor-facing).",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Plan recorded: extend align.py release_problem to read the PR files (gh api pulls/N/files, 6 s timeout, fail open with a stderr note, local branch diff as fallback), tests in tools/rules-tests/test_session_hooks.py."
+    }
+   ],
+   "session": "st-3897-270102030646"
   }
  ]
 }
