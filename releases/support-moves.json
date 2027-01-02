@@ -91208,6 +91208,16 @@
    "evidence": "Cause: app/lib/Database.php is missing from PIPELINE in tools/page-audit/send.py:383-385 (13 app/lib files). donewhen.chain_compare(zpath, mirror, PIPELINE, E2E, DOCS) (send.py:392) runs tools/batch-tests/e2e_chain_test.php only when the zip touches a PIPELINE file, so a Database.php-only zip skips the chain test. tools/page-audit/release_send.py:79-81 holds a second copy of the list, and the same omission there means such a zip is not treated as high-risk (release_send.py:252) and needs no Tier 4. Two tests keep the lists equal: tools/workflow-tests/gates_test.py:158-161 (every name in release_send.PIPELINE must appear in send.py) and release_send.py:81's note about test_release_send. Database.php is used by every chain step, and its .env loader caused the 2026-12-18 outage (#2308). Baseline: python3 tools/workflow-tests/release_send_test.py ran 54 tests, OK. It has no case for a Database.php-only zip. Fix for the Resolve step: add 'app/lib/Database.php' to PIPELINE in send.py and in release_send.py (donewhen.py:691 imports release_send's list). Then add a case to tools/workflow-tests/release_send_test.py: a zip carrying only Database.php gets the chain test (chain_compare selects it) and is marked Tier 4. Note: this makes Database.php releases Tier 4, which is the same treatment as the other pipeline files.",
    "actions": [],
    "session": "st-523-270102085512"
+  },
+  {
+   "n": 6877,
+   "task": 4687,
+   "ticket": 727,
+   "event": "started",
+   "call": "st-4687-270102090227",
+   "run": "53275747811",
+   "evidence": "Actions run 53275747811 started (call st-4687-270102090227)",
+   "session": "st-4687-270102090227"
   }
  ]
 }
