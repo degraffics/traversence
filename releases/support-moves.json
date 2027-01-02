@@ -72186,6 +72186,22 @@
     }
    ],
    "session": "st-3815-270102020602"
+  },
+  {
+   "n": 5336,
+   "task": 3817,
+   "ticket": 22,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the thread and rulings. Task #3608 reproduced the failures of tools/queue-dispatch-tests/silence.php on the live mirror. The duplicate flag on TRV-20261224-00003 is a different session's record, so this ticket is not a duplicate. The ADR/faq matches set nothing that lets a failing test stand (R7: a failing test on live is a defect). The defect is real, so the Diagnostic's cause is the live code or the test drifting from #200 r2, and the fix goes on to Resolving.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "cause_found",
+     "reason": "Not a duplicate; silence.php fails on the live mirror (reproduced in #3608). Drift from #200 r2, fixed at the cause per R7."
+    }
+   ],
+   "session": "st-3817-270102020737"
   }
  ]
 }
