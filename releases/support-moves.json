@@ -98237,6 +98237,21 @@
     }
    ],
    "session": "st-5024-270102114910"
+  },
+  {
+   "n": 7451,
+   "task": 5026,
+   "ticket": 759,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request and tools/batch/release_job.py: no code fault. rel-st5023-270102114910 was refused by ApiBalance (decisions/0183 s4.3): API balance $1.98 is at/under the $2.00 floor (Thresholds api_floor_usd; handoffs/1126-flow-r3/build/app/lib/ApiBalance.php:115). The resend failed identically. It resolves with a new console balance reading above the floor (CFO lane), then re-run task #5023 on TRV-20261225-00084. The job packet and release_job.py need no change.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Cause: API balance $1.98 is at or under the $2.00 floor (api_floor_usd, 0183 s4.3), so Batch sends wait. No code fix; needs a new API balance reading above the floor (CFO lane), then re-run task #5023 on TRV-20261225-00084."
+    }
+   ],
+   "session": "st-5026-270102114913"
   }
  ]
 }
