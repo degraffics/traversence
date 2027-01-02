@@ -13,6 +13,7 @@ declare(strict_types=1);
 $root = rtrim($argv[1] ?? '', '/');
 if (substr($root, -4) === '/app') $root = substr($root, 0, -4);   // donewhen.py passes <root>/app
 if (!is_file("$root/app/lib/ShortCodes.php") || !is_file("$root/trvgo/index.php")) { fwrite(STDERR, "usage: go-codes-dynamic.php <root with app/ and trvgo/>\n"); exit(2); }
+foreach (['TV_TEST_DSN' => 'MYSQL_TEST_DSN', 'TV_TEST_USER' => 'MYSQL_TEST_USER', 'TV_TEST_PASS' => 'MYSQL_TEST_PASS'] as $k => $f) if (!getenv($k) && getenv($f)) putenv("$k=" . getenv($f));   // the release check's test database (tools/test-db.json)
 $dsn = getenv('TV_TEST_DSN') ?: ''; if ($dsn === '') { fwrite(STDERR, "set TV_TEST_DSN (a MySQL test database), TV_TEST_USER, TV_TEST_PASS\n"); exit(2); }
 require "$root/app/lib/ShortCodes.php";
 require "$root/app/lib/QrIssue.php";
@@ -47,8 +48,11 @@ $mlink = (int) $pdo->lastInsertId();
 
 // ---- (3) the migration: every code dynamic, safe twice, nothing else changes ------------------------------------------------
 $sqlFile = "$root/app/migrations/2027-01-02-go-codes-dynamic.sql";
-$ok(is_file($sqlFile), 'the migration is in the zip');
-$sql = preg_replace('/^--.*$/m', '', (string) file_get_contents($sqlFile));
+$sqlText = is_file($sqlFile) ? (string) file_get_contents($sqlFile) : '';
+if ($sqlText === '') foreach (glob(__DIR__ . '/../../releases/handover/go-codes-dynamic*.zip') ?: [] as $zf) {   // the release check's tree keeps no app/migrations/ (layover.py): read it from the handover zip
+    $za = new ZipArchive(); if ($za->open($zf) === true) { $sqlText = (string) $za->getFromName('app/migrations/2027-01-02-go-codes-dynamic.sql'); $za->close(); } if ($sqlText !== '') break; }
+$sql = preg_replace('/^--.*$/m', '', $sqlText);
+$ok($sqlText !== '', 'the migration is in the zip');
 $ok(!preg_match('/\b(DELIMITER|PROCEDURE|ALTER|DROP|DELETE|CREATE)\b/i', $sql), 'the migration is one UPDATE: no DELIMITER, procedure, ALTER or delete (R34)');
 $pdo->exec("INSERT INTO short_codes (code, kind, target, target_key, dynamic) VALUES ('slug22', 'page', '/listing/view.php?id=8807&slug=x', '" . sha1('/listing/view.php?id=8807&slug=x') . "', 0), ('lmk222', 'page', '/place/landmark.php?id=924', NULL, 0), ('rec222', 'page', '/place/recreation.php?id=31', NULL, 0), ('abt222', 'page', '/about.php', NULL, 0)");
 $before = $pdo->query('SELECT code, kind, target, target_key, title, active FROM short_codes ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
