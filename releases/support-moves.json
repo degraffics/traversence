@@ -87595,6 +87595,16 @@
    "run": "53268703976",
    "evidence": "Actions run 53268703976 started (call st-4520-270102075257)",
    "session": "st-4520-270102075257"
+  },
+  {
+   "n": 6579,
+   "task": 4508,
+   "ticket": 713,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Cause: job rel-st4504-270102074912 (ticket TRV-20261225-00036, task #4504) was refused before sending, not by a code fault. The API balance was $1.98, under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3), so the site's AI and Batch sends wait for a top-up. The code re-sent it once and the same floor refused it again. release_job.py and its packet were read and nothing in them is named by the error. Fix: the API balance has to rise above $2.00 (the money line, under the CFO/Tier 5 rules). Then re-run task #4504 from TRV-20261225-00036. Priority 3 / tier 1 are still provisional, to be confirmed in task #4509. I ran no test because the cause is a balance, not code.",
+   "actions": [],
+   "session": "st-4508-270102074916"
   }
  ]
 }
