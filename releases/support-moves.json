@@ -96222,6 +96222,16 @@
    "evidence": "Read the alert: build job rel-st4935-270102105022 (task #4935, ticket TRV-20261225-00074) was refused by ApiBalance's stop, not by a code fault: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3)'. Source: ApiBalance.php line 115 (handoffs/1126-flow-r3/build/app/lib/ApiBalance.php) and Thresholds.php line 144: at the floor the site's AI and Batch sends wait, and a new console reading above it lifts the stop at once. tools/batch/release_job.py only builds the job dict and has no balance logic, so the job's packet is fine. Cause: API credit is at the floor; the re-send failed for the same reason. Fix is a funding or console-reading matter in the CFO's lane (R36: no spend unless covered; the $50 a month API credit ceiling), not a code change. Re-run task #4935 once a new balance reading above $2.00 is recorded.",
    "actions": [],
    "session": "st-4939-270102105024"
+  },
+  {
+   "n": 7288,
+   "task": 4928,
+   "ticket": 750,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Category Alert is right: the site's own code raised it (channel System), and 0184 \u00a71 defines Alert as a system-raised notice. Area config/releases is right: the request names the releases build job rel-st4923-270102104912. The cause in the request is that the send was refused because the API balance is $1.98, at or under the $2.00 floor (api_floor_usd, decisions/0183 \u00a74.3). release_job.py only builds the job packet, so the fault is not in it. The ticket is not a duplicate: Diagnostic run 1 found no open ticket in config/releases with the same cause. Priority 3 (Due) and tier 1 are confirmed. The cost is one delayed build, with no live harm and no money moved. The fix is a balance top-up, which is a Tier 5 money line decision, so the fix task should not be routed as a code change. Tasks 4926 and 4927 are still reading the alert.",
+   "actions": [],
+   "session": "st-4928-270102104917"
   }
  ]
 }
