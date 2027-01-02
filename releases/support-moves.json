@@ -79547,6 +79547,21 @@
    "evidence": "Plan: no file changes, no site release, no tests to run. Verified in git: commit 257788de8 (#2403, 'the test database starts without a container registry') touches only CI/tooling (.github/actions/site-test-setup/action.yml, pm-run.yml, pm-task.yml, site-test-setup.yml, tools/page-audit/test-db-start.sh, tools/release-tests/test-db-start-test.py, handoffs, tests); tools/page-audit/test-db-start.sh exists on main and action.yml already calls it (header cites #2403). No file under app/ or website/ is involved, so the Batch job's CANNOT was correct. Scope: close as already shipped; do not re-request the Batch job. The current Done-when stands.",
    "actions": [],
    "session": "st-4120-270102045419"
+  },
+  {
+   "n": 5930,
+   "task": 4103,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Edited on the newest live copy (Sync 2027-01-02 03:24 UTC): GaugeTasks::supportClosed requires SupportQueue.php before SupportRun.php; SupportRun::onWork and wakeFollowers load it class_exists-guarded first. New tools/support-tests/test_gauge_closed_loads_queue.php PASS x3 (supportClosed order, onWork, wakeFollowers); test_support_run_loads_queue.php still ok; php -l clean. Release zip releases/gauge-closed-loads-queue-4103.zip (release.json ticket 99) passes send.py --check clean; not yet sent: the send and live byte-check are the next step.",
+   "actions": [
+    {
+     "type": "release",
+     "zip": "releases/gauge-closed-loads-queue-4103.zip"
+    }
+   ],
+   "session": "st-4103-270102045038"
   }
  ]
 }
