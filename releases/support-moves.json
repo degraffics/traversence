@@ -78016,6 +78016,28 @@
     }
    ],
    "session": "st-3992-270102042917"
+  },
+  {
+   "n": 5809,
+   "task": 4039,
+   "ticket": 99,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Checked origin/main (81a347fe0): tools/support-tests/test_gauge_closed_loads_queue.php is not tracked (git ls-files: 0); releases/inbox has no zip for this fix; the live-mirror GaugeTasks.php has no SupportQueue reference (grep 0). Task #3750 said Done but its own result says the app edits sit only in its job's site/app copy and only the test was committed, and the test is not in main either. So, like #3496, the fix is not in main, not released, not live: Done-when unmet.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier IV, decided by the CEO: #3750 was closed Done but nothing reached main (no test file, no release zip, mirror unchanged). A third Builder task must ship it as a release: edit the three files from the newest live copy, run test_gauge_closed_loads_queue.php, build the zip with tools/page-audit/send.py so it lands in releases/inbox/, and push with plain git push (R1). It may mark done only when it cites the commit on origin/main holding the zip and the test (git merge-base --is-ancestor). If the push is refused it returns a question naming the owner instead of done.",
+     "cite": "R1, R2, R10; decisions/0184; tasks #3496 and #3750 results"
+    },
+    {
+     "type": "task_add",
+     "task": "Ship the GaugeTasks/SupportQueue fix as a release (#3496 and #3750 both closed with nothing in main): from the latest origin/main and the newest live copies, in app/lib/GaugeTasks.php supportClosed add require_once SupportQueue.php before SupportRun; in app/lib/SupportRun.php add a class_exists-guarded SupportQueue load at the top of onWork and wakeFollowers; add tools/support-tests/test_gauge_closed_loads_queue.php; run it; build the release zip with tools/page-audit/send.py into releases/inbox/ and push with plain git push. Done only when the commit holding the zip and the test is an ancestor of origin/main (cite its sha and the zip name); if the push is refused, return a question naming the owner, never done.",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4039-270102043005"
   }
  ]
 }
