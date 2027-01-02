@@ -73337,6 +73337,22 @@
    "run": "53236517506",
    "evidence": "Actions run 53236517506 started (call st-3855-270102023411)",
    "session": "st-3855-270102023411"
+  },
+  {
+   "n": 5428,
+   "task": 3851,
+   "ticket": 25,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Prior Ruling Check (CTO): git grep of decisions/ and handoffs/ for function-level/function claim finds no decision setting claim granularity (hits are only TaskCall.php build copies using the words); R3/R10 only require claims before writing. No removal is carried out, so no --drops and no ADR citation or Jason OK is needed; Tier I stands, authorised by the CTO, nothing to Jason. PLAN. Live code read: checkout.py clashes()/overlap() (l.202,372) judge claims; zip_review() (l.831) uses zip_changes()->changed_names() (l.725), a different extractor from zipcheck.touched() (zipcheck.py:341, innermost function incl. new-copy lines, comment-above, TOP) and zipcheck.claim_clash() (whole-file/TOP clash with everything). Changes: (1) tools/page-audit/checkout.py: cmd_claim(l.888) after taking a claim runs a new check_foreign(): for a claim with functions, refuse (nonzero exit, naming holder session, ticket, why, since) when the claimant's stated functions overlap another open ticket's via clashes(); add a zip-time refusal in zip_review() so a function-claim zip that changes a function held by another ticket blocks naming the holder (replace the 'unclaimed' warning for functions another holder has with a block). (2) One unit: make zip_changes() call zipcheck.touched() (or move touched()/TOP/WHOLE into checkout.py and have zipcheck import it) and make clashes()/overlap() use zipcheck.claim_clash semantics, so checkout.py accepts a claim iff the zip check would not block it; delete changed_names()'s duplicate only if nothing else calls it (git grep first, R3). Keep the replaces/withdrawn-release/same-ticket exemptions. (3) Tests: extend tools/page-audit/test_checkout.py (refusal on overlapping function claim naming holder; whole-file vs function; disjoint functions accepted; same-ticket call exempt) and add test_checkout_unit.py (zip_review and zipcheck.zip_touched agree on the same fixture zips: function edit, comment-above, top-level line, .css file; accepted claim never blocks another ticket's zip), run with existing test_zipcheck_inflight.py and test_checkout_blocks_php.py. Release: a tool-only release via send.py naming ticket TRV-20261224-00007; no site files, no migrations; FAQ n/a (internal tooling).",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Prior Ruling Check (Tier IV, CTO): no prior decision sets claim granularity; nothing removed; no Jason OK needed. Plan: checkout.py refuses overlapping claims and zip changes naming the holder; checkout.py and zipcheck use one unit extractor (zipcheck.touched + claim_clash); tests in test_checkout.py and new test_checkout_unit.py.",
+     "cite": "git grep decisions/ handoffs/ (no claim-granularity decision); CLAUDE.md R3, R10, R20; checkout.py l.202,372,725,831; zipcheck.py l.341"
+    }
+   ],
+   "session": "st-3851-270102022946"
   }
  ]
 }
