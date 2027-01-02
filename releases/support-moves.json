@@ -95755,6 +95755,21 @@
     }
    ],
    "session": "st-4897-270102103616"
+  },
+  {
+   "n": 7249,
+   "task": 4907,
+   "ticket": 748,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: nothing needed in code or data. Read release_job.py: it only builds the job JSON (SYSTEM prompt, files, model) and has no balance check, so it isn't at fault. Earlier results #4890 and #4891 traced the refusal to ApiBalance (lib/ApiBalance.php floor, Thresholds api_floor_usd, decisions/0183 \u00a74.3): balance $1.98 is at or under the $2.00 floor, so AI and Batch sends are held by design, and the automatic re-send failed for the same reason. No file or test changes. The job is held, not broken. The Done-when allows this: the ticket records why it is held. Next step is outside code: a new API balance reading above the floor, or a credit top-up, entered in Thresholds & gates \u2192 API balance (money line/CFO; no spend without revenue, R36). After that, re-run task #4887 from TRV-20261225-00072. I ran no test.",
+   "actions": [
+    {
+     "type": "reply",
+     "body": "Held, not broken: build job rel-st4887-270102103104 (TRV-20261225-00072, task #4887) was refused because the API balance is $1.98, at or under the $2.00 floor (Thresholds api_floor_usd, decisions/0183 \u00a74.3). The guard works as designed; release_job.py and ReleaseJob need no change. Resolves when the money line enters a new API balance reading above the floor or tops up the credit; then task #4887 is re-run from its ticket."
+    }
+   ],
+   "session": "st-4907-270102103716"
   }
  ]
 }
