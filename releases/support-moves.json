@@ -83620,6 +83620,16 @@
    "run": "53259971431",
    "evidence": "Actions run 53259971431 started (call st-404-270102062546)",
    "session": "st-404-270102062546"
+  },
+  {
+   "n": 6255,
+   "task": 4320,
+   "ticket": 695,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause: Batch job rel-st4308-270102062012 (ticket #2428) answered CANNOT because the fix adds topic.md for app/ui/faq/140-how-the-site-works, 170-team and 180-work-queue, each needing a '## Topic' title line matching its entries, and the job was given only code, not those folders. Checked: the packet names 0 files (140-how-the-site-works/topic.md not found, as expected for a new file). The live mirror (traverse-3way-sync/sync-app/ui/faq/) has all three folders with their entries (140: 0010-1010 entries on how the site works, ticket/fix/check behaviour; 170: team/ticket-question/diagnosis entries; 180: support-queue entries) and sibling topic.md files in 010-160 to follow (e.g. 160-guides/topic.md is '## Guides', 150 is '## Pulse and notifications'). Fix: re-request the job with those three folders' entry filenames/titles listed in its task files so it can write topic names (suggested: 'How the site works', 'The team', 'The work queue'), matching sibling format. No site change made.",
+   "actions": [],
+   "session": "st-4320-270102062208"
   }
  ]
 }
