@@ -89340,6 +89340,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CIO): PASS, no prior ruling blocks the plan; it carries out what is set. Checked: decisions/0184 \u00a75 ('Decision Brief has a fixed four-part format enforced by code (area or rule; options and trade-offs; recommendation; Jason's choices as buttons), answered by a button'; R20 ADR manager check first; claude-docs/support-queue-playbooks.md r1 row 'four parts pass the code check'). The #2445 note (items 1,3,4: a brief is the CEO's stopped task asking Jason exactly one question; only his own-login ruling answers; briefs never close by time) and the 2026-12-25 11:35 note are kept unchanged: the plan adds a refusal before a brief exists and a button for his own-login answer, and changes no status, tier, clock or who may answer. PM ruling on this ticket (Tier I, 0184 \u00a75/R20) stands; Done-when stands. Live code read: SupportRun.php case 'question' (l.3396-3406) checks only owner+question<=300; SupportQueue::asksFounder (l.2351) tests only the 'Question to Jason:' form; isCeo (l.2357). PLAN (files/functions/tests): (1) app/lib/SupportQueue.php: add briefProblem(array $a): ?string, run only when isCeo(task agent) and asksFounder(ns); it requires the ADR manager result (an 'already set: <source>' or 'open: <what>' line, R20) and the four parts (area/rule; options with trade-offs; recommendation; Jason's choices), returning a refusal that names the missing one. (2) app/lib/SupportRun.php case 'question': accept optional brief fields (adr, area, options, recommendation, choices) and call briefProblem before the UPDATE; throw RuntimeException naming the missing part (refused on the thread, task stays unchanged, no dead end: the refusal names who fixes it, R26). Same call on the Tier V escalation path (SupportRun ~l.1626-1731 and TaskCall ~l.2918-2965 via PmCommand::ask) in place, not a new path (R3). (3) app/admin/support-ticket-console.php (~l.107-241, existing Review/Decide/Send my answer flow): render the brief's choices as buttons from the stored parts; the button posts the existing ruling action with choice, only from Jason's own login (Access::can, greyed with the reason for others, R14/R23); 390px check (R17), FAQ entry under app/ui/faq/ (R16). (4) Tests: tools/support-tests/test_decision_brief_parts.php, one case per refusal (no ADR result, missing area/rule, missing options, missing recommendation, missing choices; non-CEO question and non-Jason question unaffected; a complete brief passes and reaches Pending for Jason; the button renders only for Jason and records his ruling once), plus the existing tools/support-step5-tests still passing. Tier 1 stands; high-risk reviewer: CTO. Not run: tests not yet written; no site change made by this step.",
    "actions": [],
    "session": "st-4591-270102082211"
+  },
+  {
+   "n": 6721,
+   "task": 4605,
+   "ticket": 717,
+   "event": "started",
+   "call": "st-4605-270102082653",
+   "run": "53272157580",
+   "evidence": "Actions run 53272157580 started (call st-4605-270102082653)",
+   "session": "st-4605-270102082653"
   }
  ]
 }
