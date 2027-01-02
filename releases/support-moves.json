@@ -72757,6 +72757,23 @@
     }
    ],
    "session": "st-214-270102021815"
+  },
+  {
+   "n": 5382,
+   "task": 3834,
+   "ticket": 654,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan (no site code; tooling release #1715 re-requested with its inputs). Checked: json_gate.py, queue-json-gate.yml absent; support-task.yml, support_move.py, checkout.py, test_agent_job_split.py, test_batch_ticket.py exist; support-task.yml prompt is line ~125 (client_payload.brief then fixed bullet lines). Files: (1) NEW tools/page-audit/json_gate.py: check(paths) parses each releases/*.json from HEAD blob, returns unparseable ones with first error line; CLI 'check' exits 1 on any; CLI 'revert' restores each bad file from last parseable commit as one commit 'Reverted: <file> did not parse', plain git push, records failure ticket event via support_move.py record. (2) NEW .github/workflows/queue-json-gate.yml: on push to main touching releases/*.json, run check then revert on failure. (3) checkout.py commit_to_main: on unparseable main blob, wait message, one retry after fetch, never overwrite with an empty norm. (4) support-task.yml: add ONE prompt line after the brief: record moves only via support_move.py, never edit/merge releases/*.json by hand; allowedTools unchanged; no other byte touched. (5) send.py --check: refuse a zip carrying releases/*.json that doesn't parse. Tests: NEW python3 tools/support-tests/test_json_gate.py (temp repo with bare origin: valid PASS; conflict-marked support-moves.json detected with first-error line; revert restores prior content, leaves other files, records event; clean push untouched; commit_to_main on broken blob waits and doesn't push); python3 tools/workflow-tests/test_agent_job_split.py and python3 tools/batch/test_batch_ticket.py must still PASS; send.py zip check. Route: task #3833 re-requests via release_job.py --ticket 2332 with --files naming the three inputs; if CANNOT again (PHP-only format), build as a session tooling release.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "tools/page-audit/json_gate.py (check, revert) and .github/workflows/queue-json-gate.yml exist and are live; support-task.yml prompt carries the one support_move.py-only line with no other change; python3 tools/support-tests/test_json_gate.py, tools/workflow-tests/test_agent_job_split.py and tools/batch/test_batch_ticket.py all PASS; send.py zip check passes.",
+     "cite": "task #3822 plan; move 2198/#1715 plan in releases/support-moves.json"
+    }
+   ],
+   "session": "st-3834-270102021502"
   }
  ]
 }
