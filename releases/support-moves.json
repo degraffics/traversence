@@ -84364,6 +84364,23 @@
    "run": "53261630759",
    "evidence": "Actions run 53261630759 started (call st-4352-270102064209)",
    "session": "st-4352-270102064209"
+  },
+  {
+   "n": 6314,
+   "task": 4347,
+   "ticket": 74,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN (read: packet, decisions/0184 \u00a72, live mirror site/app/lib/SupportRun.php 1661-1737, tools/support-step5-tests/tier_true.php for test style). SCOPE: one function, one test. No drops (R3); carries out R20 and 0184 \u00a72 (Prior Ruling Check, task 4340, recorded Go). Tier stays I; area config/control; PHP 8.0 (R37). FILE 1: app/lib/SupportRun.php, afterAnswered (live 1727). After the Escalated and tier>=5 returns, add the same gate answerOf already uses at line ~1703: $need = tier>=3 ? 3 : 1; if self::authority(self::one(agent)) < $need then refuse: return without higher_tier_acted, and write one thread line via SupportQueue::line (kind action, by the system) 'Refused: task #N answered by <role>, below Tier <n> (<answerer(tier)> must answer); the question stays open', written once per task (skip if a line naming that task # and 'Refused' exists, so safe twice). The ticket stays Escalated, so the watchdog/answerOf asks the role at the true tier. The anyRuling watchdog path already passes answerOf's authority check, so it is unchanged and still closes. Tier V early return is untouched. Tasks under way are not touched (0184 wrongTierTasks note). Reuse authority() and answerer(); no new roles map. INTEGRATION MAP: callers are afterDone (line 1739) and the watchdog (line 1627); both go through afterAnswered; afterResolved/afterDecided/afterRead unaffected. Side effect: a refused answer leaves task Done (its Undo kept) and ticket Escalated, so a PM task finishing after a raise to III/IV no longer moves the ticket. FILE 2 (new): tools/support-step5-tests/answer_authority.php, in tier_true.php's style (real SupportQueue/SupportRun on MariaDB, run: php tools/support-step5-tests/answer_authority.php \"$SITE_APP\"). Cases: (a) ticket at Tier I escalated, PM 'Answer the escalation' task queued; ticket raised to III mid-task; PM task done then afterAnswered: ticket still Escalated, one 'Refused' thread line naming the task and the CEO, (b) calling afterAnswered again adds no second line, (c) a CEO task done at Tier III closes it (higher_tier_acted, status leaves Escalated), (d) PM at Tier II closes it (no regression), (e) Tier IV same as III refused for PM, (f) Tier V stays open for any task, (g) watchdog path anyRuling=true with a CEO ruling at III still closes. Also rerun tier_true.php and live_rederive.php to show no regression. CLAIMS: SupportRun.php only (plus the new test file); release via send.py, ticket 74, FAQ none (internal). DONE-WHEN met when test (a)-(g) print PASS.",
+   "actions": [
+    {
+     "type": "task_add",
+     "task": "Build: afterAnswered refuses an answer from below the ticket tier, records why; add tools/support-step5-tests/answer_authority.php (plan in task 4347 evidence)",
+     "action": "build",
+     "agent": "Chief Technology Officer"
+    }
+   ],
+   "session": "st-4347-270102063918"
   }
  ]
 }
