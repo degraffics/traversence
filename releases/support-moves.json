@@ -96437,6 +96437,32 @@
     }
    ],
    "session": "st-598-270102105528"
+  },
+  {
+   "n": 7304,
+   "task": 4898,
+   "ticket": 132,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read packet: request is a truncated fragment ('Needs: ... Someone to have it (Take it) once it is queued. Where it is seen') split from task #2467, with no Done-when and nothing actionable of its own. ADR check: already set, decisions/0058 (R3). Duplicate check ran twice, both times flagging TRV-20261225-00015, -00077, -00084, -00102 and TRV-20261226-00027. Tier I, so decided here and not sent to Jason.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Close as a duplicate: this ticket is a content-free trim of task #2467 and duplicates TRV-20261225-00015, TRV-20261225-00077, TRV-20261225-00084, TRV-20261225-00102 and TRV-20261226-00027. What it touches is already set in decisions/0058. The cause-in-data task #604 has nothing to locate.",
+     "cite": "decisions/0058-public-profiles-journey-management-and-adult-accounts.md; Diagnostic runs 1-2 duplicate check"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 604,
+     "reason": "Ticket closed as a duplicate of TRV-20261225-00015 and others; already set in decisions/0058."
+    },
+    {
+     "type": "move",
+     "event": "Closed",
+     "reason": "Duplicate of TRV-20261225-00015 (and -00077, -00084, -00102, TRV-20261226-00027); already set: decisions/0058."
+    }
+   ],
+   "session": "st-4898-270102105508"
   }
  ]
 }
