@@ -85168,6 +85168,30 @@
    "evidence": "Sent and merged by code (release-send): PR #3198 2027-01-02-661-listing-crm-r1-subscribers.zip (sha256 88d943cd3dc715c4b7c363750cf83a456b15aa03896cfdee7aac3cc639668a61): 2027-01-02-661-listing-crm-r1-subscribers.zip is in main (cd3b0f3c32, PR #3198), run https://github.com/degraffics/traversence/actions/runs/53261896524.",
    "ticket": 661,
    "at": "2027-01-02T06:57:21Z"
+  },
+  {
+   "n": 6378,
+   "task": 4392,
+   "ticket": 677,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read support-packet.json: thread (123 lines), the 15 lines in waiting_for_you, 0184, SupportQueue.php, SupportRun.php. All 15 are machinery: build-job size-limit No-gos (#365, 253, 437, 454, 482, 1, 9, 10, 12, 677, 678) and time-in-stage overruns (#5, 6, 7, 340). None is a Founder ruling (R20, R0). They read as Jason's because an Escalated ticket that stops twice is raised to tier V by code ('No further hand-off'), and standingFull names Jason at tier>=5 with no CEO answer task. The cause is the code; the fix is too big for the release job (thread: #4154, #4219, #4330 all CANNOT on file size), so it needs a hand-started builder session (0184 s8, R0). Not re-queued to the release job: the same packet gets the same No-go.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "tier",
+     "value": "IV",
+     "cite": "CLAUDE.md R20: only a Founder ruling is Tier 5; this is machinery"
+    },
+    {
+     "type": "ruling",
+     "text": "Tier IV decision (CEO): not a Founder ruling; nothing here goes to Jason. The 15 waiting tickets are machinery and stay in their tier lanes (IV, owners the PM/CTO/session manager); any at tier 5 or Pending/founder with no ADR-checked Decision Brief is re-tiered to IV. The code fix (SupportQueue and SupportRun refuse tier 5 or Pending/founder entry, including the automatic raise to V after a second stop, unless an ADR-checked Decision Brief is recorded, plus a test) is not re-sent to the release job (size limit). It goes to the session manager for a hand-started builder session as an expedited machinery fix.",
+     "cite": "CLAUDE.md R0, R20; decisions/0184 s1-2 and s8"
+    }
+   ],
+   "session": "st-4392-270102065235",
+   "to": "session manager",
+   "question": "Start one builder session by hand (expedited machinery fix, 0184 s8) for tickets 677 and 678, given app/lib/SupportQueue.php and SupportRun.php, to refuse tier 5 or Pending/founder (set_field tier, escalate, pend, and the auto-raise after a second stop) without an ADR-checked Decision Brief, re-tier the 15 to IV citing R20, and add the test; can you start it?"
   }
  ]
 }
