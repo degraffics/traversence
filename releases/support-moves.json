@@ -87555,6 +87555,16 @@
    "run": "53268538640",
    "evidence": "Actions run 53268538640 started (call st-4515-270102075115)",
    "session": "st-4515-270102075115"
+  },
+  {
+   "n": 6575,
+   "task": 4503,
+   "ticket": 89,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "PLAN. Scope: Tier I (unchanged), Done-when unchanged (/admin/dashboard/support/2, every fold open, scrollWidth <= window at 1280 and 390; a page test checks it). Cause (task 470, rechecked in site/app/admin/support-ticket-console.php): tasks table '.st table.g' is table-layout:auto; the hidden detail row at line 389 ('.st table.g tr.tdet td', colspan=5, built at line 510) and its '.st .tdet p' have no overflow-wrap, so one long unbreakable Evidence/agent string widens the table and the page. Other rows (td.ag line 388, .raw line 404) already wrap. CHANGES (one file, live mirror sync-app/admin/support-ticket-console.php, CSS only, nothing dropped per R3): (1) line 389: add overflow-wrap:anywhere;min-width:0;max-width:0 (or word-break:break-word) to '.st table.g tr.tdet td' and overflow-wrap:anywhere to '.st .tdet p'; (2) make the tasks table's container (the fold body holding table.g, line 516-521) min-width:0;max-width:100%;overflow-wrap:anywhere so it cannot exceed the page. Integration map: CSS string only; no PHP logic, migration, FAQ (R16: no visitor change) or other pages touched; the thread table (line 553 .raw) already wraps. TESTS: new tools/support-tests/test_ticket_no_sideways.mjs (Playwright, run as node tools/support-tests/test_ticket_no_sideways.mjs \"$SITE_APP\"): renders the ticket console with a task whose evidence is a long unbreakable string, opens every details.grp fold and every .tg/tdet row, asserts document.documentElement.scrollWidth <= window.innerWidth at 1280 and 390; must FAIL before the CSS change and PASS after; re-run existing tools/support-tests/*.php for no regression. Claims: check out support-ticket-console.php via checkout.py before writing; one release via send.py naming ticket 89; R17 390 check covered by the test. Next tasks: Design gate (no visible redesign; layout fix only), Build, Package, Release.",
+   "actions": [],
+   "session": "st-4503-270102074718"
   }
  ]
 }
