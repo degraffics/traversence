@@ -6,13 +6,13 @@
     "zip": "go-codes-dynamic-3.zip",
     "switch": "",
     "advance": "schedule",
-    "state": "approved",
+    "state": "staged",
     "step": 0,
     "paused": false,
     "urgent": null,
     "schedule_at": null,
     "plan_at": "2027-01-02 03:22:21",
-    "staged_at": null,
+    "staged_at": "2027-01-02 03:22:23",
     "vetted_at": null,
     "live_at": null,
     "files": {
@@ -75,7 +75,59 @@
     "migrations": [
         "app/migrations/2027-01-02-go-codes-dynamic.sql"
     ],
-    "checks": [],
+    "checks": {
+        "ok": true,
+        "where": "staging",
+        "at": "2027-01-02T03:22:25+00:00",
+        "items": [
+            [
+                "PHP files parse",
+                true,
+                "6 checked"
+            ],
+            [
+                "Migrations only add",
+                true,
+                "1 checked"
+            ],
+            [
+                "Data changes have a reason",
+                true,
+                "2027-01-02-go-codes-dynamic.sql change rows: support #649: short_codes.dynamic = 1 on every row (every code but Wi-Fi, which has no row), and a shared page's code gets its record (listing, landmark, recreation id) in its empty payload, so it opens that record's page as it is now. No code's letters, destination, key or printed QR change; safe t (a copy of every table they touch is kept first)"
+            ],
+            [
+                "Migrations ran on staging",
+                true,
+                "Ran 2027-01-02-go-codes-dynamic.sql"
+            ],
+            [
+                "Pages answer",
+                true,
+                "4 pages answered on staging.trvgo.us"
+            ],
+            [
+                "No new fatal errors in the logs",
+                true,
+                "4 logs read"
+            ],
+            [
+                "Access: no guard loosened",
+                true,
+                "4 endpoint and admin files keep every guard"
+            ],
+            [
+                "Held names (0066): none added",
+                true,
+                "10 files read, no held name added"
+            ],
+            [
+                "Release check (before and after)",
+                true,
+                "Retired as a gate (the support queue, 2026-12-18): the smoke check, the access check and the held-names check stand in for it."
+            ]
+        ],
+        "first_fail": ""
+    },
     "log": [
         {
             "at": "2027-01-02T03:22:20+00:00",
@@ -91,6 +143,11 @@
             "at": "2027-01-02T03:22:21+00:00",
             "by": 0,
             "msg": "Plan approved (no switch: everyone at once when published), advancing on schedule."
+        },
+        {
+            "at": "2027-01-02T03:22:25+00:00",
+            "by": 0,
+            "msg": "Put on staging (11 files); its checks passed."
         }
     ]
 }
