@@ -94456,6 +94456,23 @@
     }
    ],
    "session": "st-4802-270102100820"
+  },
+  {
+   "n": 7144,
+   "task": 4840,
+   "ticket": 740,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet and tools/batch/release_job.py. Scope: no file, function or test changes. Cause (tasks 4815/4816/4821): job rel-st4812-270102095621 was refused because API balance $1.98 <= floor $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3); release_job.py job() only builds the packet and has no balance logic; the floor guard works as designed and must not be lowered (R36). No test named, none run. Done-when: the API balance is recorded above $2.00 (CFO task #4839), task #4812 on TRV-20261225-00061 is re-run and its build job is sent without the floor refusal.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance is above the $2.00 floor (api_floor_usd), and task #4812 on TRV-20261225-00061 has been re-run with its build job sent (no floor refusal). No code, data or setting changes.",
+     "cite": "tasks 4815, 4816, 4821; decisions/0183 \u00a74.3"
+    }
+   ],
+   "session": "st-4840-270102100846"
   }
  ]
 }
