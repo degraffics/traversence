@@ -79537,6 +79537,16 @@
    "done_when": "A test shows a ticket marked by a recorded Founder ruling starts a task while all 6 places are held, and an unmarked ticket still waits; #659's releases show it on live.",
    "asked_by": "Jason",
    "why": "Carries out a Founder ruling (5907); without it his direction can't run through the queue."
+  },
+  {
+   "n": 5929,
+   "task": 4120,
+   "ticket": 672,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file changes, no site release, no tests to run. Verified in git: commit 257788de8 (#2403, 'the test database starts without a container registry') touches only CI/tooling (.github/actions/site-test-setup/action.yml, pm-run.yml, pm-task.yml, site-test-setup.yml, tools/page-audit/test-db-start.sh, tools/release-tests/test-db-start-test.py, handoffs, tests); tools/page-audit/test-db-start.sh exists on main and action.yml already calls it (header cites #2403). No file under app/ or website/ is involved, so the Batch job's CANNOT was correct. Scope: close as already shipped; do not re-request the Batch job. The current Done-when stands.",
+   "actions": [],
+   "session": "st-4120-270102045419"
   }
  ]
 }
