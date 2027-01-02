@@ -80184,6 +80184,16 @@
    "run": "53252633274",
    "evidence": "Actions run 53252633274 started (call st-362-270102051221)",
    "session": "st-362-270102051221"
+  },
+  {
+   "n": 5981,
+   "task": 353,
+   "ticket": 56,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read support-packet.json and the repo. Cause: no data defect. The request text is the ADR-check's own boilerplate (\"The ADR manager's check, asked on the ticket once it is queued (R20): Tier 4 ...\"), cut at ~200 chars, auto-split from task #2402 (same family as #1158, #1686, #2160, #2174, #1159; git grep shows the same wording in research/ai-results/2035-triage/*/sample.json and site-audit/results/build-requests.json). It names no change, so there is nothing to locate or fix in the data. The ADR check (runs 1-4) found only 0184 and three faq entries, none setting this, and the duplicate check lists same-family splits (00005, 00061, 00062, 00118, 00028). Category/area/tier stay provisional (Issue, config/control, Tier I, confirmed by #354). Suggestion: close as a duplicate or generated noise, or merge with the family from Related tickets. Any real fix is to stop the splitter re-ticketing the check's own text, and that belongs in its own ticket.",
+   "actions": [],
+   "session": "st-353-270102050841"
   }
  ]
 }
