@@ -95557,6 +95557,23 @@
     }
    ],
    "session": "st-592-270102103352"
+  },
+  {
+   "n": 7234,
+   "task": 4895,
+   "ticket": 744,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no file, function or test changes (tools/batch/release_job.py only builds the job dict; no balance or send logic; decisions/0184 and 0183 \u00a74.3 set the api_floor_usd guard, which worked as designed). The fix is funding: a new console balance reading above 2.00 USD lifts the stop at once, then task #4856 on TRV-20261225-00069 re-runs. I set the Done-when so the stopped verify task #4893 can start. The current balance isn't visible from the packet, so it is not re-checked.",
+   "actions": [
+    {
+     "type": "set_field",
+     "field": "done_when",
+     "value": "The API balance reading is above the 2.00 USD floor (api_floor_usd, decisions/0183 \u00a74.3), and task #4856 on TRV-20261225-00069 has been re-run and its build job sent without the floor refusal.",
+     "cite": "decisions/0183 \u00a74.3; decisions/0184"
+    }
+   ],
+   "session": "st-4895-270102103246"
   }
  ]
 }
