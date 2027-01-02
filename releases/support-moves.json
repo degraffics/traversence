@@ -89046,6 +89046,28 @@
    "run": "53271668972",
    "evidence": "Actions run 53271668972 started (call st-4591-270102082211)",
    "session": "st-4591-270102082211"
+  },
+  {
+   "n": 6698,
+   "task": 4525,
+   "ticket": 98,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause found in tools/session-hooks/align.py release_problem() (line ~596): runs('land.py','tools/pm-task/land.py') matches any token ending in that path when argv[0] is python/env/etc., so 'python3 checkout.py release tools/pm-task/land.py' is refused though land.py isn't run. ADR check: 0182 (PM in full command) and 0089 (session files) don't govern hook scope; no conflict, nothing already set about this, so Tier I decides. Decision: fix in place (R3): the runs() test must match only the script being executed (first non-option token after the interpreter/wrapper), not later arguments; send.py/land.py run directly or via python stay refused; edits to land.py stay governed by their own rule. Add a test in tools/rules-tests/test_session_hooks.py covering both: checkout.py release <land.py path> allowed, python3 tools/pm-task/land.py refused.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "The hook refuses by what is executed, not by any argument naming land.py/send.py: checkout.py release tools/pm-task/land.py is allowed; python3 tools/pm-task/land.py and send.py stay refused; a test covers both. Fix in tools/session-hooks/align.py release_problem().",
+     "cite": "tools/session-hooks/align.py release_problem; decisions/0182; R3"
+    },
+    {
+     "type": "task_add",
+     "task": "Fix align.py release_problem() so runs() matches only the executed script, and add the test to tools/rules-tests/test_session_hooks.py (allowed: checkout.py release tools/pm-task/land.py; refused: python3 tools/pm-task/land.py, send.py)",
+     "action": "build",
+     "agent": "Builder"
+    }
+   ],
+   "session": "st-4525-270102081819"
   }
  ]
 }
