@@ -86252,6 +86252,16 @@
    "run": "53265106140",
    "evidence": "Actions run 53265106140 started (call st-4419-270102071646)",
    "session": "st-4419-270102071646"
+  },
+  {
+   "n": 6465,
+   "task": 4450,
+   "ticket": 709,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the request and thread. Cause: build job rel-st4448-270102071253 (ticket TRV-20270102-00054, task #4448) was refused at send: 'the API balance is $1.98, at or under its floor of $2.00 (Thresholds api_floor_usd; decisions/0183 \u00a74.3): the site's AI and Batch sends wait for a new...'. Retry by code failed for the same reason. Not a defect in the job packet, tools/batch/release_job.py (it only builds the job dict and system prompt; no send or balance logic) or ReleaseJob. It is the money guard rail working as designed. Fix is a balance top-up above $2.00 (money line, R36: nothing spends unless revenue covers it), after which task #4448 is re-run from its ticket. Nothing to change in code. Files read: tools/batch/release_job.py, decisions/0184.",
+   "actions": [],
+   "session": "st-4450-270102071253"
   }
  ]
 }
