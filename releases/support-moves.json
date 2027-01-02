@@ -100309,6 +100309,16 @@
     }
    ],
    "session": "st-5131-270102123353"
+  },
+  {
+   "n": 7622,
+   "task": 5132,
+   "ticket": 772,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Cause read from the request and thread: build job rel-st5128-270102123352 (ticket TRV-20261225-00092, task #5128) was not sent because the API balance was $1.98, at or under the floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3; default 2.0 confirmed in tools/batch-tests/e2e_chain_test.php:879). The re-send failed for the same reason. tools/batch/release_job.py only builds the job packet (system prompt, files) and has no sending or balance logic, so it is not at fault. This is a funding state, not a code defect: the Batch lane is waiting for the balance to be topped up, and R36 says nothing spends money without income. No code fix applies. Next: confirm the balance and the floor, and re-run task #5128 once the balance is above the floor. The balance top-up belongs to the money line (CFO/Tier 5), not this ticket.",
+   "actions": [],
+   "session": "st-5132-270102123354"
   }
  ]
 }
