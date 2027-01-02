@@ -101069,6 +101069,16 @@
    "evidence": "Prior Ruling Check (Tier IV, CTO): PASS, no ruling blocks. Checked: decisions/0184 (support queue; tasks move by code, a typed task_withdraw with a reason is the set route) and 0086 (crawler websites; unrelated, the wording was only a playbook example), R3 (extend in place; this removes no feature, only a stray task row), R5 (ticket is live-harm: false failed tasks misreport tickets 1 and 11). Cause already ruled and fixed: issue.r0 example wording became tasks #81 (ticket 11) and #83 (ticket 1); playbook fixed live by release 959 (deliveries/releases/2027-01-01-959-playbook-issue-r0-reads-fix-the-cause.json); withdrawals issued support-moves n1697 (#83), n1822 (#81). Note: the Request playbook copy in design/mockups/2487 still shows the old text, but that is a mockup, not live. Who may authorise: the Tier I ticket owner/Project Manager withdraws a task with a data_reason via task_withdraw; no Jason or Tier V approval needed (R20). PLAN (no code change, no files in website/ or app/): 1) Resolving step reads the live rows of tickets 1 and 11; any task named 'the crawler assigns only Open hubs' still present is withdrawn with task_withdraw, reason 'data_reason: playbook example wording from issue.r0, never a real task; playbook fixed in release 959'. 2) example-task-test does not exist in this repo (git grep finds it only in releases/support-moves.json and site-audit/results/build-requests.json); the Done-when names it, so the plan adds tools/support-tests/example-task-test.py: fails if any ticket's task text matches 'crawler assigns only Open hubs' outside a real crawler ticket, and if any playbook part in app/data/support-queue-playbooks.json carries that example wording; run it against the live mirror and cite PASS/FAIL. 3) Verify both tickets via live-read and record the result on the ticket; then Done-when is met.",
    "actions": [],
    "session": "st-5165-270102124944"
+  },
+  {
+   "n": 7686,
+   "task": 5151,
+   "ticket": 771,
+   "event": "result",
+   "outcome": "nogo",
+   "evidence": "Read the packet and tools/batch/release_job.py. Task #5150 (CFO, top-up above api_floor_usd 2.00 USD) is No-go and is waiting on a Founder/CEO question, so the balance is not shown to be above its floor (last known 1.98 USD, decisions/0183 \u00a74.3). release_job.py only builds the job and has no balance logic. The send is refused by the money guard, not by a job defect. A re-run now would fail the same way, and a session must not route around the guard (R36, Tier 5 hold). I made no change and did not re-run #5119. Next: once #5150's question is answered and the balance is confirmed above 2.00 USD, re-run #5119. If the Founder rules the job isn't needed, record that on the ticket. Not verified: the live balance (no tool here).",
+   "actions": [],
+   "session": "st-5151-270102125008"
   }
  ]
 }
