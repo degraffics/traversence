@@ -73738,6 +73738,22 @@
    "run": "53237739642",
    "evidence": "Actions run 53237739642 started (call st-3863-270102024606)",
    "session": "st-3863-270102024606"
+  },
+  {
+   "n": 5462,
+   "task": 3859,
+   "ticket": 22,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Task 3837 No-go (rel-st3837-270102023451): the build job was not given tools/queue-dispatch-tests/silence.php as a source, and it must return the whole file. The thread says the same packet gets the same answer, so a plain re-run would stop the same way. The task sources cannot be changed from this step. Escalating.",
+   "actions": [
+    {
+     "type": "move",
+     "event": "escalate",
+     "reason": "Task 3837 stopped because its build job lacks silence.php as a source (whole-file output needed). A re-run with the same packet would repeat the No-go, so the task sources need fixing above this role."
+    }
+   ],
+   "session": "st-3859-270102024025"
   }
  ]
 }
