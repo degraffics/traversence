@@ -82782,6 +82782,16 @@
    "run": "53258096353",
    "evidence": "Actions run 53258096353 started (call st-4287-270102060730)",
    "session": "st-4287-270102060730"
+  },
+  {
+   "n": 6186,
+   "task": 4280,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Plan: no new build. The cause (task 383) was fixed in #2423 (PR #2910, merge 5c49d5f7d, handoffs/2423-handoff.md): e2e_chain_test.php read the decisions list from GitHub via DocsRepo, so online and offline runs gave different new-check counts (19 vs 22). Files: tools/ e2e_chain_test.php and chain_compare() in donewhen.py. Test: tools/batch-tests/chain_repeat_test.py runs one broken zip 3 times and compares. I re-ran it here: 172 checks, 29 failed, 0 skipped on each run; PASS run 2 and run 3 give run 1's answer check by check, PASS nothing outside was asked, PASS the zip's own break is named. Scope unchanged, Done-when unchanged and met. No claims needed (no files left to change). Next: Verifying by Release & QA, apart from the builder. Risk left to other tickets: chain runs must not run side by side on lv_main.",
+   "actions": [],
+   "session": "st-4280-270102055858"
   }
  ]
 }
