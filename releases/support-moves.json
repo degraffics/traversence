@@ -71773,6 +71773,31 @@
     }
    ],
    "session": "st-3806-270102020149"
+  },
+  {
+   "n": 5305,
+   "task": 3608,
+   "ticket": 22,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Ran php tools/queue-dispatch-tests/silence.php $SITE_APP $SITE_ROOT on the live mirror: reproduces FAIL 'its line names the session', 'not with a release named', 'spend totals the hand-offs only', 'an incident counts what came before it, per rule and who', 'the history per rule', 'the history per session' (the request's sections 1-4). The defect is real and current, not fixed by anything since. Task #212 stopped on two heuristics: the ADR check listed faq/0016 matches as 'open, for the ADR manager' (no decision sets a rule that a failing test may stand; R7 says a test failing on live is a defect), and a possible-duplicate flag on TRV-20261224-00003 (key ses-ed1061b0e320, a different session's record, not this request's silence.php failures); the request names specific failing checks and #2376's review found them, so it stands as its own ticket.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Not a duplicate of TRV-20261224-00003: this ticket is the silence.php live-mirror failures (6 reproduced FAILs in sections 1-4 plus queue.py/live-read), so it stays open. The ADR check is answered: nothing sets that these tests may fail on live; R7 makes it a defect, fixed at the cause (live code or test drift from #200 r2). Task #212 needs no re-run; tasks #213 and #214 go on.",
+     "cite": "CLAUDE.md R7, R3; tools/queue-dispatch-tests/silence.php run on the live mirror"
+    },
+    {
+     "type": "task_withdraw",
+     "task_id": 212,
+     "reason": "Both of its findings are decided in the ruling on this ticket (not a duplicate; ADR check: nothing sets it, R7 applies)."
+    },
+    {
+     "type": "reply",
+     "body": "Escalation answered (Project Manager, Tier I): not a duplicate, the silence.php failures reproduce on the live mirror. Locate the cause (#213): compare the live QueueDispatch/GaugeTasks against #200 r2 and the test, and fix the side that drifted."
+    }
+   ],
+   "session": "st-3608-270102020228"
   }
  ]
 }
