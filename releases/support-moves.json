@@ -99766,6 +99766,16 @@
    "session": "st-5106-270102122306",
    "to": "CEO",
    "question": "Decision (nothing changes on the site yet): the API balance is $1.98, under the $2.00 floor (api_floor_usd, 0183 \u00a74.3), so task #5079's build job is held. Will the Founder top up the Anthropic API credit (a Tier 5 money hold, R19), and can the new console balance be recorded in Thresholds & gates > API balance (admin, money line) so #5079 can be re-run?"
+  },
+  {
+   "n": 7577,
+   "task": 646,
+   "ticket": 145,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the live mirror (site/app, site/website) and tools/. Cause, two gaps. (1) Staff email-only reply is built: SupportQueue::replyEmail (SupportQueue.php:1045, contactEmail :1035) sends via Mailer to the address in who-sent-it when sender_uid<1; SupportRun.php:2551 calls it, with a test seam (SupportRun::$emailSender). No test named email-only-reply-test exists: grep of tools/ and site finds none; tools/support-tests has none. (2) The requester has no page: no /support/ticket in site/website (only admin/support-ticket.php, api/support.php, support-create.php, support-packet.php, all staff-side) and no requester-view or token code in site/app/lib/Support*.php. Not run: no existing test covers either item. Category Issue and area config/control stand as mapped in task 647. Next, resolving: build the requester page (design gate R7, 1280 and 390, own-ticket access only, restricted tickets show only what was sent per 0184 \u00a71 note) and write email-only-reply-test over replyEmail with the send seam.",
+   "actions": [],
+   "session": "st-646-270102122338"
   }
  ]
 }
