@@ -81502,6 +81502,22 @@
     }
    ],
    "session": "st-4211-270102053806"
+  },
+  {
+   "n": 6083,
+   "task": 4175,
+   "ticket": 66,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the ticket, thread and handoffs/2397-handoff.md. The escalation came from the ADR check's 'open' result. It listed 0062 (identities) and two FAQ entries, none of which governs this. None sets a rule on whether the chain test must be deterministic. This is a defect fix: the same zip must give the same refusal reasons on every run (handoff 2397, move 21617). Nothing new is decided and no decision is being changed, so it is Tier I and goes no higher. Task #383 (locate the cause) is unblocked.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "ADR check open result: no decision sets this. 0062 (identities) and the FAQ matches do not apply. Fixing a nondeterministic chain test (19 vs 22 new checks on the same zip) needs no new decision. It is a defect fix at Tier I, so task #383 (locate the cause) goes ahead, then a fix and a test that runs one zip three times and compares.",
+     "cite": "handoffs/2397-handoff.md (Left to other tickets: seen by Release & QA, move 21617); CLAUDE.md R3, R5"
+    }
+   ],
+   "session": "st-4175-270102053859"
   }
  ]
 }
