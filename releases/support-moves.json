@@ -98647,6 +98647,27 @@
     }
    ],
    "session": "st-5040-270102120014"
+  },
+  {
+   "n": 7484,
+   "task": 5016,
+   "ticket": 142,
+   "event": "result",
+   "outcome": "done",
+   "evidence": "Read the packet, decisions/0184 and the live Privacy Policy 'How long we keep it' (site/website/privacy.php#keep, lines 124-132). The ADR check found no source that sets a keeping time for support records. Nearest set rule: 'Notices on your account, reviews, and the record of staff opening it: as long as your account exists', and the deletion section (privacy.php, 30-day then permanent; only legally required records like receipts outlast it). decisions/0026 is the erasure pipeline. Ruling follows that set pattern and invents no new period.",
+   "actions": [
+    {
+     "type": "ruling",
+     "text": "Tier I ruling: support records (tickets, their threads and results) follow the account: kept as long as the account exists and erased with it by account deletion (after the 30-day restore window), except records the law requires us to keep (e.g. receipts), kept only as long as required. The Privacy Policy keeping list gets one line saying this; no new fixed period is invented. The Done-when stands: account-deletion-test passes for support records. Locate-the-cause task #637 proceeds.",
+     "cite": "site/website/privacy.php#keep and #delete (account-lifetime rule, 30-day deletion); decisions/0026; decisions/0184"
+    },
+    {
+     "type": "move",
+     "event": "Answered",
+     "reason": "Escalation answered within Tier I by the Project Manager; task #637 runs next."
+    }
+   ],
+   "session": "st-5016-270102115922"
   }
  ]
 }
