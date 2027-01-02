@@ -96200,6 +96200,18 @@
    "session": "st-4929-270102104942",
    "to": "CEO",
    "question": "Does the Founder approve a top-up of the API credit (a Tier 5 money decision) so the balance reads above the $2.00 floor and task #4887 on TRV-20261225-00072 can be re-run? If the balance is already above the floor, please enter the new reading."
+  },
+  {
+   "n": 7286,
+   "task": 4926,
+   "ticket": 750,
+   "event": "result",
+   "outcome": "question",
+   "evidence": "Read the request, thread and tools/batch/release_job.py. Cause: build job rel-st4923-270102104912 was refused by ApiBalance because the balance reading is $1.98, at or under the reserve floor of $2.00 (Thresholds api_floor_usd, decisions/0183 \u00a74.3: the floor is never spent; at it the site's AI and Batch sends wait and a ticket opens in the CFO's lane). The code retried once and failed the same way. This is the guard working as designed. release_job.py and the packet are not at fault, so a code fix would not help and lowering the floor would break 0183 \u00a74.3. A new console reading above the floor lifts the stop at once; the task #4923 build job can then be re-run from TRV-20261225-00076. Related tickets of other intake families likely share this cause.",
+   "actions": [],
+   "session": "st-4926-270102104914",
+   "to": "CFO",
+   "question": "Decision (nothing changes on the site yet): will you record a new Claude API balance reading above the $2.00 floor (or top up within the money line) so the Batch sends for TRV-20261225-00076 task #4923 can run?"
   }
  ]
 }
